@@ -31,12 +31,9 @@ EXIT_STATUS = {"PASS": 0, "FAIL": 1, "ERROR": 2, "INCOMPLETE": 3}
 
 # Zemax-side differences, stated and not copied (RUN_ZEMAX_SCATTERING.md; Rob decides)
 ZEMAX_SIDE_DIFFERENCES = (
-    "fresnel mode only: OpticStudio also traces the reflection at the coverslip/water face and "
-    "repeated reflections inside the coverslip (about 0.4 % each); RayCrafter has one Fresnel at "
-    "the tissue top.",
     "fresnel mode only: each Zemax ray has a definite random polarisation, RayCrafter uses the "
-    "s/p mean (equal in expectation); N-BK7 absorbs about 2e-4 per mm in OpticStudio, "
-    "RayCrafter's Stage A has no coverslip.",
+    "s/p mean at each face (equal in expectation); N-BK7 absorbs about 2e-4 per mm in "
+    "OpticStudio, RayCrafter's coverslip absorbs nothing.",
     "OpticStudio cuts a ray at 4000 intersections (a bulk scatter counts as one); the share of "
     "power this affects is in each run's meta.json and shown as a warning when above 1 %.",
     "Edge footprint: RayCrafter counts photons that leave the tissue top near the box edge. In "

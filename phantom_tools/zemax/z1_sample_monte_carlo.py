@@ -505,8 +505,8 @@ def trace_and_read(
             "rows with hit_object = detector are at z = detector_z_mm, in the water; rows with "
             "hit_object = coverslip entered the coverslip through its bottom face (z = 0)",
             "fresnel mode includes the reflections at the coverslip/water face and repeated "
-            "reflections inside the coverslip (about 0.4 % each), which RayCrafter's single "
-            "Fresnel at the tissue top does not model: a Zemax-side difference to state, not copy",
+            "reflections inside the coverslip (about 0.4 % each), as RayCrafter's Stage A does "
+            "since raycrafter#317",
             "in fresnel mode each Zemax ray has a definite random polarisation; RayCrafter uses the "
             "s/p mean (equal in expectation)",
             "tissue sides and bottom are absorbing (matched exits), as in RayCrafter",
