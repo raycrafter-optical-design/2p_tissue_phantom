@@ -1,0 +1,55 @@
+{
+  "_comment": "Inputs to the aperture derivation (phantom_tools/patent_objective_forward.py). The patent gives no apertures: every number here is an assumption of ours, with its reason in the README ('Apertures'). Edit a value, run `uv run python -m phantom_tools.patent_objective_forward olympus_lumplfln40xw --derive` to rewrite apertures_example1.csv, then re-run `phantom_tools.patent_objective_user_part olympus_lumplfln40xw --write` and `phantom_tools.patent_objective_checks olympus_lumplfln40xw`. The default variant is Rob's to confirm.",
+  "embodiment": 1,
+  "field_radius_mm": 0.33,
+  "field_radii_mm": [
+    0.0,
+    0.17,
+    0.27,
+    0.33
+  ],
+  "derivation_numerical_aperture": 0.81,
+  "launch_numerical_aperture": 1.25,
+  "mechanical_margin_mm": 0.2,
+  "rounding_mm": 0.05,
+  "min_edge_thickness_mm": 0.1,
+  "min_edge_gap_mm": 0.05,
+  "zmx_field_heights_mm": [
+    0.0,
+    0.165,
+    0.33
+  ],
+  "collection_radii_mm": [
+    0.0,
+    0.05,
+    0.17,
+    0.33,
+    0.5,
+    0.75
+  ],
+  "cross_check_radii_mm": [
+    0.0,
+    0.17,
+    0.33
+  ],
+  "default_variant": "oba_7_2",
+  "variants": {
+    "oba_7_2": {
+      "label": "Default: back aperture O7.2 mm (2 F NA, the Edmund page's entrance pupil) at the rear vertex is the stop",
+      "gauss_stop": false,
+      "oba_diameter_mm": 7.2
+    },
+    "wide_cone":{"label":"Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone)","gauss_stop":false,"oba_diameter_mm":7.2,"derivation_numerical_aperture":1.25},
+  "oba_6_5": {
+      "label": "Sensitivity: back aperture O6.5 mm",
+      "gauss_stop": false,
+      "oba_diameter_mm": 6.5
+    },
+    "oba_8_0": {
+      "label": "Sensitivity: back aperture O8.0 mm",
+      "gauss_stop": false,
+      "oba_diameter_mm": 8.0
+    }
+  },
+  "overrides_semi_diameter_mm": {}
+}

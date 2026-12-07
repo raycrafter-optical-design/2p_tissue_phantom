@@ -5,6 +5,7 @@
   "field_radii_mm": [0.0, 0.33, 0.54, 0.66],
   "derivation_numerical_aperture": 0.95,
   "launch_numerical_aperture": 1.1,
+  "accepted_numerical_aperture": 0.947,
   "mechanical_margin_mm": 0.2,
   "rounding_mm": 0.05,
   "min_edge_thickness_mm": 0.1,

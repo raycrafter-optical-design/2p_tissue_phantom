@@ -1,0 +1,220 @@
+{
+  "source": "JP 2005-189732 A (Nikon Corp., inventor K. Watanabe, 'Microscope objective lens'), published 2005-07-14, priority 2003-12-26, granted as JP 4457666 B2. Values copied from the printed publication (Google Patents PDF JP2005189732A.pdf, pages 6-10: Tables 1 to 4), not computed.",
+  "units": "lengths in mm; n_d and abbe_v_d at the d line (587.6 nm). Plane = inf. Spacing is to the next surface; the n_d and abbe_v_d of a row are those of the glass after that surface (blank: air).",
+  "tube_lens_focal_length_mm": 200.0,
+  "tube_lens_note": "The patent states beta = -16 with F = 12.5 mm, which implies a 200 mm imaging lens (Nikon's standard); it does not say so. The imaging lens it prints (Table 2, used for all examples) has f = 194.2 mm, computed in the closure check: with it the magnification is -15.5x.",
+  "imaging_lens_note": "Table 2 (imaging lens, two cemented doublets), common to all examples, transcribed in jp2005189732_imaging_lens_as_printed.csv. The patent says the objectives can be used with any imaging lens.",
+  "object_side_first": true,
+  "working_distance_note": "d0 is the distance from the object plane to the first lens surface, in the immersion water (n_d 1.33306, v_d 55.8, paragraph 0024). No cover glass is mentioned. Example 3's first two surfaces are a plane-parallel plate H (silica, 1.0 mm) and a 1.0 mm air gap.",
+  "semi_diameters_given": false,
+  "stop_position_given": false,
+  "table_numbers": {
+    "1": "Table 1",
+    "2": "Table 3",
+    "3": "Table 4"
+  },
+  "embodiments": {
+    "1": {
+      "table": "jp2005189732_example1_as_printed.csv",
+      "patent_table": "Table 1",
+      "magnification": -16.0,
+      "numerical_aperture": 0.8,
+      "focal_length_mm": 12.5,
+      "working_distance_mm": 3.0,
+      "immersion_n_d": 1.33306,
+      "immersion_abbe_v_d": 55.8,
+      "conditions": [
+        {
+          "id": "1",
+          "label": "d0/F",
+          "kind": "wd_over_f",
+          "stated": 0.24,
+          "tolerance": 0.005,
+          "range": [
+            0.23,
+            0.35
+          ]
+        },
+        {
+          "id": "2",
+          "label": "f1/F",
+          "kind": "group_f_over_f",
+          "surfaces": [
+            1,
+            7
+          ],
+          "stated": 1.33,
+          "tolerance": 0.005,
+          "range": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "3",
+          "label": "r3g/F",
+          "kind": "abs_radius_over_f",
+          "surface": 21,
+          "stated": 0.85,
+          "tolerance": 0.005,
+          "range": [
+            0.7,
+            1.0
+          ]
+        },
+        {
+          "id": "4",
+          "label": "n3g",
+          "kind": "index",
+          "surface": 20,
+          "stated": 1.6516,
+          "tolerance": 5e-05,
+          "range": [
+            1.6,
+            1.75
+          ]
+        }
+      ]
+    },
+    "2": {
+      "table": "jp2005189732_example2_as_printed.csv",
+      "patent_table": "Table 3",
+      "magnification": -16.0,
+      "numerical_aperture": 0.8,
+      "focal_length_mm": 12.5,
+      "working_distance_mm": 3.0,
+      "immersion_n_d": 1.33306,
+      "immersion_abbe_v_d": 55.8,
+      "conditions": [
+        {
+          "id": "1",
+          "label": "d0/F",
+          "kind": "wd_over_f",
+          "stated": 0.24,
+          "tolerance": 0.005,
+          "range": [
+            0.23,
+            0.35
+          ]
+        },
+        {
+          "id": "2",
+          "label": "f1/F",
+          "kind": "group_f_over_f",
+          "surfaces": [
+            1,
+            11
+          ],
+          "stated": 1.74,
+          "tolerance": 0.005,
+          "range": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "3",
+          "label": "r3g/F",
+          "kind": "abs_radius_over_f",
+          "surface": 22,
+          "stated": 0.88,
+          "tolerance": 0.005,
+          "range": [
+            0.7,
+            1.0
+          ]
+        },
+        {
+          "id": "4",
+          "label": "n3g",
+          "kind": "index",
+          "surface": 21,
+          "stated": 1.6968,
+          "tolerance": 5e-05,
+          "range": [
+            1.6,
+            1.75
+          ]
+        },
+        {
+          "id": "2b",
+          "label": "f1/F with G1 = L1-L5 as the text names it",
+          "kind": "group_f_over_f",
+          "surfaces": [
+            1,
+            8
+          ],
+          "known_outside_range": true,
+          "note": "The text of Example 2 names G1 = L1 to L5 (surfaces 1-8): f1/F is then 2.32, outside the claimed 1 < f1/F < 2. The printed 1.74 is reproduced with G1 = L1 to L7 (surfaces 1-11), condition 2 above. The table is not changed: EFL and WD close without correction.",
+          "range": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "3": {
+      "table": "jp2005189732_example3_as_printed.csv",
+      "patent_table": "Table 4",
+      "magnification": -16.0,
+      "numerical_aperture": 0.8,
+      "focal_length_mm": 12.5,
+      "working_distance_mm": 3.0,
+      "immersion_n_d": 1.33306,
+      "immersion_abbe_v_d": 55.8,
+      "conditions": [
+        {
+          "id": "1",
+          "label": "d0/F",
+          "kind": "wd_over_f",
+          "stated": 0.24,
+          "tolerance": 0.005,
+          "range": [
+            0.23,
+            0.35
+          ]
+        },
+        {
+          "id": "2",
+          "label": "f1/F",
+          "kind": "group_f_over_f",
+          "surfaces": [
+            1,
+            8
+          ],
+          "stated": 1.11,
+          "tolerance": 0.005,
+          "range": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "3",
+          "label": "r3g/F",
+          "kind": "abs_radius_over_f",
+          "surface": 22,
+          "stated": 0.75,
+          "tolerance": 0.005,
+          "range": [
+            0.7,
+            1.0
+          ]
+        },
+        {
+          "id": "4",
+          "label": "n3g",
+          "kind": "index",
+          "surface": 21,
+          "stated": 1.6935,
+          "tolerance": 5e-05,
+          "range": [
+            1.6,
+            1.75
+          ]
+        }
+      ]
+    }
+  },
+  "conditions_note": "Printed conditions: (1) d0/F, (2) f1/F with f1 the focal length of the first lens group G1, (3) r3g/F with r3g the radius of the image-side concave surface of the first cemented meniscus of G3, (4) n3g the d-line index of the image-side lens of that meniscus. Claimed ranges: 0.23 < (1) < 0.35, 1 < (2) < 2, 0.7 < (3) < 1.0, 1.6 < (4) < 1.75. Surface numbers are the patent's. The printed values have two decimals (n3g four)."
+}

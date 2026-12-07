@@ -1,0 +1,100 @@
+Olympus LUMPLFLN40XW (JPH08292374, example 1): RayCrafter checks
+======================================================================
+
+Import notes (RayCrafter load_zmx), by file
+  olympus_lumplfln40xw_jph08292374_ex1.zmx: 4 notes, 0 about unknown glass
+  olympus_lumplfln40xw_jph08292374_ex1_model_glass.zmx: 12 notes, 0 about unknown glass
+
+Effective focal length in air (patent F 4.5 printed; paraxial 4.4999 at d, model glass)
+  part, catalogue glass, 520 nm      4.4969 mm
+  part, catalogue glass, d line      4.4999 mm
+  model-glass .zmx, d line           4.4999 mm
+
+NA in water at the WD (on-axis emitter, share of all light collected)
+  default (OBA O7.2 is the stop)       share 0.09958  n sin(theta) 0.7983
+  ideal NA 0.8 cone                    share 0.10005  n sin(theta) 0.8000
+
+On-axis wavefront at 520 nm (catalogue glass; limit 1/14 = 0.0714 waves)
+  NA 0.8 (patent) pupil
+    rms at the patent's WD (waves)         0.0482
+    best-focus shift of the object (um)    0.3161
+    rms at best focus (waves)              0.0115
+  With RayCrafter's own WATER instead of the patent's liquid
+    collected share of all light           0.0993
+    best-focus shift of the object (um)    -0.6604
+    rms at best focus (waves)              0.0055
+
+Back aperture helpers of collection.py
+  elements in the part                   7
+  part stores is_back_aperture           True
+  inserted part: objective element index 6
+  inserted part: objective last surface  20
+  marked: elements in objective_only     7
+  elements on the bench                  7
+
+Collected share of all the light an isotropic emitter radiates (%):
+
+| Emitter distance from the axis (mm) | 0 | 0.05 | 0.17 | 0.33 | 0.5 | 0.75 |
+|---|---|---|---|---|---|---|
+| Default: back aperture O7.2 mm (2 F NA, the Edmund page's entrance pupil) at the rear vertex is the stop | 9.95 | 9.79 | 8.51 | 6.92 | 5.13 | 2.30 |
+| Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone) | 9.95 | 9.96 | 9.87 | 9.34 | 8.09 | 5.46 |
+| Sensitivity: back aperture O6.5 mm | 7.99 | 7.97 | 7.44 | 6.04 | 4.40 | 1.79 |
+| Sensitivity: back aperture O8.0 mm | 10.93 | 10.89 | 9.62 | 7.89 | 6.01 | 2.98 |
+| Default OBA, wanted radii with zero edge thickness (the geometric limit) | 9.95 | 9.79 | 8.51 | 6.92 | 5.13 | 2.30 |
+| Default OBA, every lens as wide as the 0.1 / 0.05 mm edge rule allows | 9.95 | 9.96 | 9.87 | 9.34 | 8.09 | 5.52 |
+
+The same over the row's own on-axis share:
+
+| Emitter distance from the axis (mm) | 0 | 0.05 | 0.17 | 0.33 | 0.5 | 0.75 |
+|---|---|---|---|---|---|---|
+| Default: back aperture O7.2 mm (2 F NA, the Edmund page's entrance pupil) at the rear vertex is the stop | 1.000 | 0.984 | 0.855 | 0.695 | 0.515 | 0.231 |
+| Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone) | 1.000 | 1.001 | 0.991 | 0.938 | 0.813 | 0.549 |
+| Sensitivity: back aperture O6.5 mm | 1.000 | 0.997 | 0.931 | 0.756 | 0.550 | 0.224 |
+| Sensitivity: back aperture O8.0 mm | 1.000 | 0.996 | 0.880 | 0.721 | 0.550 | 0.273 |
+| Default OBA, wanted radii with zero edge thickness (the geometric limit) | 1.000 | 0.984 | 0.855 | 0.695 | 0.515 | 0.231 |
+| Default OBA, every lens as wide as the 0.1 / 0.05 mm edge rule allows | 1.000 | 1.001 | 0.991 | 0.938 | 0.813 | 0.555 |
+
+Convergence of the default row at 0.33 mm with the number of solid-angle rings
+    50 rings: 6.925 %
+   100 rings: 6.915 %
+   200 rings: 6.920 %
+   400 rings: 6.902 %
+
+Cross-check: RayCrafter compute_collection against the forward trace (default apertures)
+  emitters over a disc of radius 0.00 mm: RayCrafter, forward = 9.958 %  9.952 %
+  emitters over a disc of radius 0.17 mm: RayCrafter, forward = 9.133 %  9.114 %
+  emitters over a disc of radius 0.33 mm: RayCrafter, forward = 8.027 %  8.019 %
+
+Edge thickness of each glass piece and air gap at its clear semi-diameter
+  (surfaces, glass or air, centre mm, edge mm, measured at semi-diameter mm)
+    1-2   glass   1.714   1.288   3.900
+    2-3   glass   2.940   1.374   4.750
+    3-4   air     0.200   1.533   5.200
+    4-5   glass   2.200   1.044   5.550
+    5-6   air     0.200   3.861   5.950
+    6-7   glass   3.700   1.562   5.950
+    7-8   glass   1.000   2.693   5.750
+    8-9   glass   4.000   1.797   5.750
+    9-10  air     0.200   1.864   5.750
+   10-11  glass   0.900   1.725   5.600
+   11-12  glass   5.700   1.966   5.350
+   12-13  glass   1.000   2.522   5.300
+   13-14  air     0.200   3.426   5.300
+   14-15  glass   5.420   1.814   5.300
+   15-16  glass   2.973   4.808   4.550
+   16-17  air     4.817   2.916   3.050
+   17-18  glass   5.371   6.511   3.450
+   18-19  glass   3.288   2.378   3.800
+
+Back focal point (paraxial, the whole objective)
+  back focal point, from the rear vertex (mm; negative = inside)   -26.275
+  back focal point, past patent surface                             11.000
+  back focal point, mm after that surface                            2.495
+
+Pupils of the default model (stop = back aperture at the rear vertex; exit pupil there)
+  entrance pupil, from the first vertex (mm)                        -4.327
+  chief ray angle in water at the field edge (deg)                  17.810
+
+Widest ray at the rear vertex plane (no apertures at all)
+  object height 0.00 mm: 3.604 mm
+  object height 0.33 mm: 5.546 mm

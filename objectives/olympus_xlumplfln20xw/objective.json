@@ -1,0 +1,37 @@
+{
+  "_comment": "Names this objective's files for the generic patent pipeline (phantom_tools/patent_objective*.py). Paths are relative to this folder.",
+  "name": "Olympus XLUMPLFLN20XW (US6501603)",
+  "design_word": "Embodiment",
+  "report_title": "Olympus XLUMPLFLN20XW (US6501603, embodiment 4)",
+  "designs": [3, 4],
+  "default_design": 4,
+  "files": {
+    "stated_values": "us6501603_stated_values.json",
+    "corrections": "corrections.csv",
+    "glass_substitutions": "glass_substitutions.csv",
+    "apertures": "apertures.json",
+    "derived_apertures": "apertures_embodiment4.csv"
+  },
+  "zmx": {
+    "catalogue": {
+      "file": "olympus_xlumplfln20xw_us6501603_emb4.zmx",
+      "glasses": "catalogue",
+      "variant": null
+    },
+    "model_glass": {
+      "file": "olympus_xlumplfln20xw_us6501603_emb4_model_glass.zmx",
+      "glasses": "model",
+      "variant": null
+    },
+    "gauss_stop": {
+      "file": "olympus_xlumplfln20xw_us6501603_emb4_gauss_stop.zmx",
+      "glasses": "catalogue",
+      "variant": "gauss_stop_na_094"
+    }
+  },
+  "user_part": {
+    "folder": "user_part",
+    "name": "Olympus XLUMPLFLN20XW (US6501603)",
+    "label_prefix": "Olympus"
+  }
+}

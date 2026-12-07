@@ -1,0 +1,290 @@
+{
+  "format": "raycrafter-part",
+  "format_version": 12,
+  "written_by": "RayCrafter 0.0.11.dev140+g85b65bd47",
+  "name": "Olympus LUMPLFLN40XW (JPH08292374)",
+  "lenses": [
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 1",
+        "mount_type": null,
+        "clear_diameter_mm": 9.5
+      },
+      "front_z_mm": 0.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": -50.0,
+          "thickness_after_mm": 1.7142,
+          "material_after": "S-BSL7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 3.0,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -14.9837,
+          "thickness_after_mm": 2.9404,
+          "material_after": "S-YGH52",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 3.9,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -6.4578,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 4.75,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Olympus 40x L1",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 2",
+        "mount_type": null,
+        "clear_diameter_mm": 11.1
+      },
+      "front_z_mm": 4.854600000000005,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": -18.4075,
+          "thickness_after_mm": 2.2,
+          "material_after": "S-FPL51",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.2,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -9.0329,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.55,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Olympus 40x L2",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 3",
+        "mount_type": null,
+        "clear_diameter_mm": 11.9
+      },
+      "front_z_mm": 7.254600000000011,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 10.9628,
+          "thickness_after_mm": 3.7,
+          "material_after": "S-FPL53",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.95,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -43.3236,
+          "thickness_after_mm": 1.0,
+          "material_after": "S-YGH52",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.75,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 12.838000000000001,
+          "thickness_after_mm": 4.0,
+          "material_after": "S-FPL51",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.65,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -18.9597,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.75,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Olympus 40x L3",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 4",
+        "mount_type": null,
+        "clear_diameter_mm": 11.2
+      },
+      "front_z_mm": 16.154600000000016,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 20.7312,
+          "thickness_after_mm": 0.9,
+          "material_after": "S-TIM8",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.6,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 9.769,
+          "thickness_after_mm": 5.7,
+          "material_after": "S-FPL53",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.35,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -7.149,
+          "thickness_after_mm": 1.0,
+          "material_after": "S-YGH52",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.1,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -23.0774,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.3,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Olympus 40x L4",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 5",
+        "mount_type": null,
+        "clear_diameter_mm": 10.6
+      },
+      "front_z_mm": 23.954600000000042,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 6.6879,
+          "thickness_after_mm": 5.4198,
+          "material_after": "S-FPL51",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 5.3,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -10.8851,
+          "thickness_after_mm": 2.9732,
+          "material_after": "SSL2",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 4.55,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 5.9666,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 3.05,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Olympus 40x L5",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 6",
+        "mount_type": null,
+        "clear_diameter_mm": 7.6
+      },
+      "front_z_mm": 37.164800000000014,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": -3.241,
+          "thickness_after_mm": 5.3712,
+          "material_after": "BSL21",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 2.4,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 77.5188,
+          "thickness_after_mm": 3.2885,
+          "material_after": "S-TIL25",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 3.45,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -9.0743,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 3.8,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Olympus 40x L6",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "aperture",
+      "front_z_mm": 45.8245,
+      "diameter_mm": 7.2,
+      "medium_after": "air",
+      "label": "Olympus 40x back aperture",
+      "is_stop": true,
+      "is_back_aperture": true
+    }
+  ]
+}

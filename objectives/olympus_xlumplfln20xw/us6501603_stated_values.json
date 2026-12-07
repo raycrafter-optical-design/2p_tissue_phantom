@@ -9,6 +9,12 @@
   "stop_position_given": false,
   "embodiments": {
     "3": {
+      "conditions": [
+        {"id": "1", "label": "D/F", "kind": "total_length_over_f", "stated": 8.914, "tolerance": 0.002},
+        {"id": "6", "label": "r_n/r_p", "kind": "radius_ratio", "surfaces": [2, 3], "stated": 0.369, "tolerance": 0.0015},
+        {"id": "7", "label": "F/F_g2a", "kind": "f_over_group_f", "surfaces": [14, 19], "stated": -0.609, "tolerance": 0.0015},
+        {"id": "8", "label": "F/F_g2c", "kind": "f_over_group_f", "surfaces": [22, 27], "stated": -0.043, "tolerance": 0.0015}
+      ],
       "table": "us6501603_table3_as_printed.csv",
       "magnification": -20.0,
       "numerical_aperture": 0.94,
@@ -34,6 +40,12 @@
       ]
     },
     "4": {
+      "conditions": [
+        {"id": "1", "label": "D/F", "kind": "total_length_over_f", "stated": 8.911, "tolerance": 0.002},
+        {"id": "6", "label": "r_n/r_p", "kind": "radius_ratio", "surfaces": [2, 3], "stated": 0.361, "tolerance": 0.0015},
+        {"id": "7", "label": "F/F_g2a", "kind": "f_over_group_f", "surfaces": [13, 18], "stated": -0.288, "tolerance": 0.0015},
+        {"id": "8", "label": "F/F_g2c", "kind": "f_over_group_f", "surfaces": [21, 26], "stated": -0.036, "tolerance": 0.0015}
+      ],
       "table": "us6501603_table4_as_printed.csv",
       "magnification": -20.0,
       "numerical_aperture": 0.94,
@@ -59,5 +71,6 @@
       ]
     }
   },
+  "conditions_list_note": "'conditions' under each embodiment is what the generic pipeline (phantom_tools/patent_objective.py) reads. The older condition_* keys are kept because the Olympus 20x tests read them; a test checks that the two agree.",
   "conditions_note": "Printed Condition values. (6) r_n/r_p: radius of the object-facing concave surface over the image-facing convex surface of the meniscus nearest the object. (7) F/F_g2a and (8) F/F_g2c: F over the focal length of the Gauss lens sets G2A and G2C. Group surface ranges are read from the patent's text and Figs. 3-4 (inclusive, patent numbering)."
 }
