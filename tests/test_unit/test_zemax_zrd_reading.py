@@ -509,3 +509,112 @@ def test_events_are_keyed_by_the_parent_not_by_what_the_children_hit_next():
     # the first child's hit object filed the event under the detector
     interfaces = interfaces_of({1: split_ray(1.0, 1.0, 0.996, 0.004)})
     assert {item["hit_object"] for item in interfaces} == {2, 5}
+
+
+def segment(number, parent, hit, intensity, z, path, flags=(), level=None, face=1):
+    return {
+        "ray": 1,
+        "number": number,
+        "parent": parent,
+        "level": number - 1 if level is None else level,
+        "hit_object": hit,
+        "hit_face": face,
+        "flags": list(flags),
+        "intensity": intensity,
+        "z": z,
+        "path_length": path,
+    }
+
+
+GLASS = {"glass_z_range_mm": (0.0, 0.1), "absorption_per_mm": 2.0e-4, "absorption_margin": 2.0}
+
+
+def coverslip_ray():
+    """Z0's fifth run, ray 752: a 0.0005 W ray splits at the tissue/coverslip face; the transmitted
+    child crosses the coverslip at about 59 degrees (0.19 mm of glass) and the children's sum falls
+    3.57e-5 of the source's power short of the parent's, which is the glass absorbing; the
+    reflected child goes back into the tissue."""
+    return [
+        segment(1, 0, 5, 0.0005, -0.05, 0.05, level=0),
+        segment(2, 1, 2, 0.0005, 0.0, 0.1, {"reflected", "transmitted"}),
+        segment(3, 2, 3, 0.00046323106682745864, 0.1, 0.19, {"reflected", "transmitted"}),
+        segment(4, 2, 1, 3.6751073715627075e-05, -0.2, 0.2, {"terminated"}),
+    ]
+
+
+def test_loss_on_a_path_through_the_coverslip_is_explained_by_the_glass_absorption():
+    interfaces = zrd_reading.summarise_interfaces(coverslip_ray(), **GLASS)
+    event = next(i for i in interfaces if i["hit_object"] == 2)
+    assert event["children_power_over_parent_power"]["min"] < 1 - 1e-5
+    assert event["max_deficit_over_source"] == pytest.approx(3.57e-5, rel=0.01)
+    assert event["events_in_glass"] == 1 and event["events_short_in_glass"] == 1
+    implied = event["implied_absorption_per_mm"]["median"]
+    assert implied == pytest.approx(2.0e-4, rel=0.1)  # the data sheet's, from the event alone
+    assert event["max_unexplained_deficit_over_source"] < 0
+    verdict = zrd_reading.mapping_verdict(
+        interfaces + [two_child_interface()], split_rays=True, min_relative_intensity=1e-6
+    )
+    assert verdict["ok"], verdict["problems"]
+    assert verdict["events_short_in_glass"] == 1
+    assert verdict["implied_absorption_per_mm_median"] == pytest.approx(2.0e-4, rel=0.1)
+
+
+def two_child_interface():
+    return {
+        "hit_object": 1,
+        "hit_face": 1,
+        "events": 1,
+        "children_per_event": {2: 1},
+        "children_power_over_parent_power": {"min": 1.0, "max": 1.0, "mean": 1.0},
+    }
+
+
+def test_the_same_loss_without_glass_on_its_path_still_fails():
+    # the same short sum, but the coverslip is not told about (a segment outside it: not glass)
+    segments = coverslip_ray()
+    segments[2]["z"] = 0.5
+    interfaces = zrd_reading.summarise_interfaces(segments, **GLASS)
+    event = next(i for i in interfaces if i["hit_object"] == 2)
+    assert event["events_in_glass"] == 0 and event["max_unexplained_deficit_over_source"] > 3e-5
+    verdict = zrd_reading.mapping_verdict(
+        interfaces + [two_child_interface()], split_rays=True, min_relative_intensity=1e-6
+    )
+    assert (
+        not verdict["ok"]
+        and "beyond what the glass's absorption explains" in verdict["problems"][0]
+    )
+
+
+def test_loss_far_above_the_glass_data_on_a_glass_path_fails():
+    segments = coverslip_ray()
+    segments[2]["intensity"] *= 0.99  # 1 % lost on 0.19 mm: not N-BK7
+    interfaces = zrd_reading.summarise_interfaces(segments, **GLASS)
+    verdict = zrd_reading.mapping_verdict(
+        interfaces + [two_child_interface()], split_rays=True, min_relative_intensity=1e-6
+    )
+    assert not verdict["ok"]
+    assert verdict["implied_absorption_per_mm_max"] > 1e-2
+
+
+def test_a_reflection_back_through_the_glass_near_the_critical_angle_is_covered():
+    # Z0's fifth run, ray 1378: the event at the water face; the reflected child crosses the glass
+    # downwards (z 0.1 to 0) with 0.21 mm of path and loses 4.3e-5 of its power
+    segments = [
+        segment(1, 0, 5, 0.0005, -0.05, 0.05, level=0),
+        segment(2, 1, 2, 0.00024767218026397394, 0.1, 0.2, {"reflected", "transmitted"}),
+        segment(3, 2, 4, 0.00012910657642501341, 0.12, 0.02, {"terminated"}),
+        segment(4, 2, 2, 0.00011856057613765054, 0.0, 0.21, {"reflected", "transmitted"}),
+    ]
+    interfaces = zrd_reading.summarise_interfaces(segments, **GLASS)
+    event = next(i for i in interfaces if i["hit_object"] == 2)
+    assert event["children_power_over_parent_power"]["min"] == pytest.approx(0.99998, abs=2e-5)
+    assert event["max_unexplained_deficit_over_source"] < 0
+
+
+def test_z1_allows_the_left_the_scene_fraction_z0_measured_in_no_fresnel():
+    from phantom_tools.zemax import z1_sample_monte_carlo as z1
+
+    assert (
+        z1.LEFT_SCENE_POWER_LIMIT > 0.0010000000474974513
+    )  # 2 of 2000 rays; a failed setting: 0.25
+    assert z1.LEFT_SCENE_POWER_LIMIT < 0.05

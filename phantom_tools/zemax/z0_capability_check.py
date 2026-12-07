@@ -812,7 +812,13 @@ def probe_scene_trial(run: Run, work: Path) -> dict[str, Any]:
             segments = read_all_segments(source.open())
         finally:
             source.close()
-        interfaces = summarise_interfaces(segments, scene.OBJECT_LABELS)
+        interfaces = summarise_interfaces(
+            segments,
+            scene.OBJECT_LABELS,
+            glass_z_range_mm=(0.0, layout.COVERSLIP_THICKNESS_MM),
+            absorption_per_mm=layout.COVERSLIP_ABSORPTION_PER_MM,
+            absorption_margin=layout.ABSORPTION_MARGIN,
+        )
         report["interfaces_without_scattering"] = interfaces
         report["hit_faces_by_object"] = {
             str(number): dict(
@@ -971,6 +977,17 @@ def summary_of(findings: dict[str, Any]) -> dict[str, Any]:
         },
         "mapping_problems": {
             mode: value("scene_trial", "value", mode, "mapping_verdict", "problems")
+            for mode in ("fresnel", "no_fresnel")
+        },
+        "mapping_absorption_in_glass": {
+            mode: {
+                key: value("scene_trial", "value", mode, "mapping_verdict", key)
+                for key in (
+                    "events_short_in_glass",
+                    "implied_absorption_per_mm_median",
+                    "implied_absorption_per_mm_max",
+                )
+            }
             for mode in ("fresnel", "no_fresnel")
         },
         "scene_trial_budget_unaccounted": {

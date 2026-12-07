@@ -93,7 +93,10 @@ INTERFACE_DEPTH_UM = 50
 PROGRESS_EVERY = 25_000
 # Limits for the checks that fail a run (fractions of the emitted power)
 LOST_RAY_POWER_LIMIT = 1e-4  # ray errors plus rays cut at the segment limit
-LEFT_SCENE_POWER_LIMIT = 1e-3  # power that leaves into air although the cube's faces absorb
+# Power that leaves into air although the cube's faces absorb. Z0's fifth run saw 0.0010 in
+# no_fresnel (2 of 2000 rays leave sideways through the coverslip and water, past the detector's
+# edge); a face setting that did not take would give about 0.25.
+LEFT_SCENE_POWER_LIMIT = 1e-2
 UNACCOUNTED_POWER_LIMIT = 1e-3  # emitted power not found at any ray's end
 FLUX_AGREEMENT = 1e-3  # the detector's own flux against the ZRD's
 
@@ -484,6 +487,9 @@ def trace_and_read(
             "intersections per ray; a bulk scatter counts as an intersection. Their later escape "
             "is missing, so the escape fraction is a lower bound by about this power fraction",
         },
+        # the face numbers in the CSV: all 0 means the ZRD format does not record them (Z0: the
+        # basic format does not; the full one does)
+        "hit_faces_seen": sorted(set(summary.columns.get("hit_face", []))),
         "trace_limits": description["system"],
         "zrd": {
             **summary.as_dict(),
@@ -753,7 +759,13 @@ def interface_probe(
                 segments = read_all_segments(source.open())
             finally:
                 source.close()
-            interfaces = summarise_interfaces(segments, scene.OBJECT_LABELS)
+            interfaces = summarise_interfaces(
+                segments,
+                scene.OBJECT_LABELS,
+                glass_z_range_mm=(0.0, layout.COVERSLIP_THICKNESS_MM),
+                absorption_per_mm=layout.COVERSLIP_ABSORPTION_PER_MM,
+                absorption_margin=layout.ABSORPTION_MARGIN,
+            )
             verdict = mapping_verdict(
                 interfaces,
                 layout.MODES[mode_name].split_rays,

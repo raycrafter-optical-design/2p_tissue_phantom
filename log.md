@@ -148,3 +148,38 @@ at the coverslip and in the cube (air sides in this trial) and returns would giv
 segments ending at the detector carry the flags reflected+transmitted, so the ABSORB detector may
 itself split rays (a reflection off the detector, which RayCrafter does not have). The interface
 probe's `by_parent_flags` for object 4 shows it in the next run; the detector is left out of the verdict.
+
+## 2026-12-07: Z0 passed (fifth run, `20261207_160727`); the fresnel deficit is N-BK7 absorption
+**Decision:** Z0 is passed. Run `20261207_160727`: `failed_probes` empty; the top face is 2 (Back Face);
+`left_the_scene` is 0.0005 (fresnel) and 0.0010 (no_fresnel, 2 of 2000 rays that leave sideways past the
+detector's edge); the budgets close (unaccounted 2.2e-5 and -5e-8); no ray reaches the 4000 cap; `no_fresnel`
+mapping is confirmed. Z1 is next, starting with `--quick`.
+**Fresnel mapping:** the deficits (up to 3.6e-5 of the source power) occur only on segments through the
+coverslip: events at the coverslip, and at the water face when the parent crossed the coverslip. The water
+and tissue model glasses show none. N-BK7 absorbs: Schott's data sheet gives internal transmittance 0.994 at
+500 nm and 0.996 at 546 nm over 25 mm, about 0.995 at 520 nm, which is 2.0e-4 per mm. A child crossing the
+0.1 mm coverslip at the largest angle before the critical one (61 degrees) has 0.21 mm of glass and loses
+4.2e-5; ray 1378's reflected child (about 0.21 mm) lost 4.3e-5 of its power, as measured. The verdict now
+expects that loss on each child's path in the glass (twice the data sheet's, as margin) plus the 1e-6
+cutoff, and reports the absorption the events imply. The sums near 0.5 are strong reflections near the
+critical angle (ray 1378: 0.000129 W to the detector, 0.000119 W reflected, of 0.000248 W), with the
+missing power tiny. OpticStudio's own catalogue data were not read (the API has
+`IMaterialsCatalog.GetInternalTransmissionData`, untried); the data sheet value is used and the implied
+value is reported beside it.
+**no_fresnel:** nothing is absorbed in the coverslip (every child has its parent's power exactly), so the
+two modes differ by about 4e-5 of the power through the coverslip. The reason is not known (OpticStudio may
+apply the glass's internal transmittance only when polarisation is on); it is negligible.
+**RayCrafter:** Stage A has no coverslip absorption; the coverslip is a Stage B element. RayCrafter does
+model glass absorption: `core/transmission.py` multiplies the central ray's loss in each glass (exp(-4 pi k L /
+wavelength), Optiland's extinction coefficient) into the collection result, so Stage B can include it. The
+size here, about 4e-5 per pass, is negligible against the comparison's tolerance.
+**Detector multiple hits:** in `fresnel` mode 1486 rays hit the detector more than once, and every child
+segment of an event at the detector is `terminated`. They are distinct split branches that each reach the
+detector, not a reflection from the detector, so the fourth run's doubt (the ABSORB detector splitting
+rays) is withdrawn.
+**Z1 readiness:** Z1's check that no more than 0.1 % of the power leaves into air would have failed
+`no_fresnel` (0.0010000000475); it is now 1 % (a face setting that fails gives about 0.25). Z1's meta.json
+records the face numbers seen (`hit_faces_seen`; the basic ZRD format gives 0 only).
+**Time:** from the fifth run, the trace takes 2.5 s per 2000 rays and reading about 40 000 segments a second;
+`fresnel` has about 550 segments a ray at l_s 97.9 um, depth 400 um and `no_fresnel` about 85, so the quick
+run (4 points of 50 000 rays) should take about 30 minutes and the full grid days.

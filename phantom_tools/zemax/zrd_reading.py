@@ -70,6 +70,7 @@ def parent_number(number: int, raw_parent: int) -> int:
 
 
 COVERSLIP_BOTTOM_Z_TOLERANCE_MM = 1e-6
+GLASS_Z_TOLERANCE_MM = 1e-5  # z of a segment end that counts as on a face of the coverslip
 
 
 @dataclass
@@ -484,6 +485,9 @@ def summarise_interfaces(
     segments: list[dict[str, Any]],
     object_names: dict[int, str] | None = None,
     examples: int = 3,
+    glass_z_range_mm: tuple[float, float] | None = None,
+    absorption_per_mm: float = 0.0,
+    absorption_margin: float = 1.0,
 ) -> list[dict[str, Any]]:
     """What happened to a ray's energy at each place it was hit, from the whole record.
 
@@ -502,6 +506,13 @@ def summarise_interfaces(
     ray below its Minimum Relative Ray Intensity, an event can legitimately lose power; so each
     event's **deficit** (parent power minus children's, as a fraction of the ray's first segment's
     power) and the parent's power on the same scale are kept, with the worst few events in full.
+
+    Glass absorbs too: with ``glass_z_range_mm`` (the coverslip's front and back z) and
+    ``absorption_per_mm``, a child whose segment lies inside the glass (its start and end z are
+    both in the range; the faces are flat) is expected to lose ``intensity * absorption * path``.
+    An event's **unexplained deficit** is its deficit less ``absorption_margin`` times that
+    expectation; and the absorption each such event implies (its deficit over ``intensity * path``)
+    is summarised, so that it can be compared with the glass's data.
 
     ``object_names`` maps an object number to a label. This relies on a segment's intensity being
     the power along it (arriving at its end, before the event there), as the detector's flux shows.
@@ -525,6 +536,16 @@ def summarise_interfaces(
             if parent_power <= 0:
                 continue
             total = sum(kid["intensity"] for kid in kids)
+            glass_loss = glass_path = 0.0
+            if glass_z_range_mm is not None:
+                low, high = (
+                    glass_z_range_mm[0] - GLASS_Z_TOLERANCE_MM,
+                    glass_z_range_mm[1] + GLASS_Z_TOLERANCE_MM,
+                )
+                for kid in kids:
+                    if low <= parent["z"] <= high and low <= kid["z"] <= high:
+                        glass_path += kid["path_length"]
+                        glass_loss += kid["intensity"] * kid["path_length"]  # W mm
             events[(parent["hit_object"], parent["hit_face"])].append(
                 {
                     "ray": ray_number,
@@ -532,6 +553,12 @@ def summarise_interfaces(
                     "children": len(kids),
                     "sum_ratio": total / parent_power,
                     "deficit": (parent_power - total) / source_power if source_power > 0 else 0.0,
+                    "deficit_w": parent_power - total,
+                    "glass_path_mm": glass_path,
+                    "glass_w_mm": glass_loss,
+                    "expected_absorption": absorption_per_mm * glass_loss / source_power
+                    if source_power > 0
+                    else 0.0,
                     "parent_over_source": parent_power / source_power if source_power > 0 else 0.0,
                     "levels_ok": all(kid["level"] == parent["level"] + 1 for kid in kids),
                     "kids": kids,
@@ -552,6 +579,12 @@ def summarise_interfaces(
                     kid["intensity"] / event["parent"]["intensity"]
                 )
         worst = sorted(found, key=lambda event: event["deficit"], reverse=True)[:examples]
+        in_glass = [event for event in found if event["glass_path_mm"] > 0]
+        implied = sorted(
+            event["deficit_w"] / event["glass_w_mm"]
+            for event in in_glass
+            if event["deficit_w"] > 0 and event["glass_w_mm"] > 0
+        )
         summary.append(
             {
                 "hit_object": hit_object,
@@ -566,6 +599,17 @@ def summarise_interfaces(
                 },
                 "events_short": len(short),
                 "max_deficit_over_source": max(event["deficit"] for event in found),
+                "max_unexplained_deficit_over_source": max(
+                    event["deficit"] - absorption_margin * event["expected_absorption"]
+                    for event in found
+                ),
+                "events_in_glass": len(in_glass),
+                "events_short_in_glass": sum(event["sum_ratio"] < 1 - 1e-5 for event in in_glass),
+                "implied_absorption_per_mm": {
+                    "events": len(implied),
+                    "median": implied[len(implied) // 2] if implied else None,
+                    "max": implied[-1] if implied else None,
+                },
                 "short_events_parent_over_source_max": max(
                     (event["parent_over_source"] for event in short), default=0.0
                 ),
@@ -601,11 +645,15 @@ def _event_example(event: dict[str, Any]) -> dict[str, Any]:
             "hit_object": segment["hit_object"],
             "flags": list(segment["flags"]),
             "intensity_w": segment["intensity"],
+            "z_mm": segment.get("z"),
+            "path_mm": segment.get("path_length"),
         }
 
     return {
         "ray": event["ray"],
         "deficit_over_source": event["deficit"],
+        "expected_absorption_over_source": event["expected_absorption"],
+        "glass_path_mm": event["glass_path_mm"],
         "parent_over_source": event["parent_over_source"],
         "source_power_w": event["source_power"],
         "parent": line(event["parent"]),
@@ -624,17 +672,23 @@ def mapping_verdict(
 
     ``fresnel`` (splitting on) must give two children at some interfaces and children whose powers
     sum to the parent's at every one, **except** that a child below the Minimum Relative Ray
-    Intensity is dropped: with ``min_relative_intensity`` given, an event may lose up to twice that
-    fraction of the ray's first segment's power (two children dropped at most) and still pass; the
-    count of such events is reported. ``no_fresnel`` (splitting off, polarisation off) must give
-    one child with the **full** parent's power at every one; a ratio near 0.996 (tissue to
-    N-BK7 at normal incidence) would mean the transmitted ray keeps the weight T and the
-    reflection is discarded, which is not RayCrafter's ``fresnel=False``.
+    Intensity is dropped, and that the coverslip's glass absorbs (N-BK7, about 2e-4 per mm: Z0's fifth
+    run). With ``min_relative_intensity`` given, an event may lose up to twice that fraction of the
+    ray's first segment's power (two children dropped at most) **beyond** the absorption
+    ``summarise_interfaces`` was asked to expect on the path through the glass, and still pass;
+    the count of such events and the absorption they imply are reported. ``no_fresnel``
+    (splitting off, polarisation off) must give one child with the **full** parent's power at
+    every one; a ratio near 0.996 (tissue to N-BK7 at normal incidence) would mean the
+    transmitted ray keeps the weight T and the reflection is discarded, which is not RayCrafter's
+    ``fresnel=False``.
     """
     problems = []
     events = 0
     short_events = 0
     level_mismatches = 0
+    in_glass_short = 0
+    implied_median: list[float] = []
+    implied_max: list[float] = []
     two_children = False
     for item in interfaces:
         if item["hit_object"] in ignore_objects:
@@ -649,14 +703,22 @@ def mapping_verdict(
                 problems.append(
                     f"{where}: children sum to up to {stats['max']:.6f} of the parent's"
                 )
-            deficit = item.get("max_deficit_over_source")
+            deficit = item.get(
+                "max_unexplained_deficit_over_source", item.get("max_deficit_over_source")
+            )
+            for key in ("events_short_in_glass",):
+                in_glass_short += item.get(key, 0)
+            implied = item.get("implied_absorption_per_mm") or {}
+            if implied.get("events"):
+                implied_median.append(implied["median"])
+                implied_max.append(implied["max"])
             if min_relative_intensity is not None and deficit is not None:
                 short_events += item.get("events_short", 0)
                 if deficit > 2 * min_relative_intensity * (1 + tolerance):
                     problems.append(
                         f"{where}: children sum to {stats['min']:.6f}..{stats['max']:.6f}, a deficit "
-                        f"of up to {deficit:.3g} of the ray's power (limit "
-                        f"{2 * min_relative_intensity:.3g})"
+                        f"of up to {deficit:.3g} of the ray's power beyond what the glass's "
+                        f"absorption explains (limit {2 * min_relative_intensity:.3g})"
                     )
             elif stats["min"] < 1 - tolerance:
                 problems.append(f"{where}: children sum to {stats['min']:.6f}..{stats['max']:.6f}")
@@ -674,6 +736,13 @@ def mapping_verdict(
         "problems": problems,
         "events_checked": events,
         "events_below_cutoff": short_events,
+        # events that lost power on a path through the coverslip, and the glass absorption they imply
+        # (per mm; compare with the data sheet's 2.0e-4 for N-BK7 at 520 nm)
+        "events_short_in_glass": in_glass_short,
+        "implied_absorption_per_mm_median": (
+            sorted(implied_median)[len(implied_median) // 2] if implied_median else None
+        ),
+        "implied_absorption_per_mm_max": max(implied_max) if implied_max else None,
         # children not one level below their parent: reported, not a failure (what a level means
         # for the second child of a split is not confirmed); wrong parent numbers would show in the sums
         "level_mismatches": level_mismatches,
