@@ -68,6 +68,7 @@ from phantom_tools.zemax.scatter_trace import (  # noqa: E402
     find_top_face,
     trace_scene,
 )
+from phantom_tools.zemax.snell_index import snell_overrides  # noqa: E402
 from phantom_tools.zemax.zemax_session import (  # noqa: E402
     LOG,
     Run,
@@ -145,8 +146,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--max-segments",
         type=int,
         default=100_000,
-        help="NSC maximum segments and intersections per ray (OpticStudio's default may cut "
-        "scattered rays short; Z0 reads it)",
+        help="the NSC maximum segments and intersections per ray to ask for. OpticStudio caps "
+        "the intersections at 4000 whatever is asked (Z0); the cap is read back and recorded",
     )
     parser.add_argument("--zrd-format", choices=ZRD_FORMATS, default="CompressedFullData")
     parser.add_argument(
@@ -282,6 +283,7 @@ def settings_of(options: argparse.Namespace, point: layout.GridPoint, rays: int)
         "hg_parameter_base": options.hg_parameter_base,
         "tissue_top_face": options.tissue_top_face,
         "accept_unverified": options.accept_unverified,
+        "index_overrides": getattr(options, "index_overrides", {}),
         "tissue_index": layout.TISSUE_INDEX,
         "anisotropy_g": layout.ANISOTROPY_G,
         "wavelength_um": layout.WAVELENGTH_UM,
@@ -366,14 +368,21 @@ def check_run(
         )
     if meta["escape_fraction"] > 1 + 1e-6:
         run.fatal(f"the escape fraction is {meta['escape_fraction']:.4f}, above 1")
-    if summary.rays_with_errors or summary.rays_truncated:
-        lost = meta["energy_budget"]["fractions_of_emitted"]
-        lost_power = lost.get("ray_error", 0.0) + lost.get("truncated_at_segment_limit", 0.0)
-        message = (
-            f"{summary.rays_with_errors} rays had errors and {summary.rays_truncated} reached "
-            f"the segment limit; their power is {lost_power:.2e} of the emitted"
+    fractions = meta["energy_budget"]["fractions_of_emitted"]
+    if summary.rays_with_errors:
+        error_power = fractions.get("ray_error", 0.0)
+        message = f"{summary.rays_with_errors} rays had errors; their power is {error_power:.2e} of the emitted"
+        (run.fatal if error_power > LOST_RAY_POWER_LIMIT else run.warn)(message)
+    if summary.rays_truncated:
+        # Not fatal: OpticStudio caps the intersections per ray (4000, a bulk scatter counts as
+        # one), so deep points at a short l_s lose their longest paths whatever the settings. It is
+        # recorded in meta.json["truncation"] so that the comparison can allow for it.
+        run.warn(
+            f"{summary.rays_truncated} of {summary.rays_read} rays "
+            f"({meta['truncation']['fraction_of_rays']:.2%}) reached the cap of "
+            f"{meta['truncation']['cap']} intersections per ray; their power is "
+            f"{meta['truncation']['power_fraction_of_emitted']:.2%} of the emitted"
         )
-        (run.fatal if lost_power > LOST_RAY_POWER_LIMIT else run.warn)(message)
     if not filtered and abs(meta["energy_budget"]["unaccounted"]) > UNACCOUNTED_POWER_LIMIT:
         run.fatal(
             f"the energy budget does not close: {meta['energy_budget']['unaccounted']:+.4f} of the "
@@ -414,7 +423,7 @@ def trace_and_read(
     try:
         summary = read_zrd(
             source.open,
-            ReadSetup(scene.DETECTOR, scene.COVERSLIP, options.max_segments),
+            ReadSetup(scene.DETECTOR, scene.COVERSLIP, description["system"]["trace_cap"]),
             reader=options.zrd_reader,
             scatter_detail=options.scatter_detail,
             progress_every=PROGRESS_EVERY,
@@ -458,6 +467,17 @@ def trace_and_read(
         "escape_fraction": summary.detected_power_w / power,
         "csv_rows": rows,
         "energy_budget": summary.budget(power),
+        "truncation": {
+            "cap": description["system"]["trace_cap"],
+            "rays": summary.rays_truncated,
+            "fraction_of_rays": summary.rays_truncated / max(summary.rays_read, 1),
+            "power_fraction_of_emitted": summary.fate_power_w.get("truncated_at_segment_limit", 0.0)
+            / power,
+            "reading": "rays with a path (the chain of parent segments to one end) that reached OpticStudio's cap on "
+            "intersections per ray; a bulk scatter counts as an intersection. Their later escape "
+            "is missing, so the escape fraction is a lower bound by about this power fraction",
+        },
+        "trace_limits": description["system"],
         "zrd": {
             **summary.as_dict(),
             "trace": {k: v for k, v in trace.items() if k != "zrd_path"},
@@ -633,6 +653,44 @@ def project_full_grid(measurements: list[dict[str, Any]]) -> dict[str, Any] | No
     }
 
 
+def run_index_check(zos: Any, oss: Any, options: argparse.Namespace) -> dict[str, Any] | None:
+    """Whether ``NCE.GetIndex`` works here; if not, the indices by Snell's law instead.
+
+    Builds a slab of N-BK7 and traces one ray. If ``GetIndex`` reads the slab's index, nothing more
+    is needed ({} is returned). If it does not, Snell's law gives the coverslip's index (it must be
+    RayCrafter's) and the ``nd`` of the model glass for the tissue and the water at 520 nm, which
+    go to every run as ``index_overrides``. Returns None if that fails.
+    """
+    from phantom_tools.zemax.snell_index import measure  # noqa: PLC0415
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
+        work = Path(temporary)
+        run = Run(zos, oss, work, {"accept_unverified": options.accept_unverified})
+
+        def check() -> dict[str, Any]:
+            found = measure(
+                zos,
+                run,
+                work,
+                lambda row: setattr(row, "Material", layout.COVERSLIP_GLASS),
+                layout.COVERSLIP_GLASS,
+            )
+            if found["index_by_get_index"] is not None:
+                LOG.info(
+                    "   GetIndex works (N-BK7 %.6f; Snell %.6f)",
+                    found["index_by_get_index"],
+                    found["index"],
+                )
+                return {}
+            LOG.info(
+                "   GetIndex cannot be used (%s); indices by Snell's law",
+                found["get_index_errors"][:1],
+            )
+            return snell_overrides(zos, run, work, [layout.TISSUE_INDEX, options.water_index])
+
+        return run.attempt("index check", check)
+
+
 def interface_probe(
     zos: Any, oss: Any, options: argparse.Namespace, mode_name: str, run_set: str, root: Path
 ) -> dict[str, Any] | None:
@@ -656,6 +714,7 @@ def interface_probe(
         work = Path(temporary)
         run = Run(zos, oss, work, {"interface_probe": mode_name, "rays": INTERFACE_RAYS})
         run.settings["accept_unverified"] = options.accept_unverified
+        run.settings["index_overrides"] = getattr(options, "index_overrides", {})
         LOG.info("== interface probe, %s", mode_name)
 
         def probe() -> dict[str, Any]:
@@ -712,6 +771,7 @@ def main(argv: list[str] | None = None) -> int:
     """Run the command line; return the exit status (1 if any step failed)."""
     options = build_parser().parse_args(argv)
     options.mapping_verdicts = {}
+    options.index_overrides = {}
     start_logging()
     if options.list:
         list_plan(options)
@@ -743,13 +803,24 @@ def main(argv: list[str] | None = None) -> int:
     session: dict[str, Any] = {"options": plain_deep(vars(options))}
     try:
         LOG.info("%s; set '%s', %d runs", software_versions(zos), run_set, len(todo))
+        if todo:
+            LOG.info("== checking how the indices can be read back")
+            overrides = run_index_check(zos, oss, options)
+            if overrides is None:
+                LOG.error("FAILED: the index check; nothing else was run")
+                return 1
+            options.index_overrides = overrides
+            session["index_overrides"] = overrides
         if options.tissue_top_face is None and todo:
             LOG.info("== finding the tissue's top face")
             run = Run(
                 zos,
                 oss,
                 Path(tempfile.gettempdir()),
-                {"accept_unverified": options.accept_unverified},
+                {
+                    "accept_unverified": options.accept_unverified,
+                    "index_overrides": options.index_overrides,
+                },
             )
             with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
                 found = run.attempt(

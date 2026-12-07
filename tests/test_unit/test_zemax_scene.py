@@ -371,3 +371,138 @@ def test_build_scene_stops_if_the_coverslip_index_is_not_raycrafters(geometry, m
 def test_build_scene_leaves_the_faces_alone_for_an_air_cube(geometry):
     build(geometry, absorb_tissue_faces=False)
     assert geometry.faces_called_with == []
+
+
+class Wavelengths:
+    def __init__(self, count):
+        self.count, self.removed = count, 0
+        self.first = SimpleNamespace(Wavelength=0.55)
+
+    NumberOfWavelengths = property(lambda self: self.count)
+
+    def RemoveWavelength(self, position):
+        self.count -= 1
+        return True
+
+    def GetWavelength(self, position):
+        return self.first
+
+
+class NonSeq:
+    """OpticStudio's limits: the intersections cap at 4000 (as Z0 found), the rest take their value."""
+
+    def __init__(self):
+        self.values = dict(
+            MaximumIntersectionsPerRay=100,
+            MaximumSegmentsPerRay=500,
+            MinimumRelativeRayIntensity=1e-3,
+            MinimumAbsoluteRayIntensity=0.0,
+            SimpleRaySplitting=False,
+        )
+        self.reject = None
+
+    def __getattr__(self, name):
+        if name in ("values", "reject"):
+            raise AttributeError(name)
+        return self.values[name]
+
+    def __setattr__(self, name, value):
+        if name in ("values", "reject"):
+            object.__setattr__(self, name, value)
+        elif name == self.reject:
+            pass
+        elif name == "MaximumIntersectionsPerRay":
+            self.values[name] = min(value, 4000)
+        else:
+            self.values[name] = value
+
+
+def fake_system(wavelengths=3):
+    data = NonSeq()
+    oss = SimpleNamespace(
+        SystemData=SimpleNamespace(
+            Wavelengths=Wavelengths(wavelengths),
+            NonSequentialData=data,
+            Units=SimpleNamespace(LensUnits="Millimeters"),
+        )
+    )
+    return oss, data
+
+
+def test_the_intersection_cap_is_accepted_and_recorded_and_one_wavelength_is_left():
+    oss, _ = fake_system()
+    run = Run(None, oss, None, {})
+    found = scene.set_system(None, run, 100_000, 0.52)
+    assert found["MaximumIntersectionsPerRay"]["now"] == 4000
+    assert found["MaximumIntersectionsPerRay"]["capped_by_opticstudio"]
+    assert found["MaximumSegmentsPerRay"]["now"] == 100_000
+    assert found["trace_cap"] == 4000
+    assert found["wavelengths_before"] == 3 and oss.SystemData.Wavelengths.count == 1
+    assert found["MinimumRelativeRayIntensity"]["now"] == scene.MINIMUM_RELATIVE_INTENSITY
+
+
+def test_another_limit_that_does_not_take_still_stops_the_scene():
+    oss, data = fake_system()
+    data.reject = "MinimumRelativeRayIntensity"
+    with pytest.raises(RuntimeError, match="MinimumRelativeRayIntensity"):
+        scene.set_system(None, Run(None, oss, None, {}), 100_000, 0.52)
+
+
+def test_get_index_is_called_with_the_systems_wavelength_count():
+    calls = []
+
+    def get_index(number, count, *array):
+        calls.append((number, count, len(array)))
+        if count != 3:  # OpticStudio: "numberOfWavelengths does not match indexAtWavelength"
+            raise ValueError("numberOfWavelengths does not match indexAtWavelength")
+        return (count, [1.52016, 1.5, 1.5])
+
+    oss = SimpleNamespace(
+        SystemData=SimpleNamespace(Wavelengths=SimpleNamespace(NumberOfWavelengths=3)),
+        NCE=SimpleNamespace(GetIndex=get_index),
+    )
+    errors = []
+    assert scene.read_index(oss, 1, errors) == 1.52016
+    assert calls[0][:2] == (1, 3)
+    # a failure is reported, not hidden
+    broken = SimpleNamespace(
+        NCE=SimpleNamespace(GetIndex=lambda *a: (_ for _ in ()).throw(ValueError("x")))
+    )
+    errors = []
+    assert scene.read_index(broken, 1, errors) is None and errors
+
+
+def test_an_index_measured_by_snells_law_stands_in_when_get_index_fails():
+    run = Run(None, SimpleNamespace(), None, {"index_overrides": {"coverslip": {"index": 1.52016}}})
+    scene.check_index(run, "coverslip", None, 1.52016, 1e-4)  # no error, no warning
+    assert not run.warnings
+    with pytest.raises(RuntimeError, match="Snell"):
+        scene.check_index(
+            Run(
+                None, SimpleNamespace(), None, {"index_overrides": {"coverslip": {"index": 1.5168}}}
+            ),
+            "coverslip",
+            None,
+            1.52016,
+            1e-4,
+        )
+
+
+def test_a_cap_below_the_minimum_stops_z1_but_not_z0():
+    oss, data = fake_system()
+    data.values["MaximumIntersectionsPerRay"] = 100
+    data.reject = "MaximumIntersectionsPerRay"  # the setting does not take: reads back the default
+    with pytest.raises(RuntimeError, match="below 1000"):
+        scene.set_system(None, Run(None, oss, None, {}), 100_000, 0.52)
+    z0 = Run(None, oss, None, {"min_trace_cap": 0})
+    assert scene.set_system(None, z0, 100_000, 0.52)["trace_cap"] == 100
+
+
+def test_the_coverslip_index_source_is_not_called_snell_unless_it_was_measured():
+    bare = Run(None, SimpleNamespace(), None, {})
+    assert scene._index_source(bare, 1.52) == "GetIndex"
+    assert scene._index_source(bare, None) == "unverified"
+    measured = Run(
+        None, SimpleNamespace(), None, {"index_overrides": {"coverslip": {"index": 1.52}}}
+    )
+    assert scene._index_source(measured, None) == "snell"

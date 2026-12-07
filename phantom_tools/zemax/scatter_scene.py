@@ -147,18 +147,68 @@ def place(row: Any, x: float, y: float, z: float, inside_of: int = 0, comment: s
         raise RuntimeError(f"object {row.ObjectNumber} did not take its position or InsideOf")
 
 
-def read_index(oss: Any, object_number: int) -> float | None:
+def wavelength_count(oss: Any) -> int:
+    """The number of wavelengths in the system (1 if it cannot be read)."""
+    try:
+        return int(oss.SystemData.Wavelengths.NumberOfWavelengths)
+    except Exception:  # noqa: BLE001
+        return 1
+
+
+def read_index(oss: Any, object_number: int, errors: list[str] | None = None) -> float | None:
     """The object's index at the first system wavelength, or None if it cannot be read.
 
-    ASSUMPTION: ``NCE.GetIndex(object, 1)`` returns ``(count, [index])`` under pythonnet.
+    ``NCE.GetIndex(object, n, indexAtWavelength)`` wants ``n`` equal to the system's number of
+    wavelengths and an array of that length (Z0 found that ``GetIndex(object, 1)`` fails with
+    "numberOfWavelengths does not match indexAtWavelength" when the system has three wavelengths,
+    which a new system does). So ``n`` is the system's count, and the call is tried with a .NET
+    ``Double`` array and without one (how pythonnet passes an out array is not known); the first
+    that returns a positive number wins. What each attempt raised is appended to ``errors``.
     """
-    try:
-        reply = oss.NCE.GetIndex(object_number, 1)
-        values = reply[1] if isinstance(reply, tuple | list) else reply
-        return float(values[0])
-    except Exception as error:  # noqa: BLE001
-        LOG.debug("GetIndex(%s): %s", object_number, error)
-        return None
+    counts = list(dict.fromkeys([wavelength_count(oss), 1]))
+    for count in counts:
+        for with_array in (True, False):
+            try:
+                if with_array:
+                    from System import Array, Double  # noqa: PLC0415  (pythonnet; absent in tests)
+
+                    values = Array.CreateInstance(Double, count)
+                    reply = oss.NCE.GetIndex(object_number, count, values)
+                else:
+                    values, reply = None, oss.NCE.GetIndex(object_number, count)
+                found = _first_index(reply, values)
+                if found is not None:
+                    return found
+                if errors is not None:
+                    errors.append(f"n={count} array={with_array}: no positive index in {reply!r}")
+            except Exception as error:  # noqa: BLE001
+                LOG.debug("GetIndex(%s, %s): %s", object_number, count, error)
+                if errors is not None:
+                    errors.append(f"n={count} array={with_array}: {type(error).__name__}: {error}")
+    return None
+
+
+def _first_index(reply: Any, passed: Any) -> float | None:
+    """The first positive finite number in a ``GetIndex`` reply, or in the array that was passed."""
+    candidates = [reply[1]] if isinstance(reply, tuple | list) and len(reply) > 1 else [reply]
+    candidates.append(passed)
+    for candidate in candidates:
+        try:
+            value = float(candidate[0])
+        except Exception:  # noqa: BLE001
+            continue
+        if value > 0 and value == value:
+            return value
+    return None
+
+
+def apply_model_glass(zos: Any, row: Any, nd: float, abbe: float, dpgf: float) -> None:
+    """Give ``row`` a model glass (a Material Model solve on its Material cell)."""
+    cell = row.MaterialCell
+    solve = cell.CreateSolveType(zos.ZOSAPI.Editors.SolveType.MaterialModel)
+    model = solve._S_MaterialModel  # noqa: SLF001  (the ZOS-API's name for the solve's data)
+    model.IndexNd, model.AbbeVd, model.dPgF = nd, abbe, dpgf
+    cell.SetSolveData(solve)
 
 
 def set_model_glass(
@@ -182,15 +232,21 @@ def set_model_glass(
     """
     nd = index
     found: float | None = None
+    source = "GetIndex"
     for _ in range(8):
-        cell = row.MaterialCell
-        solve = cell.CreateSolveType(zos.ZOSAPI.Editors.SolveType.MaterialModel)
-        model = solve._S_MaterialModel  # noqa: SLF001  (the ZOS-API's name for the solve's data)
-        model.IndexNd, model.AbbeVd, model.dPgF = nd, abbe, dpgf
-        cell.SetSolveData(solve)
+        apply_model_glass(zos, row, nd, abbe, dpgf)
         run.oss.update_status()
         found = read_index(run.oss, row.ObjectNumber)
         if found is None:
+            override = run.settings.get("index_overrides", {}).get(f"model:{index}")
+            if override:
+                # GetIndex does not work here; the glass was calibrated by Snell's law instead
+                # (``snell_index.calibrate_model_glass``): its nd gives this index at 520 nm.
+                nd = override["nd"]
+                apply_model_glass(zos, row, nd, abbe, dpgf)
+                found = override["index"]
+                source = "snell"
+                break
             message = (
                 f"object {row.ObjectNumber}: the index at the system wavelength could not be "
                 f"read (NCE.GetIndex); model glass nd = {nd}, so n(520 nm) is NOT verified"
@@ -204,7 +260,13 @@ def set_model_glass(
         nd += index - found
     else:
         raise RuntimeError(f"object {row.ObjectNumber}: model glass index {found}, wanted {index}")
-    return {"nd": nd, "abbe": abbe, "dpgf": dpgf, "index_at_system_wavelength": found}
+    return {
+        "nd": nd,
+        "abbe": abbe,
+        "dpgf": dpgf,
+        "index_at_system_wavelength": found,
+        "index_from": source if found is not None else "unverified",
+    }
 
 
 def hg_parameter_roles(names: list[str]) -> dict[int, str]:
@@ -365,22 +427,35 @@ def clear_to_rows(oss: Any, count: int) -> None:
         nce.DeleteRowAt(nce.NumberOfObjects)
 
 
+# NSC limits that OpticStudio caps (Z0: MaximumIntersectionsPerRay reads back 4000 whatever is asked)
+CAPPED_LIMITS = ("MaximumIntersectionsPerRay", "MaximumSegmentsPerRay")
+# Z1 stops if a cap reads back below this (OpticStudio's defaults are 100 and 500; Z0 measured 4000)
+MIN_TRACE_CAP = 1000
+
+
 def set_system(zos: Any, run: Run, max_segments: int, wavelength_um: float) -> dict[str, Any]:
-    """Wavelength, units and the NSC limits that could silently cut rays short or change splitting.
+    """One wavelength, units and the NSC limits that could silently cut rays short or change splitting.
 
-    OpticStudio's defaults (read and recorded under ``before``; Z0 reads them too) may stop a ray
-    after a small number of segments or intersections and drop rays below a minimum power. Each
-    value is set and read back; one that does not take stops the scene.
+    OpticStudio's defaults (Z0 found 100 intersections and 500 segments per ray, minimum relative
+    ray intensity 1e-3) would cut scattered rays short and drop weak ones. Each value is set and
+    read back. The two per-ray limits are **capped by OpticStudio** (Z0: asking 100 000 intersections
+    reads back 4000), so a smaller value than asked is accepted for them and recorded as
+    ``trace_cap`` (the smaller of the two limits as read back); any other value that does not take
+    stops the scene. Rays that reach the cap are counted by the reader.
 
-    ``SimpleRaySplitting`` is pinned to False and recorded: it is OpticStudio's cheaper way of
-    splitting (assumed to be an either/or choice per ray rather than a full split), and whether it
-    changes what ``fresnel`` means is for the interface probe to show.
+    The system gets exactly one wavelength (a new system has three, which ``NCE.GetIndex`` needs
+    to match). ``SimpleRaySplitting`` is pinned to False and recorded: it is OpticStudio's cheaper
+    way of splitting (assumed to be an either/or choice per ray rather than a full split), and whether
+    it changes what ``fresnel`` means is for the interface probe to show.
     """
     oss = run.oss
-    oss.SystemData.Wavelengths.GetWavelength(1).Wavelength = wavelength_um
+    wavelengths = oss.SystemData.Wavelengths
+    found: dict[str, Any] = {"wavelengths_before": int(wavelengths.NumberOfWavelengths)}
+    while wavelengths.NumberOfWavelengths > 1:
+        wavelengths.RemoveWavelength(wavelengths.NumberOfWavelengths)
+    wavelengths.GetWavelength(1).Wavelength = wavelength_um
     data = oss.SystemData.NonSequentialData
-    wavelength = oss.SystemData.Wavelengths.GetWavelength(1).Wavelength
-    found: dict[str, Any] = {"wavelength_um": float(wavelength)}
+    found["wavelength_um"] = float(wavelengths.GetWavelength(1).Wavelength)
     found["lens_units"] = str(oss.SystemData.Units.LensUnits)
     for name, value in (
         ("MaximumIntersectionsPerRay", max_segments),
@@ -393,8 +468,17 @@ def set_system(zos: Any, run: Run, max_segments: int, wavelength_um: float) -> d
         setattr(data, name, value)
         now = getattr(data, name)
         found[name] = {"before": plain(before), "now": plain(now), "asked": value}
-        if now != value:
+        if name in CAPPED_LIMITS and now < value:
+            found[name]["capped_by_opticstudio"] = True
+        elif now != value:
             raise RuntimeError(f"NonSequentialData.{name}: asked {value}, reads back {now}")
+    found["trace_cap"] = min(found[name]["now"] for name in CAPPED_LIMITS)
+    minimum = run.settings.get("min_trace_cap", MIN_TRACE_CAP)
+    if found["trace_cap"] < minimum:
+        raise RuntimeError(
+            f"the per-ray cap reads back {found['trace_cap']}, below {minimum} (Z0 measured 4000): "
+            f"a limit did not take, and the escape fractions would be far too low ({found})"
+        )
     return found
 
 
@@ -521,7 +605,10 @@ def build_scene(
     description["coverslip"] = {
         "parameters": cover_parameters,
         "material": str(cover.Material),
-        "index_at_system_wavelength": cover_index,
+        "index_at_system_wavelength": cover_index
+        if cover_index is not None
+        else run.settings.get("index_overrides", {}).get("coverslip", {}).get("index"),
+        "index_from": _index_source(run, cover_index),
         "index_expected": layout.COVERSLIP_INDEX,
     }
     check_index(
@@ -582,6 +669,15 @@ def build_scene(
     return description
 
 
+def _index_source(run: Run, read_back: float | None) -> str:
+    """Where the coverslip's index came from: GetIndex, Snell's law (if it was measured) or nowhere."""
+    if read_back is not None:
+        return "GetIndex"
+    if run.settings.get("index_overrides", {}).get("coverslip", {}).get("index") is not None:
+        return "snell"
+    return "unverified"
+
+
 def check_index(
     run: Run, label: str, found: float | None, expected: float, tolerance: float
 ) -> None:
@@ -590,6 +686,13 @@ def check_index(
     An index that cannot be read stops it too, unless ``--accept-unverified`` was given.
     """
     if found is None:
+        found = run.settings.get("index_overrides", {}).get(label, {}).get("index")
+        if found is not None:  # measured by Snell's law (``snell_index``), GetIndex being unusable
+            if abs(found - expected) > tolerance:
+                raise RuntimeError(
+                    f"the {label}'s index is {found} (Snell), RayCrafter's is {expected}"
+                )
+            return
         message = f"the {label}'s index at the system wavelength cannot be read (NCE.GetIndex)"
         if not run.settings.get("accept_unverified"):
             raise RuntimeError(message + " (--accept-unverified goes on)")

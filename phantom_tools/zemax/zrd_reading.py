@@ -72,7 +72,11 @@ class ReadSetup:
         Object number of the coverslip. Its segments that enter through the bottom face (z = 0, N > 0,
         not a reflection) are kept as well (None to keep only the detector's).
     max_segments : int or None
-        The NSC limit on segments per ray; a ray whose record reaches it is counted as truncated.
+        The NSC cap on intersections and segments per launched ray (the smaller of the two, as read
+        back: OpticStudio caps the intersections at 4000, and a bulk-scatter event counts as one).
+        A leaf (a path that ended) whose chain of parent segments is that long is truncated, and a ray
+        with such a leaf is counted as truncated. The chain, not the whole split tree, is compared:
+        the cap is per path, and with ray splitting the tree of a ray is far longer than any path.
     """
 
     detector_object: int
@@ -97,6 +101,8 @@ class ZrdSummary:
     rays_with_multiple_detector_hits: int = 0
     detector_hits_downward: int = 0  # N <= 0: arrivals from above, i.e. light that came back down
     rays_truncated: int = 0
+    ray_segment_counts: list[int] = field(default_factory=list)  # segments of each ray's tree
+    ray_path_depths: list[int] = field(default_factory=list)  # longest parent chain of each ray
     rays_with_errors: int = 0
     # Power of each ray's terminal segments (those no other segment names as its parent), by fate,
     # in watts. Splitting conserves power, so these sum to the emitted power less what fell below
@@ -115,6 +121,17 @@ class ZrdSummary:
             "if the segment intensities do not mean what is assumed",
         }
 
+    def segment_percentiles(self, values: list[int] | None = None) -> dict[str, int] | None:
+        """Segments per ray (or ``values``) at the 50th, 90th, 99th percentile and the maximum.
+
+        None if there are no rays.
+        """
+        counts = sorted(self.ray_segment_counts if values is None else values)
+        if not counts:
+            return None
+        pick = lambda q: counts[min(len(counts) - 1, int(q * len(counts)))]  # noqa: E731
+        return {"p50": pick(0.5), "p90": pick(0.9), "p99": pick(0.99), "max": counts[-1]}
+
     def as_dict(self) -> dict[str, Any]:
         """The counts (not the columns), for ``meta.json``."""
         return {
@@ -132,6 +149,11 @@ class ZrdSummary:
             "detected_power_w": self.detected_power_w,
             "max_segments_in_ray": self.max_segments_in_ray,
             "rays_truncated": self.rays_truncated,
+            "truncated_fraction_of_rays": (
+                self.rays_truncated / self.rays_read if self.rays_read else None
+            ),
+            "segments_per_ray_percentiles": self.segment_percentiles(),
+            "longest_path_percentiles": self.segment_percentiles(self.ray_path_depths),
             "rays_with_errors": self.rays_with_errors,
             "fate_power_w": dict(sorted(self.fate_power_w.items())),
             "last_segment_hit_object_counts": {
@@ -204,15 +226,19 @@ def read_zrd(
 
 
 def _fate(segment: dict[str, Any], setup: ReadSetup, truncated: bool) -> str:
-    """What became of a ray's terminal segment."""
-    if segment["error"]:
-        return "ray_error"
+    """What became of a ray's terminal segment.
+
+    A leaf of a ray whose tree reached the NSC cap, and that neither reached the detector nor left
+    the scene, is counted as truncated whether or not OpticStudio flagged it as an error.
+    """
     if segment["hit_object"] == setup.detector_object:
         return "detector"
-    if segment["hit_object"] == 0:
+    if segment["hit_object"] == 0 and not segment["error"]:
         return "left_the_scene"
     if truncated:
         return "truncated_at_segment_limit"
+    if segment["error"]:
+        return "ray_error"
     return f"ended_at_object_{segment['hit_object']}"
 
 
@@ -238,8 +264,7 @@ def _read_with(
     for ray_number, count, segment_iterator in stream(results):
         summary.rays_read += 1
         summary.max_segments_in_ray = max(summary.max_segments_in_ray, count)
-        truncated = setup.max_segments is not None and count >= setup.max_segments
-        summary.rays_truncated += truncated
+        summary.ray_segment_counts.append(count)
         records: list[dict[str, Any]] = []
         kept: list[dict[str, Any]] = []
         for number, segment in enumerate(segment_iterator, start=1):
@@ -257,9 +282,17 @@ def _read_with(
         parents = {segment["parent"] for segment in records}
         ray_has_error = any(segment["error"] for segment in records)
         summary.rays_with_errors += ray_has_error
+        depth: dict[int, int] = {}  # segments on the path from the source to each segment
+        ray_truncated = False
         for number, segment in enumerate(records, start=1):
+            depth[number] = depth.get(segment["parent"], 0) + 1  # a parent precedes its children
             if number not in parents:  # a terminal segment
-                summary.fate_power_w[_fate(segment, setup, truncated)] += segment["intensity"]
+                truncated = setup.max_segments is not None and depth[number] >= setup.max_segments
+                fate = _fate(segment, setup, truncated)
+                ray_truncated |= fate == "truncated_at_segment_limit"
+                summary.fate_power_w[fate] += segment["intensity"]
+        summary.rays_truncated += ray_truncated
+        summary.ray_path_depths.append(max(depth.values(), default=0))
         chain = {number: (s["parent"], s["bulk"]) for number, s in enumerate(records, start=1)}
         detector_rows = 0
         for row in kept:
@@ -544,3 +577,34 @@ def mapping_verdict(
     if not events:
         problems.append("no interface events were found")
     return {"ok": not problems, "problems": problems, "events_checked": events}
+
+
+def first_ray_points(open_results: Callable[[], Any], reader: str = "auto") -> list[dict[str, Any]]:
+    """Position (mm), hit object and face of every segment of the first ray, whichever reader works.
+
+    Used by ``snell_index``: only the positions are used, so it does not matter whether a segment's
+    position is the start or the end of the segment (the points of the path are the same set).
+    """
+    order = READERS if reader == "auto" else (reader,)
+    last_error: Exception | None = None
+    for name in order:
+        try:
+            stream = _properties_segments if name == "properties" else _tuple_segments
+            for _ray, _count, segments in stream(open_results()):
+                points = []
+                for number, segment in enumerate(segments, start=1):
+                    row = segment["read"](number)
+                    points.append(
+                        {
+                            "x": row["x_mm"],
+                            "y": row["y_mm"],
+                            "z": row["z_mm"],
+                            "hit_object": segment["hit_object"],
+                            "hit_face": segment["hit_face"],
+                        }
+                    )
+                return points
+            return []
+        except Exception as error:  # noqa: BLE001
+            last_error = error
+    raise RuntimeError(f"no ZRD reader worked: {last_error}") from last_error

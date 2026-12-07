@@ -19,6 +19,7 @@ def fake_zemax(monkeypatch, tmp_path):
         return {
             "detector": {"z_mm": 0.12, "material": "ABSORB"},
             "coverslip": {"index_at_system_wavelength": 1.52016},
+            "system": {"trace_cap": 4000},
             "kwargs": kwargs,
         }
 
@@ -229,3 +230,49 @@ def test_the_full_grid_projection_scales_from_the_runs_made():
     assert projection["runs"] == 42
     assert projection["zrd_largest_gb"] == pytest.approx(2 * 500 * 1_000_000 / 1e9)
     assert z1.project_full_grid([]) is None
+
+
+def test_rays_that_reach_the_intersection_cap_are_recorded_not_fatal(fake_zemax, monkeypatch):
+    original = z1.read_zrd
+
+    def truncated(open_results, setup, **kwargs):
+        assert setup.max_segments == 4000  # the cap as read back, not the value asked for
+        summary = original(open_results, setup, **kwargs)
+        summary.rays_truncated = 50
+        summary.fate_power_w["left_the_scene"] -= 0.05
+        summary.fate_power_w["truncated_at_segment_limit"] = 0.05
+        return summary
+
+    monkeypatch.setattr(z1, "read_zrd", truncated)
+    point = layout.GridPoint("fresnel", 48.95, 1000)
+    assert z1.run_point(
+        fake_zemax.zos, fake_zemax.oss, options(), point, "quick", RAYS, "T1", fake_zemax.root
+    )
+    folder = layout.run_folder(point, "quick", fake_zemax.root)
+    meta = json.loads((folder / "meta.json").read_text())
+    assert meta["truncation"]["cap"] == 4000
+    assert meta["truncation"]["fraction_of_rays"] == pytest.approx(0.05)
+    assert meta["truncation"]["power_fraction_of_emitted"] == pytest.approx(0.05)
+    run_json = json.loads((folder / "run.json").read_text())
+    assert any("reached the cap" in warning for warning in run_json["warnings"])
+
+
+def test_the_index_check_falls_back_to_snells_law_when_get_index_fails(fake_zemax, monkeypatch):
+    calls = []
+
+    def measure(zos, run, work, set_material, label):
+        return {"index": 1.52016, "index_by_get_index": None, "get_index_errors": ["no"]}
+
+    def overrides(zos, run, work, targets):
+        calls.append(targets)
+        return {"coverslip": {"index": 1.52016}}
+
+    monkeypatch.setattr("phantom_tools.zemax.snell_index.measure", measure)
+    monkeypatch.setattr(z1, "snell_overrides", overrides)
+    found = z1.run_index_check(fake_zemax.zos, fake_zemax.oss, options())
+    assert found == {"coverslip": {"index": 1.52016}}
+    assert calls == [[layout.TISSUE_INDEX, layout.DEFAULT_WATER_INDEX]]
+
+    measured = {"index": 1.52016, "index_by_get_index": 1.52016, "get_index_errors": []}
+    monkeypatch.setattr("phantom_tools.zemax.snell_index.measure", lambda *a, **k: measured)
+    assert z1.run_index_check(fake_zemax.zos, fake_zemax.oss, options()) == {}
