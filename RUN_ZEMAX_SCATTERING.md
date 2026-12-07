@@ -40,14 +40,18 @@ the tissue cube's top face, and for each mode whether OpticStudio's energy at th
 the mode is assumed to mean).
 **Send back that printout and wait for Dropbox**. What a clean Z0 shows, in the summary:
 
-- `mode_mapping_confirmed` is `True` for both modes. For `fresnel` the children of every interface
-  hit sum to the parent's power (1.000000) and some hits have two children (the reflected one about
-  0.0042 at tissue/N-BK7 and N-BK7/water near normal incidence). For `no_fresnel` every hit has one
+- `mode_mapping_confirmed` is `True` for both modes (`mapping_problems` is empty). A segment's hit
+  object and flags describe where it ends, so an event is a segment and the children that start
+  there. For `fresnel` the children of every interface hit sum to the parent's power (1.000000) and
+  some hits have two children (the reflected one about 0.0042 at tissue/N-BK7 and N-BK7/water near
+  normal incidence). OpticStudio drops a child below its Minimum Relative Ray Intensity (1e-6 of the
+  ray's power), so an event may lose up to that much; the verdict allows a deficit of twice that and
+  `events_below_cutoff` counts them. A bigger deficit fails, with the worst events listed in
+  `interfaces_without_scattering` (`worst_events`). For `no_fresnel` every hit has one
   child with the **full** power (1.000000); 0.996 would mean OpticStudio keeps the weight T and
   discards the reflection, which is not RayCrafter's `fresnel=False`.
 - `detector_hits_downward` is 0 for both modes (the absorbing detector sees no light coming back
   down), and `rays_with_multiple_detector_hits` is 0 for `no_fresnel`.
-- `tissue_top_face` is one face number (see "The scene").
 - `model_glass_index_read_back` is 1.335 (the tissue model glass, set by the script; water is a separate
   1.33588), and `get_index_works` is `True`. If it is `False`, the indices come from Snell's law
   instead: `n_bk7_by_snell` is 1.52016 (within 0.00005) and `model_glass_by_snell` gives each glass
@@ -62,8 +66,10 @@ the mode is assumed to mean).
   (1000 um) at the shortest l_s (48.95 um), per mode; `truncation_estimate` is a rough random-walk
   figure (about 9 %; the measured fraction was far lower, so the estimate is too high) to compare with.
   A fraction above a few percent would mean Z1's deep points lose their longest paths; see "The scene".
-- `tissue_top_face` is one number (probably 2, the rear face of the cube), and `tissue_faces_error` is
-  None. The energy budget in `scene_trial` closes: `unaccounted` is within 0.001 of zero for both modes,
+- `tissue_top_face` is 2 (the Back Face) and `tissue_faces_error` is None; `scene_trial_left_the_scene`
+  is below 0.001 for both modes (the sides and bottom absorb), and `hit_faces_by_object` shows
+  face numbers other than 0 (the basic ZRD format does not record them; Z0 and the interface
+  probe read the full format). The energy budget in `scene_trial` closes: `unaccounted` is within 0.001 of zero for both modes,
   and `ended_at_object_*` is not a second copy of `detector` and `left_the_scene`.
 
 Everything is also in
@@ -151,12 +157,17 @@ split tree, so the `fresnel` figure counts only paths that really reached it. Th
 before and after are recorded in each run's `meta.json`.
 
 The cube's **sides and bottom are absorbing**: RayCrafter loses a photon that leaves by them, and in
-air they would reflect it back in (Fresnel, and total internal reflection beyond 48.5 degrees). Which
-of its faces touches the coverslip is not known beforehand. OpticStudio gives a Rectangular Volume
-three faces for these settings (Z0), probably 0 the four sides, 1 the front and 2 the rear. Z1 makes
-each face absorbing in turn, with scattering off, and takes the face whose absorption removes the
-detector's flux (`--tissue-top-face N` skips this). If making a face absorbing changes nothing, the
-test says so and stops. A run also fails if more than 0.1 % of the power leaves into air.
+air they would reflect it back in (Fresnel, and total internal reflection beyond 48.5 degrees). OpticStudio
+gives a Rectangular Volume three faces for these settings (Z0 saw them): 0 Side Faces, 1 Front Face
+(at the object's z: the bottom, -10 mm), 2 Back Face (the top, z = 0, touching the coverslip). The
+top stays open; it is found by its name. It cannot be tested by absorbing it: it is coincident with
+the coverslip's front face, where the later object in the editor (the coverslip) is expected to
+govern, and Z0's fourth run saw no change in the flux from absorbing it. Z1 checks instead, with
+scattering off, that the cube in air loses light to air (`left_the_scene`) and that with every face
+but the top absorbing it loses almost none (`--tissue-top-face N` skips this). Absorbing the sides
+alone, or the bottom alone, gave the same detector flux (0.4945 W): the 0.0215 W above the upward
+0.4945 W is light that reflects off both and returns up, so either removes it. A run also fails if
+more than 0.1 % of the power leaves into air.
 
 Zemax-side differences, for Rob to decide on (not copied): in `fresnel` mode OpticStudio also traces the
 reflection at the coverslip/water face and repeated reflections inside the coverslip (about 0.4 % each),

@@ -122,3 +122,29 @@ over 0.1 % of the power leaves into air although the faces should absorb.
 2000 (power 4.6e-4), the fresnel count made with the wrong parent index, which halved path lengths, so
 it is to be repeated. The cap is not a concern for no_fresnel; fresnel to be re-checked.
 **Why:** these were in Z0's third run, `20261207_145720`.
+
+## 2026-12-07: Z0 fourth run: the top face is named, not tested; fresnel sums short at the cutoff
+**Decision:** the tissue's top is the face named Back Face (face 2 of 3: 0 Side Faces, 1 Front Face =
+bottom at z = -10 mm, 2 Back Face = top at z = 0). It is checked by the power budget, not found by
+absorbing it. Absorbing face 2 changed nothing (0.516 W) because it is coincident with the
+coverslip's front face; where two objects share a face OpticStudio's nesting rule is said to let the
+later object (the coverslip) govern (the Zemax support article covers overlaps, none found says it for
+exactly coincident faces). Absorbing face 0 alone or face 1 alone both gave 0.4945 W (baseline
+0.516): the 43 of 2000 rays above the upward 0.4945 W reflect off both the sides and the bottom (total
+internal reflection) before returning up, so removing either removes them. The upward half of the
+light is 989 rays of 2000. With sides and bottom absorbing the budget should show `left_the_scene`
+about 0 and the power ending at object 1 or the detector.
+**Mapping:** the fresnel verdict was grouped wrongly. A segment's hit object and flags describe where
+it ends, so events were filed under the first child's next hit. They are now keyed by the parent's
+own end event. Sums down to 0.5 at every interface while the whole budget closes (unaccounted 2e-5)
+fit children being dropped below the Minimum Relative Ray Intensity (1e-6 of the ray's power) when a
+deeply split ray's parent is at about 1e-6 of the source; the verdict now allows that and shows the
+worst events and their size over the source power. Not yet confirmed by a run.
+**HitFace:** every hit_face was 0 because the trial read the basic ZRD format; the Snell probe,
+which reads the full format, got faces 1 and 2. The trial's interface trace now reads the full format.
+**Why:** Z0's fourth run, `20261207_154519`.
+**Open:** detector multiple hits in fresnel (1652 of 1737 rays) are not explained. Light that reflects
+at the coverslip and in the cube (air sides in this trial) and returns would give some, but 2719 child
+segments ending at the detector carry the flags reflected+transmitted, so the ABSORB detector may
+itself split rays (a reflection off the detector, which RayCrafter does not have). The interface
+probe's `by_parent_flags` for object 4 shows it in the next run; the detector is left out of the verdict.
