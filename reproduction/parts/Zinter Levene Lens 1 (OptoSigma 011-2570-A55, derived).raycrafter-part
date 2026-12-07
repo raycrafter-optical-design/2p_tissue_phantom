@@ -1,0 +1,43 @@
+{
+  "format": "raycrafter-part",
+  "format_version": 12,
+  "written_by": "reproduction/zinter_levene_design.py",
+  "name": "Zinter Levene Lens 1 (OptoSigma 011-2570-A55, derived)",
+  "lenses": [
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "OptoSigma",
+        "part_number": "011-2570-A55 (derived)",
+        "mount_type": null,
+        "clear_diameter_mm": 40
+      },
+      "front_z_mm": 0.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 7.13,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 20.0,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -41.34,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 20.0,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ]
+}

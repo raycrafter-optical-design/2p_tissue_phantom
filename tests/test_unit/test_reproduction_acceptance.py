@@ -1,0 +1,161 @@
+"""Tests for the WP5 acceptance evaluator, on synthetic results (#29)."""
+
+import copy
+
+import numpy as np
+import pytest
+
+from phantom_tools.paper import load_digitised, theta_f_deg
+from reproduction import acceptance
+
+
+def _midpoints(points, x_scale=1.0):
+    """A curve through the middle of each digitised point (x and y ranges at their centre)."""
+    xs, ys = [], []
+    for point in points:
+        x = point["x"] if "x" in point else (point["x_low"] + point["x_high"]) / 2
+        y = point["y"] if "y" in point else (point["y_low"] + point["y_high"]) / 2
+        xs.append(x * x_scale)
+        ys.append(y)
+    order = np.argsort(xs, kind="stable")
+    return np.asarray(xs)[order], np.asarray(ys)[order]
+
+
+def _on_grid(points, depths, x_scale=1.0):
+    xs, ys = _midpoints(points, x_scale)
+    return list(np.interp(depths, xs, ys) / 100.0)
+
+
+def _place(emitted, oba=None):
+    values = emitted if oba is None else oba
+    return {
+        "fraction_of_emitted": emitted,
+        "se_of_emitted": [0.001] * len(emitted),
+        "fraction_of_oba": values,
+        "se_of_oba": [0.001] * len(values),
+    }
+
+
+def synthetic_results():
+    """Results that follow the digitised values (midpoints of ranges) wherever they are given."""
+    digitised = load_digitised()
+    figures = digitised["figures"]
+    depths = list(np.arange(0.0, 1201.0, 25.0))
+    runs = []
+    for length, nominal in ((48.95, 50), (73.43, 75), (97.9, 100)):
+        places = {}
+        for entry in figures:
+            if entry["figure"] == "5a" and entry["l_s_um"] == nominal:
+                places[entry["place"]] = _place(_on_grid(entry["points"], depths, length))
+        if nominal == 100:
+            for entry in figures:
+                if entry["figure"] == "6b":
+                    places[entry["place"]] = _place(_on_grid(entry["points"], depths))
+        runs.append(
+            {"design": acceptance.PRIMARY_DESIGN, "paper_curve": "Optimised", "l_s_um": length,
+             "depths_um": depths, "places": places, "objective_transmission_mgf2": 0.5}
+        )  # fmt: skip
+    for number, entry in enumerate(e for e in figures if e["figure"] == "6c"):
+        oba = _on_grid(entry["points"], depths)
+        if number == 0:
+            runs[2]["places"]["Detector"]["fraction_of_oba"] = oba
+            continue
+        runs.append(
+            {"design": f"{number} {entry['configuration']}", "paper_curve": entry["configuration"],
+             "l_s_um": 97.9, "depths_um": depths, "places": {"Detector": _place(oba, oba)}}
+        )  # fmt: skip
+    diameters = [17.1, 23.0, 38.0, 55.0]
+    theta = [theta_f_deg(d) for d in diameters]
+    fig_5b = []
+    for entry in (e for e in figures if e["figure"] == "5b"):
+        xs, ys = _midpoints(entry["points"])
+        lengths = entry["l_s_um"] if isinstance(entry["l_s_um"], list) else [entry["l_s_um"]]
+        for nominal in lengths:
+            fig_5b.append(
+                {"l_s_um": {50: 48.95, 75: 73.43, 100: 97.9}[nominal], "depth_um": entry["z_um"],
+                 "diameters_mm": diameters, "theta_f_deg": theta,
+                 "fraction_of_oba": list(np.interp(theta, xs, ys) / 100.0),
+                 "se_of_oba": [0.001] * 4}
+            )  # fmt: skip
+    return {"runs": runs, "fig_5b": fig_5b}
+
+
+def test_point_exact_and_ranges():
+    depths = np.array([0.0, 100.0, 200.0])
+    values = np.array([10.0, 20.0, 30.0])
+    errors = np.zeros(3)
+    assert acceptance.compare_point(depths, values, errors, {"x": 100, "y": 18})[
+        "difference_points"
+    ] == pytest.approx(2.0)
+    # interpolated between grid depths
+    assert acceptance.compare_point(depths, values, errors, {"x": 50, "y": 15})[
+        "difference_points"
+    ] == pytest.approx(0.0)
+    # inside a y range is no difference
+    assert (
+        acceptance.compare_point(depths, values, errors, {"x": 100, "y_low": 19, "y_high": 21})[
+            "difference_points"
+        ]
+        == 0.0
+    )
+    # an x range takes the worst model value over it
+    result = acceptance.compare_point(depths, values, errors, {"x_low": 0, "x_high": 200, "y": 20})
+    assert abs(result["difference_points"]) == pytest.approx(10.0)
+    # x in units of l_s
+    assert acceptance.compare_point(depths, values, errors, {"x": 2, "y": 30}, x_scale=100.0)[
+        "difference_points"
+    ] == pytest.approx(0.0)
+
+
+def test_point_beyond_the_grid_fails_the_curve():
+    depths, values = np.array([0.0, 100.0]), np.array([10.0, 10.0])
+    result = acceptance.compare_curve(depths, values, np.zeros(2), [{"x": 500, "y": 10}], 3.0)
+    assert not result["passed"] and result["uncovered"] == 1
+
+
+def test_ordering_ties_and_swaps():
+    paper = {"A": 67, "B": 67, "C": 58, "D": 12}
+    assert acceptance.ordering({"A": 60, "B": 70, "C": 50, "D": 10}, paper) == []  # A/B tied
+    assert acceptance.ordering({"A": 60, "B": 70, "C": 65, "D": 10}, paper) == ["A / C"]
+
+
+def test_synthetic_results_that_follow_the_paper():
+    """Every check passes except the fall: the digitised Optimised curve itself falls 13 %."""
+    rows = acceptance.acceptance_rows(synthetic_results(), load_digitised())
+    failed = [row["check"] for row in rows if not row["passed"]]
+    assert failed == ["Optimised falls by < 10 % (relative) over 0-1000 um"]
+    assert rows[0]["check"] == failed[0]  # failures first
+    for row in rows:
+        if row["worst_difference_points"] is not None:
+            assert abs(row["worst_difference_points"]) <= 1.0  # midpoints are within the ranges
+
+
+def test_a_shifted_curve_fails_and_comes_first():
+    results = synthetic_results()
+    run = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)
+    shifted = copy.deepcopy(run["places"]["OBA"])
+    shifted["fraction_of_emitted"] = [value + 0.04 for value in shifted["fraction_of_emitted"]]
+    run["places"]["OBA"] = shifted
+    rows = acceptance.acceptance_rows(results, load_digitised())
+    failing = [row["check"] for row in rows if not row["passed"]]
+    assert "Fig. 6b OBA" in failing and "Fig. 5a OBA, l_s 100 um" in failing
+    assert all(not row["passed"] for row in rows[: len(failing)])
+    oba = next(row for row in rows if row["check"] == "Fig. 6b OBA")
+    assert oba["worst_difference_points"] == pytest.approx(4.0)
+
+
+def test_rise_fails_the_fall_check():
+    results = synthetic_results()
+    run = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)
+    run["places"]["Detector"]["fraction_of_oba"] = list(
+        np.linspace(0.6, 0.7, len(run["depths_um"]))
+    )
+    row = acceptance.optimised_fall_row(results, load_digitised())
+    assert not row["passed"]
+
+
+def test_extra_rows_scale_the_oba():
+    rows = acceptance.extra_rows(synthetic_results(), load_digitised())
+    oba = next(row for row in rows if row["check"] == "Fig. 6b OBA x T (MgF2)")
+    assert oba["extra"] and not oba["passed"]
+    assert oba["worst_difference_points"] == pytest.approx(-7.5)  # 0.5 x 15 % at 200 um
