@@ -183,3 +183,50 @@ records the face numbers seen (`hit_faces_seen`; the basic ZRD format gives 0 on
 **Time:** from the fifth run, the trace takes 2.5 s per 2000 rays and reading about 40 000 segments a second;
 `fresnel` has about 550 segments a ray at l_s 97.9 um, depth 400 um and `no_fresnel` about 85, so the quick
 run (4 points of 50 000 rays) should take about 30 minutes and the full grid days.
+
+## 2026-12-07: Z1 comparison tolerances and planes (decided, Rob via the coordinator)
+**Decision:** `compare_sample.py` passes a grid point when each fraction of the emitted
+power (escape, inside the NA 0.95 cone, through the O4.4 mm OFA disc) satisfies
+`|RayCrafter - Zemax| <= max(4 x combined SE, 0.5 points of emitted)` and each distribution (radius
+at the tissue top, polar angle in the water) has a Kolmogorov-Smirnov distance
+`D <= max(D_4sigma, 0.02)`. Overall PASS needs every expected point present and passing; a failed
+point gives FAIL, an unreadable or crashed one ERROR, a missing one INCOMPLETE (worst wins; exit
+status 1, 2, 3). Rob accepted these as proposed ("do those things. Just log them", 2026-12-07,
+relayed by the coordinator after the review of PR #52).
+**Why:** the plan's Z1 criterion is `max(4 x combined SE, 0.5 points)` and `max |dCDF| <= 0.02`; this
+keeps both numbers. `D_4sigma = c sqrt(1/n1 + 1/n2)` with `c = sqrt(-ln(p/2)/2) = 2.28` for the
+two-sided tail `p` of 4 Gaussian sigma and Kish effective sample sizes (Zemax's split rays carry
+fractional weights; the segments of one ray are not independent, which only makes n_eff look larger,
+and in real `fresnel` data the extra segments carry about 0.4 % of the power). On the planned grid the
+floors set every tolerance (the escape fraction is at least about 0.6, so D_4sigma is about 0.013 on
+the quick grid and 0.004 on the full one), so noise fails nothing and a real difference must exceed
+them: the review found a 5 % radius scale detected at depth 0 but not 400, a 1 degree angle shift
+borderline and 2 degrees detected, and a change of g or of l_s (10 %) caught by the escape fraction.
+Zemax's SE is the spread of the per-ray power; RayCrafter's is the larger of the binomial error of all
+replicates pooled and the replicate spread (8 replicates by default, so the spread alone is poorly
+known). There are 5 statistical comparisons a point plus 3 data checks; 50 honest synthetic
+comparisons at 50 000 photons (25 seeds, 2 grid points; worst fraction 2.8 sigma, worst KS 0.48 of its
+tolerance) gave no false failure.
+The two floors stop a real but small model difference (Zemax's extra 0.4 % Fresnel reflections, the
+0.03 to 0.13 % of rays at the 10 mm edge) from failing a comparison made precise by many rays.
+**Planes:** the Zemax detector is in the water 0.02 mm above the coverslip and a segment's direction
+is the one it travelled before the hit (Z0's ray dump: a bulk-scattered segment keeps the direction it
+arrived with, the next one has the new direction), so rows at the detector have the direction in
+the water. Angles are compared there; RayCrafter's tissue directions are refracted by Snell's law.
+Radius is compared at the tissue top: Zemax's detector rows are carried back through the water and
+the coverslip (this does not depend on the coverslip rows, whose intensity is that of the segment
+before the interface splits it). **The OFA disc** (O4.4 mm: the Olympus front surface's clear
+diameter, `apertures_embodiment4.csv`; the surface is flat, so the vertex plane is exact) follows the
+focus decision above: the objective is in focus on the emitter, so the water gap between the coverslip
+and the front vertex is `water_gap_in_focus_mm` (1.9694 mm, read from `reproduction/results/`, not
+typed) at depth 0 less `depth x n_water / n_tissue` (1.57 mm at 400 um, 0.97 mm at 1000 um), as
+`reproduction/` does. The labelled variant "patent WD behind coverslip" (2.05 mm at depth 0, the same
+shift) is also reported and is not in the verdict. A first version used a fixed 2.05 mm and said it
+was as `reproduction/` places the objective, which was wrong (review of PR #52, B1); it matters for
+what the number is called and for reading it against Fig. 5a, not for the verdict.
+**Memory:** the CSV is read in chunks and folded into per-ray power sums and fixed-bin histograms (0.5 um
+radius, 0.01 degree angle bins); KS is taken at the bin edges, short of the exact D by at most the
+largest bin's share (reported as `resolution`). A synthetic point of 4.27 M rows (3.67 M detector rows,
+500 000 rays, 8 RayCrafter replicates of 500 000 photons) took 26 s and a peak of 1.0 GB.
+**Not tested here:** this stack has no total internal reflection (tissue 1.335, water 1.33588, N-BK7
+1.52016), so Z1 does not exercise RayCrafter's TIR branch; that is for Z2 and Z3.
