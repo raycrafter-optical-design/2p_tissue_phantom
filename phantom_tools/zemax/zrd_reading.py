@@ -57,6 +57,7 @@ STATUS_NAMES = {
     "RayError": "ray_error",
 }
 READERS = ("block", "properties", "tuple")  # "auto" tries them in this order
+SEGMENT_READERS = ("properties", "tuple")  # those that yield segment by segment
 
 
 def parent_number(number: int, raw_parent: int) -> int:
@@ -217,8 +218,8 @@ def read_zrd(
         sure that the earlier reader is closed first (``scatter_trace.ZrdSource.open`` does).
     setup : ReadSetup or int
         What to keep (an int is just the detector's object number).
-    reader : {"auto", "properties", "tuple"}
-        ``auto`` tries ``properties`` and falls back to ``tuple`` if that raises.
+    reader : {"auto", "block", "properties", "tuple"}
+        ``auto`` tries them in the order of ``READERS`` and falls back to the next if one raises.
     scatter_detail : bool
         Also count the bulk-scatter events on each kept segment's ancestry.
     progress_every : int
@@ -809,7 +810,9 @@ def first_ray_points(
     position is the start or the end of the segment (the points of the path are the same set).
     The name of the reader that worked is appended to ``used`` (if given).
     """
-    order = READERS if reader == "auto" else (reader,)
+    if reader != "auto" and reader not in SEGMENT_READERS:
+        raise ValueError(f"reader must be 'auto' or one of {SEGMENT_READERS}, not {reader!r}")
+    order = SEGMENT_READERS if reader == "auto" else (reader,)
     last_error: Exception | None = None
     for name in order:
         try:

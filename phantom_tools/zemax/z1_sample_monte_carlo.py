@@ -415,7 +415,16 @@ def compare_readers(
     seconds: float,
     scatter_detail: bool,
 ) -> dict[str, Any]:
-    """Read the ZRD again with the properties reader; a disagreement fails the run."""
+    """Read the ZRD again with the properties reader; a disagreement fails the run.
+
+    If the first reading was already the properties reader (the block reader fell back), there is
+    nothing to compare and the run is failed instead of reading the ZRD a second time.
+    """
+    if summary.reader == "properties":
+        run.fatal(
+            "--compare-readers: the ZRD was read with the properties reader (no block reader)"
+        )
+        return {"reader": summary.reader, "agree": None, "differences": ["block reader not used"]}
     source = ZrdSource(run.oss, trace["zrd_path"])
     started = time.monotonic()
     try:

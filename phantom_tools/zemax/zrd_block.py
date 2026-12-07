@@ -24,9 +24,11 @@ updates a ``zrd_reading.ZrdSummary`` exactly as the ``properties`` reader does, 
 ``python_blocks`` is the same loop in Python, over the same properties: the tests compare it and
 the summary with the ``properties`` reader, and the C# is a line-for-line copy of it.
 
-Differences from the ``properties`` reader, only for malformed records: a segment whose parent comes
-*after* it in the ray has depth 1 and no inherited bulk scatters (the properties reader's depth
-does the same; its bulk-scatter walk would follow the later parent).
+Differences from the ``properties`` reader, only for malformed records and only in the
+``bulk_scatters`` column (``scatter_detail``): a segment whose parent is itself or comes *after* it
+inherits no bulk scatters here, while the properties reader's walk would follow the later parent,
+or count a self-parent's flag once per step until its loop guard stops it. Depth, the terminal
+segments, the fates and every other column are the same.
 """
 
 from __future__ import annotations
@@ -91,6 +93,12 @@ INT_FIELDS = PER_RAY + PER_SEGMENT_INT + PER_CANDIDATE_INT
 FLOAT_FIELDS = PER_SEGMENT_FLOAT + PER_CANDIDATE_FLOAT
 
 
+def _check_block_size(block_segments: int) -> None:
+    """A block must be allowed at least one segment, or no ray is ever read."""
+    if block_segments < 1:
+        raise ValueError(f"block_segments must be at least 1, not {block_segments}")
+
+
 # --- the loop, in Python (the reference) ------------------------------------------------------
 
 
@@ -101,6 +109,7 @@ def python_blocks(
     block_segments: int = BLOCK_SEGMENTS,
 ) -> Iterator[Block]:
     """Blocks of whole rays from an ``IZRDReaderResults``, read through its properties."""
+    _check_block_size(block_segments)
     cov = NO_COVERSLIP if coverslip is None else coverslip
     finished = False
     while not finished:
@@ -318,6 +327,7 @@ def dotnet_blocks(
     block_segments: int = BLOCK_SEGMENTS,
 ) -> Iterator[Block]:
     """As ``python_blocks``, with the loop in the compiled C#."""
+    _check_block_size(block_segments)
     block_reader = compile_block_reader()
     reader = block_reader(results, detector, NO_COVERSLIP if coverslip is None else coverslip)
     while True:

@@ -195,3 +195,31 @@ def test_compare_summaries_finds_agreement_and_differences():
     assert not found["agree"]
     assert "column x_mm differs" in found["differences"]
     assert any(d.startswith("detected_power_w") for d in found["differences"])
+
+
+def test_malformed_parents_agree_except_for_the_bulk_scatter_column():
+    rays = random_rays(40, seed=11)
+    for segments in rays.values():
+        for k, segment in enumerate(segments, start=1):
+            if k > 1 and k % 3 == 0:
+                segment["parent"] = k  # itself
+            elif k > 1 and k % 5 == 0:
+                segment["parent"] = k + 2  # after it (or past the end)
+    setup = zrd_reading.ReadSetup(DETECTOR, COVERSLIP, max_segments=4)
+    assert_same(by_blocks(rays, setup, False, 9), by_properties(rays, setup, False))
+
+
+def test_a_block_must_hold_a_segment():
+    with pytest.raises(ValueError, match="at least 1"):
+        next(zrd_block.python_blocks(Results({}), DETECTOR, None, 0))
+
+
+def test_first_ray_points_never_tries_the_block_reader():
+    from test_zemax_zrd_reading import TupleResults
+
+    used = []
+    points = zrd_reading.first_ray_points(TupleResults, used=used)
+    assert used == ["properties"] or used == ["tuple"]
+    assert points
+    with pytest.raises(ValueError):
+        zrd_reading.first_ray_points(TupleResults, reader="block")
