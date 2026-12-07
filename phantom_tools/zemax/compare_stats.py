@@ -8,11 +8,17 @@ run (the reference) and RayCrafter's replicate runs:
   with ``compare_fraction``. The test is ``|difference| <= max(sigma * combined SE, floor)``.
   The floor is an absolute size below which a difference is not worth reporting however small the
   error bars get (a model difference such as a second Fresnel reflection is real but small).
-- **A distribution** (radius at the tissue top, polar angle). The two weighted empirical CDFs are
-  compared with the Kolmogorov-Smirnov distance D (the largest ``|CDF difference|``). The test is
+- **A distribution** (radius at the tissue top, polar angle). The two weighted CDFs are compared
+  with the Kolmogorov-Smirnov distance D (the largest ``|CDF difference|``). The values are binned
+  on fixed edges as they are read, so a point of millions of rays needs no more memory than its
+  histograms; D is then the largest difference at the bin edges, a lower bound on the exact D that
+  is short by at most the largest bin's share (``resolution``, reported). The test is
   ``D <= max(D_sigma, floor)`` where ``D_sigma`` is the KS critical value for the same two-sided
   tail probability as ``sigma`` Gaussian standard deviations, using the Kish effective sample size
   ``(sum w)**2 / sum w**2`` for weighted samples (Zemax's split rays carry fractional weights).
+  Kish treats the segments of one ray as independent; they are correlated, which only makes the
+  effective size look larger. In real ``fresnel`` data the extra segments carry about 0.4 % of the
+  power, so it is close to the number of rays, and the floor governs anyway.
 
 The tolerances are *proposed* (log.md), and every comparison states the one it used.
 """
@@ -43,40 +49,29 @@ def ks_critical_scale(sigma: float = SIGMA) -> float:
     return math.sqrt(-0.5 * math.log(tail / 2.0))
 
 
-def effective_sample_size(weights: np.ndarray) -> float:
+def histogram(values: np.ndarray, weights: np.ndarray, edges: np.ndarray) -> np.ndarray:
+    """The weight in each bin of ``edges``; values outside the range go to the end bins."""
+    clipped = np.clip(np.asarray(values, float), edges[0], np.nextafter(edges[-1], edges[0]))
+    return np.histogram(clipped, bins=edges, weights=weights)[0]
+
+
+def histogram_cdf(counts: np.ndarray) -> np.ndarray:
+    """The CDF at each bin's upper edge (1 at the last), from the weight in each bin."""
+    total = counts.sum()
+    if not total > 0:
+        raise ValueError("a histogram needs a positive total weight")
+    return np.cumsum(counts) / total
+
+
+def histogram_quantile(counts: np.ndarray, edges: np.ndarray, quantile: float) -> float:
+    """The upper edge of the first bin whose CDF reaches ``quantile`` (0 to 1)."""
+    index = min(int(np.searchsorted(histogram_cdf(counts), quantile, side="left")), counts.size - 1)
+    return float(edges[index + 1])
+
+
+def effective_sample_size(sum_weights: float, sum_squared_weights: float) -> float:
     """Kish's effective number of samples, ``(sum w)**2 / sum w**2`` (0 for no samples)."""
-    weights = np.asarray(weights, dtype=float)
-    squares = float(np.sum(weights**2))
-    return float(np.sum(weights) ** 2 / squares) if squares > 0 else 0.0
-
-
-def weighted_cdf_difference(
-    values_a: np.ndarray, weights_a: np.ndarray, values_b: np.ndarray, weights_b: np.ndarray
-) -> tuple[np.ndarray, np.ndarray]:
-    """The CDF of sample b minus that of sample a, at every value of either sample.
-
-    Each CDF is normalised to 1 at the top, so the comparison is of shape (the amount is compared
-    by the fractions). Both samples must be non-empty with a positive total weight.
-
-    Returns
-    -------
-    grid, difference : ndarray
-        The sorted values and ``CDF_b - CDF_a`` there (right-continuous, as an ECDF is).
-    """
-    values_a, values_b = np.asarray(values_a, float), np.asarray(values_b, float)
-    weights_a, weights_b = np.asarray(weights_a, float), np.asarray(weights_b, float)
-    if values_a.size == 0 or values_b.size == 0:
-        raise ValueError("both samples need at least one value")
-    if not (weights_a.sum() > 0 and weights_b.sum() > 0):
-        raise ValueError("both samples need a positive total weight")
-
-    def cdf_at(grid: np.ndarray, values: np.ndarray, weights: np.ndarray) -> np.ndarray:
-        order = np.argsort(values, kind="stable")
-        cumulative = np.concatenate(([0.0], np.cumsum(weights[order]))) / weights.sum()
-        return cumulative[np.searchsorted(values[order], grid, side="right")]
-
-    grid = np.unique(np.concatenate((values_a, values_b)))
-    return grid, cdf_at(grid, values_b, weights_b) - cdf_at(grid, values_a, weights_a)
+    return sum_weights**2 / sum_squared_weights if sum_squared_weights > 0 else 0.0
 
 
 @dataclass(frozen=True)
@@ -174,8 +169,9 @@ def compare_fraction(
 class DistributionComparison:
     """Two distributions compared by the largest CDF difference."""
 
-    max_abs_cdf_difference: float  # D
-    at_value: float  # where D occurs
+    max_abs_cdf_difference: float  # D, at the bin edges
+    at_value: float  # the edge where D occurs
+    resolution: float  # the largest bin's share of either sample: D may be this much larger
     zemax_effective_samples: float
     raycrafter_effective_samples: float
     critical_distance: float  # D_sigma
@@ -189,44 +185,44 @@ class DistributionComparison:
         return asdict(self)
 
 
+def cdf_difference(zemax_counts: np.ndarray, raycrafter_counts: np.ndarray) -> np.ndarray:
+    """RayCrafter's CDF minus Zemax's at every upper bin edge (each CDF is 1 at the top)."""
+    return histogram_cdf(raycrafter_counts) - histogram_cdf(zemax_counts)
+
+
 def compare_distribution(
-    zemax_values: np.ndarray,
-    zemax_weights: np.ndarray,
-    raycrafter_values: np.ndarray,
-    raycrafter_weights: np.ndarray,
+    zemax_counts: np.ndarray,
+    zemax_effective_samples: float,
+    raycrafter_counts: np.ndarray,
+    raycrafter_effective_samples: float,
+    edges: np.ndarray,
     *,
     sigma: float = SIGMA,
     floor: float = CDF_FLOOR,
 ) -> DistributionComparison:
-    """Compare two weighted samples by the KS distance (see the module docstring)."""
-    grid, difference = weighted_cdf_difference(
-        zemax_values, zemax_weights, raycrafter_values, raycrafter_weights
-    )
+    """Compare two binned weighted samples by the KS distance (see the module docstring)."""
+    difference = cdf_difference(zemax_counts, raycrafter_counts)
     peak = int(np.argmax(np.abs(difference)))
-    effective_zemax = effective_sample_size(zemax_weights)
-    effective_raycrafter = effective_sample_size(raycrafter_weights)
     critical = ks_critical_scale(sigma) * math.sqrt(
-        1.0 / effective_zemax + 1.0 / effective_raycrafter
+        1.0 / zemax_effective_samples + 1.0 / raycrafter_effective_samples
     )
     tolerance = max(critical, floor)
     distance = float(abs(difference[peak]))
+    resolution = float(
+        max(
+            zemax_counts.max() / zemax_counts.sum(),
+            raycrafter_counts.max() / raycrafter_counts.sum(),
+        )
+    )
     return DistributionComparison(
         max_abs_cdf_difference=distance,
-        at_value=float(grid[peak]),
-        zemax_effective_samples=effective_zemax,
-        raycrafter_effective_samples=effective_raycrafter,
+        at_value=float(edges[peak + 1]),
+        resolution=resolution,
+        zemax_effective_samples=zemax_effective_samples,
+        raycrafter_effective_samples=raycrafter_effective_samples,
         critical_distance=critical,
         tolerance=tolerance,
         tolerance_set_by="sigma" if critical > floor else "floor",
-        ratio_to_tolerance=distance / tolerance,
+        ratio_to_tolerance=distance / max(tolerance, 1e-12),
         verdict=PASS if distance <= tolerance else FAIL,
     )
-
-
-def weighted_quantile(values: np.ndarray, weights: np.ndarray, quantile: float) -> float:
-    """The smallest value whose weighted CDF reaches ``quantile`` (0 to 1)."""
-    values, weights = np.asarray(values, float), np.asarray(weights, float)
-    order = np.argsort(values, kind="stable")
-    cumulative = np.cumsum(weights[order]) / weights.sum()
-    index = min(int(np.searchsorted(cumulative, quantile, side="left")), values.size - 1)
-    return float(values[order][index])

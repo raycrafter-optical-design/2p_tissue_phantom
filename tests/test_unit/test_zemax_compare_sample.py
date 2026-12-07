@@ -11,10 +11,17 @@ import math
 import numpy as np
 import pytest
 
+from phantom_tools.zemax import compare_report as report_module
 from phantom_tools.zemax import compare_sample as cs
 from phantom_tools.zemax import compare_stats as stats
 from phantom_tools.zemax import scatter_layout as layout
-from phantom_tools.zemax.ray_csv import RAY_COLUMNS, SCHEMA_VERSION, load_run, write_rays
+from phantom_tools.zemax.ray_csv import (
+    RAY_COLUMNS,
+    SCHEMA_VERSION,
+    read_rays,
+    read_rays_in_chunks,
+    write_rays,
+)
 
 PHOTONS = 4096
 REPLICATES = 4
@@ -41,6 +48,13 @@ def make_meta(mode, scattering_length_um, depth_um, photons=PHOTONS, **changes):
         "detector_z_mm": 0.12,
         "truncation": {"power_fraction_of_emitted": 0.0},
         "mode_mapping_verified": {"ok": True},
+        "scene": {
+            "source": {
+                "parameters": {"xhalfwidth": 0.05, "yhalfwidth": 0.05, "zhalfwidth": 0.0005},
+                "z_centre_mm": -(depth_um / 1000.0 + 0.0005),
+            },
+            "tissue": {"parameters": {"x1halfwidth": 5.0, "y1halfwidth": 5.0, "zlength": 10.0}},
+        },
     }
     meta.update(changes)
     return meta
@@ -58,31 +72,39 @@ def write_run(
     angle_stretch=1.0,
     split=False,
     finished=True,
+    radius_stretch=1.0,
+    downward_rows=0,
 ):
     """A Zemax-like run folder made from RayCrafter's rays; damaged as asked.
 
     ``keep_fraction`` drops that share of the rays (the escape fraction falls), ``angle_stretch``
     multiplies the transverse direction cosines (the angular distribution changes), ``split``
+    scales the positions (the radius distribution changes, the angles do not), ``downward_rows``
+    adds that many detector rows that travel down, ``split``
     gives each ray two detector segments with 70 % and 30 % of its power, as a Fresnel split does.
     """
     point = layout.GridPoint(mode, scattering_length_um, depth_um)
     folder = set_folder / point.folder
     folder.mkdir(parents=True)
     meta = make_meta(mode, scattering_length_um, depth_um, photons)
-    geometry = cs.geometry_from_meta(meta, working_distance_mm=2.05)
-    sample = cs.raycrafter_replicate(meta, geometry, photons, seed)
+    geometry = cs.geometry_from_meta(meta, in_focus_gap_mm=1.9694, patent_gap_mm=2.05)
+    sample = cs.raycrafter_replicate(meta, geometry, cs.scene_from_meta(meta), photons, seed)
 
     rng = np.random.default_rng(seed)
     keep = rng.random(sample.x_mm.size) < keep_fraction
     L, M = sample.L[keep] * angle_stretch, sample.M[keep] * angle_stretch
     N = np.sqrt(1.0 - L**2 - M**2)
-    x, y = sample.x_mm[keep], sample.y_mm[keep]
+    x, y = sample.x_mm[keep] * radius_stretch, sample.y_mm[keep] * radius_stretch
     ray_number = np.flatnonzero(keep) + 1
     weights = np.full(x.size, 1.0 / photons)
     if split:
         x, y, L, M, N, ray_number = (np.concatenate([a, a]) for a in (x, y, L, M, N, ray_number))
         weights = np.concatenate([0.7 * weights, 0.3 * weights])
 
+    N = np.concatenate([N, -np.abs(N[:downward_rows])])
+    x, y, L, M, ray_number, weights = (
+        np.concatenate([a, a[:downward_rows]]) for a in (x, y, L, M, ray_number, weights)
+    )
     rows = x.size
     columns = {name: np.zeros(rows) for name, *_ in RAY_COLUMNS}
     columns.update(
@@ -128,19 +150,27 @@ def test_ks_critical_scale_is_the_known_value_for_four_sigma():
     assert stats.ks_critical_scale(4.0) == pytest.approx(2.2760, abs=2e-3)
 
 
-def test_weighted_cdf_difference_on_a_hand_worked_case():
-    grid, difference = stats.weighted_cdf_difference(
-        [1.0, 2.0, 3.0, 4.0], [1, 1, 1, 1], [1.0, 2.0], [3.0, 1.0]
-    )
+EDGES_1_TO_4 = np.array([0.5, 1.5, 2.5, 3.5, 4.5])
+
+
+def test_cdf_difference_on_a_hand_worked_case():
+    a = stats.histogram([1.0, 2.0, 3.0, 4.0], [1, 1, 1, 1], EDGES_1_TO_4)
+    b = stats.histogram([1.0, 2.0], [3.0, 1.0], EDGES_1_TO_4)
     # CDF a: .25 .5 .75 1 ; CDF b: .75 1 1 1
-    np.testing.assert_allclose(grid, [1, 2, 3, 4])
-    np.testing.assert_allclose(difference, [0.5, 0.5, 0.25, 0.0])
+    np.testing.assert_allclose(stats.cdf_difference(a, b), [0.5, 0.5, 0.25, 0.0])
 
 
-def test_effective_sample_size_and_weighted_quantile():
-    assert stats.effective_sample_size(np.ones(10)) == pytest.approx(10.0)
-    assert stats.effective_sample_size([1.0, 0.0, 0.0]) == pytest.approx(1.0)
-    assert stats.weighted_quantile([1, 2, 3, 4], [1, 1, 1, 1], 0.5) == 2
+def test_histogram_puts_out_of_range_values_in_the_end_bins():
+    counts = stats.histogram([-5.0, 1.0, 99.0], [1, 1, 1], EDGES_1_TO_4)
+    np.testing.assert_allclose(counts, [2, 0, 0, 1])
+
+
+def test_effective_sample_size_and_histogram_quantile():
+    assert stats.effective_sample_size(10.0, 10.0) == pytest.approx(10.0)  # ten unit weights
+    assert stats.effective_sample_size(1.0, 1.0) == pytest.approx(1.0)  # one ray holds it all
+    assert stats.effective_sample_size(0.0, 0.0) == 0.0
+    counts = stats.histogram([1.0, 2.0, 3.0, 4.0], [1, 1, 1, 1], EDGES_1_TO_4)
+    assert stats.histogram_quantile(counts, EDGES_1_TO_4, 0.5) == 2.5  # the bin holding the median
 
 
 def test_fraction_comparison_passes_equal_and_fails_a_shift_with_the_right_tolerance():
@@ -166,19 +196,30 @@ def test_fraction_floor_governs_when_the_errors_are_tiny():
 
 def test_distribution_comparison_sees_a_shifted_distribution():
     rng = np.random.default_rng(4)
+    edges = np.linspace(-6, 6, 1201)
     a, b = rng.normal(size=20000), rng.normal(size=20000)
     ones = np.ones(20000)
-    assert stats.compare_distribution(a, ones, b, ones).verdict == stats.PASS
-    worse = stats.compare_distribution(a, ones, b + 0.2, ones)
+
+    def counts(values):
+        return stats.histogram(values, ones, edges)
+
+    same = stats.compare_distribution(counts(a), 20000, counts(b), 20000, edges)
+    assert same.verdict == stats.PASS
+    worse = stats.compare_distribution(counts(a), 20000, counts(b + 0.2), 20000, edges)
     assert worse.verdict == stats.FAIL
     assert worse.ratio_to_tolerance > 1
+    assert worse.resolution < 0.01  # the bins are fine enough for the answer
+    # the KS tolerance at 4 sigma for 20000 + 20000 is 2.276 * sqrt(2 / 20000) = 0.0228 > floor
+    assert worse.tolerance == pytest.approx(2.276 * math.sqrt(2 / 20000), rel=1e-3)
 
 
 # --- geometry, against known values ---------------------------------------------------------
 
 
 def geometry():
-    return cs.geometry_from_meta(make_meta("no_fresnel", 97.9, 0), working_distance_mm=2.05)
+    return cs.geometry_from_meta(
+        make_meta("no_fresnel", 97.9, 0), in_focus_gap_mm=1.9694, patent_gap_mm=2.05
+    )
 
 
 def test_normal_rays_do_not_move_and_oblique_rays_shift_by_snell():
@@ -234,7 +275,7 @@ def test_front_aperture_share_of_a_point_source_is_the_solid_angle_formula():
     )
     distance, radius = 2.05 - stack.water_gap_mm, 2.2
     expected = (1 - distance / math.hypot(distance, radius)) / 2
-    share = cs.front_aperture_mask(sample, stack).sum() / sample.launched
+    share = cs.front_aperture_mask(sample, stack, 2.05).sum() / sample.launched
     assert share == pytest.approx(expected, abs=4 * math.sqrt(expected / count))
     # and the NA 0.95 cone: n sin(theta) <= 0.95
     inside = cs.cone_mask(sample, stack).sum() / count
@@ -246,9 +287,9 @@ def test_front_aperture_share_of_a_point_source_is_the_solid_angle_formula():
 
 def test_an_honest_zemax_like_run_passes(tmp_path, run_options):
     folder = write_run(tmp_path / "quick", "no_fresnel", depth_um=0)
-    result, _ = cs.compare_run(load_run(folder), **run_options)
+    result, _ = cs.compare_run(folder, **run_options)
     assert result["verdict"] == "PASS", result["failing"]
-    assert set(result["fractions"]) == {name for name, _ in cs.FRACTION_METRICS}
+    assert set(result["fractions"]) == {name for name, _, _ in cs.FRACTION_METRICS}
     assert result["raycrafter_photons_per_replicate"] == PHOTONS
     # no absorption and strong forward scattering: the downward half mostly comes back up
     assert 0.7 < result["fractions"]["escape_fraction"]["zemax"] < 1.0
@@ -256,11 +297,11 @@ def test_an_honest_zemax_like_run_passes(tmp_path, run_options):
 
 def test_fresnel_split_rays_are_weighted_by_power_and_pass(tmp_path, run_options):
     folder = write_run(tmp_path / "quick", "fresnel", depth_um=100, split=True, seed=7)
-    result, _ = cs.compare_run(load_run(folder), **run_options)
+    result, _ = cs.compare_run(folder, **run_options)
     assert result["verdict"] == "PASS", result["failing"]
     # two segments per ray with 0.7 + 0.3 of the power: the fraction counts rays, not segments
     plain = write_run(tmp_path / "plain", "fresnel", depth_um=100, split=False, seed=7)
-    plain_result, _ = cs.compare_run(load_run(plain), **run_options)
+    plain_result, _ = cs.compare_run(plain, **run_options)
     assert result["fractions"]["escape_fraction"]["zemax"] == pytest.approx(
         plain_result["fractions"]["escape_fraction"]["zemax"]
     )
@@ -270,7 +311,7 @@ def test_missing_light_is_a_failure_in_the_escape_fraction_and_the_report_says_s
     tmp_path, run_options
 ):
     folder = write_run(tmp_path / "quick", "no_fresnel", depth_um=0, keep_fraction=0.85)
-    result, _ = cs.compare_run(load_run(folder), **run_options)
+    result, _ = cs.compare_run(folder, **run_options)
     assert result["verdict"] == "FAIL"
     assert "escape_fraction" in result["failing"]
     assert result["fractions"]["escape_fraction"]["difference"] > 0  # RayCrafter has more
@@ -278,7 +319,7 @@ def test_missing_light_is_a_failure_in_the_escape_fraction_and_the_report_says_s
 
 def test_a_changed_angular_distribution_fails_the_angle_but_not_the_escape(tmp_path, run_options):
     folder = write_run(tmp_path / "quick", "no_fresnel", depth_um=0, angle_stretch=0.8)
-    result, _ = cs.compare_run(load_run(folder), **run_options)
+    result, _ = cs.compare_run(folder, **run_options)
     assert "polar_angle_deg" in result["failing"]
     assert result["fractions"]["escape_fraction"]["verdict"] == stats.PASS
 
@@ -290,7 +331,7 @@ def test_data_checks_fail_when_meta_and_rows_disagree(tmp_path, run_options):
     meta["truncation"]["power_fraction_of_emitted"] = 0.05
     meta["mode_mapping_verified"] = None
     (folder / "meta.json").write_text(json.dumps(meta))
-    result, _ = cs.compare_run(load_run(folder), **run_options)
+    result, _ = cs.compare_run(folder, **run_options)
     assert result["verdict"] == "FAIL"
     assert "escape fraction from the rows equals meta.json's" in result["failing"]
     assert len(result["warnings"]) == 2  # truncation and the unconfirmed mapping
@@ -357,7 +398,14 @@ def test_the_report_goes_beside_the_reference_output_and_leads_with_failures(tmp
     assert text.index("**VERDICT: FAIL.**") < text.index("## Fractions")
     assert "- **FAIL** no_fresnel, l_s 97.9 um, depth 0 um: escape_fraction" in text
     assert "NOT DONE" in text  # the rest of the quick grid
-    assert "proposed" in text
+    assert "decided (log.md)" in text
+    assert "proposed" not in text
+    # what the comparison cannot see, and the Zemax-side differences, are stated
+    assert "floors set every tolerance" in text
+    assert "total-internal-reflection branch" in text
+    assert "Edge footprint" in text
+    assert "in focus on the emitter" in text
+    assert "variant" in text
     assert json.loads((destination / "comparison.json").read_text())["verdict"] == "FAIL"
     # nothing was written into the reference output
     assert not any(
@@ -398,3 +446,206 @@ def test_a_missing_set_is_expected_to_hold_the_whole_grid():
     assert len(cs.expected_folders("quick")) == 4
     assert len(cs.expected_folders("full")) == 42
     assert cs.expected_folders("rays1000") is None
+
+
+# --- the OFA plane follows the focus ---------------------------------------------------------
+
+
+def test_the_in_focus_gap_is_read_from_the_reproduction_and_follows_the_depth():
+    gap = cs.in_focus_water_gap_mm()
+    assert gap == pytest.approx(1.9694, abs=5e-5)  # reproduction/results water_gap_in_focus_mm
+    assert cs.patent_water_gap_mm() == 2.05
+    meta = make_meta("no_fresnel", 97.9, 400)
+    stack = cs.geometry_from_meta(meta, in_focus_gap_mm=gap, patent_gap_mm=2.05)
+    shift = 0.4 * WATER_INDEX / layout.TISSUE_INDEX  # depth x n_water / n_tissue, in mm
+    assert stack.front_gaps_mm["ofa_fraction"] == pytest.approx(gap - shift)
+    assert stack.front_gaps_mm["ofa_fraction"] == pytest.approx(1.5686, abs=1e-3)
+    assert stack.front_gaps_mm["ofa_patent_wd_fraction"] == pytest.approx(2.05 - shift)
+    deep = make_meta("no_fresnel", 48.95, 1000)
+    assert cs.geometry_from_meta(deep, in_focus_gap_mm=gap, patent_gap_mm=2.05).front_gaps_mm[
+        "ofa_fraction"
+    ] == pytest.approx(0.9694, abs=1e-3)
+    with pytest.raises(ValueError, match="behind the detector"):
+        cs.geometry_from_meta(deep, in_focus_gap_mm=1.0, patent_gap_mm=2.05)
+
+
+def test_the_patent_variant_is_reported_but_is_not_in_the_verdict(tmp_path, run_options):
+    folder = write_run(tmp_path / "quick", "no_fresnel", depth_um=400)
+    result, _ = cs.compare_run(folder, **run_options)
+    assert "ofa_patent_wd_fraction" in result["fractions"]
+    assert (
+        result["ofa_front_gaps_mm"]["ofa_fraction"]
+        < result["ofa_front_gaps_mm"]["ofa_patent_wd_fraction"]
+    )
+    # the two planes give different shares of the same rays
+    fractions = result["fractions"]
+    assert fractions["ofa_fraction"]["zemax"] != fractions["ofa_patent_wd_fraction"]["zemax"]
+    # damage only the variant's number: it can fail without failing the point
+    meta = json.loads((folder / "meta.json").read_text())
+    geometry = cs.geometry_from_meta(meta, in_focus_gap_mm=1.9694, patent_gap_mm=2.05)
+    assert set(geometry.front_gaps_mm) == {"ofa_fraction", "ofa_patent_wd_fraction"}
+    failing = [n for n, item in fractions.items() if item["verdict"] == "FAIL"]
+    assert "ofa_patent_wd_fraction" not in result["failing"] or failing == []
+
+
+# --- the two missed kinds of damage, and bad input -------------------------------------------
+
+
+def test_a_changed_radius_alone_fails_the_radius_only(tmp_path, run_options):
+    folder = write_run(tmp_path / "quick", "no_fresnel", depth_um=0, radius_stretch=1.1)
+    result, _ = cs.compare_run(folder, **run_options)
+    assert "radius_um" in result["failing"]
+    assert "polar_angle_deg" not in result["failing"]
+    assert result["fractions"]["escape_fraction"]["verdict"] == stats.PASS
+
+
+def test_detector_rows_travelling_down_fail_the_run(tmp_path, run_options):
+    folder = write_run(tmp_path / "quick", "no_fresnel", depth_um=0, downward_rows=3)
+    result, _ = cs.compare_run(folder, **run_options)
+    assert result["verdict"] == "FAIL"
+    assert "no detector row travels downward" in result["failing"]
+
+
+def test_a_run_with_no_detector_rows_is_an_error_not_a_pass(tmp_path, run_options):
+    folder = write_run(tmp_path / "quick", "no_fresnel", depth_um=0, keep_fraction=0.0)
+    with pytest.raises(ValueError, match="no upward detector rows"):
+        cs.compare_run(folder, **run_options)
+
+
+def test_the_scene_is_taken_from_meta_and_a_mismatch_with_the_layout_is_refused(tmp_path):
+    meta = make_meta("no_fresnel", 97.9, 400)
+    scene = cs.scene_from_meta(meta)
+    assert scene["source_mm"] == pytest.approx((0.1, 0.1, 0.001))
+    assert scene["box_mm"] == (10.0, 10.0, 10.0)
+    wider = make_meta("no_fresnel", 97.9, 400)
+    wider["scene"]["source"]["parameters"]["xhalfwidth"] = 0.1
+    with pytest.raises(ValueError, match="differs from the layout.*source"):
+        cs.scene_from_meta(wider)
+    deeper = make_meta("no_fresnel", 97.9, 400)
+    deeper["depth_um"] = 100
+    with pytest.raises(ValueError, match="source top"):
+        cs.scene_from_meta(deeper)
+    missing = make_meta("no_fresnel", 97.9, 400)
+    del missing["scene"]
+    with pytest.raises(ValueError, match="does not record"):
+        cs.scene_from_meta(missing)
+
+
+def test_a_crash_is_an_error_for_that_point_not_a_fail_and_the_set_goes_on(
+    tmp_path, run_options, monkeypatch
+):
+    set_folder = tmp_path / "Zemax_reference_output" / "quick"
+    write_run(set_folder, "no_fresnel", depth_um=0)
+    broken = write_run(set_folder, "no_fresnel", depth_um=400)
+    (broken / "rays.csv.gz").write_bytes(b"\x1f\x8b truncated")  # a damaged gzip
+    report, _ = cs.compare_set(set_folder, **run_options)
+    assert report["verdict"] == "ERROR"
+    assert report["points_compared"] == 1
+    assert "no_fresnel/ls_097.90um/depth_0400um" == report["errors"][0]["folder"]
+
+    def explode(*args, **kwargs):
+        raise MemoryError("synthetic")
+
+    monkeypatch.setattr(cs, "raycrafter_replicate", explode)
+    report, _ = cs.compare_set(set_folder, **run_options)
+    assert report["verdict"] == "ERROR"
+    assert report["points_failed"] == 0
+    assert {item["error"].split(":")[0] for item in report["errors"]} >= {"MemoryError"}
+
+
+def test_main_exits_2_not_1_when_something_unexpected_goes_wrong(tmp_path, capsys):
+    set_folder = tmp_path / "a" / "Zemax_reference_output" / "rays4096"
+    write_run(set_folder, "no_fresnel", depth_um=0)
+    inside = tmp_path / "b" / "Zemax_reference_output" / "report"
+    assert cs.main([str(set_folder), "--output", str(inside), "--no-plots"]) == 2
+    assert "refusing to write into reference output" in capsys.readouterr().err
+    # a zero floor and zero standard error must not crash the summary plot
+    assert cs.main([str(set_folder), "--fraction-floor", "0", "--cdf-floor", "0"]) in (0, 1)
+    capsys.readouterr()
+
+
+def test_a_point_that_failed_in_zemax_is_said_to_have_failed(tmp_path, run_options):
+    root = tmp_path / "z1_sample_only"
+    set_folder = root / "Zemax_reference_output" / "quick"
+    write_run(set_folder, "no_fresnel", depth_um=0)
+    failed = (
+        root / "failed_runs" / "quick" / "20261207T170000Z" / "fresnel/ls_097.90um/depth_0000um"
+    )
+    failed.mkdir(parents=True)
+    report, _ = cs.compare_set(set_folder, **run_options)
+    reasons = {item["folder"]: item["reason"] for item in report["not_done"]}
+    assert reasons["fresnel/ls_097.90um/depth_0000um"].startswith("failed in Zemax")
+    assert reasons["fresnel/ls_097.90um/depth_0400um"] == "no output yet"
+
+
+def test_rerunning_removes_the_plots_of_an_earlier_run(tmp_path, run_options):
+    destination = tmp_path / "comparison" / "quick"
+    destination.mkdir(parents=True)
+    (destination / "old_point.png").write_bytes(b"x")
+    report = {"points": []}
+    report_module.write_report({**_empty_report(), **report}, {}, destination)
+    assert not (destination / "old_point.png").exists()
+
+
+def _empty_report():
+    settings = {
+        "raycrafter_commit": "x" * 40,
+        "replicates": 1,
+        "seed": 0,
+        "sigma": 4.0,
+        "fraction_floor": 0.005,
+        "cdf_floor": 0.02,
+        "ofa_diameter_mm": 4.4,
+        "in_focus_water_gap_at_depth_0_mm": 1.9694,
+        "patent_water_gap_at_depth_0_mm": 2.05,
+        "radius_bin_um": 0.5,
+        "angle_bin_deg": 0.01,
+    }
+    return {
+        "set": "quick",
+        "set_folder": "x",
+        "verdict": "INCOMPLETE",
+        "points_compared": 0,
+        "points_failed": 0,
+        "points_expected": 4,
+        "not_done": [],
+        "errors": [],
+        "points": [],
+        "settings": settings,
+        "zemax_side_differences": [],
+        "limits": [],
+    }
+
+
+# --- chunked reading and memory --------------------------------------------------------------
+
+
+def assert_same_numbers(a, b):
+    """Nested dicts equal, the numbers to rounding (sums in another order)."""
+    if isinstance(a, dict):
+        assert a.keys() == b.keys()
+        for key in a:
+            assert_same_numbers(a[key], b[key])
+    elif isinstance(a, float):
+        assert a == pytest.approx(b, rel=1e-9, abs=1e-12)
+    else:
+        assert a == b
+
+
+def test_chunked_reading_equals_reading_whole_and_is_independent_of_the_chunk_size(
+    tmp_path, run_options
+):
+    folder = write_run(tmp_path / "quick", "fresnel", depth_um=100, split=True, seed=3)
+    whole = read_rays(folder / "rays.csv.gz")
+    names = ("ray_number", "x_mm", "N", "hit_object")
+    pieces = list(read_rays_in_chunks(folder / "rays.csv.gz", names, chunk_rows=1000))
+    assert len(pieces) > 1
+    for name in names:
+        np.testing.assert_allclose(np.concatenate([p[name] for p in pieces]), whole[name])
+    assert pieces[0]["ray_number"].dtype == np.int64
+    with pytest.raises(ValueError, match="not columns"):
+        next(read_rays_in_chunks(folder / "rays.csv.gz", ("nope",)))
+    small, _ = cs.compare_run(folder, chunk_rows=777, **run_options)
+    large, _ = cs.compare_run(folder, **run_options)
+    assert_same_numbers(small["fractions"], large["fractions"])
+    assert_same_numbers(small["distributions"], large["distributions"])

@@ -13,13 +13,20 @@ replicate seeds, and compares at each grid point that has been run:
   medium Zemax records (the tissue-side angle is a Snell's-law relabelling of it, so it carries no
   other information); RayCrafter's directions are refracted into the water the same way;
 - the share inside the NA 0.95 cone, and the **Fig. 5a-style OFA fraction**: the share that
-  crosses a O4.4 mm disc at the objective's front-vertex plane (the patent's working distance
-  above the coverslip, as ``reproduction/`` places it), the rays carried straight through the
-  water from the detector.
+  crosses a O4.4 mm disc at the objective's front vertex, the rays carried straight through the
+  water from the detector. The objective is **in focus on the emitter**, as in the WP5
+  reproduction (log.md, "focus on the emitter"): the water gap between the coverslip and the front
+  vertex is ``water_gap_in_focus_mm`` (read from ``reproduction/results/``, 1.9694 mm) at depth 0,
+  less ``depth x n_water / n_tissue`` (the objective moves towards the sample). The reproduction's
+  labelled variant "patent WD behind coverslip" (2.05 mm at depth 0, the same shift) is also
+  reported, but is not part of the verdict.
+
+Memory is bounded by the number of launched rays, not of detector rows: the CSV is read in chunks,
+and each chunk is folded into per-ray power sums and fixed-bin histograms (``compare_stats``).
 
 Fractions are compared as ``|difference| <= max(4 * combined SE, 0.5 points of emitted)``,
 distributions by the Kolmogorov-Smirnov distance ``D <= max(D_4sigma, 0.02)`` (``compare_stats``;
-the tolerances are proposed in ``log.md``). The report puts failures first: ``comparison.json``,
+tolerances decided in ``log.md``). The report puts failures first: ``comparison.json``,
 ``comparison.md`` and plots go in ``comparison/<set>/`` beside ``Zemax_reference_output/`` (never
 into it: ``reference_guard`` forbids that and this refuses too). A grid point that has not been
 run is listed, not skipped silently, and the verdict is then at best INCOMPLETE.
@@ -30,74 +37,67 @@ Usage::
         zemax_runs/z1_sample_only/Zemax_reference_output/quick
     uv run compare-sample <set folder> [<set folder> ...] --replicates 8
 
-The exit status is 0 for PASS, 1 for FAIL, 2 for ERROR (a run could not be read) and 3 for
-INCOMPLETE (grid points missing, nothing failed).
+The exit status is 0 for PASS, 1 for FAIL, 2 for ERROR (a run could not be read, or anything
+unexpected went wrong) and 3 for INCOMPLETE (grid points missing, nothing failed).
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom, escaping_photons
 
-from phantom_tools.reference_guard import REFERENCE_FOLDER
 from phantom_tools.zemax import compare_stats as stats
 from phantom_tools.zemax import scatter_layout as layout
-from phantom_tools.zemax.ray_csv import RayRun, load_run
+from phantom_tools.zemax.compare_definitions import (
+    ANGLE_EDGES_DEG,
+    EDGES,
+    EXIT_STATUS,
+    FRACTION_METRICS,
+    LIMITS,
+    NA_CONE,
+    OFA_DIAMETER_MM,
+    RADIUS_EDGES_UM,
+    STATUS_ORDER,
+    ZEMAX_SIDE_DIFFERENCES,
+)
+from phantom_tools.zemax.compare_report import (
+    check_not_reference_output,
+    markdown_report,
+    write_report,
+)
+from phantom_tools.zemax.ray_csv import load_meta, read_rays_in_chunks
 
 REPLICATES = 8
 SEED = 0
-NA_CONE = 0.95
-OFA_DIAMETER_MM = 4.4  # the Olympus front surface's clear diameter (objectives/, surface 1: 2.201)
-# The patent's working distance (embodiment 4): the front vertex is this far above the coverslip's
-# top, as reproduction/zinter_levene_design.py places the objective.
-OBJECTIVE_WORKING_DISTANCE_MM = 2.05
+CHUNK_ROWS = 250_000
 META_ESCAPE_AGREEMENT = 1e-4  # rows against meta.json, in fractions of the emitted power
 TRUNCATION_WARNING = 0.01  # share of emitted power in rays cut by Zemax's intersection cap
-FRACTION_METRICS = (
-    ("escape_fraction", "escape fraction"),
-    ("na_cone_fraction", f"inside NA {NA_CONE} cone"),
-    ("ofa_fraction", f"OFA (O{OFA_DIAMETER_MM} mm at front vertex)"),
-)
-DISTRIBUTIONS = (
-    ("radius_um", "radius at tissue top (um)"),
-    ("polar_angle_deg", "polar angle in water (deg)"),
-)
-STATUS_ORDER = ("FAIL", "ERROR", "INCOMPLETE", "PASS")
-EXIT_STATUS = {"PASS": 0, "FAIL": 1, "ERROR": 2, "INCOMPLETE": 3}
-
-# Zemax-side differences, stated and not copied (RUN_ZEMAX_SCATTERING.md; Rob decides)
-ZEMAX_SIDE_DIFFERENCES = (
-    "fresnel mode only: OpticStudio also traces the reflection at the coverslip/water face and "
-    "repeated reflections inside the coverslip (about 0.4 % each); RayCrafter has one Fresnel at "
-    "the tissue top.",
-    "fresnel mode only: each Zemax ray has a definite random polarisation, RayCrafter uses the "
-    "s/p mean (equal in expectation); N-BK7 absorbs about 2e-4 per mm in OpticStudio, "
-    "RayCrafter's Stage A has no coverslip.",
-    "OpticStudio cuts a ray at 4000 intersections (a bulk scatter counts as one); the share of "
-    "power this affects is in each run's meta.json and shown as a warning when above 1 %.",
-)
+SCENE_TOLERANCE_MM = 1e-6  # the scene recorded in meta.json against the layout
 
 
 @dataclass(frozen=True)
 class Geometry:
-    """The planar stack between the tissue top (z = 0) and the detector, and what is beyond."""
+    """The planar stack between the tissue top (z = 0) and the detector, and what is beyond.
+
+    ``front_gaps_mm`` maps each OFA metric to the distance from the coverslip's top to the
+    objective's front vertex (the water gap) at this run's depth.
+    """
 
     tissue_index: float
     glass_index: float
     water_index: float
     glass_thickness_mm: float
     water_gap_mm: float  # detector above the coverslip
-    front_vertex_above_coverslip_mm: float = OBJECTIVE_WORKING_DISTANCE_MM
+    front_gaps_mm: dict[str, float] = field(default_factory=dict)
     ofa_diameter_mm: float = OFA_DIAMETER_MM
     na_cone: float = NA_CONE
 
@@ -120,17 +120,103 @@ class Sample:
     launched: int
 
 
-def geometry_from_meta(meta: dict[str, Any], *, working_distance_mm: float) -> Geometry:
-    """The stack of a Zemax run, from its ``meta.json``."""
+def in_focus_water_gap_mm() -> float:
+    """The water gap at depth 0 when the objective is in focus: the reproduction's result.
+
+    Read from ``reproduction/results/zinter_levene_full.json`` (or the quick one), key
+    ``water_gap_in_focus_mm``.
+    """
+    folder = layout.REPOSITORY_ROOT / "reproduction" / "results"
+    for name in ("zinter_levene_full.json", "zinter_levene_quick.json"):
+        path = folder / name
+        if path.exists():
+            return float(json.loads(path.read_text(encoding="utf-8"))["water_gap_in_focus_mm"])
+    raise ValueError(f"no reproduction result with water_gap_in_focus_mm in {folder}")
+
+
+def patent_water_gap_mm() -> float:
+    """The patent's working distance (embodiment 4), the variant's water gap at depth 0."""
+    path = (
+        layout.REPOSITORY_ROOT
+        / "objectives"
+        / "olympus_xlumplfln20xw"
+        / "us6501603_stated_values.json"
+    )
+    stated = json.loads(path.read_text(encoding="utf-8"))
+    return float(stated["embodiments"]["4"]["working_distance_mm"])
+
+
+def front_gap_mm(baseline_gap_mm: float, depth_um: float, water_index: float, tissue_index: float):
+    """The water gap with the objective refocused on an emitter ``depth_um`` below the top.
+
+    It moves towards the sample by ``depth x n_water / n_tissue`` (as ``reproduction/`` does).
+    """
+    return baseline_gap_mm - depth_um / 1000.0 * water_index / tissue_index
+
+
+def geometry_from_meta(
+    meta: dict[str, Any], *, in_focus_gap_mm: float, patent_gap_mm: float
+) -> Geometry:
+    """The stack of a Zemax run, from its ``meta.json``, and the OFA planes at its depth.
+
+    Raises
+    ------
+    ValueError
+        If the front vertex would be at or behind the detector (a depth too great for the gap).
+    """
     thickness = float(meta["coverslip"]["thickness_mm"])
+    water_gap = float(meta["detector_z_mm"]) - thickness
+    indices = (float(meta["water_index"]), float(meta["tissue_index"]))
+    gaps = {
+        "ofa_fraction": front_gap_mm(in_focus_gap_mm, float(meta["depth_um"]), *indices),
+        "ofa_patent_wd_fraction": front_gap_mm(patent_gap_mm, float(meta["depth_um"]), *indices),
+    }
+    if min(gaps.values()) <= water_gap:
+        raise ValueError(f"the objective would be at or behind the detector: gaps {gaps}")
     return Geometry(
         tissue_index=float(meta["tissue_index"]),
         glass_index=float(meta["coverslip"]["index"]),
         water_index=float(meta["water_index"]),
         glass_thickness_mm=thickness,
-        water_gap_mm=float(meta["detector_z_mm"]) - thickness,
-        front_vertex_above_coverslip_mm=working_distance_mm,
+        water_gap_mm=water_gap,
+        front_gaps_mm=gaps,
     )
+
+
+def scene_from_meta(meta: dict[str, Any]) -> dict[str, Any]:
+    """The emitter and box of a run as recorded in ``meta.json`` (``scene``), checked.
+
+    Raises
+    ------
+    ValueError
+        If the scene is not recorded or differs from ``scatter_layout`` (the source size, the
+        cube, or the source's top face not at the run's depth), so that a run made with another
+        scene is not silently compared with this version's.
+    """
+    try:
+        source = meta["scene"]["source"]
+        source_half = [float(source["parameters"][f"{axis}halfwidth"]) for axis in "xyz"]
+        source_centre_z = float(source["z_centre_mm"])
+        tissue = meta["scene"]["tissue"]["parameters"]
+        box_mm = (
+            2 * float(tissue["x1halfwidth"]),
+            2 * float(tissue["y1halfwidth"]),
+            float(tissue["zlength"]),
+        )
+    except (KeyError, TypeError) as problem:
+        raise ValueError(f"meta.json does not record the source and tissue ({problem!r})") from None
+    source_mm = tuple(2 * half for half in source_half)
+    top_face_depth_mm = -source_centre_z - source_half[2]
+    problems = []
+    if not np.allclose(source_mm, layout.SOURCE_FULL_WIDTH_MM, atol=SCENE_TOLERANCE_MM):
+        problems.append(f"source {source_mm} mm, layout {layout.SOURCE_FULL_WIDTH_MM}")
+    if not np.allclose(box_mm, (layout.TISSUE_SIZE_MM,) * 3, atol=SCENE_TOLERANCE_MM):
+        problems.append(f"tissue {box_mm} mm, layout {layout.TISSUE_SIZE_MM} mm cube")
+    if abs(top_face_depth_mm - float(meta["depth_um"]) / 1000.0) > SCENE_TOLERANCE_MM:
+        problems.append(f"source top at {top_face_depth_mm} mm, depth_um {meta['depth_um']}")
+    if problems:
+        raise ValueError("the run's scene differs from the layout: " + "; ".join(problems))
+    return {"source_mm": source_mm, "box_mm": box_mm}
 
 
 def refracted_cosines(
@@ -183,9 +269,9 @@ def carry_to_tissue_top(sample: Sample, geometry: Geometry) -> tuple[np.ndarray,
     )
 
 
-def front_aperture_mask(sample: Sample, geometry: Geometry) -> np.ndarray:
-    """Which rays cross the OFA disc: straight through the water to the front-vertex plane."""
-    distance = geometry.front_vertex_above_coverslip_mm - geometry.water_gap_mm
+def front_aperture_mask(sample: Sample, geometry: Geometry, front_gap_mm: float) -> np.ndarray:
+    """Which rays cross the OFA disc: straight through the water to the front vertex."""
+    distance = front_gap_mm - geometry.water_gap_mm
     radius = np.hypot(
         sample.x_mm + sample.L / sample.N * distance, sample.y_mm + sample.M / sample.N * distance
     )
@@ -199,68 +285,136 @@ def cone_mask(sample: Sample, geometry: Geometry) -> np.ndarray:
 
 def polar_angle_deg(sample: Sample) -> np.ndarray:
     """The angle from the +z axis (the normal, into the water), in degrees."""
-    return np.degrees(np.arccos(np.clip(sample.N, -1.0, 1.0)))
+    return np.degrees(np.arctan2(np.hypot(sample.L, sample.M), sample.N))
 
 
-def power_per_launched_ray(sample: Sample, mask: np.ndarray | None = None) -> np.ndarray:
-    """The power each launched ray contributes (zero for those that contribute none)."""
-    selected = np.ones(sample.weight.size, bool) if mask is None else mask
-    return np.bincount(
-        sample.ray[selected], weights=sample.weight[selected], minlength=sample.launched
-    )
+def fraction_masks(sample: Sample, geometry: Geometry) -> dict[str, np.ndarray]:
+    """Which rows count towards each fraction metric."""
+    masks = {
+        "escape_fraction": np.ones(sample.weight.size, dtype=bool),
+        "na_cone_fraction": cone_mask(sample, geometry),
+    }
+    for name, gap in geometry.front_gaps_mm.items():
+        masks[name] = front_aperture_mask(sample, geometry, gap)
+    return masks
 
 
-def zemax_sample(run: RayRun) -> tuple[Sample, int]:
-    """The detector rows of a Zemax run as a ``Sample``; also the number of rows that went down.
+class Tally:
+    """What a comparison needs from rays, accumulated chunk by chunk.
+
+    The power in each fraction metric (and, if ``per_ray``, the power each launched ray
+    contributes, for the standard error), histograms of radius at the tissue top and of polar
+    angle weighted by power, and the sums for Kish's effective sample size.
+    """
+
+    def __init__(self, geometry: Geometry, launched: int, per_ray: bool):
+        self.geometry = geometry
+        self.launched = launched
+        names = [name for name, _, _ in FRACTION_METRICS]
+        self.power = dict.fromkeys(names, 0.0)
+        self.per_ray = {name: np.zeros(launched) for name in names} if per_ray else None
+        self.counts = {key: np.zeros(len(edges) - 1) for key, edges in EDGES.items()}
+        self.sum_weights = 0.0
+        self.sum_squared_weights = 0.0
+        self.rows = 0
+
+    def add(self, sample: Sample) -> None:
+        """Fold in a chunk of rays (``sample.launched`` is not used; the tally's is)."""
+        weight = sample.weight
+        for name, mask in fraction_masks(sample, self.geometry).items():
+            self.power[name] += float(weight[mask].sum())
+            if self.per_ray is not None:
+                self.per_ray[name] += np.bincount(
+                    sample.ray[mask], weights=weight[mask], minlength=self.launched
+                )
+        top_x, top_y = carry_to_tissue_top(sample, self.geometry)
+        radius_um = 1000.0 * np.hypot(top_x, top_y)
+        self.counts["radius_um"] += stats.histogram(radius_um, weight, RADIUS_EDGES_UM)
+        self.counts["polar_angle_deg"] += stats.histogram(
+            polar_angle_deg(sample), weight, ANGLE_EDGES_DEG
+        )
+        self.sum_weights += float(weight.sum())
+        self.sum_squared_weights += float((weight**2).sum())
+        self.rows += weight.size
+
+    def fraction(self, name: str) -> float:
+        """The power in a metric over the emitted power."""
+        return self.power[name] / self.launched
+
+    def effective_samples(self) -> float:
+        """Kish's effective sample size of the rows added."""
+        return stats.effective_sample_size(self.sum_weights, self.sum_squared_weights)
+
+
+def tally_zemax(
+    folder: Path, meta: dict[str, Any], geometry: Geometry, chunk_rows: int = CHUNK_ROWS
+) -> tuple[Tally, int]:
+    """Read a run's detector rows chunk by chunk into a ``Tally``; also count rows going down.
 
     Rows with ``N <= 0`` (light coming back through the detector) are not exit rays and are left
     out and counted; Z1 fails a run that has any, so this should be 0.
+
+    Raises
+    ------
+    ValueError
+        If a ray number is outside 1..``rays_launched`` or there is no upward detector row.
     """
-    rays = run.rays
-    on_detector = run.rows_at("detector")
-    upward = rays["N"] > 0
-    keep = on_detector & upward
-    launched = int(run.meta["rays_launched"])
-    index = rays["ray_number"][keep] - 1
-    if index.size and (index.min() < 0 or index.max() >= launched):
-        raise ValueError(f"{run.folder}: ray_number outside 1..{launched}")
-    sample = Sample(
-        x_mm=rays["x_mm"][keep],
-        y_mm=rays["y_mm"][keep],
-        L=rays["L"][keep],
-        M=rays["M"][keep],
-        N=rays["N"][keep],
-        weight=run.relative_weights()[keep],
-        ray=index,
-        launched=launched,
-    )
-    return sample, int((on_detector & ~upward).sum())
+    launched = int(meta["rays_launched"])
+    detector = meta["object_numbers"]["detector"]
+    initial_power = meta["source_power_w"] / launched
+    tally = Tally(geometry, launched, per_ray=True)
+    downward = 0
+    names = ("ray_number", "x_mm", "y_mm", "L", "M", "N", "intensity_w", "hit_object")
+    for chunk in read_rays_in_chunks(folder / "rays.csv.gz", names, chunk_rows):
+        on_detector = chunk["hit_object"] == detector
+        upward = chunk["N"] > 0
+        downward += int((on_detector & ~upward).sum())
+        keep = on_detector & upward
+        index = chunk["ray_number"][keep] - 1
+        if index.size and (index.min() < 0 or index.max() >= launched):
+            raise ValueError(f"{folder}: ray_number outside 1..{launched}")
+        tally.add(
+            Sample(
+                x_mm=chunk["x_mm"][keep],
+                y_mm=chunk["y_mm"][keep],
+                L=chunk["L"][keep],
+                M=chunk["M"][keep],
+                N=chunk["N"][keep],
+                weight=chunk["intensity_w"][keep] / initial_power,
+                ray=index,
+                launched=launched,
+            )
+        )
+    if tally.rows == 0:
+        raise ValueError(f"{folder}: no upward detector rows (nothing escaped, or wrong object)")
+    return tally, downward
 
 
 def raycrafter_replicate(
-    meta: dict[str, Any], geometry: Geometry, photons: int, seed: int
+    meta: dict[str, Any], geometry: Geometry, scene: dict[str, Any], photons: int, seed: int
 ) -> Sample:
     """One Stage A replicate for a Zemax run's phantom, emitter and mode, in the detector plane.
 
-    The emitter is the source volume of Z1 (0.1 x 0.1 x 0.001 mm, isotropic) with its top face at
-    the run's depth; the box is Z1's 10 mm cube. The glass above the tissue sets the Fresnel
-    reflection, the water the total internal reflection (none here: the tissue is no denser).
+    The emitter and the box are those recorded in the run (``scene_from_meta``): the source
+    volume (0.1 x 0.1 x 0.001 mm, isotropic) with its top face at the run's depth, and the 10 mm
+    cube. The glass above the tissue sets the Fresnel reflection, the water the total internal
+    reflection (none here: the tissue is no denser than the water).
     """
-    width_um, height_um, thickness_um = (1000.0 * size for size in layout.SOURCE_FULL_WIDTH_MM)
+    width_mm, height_mm, thickness_mm = scene["source_mm"]
     phantom = TissuePhantom(
         "Z1 sample",
         scattering_length_um=float(meta["scattering_length_um"]),
         anisotropy_g=float(meta["anisotropy_g"]),
         refractive_index=geometry.tissue_index,
-        box_mm=(layout.TISSUE_SIZE_MM,) * 3,
+        box_mm=tuple(scene["box_mm"]),
         wavelength_nm=1000.0 * float(meta["wavelength_um"]),
         fresnel=layout.MODES[meta["mode"]].raycrafter_fresnel,
     )
     emitter = Emitter(
         "box",
-        size_x_um=width_um,
-        size_y_um=height_um,
-        thickness_um=thickness_um,
+        size_x_um=1000.0 * width_mm,
+        size_y_um=1000.0 * height_mm,
+        thickness_um=1000.0 * thickness_mm,
         depth_um=float(meta["depth_um"]),
     )
     escaped = escaping_photons(
@@ -275,54 +429,9 @@ def raycrafter_replicate(
     return Sample(x, y, L, M, N, np.ones(x.size), np.arange(x.size), photons)
 
 
-def fraction_inputs(
-    zemax: Sample, replicates: list[Sample], geometry: Geometry
-) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """Per metric: Zemax's power per launched ray and RayCrafter's fraction per replicate."""
-    masks = {
-        "escape_fraction": lambda sample: np.ones(sample.weight.size, bool),
-        "na_cone_fraction": lambda sample: cone_mask(sample, geometry),
-        "ofa_fraction": lambda sample: front_aperture_mask(sample, geometry),
-    }
-    return {
-        name: (
-            power_per_launched_ray(zemax, mask(zemax)),
-            np.array([mask(sample).sum() / sample.launched for sample in replicates]),
-        )
-        for name, mask in masks.items()
-    }
-
-
-def distribution_inputs(
-    zemax: Sample, replicates: list[Sample], geometry: Geometry
-) -> dict[str, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]:
-    """Per distribution: Zemax values, Zemax weights, RayCrafter values, RayCrafter weights."""
-
-    def radius_um(x_mm, y_mm):
-        return 1000.0 * np.hypot(x_mm, y_mm)
-
-    zemax_top = carry_to_tissue_top(zemax, geometry)
-    replicate_tops = [carry_to_tissue_top(sample, geometry) for sample in replicates]
-    values = {
-        "radius_um": (
-            radius_um(*zemax_top),
-            np.concatenate([radius_um(*top) for top in replicate_tops]),
-        ),
-        "polar_angle_deg": (
-            polar_angle_deg(zemax),
-            np.concatenate([polar_angle_deg(sample) for sample in replicates]),
-        ),
-    }
-    return {
-        name: (zemax_values, zemax.weight, rc_values, np.ones(rc_values.size))
-        for name, (zemax_values, rc_values) in values.items()
-    }
-
-
-def data_checks(run: RayRun, sample: Sample, downward_rows: int) -> tuple[list[dict], list[str]]:
+def data_checks(meta: dict[str, Any], tally: Tally, downward_rows: int) -> tuple[list[dict], list]:
     """Checks that the Zemax data are what the comparison assumes (failures) and warnings."""
-    meta = run.meta
-    from_rows = float(sample.weight.sum() / sample.launched)
+    from_rows = tally.fraction("escape_fraction")
     stated = float(meta["escape_fraction"])
     checks = [
         {
@@ -334,11 +443,6 @@ def data_checks(run: RayRun, sample: Sample, downward_rows: int) -> tuple[list[d
             "name": "no detector row travels downward",
             "ok": downward_rows == 0,
             "detail": f"{downward_rows} rows with N <= 0",
-        },
-        {
-            "name": "the detector saw rays",
-            "ok": sample.x_mm.size > 0,
-            "detail": f"{sample.x_mm.size} detector rows",
         },
     ]
     warnings = []
@@ -360,76 +464,116 @@ def data_checks(run: RayRun, sample: Sample, downward_rows: int) -> tuple[list[d
 
 
 def compare_run(
-    run: RayRun,
+    folder: Path,
     *,
     relative_folder: str = "",
     replicates: int = REPLICATES,
     photons: int | None = None,
     seed: int = SEED,
-    working_distance_mm: float = OBJECTIVE_WORKING_DISTANCE_MM,
+    in_focus_gap_mm: float | None = None,
+    patent_gap_mm: float | None = None,
     sigma: float = stats.SIGMA,
     fraction_floor: float = stats.FRACTION_FLOOR,
     cdf_floor: float = stats.CDF_FLOOR,
+    chunk_rows: int = CHUNK_ROWS,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Compare one Z1 run with RayCrafter; return the result (JSON-ready) and the plotting data."""
-    meta = run.meta
+    """Compare one Z1 run folder with RayCrafter; return the result (JSON-ready) and histograms.
+
+    Raises
+    ------
+    ValueError, OSError, KeyError
+        If the run cannot be read or does not match the layout (the caller reports an ERROR).
+    """
+    meta = load_meta(folder)
     if meta["mode"] not in layout.MODES:
-        raise ValueError(f"{run.folder}: unknown mode {meta['mode']!r}")
-    geometry = geometry_from_meta(meta, working_distance_mm=working_distance_mm)
-    zemax, downward_rows = zemax_sample(run)
+        raise ValueError(f"{folder}: unknown mode {meta['mode']!r}")
+    scene = scene_from_meta(meta)
+    geometry = geometry_from_meta(
+        meta,
+        in_focus_gap_mm=in_focus_water_gap_mm() if in_focus_gap_mm is None else in_focus_gap_mm,
+        patent_gap_mm=patent_water_gap_mm() if patent_gap_mm is None else patent_gap_mm,
+    )
     photons = int(photons or meta["rays_launched"])
+    zemax, downward_rows = tally_zemax(folder, meta, geometry, chunk_rows)
+
     started = time.monotonic()
-    samples = [
-        raycrafter_replicate(meta, geometry, photons, seed + index) for index in range(replicates)
-    ]
+    pooled = Tally(replace(geometry), photons, per_ray=False)
+    replicate_fractions = {name: [] for name, _, _ in FRACTION_METRICS}
+    for index in range(replicates):
+        tally = Tally(geometry, photons, per_ray=False)
+        tally.add(raycrafter_replicate(meta, geometry, scene, photons, seed + index))
+        for name in replicate_fractions:
+            replicate_fractions[name].append(tally.fraction(name))
+        for key in EDGES:
+            pooled.counts[key] += tally.counts[key]
+        pooled.sum_weights += tally.sum_weights
+        pooled.sum_squared_weights += tally.sum_squared_weights
     seconds = time.monotonic() - started
 
-    checks, warnings = data_checks(run, zemax, downward_rows)
+    checks, warnings = data_checks(meta, zemax, downward_rows)
     fractions = {
         name: stats.compare_fraction(
-            per_ray, per_replicate, photons, sigma=sigma, floor=fraction_floor
+            zemax.per_ray[name],
+            np.array(replicate_fractions[name]),
+            photons,
+            sigma=sigma,
+            floor=fraction_floor,
         )
-        for name, (per_ray, per_replicate) in fraction_inputs(zemax, samples, geometry).items()
+        for name, _, _ in FRACTION_METRICS
     }
-    distribution_data = distribution_inputs(zemax, samples, geometry)
     distributions = {
-        name: stats.compare_distribution(*arrays, sigma=sigma, floor=cdf_floor)
-        for name, arrays in distribution_data.items()
+        key: stats.compare_distribution(
+            zemax.counts[key],
+            zemax.effective_samples(),
+            pooled.counts[key],
+            pooled.effective_samples(),
+            edges,
+            sigma=sigma,
+            floor=cdf_floor,
+        )
+        for key, edges in EDGES.items()
     }
     quantiles = {
-        name: {
+        key: {
             f"p{int(100 * quantile)}": {
-                "zemax": stats.weighted_quantile(zv, zw, quantile),
-                "raycrafter": stats.weighted_quantile(rv, rw, quantile),
+                "zemax": stats.histogram_quantile(zemax.counts[key], EDGES[key], quantile),
+                "raycrafter": stats.histogram_quantile(pooled.counts[key], EDGES[key], quantile),
             }
             for quantile in (0.5, 0.9)
         }
-        for name, (zv, zw, rv, rw) in distribution_data.items()
+        for key in EDGES
     }
 
-    failing = [name for name, item in fractions.items() if item.verdict == stats.FAIL]
+    in_verdict = {name for name, _, counted in FRACTION_METRICS if counted}
+    failing = [n for n, item in fractions.items() if item.verdict == stats.FAIL and n in in_verdict]
     failing += [name for name, item in distributions.items() if item.verdict == stats.FAIL]
     failing += [check["name"] for check in checks if not check["ok"]]
     result = {
         "mode": meta["mode"],
         "scattering_length_um": meta["scattering_length_um"],
         "depth_um": meta["depth_um"],
-        "folder": str(run.folder),
+        "folder": str(folder),
         "relative_folder": relative_folder,
         "verdict": "FAIL" if failing else "PASS",
         "failing": failing,
         "zemax_rays_launched": int(meta["rays_launched"]),
+        "zemax_detector_rows": zemax.rows,
         "raycrafter_photons_per_replicate": photons,
         "raycrafter_replicates": replicates,
         "raycrafter_seconds": round(seconds, 1),
+        "ofa_front_gaps_mm": geometry.front_gaps_mm,
+        "emitter_um": [1000.0 * size for size in scene["source_mm"]],
+        "box_mm": list(scene["box_mm"]),
         "fractions": {name: item.as_dict() for name, item in fractions.items()},
         "distributions": {name: item.as_dict() for name, item in distributions.items()},
         "quantiles": quantiles,
         "checks": checks,
         "warnings": warnings,
     }
-    plotting = {"distributions": distribution_data, "comparisons": distributions}
-    return result, plotting
+    histograms = {
+        key: {"zemax": zemax.counts[key], "raycrafter": pooled.counts[key]} for key in EDGES
+    }
+    return result, {"histograms": histograms, "comparisons": distributions}
 
 
 # --- finding the runs ------------------------------------------------------------------------
@@ -456,6 +600,16 @@ def found_folders(set_folder: Path) -> list[str]:
     )
 
 
+def failed_in_zemax(set_folder: Path, relative: str) -> list[Path]:
+    """Failed attempts at a grid point (``failed_runs/<set>/<stamp>/<point>`` beside the output)."""
+    root = set_folder
+    while root.name != layout.OUTPUT_FOLDER and root.parent != root:
+        root = root.parent
+    if root.name != layout.OUTPUT_FOLDER:
+        return []
+    return sorted(root.parent.glob(f"failed_runs/{set_folder.name}/*/{relative}"))
+
+
 def comparison_folder(set_folder: Path) -> Path:
     """Where the report goes: ``comparison/<set>`` beside the ``Zemax_reference_output`` folder."""
     set_folder = set_folder.resolve()
@@ -463,12 +617,6 @@ def comparison_folder(set_folder: Path) -> Path:
         if parent.name == layout.OUTPUT_FOLDER:
             return parent.parent / "comparison" / set_folder.relative_to(parent)
     return set_folder.parent / "comparison" / set_folder.name
-
-
-def check_not_reference_output(path: Path) -> None:
-    """Refuse a path inside a ``*_reference_output`` folder (ground truth is never written to)."""
-    if REFERENCE_FOLDER.search(path.resolve().as_posix() + "/"):
-        raise ValueError(f"refusing to write into reference output: {path}")
 
 
 def pinned_raycrafter_commit() -> str:
@@ -482,13 +630,17 @@ def pinned_raycrafter_commit() -> str:
 
 
 def compare_set(set_folder: Path, **options: Any) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Compare every grid point present in a set; return the report and the plotting data.
+    """Compare every grid point present in a set; return the report and the histograms.
 
-    A point whose run cannot be read is an ERROR in the report (the others are still compared);
-    a point whose run has not finished (no ``run.json``, which is written last) or is absent is
-    listed as not done.
+    A point that raises anything (an unreadable file, a scene that differs from the layout, a
+    crash) is an ERROR in the report and the others are still compared. A point whose run has not
+    finished (no ``run.json``, which is written last), failed in Zemax or is absent is listed as
+    not done. Only histograms are kept for plotting, so a whole set fits in memory.
     """
     set_folder = set_folder.resolve()
+    options = dict(options)
+    options["in_focus_gap_mm"] = options.get("in_focus_gap_mm") or in_focus_water_gap_mm()
+    options["patent_gap_mm"] = options.get("patent_gap_mm") or patent_water_gap_mm()
     present = found_folders(set_folder)
     expected = expected_folders(set_folder.name)
     wanted = sorted(set(present) | set(expected or ()))
@@ -496,17 +648,18 @@ def compare_set(set_folder: Path, **options: Any) -> tuple[dict[str, Any], dict[
     for relative in wanted:
         folder = set_folder / relative
         if relative not in present:
-            not_done.append({"folder": relative, "reason": "no output yet"})
+            failed = failed_in_zemax(set_folder, relative)
+            reason = f"failed in Zemax, see {failed[-1]}" if failed else "no output yet"
+            not_done.append({"folder": relative, "reason": reason})
         elif not (folder / "run.json").exists():
-            not_done.append(
-                {"folder": relative, "reason": "run.json missing (still being written?)"}
-            )
+            reason = "run.json missing (still being written?)"
+            not_done.append({"folder": relative, "reason": reason})
         else:
             try:
-                result, data = compare_run(load_run(folder), relative_folder=relative, **options)
+                result, data = compare_run(folder, relative_folder=relative, **options)
                 points.append(result)
                 plotting[relative] = data
-            except (OSError, ValueError, KeyError, json.JSONDecodeError) as problem:
+            except Exception as problem:  # noqa: BLE001 - any crash is this point's ERROR
                 errors.append({"folder": relative, "error": f"{type(problem).__name__}: {problem}"})
 
     if any(point["verdict"] == "FAIL" for point in points):
@@ -536,231 +689,16 @@ def compare_set(set_folder: Path, **options: Any) -> tuple[dict[str, Any], dict[
             "cdf_floor": options.get("cdf_floor", stats.CDF_FLOOR),
             "na_cone": NA_CONE,
             "ofa_diameter_mm": OFA_DIAMETER_MM,
-            "working_distance_mm": options.get(
-                "working_distance_mm", OBJECTIVE_WORKING_DISTANCE_MM
-            ),
-            "tolerances": "proposed, see log.md",
+            "in_focus_water_gap_at_depth_0_mm": options["in_focus_gap_mm"],
+            "patent_water_gap_at_depth_0_mm": options["patent_gap_mm"],
+            "radius_bin_um": float(RADIUS_EDGES_UM[1] - RADIUS_EDGES_UM[0]),
+            "angle_bin_deg": float(ANGLE_EDGES_DEG[1] - ANGLE_EDGES_DEG[0]),
+            "tolerances": "decided, see log.md",
         },
         "zemax_side_differences": list(ZEMAX_SIDE_DIFFERENCES),
+        "limits": list(LIMITS),
     }
     return report, plotting
-
-
-# --- the report ------------------------------------------------------------------------------
-
-
-def _json_safe(value: Any) -> Any:
-    """Replace non-finite numbers by strings so that the JSON is standard."""
-    if isinstance(value, float) and not math.isfinite(value):
-        return str(value)
-    if isinstance(value, dict):
-        return {key: _json_safe(item) for key, item in value.items()}
-    if isinstance(value, list | tuple):
-        return [_json_safe(item) for item in value]
-    return value
-
-
-def _point_label(point: dict[str, Any]) -> str:
-    return (
-        f"{point['mode']}, l_s {point['scattering_length_um']:g} um, depth {point['depth_um']:g} um"
-    )
-
-
-def markdown_report(report: dict[str, Any]) -> str:
-    """The report as Markdown: the verdict and every failure first, then the numbers."""
-    settings = report["settings"]
-    lines = [f"# Z1 comparison, set `{report['set']}`: Zemax NSC against RayCrafter Stage A", ""]
-    headline = (
-        f"**VERDICT: {report['verdict']}.** {report['points_compared']} grid points compared"
-        + (f" of {report['points_expected']} expected" if report["points_expected"] else "")
-        + f", {report['points_failed']} failed."
-    )
-    lines += [headline, ""]
-    for point in report["points"]:
-        if point["verdict"] == "FAIL":
-            lines.append(f"- **FAIL** {_point_label(point)}: {', '.join(point['failing'])}")
-    for item in report["errors"]:
-        lines.append(f"- **ERROR** `{item['folder']}`: {item['error']}")
-    for item in report["not_done"]:
-        lines.append(f"- **NOT DONE** `{item['folder']}`: {item['reason']}")
-    lines += [""]
-    lines += [
-        f"RayCrafter commit `{settings['raycrafter_commit'][:10]}`, {settings['replicates']} "
-        f"replicates of the Zemax photon count (seeds {settings['seed']} up). Tolerance, "
-        f"**proposed** (log.md): fractions {settings['sigma']:g} x combined SE with a floor of "
-        f"{settings['fraction_floor'] * 100:g} points of emitted; distributions KS distance "
-        f"D at the same tail probability with a floor of {settings['cdf_floor']:g}.",
-        "",
-    ]
-
-    lines += ["## Fractions of the emitted power", ""]
-    lines += [
-        "| point | quantity | Zemax | RayCrafter | difference | sigma | tolerance | verdict |",
-        "|---|---|---|---|---|---|---|---|",
-    ]
-    for point in report["points"]:
-        for key, label in FRACTION_METRICS:
-            item = point["fractions"][key]
-            verdict = "FAIL" if item["verdict"] == "FAIL" else "pass"
-            mark = f"**{item['verdict']}**" if item["verdict"] == "FAIL" else verdict
-            lines.append(
-                f"| {_point_label(point)} | {label} | "
-                f"{item['zemax']:.4f} +- {item['zemax_standard_error']:.4f} | "
-                f"{item['raycrafter']:.4f} +- {item['raycrafter_standard_error']:.4f} | "
-                f"{item['difference']:+.4f} | {_sigma_text(item['sigmas'])} | "
-                f"{item['tolerance']:.4f} ({item['tolerance_set_by']}) | {mark} |"
-            )
-    lines += ["", "## Distributions (KS distance D between the CDFs)", ""]
-    lines += [
-        "| point | quantity | D | tolerance | median Zemax / RayCrafter | p90 Zemax / RayCrafter "
-        "| verdict |",
-        "|---|---|---|---|---|---|---|",
-    ]
-    for point in report["points"]:
-        for key, label in DISTRIBUTIONS:
-            item = point["distributions"][key]
-            median = point["quantiles"][key]["p50"]
-            upper = point["quantiles"][key]["p90"]
-            mark = f"**{item['verdict']}**" if item["verdict"] == "FAIL" else "pass"
-            lines.append(
-                f"| {_point_label(point)} | {label} | {item['max_abs_cdf_difference']:.4f} "
-                f"(at {item['at_value']:.4g}) | {item['tolerance']:.4f} "
-                f"({item['tolerance_set_by']}) | {median['zemax']:.4g} / {median['raycrafter']:.4g} "
-                f"| {upper['zemax']:.4g} / {upper['raycrafter']:.4g} | {mark} |"
-            )
-
-    notes = [
-        f"- {_point_label(point)}: {text}"
-        for point in report["points"]
-        for text in point["warnings"]
-    ]
-    notes += [
-        f"- **FAIL** {_point_label(point)}: check `{check['name']}`: {check['detail']}"
-        for point in report["points"]
-        for check in point["checks"]
-        if not check["ok"]
-    ]
-    if notes:
-        lines += ["", "## Warnings and failed data checks", ""] + notes
-    lines += ["", "## Zemax-side differences (stated, not copied; Rob decides)", ""]
-    lines += [f"- {text}" for text in report["zemax_side_differences"]]
-    lines += [
-        "",
-        "<details><summary>More detail: what is compared</summary>",
-        "",
-        "Zemax rows are the segments that hit the detector in the water, 0.02 mm above the "
-        "coverslip. RayCrafter's escaped photons are carried through the coverslip and water "
-        "(Snell's law, straight rays) to the same plane. Radius is taken at the tissue top by "
-        "carrying the Zemax rays back the same way. Angles are in the water, where Zemax "
-        "records them. The OFA is the share crossing a "
-        f"O{settings['ofa_diameter_mm']:g} mm disc at the front-vertex plane, "
-        f"{settings['working_distance_mm']:g} mm above the coverslip (the patent's working "
-        "distance, as `reproduction/` places the objective), the rays straight through the "
-        "water. The plan's NA 0.95 cone is `n sin(theta) <= 0.95` in the water. The error of a "
-        "Zemax fraction is the spread of its per-ray power; RayCrafter's is the larger of the "
-        "binomial and the replicate error.",
-        "",
-        "</details>",
-        "",
-    ]
-    return "\n".join(lines)
-
-
-def _sigma_text(sigmas: Any) -> str:
-    return "inf" if sigmas == "inf" or sigmas == math.inf else f"{sigmas:.1f}"
-
-
-def write_report(
-    report: dict[str, Any], plotting: dict[str, Any], folder: Path, plots: bool = True
-):
-    """Write ``comparison.json``, ``comparison.md`` and the plots into ``folder``."""
-    check_not_reference_output(folder)
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "comparison.json").write_text(
-        json.dumps(_json_safe(report), indent=2, allow_nan=False) + "\n", encoding="utf-8"
-    )
-    (folder / "comparison.md").write_text(markdown_report(report), encoding="utf-8")
-    if plots and report["points"]:
-        draw_plots(report, plotting, folder)
-
-
-# --- the plots -------------------------------------------------------------------------------
-
-
-def draw_plots(report: dict[str, Any], plotting: dict[str, Any], folder: Path) -> None:
-    """One figure per grid point (CDFs and their difference), and a summary of the margins."""
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    for point in report["points"]:
-        relative = point["relative_folder"]
-        data = plotting[relative]
-        figure, axes = plt.subplots(2, 2, figsize=(9, 6), sharex="col", height_ratios=(3, 1.5))
-        for column, (key, label) in enumerate(DISTRIBUTIONS):
-            zemax_values, zemax_weights, rc_values, rc_weights = data["distributions"][key]
-            grid, difference = stats.weighted_cdf_difference(
-                zemax_values, zemax_weights, rc_values, rc_weights
-            )
-            zemax_cdf = _cdf_at(grid, zemax_values, zemax_weights)
-            comparison = data["comparisons"][key]
-            colour = "tab:red" if comparison.verdict == stats.FAIL else "tab:green"
-            axes[0, column].step(grid, zemax_cdf, where="post", label="Zemax")
-            axes[0, column].step(
-                grid, zemax_cdf + difference, where="post", ls="--", label="RayCrafter"
-            )
-            axes[0, column].set_ylabel("cumulative fraction")
-            axes[0, column].set_title(
-                f"{label}\nD = {comparison.max_abs_cdf_difference:.4f}, tolerance "
-                f"{comparison.tolerance:.4f}: {comparison.verdict}",
-                color=colour,
-                fontsize=9,
-            )
-            axes[0, column].legend()
-            axes[1, column].step(grid, difference, where="post", color=colour)
-            for sign in (1, -1):
-                axes[1, column].axhline(sign * comparison.tolerance, color="k", ls=":", lw=1)
-            axes[1, column].set_ylabel("RayCrafter - Zemax")
-            axes[1, column].set_xlabel(label)
-        figure.suptitle(f"{_point_label(point)}: {point['verdict']}")
-        figure.tight_layout()
-        figure.savefig(folder / f"{relative.replace('/', '_')}.png", dpi=110)
-        plt.close(figure)
-
-    _draw_summary(report, folder, plt)
-
-
-def _cdf_at(grid: np.ndarray, values: np.ndarray, weights: np.ndarray) -> np.ndarray:
-    order = np.argsort(values, kind="stable")
-    cumulative = np.concatenate(([0.0], np.cumsum(weights[order]))) / weights.sum()
-    return cumulative[np.searchsorted(values[order], grid, side="right")]
-
-
-def _draw_summary(report: dict[str, Any], folder: Path, plt: Any) -> None:
-    """How close each comparison is to its tolerance (1 is the limit; red is a failure)."""
-    rows = []
-    for point in report["points"]:
-        for key, label in FRACTION_METRICS:
-            item = point["fractions"][key]
-            rows.append(
-                (f"{_point_label(point)}: {label}", abs(item["difference"]) / item["tolerance"])
-            )
-        for key, label in DISTRIBUTIONS:
-            item = point["distributions"][key]
-            rows.append((f"{_point_label(point)}: {label}", item["ratio_to_tolerance"]))
-    figure, axis = plt.subplots(figsize=(9, 0.3 * len(rows) + 1.5))
-    positions = np.arange(len(rows))
-    ratios = np.array([ratio for _, ratio in rows])
-    axis.barh(positions, ratios, color=np.where(ratios > 1, "tab:red", "tab:green"))
-    axis.axvline(1.0, color="k", ls="--")
-    axis.set_yticks(positions, [label for label, _ in rows], fontsize=7)
-    axis.invert_yaxis()
-    axis.set_xlabel("difference / tolerance (above 1 fails)")
-    axis.set_title(f"Z1 comparison, set {report['set']}: {report['verdict']}")
-    figure.tight_layout()
-    figure.savefig(folder / "summary.png", dpi=110)
-    plt.close(figure)
 
 
 # --- command line ----------------------------------------------------------------------------
@@ -781,7 +719,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--sigma", type=float, default=stats.SIGMA)
     parser.add_argument("--fraction-floor", type=float, default=stats.FRACTION_FLOOR)
     parser.add_argument("--cdf-floor", type=float, default=stats.CDF_FLOOR)
-    parser.add_argument("--working-distance-mm", type=float, default=OBJECTIVE_WORKING_DISTANCE_MM)
+    parser.add_argument(
+        "--in-focus-gap-mm",
+        type=float,
+        help="water gap at depth 0 for the OFA (default: water_gap_in_focus_mm of reproduction/)",
+    )
     parser.add_argument("--no-plots", action="store_true")
     return parser
 
@@ -802,7 +744,7 @@ def main(argv: list[str] | None = None) -> int:
         "sigma": arguments.sigma,
         "fraction_floor": arguments.fraction_floor,
         "cdf_floor": arguments.cdf_floor,
-        "working_distance_mm": arguments.working_distance_mm,
+        "in_focus_gap_mm": arguments.in_focus_gap_mm,
     }
     verdicts = []
     for set_folder in arguments.set_folders:
@@ -810,10 +752,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: {set_folder} is not a folder", file=sys.stderr)
             verdicts.append("ERROR")
             continue
-        destination = arguments.output or comparison_folder(set_folder)
-        check_not_reference_output(destination)
-        report, plotting = compare_set(set_folder, **options)
-        write_report(report, plotting, destination, plots=not arguments.no_plots)
+        try:
+            destination = arguments.output or comparison_folder(set_folder)
+            check_not_reference_output(destination)
+            report, plotting = compare_set(set_folder, **options)
+            write_report(report, plotting, destination, plots=not arguments.no_plots)
+        except Exception as problem:  # noqa: BLE001 - never exit with the FAIL status by accident
+            print(f"ERROR: {set_folder}: {type(problem).__name__}: {problem}", file=sys.stderr)
+            verdicts.append("ERROR")
+            continue
         print(markdown_report(report).split("## Fractions")[0].strip())
         print(f"report: {destination}")
         verdicts.append(report["verdict"])

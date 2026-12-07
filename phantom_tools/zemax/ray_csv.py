@@ -33,7 +33,9 @@ This module needs numpy only.
 from __future__ import annotations
 
 import gzip
+import itertools
 import json
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -161,6 +163,41 @@ def read_rays(path: Path) -> dict[str, np.ndarray]:
     }
 
 
+def read_rays_in_chunks(
+    path: Path, names: tuple[str, ...], chunk_rows: int = 250_000
+) -> Iterator[dict[str, np.ndarray]]:
+    """Read only the columns ``names`` of a ``rays.csv.gz``, ``chunk_rows`` rows at a time.
+
+    For files too big to hold whole (a full-grid ``fresnel`` point can have millions of rows).
+    Integer columns come back as int64 and the rest as float64, as in ``read_rays``; an empty
+    file yields nothing.
+
+    Raises
+    ------
+    ValueError
+        If the header is not the schema's or a name is not a column.
+    """
+    unknown = [name for name in names if name not in COLUMN_NAMES]
+    if unknown:
+        raise ValueError(f"not columns: {unknown}")
+    positions = [COLUMN_NAMES.index(name) for name in names]
+    with gzip.open(path, "rt", encoding="ascii") as stream:
+        header = stream.readline().strip().split(",")
+        if tuple(header) != COLUMN_NAMES:
+            raise ValueError(f"{path}: columns are {header}, expected {list(COLUMN_NAMES)}")
+        while True:
+            lines = [line for line in itertools.islice(stream, chunk_rows) if line.strip()]
+            if not lines:
+                return
+            table = np.loadtxt(lines, delimiter=",", usecols=positions, ndmin=2)
+            yield {
+                name: table[:, index].astype(np.int64)
+                if name in INTEGER_COLUMNS
+                else table[:, index]
+                for index, name in enumerate(names)
+            }
+
+
 @dataclass(frozen=True)
 class RayRun:
     """One run read back: its rays and its metadata."""
@@ -192,8 +229,8 @@ class RayRun:
         return 1000.0 * np.hypot(self.rays["x_mm"], self.rays["y_mm"])
 
 
-def load_run(folder: Path) -> RayRun:
-    """Read a run folder (``rays.csv.gz`` and ``meta.json``).
+def load_meta(folder: Path) -> dict[str, Any]:
+    """Read and check a run folder's ``meta.json``.
 
     Raises
     ------
@@ -206,4 +243,16 @@ def load_run(folder: Path) -> RayRun:
         raise ValueError(f"{folder / META_FILE}: missing {missing}")
     if meta["schema_version"] != SCHEMA_VERSION:
         raise ValueError(f"{folder}: schema {meta['schema_version']}, this reads {SCHEMA_VERSION}")
+    return meta
+
+
+def load_run(folder: Path) -> RayRun:
+    """Read a run folder (``rays.csv.gz`` and ``meta.json``) whole.
+
+    Raises
+    ------
+    ValueError
+        If the metadata lacks a required key or has another schema version.
+    """
+    meta = load_meta(folder)
     return RayRun(folder, read_rays(folder / RAYS_FILE), meta)
