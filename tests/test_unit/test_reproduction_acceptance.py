@@ -120,11 +120,9 @@ def test_ordering_ties_and_swaps():
 
 
 def test_synthetic_results_that_follow_the_paper():
-    """Every check passes except the fall: the digitised Optimised curve itself falls 13 %."""
+    """Every check passes when the model is the digitised curves."""
     rows = acceptance.acceptance_rows(synthetic_results(), load_digitised())
-    failed = [row["check"] for row in rows if not row["passed"]]
-    assert failed == ["Optimised falls by < 10 % (relative) over 0-1000 um"]
-    assert rows[0]["check"] == failed[0]  # failures first
+    assert [row["check"] for row in rows if not row["passed"]] == []
     for row in rows:
         if row["worst_difference_points"] is not None:
             assert abs(row["worst_difference_points"]) <= 1.0  # midpoints are within the ranges
@@ -190,11 +188,15 @@ def test_a_flat_ofa_fails_the_rise():
     assert failed == ["Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 um"]
 
 
-def test_the_fall_row_is_marked_not_discriminating():
-    row = acceptance.optimised_fall_row(synthetic_results(), load_digitised())
-    assert row["discriminating"] is False
-    assert "digitised curve itself fails" in row["detail"]
-    assert "(not discriminating)" in acceptance.markdown_table([row])
+def test_the_fall_is_compared_with_the_digitised_fall():
+    results = synthetic_results()
+    row = acceptance.optimised_fall_row(results, load_digitised())
+    assert "digitised 67 -> 58 %, fall 13.4 %" in row["detail"]
+    assert row["passed"] and abs(row["worst_difference_points"]) < 1.0
+    run = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)
+    run["places"]["Detector"]["fraction_of_oba"] = [0.6] * len(run["depths_um"])  # flat
+    row = acceptance.optimised_fall_row(results, load_digitised())
+    assert not row["passed"] and row["worst_difference_points"] == pytest.approx(-13.4, abs=0.1)
 
 
 def test_readme_tables_regenerate_from_the_committed_json():

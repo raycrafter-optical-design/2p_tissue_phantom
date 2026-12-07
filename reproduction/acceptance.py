@@ -9,10 +9,9 @@ The checks are those of the plan's WP5, computed from the results JSON
   other count as tied and are not checked: each digitised value is uncertain by about 2 points);
 - Fig. 5b at 1000 um: the share of the OBA's light inside Ø38 (theta_f 10.1 degrees) within
   +-FIG_5A_6B_TOLERANCE points of the digitised value at 10 degrees, for each l_s;
-- the Optimised path falls from 0 to 1000 um, by less than OPTIMISED_FALL_LIMIT (relative): the
-  paper's "falling by less than 10 %". A rise fails (the trend differs). The digitised curve itself
-  falls 13 %, so the check does not discriminate: the row says so and shows both falls with the
-  model's standard error (Rob decides the rule);
+- the Optimised path's relative fall from 0 to 1000 um is within FALL_TOLERANCE_POINTS percentage
+  points of the digitised curve's own fall (13.4 %) (Rob, 2026-12-07: the paper's "falling by less
+  than 10 %" does not discriminate, as its own curve falls 13 %);
 - the plan's trends (``trend_rows``; tolerances logged in log.md): the OFA rises by at least
   OFA_RISE_POINTS to 2 l_s and stays within PLATEAU_RANGE_POINTS from 2 to 10 l_s; the OBA peaks at
   OBA_PEAK_RANGE_L_S and falls by at least OBA_FALL_POINTS by 10 l_s; the detector runs parallel
@@ -34,7 +33,7 @@ import numpy as np
 FIG_5A_6B_TOLERANCE = 3.0
 FIG_6C_TOLERANCE = 6.0
 ORDER_TIE_POINTS = 4.0
-OPTIMISED_FALL_LIMIT = 0.10
+FALL_TOLERANCE_POINTS = 5.0  # Rob, 2026-12-07
 FALL_DEPTHS_UM = (0.0, 1000.0)
 OFA_RISE_POINTS = 1.0  # paper: +7, +4, +2 points from 0 to 2 l_s
 PLATEAU_RANGE_POINTS = 3.0  # paper: within 2 points from 2 to 10 l_s
@@ -192,10 +191,8 @@ def _row(
     result: dict,
     detail: str = "",
     extra: bool = False,
-    discriminating: bool = True,
 ) -> dict:
     return {
-        "discriminating": discriminating,
         "check": check,
         "tolerance": tolerance,
         "worst_difference_points": result.get("worst_difference_points"),
@@ -334,18 +331,21 @@ def optimised_fall_row(results: dict, digitised: dict) -> dict:
     fall_error = (end / start) * math.hypot(start_error / start, end_error / end)
     paper = {point["x"]: point["y"] for point in entry["points"] if "y" in point}
     paper_fall = (paper[FALL_DEPTHS_UM[0]] - paper[FALL_DEPTHS_UM[1]]) / paper[FALL_DEPTHS_UM[0]]
-    paper_passes = 0.0 <= paper_fall < OPTIMISED_FALL_LIMIT
+    difference = 100 * (fall - paper_fall)
     return _row(
-        "Optimised falls by < 10 % (relative) over 0-1000 um",
-        f"0 <= fall < {100 * OPTIMISED_FALL_LIMIT:g} %",
-        {"passed": 0.0 <= fall < OPTIMISED_FALL_LIMIT},
+        "Optimised relative fall over 0-1000 um matches the digitised fall",
+        f"±{FALL_TOLERANCE_POINTS:g} points of the digitised fall",
+        {
+            "passed": abs(difference) <= FALL_TOLERANCE_POINTS,
+            "worst_difference_points": difference,
+            "worst_at_depth_um": list(FALL_DEPTHS_UM),
+            "standard_error_points": 100 * fall_error,
+        },
         detail=(
-            f"not discriminating: the digitised curve itself {'passes' if paper_passes else 'fails'}. "
-            f"Model {start:.1f} -> {end:.1f} %, fall {100 * fall:.1f} ± {100 * fall_error:.1f} %; "
+            f"model {start:.1f} -> {end:.1f} %, fall {100 * fall:.1f} ± {100 * fall_error:.1f} %; "
             f"digitised {paper[FALL_DEPTHS_UM[0]]:g} -> {paper[FALL_DEPTHS_UM[1]]:g} %, fall "
             f"{100 * paper_fall:.1f} %"
         ),
-        discriminating=False,
     )
 
 
@@ -573,8 +573,6 @@ def markdown_table(rows: list[dict]) -> str:
         )
         error = row["standard_error_points"]
         verdict = "PASS" if row["passed"] else "**FAIL**"
-        if not row.get("discriminating", True):
-            verdict += " (not discriminating)"
         lines.append(
             f"| {verdict} | {row['check']} | {row['tolerance']} | "
             f"{_number(row['worst_difference_points'])} | {at_text} | "
