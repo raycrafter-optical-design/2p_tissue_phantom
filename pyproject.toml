@@ -1,0 +1,53 @@
+[project]
+name = "phantom_tools"
+authors = [{name = "Rob Campbell"}]
+description = "Scattering tissue phantoms for two-photon collection paths: validation against Zinter & Levene (2011) and Zemax"
+readme = "README.md"
+requires-python = ">=3.12.0"
+version = "0.1.0"
+
+# RayCrafter does the calculations and is pinned to one commit of its `tissue-phantom` branch.
+# Move the pin to evaluate a newer commit, then re-run the analyses.
+dependencies = [
+  "optiland>=0.6.3,<0.7",
+  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@ad4a50b225d9fbf3dc97c8c66060c9fc984fa87d",
+  "numpy",
+  "scipy",
+  "matplotlib",
+]
+
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pre-commit",
+  "ruff",
+]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["phantom_tools*"]
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:optiland.*",
+]
+
+[tool.ruff]
+line-length = 100
+exclude = ["__init__.py", "build", ".eggs"]
+lint.select = ["E", "F", "I"]
+fix = true
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 120
+
+[tool.codespell]
+skip = '.git,*.json,*.zmx,*.ZMX,*.zda,*.ZDA,*.csv'
+check-hidden = true

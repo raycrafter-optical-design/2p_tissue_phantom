@@ -13,10 +13,27 @@ In deep two-photon imaging most of the collected fluorescence has been scattered
 objective's back aperture spread in position and angle, and a collection path that delivers
 all of the ballistic light can lose much of the scattered light.
 
-## What is here
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `phantom_tools/` | Python package: comparison scripts, page builder, Zemax scripts (added as the work goes) |
+| `paper/` | Values digitised from the paper's figures (labelled as digitised) |
+| `tests/test_unit/` | Fast tests on small synthetic data |
+| `log.md` | Decisions and why |
+| `CLAUDE.md` | Rules for coding agents and humans |
 
 Work is tracked as GitHub issues grouped into milestones (one per work package). A website with
 the models and their validations will be published from this repository.
+
+## Set-up
+
+```
+export UV_PROJECT_ENVIRONMENT=~/uv_venvs/2p_tissue_phantom_mac   # keep the venv out of Dropbox
+uv sync --extra dev
+uv run pre-commit install
+uv run pytest
+```
 
 ## Licence
 
