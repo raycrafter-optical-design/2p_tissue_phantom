@@ -36,7 +36,7 @@ the mode is assumed to mean).
 - `detector_hits_downward` is 0 for both modes (the absorbing detector sees no light coming back
   down), and `rays_with_multiple_detector_hits` is 0 for `no_fresnel`.
 - `tissue_top_face` is one face number (see "The scene").
-- `model_glass_index_read_back` is 1.335884 (RayCrafter's water at 520 nm).
+- `model_glass_index_read_back` is 1.335 (the tissue model glass, set by the script; water is a separate 1.33588).
 
 Everything is also in
 
