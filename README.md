@@ -21,6 +21,9 @@ all of the ballistic light can lose much of the scattered light.
 | `paper/` | Paper values as JSON (figures digitised by eye, set-up tagged stated/derived/assumed) and a README |
 | `phantom_tools/paper.py` | Loaders for `paper/` and geometry helpers (`theta_f_deg()`, `non_scattering_fraction()`, `plano_convex_prescription()`) |
 | `phantom_tools/olympus_patent.py` | Loads, builds (Optiland) and checks the Olympus 20×/0.94W prescription from US 6,501,603 B2 |
+| `phantom_tools/patent_objective.py`, `patent_objective_forward.py`, `patent_objective_user_part.py`, `patent_objective_checks.py`, `patent_objective_glass.py` | The generic patent-objective pipeline (load, closure checks, apertures, `.zmx` and user part, checks in RayCrafter, nearest catalogue glass), driven by each objective's `objective.json`. The `olympus_*.py` modules are thin wrappers of it for the 20×; run `python -m phantom_tools.patent_objective <folder>` and the same for the others |
+| `objectives/nikon_cfi75_lwd16xw/` | Nikon CFI75 LWD 16X W, Examples 1 to 3 of JP 2005-189732 A (Example 1 default), with the same files as the 20× (see its README) |
+| `objectives/olympus_lumplfln40xw/` | Olympus LUMPLFLN40XW, Examples 1 and 2 of JP H08-292374 A (Example 1 default), with the same files (see its README) |
 | `objectives/olympus_xlumplfln20xw/` | That prescription as printed in the patent, its stated values, corrections and glass substitutions, plus the forward `.zmx` files, the apertures (`apertures.json` inputs and variants, `apertures_embodiment4.csv` result) and the RayCrafter user part in `user_part/` (see its README) |
 | `phantom_tools/olympus_forward.py` | The objective sample to back aperture with apertures: derivation of the clear semi-diameters from ray traces, edge thickness, collection by emitter distance |
 | `phantom_tools/olympus_user_part.py` | Writes the `.zmx` files (Optiland, then RayCrafter's `load_zmx`/`save_zmx`) and the RayCrafter user part |

@@ -1,0 +1,356 @@
+{
+ "import_notes": {
+  "nikon_cfi75_lwd16xw_jp2005189732_ex1.zmx": [
+   "9 lens(es) are not in the catalogue and were named \"Imported lens N\".",
+   "In the file the object is in Custom (nd 1.33306, Vd 55.8), which RayCrafter holds as the medium of that gap, not as glass.",
+   "The stop (surface 27) is in air and was imported as an aperture, the stop, 20 mm across (the file's aperture there).",
+   "The file's real ray aiming is reproduced: each field is launched to fill the stop."
+  ],
+  "nikon_cfi75_lwd16xw_jp2005189732_ex1_model_glass.zmx": [
+   "The file has a model glass (index 1.4585, Abbe number 67.85). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.804, Abbe number 46.58). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.5924, Abbe number 68.33). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.56907, Abbe number 71.31). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.49782, Abbe number 82.52). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.65412, Abbe number 39.68). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.43385, Abbe number 95.25). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.5168, Abbe number 64.1). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.6134, Abbe number 44.27). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.6516, Abbe number 58.54). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.6228, Abbe number 57.03). Its index at other wavelengths follows Zemax's model glass formula.",
+   "The file has a model glass (index 1.65411, Abbe number 39.68). Its index at other wavelengths follows Zemax's model glass formula.",
+   "9 lens(es) are not in the catalogue and were named \"Imported lens N\".",
+   "In the file the object is in Custom (nd 1.33306, Vd 55.8), which RayCrafter holds as the medium of that gap, not as glass.",
+   "The stop (surface 27) is in air and was imported as an aperture, the stop, 20 mm across (the file's aperture there).",
+   "The file's real ray aiming is reproduced: each field is launched to fill the stop."
+  ]
+ },
+ "efl_mm": {
+  "part, catalogue glass, 520 nm": 12.49518505252268,
+  "part, catalogue glass, d line": 12.499494995500546,
+  "model-glass .zmx, d line": 12.498726357419532
+ },
+ "numerical_aperture": {
+  "default (OBA O20 is the stop)": {
+   "collected share of all light": 0.09947346962106457,
+   "n sin(theta) from the share": 0.7979608457908903
+  },
+  "ideal NA 0.8 cone": {
+   "collected share of all light": 0.10004614184865307,
+   "n sin(theta) from the share": 0.8
+  }
+ },
+ "wavefront_520nm": {
+  "NA 0.8 (patent) pupil": {
+   "rms at the patent's WD (waves)": 0.0074676301663619046,
+   "best-focus shift of the object (um)": -0.01208319615942271,
+   "rms at best focus (waves)": 0.007250167579029713
+  }
+ },
+ "raycrafter_water": {
+  "collected share of all light": 0.09926644887263364,
+  "best-focus shift of the object (um)": -0.9311779563830203,
+  "rms at best focus (waves)": 0.006322862235092564
+ },
+ "back_aperture": {
+  "elements in the part": 10,
+  "part stores is_back_aperture": true,
+  "inserted part: objective element index": 9,
+  "inserted part: objective last surface": 27,
+  "marked: elements in objective_only": 10,
+  "elements on the bench": 10
+ },
+ "collected_share": {
+  "Default: back aperture O20.0 mm (2 F NA) at the rear vertex is the stop; front face limited by the O6.0 mm nose tip": {
+   "0.0": 0.0995112887519752,
+   "0.1": 0.0995112887519752,
+   "0.34": 0.09683771587566985,
+   "0.69": 0.08936077478091761,
+   "1.0": 0.07880242765923719,
+   "1.5": 0.058274825744553775
+  },
+  "Sensitivity: front face not limited by the nose tip, back aperture O20.0 mm": {
+   "0.0": 0.0995112887519752,
+   "0.1": 0.0995112887519752,
+   "0.34": 0.09683771587566985,
+   "0.69": 0.09094679258889536,
+   "1.0": 0.08274481478192473,
+   "1.5": 0.06421106382584192
+  },
+  "Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone)": {
+   "0.0": 0.0995112887519752,
+   "0.1": 0.0995112887519752,
+   "0.34": 0.10019101066967993,
+   "0.69": 0.09022175587667695,
+   "1.0": 0.07889305724826448,
+   "1.5": 0.058274825744553775
+  },
+  "Sensitivity: back aperture O18.0 mm": {
+   "0.0": 0.07830396491958704,
+   "0.1": 0.07889305724826448,
+   "0.34": 0.07939151998791463,
+   "0.69": 0.07694452108417754,
+   "1.0": 0.06779093259242026,
+   "1.5": 0.0492118668418238
+  },
+  "Sensitivity: back aperture O22.0 mm": {
+   "0.0": 0.10766795176443218,
+   "0.1": 0.10766795176443218,
+   "0.34": 0.10671634107964553,
+   "0.69": 0.09960191834100249,
+   "1.0": 0.08877168245224017,
+   "1.5": 0.06788156218144756
+  },
+  "Default OBA, wanted radii with zero edge thickness (the geometric limit)": {
+   "0.0": 0.0995112887519752,
+   "0.1": 0.0995112887519752,
+   "0.34": 0.09683771587566985,
+   "0.69": 0.08936077478091761,
+   "1.0": 0.07880242765923719,
+   "1.5": 0.058274825744553775
+  },
+  "Default OBA, every lens as wide as the 0.1 / 0.05 mm edge rule allows": {
+   "0.0": 0.0995112887519752,
+   "0.1": 0.0995112887519752,
+   "0.34": 0.10019101066967993,
+   "0.69": 0.09022175587667695,
+   "1.0": 0.07889305724826448,
+   "1.5": 0.058274825744553775
+  }
+ },
+ "convergence_default_at_0_69_mm": {
+  "50": 0.090085811493136,
+  "100": 0.08954203395897221,
+  "200": 0.08936077478091761,
+  "400": 0.08942874697268809
+ },
+ "collection_vs_forward": {
+  "0.0": {
+   "RayCrafter compute_collection": 0.09947346962106457,
+   "forward trace, averaged over the field disc": 0.0995112887519752
+  },
+  "0.34": {
+   "RayCrafter compute_collection": 0.09831266874275063,
+   "forward trace, averaged over the field disc": 0.09831044669736348
+  },
+  "0.69": {
+   "RayCrafter compute_collection": 0.09448397405960096,
+   "forward trace, averaged over the field disc": 0.09447379409520779
+  }
+ },
+ "edge_thickness": [
+  {
+   "first": "1",
+   "second": "2",
+   "is_glass": true,
+   "centre_mm": 2.0,
+   "edge_mm": 0.10097579181529093,
+   "measured_at_mm": 3.156
+  },
+  {
+   "first": "2",
+   "second": "3",
+   "is_glass": true,
+   "centre_mm": 7.5,
+   "edge_mm": 5.346213434713294,
+   "measured_at_mm": 7.9
+  },
+  {
+   "first": "3",
+   "second": "4",
+   "is_glass": false,
+   "centre_mm": 0.2,
+   "edge_mm": 2.4377963426192277,
+   "measured_at_mm": 9.05
+  },
+  {
+   "first": "4",
+   "second": "5",
+   "is_glass": true,
+   "centre_mm": 3.3,
+   "edge_mm": 1.4383226158914821,
+   "measured_at_mm": 9.8
+  },
+  {
+   "first": "5",
+   "second": "6",
+   "is_glass": false,
+   "centre_mm": 0.15,
+   "edge_mm": 2.507008604886559,
+   "measured_at_mm": 10.55
+  },
+  {
+   "first": "6",
+   "second": "7",
+   "is_glass": true,
+   "centre_mm": 3.4,
+   "edge_mm": 1.5010284384682016,
+   "measured_at_mm": 11.0
+  },
+  {
+   "first": "7",
+   "second": "8",
+   "is_glass": false,
+   "centre_mm": 0.2,
+   "edge_mm": 3.98223489819516,
+   "measured_at_mm": 11.45
+  },
+  {
+   "first": "8",
+   "second": "9",
+   "is_glass": true,
+   "centre_mm": 4.3,
+   "edge_mm": 0.7943909279016728,
+   "measured_at_mm": 11.5
+  },
+  {
+   "first": "9",
+   "second": "10",
+   "is_glass": true,
+   "centre_mm": 1.2,
+   "edge_mm": 5.477321768970385,
+   "measured_at_mm": 11.95
+  },
+  {
+   "first": "10",
+   "second": "11",
+   "is_glass": true,
+   "centre_mm": 6.4,
+   "edge_mm": 1.519809018004528,
+   "measured_at_mm": 12.2
+  },
+  {
+   "first": "11",
+   "second": "12",
+   "is_glass": false,
+   "centre_mm": 0.1,
+   "edge_mm": 5.044505287904878,
+   "measured_at_mm": 12.2
+  },
+  {
+   "first": "12",
+   "second": "13",
+   "is_glass": true,
+   "centre_mm": 1.5,
+   "edge_mm": 3.658155590219433,
+   "measured_at_mm": 11.9
+  },
+  {
+   "first": "13",
+   "second": "14",
+   "is_glass": true,
+   "centre_mm": 7.5,
+   "edge_mm": 1.9998171259091393,
+   "measured_at_mm": 11.5
+  },
+  {
+   "first": "14",
+   "second": "15",
+   "is_glass": true,
+   "centre_mm": 1.5,
+   "edge_mm": 4.600342737409623,
+   "measured_at_mm": 11.3
+  },
+  {
+   "first": "15",
+   "second": "16",
+   "is_glass": false,
+   "centre_mm": 0.2,
+   "edge_mm": 1.4521803172129077,
+   "measured_at_mm": 11.15
+  },
+  {
+   "first": "16",
+   "second": "17",
+   "is_glass": true,
+   "centre_mm": 5.2,
+   "edge_mm": 1.0196423754048718,
+   "measured_at_mm": 11.15
+  },
+  {
+   "first": "17",
+   "second": "18",
+   "is_glass": true,
+   "centre_mm": 1.2,
+   "edge_mm": 4.094157323614216,
+   "measured_at_mm": 11.0
+  },
+  {
+   "first": "18",
+   "second": "19",
+   "is_glass": false,
+   "centre_mm": 0.2,
+   "edge_mm": 2.455851664765345,
+   "measured_at_mm": 10.4
+  },
+  {
+   "first": "19",
+   "second": "20",
+   "is_glass": true,
+   "centre_mm": 6.4,
+   "edge_mm": 2.681274943093955,
+   "measured_at_mm": 10.15
+  },
+  {
+   "first": "20",
+   "second": "21",
+   "is_glass": true,
+   "centre_mm": 5.5,
+   "edge_mm": 8.24774451474961,
+   "measured_at_mm": 9.2
+  },
+  {
+   "first": "21",
+   "second": "22",
+   "is_glass": false,
+   "centre_mm": 5.5,
+   "edge_mm": 0.3241550085505054,
+   "measured_at_mm": 6.75
+  },
+  {
+   "first": "22",
+   "second": "23",
+   "is_glass": true,
+   "centre_mm": 4.8,
+   "edge_mm": 7.360964343393738,
+   "measured_at_mm": 9.0
+  },
+  {
+   "first": "23",
+   "second": "24",
+   "is_glass": true,
+   "centre_mm": 5.4,
+   "edge_mm": 2.166327621928952,
+   "measured_at_mm": 9.75
+  },
+  {
+   "first": "24",
+   "second": "25",
+   "is_glass": false,
+   "centre_mm": 0.2,
+   "edge_mm": 2.4622500971386616,
+   "measured_at_mm": 9.95
+  },
+  {
+   "first": "25",
+   "second": "26",
+   "is_glass": true,
+   "centre_mm": 2.5,
+   "edge_mm": 1.8553286058662763,
+   "measured_at_mm": 10.2
+  }
+ ],
+ "back_focal_point": {
+  "back focal point, from the rear vertex (mm; negative = inside)": -34.50016329110263,
+  "back focal point, past patent surface": 16,
+  "back focal point, mm after that surface": 2.399836708897361
+ },
+ "pupils_default_stop_at_rear_vertex": {
+  "entrance pupil, from the first vertex (mm)": -9.037043341946655,
+  "chief ray angle in water at the field edge (deg)": 6.520290680085931
+ },
+ "rear_beam_widest_ray_radius_mm": {
+  "0.0": 10.016799927133674,
+  "0.69": 11.718643893576846
+ }
+}

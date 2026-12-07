@@ -1,0 +1,37 @@
+{
+  "_comment": "Names this objective's files for the generic patent pipeline (phantom_tools/patent_objective*.py). Paths are relative to this folder.",
+  "name": "Nikon CFI75 LWD 16X W (JP2005189732)",
+  "design_word": "Example",
+  "report_title": "Nikon CFI75 LWD 16X W (JP2005189732, example 1)",
+  "designs": [
+    1,
+    2,
+    3
+  ],
+  "default_design": 1,
+  "files": {
+    "stated_values": "jp2005189732_stated_values.json",
+    "corrections": "corrections.csv",
+    "glass_substitutions": "glass_substitutions.csv",
+    "imaging_lens_table": "jp2005189732_imaging_lens_as_printed.csv",
+    "apertures": "apertures.json",
+    "derived_apertures": "apertures_example1.csv"
+  },
+  "zmx": {
+    "catalogue": {
+      "file": "nikon_cfi75_lwd16xw_jp2005189732_ex1.zmx",
+      "glasses": "catalogue",
+      "variant": null
+    },
+    "model_glass": {
+      "file": "nikon_cfi75_lwd16xw_jp2005189732_ex1_model_glass.zmx",
+      "glasses": "model",
+      "variant": null
+    }
+  },
+  "user_part": {
+    "folder": "user_part",
+    "name": "Nikon CFI75 LWD 16X W (JP2005189732)",
+    "label_prefix": "Nikon 16x"
+  }
+}

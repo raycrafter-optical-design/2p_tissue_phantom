@@ -1,0 +1,404 @@
+{
+  "format": "raycrafter-part",
+  "format_version": 12,
+  "written_by": "RayCrafter 0.0.11.dev140+g85b65bd47",
+  "name": "Nikon CFI75 LWD 16X W (JP2005189732)",
+  "lenses": [
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 1",
+        "mount_type": null,
+        "clear_diameter_mm": 15.8
+      },
+      "front_z_mm": 0.0,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 2.0,
+          "material_after": "LITHOSIL-Q",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 2.9,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -3.572,
+          "thickness_after_mm": 7.5,
+          "material_after": "S-LAH65",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 3.156,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -9.726,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 7.9,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Nikon 16x L1",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 2",
+        "mount_type": null,
+        "clear_diameter_mm": 19.6
+      },
+      "front_z_mm": 9.700000000000003,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": -23.47,
+          "thickness_after_mm": 3.3,
+          "material_after": "K-GFK68",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 9.05,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -14.899,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 9.8,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Nikon 16x L2",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 3",
+        "mount_type": null,
+        "clear_diameter_mm": 22.0
+      },
+      "front_z_mm": 13.150000000000006,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": -42.83,
+          "thickness_after_mm": 3.4,
+          "material_after": "K-GFK70",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 10.55,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -20.406,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.0,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Nikon 16x L3",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 4",
+        "mount_type": null,
+        "clear_diameter_mm": 24.4
+      },
+      "front_z_mm": 16.750000000000014,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 116.594,
+          "thickness_after_mm": 4.3,
+          "material_after": "E-FKH1",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.45,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -23.947,
+          "thickness_after_mm": 1.2,
+          "material_after": "S-NBH5",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.5,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 54.14,
+          "thickness_after_mm": 6.4,
+          "material_after": "LITHOTEC-CAF2",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.95,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -22.766,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 12.2,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Nikon 16x L4",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 5",
+        "mount_type": null,
+        "clear_diameter_mm": 23.8
+      },
+      "front_z_mm": 28.75,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 51.288999999999994,
+          "thickness_after_mm": 1.5,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.9,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 20.365,
+          "thickness_after_mm": 7.5,
+          "material_after": "E-FKH1",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.5,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -33.84,
+          "thickness_after_mm": 1.5,
+          "material_after": "S-NBM51",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.3,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 53.782,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.1,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Nikon 16x L5",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 6",
+        "mount_type": null,
+        "clear_diameter_mm": 22.3
+      },
+      "front_z_mm": 39.44999999999999,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 26.997,
+          "thickness_after_mm": 5.2,
+          "material_after": "K-GFK70",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.15,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -35.061,
+          "thickness_after_mm": 1.2,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 11.0,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 48.68,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 10.4,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Nikon 16x L6",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 7",
+        "mount_type": null,
+        "clear_diameter_mm": 20.3
+      },
+      "front_z_mm": 46.049999999999926,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 16.931,
+          "thickness_after_mm": 6.4,
+          "material_after": "K-GFK68",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 10.15,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -125.018,
+          "thickness_after_mm": 5.5,
+          "material_after": "S-LAL7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 9.2,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": 10.662,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 6.75,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Nikon 16x L7",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 8",
+        "mount_type": null,
+        "clear_diameter_mm": 19.5
+      },
+      "front_z_mm": 63.44999999999993,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": -9.495,
+          "thickness_after_mm": 4.8,
+          "material_after": "S-LAL7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 6.7,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -196.603,
+          "thickness_after_mm": 5.4,
+          "material_after": "S-BSM10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 9.0,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -15.538,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 9.75,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Nikon 16x L8",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": null,
+        "part_number": "Imported lens 9",
+        "mount_type": null,
+        "clear_diameter_mm": 20.4
+      },
+      "front_z_mm": 73.84999999999997,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": -42.627,
+          "thickness_after_mm": 2.5,
+          "material_after": "S-NBH5",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 9.95,
+          "is_own_stop": false
+        },
+        {
+          "radius_mm": -29.459000000000003,
+          "thickness_after_mm": 0.0,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": 10.2,
+          "is_own_stop": false
+        }
+      ],
+      "medium_after": "air",
+      "label": "Nikon 16x L9",
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "aperture",
+      "front_z_mm": 76.34999999999997,
+      "diameter_mm": 20.0,
+      "medium_after": "air",
+      "label": "Nikon 16x back aperture",
+      "is_stop": true,
+      "is_back_aperture": true
+    }
+  ]
+}

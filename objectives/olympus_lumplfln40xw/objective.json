@@ -1,0 +1,41 @@
+{
+  "_comment": "Names this objective's files for the generic patent pipeline (phantom_tools/patent_objective*.py). Paths are relative to this folder.",
+  "name": "Olympus LUMPLFLN40XW (JPH08292374)",
+  "design_word": "Example",
+  "report_title": "Olympus LUMPLFLN40XW (JPH08292374, example 1)",
+  "designs": [
+    1,
+    2
+  ],
+  "default_design": 1,
+  "files": {
+    "stated_values": "jph08292374_stated_values.json",
+    "corrections": "corrections.csv",
+    "glass_substitutions": "glass_substitutions.csv",
+    "imaging_lens_table": "jph08292374_imaging_lens_as_printed.csv",
+    "apertures": "apertures.json",
+    "derived_apertures": "apertures_example1.csv"
+  },
+  "zmx": {
+    "catalogue": {
+      "file": "olympus_lumplfln40xw_jph08292374_ex1.zmx",
+      "glasses": "catalogue",
+      "variant": null
+    },
+    "model_glass": {
+      "file": "olympus_lumplfln40xw_jph08292374_ex1_model_glass.zmx",
+      "glasses": "model",
+      "variant": null
+    },
+    "gauss_stop": {
+      "file": "olympus_lumplfln40xw_jph08292374_ex1_air_gap_stop.zmx",
+      "glasses": "catalogue",
+      "variant": "air_gap_stop_na_08"
+    }
+  },
+  "user_part": {
+    "folder": "user_part",
+    "name": "Olympus LUMPLFLN40XW (JPH08292374)",
+    "label_prefix": "Olympus 40x"
+  }
+}

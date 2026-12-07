@@ -25,4 +25,4 @@ surface,radius_mm,needed_at_field_0_mm,needed_at_field_0.33_mm,needed_at_field_0
 24,-8.7467,6.4815,6.4520,6.4131,6.3622,6.4815,6.7000,6.5200,air gap at the edge of surfaces 23-24
 25,-57.3280,8.2829,8.2556,8.2165,8.1646,8.2829,8.5000,8.5000,ray trace plus margin
 26,-12.2264,8.5449,8.5249,8.4958,8.4570,8.5449,8.7500,8.7500,ray trace plus margin
-stop,inf,,,,,,,5.2150,Gauss stop variant: radius of the on-axis NA 0.94 marginal ray
+stop,inf,,,,,,,5.2150,Gauss stop variant: radius of the on-axis marginal ray of the stated NA

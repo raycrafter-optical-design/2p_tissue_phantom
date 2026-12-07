@@ -1,0 +1,164 @@
+{
+  "source": "JP H08-292374 A (Olympus Optical Co., inventor K. Abe, 'Immersion system microscope objective lens'), published 1996-11-05, filed 1995-04-25, never granted. Values copied from the Google Patents text of the publication (English text and the Japanese text, which agree digit for digit); no scan was available (see the README).",
+  "units": "lengths in mm; n_d and abbe_v_d at the d line. Plane = inf. Spacing is to the next surface; the n_d and abbe_v_d of a row are those of the glass after that surface (blank: air). The patent prints r, d, n_d, v_d as separate lines; they are put in surface order here.",
+  "tube_lens_focal_length_mm": 180.0,
+  "tube_lens_note": "The patent gives beta = 40x with F = 4.5 mm, which implies a 180 mm imaging lens. The imaging lens it prints (paragraph 0033, used for all examples) has f = 180.000 mm, computed in the closure check.",
+  "imaging_lens_note": "The imaging lens of paragraph 0033 (two cemented doublets), common to all examples, is in jph08292374_imaging_lens_as_printed.csv. The text says the distance from the objective to it may be anywhere from 50 to 170 mm.",
+  "object_side_first": true,
+  "working_distance_note": "d0 is the working distance from the sample to the top of the first lens surface, in water (n_d 1.33304, v_d 55.79: 'water is used as the immersion liquid'). No cover glass. Examples 3 (F 3, 60x, NA 0.95) and 4 (F 4.5, d0 3.7) of the patent are not transcribed.",
+  "semi_diameters_given": false,
+  "stop_position_given": false,
+  "embodiments": {
+    "1": {
+      "table": "jph08292374_example1_as_printed.csv",
+      "magnification": -40.0,
+      "numerical_aperture": 0.8,
+      "focal_length_mm": 4.5,
+      "working_distance_mm": 3.3,
+      "immersion_n_d": 1.33304,
+      "immersion_abbe_v_d": 55.79,
+      "conditions": [
+        {
+          "id": "1",
+          "label": "d2 < |r2| < 4.5F",
+          "kind": "abs_radius",
+          "surface": 2,
+          "range": [
+            "d2",
+            "4.5F"
+          ]
+        },
+        {
+          "id": "2",
+          "label": "|r1/F|",
+          "kind": "abs_radius_over_f",
+          "surface": 1,
+          "stated": 11.11,
+          "tolerance": 0.005,
+          "range": [
+            7,
+            null
+          ]
+        },
+        {
+          "id": "3",
+          "label": "d0/d1",
+          "kind": "wd_over_spacing",
+          "surface": 1,
+          "stated": 1.93,
+          "tolerance": 0.005,
+          "range": [
+            0.8,
+            5
+          ]
+        },
+        {
+          "id": "4",
+          "label": "n2-n1",
+          "kind": "index_difference",
+          "surfaces": [
+            1,
+            2
+          ],
+          "stated": 0.27,
+          "tolerance": 0.005,
+          "range": [
+            0.1,
+            null
+          ]
+        },
+        {
+          "id": "5",
+          "label": "v1P-v1N",
+          "kind": "abbe_difference",
+          "surfaces": [
+            8,
+            7
+          ],
+          "stated": 31.61,
+          "tolerance": 0.005,
+          "range": [
+            20,
+            null
+          ]
+        }
+      ]
+    },
+    "2": {
+      "table": "jph08292374_example2_as_printed.csv",
+      "magnification": -40.0,
+      "numerical_aperture": 0.8,
+      "focal_length_mm": 4.5,
+      "working_distance_mm": 3.3,
+      "immersion_n_d": 1.33304,
+      "immersion_abbe_v_d": 55.79,
+      "conditions": [
+        {
+          "id": "1",
+          "label": "d2 < |r2| < 4.5F",
+          "kind": "abs_radius",
+          "surface": 2,
+          "range": [
+            "d2",
+            "4.5F"
+          ]
+        },
+        {
+          "id": "2",
+          "label": "|r1/F|",
+          "kind": "abs_radius_over_f",
+          "surface": 1,
+          "stated": 17.78,
+          "tolerance": 0.005,
+          "range": [
+            7,
+            null
+          ]
+        },
+        {
+          "id": "3",
+          "label": "d0/d1",
+          "kind": "wd_over_spacing",
+          "surface": 1,
+          "stated": 1.95,
+          "tolerance": 0.005,
+          "range": [
+            0.8,
+            5
+          ]
+        },
+        {
+          "id": "4",
+          "label": "n2-n1",
+          "kind": "index_difference",
+          "surfaces": [
+            1,
+            2
+          ],
+          "stated": 0.27,
+          "tolerance": 0.005,
+          "range": [
+            0.1,
+            null
+          ]
+        },
+        {
+          "id": "5",
+          "label": "v1P-v1N",
+          "kind": "abbe_difference",
+          "surfaces": [
+            8,
+            7
+          ],
+          "stated": 31.61,
+          "tolerance": 0.005,
+          "range": [
+            20,
+            null
+          ]
+        }
+      ]
+    }
+  },
+  "conditions_note": "The patent's conditions: (1) d2 < |r2| < 4.5F with d2 the centre thickness of the meniscus lens cemented to the front lens and r2 the radius of the cemented surface; (2) |r1/F| > 7 (r1 the front surface); (3) 0.8 < d0/d1 < 5; (4) n2 - n1 > 0.1 (index of the cemented meniscus over that of the front lens); (5) v1P - v1N > 20 (a positive and a negative lens of a cemented lens with a divergent cemented surface elsewhere in G1; the printed 31.61 is v_d 81.61 at surface 8 minus v_d 50.00 at surface 7). Values (2) to (5) are those the patent prints under each example."
+}

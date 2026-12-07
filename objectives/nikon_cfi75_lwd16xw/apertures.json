@@ -1,0 +1,70 @@
+{
+  "_comment": "Inputs to the aperture derivation (phantom_tools/patent_objective_forward.py). The patent gives no apertures: every number here is an assumption of ours, with its reason in the README ('Apertures'). Edit a value, run `uv run python -m phantom_tools.patent_objective_forward nikon_cfi75_lwd16xw --derive` to rewrite apertures_example1.csv, then re-run `phantom_tools.patent_objective_user_part nikon_cfi75_lwd16xw --write` and `phantom_tools.patent_objective_checks nikon_cfi75_lwd16xw`. The default variant is Rob's to confirm.",
+  "embodiment": 1,
+  "field_radius_mm": 0.69,
+  "field_radii_mm": [
+    0.0,
+    0.34,
+    0.55,
+    0.69
+  ],
+  "derivation_numerical_aperture": 0.81,
+  "launch_numerical_aperture": 1.25,
+  "mechanical_margin_mm": 0.2,
+  "rounding_mm": 0.05,
+  "min_edge_thickness_mm": 0.1,
+  "min_edge_gap_mm": 0.05,
+  "zmx_field_heights_mm": [
+    0.0,
+    0.345,
+    0.69
+  ],
+  "collection_radii_mm": [
+    0.0,
+    0.1,
+    0.34,
+    0.69,
+    1.0,
+    1.5
+  ],
+  "cross_check_radii_mm": [
+    0.0,
+    0.34,
+    0.69
+  ],
+  "semi_diameter_caps_mm": {
+    "1": 2.9
+  },
+  "semi_diameter_caps_reason": "front face inside the O6.0 mm nose tip (Thorlabs drawing) less a 0.1 mm wall",
+  "default_variant": "oba_20_0",
+  "variants": {
+    "oba_20_0": {
+      "label": "Default: back aperture O20.0 mm (2 F NA) at the rear vertex is the stop; front face limited by the O6.0 mm nose tip",
+      "gauss_stop": false,
+      "oba_diameter_mm": 20.0
+    },
+    "no_tip_cap": {
+      "label": "Sensitivity: front face not limited by the nose tip, back aperture O20.0 mm",
+      "gauss_stop": false,
+      "oba_diameter_mm": 20.0,
+      "apply_caps": false
+    },
+    "wide_cone": {
+      "label": "Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone)",
+      "gauss_stop": false,
+      "oba_diameter_mm": 20.0,
+      "derivation_numerical_aperture": 1.25
+    },
+    "oba_18_0": {
+      "label": "Sensitivity: back aperture O18.0 mm",
+      "gauss_stop": false,
+      "oba_diameter_mm": 18.0
+    },
+    "oba_22_0": {
+      "label": "Sensitivity: back aperture O22.0 mm",
+      "gauss_stop": false,
+      "oba_diameter_mm": 22.0
+    }
+  },
+  "overrides_semi_diameter_mm": {}
+}
