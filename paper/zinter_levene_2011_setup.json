@@ -259,10 +259,22 @@
     "note": "87.09 + 88.19"
    },
    "plano_from_oba_mm": {
-    "value": null,
+    "value": 183.92,
     "provenance": "derived",
     "units": "mm",
-    "note": "convex + LA1805 centre thickness from the catalogue; the plan's photocathode at about 207.5 mm implies about 8.6 mm"
+    "note": "convex + 8.64 (catalogue LA1805-A)"
+   },
+   "centre_thickness_mm": {
+    "value": 8.64,
+    "provenance": "stated",
+    "units": "mm",
+    "note": "RayCrafter Thorlabs catalogue, LA1805-A (DISZ 8.64); not given in the paper"
+   },
+   "radius_of_curvature_mm": {
+    "value": 15.45,
+    "provenance": "stated",
+    "units": "mm",
+    "note": "RayCrafter Thorlabs catalogue, LA1805-A"
    }
   },
   "lens_1_convex_to_lens_2_convex_mm": {
@@ -276,10 +288,10 @@
    "units": "mm"
   },
   "photocathode_from_oba_mm": {
-   "value": 207.5,
+   "value": 207.54,
    "provenance": "derived",
    "units": "mm",
-   "note": "approximate"
+   "note": "183.92 + 23.62; agrees with the plan's about 207.5"
   },
   "detector": {
    "part": {
@@ -330,38 +342,50 @@
     "name": "Optimised",
     "description": "Lens 1 + Lens 2 + H7422",
     "aperture_diameter_mm": 38,
-    "aperture_provenance": "stated"
+    "aperture_diameter_provenance": "stated",
+    "aperture_position_provenance": "stated"
    },
    {
     "id": 2,
     "name": "Lens 2 only",
     "description": "H7422 with LA1805 placed f (30 mm) in front of the photocathode",
     "aperture_diameter_mm": 38,
-    "aperture_provenance": "assumed",
-    "sensitivity_aperture_diameter_mm": 23
+    "sensitivity_aperture_diameter_mm": 23,
+    "aperture_diameter_provenance": "assumed",
+    "aperture_position_provenance": "assumed",
+    "lens_placement": {
+     "provenance": "assumed",
+     "assumption": "f (30 mm) is measured from the lens's rear principal plane to the photocathode",
+     "principal_plane_from_oba_mm": 177.54,
+     "plano_vertex_from_oba_mm": 183.34,
+     "note": "plano vertex = photocathode - back focal length 24.2 mm; the alternative (30 mm from the plano vertex) would put the plano face at 177.54 mm"
+    }
    },
    {
     "id": 3,
     "name": "HC125",
     "description": "HC125-02 (diameter 21) with 23 mm clear apertures, no lenses",
     "aperture_diameter_mm": 23,
-    "aperture_provenance": "stated"
+    "aperture_diameter_provenance": "stated",
+    "aperture_position_provenance": "assumed"
    },
    {
     "id": 4,
     "name": "Lens 1 only",
     "description": "Lens 1 + H7422",
     "aperture_diameter_mm": 38,
-    "aperture_provenance": "assumed",
-    "sensitivity_aperture_diameter_mm": 23
+    "sensitivity_aperture_diameter_mm": 23,
+    "aperture_diameter_provenance": "assumed",
+    "aperture_position_provenance": "assumed"
    },
    {
     "id": 5,
     "name": "No lenses",
     "description": "H7422 alone",
     "aperture_diameter_mm": 38,
-    "aperture_provenance": "assumed",
-    "sensitivity_aperture_diameter_mm": 23
+    "sensitivity_aperture_diameter_mm": 23,
+    "aperture_diameter_provenance": "assumed",
+    "aperture_position_provenance": "assumed"
    }
   ],
   "assumption": "The paper does not say where configurations 2-5 put their apertures. Assumed: the D38 dichroic aperture at 58.45 mm, except HC125 which gets D23. Also run 2, 4 and 5 with D23 as a sensitivity check."
@@ -369,20 +393,24 @@
  "fig_5b_definition": {
   "aperture_position_from_oba_mm": {
    "value": 58.45,
-   "provenance": "derived",
-   "units": "mm"
+   "provenance": "stated",
+   "units": "mm",
+   "note": "dichroic 1 centre"
   },
   "oba_radius_offset_mm": {
    "value": 8.55,
    "provenance": "derived",
-   "units": "mm"
+   "units": "mm",
+   "note": "OBA radius, 17.1/2 (2 f NA / 2)"
   },
   "formula": "tan(theta_f) = (D/2 - 8.55 mm) / 58.45 mm",
   "checks_deg": {
    "D23": 2.89,
    "D38": 10.14
   },
-  "note": "inferred, and it matches the figure's dashed lines at about 2.9 and 10.2 deg"
+  "note": "inferred, and it matches the figure's dashed lines at about 2.9 and 10.2 deg",
+  "provenance": "assumed",
+  "provenance_note": "the formula is inferred by the plan (section 1.5), not given by the paper; it reproduces the figure's dashed lines"
  },
  "phantom_recipe": {
   "beads": {

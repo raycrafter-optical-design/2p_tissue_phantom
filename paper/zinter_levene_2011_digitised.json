@@ -397,7 +397,9 @@
     {
      "x": 0,
      "y_expression": "OBA - 0.3",
-     "y_offset_from_OBA": -0.3
+     "y": 13.7,
+     "y_offset_from_OBA_percentage_points": -0.3,
+     "note": "OBA (14) minus 0.3 percentage points"
     },
     {
      "x": 1000,
@@ -709,10 +711,10 @@
      "y_high": 100
     }
    ],
-   "source": "simulated",
    "note": "consistent with Fig 6c: 58/28 = 2.07",
    "digitised": true,
-   "uncertainty_points": 2
+   "uncertainty_points": 2,
+   "data_source": "simulated"
   },
   {
    "figure": "7b",
@@ -721,12 +723,12 @@
    "y_units": "percent improvement",
    "normalisation": "(optimised - Lens 2 only) / Lens 2 only, in percent",
    "points": [],
-   "source": "experiment",
    "remark": "Matches the simulation up to about 600 um, then plateaus near 50 percent; the paper attributes this to surface background.",
    "plateau_percent": 50,
    "plateau_starts_um": 600,
    "digitised": true,
-   "uncertainty_points": 2
+   "uncertainty_points": 2,
+   "data_source": "experiment"
   }
  ]
 }
