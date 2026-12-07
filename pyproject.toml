@@ -51,3 +51,4 @@ max-line-length = 120
 [tool.codespell]
 skip = '.git,*.json,*.zmx,*.ZMX,*.zda,*.ZDA,*.csv'
 check-hidden = true
+ignore-words-list = "nce,nd,ot"

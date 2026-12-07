@@ -17,11 +17,15 @@ all of the ballistic light can lose much of the scattered light.
 
 | Path | What it holds |
 |---|---|
-| `phantom_tools/` | Python package: comparison scripts, page builder, Zemax scripts (added as the work goes) |
+| `phantom_tools/` | Python package: comparison scripts, page builder (added as the work goes) |
 | `paper/` | Paper values as JSON (figures digitised by eye, set-up tagged stated/derived/assumed) and a README |
 | `phantom_tools/paper.py` | Loaders for `paper/` and geometry helpers (`theta_f_deg()`, `non_scattering_fraction()`, `plano_convex_prescription()`) |
 | `phantom_tools/olympus_patent.py` | Loads, builds (Optiland) and checks the Olympus 20×/0.94W prescription from US 6,501,603 B2 |
 | `objectives/olympus_xlumplfln20xw/` | That prescription as printed in the patent, its stated values, corrections and glass substitutions (see its README) |
+| `phantom_tools/zemax/` | Zemax scripts, run by a person on the Zemax PC: `z0_capability_check.py` (#31) and `z1_sample_monte_carlo.py` (#32), and what they share: `scatter_layout.py` (scene, grid, paths), `scatter_scene.py` (builds the NSC scene), `scatter_trace.py` (NSC trace, ZRD reader tool), `zrd_reading.py` (reads a ZRD), `ray_csv.py` (the output format `compare_sample.py` reads), `zemax_session.py` |
+| `phantom_tools/reference_guard.py` | Pre-commit hook: files in `*_reference_output/` are only ever added |
+| `RUN_ZEMAX_SCATTERING.md` | Exact commands for running the Zemax scripts |
+| `zemax_runs/` | Zemax output: `z0_capability_check/` and `z1_sample_only/` hold an append-only `Zemax_reference_output/` (ZRD files are not kept) |
 | `tests/test_unit/` | Fast tests on small synthetic data |
 | `log.md` | Decisions and why |
 | `CLAUDE.md` | Rules for coding agents and humans |

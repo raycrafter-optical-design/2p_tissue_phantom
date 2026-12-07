@@ -16,3 +16,7 @@ dist/
 
 # Large Monte Carlo caches are regenerated, not committed
 cache/
+
+# ZRD ray databases are large; the scripts delete them after reading
+*.ZRD
+zemax_runs/**/zrd/
