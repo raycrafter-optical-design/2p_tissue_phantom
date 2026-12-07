@@ -74,7 +74,9 @@ class ReadSetup:
     max_segments : int or None
         The NSC cap on intersections and segments per launched ray (the smaller of the two, as read
         back: OpticStudio caps the intersections at 4000, and a bulk-scatter event counts as one).
-        A ray whose record (all its split children included) reaches it is counted as truncated.
+        A leaf (a path that ended) whose chain of parent segments is that long is truncated, and a ray
+        with such a leaf is counted as truncated. The chain, not the whole split tree, is compared:
+        the cap is per path, and with ray splitting the tree of a ray is far longer than any path.
     """
 
     detector_object: int
@@ -100,6 +102,7 @@ class ZrdSummary:
     detector_hits_downward: int = 0  # N <= 0: arrivals from above, i.e. light that came back down
     rays_truncated: int = 0
     ray_segment_counts: list[int] = field(default_factory=list)  # segments of each ray's tree
+    ray_path_depths: list[int] = field(default_factory=list)  # longest parent chain of each ray
     rays_with_errors: int = 0
     # Power of each ray's terminal segments (those no other segment names as its parent), by fate,
     # in watts. Splitting conserves power, so these sum to the emitted power less what fell below
@@ -118,9 +121,12 @@ class ZrdSummary:
             "if the segment intensities do not mean what is assumed",
         }
 
-    def segment_percentiles(self) -> dict[str, int] | None:
-        """Segments per ray at the 50th, 90th, 99th percentile and the maximum (None if no rays)."""
-        counts = sorted(self.ray_segment_counts)
+    def segment_percentiles(self, values: list[int] | None = None) -> dict[str, int] | None:
+        """Segments per ray (or ``values``) at the 50th, 90th, 99th percentile and the maximum.
+
+        None if there are no rays.
+        """
+        counts = sorted(self.ray_segment_counts if values is None else values)
         if not counts:
             return None
         pick = lambda q: counts[min(len(counts) - 1, int(q * len(counts)))]  # noqa: E731
@@ -147,6 +153,7 @@ class ZrdSummary:
                 self.rays_truncated / self.rays_read if self.rays_read else None
             ),
             "segments_per_ray_percentiles": self.segment_percentiles(),
+            "longest_path_percentiles": self.segment_percentiles(self.ray_path_depths),
             "rays_with_errors": self.rays_with_errors,
             "fate_power_w": dict(sorted(self.fate_power_w.items())),
             "last_segment_hit_object_counts": {
@@ -258,8 +265,6 @@ def _read_with(
         summary.rays_read += 1
         summary.max_segments_in_ray = max(summary.max_segments_in_ray, count)
         summary.ray_segment_counts.append(count)
-        truncated = setup.max_segments is not None and count >= setup.max_segments
-        summary.rays_truncated += truncated
         records: list[dict[str, Any]] = []
         kept: list[dict[str, Any]] = []
         for number, segment in enumerate(segment_iterator, start=1):
@@ -277,9 +282,17 @@ def _read_with(
         parents = {segment["parent"] for segment in records}
         ray_has_error = any(segment["error"] for segment in records)
         summary.rays_with_errors += ray_has_error
+        depth: dict[int, int] = {}  # segments on the path from the source to each segment
+        ray_truncated = False
         for number, segment in enumerate(records, start=1):
+            depth[number] = depth.get(segment["parent"], 0) + 1  # a parent precedes its children
             if number not in parents:  # a terminal segment
-                summary.fate_power_w[_fate(segment, setup, truncated)] += segment["intensity"]
+                truncated = setup.max_segments is not None and depth[number] >= setup.max_segments
+                fate = _fate(segment, setup, truncated)
+                ray_truncated |= fate == "truncated_at_segment_limit"
+                summary.fate_power_w[fate] += segment["intensity"]
+        summary.rays_truncated += ray_truncated
+        summary.ray_path_depths.append(max(depth.values(), default=0))
         chain = {number: (s["parent"], s["bulk"]) for number, s in enumerate(records, start=1)}
         detector_rows = 0
         for row in kept:

@@ -139,7 +139,9 @@ relative ray intensity 1e-6, absolute 0), and `SimpleRaySplitting` is switched o
 intersections per ray at 4000 whatever is asked (Z0 found this, and that a bulk-scatter event counts as
 an intersection): a ray that scatters more often is cut off. Z1 counts these rays and records them in
 `meta.json` under `truncation` (a warning, not a failure); the escape fraction is then low by about
-that share of the power. The values
+that share of the power. Z1 stops if a cap reads back below 1000 (OpticStudio's defaults are 100 and
+500; a low value means a setting did not take). A path is compared with the cap, not a ray's whole
+split tree, so the `fresnel` figure counts only paths that really reached it. The values
 before and after are recorded in each run's `meta.json`.
 
 The cube's **sides and bottom are absorbing**: RayCrafter loses a photon that leaves by them, and in

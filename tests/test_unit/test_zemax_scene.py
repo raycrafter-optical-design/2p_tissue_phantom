@@ -409,10 +409,10 @@ class NonSeq:
     def __setattr__(self, name, value):
         if name in ("values", "reject"):
             object.__setattr__(self, name, value)
-        elif name == "MaximumIntersectionsPerRay":
-            self.values[name] = min(value, 4000)
         elif name == self.reject:
             pass
+        elif name == "MaximumIntersectionsPerRay":
+            self.values[name] = min(value, 4000)
         else:
             self.values[name] = value
 
@@ -486,3 +486,23 @@ def test_an_index_measured_by_snells_law_stands_in_when_get_index_fails():
             1.52016,
             1e-4,
         )
+
+
+def test_a_cap_below_the_minimum_stops_z1_but_not_z0():
+    oss, data = fake_system()
+    data.values["MaximumIntersectionsPerRay"] = 100
+    data.reject = "MaximumIntersectionsPerRay"  # the setting does not take: reads back the default
+    with pytest.raises(RuntimeError, match="below 1000"):
+        scene.set_system(None, Run(None, oss, None, {}), 100_000, 0.52)
+    z0 = Run(None, oss, None, {"min_trace_cap": 0})
+    assert scene.set_system(None, z0, 100_000, 0.52)["trace_cap"] == 100
+
+
+def test_the_coverslip_index_source_is_not_called_snell_unless_it_was_measured():
+    bare = Run(None, SimpleNamespace(), None, {})
+    assert scene._index_source(bare, 1.52) == "GetIndex"
+    assert scene._index_source(bare, None) == "unverified"
+    measured = Run(
+        None, SimpleNamespace(), None, {"index_overrides": {"coverslip": {"index": 1.52}}}
+    )
+    assert scene._index_source(measured, None) == "snell"

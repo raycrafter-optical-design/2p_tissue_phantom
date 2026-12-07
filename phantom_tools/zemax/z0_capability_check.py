@@ -346,10 +346,14 @@ def probe_materials(run: Run) -> dict[str, Any]:
     probe reports each way of calling it and what it raised.
     """
     fresh_nsc(run)
+    # the index is read at the system's first wavelength, which must be 520 nm (as in Z1)
+    found: dict[str, Any] = {
+        "system": scene.set_system(run.zos, run, MAX_SEGMENTS, layout.WAVELENGTH_UM)
+    }
     scene.clear_to_rows(run.oss, 1)
     row = scene.make_row(run.zos, run.oss, 1, "RectangularVolume")
     nce = run.oss.NCE
-    found: dict[str, Any] = {"wavelengths_in_system": scene.wavelength_count(run.oss)}
+    found["wavelengths_in_system"] = scene.wavelength_count(run.oss)
 
     def get_index() -> Any:
         errors: list[str] = []
@@ -377,9 +381,7 @@ def probe_materials(run: Run) -> dict[str, Any]:
 def probe_index_by_snell(run: Run, work: Path) -> dict[str, Any]:
     """Indices by Snell's law (a tilted ray through a slab), against ``NCE.GetIndex``.
 
-    Pass: N-BK7 is 1.52016 within 5e-5, and each model glass reaches its target within 5e-5. The
-    Snell index is relative to the air the slab sits in; if OpticStudio's air is not exactly 1 at
-    520 nm the N-BK7 value will be off by that much (about 3e-4 for standard air).
+    Pass: N-BK7 is 1.52016 within 5e-5, and each model glass reaches its target within 5e-5.
     """
     found: dict[str, Any] = {}
     cover = measure(
@@ -716,6 +718,7 @@ def probe_truncation(run: Run, work: Path) -> dict[str, Any]:
 
     The deepest source (1000 um) at the shortest l_s (48.95 um) in both modes, 2000 rays. A bulk
     scatter counts as an intersection, so a ray that scatters more often than the cap is cut off.
+    A path (the chain of a segment's parents) is compared with the cap, not the whole split tree.
     ``estimate`` is a random-walk estimate (not a measurement) to compare with.
     """
     found: dict[str, Any] = {"estimate": truncation_estimate(1000.0, 48.95, layout.ANISOTROPY_G)}
@@ -957,7 +960,12 @@ def summary_of(findings: dict[str, Any]) -> dict[str, Any]:
 def run_probes(zos: Any, oss: Any, names: list[str], output: Path) -> Run:
     """Run the probes in ``names`` in ``output`` and write ``probe.json`` and ``run.json``."""
     # a probe goes on where Z1 would stop (an index it cannot read back is a finding, not an error)
-    settings = {"script": "z0_capability_check.py", "probes": names, "accept_unverified": True}
+    settings = {
+        "script": "z0_capability_check.py",
+        "probes": names,
+        "accept_unverified": True,
+        "min_trace_cap": 0,  # Z0 measures the cap; Z1 refuses a low one
+    }
     run = Run(zos, oss, output, settings)
     handler = add_file_log(output / "run.log")
     try:

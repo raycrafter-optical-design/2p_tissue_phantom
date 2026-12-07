@@ -473,7 +473,7 @@ def trace_and_read(
             "fraction_of_rays": summary.rays_truncated / max(summary.rays_read, 1),
             "power_fraction_of_emitted": summary.fate_power_w.get("truncated_at_segment_limit", 0.0)
             / power,
-            "reading": "rays whose path (all split children included) reached OpticStudio's cap on "
+            "reading": "rays with a path (the chain of parent segments to one end) that reached OpticStudio's cap on "
             "intersections per ray; a bulk scatter counts as an intersection. Their later escape "
             "is missing, so the escape fraction is a lower bound by about this power fraction",
         },

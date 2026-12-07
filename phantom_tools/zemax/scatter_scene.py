@@ -170,9 +170,9 @@ def read_index(oss: Any, object_number: int, errors: list[str] | None = None) ->
         for with_array in (True, False):
             try:
                 if with_array:
-                    from System import Array  # noqa: PLC0415  (pythonnet; absent in the tests)
+                    from System import Array, Double  # noqa: PLC0415  (pythonnet; absent in tests)
 
-                    values = Array[float](count)
+                    values = Array.CreateInstance(Double, count)
                     reply = oss.NCE.GetIndex(object_number, count, values)
                 else:
                     values, reply = None, oss.NCE.GetIndex(object_number, count)
@@ -429,6 +429,8 @@ def clear_to_rows(oss: Any, count: int) -> None:
 
 # NSC limits that OpticStudio caps (Z0: MaximumIntersectionsPerRay reads back 4000 whatever is asked)
 CAPPED_LIMITS = ("MaximumIntersectionsPerRay", "MaximumSegmentsPerRay")
+# Z1 stops if a cap reads back below this (OpticStudio's defaults are 100 and 500; Z0 measured 4000)
+MIN_TRACE_CAP = 1000
 
 
 def set_system(zos: Any, run: Run, max_segments: int, wavelength_um: float) -> dict[str, Any]:
@@ -471,6 +473,12 @@ def set_system(zos: Any, run: Run, max_segments: int, wavelength_um: float) -> d
         elif now != value:
             raise RuntimeError(f"NonSequentialData.{name}: asked {value}, reads back {now}")
     found["trace_cap"] = min(found[name]["now"] for name in CAPPED_LIMITS)
+    minimum = run.settings.get("min_trace_cap", MIN_TRACE_CAP)
+    if found["trace_cap"] < minimum:
+        raise RuntimeError(
+            f"the per-ray cap reads back {found['trace_cap']}, below {minimum} (Z0 measured 4000): "
+            f"a limit did not take, and the escape fractions would be far too low ({found})"
+        )
     return found
 
 
@@ -600,7 +608,7 @@ def build_scene(
         "index_at_system_wavelength": cover_index
         if cover_index is not None
         else run.settings.get("index_overrides", {}).get("coverslip", {}).get("index"),
-        "index_from": "GetIndex" if cover_index is not None else "snell",
+        "index_from": _index_source(run, cover_index),
         "index_expected": layout.COVERSLIP_INDEX,
     }
     check_index(
@@ -659,6 +667,15 @@ def build_scene(
     description["objects"] = OBJECT_LABELS
     run.oss.update_status()
     return description
+
+
+def _index_source(run: Run, read_back: float | None) -> str:
+    """Where the coverslip's index came from: GetIndex, Snell's law (if it was measured) or nowhere."""
+    if read_back is not None:
+        return "GetIndex"
+    if run.settings.get("index_overrides", {}).get("coverslip", {}).get("index") is not None:
+        return "snell"
+    return "unverified"
 
 
 def check_index(

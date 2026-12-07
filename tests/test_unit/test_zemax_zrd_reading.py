@@ -353,16 +353,16 @@ def test_a_leaf_of_a_ray_that_reached_the_cap_is_truncated_even_if_flagged_as_an
     rays = {
         1: [seg(1), seg(1, 1, 0.7, {"ray_error"}), seg(1, 2, 0.7, {"ray_error"})],  # at the cap
         2: [seg(1), seg(1, 1, 0.2, {"ray_error"})],  # an error well below the cap
-        3: [seg(1), seg(DETECTOR, 1, 0.5), seg(0, 1, 0.1)],  # leaves normally, also at the cap
+        3: [seg(1), seg(DETECTOR, 1, 0.5), seg(0, 1, 0.1)],  # leaves normally, tree of 3 segments
     }
     setup = zrd_reading.ReadSetup(DETECTOR, None, max_segments=3)
     summary = zrd_reading.read_zrd(results_of(rays), setup, reader="properties")
-    assert summary.rays_truncated == 2
+    assert summary.rays_truncated == 1  # ray 3's tree has 3 segments but each path only 2
     assert summary.fate_power_w["truncated_at_segment_limit"] == pytest.approx(0.7)
     assert summary.fate_power_w["ray_error"] == pytest.approx(0.2)
     assert summary.fate_power_w["detector"] == pytest.approx(0.5)
     assert summary.fate_power_w["left_the_scene"] == pytest.approx(0.1)
-    assert summary.as_dict()["truncated_fraction_of_rays"] == pytest.approx(2 / 3)
+    assert summary.as_dict()["truncated_fraction_of_rays"] == pytest.approx(1 / 3)
 
 
 def test_segments_per_ray_percentiles():
@@ -370,3 +370,30 @@ def test_segments_per_ray_percentiles():
     assert summary.segment_percentiles() is None
     summary.ray_segment_counts = list(range(1, 101))
     assert summary.segment_percentiles() == {"p50": 51, "p90": 91, "p99": 100, "max": 100}
+
+
+def test_truncation_is_per_path_not_per_split_tree():
+    # splits twice: 7 segments in the tree, leaves are segments 3 (depth 2), 6 and 7 (depth 4)
+    rays = {
+        1: [
+            seg(1),
+            seg(1, 1, 0.5),
+            seg(1, 1, 0.5),  # the reflected child of segment 1
+            seg(1, 2, 0.25),
+            seg(1, 2, 0.25),
+            seg(1, 4, 0.25),
+            seg(DETECTOR, 5, 0.25),
+        ]
+    }
+    summary = zrd_reading.read_zrd(
+        results_of(rays), zrd_reading.ReadSetup(DETECTOR, None, max_segments=5), reader="properties"
+    )
+    assert summary.ray_segment_counts == [7] and summary.ray_path_depths == [4]
+    assert summary.rays_truncated == 0  # the tree is longer than the cap, no path is
+    assert "truncated_at_segment_limit" not in summary.fate_power_w
+    summary = zrd_reading.read_zrd(
+        results_of(rays), zrd_reading.ReadSetup(DETECTOR, None, max_segments=4), reader="properties"
+    )
+    assert summary.rays_truncated == 1
+    assert summary.fate_power_w["truncated_at_segment_limit"] == pytest.approx(0.25)  # segment 6
+    assert summary.fate_power_w["detector"] == pytest.approx(0.25)  # segment 7 reached it
