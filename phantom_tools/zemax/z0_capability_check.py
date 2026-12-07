@@ -393,6 +393,7 @@ def probe_index_by_snell(run: Run, work: Path) -> dict[str, Any]:
         "difference": cover["index"] - layout.COVERSLIP_INDEX,
         "get_index": cover["index_by_get_index"],
         "get_index_errors": cover["get_index_errors"],
+        "zrd_reader_used": cover["zrd_reader_used"],
         "points": cover["points"],
     }
     found["model_glass"] = {
@@ -922,6 +923,9 @@ def summary_of(findings: dict[str, Any]) -> dict[str, Any]:
         "zrd_reader_opened": bool(reader),
         "zrd_readers_agree": value("zrd_reader", "value", "readers_agree"),
         "zrd_reader_auto_used": value("zrd_reader", "value", "auto_reader_used"),
+        "zrd_reader_used_by_snell_probe": value(
+            "index_by_snell", "value", "N-BK7", "zrd_reader_used"
+        ),
         "model_glass_index_read_back": value(
             "materials", "value", "model_glass_solve", "index_at_system_wavelength"
         ),

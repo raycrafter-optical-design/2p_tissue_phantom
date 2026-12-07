@@ -654,12 +654,14 @@ def project_full_grid(measurements: list[dict[str, Any]]) -> dict[str, Any] | No
 
 
 def run_index_check(zos: Any, oss: Any, options: argparse.Namespace) -> dict[str, Any] | None:
-    """Whether ``NCE.GetIndex`` works here; if not, the indices by Snell's law instead.
+    """The ``nd`` of the tissue's and the water's model glass for their index at 520 nm, by Snell's law.
 
-    Builds a slab of N-BK7 and traces one ray. If ``GetIndex`` reads the slab's index, nothing more
-    is needed ({} is returned). If it does not, Snell's law gives the coverslip's index (it must be
-    RayCrafter's) and the ``nd`` of the model glass for the tissue and the water at 520 nm, which
-    go to every run as ``index_overrides``. Returns None if that fails.
+    A model glass is defined at 587.6 nm, so the ``nd`` that gives 1.335 (or 1.33588) at 520 nm is
+    not 1.335 (Z0: 1.3328 for 1.335). Snell's law (``snell_index``) gives it from a tilted ray; each
+    run starts from that ``nd`` and refines it with ``NCE.GetIndex`` when that works (it did in Z0).
+    If ``GetIndex`` does not work, the Snell index stands in for it, and the coverslip's index (it
+    must be RayCrafter's) is taken from Snell's law too. Returns the overrides that go to every run
+    (``index_overrides``), or None if the check failed.
     """
     from phantom_tools.zemax.snell_index import measure  # noqa: PLC0415
 
@@ -675,18 +677,27 @@ def run_index_check(zos: Any, oss: Any, options: argparse.Namespace) -> dict[str
                 lambda row: setattr(row, "Material", layout.COVERSLIP_GLASS),
                 layout.COVERSLIP_GLASS,
             )
-            if found["index_by_get_index"] is not None:
-                LOG.info(
-                    "   GetIndex works (N-BK7 %.6f; Snell %.6f)",
-                    found["index_by_get_index"],
-                    found["index"],
+            works = found["index_by_get_index"] is not None
+            LOG.info(
+                "   GetIndex %s (N-BK7: GetIndex %s, Snell %.6f)",
+                "works" if works else f"cannot be used ({found['get_index_errors'][:1]})",
+                found["index_by_get_index"],
+                found["index"],
+            )
+            try:
+                overrides = snell_overrides(
+                    zos, run, work, [layout.TISSUE_INDEX, options.water_index]
+                )
+            except Exception as error:  # noqa: BLE001
+                if not works:
+                    raise
+                LOG.warning(
+                    "   Snell's law failed (%s); the nd is found with GetIndex alone", error
                 )
                 return {}
-            LOG.info(
-                "   GetIndex cannot be used (%s); indices by Snell's law",
-                found["get_index_errors"][:1],
-            )
-            return snell_overrides(zos, run, work, [layout.TISSUE_INDEX, options.water_index])
+            if works:
+                overrides.pop("coverslip", None)  # GetIndex reads it in the scene
+            return overrides
 
         return run.attempt("index check", check)
 

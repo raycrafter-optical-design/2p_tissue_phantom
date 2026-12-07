@@ -54,6 +54,9 @@ the mode is assumed to mean).
   its target within 0.00005.
 - `hg_parameter_names_by_base` shows `Transmission, g` under base 0 (the one used: `hg_parameter_base_used`
   is 0). The mean free path is set by the DLL's `MeanPath` property, not a parameter.
+- `zrd_reader_used_by_snell_probe` is `properties` or `tuple` (the ZRD reader that worked), and the
+  scene probes (`tissue_faces`, `zrd_reader`, `truncation`, `scene_trial`) no longer fail with "did not
+  take its position or InsideOf".
 - `trace_cap` is 4000: OpticStudio caps the intersections per ray at 4000 and a bulk scatter counts as
   one. `truncated_fraction_deepest_shortest` is the share of rays cut by it for the deepest source
   (1000 um) at the shortest l_s (48.95 um), per mode; `truncation_estimate` is a rough random-walk

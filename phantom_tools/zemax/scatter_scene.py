@@ -138,13 +138,57 @@ def make_row(zos: Any, oss: Any, number: int, type_name: str) -> Any:
     return row
 
 
-def place(row: Any, x: float, y: float, z: float, inside_of: int = 0, comment: str = "") -> None:
-    """Position (mm), ``InsideOf`` and comment of an object, each read back."""
+POSITION_TOLERANCE_MM = 1e-9
+
+
+def place(
+    row: Any, x: float, y: float, z: float, inside_of: int = 0, comment: str = ""
+) -> dict[str, Any]:
+    """Position (mm), ``InsideOf`` and comment of an object, each read back.
+
+    The positions are compared to within 1e-9 mm (OpticStudio stores 0.12, Python makes
+    0.1 + 0.02 = 0.12000000000000001, and an exact comparison refused it). If ``InsideOf`` does not
+    take through the property, the cell (``InsideOfCell``) is tried. A mismatch raises with exactly
+    what was asked and what was read.
+
+    Returns
+    -------
+    dict
+        What was asked and what was read back, for each of x, y, z and inside_of.
+    """
+    number = row.ObjectNumber
+    asked = {"x": x, "y": y, "z": z, "inside_of": inside_of}
+    notes: list[str] = []
     row.XPosition, row.YPosition, row.ZPosition = x, y, z
-    row.InsideOf = inside_of
+    try:
+        row.InsideOf = inside_of
+    except Exception as error:  # noqa: BLE001
+        notes.append(f"InsideOf property raised {type(error).__name__}: {error}")
+    if row.InsideOf != inside_of:
+        try:
+            row.InsideOfCell.IntegerValue = inside_of
+        except Exception as error:  # noqa: BLE001
+            notes.append(f"InsideOfCell raised {type(error).__name__}: {error}")
     row.Comment = comment
-    if (row.XPosition, row.YPosition, row.ZPosition) != (x, y, z) or row.InsideOf != inside_of:
-        raise RuntimeError(f"object {row.ObjectNumber} did not take its position or InsideOf")
+    read = {
+        "x": row.XPosition,
+        "y": row.YPosition,
+        "z": row.ZPosition,
+        "inside_of": row.InsideOf,
+    }
+    wrong = [
+        name
+        for name in ("x", "y", "z")
+        if abs(read[name] - asked[name]) > POSITION_TOLERANCE_MM * (1 + abs(asked[name]))
+    ]
+    if read["inside_of"] != inside_of:
+        wrong.append("inside_of")
+    if wrong:
+        raise RuntimeError(
+            f"object {number} did not take {wrong}: asked {asked}, read back {read}"
+            + (f" ({'; '.join(notes)})" if notes else "")
+        )
+    return {"asked": asked, "read": read}
 
 
 def wavelength_count(oss: Any) -> int:
@@ -222,15 +266,19 @@ def set_model_glass(
     """Give ``row`` a model glass whose index at the system wavelength is ``index``.
 
     A model glass is defined by its index at 587.6 nm, so ``nd`` is adjusted until the index read
-    back at the system wavelength (520 nm) is ``index``. If the index cannot be read back, the
-    glass is left with ``nd = index`` and a warning says that the index at 520 nm is unverified.
+    back at the system wavelength (520 nm) is ``index``, starting from the ``nd`` that Snell's law
+    gave (``run.settings['index_overrides']``, set by Z1's index check) if there is one. If the
+    index cannot be read back, that ``nd`` is used and its Snell index stands in for the read-back;
+    with none, a warning says that the index at 520 nm is unverified.
 
     Returns
     -------
     dict
         ``nd``, ``abbe``, ``dpgf`` and ``index_at_system_wavelength`` (None if unreadable).
     """
-    nd = index
+    # start from the nd that Snell's law found for this index (``run_index_check``), if there is one
+    seed = run.settings.get("index_overrides", {}).get(f"model:{index}", {}).get("nd")
+    nd = seed if seed is not None else index
     found: float | None = None
     source = "GetIndex"
     for _ in range(8):

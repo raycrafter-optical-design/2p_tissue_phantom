@@ -122,8 +122,9 @@ def measure(
         scatter=False,
     )
     opener = ZrdSource(oss, trace["zrd_path"])
+    reader_used: list[str] = []
     try:
-        points = first_ray_points(opener.open)
+        points = first_ray_points(opener.open, used=reader_used)
     finally:
         opener.close()
     return {
@@ -131,6 +132,7 @@ def measure(
         "index": index_from_points(points),
         "index_by_get_index": by_get_index,
         "get_index_errors": errors,
+        "zrd_reader_used": reader_used[0] if reader_used else None,
         "points": points,
     }
 

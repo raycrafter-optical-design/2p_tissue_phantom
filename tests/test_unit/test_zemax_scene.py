@@ -506,3 +506,87 @@ def test_the_coverslip_index_source_is_not_called_snell_unless_it_was_measured()
         None, SimpleNamespace(), None, {"index_overrides": {"coverslip": {"index": 1.52}}}
     )
     assert scene._index_source(measured, None) == "snell"
+
+
+class PlacedRow:
+    """A row that stores positions as OpticStudio does (to 12 digits) and keeps InsideOf in a cell."""
+
+    ObjectNumber = 4
+
+    def __init__(self, inside_of_property_works=True):
+        self._inside = 0
+        self.works = inside_of_property_works
+        self.XPosition = self.YPosition = self.ZPosition = 0.0
+        self.InsideOfCell = SimpleNamespace(IntegerValue=0)
+
+    @property
+    def InsideOf(self):
+        return self._inside if self.works else self.InsideOfCell.IntegerValue
+
+    @InsideOf.setter
+    def InsideOf(self, value):
+        if self.works:
+            self._inside = value
+        else:
+            raise ValueError("read only")
+
+    def __setattr__(self, name, value):
+        if name in ("XPosition", "YPosition", "ZPosition"):
+            value = float(f"{value:.12g}")
+        object.__setattr__(self, name, value)
+
+
+def test_place_accepts_a_float_that_opticstudio_stores_rounded():
+    row = PlacedRow()
+    got = scene.place(row, 0.0, 0.0, 0.1 + 0.02, 3, "detector")  # 0.12000000000000001 in Python
+    assert row.ZPosition == 0.12 and row.InsideOf == 3
+    assert got["asked"]["z"] == 0.1 + 0.02 and got["read"]["z"] == 0.12
+
+
+def test_place_falls_back_to_the_inside_of_cell():
+    row = PlacedRow(inside_of_property_works=False)
+    assert scene.place(row, 0.0, 0.0, 0.0, 3)["read"]["inside_of"] == 3
+
+
+def test_place_says_exactly_what_was_asked_and_what_was_read():
+    row = PlacedRow()
+    row.__class__ = type(
+        "Stuck", (PlacedRow,), {"InsideOf": property(lambda self: 0, lambda s, v: None)}
+    )
+    with pytest.raises(RuntimeError) as error:
+        scene.place(row, 0.0, 0.0, 0.12, 3)
+    message = str(error.value)
+    assert "object 4 did not take ['inside_of']" in message
+    assert "'inside_of': 3" in message and "read back" in message and "'inside_of': 0" in message
+
+
+def test_model_glass_starts_from_the_snell_nd_and_the_get_index_read_back_decides():
+    state = {"nd": None, "starts": []}
+
+    class Model:
+        def __setattr__(self, name, value):
+            if name == "IndexNd":
+                state["nd"] = value
+                state["starts"].append(value)
+
+    class Cell:
+        def CreateSolveType(self, kind):
+            return SimpleNamespace(_S_MaterialModel=Model())
+
+        def SetSolveData(self, solve):
+            pass
+
+    oss = SimpleNamespace(
+        update_status=lambda: None,
+        NCE=SimpleNamespace(GetIndex=lambda number, count: (count, [state["nd"] + 0.0022])),
+    )
+    run = Run(None, oss, None, {"index_overrides": {"model:1.335": {"nd": 1.3328, "index": 1.335}}})
+    zos = SimpleNamespace(
+        ZOSAPI=SimpleNamespace(
+            Editors=SimpleNamespace(SolveType=SimpleNamespace(MaterialModel="MaterialModel"))
+        )
+    )
+    row = SimpleNamespace(ObjectNumber=1, MaterialCell=Cell())
+    found = scene.set_model_glass(zos, run, row, 1.335)
+    assert state["starts"][0] == 1.3328  # not 1.335
+    assert found["nd"] == pytest.approx(1.3328, abs=1e-5) and found["index_from"] == "GetIndex"

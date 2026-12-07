@@ -257,22 +257,27 @@ def test_rays_that_reach_the_intersection_cap_are_recorded_not_fatal(fake_zemax,
     assert any("reached the cap" in warning for warning in run_json["warnings"])
 
 
-def test_the_index_check_falls_back_to_snells_law_when_get_index_fails(fake_zemax, monkeypatch):
-    calls = []
-
-    def measure(zos, run, work, set_material, label):
-        return {"index": 1.52016, "index_by_get_index": None, "get_index_errors": ["no"]}
-
-    def overrides(zos, run, work, targets):
-        calls.append(targets)
-        return {"coverslip": {"index": 1.52016}}
-
-    monkeypatch.setattr("phantom_tools.zemax.snell_index.measure", measure)
-    monkeypatch.setattr(z1, "snell_overrides", overrides)
+def test_the_index_check_gives_the_nd_seeds_and_drops_the_coverslip_when_get_index_works(
+    fake_zemax, monkeypatch
+):
+    seeds = {
+        "coverslip": {"index": 1.5201597},
+        "model:1.335": {"nd": 1.33282, "index": 1.335},
+    }
+    monkeypatch.setattr(z1, "snell_overrides", lambda zos, run, work, targets: dict(seeds))
+    working = {"index": 1.52016, "index_by_get_index": 1.52016, "get_index_errors": []}
+    monkeypatch.setattr("phantom_tools.zemax.snell_index.measure", lambda *a, **k: working)
     found = z1.run_index_check(fake_zemax.zos, fake_zemax.oss, options())
-    assert found == {"coverslip": {"index": 1.52016}}
-    assert calls == [[layout.TISSUE_INDEX, layout.DEFAULT_WATER_INDEX]]
+    assert found == {"model:1.335": seeds["model:1.335"]}  # GetIndex reads the coverslip itself
 
-    measured = {"index": 1.52016, "index_by_get_index": 1.52016, "get_index_errors": []}
-    monkeypatch.setattr("phantom_tools.zemax.snell_index.measure", lambda *a, **k: measured)
-    assert z1.run_index_check(fake_zemax.zos, fake_zemax.oss, options()) == {}
+    broken = {"index": 1.52016, "index_by_get_index": None, "get_index_errors": ["no"]}
+    monkeypatch.setattr("phantom_tools.zemax.snell_index.measure", lambda *a, **k: broken)
+    assert z1.run_index_check(fake_zemax.zos, fake_zemax.oss, options()) == seeds
+
+    def fails(*args):
+        raise RuntimeError("no ZRD")
+
+    monkeypatch.setattr(z1, "snell_overrides", fails)
+    assert z1.run_index_check(fake_zemax.zos, fake_zemax.oss, options()) is None  # no way to verify
+    monkeypatch.setattr("phantom_tools.zemax.snell_index.measure", lambda *a, **k: working)
+    assert z1.run_index_check(fake_zemax.zos, fake_zemax.oss, options()) == {}  # GetIndex is enough
