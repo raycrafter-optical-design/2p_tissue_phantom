@@ -1,0 +1,118 @@
+Olympus XLUMPLFLN20XW (US6501603, embodiment 4): RayCrafter checks
+======================================================================
+
+Import notes (RayCrafter load_zmx), by file
+  olympus_xlumplfln20xw_us6501603_emb4.zmx: 4 notes, 0 about unknown glass
+  olympus_xlumplfln20xw_us6501603_emb4_model_glass.zmx: 12 notes, 0 about unknown glass
+  olympus_xlumplfln20xw_us6501603_emb4_gauss_stop.zmx: 5 notes, 0 about unknown glass
+
+Effective focal length in air (patent F 9.005 printed; paraxial 9.0055 at d, model glass)
+  part, catalogue glass, 520 nm      8.9998 mm
+  part, catalogue glass, d line      9.0065 mm
+  model-glass .zmx, d line           9.0055 mm
+
+NA in water at the WD (on-axis emitter, share of all light collected)
+  default (OBA O17.1 is the stop)      share 0.14829  n sin(theta) 0.9475
+  Gauss-stop .zmx (patent NA 0.94)     share 0.14566  n sin(theta) 0.9405
+  ideal NA 0.94 cone                   share 0.14548  n sin(theta) 0.9400
+
+On-axis wavefront at 520 nm (catalogue glass; limit 1/14 = 0.0714 waves)
+  NA 0.94 (patent) pupil
+    rms at the patent's WD (waves)         0.1770
+    best-focus shift of the object (um)    -0.8189
+    rms at best focus (waves)              0.0185
+  NA 0.947 (whole accepted pupil)
+    rms at the patent's WD (waves)         0.1817
+    best-focus shift of the object (um)    -0.8257
+    rms at best focus (waves)              0.0195
+  With RayCrafter's own WATER instead of the patent's liquid
+    collected share of all light           0.1480
+    best-focus shift of the object (um)    -1.6477
+    rms at best focus (waves)              0.0342
+
+Back aperture helpers of collection.py
+  elements in the part                   10
+  part stores is_back_aperture           False
+  marked: objective element index        9
+  marked: objective last surface         27
+  marked: elements in objective_only     10
+  unmarked: objective element index      0
+  unmarked: objective last surface       3
+  elements on the bench                  10
+
+Collected share of all the light an isotropic emitter radiates (%):
+
+| Emitter distance from the axis (mm) | 0 | 0.1 | 0.33 | 0.66 | 1 | 1.5 |
+|---|---|---|---|---|---|---|
+| Default: back aperture O17.1 mm at the rear vertex is the stop (on-axis NA 0.948, the paper's 0.95) | 14.80 | 13.95 | 11.67 | 8.62 | 5.50 | 1.14 |
+| Assumed stop in the Gauss air gap sized to NA 0.94 (the patent's), back aperture O17.1 mm | 14.58 | 13.92 | 11.67 | 8.62 | 5.50 | 1.14 |
+| Sensitivity: Gauss stop, back aperture O18.63 mm (the rear lens's own clear aperture, the first version of this model) | 14.58 | 14.10 | 12.08 | 9.30 | 6.44 | 1.87 |
+| Sensitivity: back aperture O16.93 mm (2 F NA), no Gauss stop | 14.47 | 13.76 | 11.52 | 8.48 | 5.39 | 1.11 |
+| Default OBA, wanted radii with zero edge thickness (the geometric limit) | 14.80 | 14.38 | 12.15 | 9.04 | 5.87 | 1.34 |
+| Default OBA, every lens as wide as the 0.1 / 0.05 mm edge rule allows | 14.80 | 13.95 | 11.67 | 8.62 | 5.50 | 1.14 |
+
+The same over the row's own on-axis share:
+
+| Emitter distance from the axis (mm) | 0 | 0.1 | 0.33 | 0.66 | 1 | 1.5 |
+|---|---|---|---|---|---|---|
+| Default: back aperture O17.1 mm at the rear vertex is the stop (on-axis NA 0.948, the paper's 0.95) | 1.000 | 0.943 | 0.789 | 0.582 | 0.372 | 0.077 |
+| Assumed stop in the Gauss air gap sized to NA 0.94 (the patent's), back aperture O17.1 mm | 1.000 | 0.955 | 0.801 | 0.591 | 0.377 | 0.078 |
+| Sensitivity: Gauss stop, back aperture O18.63 mm (the rear lens's own clear aperture, the first version of this model) | 1.000 | 0.967 | 0.829 | 0.638 | 0.442 | 0.128 |
+| Sensitivity: back aperture O16.93 mm (2 F NA), no Gauss stop | 1.000 | 0.951 | 0.796 | 0.586 | 0.373 | 0.077 |
+| Default OBA, wanted radii with zero edge thickness (the geometric limit) | 1.000 | 0.972 | 0.821 | 0.611 | 0.397 | 0.091 |
+| Default OBA, every lens as wide as the 0.1 / 0.05 mm edge rule allows | 1.000 | 0.943 | 0.789 | 0.582 | 0.372 | 0.077 |
+
+Convergence of the default row at 0.66 mm with the number of solid-angle rings
+    50 rings: 8.619 %
+   100 rings: 8.613 %
+   200 rings: 8.616 %
+   400 rings: 8.611 %
+
+Cross-check: RayCrafter compute_collection against the forward trace (default apertures)
+  emitters over a disc of radius 0.00 mm: RayCrafter, forward = 14.829 %  14.796 %
+  emitters over a disc of radius 0.33 mm: RayCrafter, forward = 12.759 %  12.745 %
+  emitters over a disc of radius 0.66 mm: RayCrafter, forward = 10.670 %  10.655 %
+
+Edge thickness of each glass piece and air gap at its clear semi-diameter
+  (surfaces, glass or air, centre mm, edge mm, measured at semi-diameter mm)
+    1-2   glass   1.650   0.103   2.201
+    2-3   glass   5.670   1.779   6.400
+    3-4   air     0.150   4.300   8.350
+    4-5   glass   3.000   0.225   8.550
+    5-6   air     0.150   5.229   9.550
+    6-7   glass   1.900   4.153   9.800
+    7-8   glass   7.000   0.870   9.900
+    8-9   air     0.150   3.915   9.900
+    9-10  glass   1.900   4.592   9.650
+   10-11  glass   8.869   1.524   9.250
+   11-12  glass   1.900   4.690   9.250
+   12-13  air     0.150   5.915   9.250
+   13-14  glass   8.081   3.275   8.750
+   14-15  glass   1.500   4.478   7.150
+   15-16  air     6.500   0.627   5.500
+   16-17  glass   1.500   4.684   7.450
+   17-18  glass   4.846   0.593   7.900
+   18-19  air     0.200   2.775   8.450
+   19-20  glass   3.000   0.978   8.750
+   20-21  air     0.150   7.476   8.750
+   21-22  glass   6.519   1.558   8.600
+   22-23  glass   1.500   5.078   8.050
+   23-24  air     5.500   0.051   6.520
+   24-25  glass   2.769   5.052   8.500
+   25-26  glass   3.645   0.592   8.750
+
+Pupils (paraxial; the Gauss stop variant for the pupils, the whole objective for the focal point)
+  entrance pupil, from the first vertex (mm)                        -8.236
+  exit pupil, from the rear vertex (mm; negative = inside)         -36.915
+  chief ray angle in water at the field edge (deg)                   6.090
+  back focal point, from the rear vertex (mm; negative = inside)   -54.390
+  back focal point, past patent surface                             10.000
+  back focal point, mm after that surface                            2.238
+
+Pupils of the default model (stop = back aperture at the rear vertex; exit pupil there)
+  entrance pupil, from the first vertex (mm)                        -4.037
+  chief ray angle in water at the field edge (deg)                  18.371
+
+Widest ray at the rear vertex plane through the Gauss stop (no lens apertures)
+  object height 0.00 mm: 8.474 mm
+  object height 0.66 mm: 10.728 mm
