@@ -281,3 +281,25 @@ def test_the_index_check_gives_the_nd_seeds_and_drops_the_coverslip_when_get_ind
     assert z1.run_index_check(fake_zemax.zos, fake_zemax.oss, options()) is None  # no way to verify
     monkeypatch.setattr("phantom_tools.zemax.snell_index.measure", lambda *a, **k: working)
     assert z1.run_index_check(fake_zemax.zos, fake_zemax.oss, options()) == {}  # GetIndex is enough
+
+
+def test_light_leaving_into_air_fails_the_run_when_the_faces_should_absorb(fake_zemax):
+    # the fake's budget has 0.75 of the power leaving the scene
+    point = layout.GridPoint("fresnel", 97.9, 0)
+    assert not z1.run_point(
+        fake_zemax.zos,
+        fake_zemax.oss,
+        options("--tissue-top-face", "2"),
+        point,
+        "quick",
+        RAYS,
+        "T1",
+        fake_zemax.root,
+    )
+    assert any(
+        "did not take effect" in step for step in failed_run(fake_zemax, point)["failed_steps"]
+    )
+    # without the faces being set (an air cube) it is just the budget
+    assert z1.run_point(
+        fake_zemax.zos, fake_zemax.oss, options(), point, "quick", RAYS, "T2", fake_zemax.root
+    )

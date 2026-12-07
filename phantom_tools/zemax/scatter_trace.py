@@ -186,17 +186,26 @@ FACE_TEST_DEPTH_UM = 50
 def find_top_face(
     zos: Any, run: Run, work: Path, *, water_index: float, sampling: str, max_segments: int, **build
 ) -> dict[str, Any]:
-    """Which face of the tissue cube touches the coverslip (OpticStudio's face numbering is not known).
+    """Which face of the tissue cube touches the coverslip, found by absorbing one face at a time.
 
-    Builds the scene with every tissue face absorbing except one, traces 2000 rays without
-    scattering, and reads the detector's flux. Only the top face lets light reach the detector, so
-    the face with the flux is the top. Raises ``RuntimeError`` if no face, or more than one, lets
-    light through (or the flux cannot be read; then give ``--tissue-top-face``).
+    A Rectangular Volume has three faces for coat/scatter settings (Z0), and which is the top is
+    not known. Isotropic rays from a source 50 um deep, without scattering, that go up must leave by
+    the top face. So: trace once with the faces as they are (the baseline detector flux), then once
+    for each face with that face alone absorbing. The face whose absorption removes the flux (below
+    1 % of the baseline) is the top; the others leave it alone.
+
+    Raises
+    ------
+    RuntimeError
+        If no face, or more than one, removes the flux. If none does, ``FaceIs = Absorbing`` has no
+        effect on the trace (the message says so, with the fresh read-back of each face); give
+        ``--tissue-top-face`` only if the flux can be read but the test is wrong.
 
     Returns
     -------
     dict
-        ``top_face`` and the flux (W) found for each face.
+        ``top_face``, the baseline flux, the flux (W) with each face absorbing, and each face's
+        read-back state.
     """
     kwargs = dict(
         scattering_length_um=layout.SCATTERING_LENGTHS_UM[-1],
@@ -207,23 +216,34 @@ def find_top_face(
         max_segments=max_segments,
         **build,
     )
-    faces = [
-        entry["face"]
-        for entry in scene.build_scene(zos, run, top_face=None, **kwargs)["tissue"]["faces"]
-    ]
-    flux: dict[int, float] = {}
-    for face in faces:
-        scene.build_scene(zos, run, top_face=face, **kwargs)
-        scene.save_scene(run.oss, work / "faces.zmx")
-        trace_scene(zos, run, layout.MODES["no_fresnel"], "faces.ZRD", scatter=False)
+
+    def flux_of(name: str, **options: Any) -> tuple[float, dict[str, Any]]:
+        description = scene.build_scene(zos, run, **kwargs, **options)
+        scene.save_scene(run.oss, work / f"{name}.zmx")
+        trace_scene(zos, run, layout.MODES["no_fresnel"], f"{name}.ZRD", scatter=False)
         value = detector_flux(run.oss, scene.DETECTOR).get("pixel_0")
         if not isinstance(value, float):
             raise RuntimeError(
                 f"the detector's flux cannot be read ({value}): give --tissue-top-face"
             )
-        flux[face] = value
-    best = max(flux.values())
-    lit = [face for face, value in flux.items() if value > 1e-3 * best]
-    if best <= 0 or len(lit) != 1:
-        raise RuntimeError(f"the top face is not the only one that lets light through: {flux}")
-    return {"top_face": lit[0], "detector_flux_w_by_open_face": flux}
+        return value, description
+
+    baseline, description = flux_of("faces_baseline", absorb_tissue_faces=False)
+    faces = [entry["face"] for entry in scene.set_tissue_faces_listing(run.oss)]
+    flux: dict[int, float] = {}
+    state: dict[int, Any] = {}
+    for face in faces:
+        flux[face], described = flux_of(f"faces_{face}", only_absorb_face=face, top_face=None)
+        state[face] = described["tissue"]["faces"]
+    removed = [face for face, value in flux.items() if value < 0.01 * baseline]
+    report = {"baseline_flux_w": baseline, "flux_w_with_face_absorbing": flux, "face_state": state}
+    if baseline <= 0:
+        raise RuntimeError(f"no light reaches the detector with the faces as they are: {report}")
+    if not removed and all(abs(v - baseline) < 0.01 * baseline for v in flux.values()):
+        raise RuntimeError(
+            "making a face Absorbing had no effect on the detector flux, for any face "
+            f"(the setting reads back but the trace ignores it): {report}"
+        )
+    if len(removed) != 1:
+        raise RuntimeError(f"exactly one face should remove the flux, not {removed}: {report}")
+    return {"top_face": removed[0], **report}

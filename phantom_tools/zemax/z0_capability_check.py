@@ -494,10 +494,11 @@ def small_trace(
 
 
 def probe_tissue_faces(run: Run, work: Path) -> dict[str, Any]:
-    """The tissue cube's faces (names, what they are by default) and which one is the top.
+    """The tissue cube's faces (what they are by default) and which one is the top.
 
     The top face is the one that must stay open when the sides and bottom are made absorbing;
-    find_top_face traces with each face open in turn and sees which lets light reach the detector.
+    ``find_top_face`` absorbs one face at a time and sees which removes the detector's flux. The
+    faces' states are recorded before the search, so that a failed search still leaves them.
     """
     scene.build_scene(
         run.zos,
@@ -514,23 +515,22 @@ def probe_tissue_faces(run: Run, work: Path) -> dict[str, Any]:
     found: dict[str, Any] = {
         "number_of_faces": int(coat.NumberOfFaces),
         "face_numbering_from": faces[0],
-        "defaults": [
-            {
-                "face": face,
-                "name": str(coat.GetFaceData(face).FaceName),
-                "face_is": str(coat.GetFaceData(face).FaceIs),
-            }
-            for face in faces
-        ],
+        "defaults": [{"face": face, **scene.face_state(coat.GetFaceData(face))} for face in faces],
     }
-    result = find_top_face(
-        run.zos,
-        run,
-        work,
-        water_index=layout.DEFAULT_WATER_INDEX,
-        sampling="Sobol",
-        max_segments=MAX_SEGMENTS,
-    )
+    try:
+        result = find_top_face(
+            run.zos,
+            run,
+            work,
+            water_index=layout.DEFAULT_WATER_INDEX,
+            sampling="Sobol",
+            max_segments=MAX_SEGMENTS,
+        )
+    except Exception as error:  # noqa: BLE001
+        # keep what was found: the probe's own failure would drop it
+        found["search_error"] = f"{type(error).__name__}: {error}"
+        run.failed.append("tissue_faces: the top face was not found (see search_error)")
+        return found
     FOUND["top_face"] = result["top_face"]
     found["search"] = result
     return found
@@ -942,6 +942,7 @@ def summary_of(findings: dict[str, Any]) -> dict[str, Any]:
             "truncation", "value", "estimate", "fraction_exceeding_cap_about"
         ),
         "tissue_top_face": value("tissue_faces", "value", "search", "top_face"),
+        "tissue_faces_error": value("tissue_faces", "value", "search_error"),
         "scene_trial_built": bool(value("scene_trial", "ok")),
         "mode_mapping_confirmed": {
             mode: value("scene_trial", "value", mode, "mapping_verdict", "ok")
