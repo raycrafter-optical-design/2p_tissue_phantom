@@ -26,6 +26,7 @@ all of the ballistic light can lose much of the scattered light.
 | `phantom_tools/reference_guard.py` | Pre-commit hook: files in `*_reference_output/` are only ever added |
 | `RUN_ZEMAX_SCATTERING.md` | Exact commands for running the Zemax scripts |
 | `zemax_runs/` | Zemax output: `z0_capability_check/` and `z1_sample_only/` hold an append-only `Zemax_reference_output/` (ZRD files are not kept) |
+| `reproduction/` | WP5 reproduction of the paper in RayCrafter (#28, #29): `zinter_levene_design.py` builds `zinter_levene_2011.raycrafter` (named designs; Lens 1 user part in `parts/`), `reproduce_zinter_levene.py` runs it and writes `results/` (JSON), `plots/` and the acceptance tables in `reproduction/README.md`; `acceptance.py` (the WP5 checks), `objective_transmission.py` (estimated surface transmission, #45), `plots.py` |
 | `tests/test_unit/` | Fast tests on small synthetic data |
 | `log.md` | Decisions and why |
 | `CLAUDE.md` | Rules for coding agents and humans |
