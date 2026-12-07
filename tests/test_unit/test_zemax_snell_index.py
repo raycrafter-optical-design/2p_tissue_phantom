@@ -82,6 +82,8 @@ def test_first_ray_points_uses_whichever_reader_works():
                 return False
             raise AttributeError(name)
 
-    points = first_ray_points(Results)
+    used = []
+    points = first_ray_points(Results, used=used)
+    assert used == ["properties"]
     assert [p["z"] for p in points] == [0.0, 1.0, 2.0]
     assert points[0]["hit_object"] == 1 and points[0]["hit_face"] == 2

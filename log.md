@@ -96,3 +96,14 @@ for every place behind the objective, never in a verdict.
 **Why:** RayCrafter cannot give an imported lens a coating (raycrafter#316). The estimate is of the
 paper's model, not of the real objective, and is probably 1–3 % optimistic (no angle dependence).
 Rob, 2026-12-07: the × T curves are shown and labelled as an estimate, not counted in verdicts (#45).
+
+## 2026-12-07: Z0 second run: GetIndex works; placement check was too strict
+**Decision:** `place` compares positions to 1e-9 mm and reports what was asked and what was read
+(the detector's z, 0.1 + 0.02, is 0.12000000000000001 in Python and 0.12 in OpticStudio; an exact
+comparison refused it and failed every scene build). Each Z1 session first finds, by Snell's law, the
+`nd` that gives 1.335 and 1.33588 at 520 nm (Z0: 1.33282 and 1.33369); each scene starts from it and
+refines it with `GetIndex`, which works (1.3350001 read back).
+**Why:** A model glass is defined at 587.6 nm. Z0 also showed that the segments limit goes to
+2 000 000 (only the intersections are capped, at 4000), that the ZRD reader worked in the Snell probe
+(positions, hit object and face), and that a Rectangular Volume's faces are numbered from 1 with the
+front (z = 0 side) as 1 and the rear as 2.

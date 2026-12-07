@@ -579,11 +579,14 @@ def mapping_verdict(
     return {"ok": not problems, "problems": problems, "events_checked": events}
 
 
-def first_ray_points(open_results: Callable[[], Any], reader: str = "auto") -> list[dict[str, Any]]:
+def first_ray_points(
+    open_results: Callable[[], Any], reader: str = "auto", used: list[str] | None = None
+) -> list[dict[str, Any]]:
     """Position (mm), hit object and face of every segment of the first ray, whichever reader works.
 
     Used by ``snell_index``: only the positions are used, so it does not matter whether a segment's
     position is the start or the end of the segment (the points of the path are the same set).
+    The name of the reader that worked is appended to ``used`` (if given).
     """
     order = READERS if reader == "auto" else (reader,)
     last_error: Exception | None = None
@@ -603,6 +606,8 @@ def first_ray_points(open_results: Callable[[], Any], reader: str = "auto") -> l
                             "hit_face": segment["hit_face"],
                         }
                     )
+                if used is not None:
+                    used.append(name)
                 return points
             return []
         except Exception as error:  # noqa: BLE001
