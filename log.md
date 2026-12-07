@@ -9,3 +9,28 @@ RayCrafter changes go on its long-lived `tissue-phantom` branch (off `dev`); Rob
 has been answered.
 **Why:** Rob's decisions at the start of the project. The work goes beyond the `evaluation` repo's
 remit (Zemax-vs-Optiland per design) and would crowd it.
+
+## 2026-12-07: Z1 modes mirror RayCrafter's Fresnel modes; ZRD files are not kept
+**Decision:** The two Zemax modes are `fresnel` (Split NSC Rays and Use Polarization on) and
+`no_fresnel` (both off), matching RayCrafter `fresnel=True` and `fresnel=False` (analogue Fresnel
+with reflected photons returning to the tissue; no partial reflection, total internal reflection
+kept). Splitting off with polarisation on is not run. The Z1 script deletes each ZRD after writing
+the escaping rays to `rays.csv.gz` unless `--zrd-dir` is given. Source depth is the top face of the
+1 um slab, as RayCrafter's emitter `depth_um`.
+**Why:** Splitting off with polarisation on keeps weight T on the transmitted ray and discards the
+reflection, which matches neither RayCrafter mode (review of raycrafter PR #306). An unfiltered ZRD of
+5 x 10^5 scattered rays is gigabytes per run, which Dropbox and git cannot hold.
+
+## 2026-12-07: Z1 scene follows RayCrafter's sample (review of PR #43)
+**Decision:** The tissue cube's sides and bottom are absorbing in Zemax (only the top face, to the
+coverslip, is open), and so is the detector. Water is 1.33588 and N-BK7 1.52016 at 520 nm (RayCrafter's
+values), read back and checked. `SimpleRaySplitting` is pinned off and recorded. Failed runs,
+superseded output and session logs are kept in `failed_runs/`, `superseded/` and `sessions/` beside
+`Zemax_reference_output/`, which holds only complete runs. A run whose counts show the numbers cannot
+be trusted (energy budget not closed, ray errors, detector flux not matching the ZRD, light coming back
+through the detector) is failed, not warned. Whether `no_fresnel` keeps the full weight or the weight T is
+settled by the interface probe, not assumed (see `mapping_verdict`).
+**Why:** The independent review found the cube would have reflected photons back from its sides (air),
+the detector was transparent, and several warnings could let a wrong scene look like a result.
+**Not done:** a numpy parser of the uncompressed ZRD (reading goes through the ZOS-API, which is slow
+for a full grid; `--quick` prints the projected time).

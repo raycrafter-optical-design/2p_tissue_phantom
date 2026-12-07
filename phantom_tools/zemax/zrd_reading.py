@@ -1,0 +1,546 @@
+"""Read a ZRD (OpticStudio's ray database) through the ZOS-API's ``IZRDReader``, without ZOSPy.
+
+Two ways of reading exist and **which one works under ZOSPy's pythonnet 3 is not yet known**
+(Zemax's community reports that ``ReadNextSegmentFull`` raises under pythonnet 3, because of how it
+converts an int32 and an enumeration). ``z0_capability_check.py`` tries both and writes which one
+worked; ``z1_sample_monte_carlo.py --zrd-reader auto`` tries the first and falls back to the second.
+
+``properties``
+    ``results.ReadNextRay()`` moves to the next ray and fills ``RayNumber`` and ``NumSegments``;
+    ``results.ReadNextRaySegment()`` moves to the next segment and fills ``HitObject``, ``X`` ...
+    ``Intensity``, ``SegBulkScattered`` and so on. No out parameters, so no conversion problem.
+``tuple``
+    ``results.ReadNextResult()`` returns ``(ok, ray, wave, wavelength_um, segments)`` and
+    ``results.ReadNextSegmentFull()`` returns ``(ok, level, parent, hit_object, hit_face, inside_of,
+    status, x, y, z, l, m, n, exr, exi, eyr, eyi, ezr, ezi, intensity, path_length, ...)`` (the
+    order of the C# example in the OpticStudio help).
+
+The property names are those of ZOSPy's stubs (``IZRDReaderResults``). What a segment's position,
+direction and intensity mean (after the interaction at ``HitObject``, or before) is **assumed** to
+be: the position of the hit, the direction after it, the intensity after it. For a detector, which
+absorbs, nothing changes at the hit. ``z0_capability_check.py`` dumps a few rays so that this can
+be confirmed.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass, field
+from typing import Any
+
+from phantom_tools.zemax.ray_csv import COLUMN_NAMES, STATUS_BITS
+
+LOG = logging.getLogger("phantom_zemax")
+
+# (ZRD reader property, status bit) for the properties reader
+STATUS_PROPERTIES = (
+    ("SegTerminated", "terminated"),
+    ("SegReflected", "reflected"),
+    ("SegTransmitted", "transmitted"),
+    ("SegScattered", "scattered"),
+    ("SegBulkScattered", "bulk_scattered"),
+    ("SegmentTIR", "tir"),
+    ("RayError", "ray_error"),
+)
+# the tuple reader gives a RayStatus enumeration; its member names, as status bits
+STATUS_NAMES = {
+    "Terminated": "terminated",
+    "Reflected": "reflected",
+    "Transmitted": "transmitted",
+    "Scattered": "scattered",
+    "BulkScattered": "bulk_scattered",
+    "TIR": "tir",
+    "RayError": "ray_error",
+}
+READERS = ("properties", "tuple")
+
+
+COVERSLIP_BOTTOM_Z_TOLERANCE_MM = 1e-6
+
+
+@dataclass
+class ReadSetup:
+    """Which segments to keep, and the limits the budget is checked against.
+
+    Parameters
+    ----------
+    detector_object : int
+        NSC object number of the detector in the water.
+    coverslip_object : int or None
+        Object number of the coverslip. Its segments that enter through the bottom face (z = 0, N > 0,
+        not a reflection) are kept as well (None to keep only the detector's).
+    max_segments : int or None
+        The NSC limit on segments per ray; a ray whose record reaches it is counted as truncated.
+    """
+
+    detector_object: int
+    coverslip_object: int | None = None
+    max_segments: int | None = None
+
+
+@dataclass
+class ZrdSummary:
+    """What reading a ZRD gave: the kept segments as columns, and counts of everything."""
+
+    reader: str
+    columns: dict[str, list] = field(default_factory=lambda: {name: [] for name in COLUMN_NAMES})
+    rays_read: int = 0
+    segments_read: int = 0
+    detector_segments: int = 0
+    coverslip_entry_segments: int = 0
+    detected_power_w: float = 0.0
+    max_segments_in_ray: int = 0
+    last_hit_objects: Counter = field(default_factory=Counter)
+    rays_hitting_detector: int = 0
+    rays_with_multiple_detector_hits: int = 0
+    detector_hits_downward: int = 0  # N <= 0: arrivals from above, i.e. light that came back down
+    rays_truncated: int = 0
+    rays_with_errors: int = 0
+    # Power of each ray's terminal segments (those no other segment names as its parent), by fate,
+    # in watts. Splitting conserves power, so these sum to the emitted power less what fell below
+    # the minimum ray intensity (``budget_residual_w``).
+    fate_power_w: Counter = field(default_factory=Counter)
+
+    def budget(self, emitted_power_w: float) -> dict[str, Any]:
+        """The energy budget as fractions of the emitted power, with the unaccounted remainder."""
+        fractions = {
+            fate: power / emitted_power_w for fate, power in sorted(self.fate_power_w.items())
+        }
+        return {
+            "fractions_of_emitted": fractions,
+            "unaccounted": 1.0 - sum(fractions.values()),
+            "reading": "unaccounted is power cut off below the minimum ray intensity, or lost "
+            "if the segment intensities do not mean what is assumed",
+        }
+
+    def as_dict(self) -> dict[str, Any]:
+        """The counts (not the columns), for ``meta.json``."""
+        return {
+            "reader": self.reader,
+            "rays_read": self.rays_read,
+            "segments_read": self.segments_read,
+            "segments_per_ray_mean": self.segments_read / self.rays_read
+            if self.rays_read
+            else None,
+            "detector_segments": self.detector_segments,
+            "coverslip_entry_segments": self.coverslip_entry_segments,
+            "rays_hitting_detector": self.rays_hitting_detector,
+            "rays_with_multiple_detector_hits": self.rays_with_multiple_detector_hits,
+            "detector_hits_downward": self.detector_hits_downward,
+            "detected_power_w": self.detected_power_w,
+            "max_segments_in_ray": self.max_segments_in_ray,
+            "rays_truncated": self.rays_truncated,
+            "rays_with_errors": self.rays_with_errors,
+            "fate_power_w": dict(sorted(self.fate_power_w.items())),
+            "last_segment_hit_object_counts": {
+                str(key): count for key, count in sorted(self.last_hit_objects.items())
+            },
+        }
+
+
+def status_mask(names: set[str]) -> int:
+    """The ``status_flags`` bit mask of a set of status-bit names (keys of ``STATUS_BITS``)."""
+    return sum(STATUS_BITS[name] for name in names)
+
+
+def count_bulk_scatters(chain: dict[int, tuple[int, bool]], segment: int) -> int:
+    """Bulk-scatter events on a segment's ancestry.
+
+    ``chain`` maps a segment number to ``(parent number, was bulk scattered)``. The walk is
+    bounded, so that a record that loops cannot hang it.
+    """
+    count, steps = 0, 0
+    while segment in chain and steps <= len(chain):
+        parent, scattered = chain[segment]
+        count += bool(scattered)
+        segment, steps = parent, steps + 1
+    return count
+
+
+def read_zrd(
+    open_results: Callable[[], Any],
+    setup: ReadSetup | int,
+    reader: str = "auto",
+    scatter_detail: bool = False,
+    progress_every: int = 0,
+) -> ZrdSummary:
+    """Read a ZRD and keep the segments that hit the detector (and enter the coverslip).
+
+    Parameters
+    ----------
+    open_results : callable
+        Returns a fresh ``IZRDReaderResults`` positioned at the first ray (it opens the reader,
+        sets ``ZRDFile`` and runs it). Called again if the first reader fails; the caller makes
+        sure that the earlier reader is closed first (``scatter_trace.ZrdSource.open`` does).
+    setup : ReadSetup or int
+        What to keep (an int is just the detector's object number).
+    reader : {"auto", "properties", "tuple"}
+        ``auto`` tries ``properties`` and falls back to ``tuple`` if that raises.
+    scatter_detail : bool
+        Also count the bulk-scatter events on each kept segment's ancestry.
+    progress_every : int
+        Log a line each time this many rays have been read (0 for none).
+
+    Raises
+    ------
+    ValueError
+        If ``reader`` is not one of the choices.
+    """
+    if reader != "auto" and reader not in READERS:
+        raise ValueError(f"reader must be 'auto' or one of {READERS}, not {reader!r}")
+    if isinstance(setup, int):
+        setup = ReadSetup(setup)
+    order = READERS if reader == "auto" else (reader,)
+    last_error: Exception | None = None
+    for name in order:
+        try:
+            return _read_with(name, open_results(), setup, scatter_detail, progress_every)
+        except Exception as error:  # noqa: BLE001  (pythonnet raises many kinds)
+            LOG.warning("ZRD reader %r failed: %s", name, error)
+            last_error = error
+    raise RuntimeError(f"no ZRD reader worked; the last error was: {last_error}") from last_error
+
+
+def _fate(segment: dict[str, Any], setup: ReadSetup, truncated: bool) -> str:
+    """What became of a ray's terminal segment."""
+    if segment["error"]:
+        return "ray_error"
+    if segment["hit_object"] == setup.detector_object:
+        return "detector"
+    if segment["hit_object"] == 0:
+        return "left_the_scene"
+    if truncated:
+        return "truncated_at_segment_limit"
+    return f"ended_at_object_{segment['hit_object']}"
+
+
+def _keep(segment: dict[str, Any], row: dict[str, Any], setup: ReadSetup) -> bool:
+    """Whether a segment is one the output keeps (``row`` is read lazily by the caller)."""
+    if segment["hit_object"] == setup.detector_object:
+        return True
+    return (
+        setup.coverslip_object is not None
+        and segment["hit_object"] == setup.coverslip_object
+        and row["N"] > 0
+        and abs(row["z_mm"]) <= COVERSLIP_BOTTOM_Z_TOLERANCE_MM
+        and not row["status_flags"] & STATUS_BITS["reflected"]
+    )
+
+
+def _read_with(
+    name: str, results: Any, setup: ReadSetup, scatter_detail: bool, progress_every: int
+) -> ZrdSummary:
+    """One pass over the whole ZRD with the reader called ``name``."""
+    summary = ZrdSummary(reader=name)
+    stream = _properties_segments if name == "properties" else _tuple_segments
+    for ray_number, count, segment_iterator in stream(results):
+        summary.rays_read += 1
+        summary.max_segments_in_ray = max(summary.max_segments_in_ray, count)
+        truncated = setup.max_segments is not None and count >= setup.max_segments
+        summary.rays_truncated += truncated
+        records: list[dict[str, Any]] = []
+        kept: list[dict[str, Any]] = []
+        for number, segment in enumerate(segment_iterator, start=1):
+            summary.segments_read += 1
+            records.append(segment)
+            if segment["hit_object"] == setup.detector_object or (
+                setup.coverslip_object is not None
+                and segment["hit_object"] == setup.coverslip_object
+            ):
+                row = segment["read"](number)
+                if _keep(segment, row, setup):
+                    row["hit_object"], row["hit_face"] = segment["hit_object"], segment["hit_face"]
+                    kept.append(row)
+        summary.last_hit_objects[records[-1]["hit_object"] if records else None] += 1
+        parents = {segment["parent"] for segment in records}
+        ray_has_error = any(segment["error"] for segment in records)
+        summary.rays_with_errors += ray_has_error
+        for number, segment in enumerate(records, start=1):
+            if number not in parents:  # a terminal segment
+                summary.fate_power_w[_fate(segment, setup, truncated)] += segment["intensity"]
+        chain = {number: (s["parent"], s["bulk"]) for number, s in enumerate(records, start=1)}
+        detector_rows = 0
+        for row in kept:
+            row["ray_number"], row["ray_segments"] = ray_number, count
+            row["bulk_scatters"] = (
+                count_bulk_scatters(chain, row["segment_number"]) if scatter_detail else -1
+            )
+            for column in COLUMN_NAMES:
+                summary.columns[column].append(row[column])
+            if row["hit_object"] == setup.detector_object:
+                detector_rows += 1
+                summary.detector_segments += 1
+                summary.detected_power_w += row["intensity_w"]
+                summary.detector_hits_downward += row["N"] <= 0
+            else:
+                summary.coverslip_entry_segments += 1
+        summary.rays_hitting_detector += detector_rows > 0
+        summary.rays_with_multiple_detector_hits += detector_rows > 1
+        if progress_every and summary.rays_read % progress_every == 0:
+            LOG.info(
+                "  ZRD: %d rays read, %d detector segments",
+                summary.rays_read,
+                summary.detector_segments,
+            )
+    return summary
+
+
+def _properties_segments(results: Any) -> Iterator[tuple[int, int, Iterator]]:
+    """Per ray, an iterator over its segments (properties reader)."""
+    while results.ReadNextRay():
+        ray_number, count = int(results.RayNumber), int(results.NumSegments)
+        yield ray_number, count, _properties_segment_iterator(results, count)
+
+
+def _properties_segment_iterator(results: Any, count: int) -> Iterator:
+    """Each segment's light record (hit object, parent, power, error flag, bulk flag), read now;
+    its ``read`` function gives the full row while the segment is still the current one."""
+    for _ in range(count):
+        if not results.ReadNextRaySegment():
+            return
+        yield {
+            "hit_object": int(results.HitObject),
+            "hit_face": int(results.HitFace),
+            "parent": int(results.SegmentParent),
+            "intensity": float(results.Intensity),
+            "error": _flag(results, "RayError"),
+            "bulk": _flag(results, "SegBulkScattered"),
+            "read": lambda number: _properties_row(results, number),
+        }
+
+
+def _properties_row(results: Any, segment_number: int) -> dict[str, Any]:
+    """The columns of the segment the properties reader is on."""
+    names = {name for prop, name in STATUS_PROPERTIES if _flag(results, prop)}
+    return {
+        "segment_number": segment_number,
+        "x_mm": float(results.X),
+        "y_mm": float(results.Y),
+        "z_mm": float(results.Z),
+        "L": float(results.L),
+        "M": float(results.M),
+        "N": float(results.N),
+        "intensity_w": float(results.Intensity),
+        "path_length_mm": float(results.PathLength),
+        "segment_level": int(results.SegmentLevel),
+        "segment_parent": int(results.SegmentParent),
+        "status_flags": status_mask(names),
+    }
+
+
+def _flag(results: Any, name: str) -> bool:
+    """A boolean property that an older OpticStudio may not have."""
+    try:
+        return bool(getattr(results, name))
+    except AttributeError:
+        return False
+
+
+def status_names(status: Any) -> set[str]:
+    """The status-bit names in a ``RayStatus`` value, which is a flags enumeration: a combination
+    prints as ``"Transmitted, BulkScattered"``."""
+    return {STATUS_NAMES[part] for part in str(status).split(", ") if part in STATUS_NAMES}
+
+
+def _tuple_segments(results: Any) -> Iterator[tuple[int, int, Iterator]]:
+    """Per ray, an iterator over its segments (tuple reader)."""
+    while True:
+        header = results.ReadNextResult()
+        if not header[0]:
+            return
+        yield int(header[1]), int(header[4]), _tuple_segment_iterator(results, int(header[4]))
+
+
+def _tuple_segment_iterator(results: Any, count: int) -> Iterator:
+    for _ in range(count):
+        data = results.ReadNextSegmentFull()
+        if not data[0]:
+            return
+        (level, parent, hit_object, hit_face, _inside, status, x, y, z, cos_l, cos_m, cos_n) = data[
+            1:13
+        ]
+        intensity, path_length = data[19], data[20]
+        names = status_names(status)
+        row = {
+            "segment_number": 0,  # filled by the caller's ``read``
+            "x_mm": float(x),
+            "y_mm": float(y),
+            "z_mm": float(z),
+            "L": float(cos_l),
+            "M": float(cos_m),
+            "N": float(cos_n),
+            "intensity_w": float(intensity),
+            "path_length_mm": float(path_length),
+            "segment_level": int(level),
+            "segment_parent": int(parent),
+            "status_flags": status_mask(names),
+        }
+        yield {
+            "hit_object": int(hit_object),
+            "hit_face": int(hit_face),
+            "parent": int(parent),
+            "intensity": float(intensity),
+            "error": "ray_error" in names,
+            "bulk": "bulk_scattered" in names,
+            "read": lambda number, row=row: {**row, "segment_number": number},
+        }
+
+
+# --------------------------------------------------------------------------------------------
+# Every segment of every ray: for the interface test (what Zemax does to energy at an interface)
+# --------------------------------------------------------------------------------------------
+
+
+def read_all_segments(results: Any, max_rays: int | None = None) -> list[dict[str, Any]]:
+    """Every segment of the first ``max_rays`` rays, with the properties reader.
+
+    Each dictionary has ``ray``, ``number``, ``level``, ``parent``, ``hit_object``, ``hit_face``,
+    ``inside_of``, the position and direction, ``intensity``, ``path_length`` and ``flags`` (the
+    names of the status properties that are true).
+    """
+    segments = []
+    rays = 0
+    while results.ReadNextRay():
+        rays += 1
+        if max_rays is not None and rays > max_rays:
+            break
+        ray_number, count = int(results.RayNumber), int(results.NumSegments)
+        for number in range(1, count + 1):
+            if not results.ReadNextRaySegment():
+                break
+            segments.append(
+                {
+                    "ray": ray_number,
+                    "number": number,
+                    "level": int(results.SegmentLevel),
+                    "parent": int(results.SegmentParent),
+                    "hit_object": int(results.HitObject),
+                    "hit_face": int(results.HitFace),
+                    "inside_of": int(results.InsideOf),
+                    "x": float(results.X),
+                    "y": float(results.Y),
+                    "z": float(results.Z),
+                    "L": float(results.L),
+                    "M": float(results.M),
+                    "N": float(results.N),
+                    "intensity": float(results.Intensity),
+                    "path_length": float(results.PathLength),
+                    "flags": sorted(
+                        name for prop, name in STATUS_PROPERTIES if _flag(results, prop)
+                    ),
+                }
+            )
+    return segments
+
+
+def summarise_interfaces(
+    segments: list[dict[str, Any]], object_names: dict[int, str] | None = None
+) -> list[dict[str, Any]]:
+    """What happened to a ray's energy at each place it was hit, from the whole record.
+
+    Segments are grouped into *events*: the children of one parent segment (``parent`` numbers
+    the parent within the same ray). With ray splitting on, an interface gives two children
+    (transmitted and reflected); with it off, one. For each (hit object, hit face) the result has
+    the number of events, how many children they had, the **sum of the children's power as a
+    fraction of the parent's power** (1 means no energy was lost or made at the event), and for each
+    combination of status flags the mean power of such a child as a fraction of its parent's.
+
+    ``object_names`` maps an object number to a label. This relies on a segment's intensity being
+    the power after the hit (assumed; ``z0_capability_check.py`` dumps rays to confirm).
+    """
+    names = object_names or {}
+    by_ray: dict[int, dict[int, dict[str, Any]]] = defaultdict(dict)
+    for segment in segments:
+        by_ray[segment["ray"]][segment["number"]] = segment
+
+    events: dict[tuple[int, int], list[dict[str, Any]]] = defaultdict(list)
+    for ray_segments in by_ray.values():
+        children: dict[int, list[dict[str, Any]]] = defaultdict(list)
+        for segment in ray_segments.values():
+            if segment["parent"] in ray_segments and segment["parent"] != segment["number"]:
+                children[segment["parent"]].append(segment)
+        for parent_number, kids in children.items():
+            parent_power = ray_segments[parent_number]["intensity"]
+            if parent_power <= 0:
+                continue
+            key = (kids[0]["hit_object"], kids[0]["hit_face"])
+            events[key].append(
+                {
+                    "children": len(kids),
+                    "sum_ratio": sum(kid["intensity"] for kid in kids) / parent_power,
+                    "kids": [
+                        (tuple(kid["flags"]), kid["intensity"] / parent_power) for kid in kids
+                    ],
+                }
+            )
+
+    summary = []
+    for (hit_object, hit_face), found in sorted(events.items()):
+        ratios = [event["sum_ratio"] for event in found]
+        by_flags: dict[tuple[str, ...], list[float]] = defaultdict(list)
+        for event in found:
+            for flags, ratio in event["kids"]:
+                by_flags[flags].append(ratio)
+        summary.append(
+            {
+                "hit_object": hit_object,
+                "label": names.get(hit_object, ""),
+                "hit_face": hit_face,
+                "events": len(found),
+                "children_per_event": dict(sorted(Counter(e["children"] for e in found).items())),
+                "children_power_over_parent_power": {
+                    "mean": sum(ratios) / len(ratios),
+                    "min": min(ratios),
+                    "max": max(ratios),
+                },
+                "child_power_over_parent_power_by_flags": {
+                    "+".join(flags) or "(none)": {
+                        "count": len(values),
+                        "mean": sum(values) / len(values),
+                    }
+                    for flags, values in sorted(by_flags.items())
+                },
+            }
+        )
+    return summary
+
+
+def mapping_verdict(
+    interfaces: list[dict[str, Any]],
+    split_rays: bool,
+    ignore_objects: tuple[int, ...] = (0,),
+    tolerance: float = 1e-5,
+) -> dict[str, Any]:
+    """Whether OpticStudio did to the energy at the interfaces what the mode is assumed to mean.
+
+    ``fresnel`` (splitting on) must give two children at some interfaces and children whose powers
+    sum to the parent's at every one. ``no_fresnel`` (splitting off, polarisation off) must give
+    one child with the **full** parent's power at every one; a ratio near 0.996 (tissue to
+    N-BK7 at normal incidence) would mean the transmitted ray keeps the weight T and the
+    reflection is discarded, which is not RayCrafter's ``fresnel=False``.
+    """
+    problems = []
+    events = 0
+    two_children = False
+    for item in interfaces:
+        if item["hit_object"] in ignore_objects:
+            continue
+        events += item["events"]
+        stats = item["children_power_over_parent_power"]
+        where = f"object {item['hit_object']} face {item['hit_face']}"
+        two_children |= 2 in item["children_per_event"]
+        if split_rays:
+            if abs(stats["min"] - 1) > tolerance or abs(stats["max"] - 1) > tolerance:
+                problems.append(f"{where}: children sum to {stats['min']:.6f}..{stats['max']:.6f}")
+        else:
+            if set(item["children_per_event"]) != {1}:
+                problems.append(f"{where}: children per event {item['children_per_event']}")
+            if stats["min"] < 1 - tolerance:
+                problems.append(f"{where}: child power down to {stats['min']:.6f} of the parent's")
+    if split_rays and events and not two_children:
+        problems.append("splitting is on but no interface produced two children")
+    if not events:
+        problems.append("no interface events were found")
+    return {"ok": not problems, "problems": problems, "events_checked": events}

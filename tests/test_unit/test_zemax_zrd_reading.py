@@ -1,0 +1,349 @@
+"""The ZRD reading logic, on fake readers that behave as the ZOS-API's two interfaces do."""
+
+import pytest
+
+from phantom_tools.zemax import ray_csv, zrd_reading
+
+DETECTOR = 4
+
+
+def seg(hit, parent=0, intensity=1.0, flags=(), z=0.12, n=0.8, level=0):
+    return {
+        "hit": hit,
+        "parent": parent,
+        "intensity": intensity,
+        "flags": set(flags),
+        "z": z,
+        "N": n,
+        "level": level,
+    }
+
+
+# ray 1: scatters twice (segments 2, 3) then reaches the detector; ray 2: lost at the tissue's
+# side; ray 3: splits at the coverslip into a transmitted (to the detector) and a reflected child
+RAYS = {
+    1: [
+        seg(1),
+        seg(1, 1, 1.0, {"bulk_scattered"}),
+        seg(1, 2, 1.0, {"bulk_scattered"}),
+        seg(DETECTOR, 3, 0.9, {"terminated"}),
+    ],
+    2: [seg(1), seg(0, 1, 1.0, {"terminated"})],
+    3: [
+        seg(1),
+        seg(2, 1, 0.96, {"transmitted"}),
+        seg(2, 1, 0.04, {"reflected"}),
+        seg(DETECTOR, 2, 0.95, {"terminated"}),
+    ],
+}
+FLAG_PROPERTY = {name: prop for prop, name in zrd_reading.STATUS_PROPERTIES}
+
+
+class PropertyResults:
+    """``ReadNextRay`` / ``ReadNextRaySegment`` and properties (the interface without out arguments)."""
+
+    def __init__(self):
+        self.rays = iter(RAYS.items())
+        self.segments = iter(())
+        self.current = None
+
+    def ReadNextRay(self):
+        try:
+            self.RayNumber, segments = next(self.rays)
+        except StopIteration:
+            return False
+        self.NumSegments = len(segments)
+        self.segments = iter(segments)
+        return True
+
+    def ReadNextRaySegment(self):
+        try:
+            self.current = next(self.segments)
+        except StopIteration:
+            return False
+        return True
+
+    HitObject = property(lambda self: self.current["hit"])
+    SegmentParent = property(lambda self: self.current["parent"])
+    SegmentLevel = property(lambda self: self.current["level"])
+    HitFace = property(lambda self: 1)
+    InsideOf = property(lambda self: 0)
+    X = Y = property(lambda self: 0.01)
+    Z = property(lambda self: self.current["z"])
+    L = M = property(lambda self: 0.1)
+    N = property(lambda self: self.current["N"])
+    Intensity = property(lambda self: self.current["intensity"])
+    PathLength = property(lambda self: 5.0)
+
+    def __getattr__(self, name):
+        for flag, prop in FLAG_PROPERTY.items():
+            if prop == name:
+                return flag in self.current["flags"]
+        raise AttributeError(name)
+
+
+class TupleResults:
+    """``ReadNextResult`` / ``ReadNextSegmentFull`` returning tuples (the out-argument interface)."""
+
+    def __init__(self):
+        self.rays = iter(RAYS.items())
+        self.segments = iter(())
+
+    def ReadNextResult(self):
+        try:
+            number, segments = next(self.rays)
+        except StopIteration:
+            return (False, 0, 0, 0.0, 0)
+        self.segments = iter(segments)
+        return (True, number, 1, 0.52, len(segments))
+
+    def ReadNextSegmentFull(self):
+        try:
+            s = next(self.segments)
+        except StopIteration:
+            return (False,)
+        status = "BulkScattered" if "bulk_scattered" in s["flags"] else "Terminated"
+        status = "Reflected" if "reflected" in s["flags"] else status
+        return (
+            True,
+            s["level"],
+            s["parent"],
+            s["hit"],
+            1,
+            0,
+            status,
+            0.01,
+            0.01,
+            s["z"],
+            0.1,
+            0.1,
+            s["N"],
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            s["intensity"],
+            5.0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+        )
+
+
+def test_properties_reader_keeps_only_detector_segments():
+    summary = zrd_reading.read_zrd(PropertyResults, DETECTOR, reader="properties")
+    assert summary.reader == "properties"
+    assert summary.rays_read == 3 and summary.segments_read == 10
+    assert summary.detector_segments == 2 and summary.rays_hitting_detector == 2
+    assert summary.detected_power_w == pytest.approx(0.9 + 0.95)
+    assert summary.columns["ray_number"] == [1, 3]
+    assert summary.columns["segment_number"] == [4, 4]
+    assert summary.columns["ray_segments"] == [4, 4]
+    assert summary.last_hit_objects == {DETECTOR: 2, 0: 1}
+    assert summary.max_segments_in_ray == 4
+
+
+def test_columns_fit_the_csv_schema(tmp_path):
+    summary = zrd_reading.read_zrd(PropertyResults, DETECTOR, reader="properties")
+    assert ray_csv.write_rays(tmp_path / "r.csv.gz", summary.columns) == 2
+    back = ray_csv.read_rays(tmp_path / "r.csv.gz")
+    assert back["intensity_w"].sum() == pytest.approx(1.85)
+
+
+def test_scatter_detail_counts_bulk_scatters_on_the_ancestry():
+    summary = zrd_reading.read_zrd(
+        PropertyResults, DETECTOR, reader="properties", scatter_detail=True
+    )
+    assert summary.columns["bulk_scatters"] == [2, 0]
+    plain = zrd_reading.read_zrd(PropertyResults, DETECTOR, reader="properties")
+    assert plain.columns["bulk_scatters"] == [-1, -1]
+
+
+def test_tuple_reader_agrees_with_the_properties_reader():
+    by_tuple = zrd_reading.read_zrd(TupleResults, DETECTOR, reader="tuple")
+    by_property = zrd_reading.read_zrd(PropertyResults, DETECTOR, reader="properties")
+    for key in ("rays_read", "segments_read", "detector_segments"):
+        assert getattr(by_tuple, key) == getattr(by_property, key)
+    assert by_tuple.detected_power_w == pytest.approx(by_property.detected_power_w)
+    assert by_tuple.columns["z_mm"] == by_property.columns["z_mm"]
+
+
+def test_auto_falls_back_to_the_tuple_reader_when_properties_fail():
+    class NoProperties(TupleResults):
+        def ReadNextRay(self):
+            raise TypeError("pythonnet cannot convert")
+
+    summary = zrd_reading.read_zrd(NoProperties, DETECTOR, reader="auto")
+    assert summary.reader == "tuple" and summary.detector_segments == 2
+
+
+def test_no_reader_working_is_an_error_and_bad_name_is_refused():
+    class Broken:
+        def __getattr__(self, name):
+            raise TypeError(name)
+
+    with pytest.raises(RuntimeError, match="no ZRD reader worked"):
+        zrd_reading.read_zrd(Broken, DETECTOR)
+    with pytest.raises(ValueError, match="reader must be"):
+        zrd_reading.read_zrd(PropertyResults, DETECTOR, reader="nonsense")
+
+
+def test_bulk_scatter_walk_cannot_loop():
+    assert zrd_reading.count_bulk_scatters({1: (2, True), 2: (1, True)}, 1) <= 3
+
+
+def test_interface_summary_splitting_gives_two_children_that_sum_to_the_parent():
+    segments = zrd_reading.read_all_segments(PropertyResults())
+    assert len(segments) == 10
+    summary = zrd_reading.summarise_interfaces(segments, {2: "coverslip"})
+    coverslip = next(item for item in summary if item["hit_object"] == 2)
+    assert coverslip["events"] == 1 and coverslip["label"] == "coverslip"
+    assert coverslip["children_per_event"] == {2: 1}
+    assert coverslip["children_power_over_parent_power"]["mean"] == pytest.approx(1.0)
+    by_flags = coverslip["child_power_over_parent_power_by_flags"]
+    assert by_flags["transmitted"]["mean"] == pytest.approx(0.96)
+    assert by_flags["reflected"]["mean"] == pytest.approx(0.04)
+
+
+def results_of(rays, kind=PropertyResults):
+    """A results class over other rays than the module's ``RAYS``."""
+
+    class Custom(kind):
+        def __init__(self):
+            super().__init__()
+            self.rays = iter(rays.items())
+
+    return Custom
+
+
+COVERSLIP = 2
+
+
+def test_the_energy_budget_is_the_power_of_the_terminal_segments_by_fate():
+    summary = zrd_reading.read_zrd(PropertyResults, DETECTOR, reader="properties")
+    # ray 1 ends at the detector (0.9); ray 2 leaves the scene (1.0); ray 3: the reflected child
+    # (0.04) ends at the coverslip, the other at the detector (0.95)
+    assert summary.fate_power_w["detector"] == pytest.approx(0.9 + 0.95)
+    assert summary.fate_power_w["left_the_scene"] == pytest.approx(1.0)
+    budget = summary.budget(emitted_power_w=3.0)
+    assert budget["fractions_of_emitted"]["detector"] == pytest.approx(1.85 / 3.0)
+    assert budget["unaccounted"] == pytest.approx(1 - sum(budget["fractions_of_emitted"].values()))
+
+
+def test_segments_entering_the_coverslip_are_kept_with_their_object_and_face():
+    rays = {
+        1: [
+            seg(1),
+            seg(COVERSLIP, 1, 0.99, {"transmitted"}, z=0.0, n=0.7),  # enters through z = 0
+            seg(COVERSLIP, 1, 0.01, {"reflected"}, z=0.0, n=-0.7),  # the reflection: not kept
+            seg(COVERSLIP, 2, 0.98, {"transmitted"}, z=0.1, n=0.7),  # leaves at 0.1: not kept
+            seg(DETECTOR, 4, 0.98, {"terminated"}),
+        ]
+    }
+    setup = zrd_reading.ReadSetup(DETECTOR, COVERSLIP, max_segments=100)
+    summary = zrd_reading.read_zrd(results_of(rays), setup, reader="properties")
+    assert summary.columns["hit_object"] == [COVERSLIP, DETECTOR]
+    assert summary.columns["segment_number"] == [2, 5]
+    assert summary.columns["hit_face"] == [1, 1]
+    assert summary.coverslip_entry_segments == 1 and summary.detector_segments == 1
+
+
+def test_detector_integrity_counters():
+    rays = {
+        1: [seg(1), seg(DETECTOR, 1, 0.5, n=0.8), seg(DETECTOR, 1, 0.4, n=0.8)],
+        2: [seg(1), seg(DETECTOR, 1, 0.3, n=-0.8)],
+    }
+    summary = zrd_reading.read_zrd(results_of(rays), DETECTOR, reader="properties")
+    assert summary.rays_with_multiple_detector_hits == 1
+    assert summary.detector_hits_downward == 1
+    assert summary.rays_hitting_detector == 2
+
+
+def test_truncated_and_erroring_rays_are_counted_and_their_power_has_its_own_fate():
+    rays = {
+        1: [seg(1), seg(1, 1, 0.7), seg(1, 2, 0.7)],
+        2: [seg(1), seg(1, 1, 0.2, {"ray_error"})],
+    }
+    setup = zrd_reading.ReadSetup(DETECTOR, None, max_segments=3)
+    summary = zrd_reading.read_zrd(results_of(rays), setup, reader="properties")
+    assert summary.rays_truncated == 1 and summary.rays_with_errors == 1
+    assert summary.fate_power_w["truncated_at_segment_limit"] == pytest.approx(0.7)
+    assert summary.fate_power_w["ray_error"] == pytest.approx(0.2)
+
+
+def test_the_tuple_reader_splits_a_flags_status():
+    assert zrd_reading.status_names("Transmitted, BulkScattered") == {
+        "transmitted",
+        "bulk_scattered",
+    }
+    assert zrd_reading.status_names("Terminated") == {"terminated"}
+    assert zrd_reading.status_names("Unknown") == set()
+
+
+def interface(children, powers, obj=2, face=1):
+    return {
+        "hit_object": obj,
+        "hit_face": face,
+        "events": 10,
+        "children_per_event": dict.fromkeys(children, 10),
+        "children_power_over_parent_power": {"min": powers[0], "max": powers[1], "mean": powers[0]},
+    }
+
+
+def test_mapping_verdict_for_splitting_and_for_no_splitting():
+    two = interface([2], (1.0, 1.0))
+    one_full = interface([1], (1.0, 1.0))
+    weighted = interface([1], (0.996, 0.996))
+    assert zrd_reading.mapping_verdict([two], split_rays=True)["ok"]
+    assert not zrd_reading.mapping_verdict([one_full], split_rays=True)["ok"]  # no splitting seen
+    assert zrd_reading.mapping_verdict([one_full], split_rays=False)["ok"]
+    verdict = zrd_reading.mapping_verdict([weighted], split_rays=False)
+    assert not verdict["ok"] and "0.996" in verdict["problems"][0]
+    assert not zrd_reading.mapping_verdict([], split_rays=False)["ok"]
+
+
+def test_the_zrd_source_closes_the_reader_before_it_opens_another():
+    from types import SimpleNamespace
+
+    from phantom_tools.zemax.scatter_trace import ZrdSource
+
+    open_readers = []
+
+    class Reader:
+        Succeeded = True
+
+        def __init__(self):
+            self.closed = False
+
+        def RunAndWaitForCompletion(self):
+            pass
+
+        def GetResults(self):
+            return "results"
+
+        def Close(self):
+            self.closed = True
+            open_readers.remove(self)
+
+    def open_reader():
+        if open_readers:  # OpticStudio: one tool at a time
+            return None
+        reader = Reader()
+        open_readers.append(reader)
+        return reader
+
+    oss = SimpleNamespace(Tools=SimpleNamespace(OpenRayDatabaseReader=open_reader))
+    source = ZrdSource(oss, "x.ZRD")
+    assert source.open() == "results"
+    assert source.open() == "results"  # the first reader is closed first, so this one opens
+    assert len(open_readers) == 1
+    source.close()
+    assert not open_readers

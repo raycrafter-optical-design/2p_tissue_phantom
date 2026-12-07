@@ -40,8 +40,8 @@ move or remove a file or module.
 # Rules
 
 - **Zemax reference files are ground truth.** Never edit or regenerate them. Folders named
-  `*_reference_output/` are append-only (a pre-commit hook will enforce this once the first
-  output lands). Only when a person has deliberately re-run Zemax may an output be replaced,
+  `*_reference_output/` are append-only (the `reference-output-unchanged` pre-commit hook,
+  `phantom_tools/reference_guard.py`, enforces it). Only when a person has deliberately re-run Zemax may an output be replaced,
   with the reason in the commit message.
 - **Tables, charts and chips come from files** (analysis JSON or reference output), never typed in.
 - **Statistical comparisons** state the replicate count, the standard error and the tolerance,
