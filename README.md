@@ -20,6 +20,8 @@ all of the ballistic light can lose much of the scattered light.
 | `phantom_tools/` | Python package: comparison scripts, page builder, Zemax scripts (added as the work goes) |
 | `paper/` | Paper values as JSON (figures digitised by eye, set-up tagged stated/derived/assumed) and a README |
 | `phantom_tools/paper.py` | Loaders for `paper/` and geometry helpers (`theta_f_deg()`, `non_scattering_fraction()`, `plano_convex_prescription()`) |
+| `phantom_tools/olympus_patent.py` | Loads, builds (Optiland) and checks the Olympus 20×/0.94W prescription from US 6,501,603 B2 |
+| `objectives/olympus_xlumplfln20xw/` | That prescription as printed in the patent, its stated values, corrections and glass substitutions (see its README) |
 | `tests/test_unit/` | Fast tests on small synthetic data |
 | `log.md` | Decisions and why |
 | `CLAUDE.md` | Rules for coding agents and humans |
