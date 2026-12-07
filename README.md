@@ -18,7 +18,8 @@ all of the ballistic light can lose much of the scattered light.
 | Path | What it holds |
 |---|---|
 | `phantom_tools/` | Python package: comparison scripts, page builder, Zemax scripts (added as the work goes) |
-| `paper/` | Values digitised from the paper's figures (labelled as digitised) |
+| `paper/` | Paper values as JSON (figures digitised by eye, set-up tagged stated/derived/assumed) and a README |
+| `phantom_tools/paper.py` | Loaders for `paper/` and geometry helpers (`theta_f_deg()`, `non_scattering_fraction()`, `plano_convex_prescription()`) |
 | `tests/test_unit/` | Fast tests on small synthetic data |
 | `log.md` | Decisions and why |
 | `CLAUDE.md` | Rules for coding agents and humans |
