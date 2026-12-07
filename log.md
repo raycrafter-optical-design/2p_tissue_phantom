@@ -250,3 +250,21 @@ Olympus 40x off-axis collection depends on the unknown lens diameters and stop p
 9.3 % at 0.33 mm across plausible and implausible variants; the default gives 6.92 %), so it is
 not a design-limited number. The patent's Nikon Example 2 condition (2) grouping inconsistency is
 recorded, not corrected.
+
+## 2026-12-07: a fast ZRD reader (`block`)
+**Decision:** add a third ZRD reader, `block`, and make it the first that `auto` tries. A short
+C# class, compiled at run time with .NET Framework's own compiler against the loaded ZOS-API, does
+the per-segment loop and returns flat arrays; numpy does the summary. The `properties` reader stays
+as the fallback and as the reference: `z1 --compare-readers` reads the same ZRD both ways and fails
+the run if any count, kept row or power (to 1e-9) differs.
+**Why:** the first point of the `rays100000` grid (fresnel, l_s 48.95 um, depth 0) had 279 million
+segments; the trace took 12 s and the read 8932 s (about 32 us a segment, six to eight Python-to-.NET
+calls each). The quick runs, on which the 17 h estimate was based, had about five times fewer
+segments a ray, so that grid will take roughly 25 to 35 h. The ZOS-API has no block read for a ZRD.
+**Tests:** on the Mac, the same loop in Python (`python_blocks`) with the numpy summary gives the
+properties reader's summary exactly (every count and kept row; powers to 1e-12) on random split
+trees, block sizes of 1, 7 and 10 000 segments, with and without the coverslip, cap and scatter
+detail, and on records shorter than `NumSegments`. The C# itself has not been compiled or run: no
+.NET on the Mac. Its first run is the Zemax test in RUN_ZEMAX_SCATTERING.md.
+**Also fixed:** `ZrdSummary.as_dict` raised if a ray had no segments (a `None` key in the sort).
+

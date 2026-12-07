@@ -82,6 +82,7 @@ from phantom_tools.zemax.zemax_session import (  # noqa: E402
 from phantom_tools.zemax.zrd_reading import (  # noqa: E402
     READERS,
     ReadSetup,
+    compare_summaries,
     mapping_verdict,
     read_all_segments,
     read_zrd,
@@ -200,6 +201,12 @@ def build_parser() -> argparse.ArgumentParser:
         "is not the expected one; by default these stop the scene",
     )
     parser.add_argument("--skip-interface-probe", action="store_true")
+    parser.add_argument(
+        "--compare-readers",
+        action="store_true",
+        help="read each ZRD again with the properties reader and check that the two agree "
+        "(a test of the block reader; slow)",
+    )
     parser.add_argument(
         "--overwrite",
         action="store_true",
@@ -400,6 +407,49 @@ def check_run(
         )
 
 
+def compare_readers(
+    run: Run,
+    trace: dict[str, Any],
+    description: dict[str, Any],
+    summary: Any,
+    seconds: float,
+    scatter_detail: bool,
+) -> dict[str, Any]:
+    """Read the ZRD again with the properties reader; a disagreement fails the run."""
+    source = ZrdSource(run.oss, trace["zrd_path"])
+    started = time.monotonic()
+    try:
+        reference = read_zrd(
+            source.open,
+            ReadSetup(scene.DETECTOR, scene.COVERSLIP, description["system"]["trace_cap"]),
+            reader="properties",
+            scatter_detail=scatter_detail,
+        )
+    finally:
+        source.close()
+    reference_seconds = round(time.monotonic() - started, 1)
+    found = {
+        "reader": summary.reader,
+        "seconds": seconds,
+        "properties_seconds": reference_seconds,
+        "speed_up": round(reference_seconds / seconds, 1) if seconds else None,
+        **compare_summaries(summary, reference),
+    }
+    LOG.info(
+        "   readers: %s %s s, properties %s s (%sx); agree: %s",
+        summary.reader,
+        seconds,
+        reference_seconds,
+        found["speed_up"],
+        found["agree"],
+    )
+    if not found["agree"]:
+        run.fatal(
+            f"the {summary.reader} and properties readers disagree: {found['differences'][:5]}"
+        )
+    return found
+
+
 def trace_and_read(
     zos: Any, run: Run, options: argparse.Namespace, point: layout.GridPoint, rays: int, work: Path
 ) -> dict[str, Any]:
@@ -441,6 +491,12 @@ def trace_and_read(
     finally:
         source.close()
     read_seconds = round(time.monotonic() - started, 1)
+    LOG.info("   ZRD read with the %s reader in %s s", summary.reader, read_seconds)
+    comparison = None
+    if getattr(options, "compare_readers", False):
+        comparison = compare_readers(
+            run, trace, description, summary, read_seconds, options.scatter_detail
+        )
     rows = write_rays(run.path("rays.csv.gz"), summary.columns)
 
     power = layout.SOURCE_POWER_W
@@ -496,6 +552,7 @@ def trace_and_read(
             "trace": {k: v for k, v in trace.items() if k != "zrd_path"},
             "read_seconds": read_seconds,
             "filter": zrd_filter_text(options),
+            "reader_comparison": comparison,
         },
         "detector_flux_w": flux,
         "scene": description,

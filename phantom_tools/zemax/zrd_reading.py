@@ -1,9 +1,11 @@
 """Read a ZRD (OpticStudio's ray database) through the ZOS-API's ``IZRDReader``, without ZOSPy.
 
-Two ways of reading exist and **which one works under ZOSPy's pythonnet 3 is not yet known**
-(Zemax's community reports that ``ReadNextSegmentFull`` raises under pythonnet 3, because of how it
-converts an int32 and an enumeration). ``z0_capability_check.py`` tries both and writes which one
-worked; ``z1_sample_monte_carlo.py --zrd-reader auto`` tries the first and falls back to the second.
+Three ways of reading. ``--zrd-reader auto`` tries them in the order of ``READERS`` and falls back
+to the next if one raises. Z0 found that ``properties`` works under ZOSPy's pythonnet 3.
+
+``block``
+    ``zrd_block``: the loop over segments runs in a small C# class compiled at run time, and the
+    summary is done in numpy. The same result as ``properties``, many times faster.
 
 ``properties``
     ``results.ReadNextRay()`` moves to the next ray and fills ``RayNumber`` and ``NumSegments``;
@@ -26,7 +28,7 @@ from __future__ import annotations
 
 import logging
 from collections import Counter, defaultdict
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -54,7 +56,7 @@ STATUS_NAMES = {
     "TIR": "tir",
     "RayError": "ray_error",
 }
-READERS = ("properties", "tuple")
+READERS = ("block", "properties", "tuple")  # "auto" tries them in this order
 
 
 def parent_number(number: int, raw_parent: int) -> int:
@@ -170,7 +172,11 @@ class ZrdSummary:
             "rays_with_errors": self.rays_with_errors,
             "fate_power_w": dict(sorted(self.fate_power_w.items())),
             "last_segment_hit_object_counts": {
-                str(key): count for key, count in sorted(self.last_hit_objects.items())
+                str(key): count
+                # a ray with no segments counts under None, which does not sort with the ints
+                for key, count in sorted(
+                    self.last_hit_objects.items(), key=lambda kv: (kv[0] is None, kv[0] or 0)
+                )
             },
         }
 
@@ -268,10 +274,55 @@ def _keep(segment: dict[str, Any], row: dict[str, Any], setup: ReadSetup) -> boo
     )
 
 
+def read_blocks(
+    blocks: Iterable[Any], setup: ReadSetup, scatter_detail: bool, progress_every: int, name: str
+) -> ZrdSummary:
+    """A summary from ``zrd_block`` blocks (whole rays as arrays); as ``_read_with``'s."""
+    from phantom_tools.zemax.zrd_block import summarise_block  # noqa: PLC0415  (imports this)
+
+    summary = ZrdSummary(reader=name)
+    for block in blocks:
+        before = summary.rays_read
+        summarise_block(block, setup, summary, scatter_detail)
+        if progress_every and summary.rays_read // progress_every > before // progress_every:
+            LOG.info(
+                "  ZRD: %d rays read, %d detector segments",
+                summary.rays_read,
+                summary.detector_segments,
+            )
+    return summary
+
+
+def compare_summaries(a: ZrdSummary, b: ZrdSummary, rel: float = 1e-9) -> dict[str, Any]:
+    """Whether two readings of the same ZRD agree: every count, every kept row, and the powers
+    (to ``rel``, as they are summed in another order). Returns ``{"agree", "differences"}``."""
+    differences = []
+    first, second = a.as_dict(), b.as_dict()
+    for key in second:
+        if key not in ("reader", "fate_power_w", "detected_power_w") and first[key] != second[key]:
+            differences.append(f"{key}: {first[key]!r} vs {second[key]!r}")
+    powers = [("detected_power_w", a.detected_power_w, b.detected_power_w)]
+    if set(a.fate_power_w) != set(b.fate_power_w):
+        differences.append(f"fates: {sorted(a.fate_power_w)} vs {sorted(b.fate_power_w)}")
+    powers += [(f"fate {k}", a.fate_power_w[k], b.fate_power_w.get(k, 0.0)) for k in a.fate_power_w]
+    for name, x, y in powers:
+        if abs(x - y) > rel * max(abs(x), abs(y), 1e-300):
+            differences.append(f"{name}: {x!r} vs {y!r}")
+    for name in COLUMN_NAMES:
+        if a.columns[name] != b.columns[name]:
+            differences.append(f"column {name} differs")
+    return {"agree": not differences, "differences": differences}
+
+
 def _read_with(
     name: str, results: Any, setup: ReadSetup, scatter_detail: bool, progress_every: int
 ) -> ZrdSummary:
     """One pass over the whole ZRD with the reader called ``name``."""
+    if name == "block":
+        from phantom_tools.zemax.zrd_block import dotnet_blocks  # noqa: PLC0415
+
+        blocks = dotnet_blocks(results, setup.detector_object, setup.coverslip_object)
+        return read_blocks(blocks, setup, scatter_detail, progress_every, name)
     summary = ZrdSummary(reader=name)
     stream = _properties_segments if name == "properties" else _tuple_segments
     for ray_number, count, segment_iterator in stream(results):

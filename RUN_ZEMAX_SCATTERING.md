@@ -138,6 +138,21 @@ Keep the ZRD scratch folder **outside Dropbox** (the unfiltered ZRD of one deep 
 With `--zrd-dir` the scene is saved there too and OpticStudio writes the ZRD beside it; without it a
 temporary folder is used and deleted after reading. A ZRD is never written into the run's folder.
 
+### Testing the fast ZRD reader (about 10 minutes, when Zemax is free)
+
+Reading the ZRD, not the trace, is what takes the time (2.5 hours for one fresnel point of
+100 000 rays at l_s 48.95 um). The `block` reader does the same reading in compiled .NET code. Run
+this once; it reads one small ZRD both ways, checks that the two agree and prints the speed-up:
+
+```
+& "$R\run_zemax.ps1" z1 --mode fresnel --ls 48.95 --depths 0 --rays 2000 --skip-interface-probe --zrd-reader block --compare-readers
+```
+
+Look for the line `readers: block ... s, properties ... s (...x); agree: True`. If it says `False`
+or the run fails, send `zemax_runs\z1_sample_only\failed_runs\` (or the run's `run.log`). Once it
+has agreed, `--zrd-reader auto` (the default) uses `block` first and falls back to the old reader
+if it cannot be compiled.
+
 ### What each Zemax mode is in RayCrafter
 
 | Zemax mode (folder) | NSC ray trace settings | RayCrafter |
