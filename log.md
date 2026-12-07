@@ -49,3 +49,46 @@ source at l_s 48.95 um (RayCrafter averages about 213 events per escaping photon
 long tail), 3 % at 400 um. Fallbacks if Z0's measured fraction matters: apply the same 4000-event cap in
 RayCrafter's Monte Carlo (like for like), or relaunch the truncated rays from their last segment with a
 Source File.
+
+## 2026-12-07: WP5 reproduction: focus on the emitter (proposed, awaiting Rob)
+**Decision:** The reproduction's objective is in focus on the emitter at every depth. At depth 0 the
+water gap is the one where the direct light from the tissue top leaves the OBA collimated: real rays,
+a least-squares fit of slope against height, about 1.97 mm. The objective then moves towards the
+sample by depth x n_water / n_tissue. The patent's 2.05 mm of water placed behind the coverslip
+(the focus is then about 80 um above the emitter) is kept as a labelled variant,
+"patent WD behind coverslip", and both acceptance tables are reported, in focus first. No refocusing
+is a sensitivity run.
+**Why:** Two-photon fluorescence comes from the excitation focus, so the emitter depth is the focal
+depth. The paper does not say how its model was focused. The first version used the patent WD behind
+the coverslip and called it "in focus" (review of PR #47, H1). The paper's model may have had that
+offset too, so it is shown, not adopted. Coordinator's decision; Rob may override.
+
+## 2026-12-07: WP5 acceptance tolerances and rules (proposed, awaiting Rob)
+**Decision:** `reproduction/acceptance.py` uses these tolerances and rules:
+- **Plan §WP5:** ±3 points for Figs 5a, 5b and 6b, and ±6 for Fig. 6c.
+- **Fig. 6c ordering:** pairs the paper puts within 4 points of each other count as tied and are not
+  checked (`ORDER_TIE_POINTS`). Each digitised value is uncertain by about 2 points, so two of them
+  can swap within 4.
+- **Plan trends, with these tolerances:**
+  - the OFA rises by at least 1 point from 0 to 2 l_s (the paper's rise is 2–7) and varies by at most
+    3 points from 2 to 10 l_s (the paper's varies by at most 2);
+  - the OBA peaks at 1–4 l_s (the paper says 2–3; ±1 allows for the grid and the digitising) and
+    falls by at least 1 point by 10 l_s (the paper's falls 4–6);
+  - OBA − detector varies by at most 3 points over 0–1000 um (the paper's varies by 0.5; 3 is the
+    figure's point tolerance);
+  - Lens 2 only keeps 0.35–0.65 of its 0 um value at 1000 um ("roughly halves"; the paper has 0.42).
+- **"Optimised falls < 10 %" (relative, a rise fails):** kept as the plan states it, but marked "not
+  discriminating". The digitised curve itself falls 13 %, and the row shows both falls with the
+  model's standard error.
+**Why:** The plan gives the trends without numbers. Each tolerance is about the paper's own spread
+plus the digitising uncertainty. Rob decides whether the fall check becomes a comparison with the
+digitised fall, or is read in points (review of PR #47, H2, H3, M4).
+
+## 2026-12-07: WP5 objective transmission estimated here, not in RayCrafter
+**Decision:** The "x T (MgF2)" curves use `reproduction/objective_transmission.py`. It assumes a
+single quarter-wave MgF2 layer on each air–glass face at normal incidence, and takes RayCrafter's
+glass absorption. RayCrafter's own uncoated value is reported beside it. This is shown as an extra
+for every place behind the objective, never in a verdict.
+**Why:** RayCrafter cannot give an imported lens a coating (raycrafter#316). The estimate is of the
+paper's model, not of the real objective, and is probably 1–3 % optimistic (no angle dependence).
+Whether the plots show geometric shares, × T, or both is Rob's decision (#45).

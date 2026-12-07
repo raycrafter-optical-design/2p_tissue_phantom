@@ -11,8 +11,11 @@ Layout along the axis (mm, light left to right), the path unfolded as in the pap
 - the source plane (the tissue top) at z = SOURCE_Z_MM, in the tissue (model glass, n 1.335 at 520 nm);
 - a 0.1 mm N-BK7 coverslip, its front COVERSLIP_GAP_MM behind the source plane (RayCrafter takes
   a window that close as the coverslip on the tissue);
-- water to the objective's front vertex, the patent's working distance (2.05 mm, measured here
-  from the coverslip's back face);
+- water to the objective's front vertex: the gap that puts the objective **in focus on the
+  tissue top** (the direct light from it leaves the OBA collimated, ``in_focus_shift_mm``), about
+  1.96 mm. The patent's working distance (2.05 mm, in water with no cover glass) placed behind
+  the coverslip would focus about 85 um above the tissue top: that is the variant
+  ``patent_wd_baseline_mm``, applied when the designs are run;
 - the Olympus part (PR #44: Ø17.1 back aperture at the rear vertex, the stop and the OBA);
 - behind the OBA, per configuration (``CONFIGURATIONS``): the dichroic as a clear aperture
   (Ø38, or Ø23), Lens 1, Lens 2, the H7422 recess (window and bore stops) and the photocathode
@@ -22,15 +25,20 @@ Layout along the axis (mm, light left to right), the path unfolded as in the pap
 from __future__ import annotations
 
 import json
+import math
+import os
 import shutil
 import tempfile
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+import numpy as np
 from raycrafter import Bench
 from raycrafter.core import user_parts
 from raycrafter.core.media import medium_index
+from raycrafter.core.scattered_collection import objective_trace
 from raycrafter.core.state import OpticalState
+from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 
 from phantom_tools.paper import load_setup
 
@@ -54,6 +62,12 @@ COVERSLIP_DIAMETER_MM = 25.0  # wide enough that its rim stops nothing (raycraft
 COVERSLIP_MATERIAL = "N-BK7"
 # The object point's NA in the tissue: only the ballistic analyses use it, not the phantom runs
 FIELD_NUMERICAL_APERTURE = 0.95
+# In focus (``in_focus_shift_mm``): the direct light from the tissue top leaves the OBA collimated
+FOCUS_PHOTONS = 65_536
+FOCUS_SEED = 3
+FOCUS_FIRST_STEP_MM = 0.1
+FOCUS_ITERATIONS = 3
+FOCUS_TOLERANCE_PER_M = 1e-3  # a focus 1 km away
 
 # Hamamatsu H7422 recess, read from the datasheet's dimensional outline (issue #30; the
 # assignment of dimension lines to features is inferred there). Depths are from the module's
@@ -86,7 +100,9 @@ class Configuration:
     paper_curve: str  # the Fig. 6c curve it reproduces ("" for none)
     aperture_diameter_mm: float  # the dichroic's clear aperture at OBA + 58.45 mm
     lens_1: bool
-    lens_2: str  # "optimised" (convex at 175.28), "alone" (f in front of the cathode) or ""
+    # "optimised" (convex at 175.28), "alone" (convex first, rear principal plane f in front of
+    # the cathode), "alone_plano_first" (plano first, the same) or ""
+    lens_2: str
     photocathode_diameter_mm: float
     recess: bool  # the H7422 window and bore stops in front of the photocathode
     note: str
@@ -141,6 +157,12 @@ CONFIGURATIONS = (
         "11 No lenses, bare Ø5 cathode (sensitivity)", "No lenses", 38.0, False, "", 5.0, False,
         "Detector sensitivity: as 4 with no recess",
     ),
+    Configuration(
+        "12 Lens 2 only, plano first (sensitivity)", "Lens 2 only", 38.0, False,
+        "alone_plano_first", 5.0, True,
+        "Orientation sensitivity: as 1 with the LA1805 plano face first, its rear principal plane "
+        "(the convex vertex) 30 mm in front of the photocathode (the paper does not say)",
+    ),
 )  # fmt: skip
 
 
@@ -149,9 +171,10 @@ def collection_positions(setup: dict | None = None) -> dict[str, float]:
 
     The chain is the paper's: Lens 1's plano face (stated), its centre thickness (derived),
     Lens 1 convex to Lens 2 convex (stated), Lens 2's centre thickness (catalogue), Lens 2 plano
-    to the photocathode (stated). "Lens 2 only" puts Lens 2's plano vertex the back focal length
-    in front of the photocathode (the set-up file's assumption: 30 mm from the rear principal
-    plane).
+    to the photocathode (stated). "Lens 2 only" puts Lens 2's rear principal plane f (30 mm) in
+    front of the photocathode (the set-up file's assumption): convex face first, its plano vertex
+    the back focal length in front; plano face first, its convex vertex (where the rear principal
+    plane of a plano-convex lens then lies) f in front.
 
     Parameters
     ----------
@@ -162,7 +185,8 @@ def collection_positions(setup: dict | None = None) -> dict[str, float]:
     -------
     dict
         ``dichroic``, ``lens_1_plano``, ``lens_1_convex``, ``lens_2_convex``, ``lens_2_plano``,
-        ``lens_2_alone_convex``, ``lens_2_alone_plano`` and ``photocathode``, in mm from the OBA.
+        ``lens_2_alone_convex``, ``lens_2_alone_plano``, ``lens_2_plano_first_front``,
+        ``lens_2_plano_first_back`` and ``photocathode``, in mm from the OBA.
     """
     path = (setup or load_setup())["collection_path"]
     lens_1, lens_2 = path["lens_1"], path["lens_2"]
@@ -173,6 +197,7 @@ def collection_positions(setup: dict | None = None) -> dict[str, float]:
     lens_2_plano = lens_2_convex + lens_2_thickness
     photocathode = lens_2_plano + path["lens_2_plano_to_photocathode_mm"]["value"]
     alone_plano = photocathode - lens_2["back_focal_length_mm"]["value"]
+    plano_first_back = photocathode - lens_2["focal_length_mm"]["value"]
     return {
         "dichroic": path["dichroic_1"]["centre_from_oba_mm"]["value"],
         "lens_1_plano": lens_1_plano,
@@ -181,6 +206,8 @@ def collection_positions(setup: dict | None = None) -> dict[str, float]:
         "lens_2_plano": lens_2_plano,
         "lens_2_alone_convex": alone_plano - lens_2_thickness,
         "lens_2_alone_plano": alone_plano,
+        "lens_2_plano_first_front": plano_first_back - lens_2_thickness,
+        "lens_2_plano_first_back": plano_first_back,
         "photocathode": photocathode,
     }
 
@@ -209,8 +236,6 @@ def recess_positions(photocathode_mm: float) -> dict[str, float]:
 
 def recess_half_angle_deg() -> float:
     """The on-axis half-angle the bore lets reach the photocathode centre (#28: 22.0 degrees)."""
-    import math
-
     recess = H7422_RECESS
     gap = recess["front_to_photocathode_mm"] - (
         recess["window_front_depth_mm"] + recess["window_thickness_mm"]
@@ -219,13 +244,15 @@ def recess_half_angle_deg() -> float:
 
 
 def lens_2_clearance_mm(configuration: Configuration, positions: dict[str, float]) -> float:
-    """Free space from Lens 2's plano face to the module's front (inf without one of them)."""
+    """Free space from Lens 2's back vertex to the module's front (inf without one of them)."""
     if not (configuration.lens_2 and configuration.recess):
         return float("inf")
-    plano = positions[
-        "lens_2_plano" if configuration.lens_2 == "optimised" else "lens_2_alone_plano"
-    ]
-    return recess_positions(positions["photocathode"])["module_front"] - plano
+    back = {
+        "optimised": "lens_2_plano",
+        "alone": "lens_2_alone_plano",
+        "alone_plano_first": "lens_2_plano_first_back",
+    }[configuration.lens_2]
+    return recess_positions(positions["photocathode"])["module_front"] - positions[back]
 
 
 def lens_1_part(setup: dict | None = None) -> dict:
@@ -282,34 +309,103 @@ def lens_1_part(setup: dict | None = None) -> dict:
     }
 
 
-def focused_on(state: OpticalState, depth_um: float) -> OpticalState:
-    """The design with the objective (and everything behind it) moved towards the sample so
-    that it focuses on an emitter ``depth_um`` below the tissue top, as the microscope would.
-
-    The coverslip stays on the tissue; the water gap shrinks by the paraxial refocus distance,
-    depth x n_water / n_tissue (the two indices differ by 0.001, so the focus is not aberrated).
-    The project file's designs focus on the tissue top (depth 0).
-    """
-    water = medium_index("WATER", WAVELENGTH_NM)
-    tissue = medium_index(state.source_medium, WAVELENGTH_NM)
-    shift_mm = depth_um / 1000.0 * water / tissue
+def _coverslip_index(state: OpticalState) -> int:
     labels = [element.label for element in state.elements]
     if COVERSLIP_LABEL not in labels:
         raise ValueError("No coverslip in the design")
-    coverslip = labels.index(COVERSLIP_LABEL)
-    gap_mm = state.elements[coverslip + 1].z - state.elements[coverslip].back_z
-    if shift_mm >= gap_mm:
+    return labels.index(COVERSLIP_LABEL)
+
+
+def water_gap_mm(state: OpticalState) -> float:
+    """The water between the coverslip's back face and the objective's front vertex (mm)."""
+    coverslip = _coverslip_index(state)
+    return state.elements[coverslip + 1].z - state.elements[coverslip].back_z
+
+
+def objective_moved(state: OpticalState, towards_sample_mm: float) -> OpticalState:
+    """The design with the objective and everything behind it moved towards the sample by
+    ``towards_sample_mm`` (negative: away); the coverslip stays on the tissue."""
+    coverslip = _coverslip_index(state)
+    if towards_sample_mm >= water_gap_mm(state):
         raise ValueError(
-            f"Focusing {depth_um:g} um deep needs more than the {gap_mm:g} mm of water"
+            f"Moving the objective {towards_sample_mm:g} mm needs more than the "
+            f"{water_gap_mm(state):g} mm of water"
         )
     elements = [
-        element if index <= coverslip else replace(element, z=element.z - shift_mm)
+        element if index <= coverslip else replace(element, z=element.z - towards_sample_mm)
         for index, element in enumerate(state.elements)
     ]
-    evaluation_z = None if state.evaluation_z is None else state.evaluation_z - shift_mm
+    evaluation_z = None if state.evaluation_z is None else state.evaluation_z - towards_sample_mm
     return replace(
-        state, elements=elements, image_z=state.image_z - shift_mm, evaluation_z=evaluation_z
+        state,
+        elements=elements,
+        image_z=state.image_z - towards_sample_mm,
+        evaluation_z=evaluation_z,
     )
+
+
+def refocus_mm(state: OpticalState, depth_um: float) -> float:
+    """How far the objective moves to refocus ``depth_um`` deeper: depth x n_water / n_tissue
+    (paraxial; the two indices differ by 0.001, so the refocus adds no aberration)."""
+    water = medium_index("WATER", WAVELENGTH_NM)
+    tissue = medium_index(state.source_medium, WAVELENGTH_NM)
+    return depth_um / 1000.0 * water / tissue
+
+
+def focused_on(state: OpticalState, depth_um: float, baseline_mm: float = 0.0) -> OpticalState:
+    """The design in focus on an emitter ``depth_um`` below the tissue top (from a baseline).
+
+    The project file's designs are in focus on the tissue top (``in_focus_shift_mm``); the
+    objective then moves towards the sample by ``refocus_mm``. ``baseline_mm`` moves it further
+    (negative: away), for a depth-0 setting other than in focus (``patent_wd_baseline_mm``).
+    """
+    return objective_moved(state, refocus_mm(state, depth_um) + baseline_mm)
+
+
+def oba_vergence_per_m(state: OpticalState, photons: int = FOCUS_PHOTONS) -> float:
+    """The vergence (1/m, positive converging) of the direct light from an on-axis point on the
+    tissue top, leaving the OBA: the least-squares fit of each ray's radial slope against its
+    height, slope = -height x vergence, over the rays the objective collects (weighted as they
+    are emitted, uniformly in solid angle)."""
+    clear = TissuePhantom(
+        "Non-scattering", math.inf, 0.0, medium_index(state.source_medium, WAVELENGTH_NM)
+    )
+    point = Emitter("box", size_x_um=1e-3, size_y_um=1e-3, thickness_um=1e-3)
+    trace = objective_trace(state, clear, point, photons, seed=FOCUS_SEED)
+    collected = trace.collected
+    x, y = (np.asarray(getattr(trace.rays, name), dtype=float)[collected] for name in "xy")
+    L, M, N = (np.asarray(getattr(trace.rays, name), dtype=float)[collected] for name in "LMN")
+    height = np.hypot(x, y)
+    radial_slope = (x * L + y * M) / np.maximum(height, 1e-12) / N
+    return float(-np.sum(height * radial_slope) / np.sum(height**2)) * 1000.0
+
+
+def in_focus_shift_mm(state: OpticalState) -> float:
+    """How far to move the objective towards the sample (from where ``state`` has it) for the
+    light from the tissue top to leave the OBA collimated (``oba_vergence_per_m`` zero), by the
+    secant method (the vergence is nearly linear in the shift)."""
+    shifts = [0.0, FOCUS_FIRST_STEP_MM]
+    vergences = [oba_vergence_per_m(objective_moved(state, shift)) for shift in shifts]
+    for _ in range(FOCUS_ITERATIONS):
+        slope = (vergences[-1] - vergences[-2]) / (shifts[-1] - shifts[-2])
+        shifts.append(shifts[-1] - vergences[-1] / slope)
+        vergences.append(oba_vergence_per_m(objective_moved(state, shifts[-1])))
+    if abs(vergences[-1]) > FOCUS_TOLERANCE_PER_M:
+        raise RuntimeError(f"No collimated focus found: vergence {vergences[-1]:g} /m")
+    return shifts[-1]
+
+
+def patent_wd_baseline_mm(state: OpticalState) -> float:
+    """The objective move (negative: away) that puts the patent's working distance (2.05 mm of
+    water) behind the coverslip, the variant "patent WD behind coverslip": its focus is then
+    about 85 um above the tissue top, as a model built from the patent WD would have it."""
+    return water_gap_mm(state) - patent_working_distance_mm()
+
+
+def patent_working_distance_mm() -> float:
+    """The patent's working distance in water (embodiment 4)."""
+    stated = json.loads((OBJECTIVE_DIRECTORY / "us6501603_stated_values.json").read_text())
+    return stated["embodiments"]["4"]["working_distance_mm"]
 
 
 def write_lens_1_part(folder: Path = PARTS_DIRECTORY) -> Path:
@@ -333,8 +429,7 @@ def _check_z(bench: Bench, index: int, wanted_mm: float, what: str) -> None:
 
 def _sample_and_objective(bench: Bench) -> int:
     """Coverslip, water and the objective; return the index of the OBA element."""
-    stated = json.loads((OBJECTIVE_DIRECTORY / "us6501603_stated_values.json").read_text())
-    working_distance_mm = stated["embodiments"]["4"]["working_distance_mm"]
+    working_distance_mm = patent_working_distance_mm()
     coverslip_mm = load_setup()["monte_carlo"]["coverslip_thickness_um"]["value"] / 1000.0
 
     objective_front_mm = SOURCE_Z_MM + COVERSLIP_GAP_MM + coverslip_mm + working_distance_mm
@@ -366,6 +461,12 @@ def _sample_and_objective(bench: Bench) -> int:
         bench.set_back_aperture(back[0].index)
     if bench.stop_index != back[0].index:
         bench.set_stop(back[0].index)  # the default variant: the back aperture is the stop
+
+    # Now move the objective (one assembly) so that it is in focus on the tissue top
+    shift_mm = in_focus_shift_mm(bench.state())
+    oba_z = back[0].front_z_mm
+    bench.move_element(1, bench.elements[1].front_z_mm - shift_mm)
+    _check_z(bench, back[0].index, oba_z - shift_mm, "The objective's back aperture")
     return back[0].index
 
 
@@ -387,6 +488,7 @@ def _collection_path(
     bench.set_image_z(photocathode_z)
 
     def placed(element, wanted_from_oba_mm: float, label: str) -> None:
+        """Check where an element went and label it."""
         _check_z(bench, element.index, oba_z + wanted_from_oba_mm, label)
         bench.set_label(element.index, label)
 
@@ -403,11 +505,18 @@ def _collection_path(
         lens = next(each for each in bench.elements if each.label == LENS_1_LABEL)
         placed(lens, positions["lens_1_plano"], LENS_1_LABEL)
     if configuration.lens_2:
-        convex = positions[
-            "lens_2_convex" if configuration.lens_2 == "optimised" else "lens_2_alone_convex"
+        front = positions[
+            {
+                "optimised": "lens_2_convex",
+                "alone": "lens_2_alone_convex",
+                "alone_plano_first": "lens_2_plano_first_front",
+            }[configuration.lens_2]
         ]
         # The catalogue lens has its convex face first: towards Lens 1, as the paper has it
-        placed(bench.add_lens(LENS_2_PART_NUMBER, front_z_mm=oba_z + convex), convex, LENS_2_LABEL)
+        lens = bench.add_lens(LENS_2_PART_NUMBER, front_z_mm=oba_z + front)
+        if configuration.lens_2 == "alone_plano_first":
+            lens = bench.flip_lens(lens.index)
+        placed(lens, front, LENS_2_LABEL)
     if configuration.recess:
         recess = recess_positions(positions["photocathode"])
         window = bench.add_window(
@@ -426,19 +535,39 @@ def _collection_path(
     bench.set_detector(shape="round", diameter_mm=configuration.photocathode_diameter_mm)
 
 
+# The variables ``user_parts.default_parts_folder`` reads the user's data folder from
+_DATA_FOLDER_VARIABLES = ("HOME", "XDG_DATA_HOME", "APPDATA")
+
+
+def _bench_with_parts(folder: Path) -> Bench:
+    """A headless bench whose user parts are the repository's two (the objective and Lens 1),
+    not the user's own: the bench's parts folder is ``user_parts.default_parts_folder()``, which
+    follows the home or data folder, so those are pointed at ``folder`` while it is made."""
+    saved = {name: os.environ.get(name) for name in _DATA_FOLDER_VARIABLES}
+    try:
+        for name in _DATA_FOLDER_VARIABLES:
+            os.environ[name] = str(folder)
+        parts_folder = user_parts.default_parts_folder()
+        parts_folder.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(OBJECTIVE_PART_FILE, parts_folder / OBJECTIVE_PART_FILE.name)
+        lens_1_file = f"{LENS_1_PART_NAME}{user_parts.PART_EXTENSION}"
+        shutil.copyfile(PARTS_DIRECTORY / lens_1_file, parts_folder / lens_1_file)
+        bench = Bench(empty=True)
+    finally:
+        for name, value in saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+    return bench
+
+
 def build_bench(configurations=CONFIGURATIONS) -> Bench:
     """A headless bench holding every configuration as a named design (the last one chosen)."""
     positions = collection_positions()
     write_lens_1_part()
     with tempfile.TemporaryDirectory() as folder:
-        parts_folder = Path(folder)
-        shutil.copyfile(OBJECTIVE_PART_FILE, parts_folder / OBJECTIVE_PART_FILE.name)
-        lens_1_file = f"{LENS_1_PART_NAME}{user_parts.PART_EXTENSION}"
-        shutil.copyfile(PARTS_DIRECTORY / lens_1_file, parts_folder / lens_1_file)
-
-        bench = Bench(empty=True)
-        # Bench has no public setting for the parts folder: use these two, not the user's own
-        bench._tools.model.parts_folder = parts_folder
+        bench = _bench_with_parts(Path(folder))
         oba_index = _sample_and_objective(bench)
         for configuration in configurations:
             _clear_behind(bench, oba_index)

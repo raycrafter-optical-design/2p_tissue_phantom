@@ -159,3 +159,55 @@ def test_extra_rows_scale_the_oba():
     oba = next(row for row in rows if row["check"] == "Fig. 6b OBA x T (MgF2)")
     assert oba["extra"] and not oba["passed"]
     assert oba["worst_difference_points"] == pytest.approx(-7.5)  # 0.5 x 15 % at 200 um
+
+
+def test_find_run_needs_an_exact_l_s():
+    results = synthetic_results()
+    assert acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)["l_s_um"] == 97.9
+    assert acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 97.9)["l_s_um"] == 97.9
+    with pytest.raises(KeyError):
+        acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 90.0)
+
+
+def test_a_fig_5b_miss_fails():
+    results = synthetic_results()
+    for curve in results["fig_5b"]:
+        if curve["depth_um"] == 1000:
+            curve["fraction_of_oba"] = [
+                min(1.0, value + 0.05) for value in curve["fraction_of_oba"]
+            ]
+    rows = acceptance.fig_5b_rows(results, load_digitised())
+    assert [row["passed"] for row in rows] == [False, False, False]
+    assert rows[0]["worst_difference_points"] == pytest.approx(5.0, abs=0.2)  # Ø38 is 10.14 deg
+
+
+def test_a_flat_ofa_fails_the_rise():
+    results = synthetic_results()
+    run = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)
+    run["places"]["OFA"]["fraction_of_emitted"] = [0.26] * len(run["depths_um"])
+    rows = acceptance.trend_rows(results, load_digitised())
+    failed = [row["check"] for row in rows if not row["passed"]]
+    assert failed == ["Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 um"]
+
+
+def test_the_fall_row_is_marked_not_discriminating():
+    row = acceptance.optimised_fall_row(synthetic_results(), load_digitised())
+    assert row["discriminating"] is False
+    assert "digitised curve itself fails" in row["detail"]
+    assert "(not discriminating)" in acceptance.markdown_table([row])
+
+
+def test_readme_tables_regenerate_from_the_committed_json():
+    """The README's generated blocks are what the script makes of the committed results."""
+    import json
+
+    from reproduction import reproduce_zinter_levene as reproduce
+
+    text = reproduce.README.read_text()
+    for path in sorted(reproduce.RESULTS_DIRECTORY.glob("zinter_levene_*.json")):
+        results = json.loads(path.read_text())
+        start = f"<!-- acceptance-{results['mode']}:start -->\n"
+        end = f"\n<!-- acceptance-{results['mode']}:end -->"
+        block = text.split(start)[1].split(end)[0]
+        source = str(path.relative_to(reproduce.design.REPRODUCTION_DIRECTORY))
+        assert block == reproduce.readme_block(results, source)

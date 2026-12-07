@@ -2,8 +2,8 @@
 
 Model curves are lines with a band of +-1 standard error (the spread of the replicates); the
 paper's values, read by eye from its figures, are open markers labelled "digitised" (a range is
-drawn as a bar). The OBA times the objective's estimated MgF2 transmission is a dotted line
-labelled as an estimate (#45): it is not part of any verdict.
+drawn as a bar). Each place behind the objective times the objective's estimated MgF2
+transmission is a dotted line labelled as an estimate (#45): it is not part of any verdict.
 """
 
 from __future__ import annotations
@@ -132,9 +132,11 @@ def fig_6b(results, digitised, path):
         depths, values, errors = acceptance.curve(run, entry["place"], "emitted")
         _model(axes, depths, values, errors, colour, entry["place"])
         _digitised(axes, entry["points"], colour, label=f"{entry['place']} digitised")
-    depths, values, _ = acceptance.curve(run, acceptance.EXTRA_OBA_KEY, "emitted")
-    axes.plot(depths, values, color=COLOURS[1], linewidth=1.2, linestyle=":",
-              label="OBA x T(MgF2) estimate (#45)")  # fmt: skip
+        if entry["place"] != "OFA":  # behind the objective: times its estimated transmission
+            place = entry["place"] + acceptance.TRANSMISSION_SUFFIX
+            depths, values, _ = acceptance.curve(run, place, "emitted")
+            axes.plot(depths, values, color=colour, linewidth=1.2, linestyle=":",
+                      label=f"{place} estimate (#45)")  # fmt: skip
     return _finish(
         figure, axes, f"Fig. 6b: each place, l_s {run['l_s_um']:g} um, Optimised\n{_caption(results)}",
         "depth (um)", "% of all light emitted", path,

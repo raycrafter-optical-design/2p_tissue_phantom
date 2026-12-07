@@ -17,6 +17,7 @@ Usage::
 
     uv run python -m reproduction.reproduce_zinter_levene --quick
     uv run python -m reproduction.reproduce_zinter_levene            # full grid
+    uv run python -m reproduction.reproduce_zinter_levene --focus patent_wd   # the variant
     uv run python -m reproduction.reproduce_zinter_levene --report-only results/zinter_levene_quick.json
 """
 
@@ -32,7 +33,7 @@ from pathlib import Path
 
 import numpy as np
 from raycrafter import Bench
-from raycrafter.core import scattered_collection as sc
+from raycrafter.core import scattered_collection
 from raycrafter.core.scattered_rays_at import scattered_rays_at
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 
@@ -54,23 +55,33 @@ RAYCRAFTER_PIN_PATTERN = r"raycrafter\.git@([0-9a-f]{40})"
 
 # Figure places, found by the start of RayCrafter's place name
 PLACE_KEYS = (
-    (sc.OFA, "OFA"),
-    (sc.OBA, "OBA"),
+    (scattered_collection.OFA, "OFA"),
+    (scattered_collection.OBA, "OBA"),
     (design.DICHROIC_LABEL, "Dichroic"),
     (design.LENS_1_LABEL, "Lens 1"),
     (design.LENS_2_LABEL, "Lens 2"),
     (design.WINDOW_LABEL, "H7422 window"),
     (design.BORE_FRONT_LABEL, "Bore stop (window end)"),
     (design.BORE_BACK_LABEL, "Bore stop (PMT end)"),
-    (sc.IMAGE_PLANE, "Image plane"),
-    (sc.DETECTOR, "Detector"),
+    (scattered_collection.IMAGE_PLANE, "Image plane"),
+    (scattered_collection.DETECTOR, "Detector"),
 )
-FOCUS_NOTE = (
-    "The objective focuses on the emitter at each depth: it moves towards the sample by "
-    "depth x n_water / n_tissue (assumed: the paper does not say; a microscope focuses on the "
-    "plane it images)"
-)
-FIXED_FOCUS_NOTE = "Sensitivity: the objective stays focused on the tissue top at every depth"
+# How the objective is focused at each depth (``--focus``); the designs in the project file are
+# in focus on the tissue top
+FOCUS_NOTES = {
+    "in_focus": (
+        "In focus on the emitter at every depth: in focus on the tissue top (the direct light "
+        "leaves the OBA collimated), then moved towards the sample by depth x n_water / n_tissue "
+        "(assumed: the paper does not say; a microscope images the plane it excites)"
+    ),
+    "patent_wd": (
+        "Variant 'patent WD behind coverslip': the patent's 2.05 mm of water behind the coverslip "
+        "at depth 0 (focus about 80 um above the tissue top, which the paper's model may have "
+        "had), then moved by depth x n_water / n_tissue"
+    ),
+    "fixed": "Sensitivity: in focus on the tissue top at every depth (no refocusing)",
+}
+MODE_SUFFIX = {"in_focus": "", "patent_wd": "_patent_wd", "fixed": "_fixed_focus"}
 FIG_5B_DEPTHS_UM = (0.0, 1000.0)
 # Circles at the dichroic's plane: from the OBA's own diameter (theta_f 0) to theta_f about 18
 # degrees, with the paper's Ø23 and Ø38
@@ -130,7 +141,7 @@ def _empty_run(name: str, phantom: TissuePhantom) -> dict:
     }
 
 
-def _append(run: dict, depth: sc.DepthCollection) -> None:
+def _append(run: dict, depth: scattered_collection.DepthCollection) -> None:
     run["depths_um"].append(depth.depth_um)
     run["photons"].append(depth.photons)
     run["escape"].append(depth.escape)
@@ -152,12 +163,23 @@ def _append(run: dict, depth: sc.DepthCollection) -> None:
         entry["se_of_oba"].append(arrival.standard_error_of_oba)
 
 
+def state_at(state, depth_um: float, focus: str):
+    """The design as focused for an emitter at ``depth_um`` (see FOCUS_NOTES)."""
+    if focus == "in_focus":
+        return design.focused_on(state, depth_um)
+    if focus == "patent_wd":
+        return design.focused_on(state, depth_um, design.patent_wd_baseline_mm(state))
+    if focus == "fixed":
+        return state
+    raise ValueError(f"Unknown focus {focus!r}")
+
+
 def run_phantom(
-    phantom: TissuePhantom, depths: list[float], photons: int, fixed_focus: bool = False
+    phantom: TissuePhantom, depths: list[float], photons: int, focus: str = "in_focus"
 ) -> dict:
     """Every design that needs ``phantom``, at every depth (one process; Stage A and the
     objective trace are shared by the designs through RayCrafter's cache). The objective
-    focuses on the emitter at each depth (``design.focused_on``) unless ``fixed_focus``."""
+    is focused as ``focus`` says (``state_at``)."""
     started = time.perf_counter()
     bench = Bench.from_project(design.PROJECT_FILE)
     states = {}
@@ -167,9 +189,8 @@ def run_phantom(
     runs = {name: _empty_run(name, phantom) for name in states}
     for depth in depths:
         for name, state in states.items():
-            if not fixed_focus:
-                state = design.focused_on(state, depth)
-            result = sc.compute_scattered_collection(
+            state = state_at(state, depth, focus)
+            result = scattered_collection.compute_scattered_collection(
                 state, phantom, emitter(), depths_um=[depth], photons=photons, replicates=REPLICATES
             )
             if result.unavailable_reason:
@@ -179,7 +200,7 @@ def run_phantom(
     optimised = states[acceptance.PRIMARY_DESIGN]
     fig_5b_curves = [
         fig_5b(
-            optimised if fixed_focus else design.focused_on(optimised, depth),
+            state_at(optimised, depth, focus),
             phantom,
             depth,
             photons,
@@ -233,15 +254,13 @@ def fig_5b(state, phantom: TissuePhantom, depth_um: float, photons: int) -> dict
     }
 
 
-def run_all(quick: bool, fixed_focus: bool = False) -> dict:
+def run_all(quick: bool, focus: str = "in_focus") -> dict:
     """Run every phantom (in parallel processes) and return the results."""
     started = time.perf_counter()
     depths = depth_grid(quick)
     photons = PHOTONS_QUICK if quick else PHOTONS_FULL
     with ProcessPoolExecutor(max_workers=3) as pool:
-        outputs = list(
-            pool.map(run_phantom, phantoms(), [depths] * 3, [photons] * 3, [fixed_focus] * 3)
-        )
+        outputs = list(pool.map(run_phantom, phantoms(), [depths] * 3, [photons] * 3, [focus] * 3))
 
     bench = Bench.from_project(design.PROJECT_FILE)
     bench.choose_design(design.CONFIGURATIONS[0].name)
@@ -251,8 +270,10 @@ def run_all(quick: bool, fixed_focus: bool = False) -> dict:
         run["objective_transmission_mgf2"] = transmission["mgf2_single_layer"]
     results = {
         "source": "reproduction/reproduce_zinter_levene.py",
-        "mode": mode_name(quick, fixed_focus),
-        "focus": FIXED_FOCUS_NOTE if fixed_focus else FOCUS_NOTE,
+        "mode": mode_name(quick, focus),
+        "focus": FOCUS_NOTES[focus],
+        "water_gap_in_focus_mm": design.water_gap_mm(bench.state()),
+        "patent_wd_baseline_mm": design.patent_wd_baseline_mm(bench.state()),
         "raycrafter_version": version("raycrafter"),
         "raycrafter_pin": raycrafter_pin(),
         "project_file": design.PROJECT_FILE.name,
@@ -271,42 +292,50 @@ def run_all(quick: bool, fixed_focus: bool = False) -> dict:
     return results
 
 
-def mode_name(quick: bool, fixed_focus: bool) -> str:
-    """ "quick" or "full", with "_fixed_focus" for the sensitivity run."""
-    return ("quick" if quick else "full") + ("_fixed_focus" if fixed_focus else "")
+def mode_name(quick: bool, focus: str) -> str:
+    """ "quick" or "full", with a suffix for a focus other than in focus (MODE_SUFFIX)."""
+    return ("quick" if quick else "full") + MODE_SUFFIX[focus]
 
 
-def results_path(quick: bool, fixed_focus: bool = False) -> Path:
+def results_path(quick: bool, focus: str = "in_focus") -> Path:
     """Where a run's JSON goes."""
-    return RESULTS_DIRECTORY / f"zinter_levene_{mode_name(quick, fixed_focus)}.json"
+    return RESULTS_DIRECTORY / f"zinter_levene_{mode_name(quick, focus)}.json"
 
 
-def write_readme_tables(results: dict, results_file: Path) -> None:
-    """Replace README.md's generated block for this mode (quick, full, ...) with the acceptance
-    tables for ``results`` (appended if the README has none yet)."""
+def readme_block(results: dict, source: str) -> str:
+    """The acceptance tables for ``results`` (read from ``source``), as Markdown."""
     digitised = load_digitised()
     rows = acceptance.acceptance_rows(results, digitised)
     failures = sum(not row["passed"] for row in rows)
     transmission = results["objective_transmission"]
     photons = results["runs"][0]["photons"][0]
-    source = results_file.relative_to(design.REPRODUCTION_DIRECTORY)
-    block = "\n\n".join(
+    return "\n\n".join(
         [
             f"Generated by `reproduce_zinter_levene.py` from `{source}` "
             f"({results['mode']} run: {photons} photons a depth in {results['replicates']} "
             f"replicates, depths every {results['depths_um'][1] - results['depths_um'][0]:g} um; "
             f"RayCrafter {results['raycrafter_pin'][:7]}). Paper values are **digitised** "
-            f"(±1-2 points). {results['focus']}. **{failures} of {len(rows)} checks fail.**",
+            f"(±1-2 points). {results['focus']}. In focus on the tissue top, the water gap is "
+            f"{results['water_gap_in_focus_mm']:.3f} mm. **{failures} of {len(rows)} checks "
+            "fail.**",
             acceptance.markdown_table(rows),
-            "**Extra, not a verdict:** the OBA times the objective's estimated transmission "
-            f"(single-layer MgF₂, normal incidence: T = {transmission['mgf2_single_layer']:.3f}; "
-            f"uncoated {transmission['uncoated']:.3f}; #45), and every digitised Fig. 5b point "
-            "(the 'at depth' column is theta_f in degrees for these).",
+            "**Extra, not a verdict (#45):** each place behind the objective times the "
+            "objective's estimated transmission (single-layer MgF₂ at normal incidence with "
+            f"RayCrafter's glass absorption: T = {transmission['mgf2_single_layer']:.3f}; "
+            f"RayCrafter's own value, uncoated, {transmission['uncoated_raycrafter']:.3f}), and "
+            "every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees for "
+            "these).",
             acceptance.markdown_table(acceptance.extra_rows(results, digitised)),
             "**Sensitivity:** every design against its Fig. 6c curve (detector / OBA).",
             acceptance.sensitivity_table(acceptance.sensitivity_rows(results, digitised)),
         ]
     )
+
+
+def write_readme_tables(results: dict, results_file: Path) -> None:
+    """Replace README.md's generated block for this mode (quick, full, ...) with the acceptance
+    tables for ``results`` (appended if the README has none yet)."""
+    block = readme_block(results, str(results_file.relative_to(design.REPRODUCTION_DIRECTORY)))
     text = README.read_text()
     start, end = (f"<!-- acceptance-{results['mode']}:{edge} -->" for edge in ("start", "end"))
     if start not in text:
@@ -322,9 +351,10 @@ def main() -> None:
     parser.add_argument("--quick", action="store_true", help="100 um steps, fewer photons")
     parser.add_argument("--report-only", type=Path, help="plots and README from this JSON")
     parser.add_argument(
-        "--fixed-focus",
-        action="store_true",
-        help="sensitivity: keep the objective focused on the tissue top at every depth",
+        "--focus",
+        choices=sorted(FOCUS_NOTES),
+        default="in_focus",
+        help="in_focus (default), patent_wd (variant) or fixed (sensitivity)",
     )
     parser.add_argument("--no-build", action="store_true", help="do not rebuild the project file")
     arguments = parser.parse_args()
@@ -337,8 +367,8 @@ def main() -> None:
     else:
         if not arguments.no_build:
             design.write_project()
-        results = run_all(arguments.quick, arguments.fixed_focus)
-        results_file = results_path(arguments.quick, arguments.fixed_focus)
+        results = run_all(arguments.quick, arguments.focus)
+        results_file = results_path(arguments.quick, arguments.focus)
         RESULTS_DIRECTORY.mkdir(exist_ok=True)
         results_file.write_text(json.dumps(results, indent=1) + "\n")
         print(f"{results_file}: {results['wall_seconds']:.0f} s")

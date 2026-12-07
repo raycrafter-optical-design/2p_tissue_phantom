@@ -1,9 +1,14 @@
-"""The Olympus objective's surface transmission, as a labelled extra for the OBA curves (#45).
+"""The Olympus objective's transmission, as a labelled extra for the curves behind it (#45).
 
 RayCrafter's shares are geometric (no Fresnel or coating loss in Stage B). The paper's Zemax model
-had "MgF2 AR coatings", so its OBA flux probably includes surface losses (#45, point 1). This
-module estimates what the objective's surfaces pass, so the plots can show OBA x T beside the
-geometric OBA. It is an estimate with stated assumptions, not part of any verdict:
+had "MgF2 AR coatings", so its flux behind the objective probably includes surface losses (#45,
+point 1). RayCrafter's own transmission (``core.transmission.compute_transmission``) takes a lens
+that is not in its catalogue, as these are, to be uncoated: its value is reported as
+``uncoated_raycrafter``, and it supplies the glass absorption. RayCrafter has no way to give such a
+lens a coating (raycrafter-optical-design/raycrafter#316), so the MgF2 surfaces are
+estimated here, an exception to "RayCrafter owns the calculations" until it can. It estimates the
+paper's model (single-layer MgF2), not the real objective (Olympus uses multilayer coatings). It
+is not part of any verdict:
 
 - **normal incidence** at every surface (real rays at NA 0.95 meet the front surfaces at larger
   angles, so the loss is underestimated there);
@@ -12,7 +17,10 @@ geometric OBA. It is an estimate with stated assumptions, not part of any verdic
   ((n_0 n_s - n_1^2) / (n_0 n_s + n_1^2))^2;
 - **cemented (glass-glass) and water-glass surfaces**: bare Fresnel (an AR coating for air does
   not apply in water);
-- no glass absorption, and light reflected twice (ghosts) counted as lost.
+- glass absorption from RayCrafter, along the central ray; light reflected twice (ghosts)
+  counted as lost;
+- single-layer reflectance rises with angle for s-polarised light, so the estimate is probably
+  1-3 % optimistic.
 """
 
 from __future__ import annotations
@@ -22,6 +30,8 @@ from raycrafter.core.collection import objective_last_surface, objective_only
 from raycrafter.core.optic_builder import build_optic
 from raycrafter.core.scattered_collection import objective_front_element
 from raycrafter.core.state import OpticalState
+from raycrafter.core.transmission import compute_transmission
+from raycrafter.core.windows import is_window
 
 WAVELENGTH_NM = 520.0
 MGF2_INDEX = 1.38  # MgF2 at about 520 nm
@@ -78,9 +88,26 @@ def transmission(indices: list[tuple[float, float]], coated: bool) -> float:
     return float(np.prod([1.0 - surface_reflectance(a, b, coated) for a, b in indices]))
 
 
+def raycrafter_lens_transmission(state: OpticalState) -> tuple[float, float]:
+    """(surfaces, glass): RayCrafter's transmission of the objective's lenses along the central
+    ray of the first field (uncoated, as they are not in its catalogue; windows left out)."""
+    objective = objective_only(state)
+    result = compute_transmission(objective, 0, None)
+    if result.unavailable_reason:
+        raise RuntimeError(result.unavailable_reason)
+    lenses = [
+        lens for lens in result.lenses if not is_window(objective.elements[lens.element_index])
+    ]
+    return (
+        float(np.prod([lens.surfaces for lens in lenses])),
+        float(np.prod([lens.glass for lens in lenses])),
+    )
+
+
 def objective_transmission(state: OpticalState) -> dict:
     """The objective's estimated transmission, coated and uncoated, with what it assumes."""
     indices = surface_indices(state)
+    raycrafter_surfaces, raycrafter_glass = raycrafter_lens_transmission(state)
     air_glass = sum(
         1
         for before, after in indices
@@ -88,8 +115,10 @@ def objective_transmission(state: OpticalState) -> dict:
         and any(abs(index - 1.0) < AIR_INDEX_TOLERANCE for index in (before, after))
     )
     return {
-        "mgf2_single_layer": transmission(indices, coated=True),
+        "mgf2_single_layer": transmission(indices, coated=True) * raycrafter_glass,
         "uncoated": transmission(indices, coated=False),
+        "uncoated_raycrafter": raycrafter_surfaces * raycrafter_glass,
+        "glass_raycrafter": raycrafter_glass,
         "surfaces": len(indices),
         "air_glass_surfaces": air_glass,
         "wavelength_nm": WAVELENGTH_NM,
@@ -97,6 +126,8 @@ def objective_transmission(state: OpticalState) -> dict:
         "assumptions": (
             "Normal incidence at every surface; air-glass faces uncoated or one quarter-wave "
             f"MgF2 layer (n {MGF2_INDEX}) at {WAVELENGTH_NM:g} nm; cemented and water-glass "
-            "faces bare; no absorption. An estimate, not part of any verdict."
+            "faces bare; glass absorption from RayCrafter. Estimates the paper's model, not the "
+            "real (multilayer-coated) objective; probably 1-3 % optimistic (no angle "
+            "dependence). Not part of any verdict."
         ),
     }

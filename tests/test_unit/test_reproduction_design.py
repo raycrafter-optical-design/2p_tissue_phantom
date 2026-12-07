@@ -1,7 +1,5 @@
 """Tests for the reproduction's design file builder and objective transmission (#28)."""
 
-import json
-
 import pytest
 from raycrafter import Bench
 from raycrafter.core import user_parts
@@ -44,6 +42,11 @@ def test_lens_2_clears_the_module():
     optimised, alone = design.CONFIGURATIONS[0], design.CONFIGURATIONS[1]
     assert design.lens_2_clearance_mm(optimised, positions) == pytest.approx(7.32, abs=1e-6)
     assert design.lens_2_clearance_mm(alone, positions) == pytest.approx(7.90, abs=1e-6)
+    plano_first = design.CONFIGURATIONS[12]
+    assert design.lens_2_clearance_mm(plano_first, positions) == pytest.approx(13.70, abs=1e-6)
+    # plano first: the convex vertex, the rear principal plane, f = 30 mm before the cathode
+    assert positions["lens_2_plano_first_back"] == pytest.approx(177.54)
+    assert positions["lens_2_plano_first_front"] == pytest.approx(168.90)
 
 
 def test_lens_1_part(tmp_path):
@@ -77,8 +80,14 @@ def test_project_file_positions(bench, configuration):
     if configuration.lens_1:
         expected[design.LENS_1_LABEL] = positions["lens_1_plano"]
     if configuration.lens_2:
-        key = "lens_2_convex" if configuration.lens_2 == "optimised" else "lens_2_alone_convex"
+        key = {
+            "optimised": "lens_2_convex",
+            "alone": "lens_2_alone_convex",
+            "alone_plano_first": "lens_2_plano_first_front",
+        }[configuration.lens_2]
         expected[design.LENS_2_LABEL] = positions[key]
+        lens_2 = next(each for each in elements if each.label == design.LENS_2_LABEL)
+        assert lens_2.flipped == (configuration.lens_2 == "alone_plano_first")
     if configuration.recess:
         recess = design.recess_positions(positions["photocathode"])
         expected[design.WINDOW_LABEL] = recess["window_front"]
@@ -96,9 +105,25 @@ def test_sample_side(bench):
     assert coverslip.front_z_mm - bench.source_z_mm == pytest.approx(0.005)  # within 0.01 mm
     assert coverslip.thickness_mm == pytest.approx(0.1)
     assert coverslip.medium_after == "WATER"
-    stated = json.loads((design.OBJECTIVE_DIRECTORY / "us6501603_stated_values.json").read_text())
-    working_distance = stated["embodiments"]["4"]["working_distance_mm"]
-    assert objective.front_z_mm - coverslip.back_z_mm == pytest.approx(working_distance)
+    # In focus on the tissue top: closer than the patent WD, by about the coverslip's optical
+    # thickness in water (paraxially 0.1 x n_w / n_glass + 0.005 x n_w / n_t = 0.093 mm)
+    gap = objective.front_z_mm - coverslip.back_z_mm
+    assert gap == pytest.approx(design.water_gap_mm(bench.state()))
+    assert 1.95 < gap < 1.98
+    assert design.patent_working_distance_mm() == 2.05
+
+
+def test_in_focus_means_collimated(bench):
+    """The design's direct light from the tissue top leaves the OBA collimated; the patent-WD
+    variant converges about a metre behind the OBA (focus about 80 um above the tissue)."""
+    bench.choose_design(design.CONFIGURATIONS[0].name)
+    state = bench.state()
+    assert abs(design.oba_vergence_per_m(state)) < 0.01  # focus over 100 m away
+    baseline = design.patent_wd_baseline_mm(state)
+    assert -0.095 < baseline < -0.07
+    variant = design.objective_moved(state, baseline)
+    assert design.water_gap_mm(variant) == pytest.approx(2.05)
+    assert 0.5 < design.oba_vergence_per_m(variant) < 2.0  # converging, focus 0.5-2 m away
 
 
 def test_focused_on_moves_the_objective_not_the_coverslip(bench):
@@ -111,6 +136,8 @@ def test_focused_on_moves_the_objective_not_the_coverslip(bench):
     assert state.image_z - moved.image_z == pytest.approx(shift)
     with pytest.raises(ValueError):
         design.focused_on(state, 5000.0)  # more than the water gap
+    patent = design.focused_on(state, 1000.0, design.patent_wd_baseline_mm(state))
+    assert design.water_gap_mm(patent) == pytest.approx(2.05 - shift)
 
 
 def test_build_matches_the_committed_file(bench):
@@ -134,6 +161,17 @@ def test_fresnel_known_values():
     assert transmission.surface_reflectance(1.5, 1.7, coated=True) == pytest.approx(
         transmission.fresnel_reflectance(1.5, 1.7)
     )
+
+
+def test_objective_transmission_matches_raycrafter(bench):
+    """17 air-glass faces; the uncoated estimate equals RayCrafter's own surface transmission."""
+    bench.choose_design(design.CONFIGURATIONS[0].name)
+    state = bench.state()
+    result = transmission.objective_transmission(state)
+    assert result["air_glass_surfaces"] == 17
+    surfaces, glass = transmission.raycrafter_lens_transmission(state)
+    assert result["uncoated"] == pytest.approx(surfaces, rel=1e-6)
+    assert 0.75 < result["mgf2_single_layer"] < 0.82
 
 
 def test_transmission_product():
