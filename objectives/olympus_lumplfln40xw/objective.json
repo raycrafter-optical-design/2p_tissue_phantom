@@ -26,6 +26,11 @@
       "file": "olympus_lumplfln40xw_jph08292374_ex1_model_glass.zmx",
       "glasses": "model",
       "variant": null
+    },
+    "gauss_stop": {
+      "file": "olympus_lumplfln40xw_jph08292374_ex1_air_gap_stop.zmx",
+      "glasses": "catalogue",
+      "variant": "air_gap_stop_na_08"
     }
   },
   "user_part": {

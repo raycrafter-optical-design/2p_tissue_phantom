@@ -57,7 +57,7 @@ the product; it is **not confirmed**.
 | `closure_check_output.txt` | Output of the closure check for both examples, model and catalogue glass. |
 | `apertures.json` | **Inputs** to the aperture derivation and the named variants. Edit, then re-derive. |
 | `apertures_example1.csv` | **Result** of the derivation, one row per surface. |
-| `olympus_lumplfln40xw_jph08292374_ex1.zmx`, `..._ex1_model_glass.zmx` | The forward `.zmx` (catalogue and model glass). |
+| `olympus_lumplfln40xw_jph08292374_ex1.zmx`, `..._ex1_model_glass.zmx`, `..._ex1_air_gap_stop.zmx` | The forward `.zmx` (catalogue and model glass), and the variant with the assumed air-gap stop (catalogue glass). |
 | `user_part/Olympus LUMPLFLN40XW (JPH08292374).raycrafter-part` | The RayCrafter user part. |
 | `forward_checks_output.txt`, `forward_checks_results.json` | Output of `phantom_tools/patent_objective_checks.py`: text, and the numbers the tables below are copied from (a test compares them). |
 
@@ -90,7 +90,7 @@ focuses into water at the WD.
 | On-axis RMS WFE at best focus, d / 520 nm | 0.006 / 0.010 waves | 0.013 / 0.004 waves |
 | Strehl at d, 520 nm, F, C, g | at least 0.96 | at least 0.92 |
 
-**Both close with no corrections**, and every printed condition lies inside its claimed range.
+**Both close with no corrections**, and every printed condition lies inside its claimed range. (Condition (3) d0/d1 uses the printed WD as its numerator, so it is a check of d1 only; the paraxial WD row is the real closure check of the WD.)
 With catalogue glasses (`glass_substitutions.csv`) the EFL and WD are unchanged (4.4999 mm,
 3.2997 mm best focus at 520 nm) and the Strehl is at least 0.91 (Example 2, g line); the
 catalogue match is within 0.00000 in n_d and 0.06 in nu_d for every glass.
@@ -125,28 +125,42 @@ the CSV and a test fails if they disagree.
 | Choice | Value | Reason |
 |---|---|---|
 | **Back aperture (OBA)** | **O7.2 mm at the rear vertex** (2 F NA = 2 x 4.5 x 0.8), `is_back_aperture`, and the stop | The 20x's rule (OBA = 2 F NA). **The Edmund page lists the same value as the entrance pupil, O7.20 mm** ("Edmund page, unverified extract"). On axis the real marginal ray reaches 3.60 mm, so it sets NA 0.798. |
-| **Stop in the lens** | None | The patent gives no stop. |
+| **Stop in the lens** | None by default | The patent gives no stop. Variant (the `.zmx` `..._ex1_air_gap_stop.zmx` and a table row): a stop in the 0.2 mm air gap after surface 9, 0.1 mm from each side, radius 5.398 mm (the on-axis NA 0.8 marginal ray), with the O7.2 back aperture still at the rear vertex. It is placed about 3.4 mm in front of the virtual F' as a guess; it makes the object side near-telecentric (chief ray 0.09 degrees at the field edge, entrance pupil 210 mm in front of the first vertex). |
 | **Field radius** | 0.33 mm | FN 26.5 / 40 / 2 = 0.33 mm, from the Edmund page (unverified extract). |
 | **Needed radius** | Largest ray radius at each surface over the NA 0.81 cone (the design NA) from object points at 0, 0.17, 0.27 and 0.33 mm, for rays that pass the OBA | Real ray traces, as for the 20x. |
 | **Mechanical margin** | +0.2 mm, rounded up to 0.05 mm | A mount needs something outside the beam. |
 | **Edge thickness** | Glass at least 0.1 mm, air gaps at least 0.05 mm at the rim | Keeps every edge positive. |
 | **Nose limit** | None | The nose dimensions are unknown (the Nikon has a drawing; this one does not). |
 
-**What decides the collected light, and how this differs from the 20x.** The fall-off here **does
-depend on our lens apertures**, not only on the patent's geometry. This design is far from
-telecentric: the chief ray from the 0.33 mm field edge leaves the object at **17.8 degrees**, so
-the beam from an off-axis point is tilted and one side of it needs wider lenses than the NA 0.81
-cone the derivation uses. With apertures sized for every ray that passes the O7.2 back aperture
-(the "NA 1.25 cone" row, and the "as wide as the edge rule allows" row) the collection at 0.33 mm
-is **9.34 %** (94 % of on axis); with the derived apertures it is **6.92 %** (70 %). The real
-objective's lens diameters are unknown, so the truth lies between the two rows. The default
-follows the 20x's rule (design-NA cone); Rob may prefer the wide-cone row.
+**What decides the collected light, and how this differs from the 20x.** The off-axis fall-off here
+**depends on where the limiting apertures are**, which the patent does not give, so the table
+brackets nothing: the default is **not** a lower bound and the wide row is **not** an upper bound.
+
+- **Default** (lens apertures from the NA 0.81 cone, hard O7.2 at the rear vertex): 6.92 % at
+  0.33 mm (70 % of on axis). The design is far from telecentric here, the chief ray from the field
+  edge leaving the object at 17.8 degrees.
+- **Wide-cone row** (apertures sized for every ray the O7.2 back aperture passes): 9.34 % (94 %).
+  **It needs a front lens of 13.4 mm diameter** (surface 1 semi-diameter 6.7 mm against 3.0 mm in
+  the default; surfaces 2 and 3 grow to 6.0 mm, surface 4 to 7.2 mm), which is implausible for a
+  40x dipping nose. It shows that the default's fall-off comes from the narrow front lenses
+  clipping the tilted beam, not that 9.34 % is reachable.
+- **Air-gap stop row**: with a stop in the air gap after surface 9 the beam is near-telecentric,
+  yet collection is **6.71 %** at 0.33 mm (8.21 % at 0.17 mm), slightly **below** the default. So
+  the non-telecentric cone is not the only cause: the limit is set by where the limiting
+  apertures sit (the stop, and whether a hard 7.2 mm aperture really sits at the rear vertex;
+  the Edmund "entrance pupil 7.20 mm" is probably just their 2 F NA, not a measured rear
+  aperture).
+
+The real value at 0.33 mm is therefore about 7 % with the front lenses as in the default, and
+**unknown** otherwise. The default follows the 20x's rule (design-NA cone). The Nikon (below) does
+not have this problem to the same degree.
 
 Collected share of all the light an isotropic emitter radiates (%):
 
 | Emitter distance from the axis (mm) | 0 | 0.05 | 0.17 | 0.33 | 0.5 | 0.75 |
 |---|---|---|---|---|---|---|
 | Default: back aperture O7.2 mm (2 F NA, the Edmund page's entrance pupil) at the rear vertex is the stop | 9.95 | 9.79 | 8.51 | 6.92 | 5.13 | 2.30 |
+| Sensitivity: assumed stop in the 0.2 mm air gap after surface 9 sized to NA 0.8, back aperture O7.2 mm at the rear vertex (near-telecentric in object space) | 9.95 | 9.46 | 8.21 | 6.71 | 5.08 | 2.30 |
 | Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone) | 9.95 | 9.96 | 9.87 | 9.34 | 8.09 | 5.46 |
 | Sensitivity: back aperture O6.5 mm | 7.99 | 7.97 | 7.44 | 6.04 | 4.40 | 1.79 |
 | Sensitivity: back aperture O8.0 mm | 10.93 | 10.89 | 9.62 | 7.89 | 6.01 | 2.98 |
@@ -158,6 +172,7 @@ The same over the row's own on-axis share:
 | Emitter distance from the axis (mm) | 0 | 0.05 | 0.17 | 0.33 | 0.5 | 0.75 |
 |---|---|---|---|---|---|---|
 | Default: back aperture O7.2 mm (2 F NA, the Edmund page's entrance pupil) at the rear vertex is the stop | 1.000 | 0.984 | 0.855 | 0.695 | 0.515 | 0.231 |
+| Sensitivity: assumed stop in the 0.2 mm air gap after surface 9 sized to NA 0.8, back aperture O7.2 mm at the rear vertex (near-telecentric in object space) | 1.000 | 0.950 | 0.825 | 0.674 | 0.510 | 0.231 |
 | Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone) | 1.000 | 1.001 | 0.991 | 0.938 | 0.813 | 0.549 |
 | Sensitivity: back aperture O6.5 mm | 1.000 | 0.997 | 0.931 | 0.756 | 0.550 | 0.224 |
 | Sensitivity: back aperture O8.0 mm | 1.000 | 0.996 | 0.880 | 0.721 | 0.550 | 0.273 |
@@ -173,19 +188,20 @@ into an ideal NA 0.8 cone.) RayCrafter's own `compute_collection` agrees with th
 0.3 % for emitters over discs of radius 0, 0.17 and 0.33 mm (9.96, 9.13, 8.03 % against 9.95,
 9.11, 8.02 %).
 
-**Where the stop images, and F'.** The stop is the OBA at the rear vertex, so the exit pupil is
+**Where the stop images, and F'.** In the default the stop is the OBA at the rear vertex, so the exit pupil is
 there and the entrance pupil 4.3 mm in front of the first vertex, in the water. The paraxial back
 focal point F' is **virtual, 26.3 mm in front of the rear vertex, 2.5 mm past surface 11, inside
 the objective**; the OBA is therefore at the rear vertex, as in the 20x. The widest ray at the
 rear vertex plane is 3.60 mm from the axis on axis and 5.55 mm at 0.33 mm, before any aperture,
 so the hard O7.2 aperture takes a growing share of the light off axis (the 7.2 / 2 = 3.6 mm
-back aperture is nearly filled on axis).
+back aperture is nearly filled on axis). With the air-gap stop the exit pupil is 26.1 mm inside
+the objective.
 
 ### The `.zmx` files
 
 Written by Optiland, read by RayCrafter's `load_zmx` and written again by `save_zmx`
 (`phantom_tools/patent_objective_user_part.py olympus_lumplfln40xw --write`). Three object-height
-fields (0, 0.165, 0.33 mm), one wavelength (520 nm).
+fields (0, 0.165, 0.33 mm), one wavelength (520 nm). The air-gap stop file has the stop as its own aperture surface, 0.1 mm from each side of the air gap after surface 9.
 
 - **Glass.** The catalogue file names Ohara S-BSL7, S-YGH52, S-FPL51, S-FPL53, S-TIM8, S-TIL25
   and the legacy SSL2 and BSL21. **Not checked in Zemax**; use the model-glass file if a name is

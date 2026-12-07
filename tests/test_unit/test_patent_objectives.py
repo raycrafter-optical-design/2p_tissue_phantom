@@ -155,15 +155,19 @@ def test_back_aperture_is_two_f_na(objective):
 
 
 def test_glass_substitutions_are_close_to_the_printed_glasses(objective):
-    """Every substitution is within 0.01 in n_d, and the poor ones are noted in the file."""
+    """Every substitution is within 0.003 in n_d and 0.4 in nu_d, and every one that is not exact
+    (beyond 0.00005 in n_d or 0.055 in nu_d) is marked "no exact match" in the file."""
     with objective.file("glass_substitutions").open() as file:
         rows = list(csv.DictReader(file))
 
     assert rows
     for row in rows:
-        assert abs(float(row["catalogue_n_d"]) - float(row["patent_n_d"])) < 0.01
-        assert abs(float(row["catalogue_abbe_v_d"]) - float(row["patent_abbe_v_d"])) < 1.5
-        assert row["note"].startswith(("exact", "no exact match"))
+        delta_n = float(row["catalogue_n_d"]) - float(row["patent_n_d"])
+        delta_v = float(row["catalogue_abbe_v_d"]) - float(row["patent_abbe_v_d"])
+        assert abs(delta_n) < 0.003
+        assert abs(delta_v) < 0.4
+        exact = abs(delta_n) < 5e-5 and abs(delta_v) < 0.055
+        assert row["note"].startswith("exact" if exact else "no exact match"), row
 
 
 def test_nearest_glass_picks_the_closest_and_breaks_ties_to_current_catalogues():
@@ -219,6 +223,14 @@ def test_nikon_front_face_is_inside_the_nose_tip():
 
     assert semi_diameters["1"] <= 3.0  # the O6.0 mm tip of the Thorlabs drawing
     assert semi_diameters["1"] == pytest.approx(2.9)
+
+
+def test_olympus_air_gap_stop_is_the_on_axis_marginal_ray_there():
+    objective = patent_objective.load_objective("olympus_lumplfln40xw")
+    stop = patent_objective_forward.semi_diameters_for_variant(objective, "air_gap_stop_na_08")
+
+    assert stop["stop"] == pytest.approx(5.398, abs=2e-3)
+    assert stop["stop"] < patent_objective_forward.semi_diameters_for_variant(objective)["5"]
 
 
 def test_on_axis_collection_is_the_na_08_cone(objective):

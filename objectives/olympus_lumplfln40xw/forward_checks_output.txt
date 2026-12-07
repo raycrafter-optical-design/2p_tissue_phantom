@@ -4,6 +4,7 @@ Olympus LUMPLFLN40XW (JPH08292374, example 1): RayCrafter checks
 Import notes (RayCrafter load_zmx), by file
   olympus_lumplfln40xw_jph08292374_ex1.zmx: 4 notes, 0 about unknown glass
   olympus_lumplfln40xw_jph08292374_ex1_model_glass.zmx: 12 notes, 0 about unknown glass
+  olympus_lumplfln40xw_jph08292374_ex1_air_gap_stop.zmx: 5 notes, 0 about unknown glass
 
 Effective focal length in air (patent F 4.5 printed; paraxial 4.4999 at d, model glass)
   part, catalogue glass, 520 nm      4.4969 mm
@@ -12,6 +13,7 @@ Effective focal length in air (patent F 4.5 printed; paraxial 4.4999 at d, model
 
 NA in water at the WD (on-axis emitter, share of all light collected)
   default (OBA O7.2 is the stop)       share 0.09958  n sin(theta) 0.7983
+  Gauss-stop .zmx (patent NA 0.8)      share 0.09958  n sin(theta) 0.7983
   ideal NA 0.8 cone                    share 0.10005  n sin(theta) 0.8000
 
 On-axis wavefront at 520 nm (catalogue glass; limit 1/14 = 0.0714 waves)
@@ -37,6 +39,7 @@ Collected share of all the light an isotropic emitter radiates (%):
 | Emitter distance from the axis (mm) | 0 | 0.05 | 0.17 | 0.33 | 0.5 | 0.75 |
 |---|---|---|---|---|---|---|
 | Default: back aperture O7.2 mm (2 F NA, the Edmund page's entrance pupil) at the rear vertex is the stop | 9.95 | 9.79 | 8.51 | 6.92 | 5.13 | 2.30 |
+| Sensitivity: assumed stop in the 0.2 mm air gap after surface 9 sized to NA 0.8, back aperture O7.2 mm at the rear vertex (near-telecentric in object space) | 9.95 | 9.46 | 8.21 | 6.71 | 5.08 | 2.30 |
 | Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone) | 9.95 | 9.96 | 9.87 | 9.34 | 8.09 | 5.46 |
 | Sensitivity: back aperture O6.5 mm | 7.99 | 7.97 | 7.44 | 6.04 | 4.40 | 1.79 |
 | Sensitivity: back aperture O8.0 mm | 10.93 | 10.89 | 9.62 | 7.89 | 6.01 | 2.98 |
@@ -48,6 +51,7 @@ The same over the row's own on-axis share:
 | Emitter distance from the axis (mm) | 0 | 0.05 | 0.17 | 0.33 | 0.5 | 0.75 |
 |---|---|---|---|---|---|---|
 | Default: back aperture O7.2 mm (2 F NA, the Edmund page's entrance pupil) at the rear vertex is the stop | 1.000 | 0.984 | 0.855 | 0.695 | 0.515 | 0.231 |
+| Sensitivity: assumed stop in the 0.2 mm air gap after surface 9 sized to NA 0.8, back aperture O7.2 mm at the rear vertex (near-telecentric in object space) | 1.000 | 0.950 | 0.825 | 0.674 | 0.510 | 0.231 |
 | Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone) | 1.000 | 1.001 | 0.991 | 0.938 | 0.813 | 0.549 |
 | Sensitivity: back aperture O6.5 mm | 1.000 | 0.997 | 0.931 | 0.756 | 0.550 | 0.224 |
 | Sensitivity: back aperture O8.0 mm | 1.000 | 0.996 | 0.880 | 0.721 | 0.550 | 0.273 |
@@ -86,7 +90,10 @@ Edge thickness of each glass piece and air gap at its clear semi-diameter
    17-18  glass   5.371   6.511   3.450
    18-19  glass   3.288   2.378   3.800
 
-Back focal point (paraxial, the whole objective)
+Pupils (paraxial; the Gauss stop variant for the pupils, the whole objective for the focal point)
+  entrance pupil, from the first vertex (mm)                      -210.062
+  exit pupil, from the rear vertex (mm; negative = inside)         -26.144
+  chief ray angle in water at the field edge (deg)                   0.091
   back focal point, from the rear vertex (mm; negative = inside)   -26.275
   back focal point, past patent surface                             11.000
   back focal point, mm after that surface                            2.495
@@ -95,6 +102,6 @@ Pupils of the default model (stop = back aperture at the rear vertex; exit pupil
   entrance pupil, from the first vertex (mm)                        -4.327
   chief ray angle in water at the field edge (deg)                  17.810
 
-Widest ray at the rear vertex plane (no apertures at all)
+Widest ray at the rear vertex plane through the Gauss stop (no lens apertures)
   object height 0.00 mm: 3.604 mm
-  object height 0.33 mm: 5.546 mm
+  object height 0.33 mm: 5.452 mm

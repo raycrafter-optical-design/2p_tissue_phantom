@@ -19,6 +19,13 @@
    "In the file the object is in Custom (nd 1.33304, Vd 55.79), which RayCrafter holds as the medium of that gap, not as glass.",
    "The stop (surface 20) is in air and was imported as an aperture, the stop, 7.2 mm across (the file's aperture there).",
    "The file's real ray aiming is reproduced: each field is launched to fill the stop."
+  ],
+  "olympus_lumplfln40xw_jph08292374_ex1_air_gap_stop.zmx": [
+   "6 lens(es) are not in the catalogue and were named \"Imported lens N\".",
+   "In the file the object is in Custom (nd 1.33304, Vd 55.79), which RayCrafter holds as the medium of that gap, not as glass.",
+   "Surface 21 has a 7.2 mm round aperture in air; it was imported as an aperture 7.2 mm across, and it blocks some of the file's rays, as in Zemax.",
+   "The stop (surface 10) is in air and was imported as an aperture, the stop, 10.796 mm across (the file's aperture there).",
+   "The file's real ray aiming is reproduced: each field is launched to fill the stop."
   ]
  },
  "efl_mm": {
@@ -28,6 +35,10 @@
  },
  "numerical_aperture": {
   "default (OBA O7.2 is the stop)": {
+   "collected share of all light": 0.09957697999528005,
+   "n sin(theta) from the share": 0.7983180468813533
+  },
+  "Gauss-stop .zmx (patent NA 0.8)": {
    "collected share of all light": 0.09957697999528005,
    "n sin(theta) from the share": 0.7983180468813533
   },
@@ -63,6 +74,14 @@
    "0.17": 0.08510613579310265,
    "0.33": 0.06919971744199561,
    "0.5": 0.05129933211810022,
+   "0.75": 0.023021255049465467
+  },
+  "Sensitivity: assumed stop in the 0.2 mm air gap after surface 9 sized to NA 0.8, back aperture O7.2 mm at the rear vertex (near-telecentric in object space)": {
+   "0.0": 0.09951707891461845,
+   "0.05": 0.09457747891384731,
+   "0.17": 0.08211518533392013,
+   "0.33": 0.06706979817560806,
+   "0.5": 0.0507555229437034,
    "0.75": 0.023021255049465467
   },
   "Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone)": {
@@ -272,7 +291,10 @@
    "measured_at_mm": 3.8
   }
  ],
- "back_focal_point": {
+ "pupils": {
+  "entrance pupil, from the first vertex (mm)": -210.06191884551995,
+  "exit pupil, from the rear vertex (mm; negative = inside)": -26.1442070501011,
+  "chief ray angle in water at the field edge (deg)": 0.09144619710543608,
   "back focal point, from the rear vertex (mm; negative = inside)": -26.274757597644033,
   "back focal point, past patent surface": 11,
   "back focal point, mm after that surface": 2.4951424023559667
@@ -283,6 +305,6 @@
  },
  "rear_beam_widest_ray_radius_mm": {
   "0.0": 3.6037742200248837,
-  "0.33": 5.546242031739029
+  "0.33": 5.452223268897482
  }
 }

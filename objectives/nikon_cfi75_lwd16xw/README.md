@@ -86,7 +86,7 @@ focuses into water at the WD.
 | Check | Example 1 | Example 2 | Example 3 |
 |---|---|---|---|
 | EFL, paraxial (stated 12.5) | 12.4987 mm | 12.4982 mm | 12.4967 mm |
-| Condition (1) d0/F (stated 0.24) | 0.2400 | 0.2400 | 0.2400 |
+| Condition (1) d0/F (stated 0.24; uses the printed WD, so it cannot fail) | 0.2400 | 0.2400 | 0.2400 |
 | Condition (2) f1/F (stated; claimed 1 to 2) | 1.3266 (1.33) | 1.7365 (1.74) | 1.1121 (1.11) |
 | Condition (3) r3g/F (stated; claimed 0.7 to 1.0) | 0.8530 (0.85) | 0.8805 (0.88) | 0.7524 (0.75) |
 | Condition (4) n3g (stated; claimed 1.6 to 1.75) | 1.6516 | 1.6968 | 1.6935 |
@@ -153,7 +153,7 @@ the CSV and a test fails if they disagree.
 | **Needed radius** | Largest ray radius at each surface over the NA 0.81 cone (the design NA) from object points at fields 0, 0.34, 0.55 and 0.69 mm, for rays that pass the OBA | Real ray traces, as for the 20x. |
 | **Mechanical margin** | +0.2 mm, rounded up to 0.05 mm | A mount needs something outside the beam. |
 | **Edge thickness** | Glass at least 0.1 mm, air gaps at least 0.05 mm at the rim | Keeps every edge positive. |
-| **Front face (surface 1) limit** | Semi-diameter **2.9 mm** | The Thorlabs drawing gives the nose tip as O6.0 mm with a 45 degree cone. The front face must fit inside it; **2.9 mm assumes a 0.1 mm wall (a guess)**. It passes the axial NA 0.8 marginal ray (2.25 mm) with room, but the beam from the 0.69 mm field edge needs 2.98 mm, so the tip cuts it slightly. The row "front face not limited by the nose tip" removes this. |
+| **Front face (surface 1) limit** | Semi-diameter **2.9 mm** | The Thorlabs drawing gives the nose tip as O6.0 mm with a 45 degree cone. The front face must fit inside it; **2.9 mm assumes a 0.1 mm wall (a guess)**. It passes the axial NA 0.8 marginal ray (2.25 mm) with room, but the beam from the 0.69 mm field edge needs 2.98 mm, so the tip cuts it slightly. The row "front face not limited by the nose tip" removes this. The cap is applied to surface 1 only: the rim of surface 2 (3.156 mm, set by the edge thickness of L1) is 0.10 mm behind the tip, where the 45 degree cone's outer radius is 3.10 mm, so L1 sticks out of the cone slightly; capping it too changes collection by 0.000 %, so it is cosmetic. |
 
 **What decides the collected light.** Mostly the patent's geometry, with two choices of ours that
 show. The derived lens apertures (NA 0.81 cone) cost up to 3.5 % relative at 0.34 mm and about 1 %

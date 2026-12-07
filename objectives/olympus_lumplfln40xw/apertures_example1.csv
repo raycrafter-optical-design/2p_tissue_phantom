@@ -18,3 +18,4 @@ surface,radius_mm,needed_at_field_0_mm,needed_at_field_0.17_mm,needed_at_field_0
 17,-3.2410,2.1624,2.1430,2.1115,2.0921,2.1624,2.4000,2.4000,ray trace plus margin
 18,77.5188,3.2118,3.1980,3.1775,3.1543,3.2118,3.4500,3.4500,ray trace plus margin
 19,-9.0743,3.5997,3.5936,3.5843,3.5771,3.5997,3.8000,3.8000,ray trace plus margin
+stop,inf,,,,,,,5.3980,Gauss stop variant: radius of the on-axis marginal ray of the stated NA

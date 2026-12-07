@@ -49,8 +49,13 @@
       "oba_diameter_mm": 20.0,
       "apply_caps": false
     },
-    "wide_cone":{"label":"Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone)","gauss_stop":false,"oba_diameter_mm":20.0,"derivation_numerical_aperture":1.25},
-  "oba_18_0": {
+    "wide_cone": {
+      "label": "Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 1.25 cone)",
+      "gauss_stop": false,
+      "oba_diameter_mm": 20.0,
+      "derivation_numerical_aperture": 1.25
+    },
+    "oba_18_0": {
       "label": "Sensitivity: back aperture O18.0 mm",
       "gauss_stop": false,
       "oba_diameter_mm": 18.0

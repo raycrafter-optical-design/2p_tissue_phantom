@@ -230,3 +230,23 @@ largest bin's share (reported as `resolution`). A synthetic point of 4.27 M rows
 500 000 rays, 8 RayCrafter replicates of 500 000 photons) took 26 s and a peak of 1.0 GB.
 **Not tested here:** this stack has no total internal reflection (tissue 1.335, water 1.33588, N-BK7
 1.52016), so Z1 does not exercise RayCrafter's TIR branch; that is for Z2 and Z3.
+
+## 2026-12-07: Nikon 16x and Olympus 40x from patents: defaults and assumptions (#53, logged at the coordinator's request)
+**Decision:** (1) **Nikon CFI75 LWD 16X W** uses Example 1 of JP 2005-189732 A as the default
+(Examples 2 and 3 are transcribed and close too). (2) **Olympus LUMPLFLN40XW** uses Example 1 of
+JP H08-292374 A (the patent is the 1995 design; the match to the product is not confirmed).
+(3) The Nikon front face (surface 1) is capped at a semi-diameter of 2.9 mm: the O6.0 mm nose tip
+of the Thorlabs drawing TTN035360-E0W less an assumed 0.1 mm wall. (4) Field radii are 0.69 mm for
+the Nikon (FN 22 assumed, unverified) and 0.33 mm for the Olympus 40x (FN 26.5, "Edmund page,
+unverified extract"). (5) Back apertures are 2 F NA as for the 20x: O20.0 mm and O7.2 mm (the
+Edmund entrance pupil is also O7.20 mm). (6) The Olympus 40x tables were checked against Google's
+Japanese text only: no page image exists (no Google PDF, Espacenet refuses, J-PlatPat needs
+JavaScript); Rob could fetch the PDF from J-PlatPat for an image-level check.
+**Why:** Nikon Example 1 is the only example whose sample-to-last-vertex length (79.35 mm) fits the
+80.0 mm object-to-rear-end of the Thorlabs drawing (Example 3 81.65 mm and Example 2 91.6 mm
+protrude), and Rob says the real front is a thick glass nose, which Example 3's window plate
+contradicts. Olympus Examples 1 and 2 have the same F, NA and WD, so the first was taken. The
+Olympus 40x off-axis collection depends on the unknown lens diameters and stop position (6.7 to
+9.3 % at 0.33 mm across plausible and implausible variants; the default gives 6.92 %), so it is
+not a design-limited number. The patent's Nikon Example 2 condition (2) grouping inconsistency is
+recorded, not corrected.

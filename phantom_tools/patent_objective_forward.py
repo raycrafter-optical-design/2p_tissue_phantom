@@ -327,7 +327,7 @@ def ray_radii_at_surfaces(optic: Optic, rays: RealRays) -> np.ndarray:
 
 
 def stop_radius_mm(objective: Objective, design: int | None = None) -> float:
-    """Radius of the Gauss stop that lets through the on-axis cone of NA 0.94 and no more.
+    """Radius of the Gauss stop that lets through the on-axis cone of the stated NA and no more.
 
     It is the radius at the stop of the on-axis marginal ray, the ray at n sin(theta) = NA, so
     the NA of that variant equals the patent's by construction (rounded up by under a micrometre).
@@ -612,7 +612,7 @@ def derive_semi_diameters(
                 "needed_mm": math.nan,
                 "wanted_mm": math.nan,
                 "semi_diameter_mm": stop_radius_mm(objective, design),
-                "set_by": "Gauss stop variant: radius of the on-axis NA 0.94 marginal ray",
+                "set_by": "Gauss stop variant: radius of the on-axis marginal ray of the stated NA",
             }
         )
     return derived
@@ -698,7 +698,7 @@ def collected_share_by_field(
     Light from the object point is traced in a cone of ``launch_numerical_aperture`` (wider than
     any NA the objective accepts) and the share that passes every aperture, times the cone's share
     of the sphere, is the collected share. For a cone of half-angle theta that share is
-    (1 - cos(theta)) / 2, so an on-axis emitter with NA 0.94 in water has 0.1455.
+    (1 - cos(theta)) / 2, so an on-axis emitter with NA 0.8 in water has 0.1000.
 
     Parameters
     ----------
