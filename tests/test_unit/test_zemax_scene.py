@@ -245,39 +245,98 @@ def test_an_hg_parameter_left_at_its_default_stops_the_scene():
 
 
 class FakeFaces:
-    """A volume's coat/scatter data with faces numbered from 1."""
+    """A volume's coat/scatter data with three faces numbered from 0 (as Z0 found for a Rectangular Volume).
 
-    def __init__(self, count=6):
-        self.NumberOfFaces = count
-        self.faces = {
-            i: SimpleNamespace(FaceName=f"Face {i}", FaceIs="ObjectDefault")
-            for i in range(1, count + 1)
-        }
+    ``GetFaceData`` returns a fresh object each time. Its ``FaceIs`` is committed to the store only
+    if the face is custom (``UseCustomSettings`` first), as the first Z0 run suggested: a setting
+    on a non-custom face reads back from the same object but not from a fresh one.
+    """
+
+    def __init__(self, commits_without_custom=False, never_commits=False):
+        self.NumberOfFaces = 3
+        self.store = {i: {"FaceIs": "ObjectDefault", "IsCustom": False} for i in range(3)}
+        self.commits_without_custom = commits_without_custom
+        self.never_commits = never_commits
 
     def GetFaceData(self, i):
-        if i not in self.faces:
+        if i not in self.store:
             raise IndexError(i)
-        return self.faces[i]
+        return FakeFace(self, i)
+
+
+class FakeFace:
+    def __init__(self, owner, number):
+        object.__setattr__(self, "owner", owner)
+        object.__setattr__(self, "FaceNumber", number)
+        object.__setattr__(self, "FaceName", f"Face {number}")
+        object.__setattr__(self, "IsProfile", False)
+        object.__setattr__(self, "IsReadOnly", False)
+        object.__setattr__(self, "IsValid", True)
+        object.__setattr__(self, "local", owner.store[number]["FaceIs"])
+
+    IsCustom = property(lambda self: self.owner.store[self.FaceNumber]["IsCustom"])
+    FaceIs = property(lambda self: self.local)
+
+    @FaceIs.setter
+    def FaceIs(self, value):
+        object.__setattr__(self, "local", str(value))
+        store = self.owner.store[self.FaceNumber]
+        if not self.owner.never_commits and (
+            store["IsCustom"] or self.owner.commits_without_custom
+        ):
+            store["FaceIs"] = str(value)
+
+    def UseCustomSettings(self):
+        self.owner.store[self.FaceNumber]["IsCustom"] = True
+        return True
+
+
+class Absorbing:
+    def __str__(self):
+        return "Absorbing"
+
+
+FACE_ZOS = SimpleNamespace(
+    ZOSAPI=SimpleNamespace(
+        Editors=SimpleNamespace(
+            NCE=SimpleNamespace(FaceIsType=SimpleNamespace(Absorbing=Absorbing()))
+        )
+    )
+)
+
+
+def tissue_row(coat):
+    return SimpleNamespace(ObjectNumber=1, CoatScatterData=coat)
 
 
 def test_every_tissue_face_but_the_top_is_made_absorbing():
-    class Absorbing:
-        def __str__(self):
-            return "Absorbing"
-
-    zos = SimpleNamespace(
-        ZOSAPI=SimpleNamespace(
-            Editors=SimpleNamespace(
-                NCE=SimpleNamespace(FaceIsType=SimpleNamespace(Absorbing=Absorbing()))
-            )
-        )
-    )
     coat = FakeFaces()
-    report = scene.set_tissue_faces(zos, SimpleNamespace(CoatScatterData=coat), open_face=3)
-    assert [r["face_is"] for r in report] == [
-        "Absorbing" if r["face"] != 3 else "ObjectDefault" for r in report
+    report = scene.set_tissue_faces(FACE_ZOS, tissue_row(coat), open_face=2)
+    assert [r["face"] for r in report] == [0, 1, 2]
+    assert [coat.store[i]["FaceIs"] for i in range(3)] == [
+        "Absorbing",
+        "Absorbing",
+        "ObjectDefault",
     ]
-    assert [r["face"] for r in report] == [1, 2, 3, 4, 5, 6]
+    assert report[0]["before"]["IsCustom"] is False and report[0]["after"]["FaceIs"] == "Absorbing"
+
+
+def test_a_setting_that_reads_back_from_the_same_object_but_is_not_kept_is_caught():
+    # the first Z0 run: the face read back Absorbing from the object it was set on, and the trace
+    # ignored it, so every face looked the same
+    coat = FakeFaces(never_commits=True)
+    with pytest.raises(RuntimeError, match="asked Absorbing, read back"):
+        scene.set_tissue_faces(FACE_ZOS, tissue_row(coat), open_face=2)
+
+
+def test_only_one_face_can_be_made_absorbing_to_find_the_top():
+    coat = FakeFaces()
+    scene.set_tissue_faces(FACE_ZOS, tissue_row(coat), open_face=None, only_face=1)
+    assert [coat.store[i]["FaceIs"] for i in range(3)] == [
+        "ObjectDefault",
+        "Absorbing",
+        "ObjectDefault",
+    ]
 
 
 class GeometryFake:
@@ -319,7 +378,7 @@ def geometry(monkeypatch):
     monkeypatch.setattr(scene, "set_source", lambda *a, **k: {})
     monkeypatch.setattr(scene, "read_index", lambda oss, number: 1.52016)
 
-    def faces(zos, row, open_face):
+    def faces(zos, row, open_face, oss=None, only_face=None):
         fake.faces_called_with.append(open_face)
         return []
 

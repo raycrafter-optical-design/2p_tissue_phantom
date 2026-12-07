@@ -93,6 +93,7 @@ INTERFACE_DEPTH_UM = 50
 PROGRESS_EVERY = 25_000
 # Limits for the checks that fail a run (fractions of the emitted power)
 LOST_RAY_POWER_LIMIT = 1e-4  # ray errors plus rays cut at the segment limit
+LEFT_SCENE_POWER_LIMIT = 1e-3  # power that leaves into air although the cube's faces absorb
 UNACCOUNTED_POWER_LIMIT = 1e-3  # emitted power not found at any ray's end
 FLUX_AGREEMENT = 1e-3  # the detector's own flux against the ZRD's
 
@@ -369,6 +370,12 @@ def check_run(
     if meta["escape_fraction"] > 1 + 1e-6:
         run.fatal(f"the escape fraction is {meta['escape_fraction']:.4f}, above 1")
     fractions = meta["energy_budget"]["fractions_of_emitted"]
+    left = fractions.get("left_the_scene", 0.0)
+    if options.tissue_top_face is not None and left > LEFT_SCENE_POWER_LIMIT:
+        run.fatal(
+            f"{left:.3f} of the power left the scene into air although the cube's sides and "
+            "bottom are meant to absorb it: the Absorbing setting did not take effect"
+        )
     if summary.rays_with_errors:
         error_power = fractions.get("ray_error", 0.0)
         message = f"{summary.rays_with_errors} rays had errors; their power is {error_power:.2e} of the emitted"

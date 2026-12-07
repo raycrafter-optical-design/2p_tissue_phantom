@@ -64,7 +64,9 @@ class PropertyResults:
         return True
 
     HitObject = property(lambda self: self.current["hit"])
-    SegmentParent = property(lambda self: self.current["parent"])
+    # a ZRD's SegmentParent is the 0-based index of the parent (Z0): the tests' segments name their
+    # parent by 1-based number, so it is converted here as OpticStudio would give it
+    SegmentParent = property(lambda self: max(self.current["parent"] - 1, 0))
     SegmentLevel = property(lambda self: self.current["level"])
     HitFace = property(lambda self: 1)
     InsideOf = property(lambda self: 0)
@@ -107,7 +109,7 @@ class TupleResults:
         return (
             True,
             s["level"],
-            s["parent"],
+            max(s["parent"] - 1, 0),
             s["hit"],
             1,
             0,
@@ -397,3 +399,38 @@ def test_truncation_is_per_path_not_per_split_tree():
     assert summary.rays_truncated == 1
     assert summary.fate_power_w["truncated_at_segment_limit"] == pytest.approx(0.25)  # segment 6
     assert summary.fate_power_w["detector"] == pytest.approx(0.25)  # segment 7 reached it
+
+
+def test_an_unsplit_path_has_one_leaf_and_the_budget_closes():
+    # Z0: SegmentParent along an unsplit path is 0, 0, 1, 2, 3 (the 0-based index of the parent),
+    # which read as 1-based numbers made the last two segments both leaves and doubled the budget
+    rays = {
+        1: [seg(1), seg(1, 1), seg(1, 2), seg(1, 3), seg(DETECTOR, 4, 0.6)],
+        2: [seg(1), seg(1, 1), seg(0, 2, 0.4)],
+    }
+    summary = zrd_reading.read_zrd(
+        results_of(rays), zrd_reading.ReadSetup(DETECTOR), reader="properties"
+    )
+    assert dict(summary.fate_power_w) == {
+        "detector": pytest.approx(0.6),
+        "left_the_scene": pytest.approx(0.4),
+    }
+    assert summary.budget(1.0)["unaccounted"] == pytest.approx(0.0)
+    assert summary.ray_path_depths == [5, 3]
+    assert summary.columns["segment_parent"] == [4]  # a 1-based number, as segment_number is
+
+
+def test_the_zrd_parent_index_is_converted_in_both_readers_and_in_the_dump():
+    raw = [0, 0, 1, 2]  # as OpticStudio gives them for a four-segment path
+    assert [zrd_reading.parent_number(n, p) for n, p in enumerate(raw, start=1)] == [0, 1, 2, 3]
+    rays = {1: [seg(1), seg(1, 1), seg(1, 2), seg(DETECTOR, 3)]}
+    for kind in (PropertyResults, TupleResults):
+        stream = (
+            zrd_reading._properties_segments
+            if kind is PropertyResults
+            else zrd_reading._tuple_segments
+        )
+        ((_, _, segments),) = list(stream(results_of(rays, kind)()))
+        assert [s["parent"] for s in segments] == [0, 1, 2, 3]
+    dumped = zrd_reading.read_all_segments(results_of(rays)())
+    assert [s["parent"] for s in dumped] == [0, 1, 2, 3]

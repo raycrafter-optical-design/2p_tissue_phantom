@@ -540,36 +540,100 @@ def face_indices(coat: Any) -> list[int]:
         return list(range(1, count + 1))
 
 
-def set_tissue_faces(zos: Any, row: Any, open_face: int | None) -> list[dict[str, Any]]:
+def set_tissue_faces_listing(oss: Any) -> list[dict[str, Any]]:
+    """The tissue's faces (number and name) as they are now, from a fresh read."""
+    coat = oss.NCE.GetObjectAt(TISSUE).CoatScatterData
+    return [
+        {"face": face, "name": str(coat.GetFaceData(face).FaceName)} for face in face_indices(coat)
+    ]
+
+
+def face_state(data: Any) -> dict[str, Any]:
+    """What a face's coat/scatter data says about itself (each property may be missing)."""
+    state: dict[str, Any] = {}
+    for name in (
+        "FaceNumber",
+        "FaceName",
+        "FaceIs",
+        "IsCustom",
+        "IsProfile",
+        "IsReadOnly",
+        "IsValid",
+    ):
+        try:
+            state[name] = plain(getattr(data, name))
+        except Exception as error:  # noqa: BLE001
+            state[name] = f"unreadable: {type(error).__name__}"
+    return state
+
+
+def set_tissue_faces(
+    zos: Any,
+    row: Any,
+    open_face: int | None,
+    oss: Any = None,
+    only_face: int | None = None,
+) -> list[dict[str, Any]]:
     """Make every face of the tissue absorbing except ``open_face`` (the top, to the coverslip).
 
     RayCrafter's sample loses a photon that leaves by the sides or the bottom ("a matched,
     absorbing exit, as in the paper"); in air those faces would reflect it back in (Fresnel and
-    total internal reflection beyond 48.5 deg). With ``open_face`` None every face is absorbing
-    (used to find the top face). Each setting is read back.
+    total internal reflection beyond 48.5 deg). With ``open_face`` None every face is absorbing.
+    With ``only_face`` given, that face alone is made absorbing (``find_top_face`` uses this).
 
-    ASSUMPTION: ``GetFaceData(face).FaceIs = FaceIsType.Absorbing`` (the stubs have both); if a
-    face refuses it, ``UseCustomSettings()`` is tried first.
+    A Rectangular Volume has **three** faces here (Z0: ``NumberOfFaces`` is 3, numbered from 0): by
+    the Cylinder Volume's pattern, 0 is the four sides, 1 the front (the end at the object's z) and
+    2 the rear; ``find_top_face`` finds which one touches the coverslip, not this docstring.
+
+    Each face is switched to custom settings first (``UseCustomSettings``, when ``IsCustom`` is
+    false), set, and then **read again from a fresh** ``GetFaceData`` **and from the object
+    fetched anew** (the first Z0 run's read-back of the same data object passed while the setting had
+    no effect on the trace). A face that does not read back as Absorbing raises, with what was asked
+    and what each read gave.
 
     Returns
     -------
     list of dict
-        Each face's number, name and ``FaceIs`` as read back.
+        Each face's state before, after (fresh read) and asked.
     """
-    coat = row.CoatScatterData
     absorbing = nce_enum(zos, "FaceIsType").Absorbing
+    number = row.ObjectNumber
     report = []
-    for face in face_indices(coat):
-        data = coat.GetFaceData(face)
-        if face != open_face:
-            try:
-                data.FaceIs = absorbing
-            except Exception:  # noqa: BLE001
-                data.UseCustomSettings()
-                data.FaceIs = absorbing
-            if str(data.FaceIs) != "Absorbing":
-                raise RuntimeError(f"tissue face {face} reads back {data.FaceIs}, not Absorbing")
-        report.append({"face": face, "name": str(data.FaceName), "face_is": str(data.FaceIs)})
+    for face in face_indices(row.CoatScatterData):
+        data = row.CoatScatterData.GetFaceData(face)
+        before = face_state(data)
+        wanted = face == only_face if only_face is not None else face != open_face
+        notes: list[str] = []
+        if wanted:
+            if before.get("IsCustom") is False or before.get("IsProfile") is True:
+                try:
+                    data.UseCustomSettings()
+                except Exception as error:  # noqa: BLE001
+                    notes.append(f"UseCustomSettings raised {type(error).__name__}: {error}")
+            data = row.CoatScatterData.GetFaceData(face)
+            data.FaceIs = absorbing
+        fresh = row.CoatScatterData.GetFaceData(face)
+        again = None
+        if oss is not None:
+            again = oss.NCE.GetObjectAt(number).CoatScatterData.GetFaceData(face)
+        reads = {
+            "fresh": str(fresh.FaceIs),
+            "object_refetched": str(again.FaceIs) if again else None,
+        }
+        report.append(
+            {
+                "face": face,
+                "asked": "Absorbing" if wanted else "left as it is",
+                "before": before,
+                "after": face_state(fresh),
+                "reads": reads,
+                "notes": notes,
+            }
+        )
+        if wanted and any(v not in (None, "Absorbing") for v in reads.values()):
+            raise RuntimeError(
+                f"tissue face {face}: asked Absorbing, read back {reads} (before: {before}; {notes})"
+            )
     return report
 
 
@@ -588,8 +652,11 @@ def build_scene(
     hg_index_base: int | None = None,
     top_face: int | None = None,
     absorb_tissue_faces: bool = True,
+    only_absorb_face: int | None = None,
 ) -> dict[str, Any]:
     """Make the whole scene in a new non-sequential system and return a description of it.
+
+    ``only_absorb_face`` makes that face alone absorbing (to find the top face).
 
     ``top_face`` is the number of the tissue's face that touches the coverslip; every other face of
     the tissue is made absorbing (the sides and bottom are matched exits, as in RayCrafter). With
@@ -643,7 +710,9 @@ def build_scene(
             hg_parameter_values,
             hg_index_base,
         ),
-        "faces": set_tissue_faces(zos, tissue, top_face) if absorb_tissue_faces else "not set",
+        "faces": set_tissue_faces(zos, tissue, top_face, oss, only_absorb_face)
+        if absorb_tissue_faces
+        else "not set",
         "top_face": top_face,
     }
     cover, cover_parameters = volume(COVERSLIP, thickness, 0.0, "coverslip")

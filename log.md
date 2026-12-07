@@ -107,3 +107,18 @@ refines it with `GetIndex`, which works (1.3350001 read back).
 2 000 000 (only the intersections are capped, at 4000), that the ZRD reader worked in the Snell probe
 (positions, hit object and face), and that a Rectangular Volume's faces are numbered from 1 with the
 front (z = 0 side) as 1 and the rear as 2.
+
+## 2026-12-07: Z0 third run: ZRD parents are 0-based; the cap is not a concern
+**Decision:** A ZRD's `SegmentParent` is the 0-based index of the parent segment, so segment 2 has
+parent 0 and segment 3 parent 1; the reader now turns it into a 1-based number (0 for the first
+segment). Read as 1-based, every ray had two leaves, the energy budget counted each ray twice
+(`unaccounted` -1.0), the fresnel detector power showed as 3e-5 and the interface verdict failed.
+Faces of a Rectangular Volume for coat/scatter are three (0, 1, 2), not six; the top-face search
+absorbs one face at a time, and the face setting is read back from a fresh object (the first search
+read back the object it had set, found identical flux for every face and so no top). A run fails if
+over 0.1 % of the power leaves into air although the faces should absorb.
+**Truncation:** the 9 % random-walk estimate was far too high. Measured at 1000 um, l_s 48.95 um,
+2000 rays: no_fresnel 0 of 2000 rays reached the 4000 cap (longest path 3884 segments), fresnel 6 of
+2000 (power 4.6e-4), the fresnel count made with the wrong parent index, which halved path lengths, so
+it is to be repeated. The cap is not a concern for no_fresnel; fresnel to be re-checked.
+**Why:** these were in Z0's third run, `20261207_145720`.

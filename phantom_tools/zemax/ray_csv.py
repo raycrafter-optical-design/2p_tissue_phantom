@@ -57,7 +57,12 @@ RAY_COLUMNS: tuple[tuple[str, str, str, str], ...] = (
     ("intensity_w", "float", "%.9g", "the segment's power, W"),
     ("path_length_mm", "float", "%.9g", "path length from the source, as Zemax records it"),
     ("segment_level", "int", "%d", "Zemax's segment level (how deeply split); -1 if not read"),
-    ("segment_parent", "int", "%d", "the parent segment's number; -1 if not read"),
+    (
+        "segment_parent",
+        "int",
+        "%d",
+        "the parent segment's number (as segment_number, from 1); 0 for the first segment",
+    ),
     ("ray_segments", "int", "%d", "segments in the whole ray record (a measure of scattering)"),
     (
         "bulk_scatters",

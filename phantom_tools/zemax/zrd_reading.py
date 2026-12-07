@@ -57,6 +57,18 @@ STATUS_NAMES = {
 READERS = ("properties", "tuple")
 
 
+def parent_number(number: int, raw_parent: int) -> int:
+    """A segment's parent as a 1-based segment number (0 for the first segment, which has none).
+
+    ``SegmentParent`` in a ZRD is the **0-based index** of the parent segment, not its 1-based
+    position in the ray: Z0 showed segment 1 with parent 0, segment 2 with parent 0, segment 3 with
+    parent 1, and so on along an unsplit path, with ``SegmentLevel`` = the index). Read as a
+    1-based number every segment's "parent" was the one before its real parent, so each ray had two
+    leaves and the energy budget counted every ray twice.
+    """
+    return int(raw_parent) + 1 if number > 1 else 0
+
+
 COVERSLIP_BOTTOM_Z_TOLERANCE_MM = 1e-6
 
 
@@ -330,13 +342,13 @@ def _properties_segments(results: Any) -> Iterator[tuple[int, int, Iterator]]:
 def _properties_segment_iterator(results: Any, count: int) -> Iterator:
     """Each segment's light record (hit object, parent, power, error flag, bulk flag), read now;
     its ``read`` function gives the full row while the segment is still the current one."""
-    for _ in range(count):
+    for number in range(1, count + 1):
         if not results.ReadNextRaySegment():
             return
         yield {
             "hit_object": int(results.HitObject),
             "hit_face": int(results.HitFace),
-            "parent": int(results.SegmentParent),
+            "parent": parent_number(number, results.SegmentParent),
             "intensity": float(results.Intensity),
             "error": _flag(results, "RayError"),
             "bulk": _flag(results, "SegBulkScattered"),
@@ -358,7 +370,7 @@ def _properties_row(results: Any, segment_number: int) -> dict[str, Any]:
         "intensity_w": float(results.Intensity),
         "path_length_mm": float(results.PathLength),
         "segment_level": int(results.SegmentLevel),
-        "segment_parent": int(results.SegmentParent),
+        "segment_parent": parent_number(segment_number, results.SegmentParent),
         "status_flags": status_mask(names),
     }
 
@@ -387,7 +399,7 @@ def _tuple_segments(results: Any) -> Iterator[tuple[int, int, Iterator]]:
 
 
 def _tuple_segment_iterator(results: Any, count: int) -> Iterator:
-    for _ in range(count):
+    for number in range(1, count + 1):
         data = results.ReadNextSegmentFull()
         if not data[0]:
             return
@@ -407,13 +419,13 @@ def _tuple_segment_iterator(results: Any, count: int) -> Iterator:
             "intensity_w": float(intensity),
             "path_length_mm": float(path_length),
             "segment_level": int(level),
-            "segment_parent": int(parent),
+            "segment_parent": parent_number(number, parent),
             "status_flags": status_mask(names),
         }
         yield {
             "hit_object": int(hit_object),
             "hit_face": int(hit_face),
-            "parent": int(parent),
+            "parent": parent_number(number, parent),
             "intensity": float(intensity),
             "error": "ray_error" in names,
             "bulk": "bulk_scattered" in names,
@@ -448,7 +460,7 @@ def read_all_segments(results: Any, max_rays: int | None = None) -> list[dict[st
                     "ray": ray_number,
                     "number": number,
                     "level": int(results.SegmentLevel),
-                    "parent": int(results.SegmentParent),
+                    "parent": parent_number(number, results.SegmentParent),
                     "hit_object": int(results.HitObject),
                     "hit_face": int(results.HitFace),
                     "inside_of": int(results.InsideOf),

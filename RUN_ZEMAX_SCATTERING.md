@@ -60,8 +60,11 @@ the mode is assumed to mean).
 - `trace_cap` is 4000: OpticStudio caps the intersections per ray at 4000 and a bulk scatter counts as
   one. `truncated_fraction_deepest_shortest` is the share of rays cut by it for the deepest source
   (1000 um) at the shortest l_s (48.95 um), per mode; `truncation_estimate` is a rough random-walk
-  figure (about 9 %) to compare with. A fraction above a few percent means Z1's deep points lose their
-  longest paths; see "The scene".
+  figure (about 9 %; the measured fraction was far lower, so the estimate is too high) to compare with.
+  A fraction above a few percent would mean Z1's deep points lose their longest paths; see "The scene".
+- `tissue_top_face` is one number (probably 2, the rear face of the cube), and `tissue_faces_error` is
+  None. The energy budget in `scene_trial` closes: `unaccounted` is within 0.001 of zero for both modes,
+  and `ended_at_object_*` is not a second copy of `detector` and `left_the_scene`.
 
 Everything is also in
 
@@ -149,8 +152,11 @@ before and after are recorded in each run's `meta.json`.
 
 The cube's **sides and bottom are absorbing**: RayCrafter loses a photon that leaves by them, and in
 air they would reflect it back in (Fresnel, and total internal reflection beyond 48.5 degrees). Which
-of the six faces touches the coverslip is not known beforehand, so Z1 traces with one face open at a
-time and takes the one that lets light reach the detector (`--tissue-top-face N` skips this).
+of its faces touches the coverslip is not known beforehand. OpticStudio gives a Rectangular Volume
+three faces for these settings (Z0), probably 0 the four sides, 1 the front and 2 the rear. Z1 makes
+each face absorbing in turn, with scattering off, and takes the face whose absorption removes the
+detector's flux (`--tissue-top-face N` skips this). If making a face absorbing changes nothing, the
+test says so and stops. A run also fails if more than 0.1 % of the power leaves into air.
 
 Zemax-side differences, for Rob to decide on (not copied): in `fresnel` mode OpticStudio also traces the
 reflection at the coverslip/water face and repeated reflections inside the coverslip (about 0.4 % each),
