@@ -124,18 +124,23 @@ def label_elements(state: OpticalState) -> None:
 
 
 def objective_state(path: Path = CATALOGUE_ZMX) -> OpticalState:
-    """The bench RayCrafter makes of the .zmx: object in water, the objective, the OBA marker."""
+    """The bench RayCrafter makes of the .zmx: object in water, the objective, the OBA marker,
+    with the last element (the aperture at the rear vertex) marked as the back aperture, which an
+    imported file does not do."""
     state = import_zmx(path).state
     label_elements(state)
+    for element in state.elements:
+        element.is_back_aperture = False
+    state.elements[-1].is_back_aperture = True
     return state
 
 
 def make_user_part(path: Path = CATALOGUE_ZMX) -> user_parts.UserPart:
     """The user part: the .zmx's lenses and the rear (back) aperture, first front vertex at 0.
 
-    A user part holds elements only. The object (water, 2.05 mm in front of the first vertex)
-    and the back aperture mark are not in it: RayCrafter does not store ``is_back_aperture`` in a
-    part (the last element, ``Aperture`` at the rear vertex, is the one to mark).
+    A user part holds elements only, so the object (water, 2.05 mm in front of the first vertex)
+    is not in it. The last element, the aperture at the rear vertex, is marked as the back
+    aperture, which RayCrafter stores in a part (format 12, raycrafter#308).
     """
     return user_parts.part_from_elements(USER_PART_NAME, objective_state(path).elements)
 

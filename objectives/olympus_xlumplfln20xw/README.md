@@ -265,13 +265,11 @@ first vertex at z = 0. There is no internal stop; the Gauss-stop variant is the 
 To use it for collection: insert it, put the source plane 2.05 mm in front of the first vertex
 with the source medium set to water (custom, n_d 1.333, ν_d 55.79; with RayCrafter's own water
 the on-axis collection is 14.80 % instead of 14.83 %), make the fields object points,
-and **mark the last element ("Olympus back aperture") as the back aperture**. A RayCrafter user
-part does not store `is_back_aperture`, so the mark is lost on insertion; unmarked,
-`collection.py` takes the first lens as the objective (`objective_last_surface` 3 instead of 27).
-This is RayCrafter issue raycrafter-optical-design/RayCrafter#308 (being fixed); an
-`xfail(strict=True)` test in `tests/test_unit/test_olympus_user_part.py` asserts the wanted
-behaviour and will start failing when it is fixed. `phantom_tools/olympus_forward_checks.py` shows
-the recipe in `design_with_part`.
+and `collection.py` finds the objective with no manual marking: the part stores the last element
+("Olympus back aperture") as the back aperture (RayCrafter part format 12; before that fix,
+raycrafter-optical-design/raycrafter#308, the mark was lost on insertion and the first lens was
+taken as the objective). `phantom_tools/olympus_forward_checks.py` shows the recipe in
+`design_with_part`.
 
 ### Checks in RayCrafter
 
@@ -287,7 +285,7 @@ in `forward_checks_results.json`), on the user part inserted into a design:
 | On-axis RMS wavefront at 520 nm, NA 0.94 pupil, at best focus | 0.0185 waves (limit 1/14 = 0.071) |
 | Same, whole accepted pupil (NA 0.947) | 0.0195 waves at best focus |
 | Same, at the printed WD 2.05 mm | 0.177 waves (best focus 0.8 µm nearer) |
-| Back aperture marked: `objective_element_index` / `objective_last_surface` | 9 / 27, all 10 elements in `objective_only` |
+| Inserted part, no manual marking: `objective_element_index` / `objective_last_surface` | 9 / 27, all 10 elements in `objective_only` |
 | Edge thickness | positive for every glass piece and air gap (smallest 0.05 mm, the 23-24 air gap) |
 
 ## Licence

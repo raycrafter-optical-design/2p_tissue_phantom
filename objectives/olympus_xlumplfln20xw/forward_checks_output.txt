@@ -32,12 +32,10 @@ On-axis wavefront at 520 nm (catalogue glass; limit 1/14 = 0.0714 waves)
 
 Back aperture helpers of collection.py
   elements in the part                   10
-  part stores is_back_aperture           False
-  marked: objective element index        9
-  marked: objective last surface         27
+  part stores is_back_aperture           True
+  inserted part: objective element index 9
+  inserted part: objective last surface  27
   marked: elements in objective_only     10
-  unmarked: objective element index      0
-  unmarked: objective last surface       3
   elements on the bench                  10
 
 Collected share of all the light an isotropic emitter radiates (%):

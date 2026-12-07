@@ -34,7 +34,7 @@ def part():
 
 @pytest.fixture(scope="module")
 def design():
-    """The part inserted into a design, object in water, back aperture marked."""
+    """The part inserted into a design, object in water."""
     return checks.design_with_part()
 
 
@@ -137,31 +137,17 @@ def test_on_axis_wavefront_is_diffraction_limited_at_best_focus(design):
     assert abs(shift_mm) < 0.002  # best focus is within 2 um of the patent's rounded WD
 
 
-def test_collection_helpers_see_the_back_aperture_once_marked(design):
-    last = len(design.elements) - 1
-
-    assert collection.objective_element_index(design) == last
-    assert collection.objective_last_surface(design) == 27  # 26 lens surfaces, back aperture
-    assert len(collection.objective_only(design).elements) == len(design.elements)
-
-
-def test_the_unmarked_design_has_no_back_aperture_to_find():
-    """Without the mark the objective is taken to be the first lens: why the checks mark it."""
-    unmarked = checks.design_with_part(mark_back_aperture=False)
-
-    assert collection.objective_element_index(unmarked) == 0
-
-
-@pytest.mark.xfail(
-    strict=True,
-    reason="raycrafter#308: a user part does not store which element is the back aperture",
-)
 def test_a_user_part_keeps_the_back_aperture_mark(part):
-    """Wanted behaviour: inserting the part gives a design whose back aperture is already marked,
-    so ``collection.objective_element_index`` finds the last element. Fails until #308 is fixed
-    (then strict xfail turns it into an error: delete the marker and the mark in
-    ``checks.design_with_part``)."""
-    assert part.elements[-1].is_back_aperture
+    """RayCrafter stores ``is_back_aperture`` in a part (raycrafter#308, fixed), so the part
+    comes back from the file with the rear aperture marked and inserting it needs no manual
+    marking: the collection helpers find the objective."""
+    assert [element.is_back_aperture for element in part.elements] == [False] * 9 + [True]
+
+
+def test_collection_helpers_find_the_objective_in_an_inserted_part_without_marking(design):
+    assert collection.objective_element_index(design) == len(design.elements) - 1
+    assert collection.objective_last_surface(design) == 27
+    assert len(collection.objective_only(design).elements) == len(design.elements)
 
 
 def test_part_file_is_plain_json_with_the_part_name():

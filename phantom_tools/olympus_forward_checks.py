@@ -50,7 +50,6 @@ DIFFRACTION_LIMIT_RMS_WAVES = patent.DIFFRACTION_LIMIT_RMS_WAVES
 def design_with_part(
     wavelength_nm: float = PAPER_WAVELENGTH_NM,
     object_height_mm: float = 0.0,
-    mark_back_aperture: bool = True,
     raycrafter_water: bool = False,
 ) -> OpticalState:
     """A RayCrafter design holding the user part, the object in water at the patent's WD.
@@ -58,9 +57,8 @@ def design_with_part(
     The part is inserted from this repository's ``user_part`` folder. The source plane is put
     ``working_distance_mm`` in front of the first vertex, in water (n_d 1.333, v_d 55.79), the
     field is one object point of NA 0.94, and the last element (the aperture at the rear vertex)
-    is marked as the back aperture, which a user part does not remember (raycrafter#308), unless
-    ``mark_back_aperture`` is False. With ``raycrafter_water`` the medium is RayCrafter's own
-    water instead of the patent's model liquid.
+    is marked as the back aperture in the part itself (RayCrafter stores that since #308).
+    With ``raycrafter_water`` the medium is RayCrafter's own water instead of the patent's model liquid.
     """
     stated = patent.load_stated_values()["embodiments"][str(forward.FORWARD_EMBODIMENT)]
     model = OpticalModel(empty=True)
@@ -82,8 +80,6 @@ def design_with_part(
         numerical_aperture=stated["numerical_aperture"],
         wavelength_nm=wavelength_nm,
     )
-    if mark_back_aperture:
-        model.set_back_aperture(len(model.state.elements) - 1)
     return model.state
 
 
@@ -370,15 +366,12 @@ def run_checks() -> dict:
     }
 
     part = user_part.make_user_part()
-    unmarked = design_with_part(PAPER_WAVELENGTH_NM, mark_back_aperture=False)
     results["back_aperture"] = {
         "elements in the part": len(part.elements),
         "part stores is_back_aperture": any(e.is_back_aperture for e in part.elements),
-        "marked: objective element index": collection.objective_element_index(state_520),
-        "marked: objective last surface": collection.objective_last_surface(state_520),
+        "inserted part: objective element index": collection.objective_element_index(state_520),
+        "inserted part: objective last surface": collection.objective_last_surface(state_520),
         "marked: elements in objective_only": len(collection.objective_only(state_520).elements),
-        "unmarked: objective element index": collection.objective_element_index(unmarked),
-        "unmarked: objective last surface": collection.objective_last_surface(unmarked),
         "elements on the bench": len(state_520.elements),
     }
 
