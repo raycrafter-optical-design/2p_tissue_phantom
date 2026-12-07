@@ -347,3 +347,26 @@ def test_the_zrd_source_closes_the_reader_before_it_opens_another():
     assert len(open_readers) == 1
     source.close()
     assert not open_readers
+
+
+def test_a_leaf_of_a_ray_that_reached_the_cap_is_truncated_even_if_flagged_as_an_error():
+    rays = {
+        1: [seg(1), seg(1, 1, 0.7, {"ray_error"}), seg(1, 2, 0.7, {"ray_error"})],  # at the cap
+        2: [seg(1), seg(1, 1, 0.2, {"ray_error"})],  # an error well below the cap
+        3: [seg(1), seg(DETECTOR, 1, 0.5), seg(0, 1, 0.1)],  # leaves normally, also at the cap
+    }
+    setup = zrd_reading.ReadSetup(DETECTOR, None, max_segments=3)
+    summary = zrd_reading.read_zrd(results_of(rays), setup, reader="properties")
+    assert summary.rays_truncated == 2
+    assert summary.fate_power_w["truncated_at_segment_limit"] == pytest.approx(0.7)
+    assert summary.fate_power_w["ray_error"] == pytest.approx(0.2)
+    assert summary.fate_power_w["detector"] == pytest.approx(0.5)
+    assert summary.fate_power_w["left_the_scene"] == pytest.approx(0.1)
+    assert summary.as_dict()["truncated_fraction_of_rays"] == pytest.approx(2 / 3)
+
+
+def test_segments_per_ray_percentiles():
+    summary = zrd_reading.ZrdSummary(reader="properties")
+    assert summary.segment_percentiles() is None
+    summary.ray_segment_counts = list(range(1, 101))
+    assert summary.segment_percentiles() == {"p50": 51, "p90": 91, "p99": 100, "max": 100}

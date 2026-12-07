@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import math
 import sys
 import tempfile
 import time
@@ -61,6 +62,7 @@ from phantom_tools.zemax.scatter_trace import (  # noqa: E402
     find_top_face,
     trace_scene,
 )
+from phantom_tools.zemax.snell_index import calibrate_model_glass, measure  # noqa: E402
 from phantom_tools.zemax.zemax_session import (  # noqa: E402
     LOG,
     Run,
@@ -281,6 +283,10 @@ def probe_volume_physics(run: Run) -> dict[str, Any]:
             except Exception as error:  # noqa: BLE001
                 names.append(f"error: {error}")
         description[f"parameter_names_from_{base}"] = names
+    description["parameter_names_by_base"] = {
+        base: description[f"parameter_names_from_{base}"] for base in (0, 1)
+    }
+    description["mean_path_is_set_by"] = "the DLL settings' MeanPath property (not a parameter)"
     found["dll_defined"]["chosen"] = description
     # the real set-up Z1 uses, with read-back
     found["z1_set_hg_scatter"] = scene.set_hg_scatter(
@@ -334,32 +340,65 @@ def probe_sources(run: Run) -> dict[str, Any]:
 
 
 def probe_materials(run: Run) -> dict[str, Any]:
-    """Model glass and glass-name routes to an NSC volume of index 1.335, and reading the index."""
+    """Model glass and glass-name routes to an NSC volume of index 1.335, and reading the index.
+
+    ``NCE.GetIndex`` needs the system's number of wavelengths and an array of that length; the
+    probe reports each way of calling it and what it raised.
+    """
     fresh_nsc(run)
     scene.clear_to_rows(run.oss, 1)
     row = scene.make_row(run.zos, run.oss, 1, "RectangularVolume")
     nce = run.oss.NCE
-    found: dict[str, Any] = {}
+    found: dict[str, Any] = {"wavelengths_in_system": scene.wavelength_count(run.oss)}
 
-    def raw_index() -> Any:
-        reply = nce.GetIndex(1, 1)
-        return {"type": type(reply).__name__, "value": plain(reply)}
+    def get_index() -> Any:
+        errors: list[str] = []
+        value = scene.read_index(run.oss, 1, errors)
+        return {"index": value, "errors": errors}
 
-    found["get_index_before"] = _try(raw_index)
+    found["get_index_before"] = _try(get_index)
     found["get_glass_before"] = _try(lambda: plain(nce.GetGlass(1)))
     found["model_glass_solve"] = _try(
         lambda: scene.set_model_glass(run.zos, run, row, layout.TISSUE_INDEX)
     )
-    found["get_index_after_model"] = _try(raw_index)
+    found["get_index_after_model"] = _try(get_index)
     found["get_glass_after_model"] = _try(lambda: plain(nce.GetGlass(1)))
     found["material_text_after_model"] = _try(lambda: str(row.Material))
     for text in ("N-BK7", "1.335", "MODEL"):
 
         def by_name(text: str = text) -> Any:
             row.Material = text
-            return {"material": str(row.Material), "index": raw_index()}
+            return {"material": str(row.Material), "index": get_index()}
 
         found[f"material_text_{text}"] = _try(by_name)
+    return found
+
+
+def probe_index_by_snell(run: Run, work: Path) -> dict[str, Any]:
+    """Indices by Snell's law (a tilted ray through a slab), against ``NCE.GetIndex``.
+
+    Pass: N-BK7 is 1.52016 within 5e-5, and each model glass reaches its target within 5e-5. The
+    Snell index is relative to the air the slab sits in; if OpticStudio's air is not exactly 1 at
+    520 nm the N-BK7 value will be off by that much (about 3e-4 for standard air).
+    """
+    found: dict[str, Any] = {}
+    cover = measure(
+        run.zos, run, work, lambda row: setattr(row, "Material", layout.COVERSLIP_GLASS), "N-BK7"
+    )
+    found["N-BK7"] = {
+        "snell_index": cover["index"],
+        "expected": layout.COVERSLIP_INDEX,
+        "difference": cover["index"] - layout.COVERSLIP_INDEX,
+        "get_index": cover["index_by_get_index"],
+        "get_index_errors": cover["get_index_errors"],
+        "points": cover["points"],
+    }
+    found["model_glass"] = {
+        f"target_{target}": _try(
+            lambda target=target: calibrate_model_glass(run.zos, run, work, target)
+        )
+        for target in (layout.TISSUE_INDEX, layout.DEFAULT_WATER_INDEX)
+    }
     return found
 
 
@@ -386,6 +425,22 @@ def probe_system_settings(run: Run) -> dict[str, Any]:
         "SimpleRaySplitting",
     ):
         found["defaults"][name] = _try(lambda name=name: plain(getattr(data, name)))
+    found["caps"] = {}
+    for name in ("MaximumIntersectionsPerRay", "MaximumSegmentsPerRay"):
+        found["caps"][name] = {}
+        for asked in (4000, 10_000, 100_000, 1_000_000, 10_000_000):
+            found["caps"][name][str(asked)] = _try(
+                lambda name=name, asked=asked: (
+                    setattr(data, name, asked),
+                    plain(getattr(data, name)),
+                )[1]
+            )
+    found["caps"]["reading"] = (
+        "what each limit reads back after being set to the value in the key; the highest value "
+        "that reads back as asked is the cap. A bulk-scatter event counts as an intersection "
+        "(Zemax community, 'the 4,000 intersections per ray will limit the number of scattered "
+        "rays generated'); the segments limit counts every segment of a ray's split tree."
+    )
     found["z1_set_system"] = _try(
         lambda: scene.set_system(run.zos, run, 100_000, layout.WAVELENGTH_UM)
     )
@@ -394,14 +449,22 @@ def probe_system_settings(run: Run) -> dict[str, Any]:
 
 
 def small_trace(
-    run: Run, mode_name: str, work: Path, *, rays: int, scatter: bool = True, **trace_options: Any
+    run: Run,
+    mode_name: str,
+    work: Path,
+    *,
+    rays: int,
+    scatter: bool = True,
+    scattering_length_um: float = TRIAL_SCATTERING_LENGTH_UM,
+    depth_um: int = TRIAL_DEPTH_UM,
+    **trace_options: Any,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Z1's scene for the trial point, saved and traced; return ``(scene description, trace)``.
 
     The scene is saved in ``work`` and the ZRD is written beside it. The tissue's faces are made
     absorbing (except the top) once the tissue_faces probe has found the top face.
     """
-    point = layout.GridPoint(mode_name, TRIAL_SCATTERING_LENGTH_UM, TRIAL_DEPTH_UM)
+    point = layout.GridPoint(mode_name, scattering_length_um, depth_um)
     description = scene.build_scene(
         run.zos,
         run,
@@ -413,6 +476,7 @@ def small_trace(
         top_face=FOUND.get("top_face"),
         absorb_tissue_faces="top_face" in FOUND,
     )
+    SETUP.max_segments = description["system"]["trace_cap"]
     scene.save_scene(run.oss, work / "trial.zmx")
     name = trace_options.pop("name", f"trial_{mode_name}")
     trace = trace_scene(
@@ -607,6 +671,10 @@ def hit_meaning(summary: Any, description: dict[str, Any]) -> dict[str, Any]:
         "detector_material": description["detector"]["material"],
         "budget_fractions": summary.budget(layout.SOURCE_POWER_W),
         "rays_truncated": summary.rays_truncated,
+        "truncated_fraction_of_rays": summary.rays_truncated / max(summary.rays_read, 1),
+        "truncated_power_fraction": summary.fate_power_w.get("truncated_at_segment_limit", 0.0)
+        / layout.SOURCE_POWER_W,
+        "segments_per_ray_percentiles": summary.segment_percentiles(),
         "rays_with_errors": summary.rays_with_errors,
     }
     if rows:
@@ -640,6 +708,66 @@ def filter_test(run: Run, work: Path, hits: dict[str, Any]) -> dict[str, Any]:
         "zrd_bytes": trace["zrd_bytes"],
         "detected_power_w": summary.detected_power_w,
         "reading": "rays_saved equal to rays_hitting_detector means the filter works as assumed",
+    }
+
+
+def probe_truncation(run: Run, work: Path) -> dict[str, Any]:
+    """How many rays reach OpticStudio's cap on intersections per ray, in the hardest Z1 case.
+
+    The deepest source (1000 um) at the shortest l_s (48.95 um) in both modes, 2000 rays. A bulk
+    scatter counts as an intersection, so a ray that scatters more often than the cap is cut off.
+    ``estimate`` is a random-walk estimate (not a measurement) to compare with.
+    """
+    found: dict[str, Any] = {"estimate": truncation_estimate(1000.0, 48.95, layout.ANISOTROPY_G)}
+    for mode_name in layout.MODES:
+        description, trace = small_trace(
+            run,
+            mode_name,
+            work,
+            rays=TRIAL_RAYS,
+            scattering_length_um=layout.SCATTERING_LENGTHS_UM[0],
+            depth_um=layout.DEPTHS_UM[-1],
+            name=f"truncation_{mode_name}",
+        )
+        source = ZrdSource(run.oss, trace["zrd_path"])
+        try:
+            summary = read_zrd(source.open, SETUP, reader="auto")
+        finally:
+            source.close()
+        found[mode_name] = {
+            "cap": description["system"]["trace_cap"],
+            "rays_truncated": summary.rays_truncated,
+            "rays_read": summary.rays_read,
+            "fraction_of_rays": summary.rays_truncated / max(summary.rays_read, 1),
+            "power_fraction_of_emitted": summary.fate_power_w.get("truncated_at_segment_limit", 0.0)
+            / layout.SOURCE_POWER_W,
+            "segments_per_ray_percentiles": summary.segment_percentiles(),
+            "seconds": trace["seconds"],
+            "escape_fraction": summary.detected_power_w / layout.SOURCE_POWER_W,
+            "budget": summary.budget(layout.SOURCE_POWER_W),
+        }
+    return found
+
+
+def truncation_estimate(depth_um: float, scattering_length_um: float, g: float) -> dict[str, Any]:
+    """Random-walk estimate of the share of photons that scatter more than the cap before leaving.
+
+    After n scatterings the mean square displacement along one axis is
+    ``n * l_s**2 * (1 + g) / (1 - g) / 3`` and the chance that a walk started ``depth_um`` below an
+    absorbing surface has not yet reached it is about ``sqrt(2 / pi) * depth / sigma_n``. With the
+    tissue's bottom 9 mm further down, most of those would still have left by the top. Rough
+    (within a factor of two): it is a diffusion approximation.
+    """
+    cap = 4000
+    sigma = scattering_length_um * math.sqrt(cap * (1 + g) / (1 - g) / 3)
+    survive = min(1.0, math.sqrt(2 / math.pi) * depth_um / sigma)
+    return {
+        "cap": cap,
+        "fraction_exceeding_cap_about": survive,
+        "depth_um": depth_um,
+        "scattering_length_um": scattering_length_um,
+        "reading": "photons still wandering after the cap; RayCrafter's mean is about 213 "
+        "events per escaping photon at 1200 um, l_s 48.95 um, with a long tail",
     }
 
 
@@ -703,6 +831,11 @@ STEPS: dict[str, tuple[str, Callable[..., dict[str, Any]], bool]] = {
     "sources": ("source sampling (Sobol?) and bulk-scatter modes", probe_sources, False),
     "materials": ("model glass and reading an NSC index", probe_materials, False),
     "system_settings": ("NSC segment and ray-power limits", probe_system_settings, False),
+    "index_by_snell": (
+        "indices at 520 nm by Snell's law, against NCE.GetIndex",
+        probe_index_by_snell,
+        True,
+    ),
     "tissue_faces": (
         "the tissue cube's faces and which is the top (the rest are made absorbing)",
         probe_tissue_faces,
@@ -712,6 +845,11 @@ STEPS: dict[str, tuple[str, Callable[..., dict[str, Any]], bool]] = {
     "zrd_reader": (
         "Tools.OpenRayDatabaseReader: readers, filter, meaning of a hit",
         probe_zrd_reader,
+        True,
+    ),
+    "truncation": (
+        "rays cut off by the 4000-intersection cap, deepest source at the shortest l_s",
+        probe_truncation,
         True,
     ),
     "scene_trial": (
@@ -767,8 +905,11 @@ def summary_of(findings: dict[str, Any]) -> dict[str, Any]:
         "licence_edition": value("application", "value", "licence_edition"),
         "nsc_available": bool(value("nsc_objects", "ok")),
         "henyey_greenstein_dlls": value("volume_physics", "value", "henyey_greenstein_dlls"),
-        "hg_parameter_names_from_1": value(
-            "volume_physics", "value", "dll_defined", "chosen", "parameter_names_from_1"
+        "hg_parameter_names_by_base": value(
+            "volume_physics", "value", "dll_defined", "chosen", "parameter_names_by_base"
+        ),
+        "hg_parameter_base_used": value(
+            "volume_physics", "value", "z1_set_hg_scatter", "parameter_index_base"
         ),
         "hg_set_and_read_back": bool(value("volume_physics", "value", "z1_set_hg_scatter")),
         "sobol_accepted_on_volume_source": value(
@@ -780,6 +921,18 @@ def summary_of(findings: dict[str, Any]) -> dict[str, Any]:
         "zrd_reader_auto_used": value("zrd_reader", "value", "auto_reader_used"),
         "model_glass_index_read_back": value(
             "materials", "value", "model_glass_solve", "index_at_system_wavelength"
+        ),
+        "get_index_works": value("materials", "value", "get_index_after_model", "index")
+        is not None,
+        "n_bk7_by_snell": value("index_by_snell", "value", "N-BK7", "snell_index"),
+        "model_glass_by_snell": value("index_by_snell", "value", "model_glass"),
+        "trace_cap": value("system_settings", "value", "z1_set_system", "trace_cap"),
+        "truncated_fraction_deepest_shortest": {
+            mode: value("truncation", "value", mode, "fraction_of_rays")
+            for mode in ("fresnel", "no_fresnel")
+        },
+        "truncation_estimate": value(
+            "truncation", "value", "estimate", "fraction_exceeding_cap_about"
         ),
         "tissue_top_face": value("tissue_faces", "value", "search", "top_face"),
         "scene_trial_built": bool(value("scene_trial", "ok")),

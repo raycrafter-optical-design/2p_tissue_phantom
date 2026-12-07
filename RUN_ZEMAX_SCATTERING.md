@@ -48,7 +48,17 @@ the mode is assumed to mean).
 - `detector_hits_downward` is 0 for both modes (the absorbing detector sees no light coming back
   down), and `rays_with_multiple_detector_hits` is 0 for `no_fresnel`.
 - `tissue_top_face` is one face number (see "The scene").
-- `model_glass_index_read_back` is 1.335 (the tissue model glass, set by the script; water is a separate 1.33588).
+- `model_glass_index_read_back` is 1.335 (the tissue model glass, set by the script; water is a separate
+  1.33588), and `get_index_works` is `True`. If it is `False`, the indices come from Snell's law
+  instead: `n_bk7_by_snell` is 1.52016 (within 0.00005) and `model_glass_by_snell` gives each glass
+  its target within 0.00005.
+- `hg_parameter_names_by_base` shows `Transmission, g` under base 0 (the one used: `hg_parameter_base_used`
+  is 0). The mean free path is set by the DLL's `MeanPath` property, not a parameter.
+- `trace_cap` is 4000: OpticStudio caps the intersections per ray at 4000 and a bulk scatter counts as
+  one. `truncated_fraction_deepest_shortest` is the share of rays cut by it for the deepest source
+  (1000 um) at the shortest l_s (48.95 um), per mode; `truncation_estimate` is a rough random-walk
+  figure (about 9 %) to compare with. A fraction above a few percent means Z1's deep points lose their
+  longest paths; see "The scene".
 
 Everything is also in
 
@@ -125,7 +135,11 @@ RayCrafter's WATER; `--water-index` changes it), an **absorbing** Detector Recta
 Rectangle (0.1 x 0.1 x 0.001 mm) of 5 x 10^5 rays, Sobol sampling, whose **top face is at depth d**
 (as RayCrafter's emitter `depth_um`; its centre is therefore 0.5 um deeper). The NSC limits that
 would cut scattered rays short are raised (maximum segments and intersections 100 000, minimum
-relative ray intensity 1e-6, absolute 0), and `SimpleRaySplitting` is switched off; the values
+relative ray intensity 1e-6, absolute 0), and `SimpleRaySplitting` is switched off. OpticStudio caps the
+intersections per ray at 4000 whatever is asked (Z0 found this, and that a bulk-scatter event counts as
+an intersection): a ray that scatters more often is cut off. Z1 counts these rays and records them in
+`meta.json` under `truncation` (a warning, not a failure); the escape fraction is then low by about
+that share of the power. The values
 before and after are recorded in each run's `meta.json`.
 
 The cube's **sides and bottom are absorbing**: RayCrafter loses a photon that leaves by them, and in

@@ -34,3 +34,18 @@ settled by the interface probe, not assumed (see `mapping_verdict`).
 the detector was transparent, and several warnings could let a wrong scene look like a result.
 **Not done:** a numpy parser of the uncompressed ZRD (reading goes through the ZOS-API, which is slow
 for a full grid; `--quick` prints the projected time).
+
+## 2026-12-07: Z0 results: OpticStudio caps intersections per ray at 4000
+**Decision:** Z1 asks for large limits but accepts what OpticStudio gives (Z0: 4000 intersections per
+ray, 500 segments and 100 intersections by default, minimum relative ray intensity 1e-3 by default),
+records the cap, and counts rays that reach it (`meta.json` `truncation`; a warning, not a failure).
+`NCE.GetIndex` is called with the system's number of wavelengths (a new system has three) and a .NET
+array; the system is reduced to one wavelength; if it still fails, indices come from Snell's law
+(`snell_index.py`). The HG DLL has two parameters, `Transmission` and `g`, counted from 0; the mean free
+path is the volume's `MeanPath`.
+**Why:** A bulk scatter counts as an intersection (Zemax community, Jeff Wilde), so a photon that scatters
+more than 4000 times is cut off. A random-walk estimate puts that near 9 % of photons for the 1000 um
+source at l_s 48.95 um (RayCrafter averages about 213 events per escaping photon at 1200 um, with a
+long tail), 3 % at 400 um. Fallbacks if Z0's measured fraction matters: apply the same 4000-event cap in
+RayCrafter's Monte Carlo (like for like), or relaunch the truncated rays from their last segment with a
+Source File.
