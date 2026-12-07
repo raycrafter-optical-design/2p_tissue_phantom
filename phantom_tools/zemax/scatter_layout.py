@@ -50,6 +50,11 @@ COVERSLIP_GLASS = "N-BK7"
 WATER_THICKNESS_MM = 2.0
 # RayCrafter's WATER (Optiland H2O, Daimon and Masumura 2007, 20 C) at 520 nm; 1.333403 at 587.56 nm
 DEFAULT_WATER_INDEX = 1.33588
+# N-BK7's internal transmittance, Schott's data sheet for N-BK7 (517642.251): 0.994 at 500 nm and
+# 0.996 at 546 nm over 25 mm, so about 0.995 at 520 nm: an absorption of ln(1/0.995)/25 mm = 2.0e-4
+# per mm. Z0's fifth run saw OpticStudio take about that in `fresnel` mode and none in `no_fresnel`.
+COVERSLIP_ABSORPTION_PER_MM = 2.0e-4
+ABSORPTION_MARGIN = 2.0  # the verdict allows this many times the expected absorption
 COVERSLIP_INDEX = 1.52016  # N-BK7 at 520 nm, as RayCrafter has it (checked against OpticStudio's)
 COVERSLIP_INDEX_TOLERANCE = 1e-4
 DETECTOR_STANDOFF_MM = 0.02  # above the coverslip, inside the water

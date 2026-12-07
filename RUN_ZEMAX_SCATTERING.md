@@ -1,10 +1,11 @@
 # Running Zemax for the scattering validation (Z0 and Z1)
 
 Two scripts in `phantom_tools\zemax\`, both uv single-file scripts on ZOSPy (OpticStudio 2024 R1.03,
-ZOSPy 2.2.0), modelled on evaluation's `make_zemax_reference.py`. **Nothing here has been run yet:**
-the scripts were written from the ZOS-API documentation and ZOSPy's stubs without OpticStudio at
-hand, so Z0 exists to find out what is wrong before Z1 spends time. Nothing needs setting or saving
-by hand in OpticStudio.
+ZOSPy 2.2.0), modelled on evaluation's `make_zemax_reference.py`. **Z0 has passed** (Rob's fifth run,
+`zemax_runs\z0_capability_check\Zemax_reference_output\20261207_160727\`): `failed_probes` is empty, the
+tissue's top face is 2, the sides and bottom absorb, the energy budgets close in both modes, no ray
+reaches the 4000-intersection cap, and the interface energy is what each mode means (see "What a
+clean Z0 shows"). **Z1 has not been run yet.** Nothing needs setting or saving by hand in OpticStudio.
 
 Close any OpticStudio window first (the script uses a licence seat), wait for Dropbox to finish, then
 in PowerShell:
@@ -40,14 +41,21 @@ the tissue cube's top face, and for each mode whether OpticStudio's energy at th
 the mode is assumed to mean).
 **Send back that printout and wait for Dropbox**. What a clean Z0 shows, in the summary:
 
-- `mode_mapping_confirmed` is `True` for both modes (`mapping_problems` is empty). A segment's hit
+- `mode_mapping_confirmed` is `True` for both modes (`mapping_problems` is empty). Z0's fifth run
+  had `fresnel` False until the verdict allowed for N-BK7's absorption (below). A segment's hit
   object and flags describe where it ends, so an event is a segment and the children that start
   there. For `fresnel` the children of every interface hit sum to the parent's power (1.000000) and
   some hits have two children (the reflected one about 0.0042 at tissue/N-BK7 and N-BK7/water near
   normal incidence). OpticStudio drops a child below its Minimum Relative Ray Intensity (1e-6 of the
   ray's power), so an event may lose up to that much; the verdict allows a deficit of twice that and
-  `events_below_cutoff` counts them. A bigger deficit fails, with the worst events listed in
-  `interfaces_without_scattering` (`worst_events`). For `no_fresnel` every hit has one
+  `events_below_cutoff` counts them. The coverslip's N-BK7 also absorbs in `fresnel` mode: about
+  2.0e-4 per mm (Schott's data sheet: internal transmittance 0.994 at 500 nm and 0.996 at 546 nm over
+  25 mm), so a child that crosses the 0.1 mm coverslip at up to 61 degrees (0.21 mm of glass) loses
+  about 4e-5 of its power. The verdict allows twice the data sheet's absorption over each child's path
+  in the glass, in addition to the cutoff; `events_short_in_glass` counts the events and
+  `implied_absorption_per_mm_median` / `_max` give what they imply (the median should be near 2e-4).
+  In `no_fresnel` mode nothing is absorbed (every child has its parent's power). A bigger deficit fails,
+  with the worst events listed in `interfaces_without_scattering` (`worst_events`). For `no_fresnel` every hit has one
   child with the **full** power (1.000000); 0.996 would mean OpticStudio keeps the weight T and
   discards the reflection, which is not RayCrafter's `fresnel=False`.
 - `detector_hits_downward` is 0 for both modes (the absorbing detector sees no light coming back
@@ -67,7 +75,8 @@ the mode is assumed to mean).
   figure (about 9 %; the measured fraction was far lower, so the estimate is too high) to compare with.
   A fraction above a few percent would mean Z1's deep points lose their longest paths; see "The scene".
 - `tissue_top_face` is 2 (the Back Face) and `tissue_faces_error` is None; `scene_trial_left_the_scene`
-  is below 0.001 for both modes (the sides and bottom absorb), and `hit_faces_by_object` shows
+  is about 0.001 or less for both modes (the sides and bottom absorb; the run 20261207_160727 had
+  0.0005 and 0.0010, a few rays that leave sideways past the detector's edge), and `hit_faces_by_object` shows
   face numbers other than 0 (the basic ZRD format does not record them; Z0 and the interface
   probe read the full format). The energy budget in `scene_trial` closes: `unaccounted` is within 0.001 of zero for both modes,
   and `ended_at_object_*` is not a second copy of `detector` and `left_the_scene`.
@@ -83,13 +92,20 @@ end; tracebacks are in `run.log`). To repeat one probe: `--only zrd_reader` (nam
 
 ## 2. Z1: the sample-only Monte Carlo (issue #32)
 
-Start with the short run (about 5 minutes if Z0 was clean; 4 grid points of 50 000 rays and two
-interface probes):
+Start with the short run (about 30 minutes, 25 to 45: 4 grid points of 50 000 rays and two
+interface probes; most of it is Python reading the ZRD at about 40 000 segments a second):
 
 ```
 & "$R\run_zemax.ps1" z1 --quick --list    # 1. what it will do (no Zemax)
 & "$R\run_zemax.ps1" z1 --quick           # 2. the short first run
 ```
+
+(From the repository root the same run is `uv run --script phantom_tools\zemax\z1_sample_monte_carlo.py --quick`.)
+It writes, under `zemax_runs\z1_sample_only\Zemax_reference_output\quick\`, for each mode and point
+`<mode>\ls_<l_s>um\depth_<d>um\` with `rays.csv.gz`, `meta.json`, `scene.zmx`, `run.json` and `run.log`,
+for each mode `interface_probe\<mode>.json`, and in `zemax_runs\z1_sample_only\sessions\` the session's
+log and summary. The ZRD itself goes to a temporary folder (2 to 3 GB at most for the fresnel point at 400 um)
+and is deleted after reading.
 
 At the end it lists every run that failed and every warning (both are also in each run's `run.json`;
 tracebacks in `run.log`). One failed run does not stop the others. Wait for Dropbox, then hand over
@@ -111,6 +127,13 @@ is switched off with it. The full grid is 3 scattering lengths x 7 depths x 2 mo
 already done is skipped, so an interrupted session is simply started again with the same command.
 `--overwrite` runs points again: the old output is moved to `zemax_runs\z1_sample_only\superseded\`
 first, nothing is deleted. Each session's log and summary go to `...\sessions\`.
+Time for the full grid, from Z0's fifth run (2000 rays at l_s 97.9 um, depth 400 um): the trace takes
+about 2.5 s per 2000 rays and the ZRD read about 40 000 segments a second; `fresnel` gives about 550
+segments a ray, `no_fresnel` about 85 (more at shorter l_s and greater depth). At 5 x 10^5 rays one
+`fresnel` run is then an hour or several, one `no_fresnel` run 15 to 40 minutes, so the whole grid is
+**days** (very roughly 2 to 4), and a `fresnel` ZRD is 10 to 25 GB. The short run's printed projection
+replaces this guess. If it is too long, run the grid in pieces (`--mode`, `--ls`, `--depths`) or with
+fewer rays (`--rays`); the reading, not Zemax's trace, is the cost.
 Keep the ZRD scratch folder **outside Dropbox** (the unfiltered ZRD of one deep run can be gigabytes).
 With `--zrd-dir` the scene is saved there too and OpticStudio writes the ZRD beside it; without it a
 temporary folder is used and deleted after reading. A ZRD is never written into the run's folder.
