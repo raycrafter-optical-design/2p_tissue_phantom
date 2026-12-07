@@ -10,15 +10,20 @@ Close any OpticStudio window first (the script uses a licence seat), wait for Dr
 in PowerShell:
 
 ```
-cd "<project folder>\2p_tissue_phantom"
+cd "C:\Users\Rob Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom"
 ```
+
+Run every command below **from that folder** (the repository root), and keep `--script`. It makes uv
+run each file as a stand-alone script with only ZOSPy and numpy, in an environment uv keeps outside
+Dropbox. Without it, uv tries to build the whole repository, including RayCrafter from GitHub (which
+needs git), and creates a `.venv` inside Dropbox. If a `.venv` folder appears here, delete it.
 
 ## 1. Z0: the capability check (issue #31), about 5 to 10 minutes
 
 ```
-uv run phantom_tools\zemax\z0_capability_check.py --check      # 1. connects, prints licence edition, stops
-uv run phantom_tools\zemax\z0_capability_check.py --list       # 2. the probes (no Zemax needed)
-uv run phantom_tools\zemax\z0_capability_check.py              # 3. all probes
+uv run --script phantom_tools\zemax\z0_capability_check.py --check      # 1. connects, prints licence edition, stops
+uv run --script phantom_tools\zemax\z0_capability_check.py --list       # 2. the probes (no Zemax needed)
+uv run --script phantom_tools\zemax\z0_capability_check.py              # 3. all probes
 ```
 
 Go on only if the step before worked. `uv` installs what is needed the first time, in an environment
@@ -53,8 +58,8 @@ Start with the short run (about 5 minutes if Z0 was clean; 4 grid points of 50 0
 interface probes):
 
 ```
-uv run phantom_tools\zemax\z1_sample_monte_carlo.py --quick --list    # 1. what it will do (no Zemax)
-uv run phantom_tools\zemax\z1_sample_monte_carlo.py --quick           # 2. the short first run
+uv run --script phantom_tools\zemax\z1_sample_monte_carlo.py --quick --list    # 1. what it will do (no Zemax)
+uv run --script phantom_tools\zemax\z1_sample_monte_carlo.py --quick           # 2. the short first run
 ```
 
 At the end it lists every run that failed and every warning (both are also in each run's `run.json`;
@@ -66,8 +71,8 @@ measured (rough: the deepest points may take longer). **Send that line back too*
 whether to run the full grid, which the agent then confirms looks right:
 
 ```
-uv run phantom_tools\zemax\z1_sample_monte_carlo.py --list
-uv run phantom_tools\zemax\z1_sample_monte_carlo.py --zrd-dir D:\zrd_scratch
+uv run --script phantom_tools\zemax\z1_sample_monte_carlo.py --list
+uv run --script phantom_tools\zemax\z1_sample_monte_carlo.py --zrd-dir D:\zrd_scratch
 ```
 
 `--zrd-filter hits` (save only rays that reach the detector) is available but is not the default: with

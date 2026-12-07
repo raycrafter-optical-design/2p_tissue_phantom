@@ -7,9 +7,9 @@
 Run by a person on the Windows PC that has OpticStudio (see ``RUN_ZEMAX_SCATTERING.md`` at the
 repository root)::
 
-    uv run phantom_tools\\zemax\\z0_capability_check.py --check      # connect, print licence, stop
-    uv run phantom_tools\\zemax\\z0_capability_check.py --list       # the probes (no Zemax)
-    uv run phantom_tools\\zemax\\z0_capability_check.py              # all probes
+    uv run --script phantom_tools\\zemax\\z0_capability_check.py --check      # connect, print licence, stop
+    uv run --script phantom_tools\\zemax\\z0_capability_check.py --list       # the probes (no Zemax)
+    uv run --script phantom_tools\\zemax\\z0_capability_check.py              # all probes
 
 It probes, each in its own try/except so that one failure never stops the rest, and writes
 everything it finds to ``zemax_runs/z0_capability_check/Zemax_reference_output/<date-time>/``

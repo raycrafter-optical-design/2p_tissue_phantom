@@ -7,10 +7,10 @@
 Run by a person on the Windows PC that has OpticStudio (see ``RUN_ZEMAX_SCATTERING.md`` at the
 repository root)::
 
-    uv run phantom_tools\\zemax\\z1_sample_monte_carlo.py --check          # connect, stop
-    uv run phantom_tools\\zemax\\z1_sample_monte_carlo.py --quick --list   # the plan, no Zemax
-    uv run phantom_tools\\zemax\\z1_sample_monte_carlo.py --quick          # a short first run
-    uv run phantom_tools\\zemax\\z1_sample_monte_carlo.py                  # the whole grid
+    uv run --script phantom_tools\\zemax\\z1_sample_monte_carlo.py --check          # connect, stop
+    uv run --script phantom_tools\\zemax\\z1_sample_monte_carlo.py --quick --list   # the plan, no Zemax
+    uv run --script phantom_tools\\zemax\\z1_sample_monte_carlo.py --quick          # a short first run
+    uv run --script phantom_tools\\zemax\\z1_sample_monte_carlo.py                  # the whole grid
 
 The scene is Zinter & Levene's (``scatter_layout.py`` draws it): an isotropic 520 nm source
 volume (0.1 x 0.1 x 0.001 mm) at depth d inside a 10 mm cube of index 1.335 with Henyey-Greenstein
