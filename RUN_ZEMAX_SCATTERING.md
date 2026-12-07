@@ -192,10 +192,9 @@ alone, or the bottom alone, gave the same detector flux (0.4945 W): the 0.0215 W
 0.4945 W is light that reflects off both and returns up, so either removes it. A run also fails if
 more than 0.1 % of the power leaves into air.
 
-Zemax-side differences, for Rob to decide on (not copied): in `fresnel` mode OpticStudio also traces the
-reflection at the coverslip/water face and repeated reflections inside the coverslip (about 0.4 % each),
-which RayCrafter's single Fresnel at the tissue top does not model; and each Zemax ray carries a definite
-random polarisation where RayCrafter uses the s/p mean (equal in expectation).
+Zemax-side differences, for Rob to decide on (not copied): each Zemax ray carries a definite random
+polarisation where RayCrafter uses the s/p mean (equal in expectation). RayCrafter's Stage A now traces the
+coverslip/water face and the repeated reflections inside the coverslip too (raycrafter#317, #32).
 
 ## If something fails
 

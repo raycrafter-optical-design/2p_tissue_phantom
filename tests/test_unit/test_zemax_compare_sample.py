@@ -422,14 +422,14 @@ def test_writing_into_reference_output_is_refused(tmp_path):
 
 
 def test_the_command_line_returns_the_verdict_as_the_exit_status(tmp_path, capsys):
-    passing = tmp_path / "a" / "Zemax_reference_output" / "rays4096"
+    passing = tmp_path / "a" / "Zemax_reference_output" / "a_subset"
     write_run(passing, "no_fresnel", depth_um=0)
     assert cs.main([str(passing), "--replicates", str(REPLICATES), "--no-plots"]) == 0
     out = capsys.readouterr().out
     assert "VERDICT: PASS" in out
-    assert (tmp_path / "a" / "comparison" / "rays4096" / "comparison.json").exists()
+    assert (tmp_path / "a" / "comparison" / "a_subset" / "comparison.json").exists()
 
-    failing = tmp_path / "b" / "Zemax_reference_output" / "rays4096"
+    failing = tmp_path / "b" / "Zemax_reference_output" / "a_subset"
     write_run(failing, "no_fresnel", depth_um=0, keep_fraction=0.7)
     assert cs.main([str(failing), "--replicates", str(REPLICATES), "--no-plots"]) == 1
 
@@ -445,7 +445,8 @@ def test_the_command_line_returns_the_verdict_as_the_exit_status(tmp_path, capsy
 def test_a_missing_set_is_expected_to_hold_the_whole_grid():
     assert len(cs.expected_folders("quick")) == 4
     assert len(cs.expected_folders("full")) == 42
-    assert cs.expected_folders("rays1000") is None
+    assert len(cs.expected_folders("rays100000")) == 42  # the full grid with fewer rays
+    assert cs.expected_folders("rays_old") is None
 
 
 # --- the OFA plane follows the focus ---------------------------------------------------------
@@ -554,7 +555,7 @@ def test_a_crash_is_an_error_for_that_point_not_a_fail_and_the_set_goes_on(
 
 
 def test_main_exits_2_not_1_when_something_unexpected_goes_wrong(tmp_path, capsys):
-    set_folder = tmp_path / "a" / "Zemax_reference_output" / "rays4096"
+    set_folder = tmp_path / "a" / "Zemax_reference_output" / "a_subset"
     write_run(set_folder, "no_fresnel", depth_um=0)
     inside = tmp_path / "b" / "Zemax_reference_output" / "report"
     assert cs.main([str(set_folder), "--output", str(inside), "--no-plots"]) == 2

@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 import time
@@ -397,8 +398,10 @@ def raycrafter_replicate(
 
     The emitter and the box are those recorded in the run (``scene_from_meta``): the source
     volume (0.1 x 0.1 x 0.001 mm, isotropic) with its top face at the run's depth, and the 10 mm
-    cube. The glass above the tissue sets the Fresnel reflection, the water the total internal
-    reflection (none here: the tissue is no denser than the water).
+    cube. Stage A reflects at both faces of the coverslip (the tissue/glass and the glass/water
+    face, and the round trips inside the glass: raycrafter#317), the water being the medium the
+    light leaves into. There is no total internal reflection here: the tissue is no denser than
+    the water.
     """
     width_mm, height_mm, thickness_mm = scene["source_mm"]
     phantom = TissuePhantom(
@@ -421,8 +424,10 @@ def raycrafter_replicate(
         phantom,
         emitter,
         photons,
-        medium_above_index=geometry.glass_index,
-        lowest_index_above=geometry.water_index,
+        layers_above=[
+            (geometry.glass_index, geometry.glass_thickness_mm),
+            (geometry.water_index, math.inf),
+        ],
         seed=seed,
     )
     x, y, L, M, N = carry_to_detector(escaped.x_mm, escaped.y_mm, escaped.L, escaped.M, geometry)
@@ -580,10 +585,13 @@ def compare_run(
 
 
 def expected_folders(set_name: str) -> list[str] | None:
-    """The grid-point folders a set should hold (``None`` for a set of unknown extent)."""
+    """The grid-point folders a set should hold (``None`` for a set of unknown extent).
+
+    ``quick`` is the quick grid; ``full`` and ``rays<N>`` (the full grid with fewer rays,
+    ``scatter_layout.set_name``) are the whole grid."""
     if set_name == "quick":
         points = layout.grid_points(layout.QUICK_SCATTERING_LENGTHS_UM, layout.QUICK_DEPTHS_UM)
-    elif set_name == "full":
+    elif set_name == "full" or re.fullmatch(r"rays\d+", set_name):
         points = layout.grid_points()
     else:
         return None
