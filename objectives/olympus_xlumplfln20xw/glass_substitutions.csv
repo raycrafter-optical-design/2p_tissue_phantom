@@ -1,0 +1,12 @@
+patent_n_d,patent_abbe_v_d,catalogue,glass,catalogue_n_d,catalogue_abbe_v_d,note
+1.45853,67.94,schott,LITHOSIL-Q,1.45844,67.83,fused silica; no exact catalogue match (delta n_d -0.00009)
+1.75500,52.32,ohara,S-YGH51,1.75500,52.32,exact
+1.49700,81.08,ohara,S-FPL51Y,1.49700,81.14,no exact match for v_d 81.08 (delta +0.06); used in embodiment 3
+1.49700,81.14,ohara,S-FPL51Y,1.49700,81.14,exact; used in embodiment 4
+1.52944,51.72,ohara,SSL2,1.52944,51.72,exact (legacy Ohara glass)
+1.43875,94.99,ohara,FPL53,1.43875,94.96,delta v_d -0.03 (legacy Ohara; S-FPL53 is 94.95)
+1.59551,39.21,ohara,PBM8,1.59551,39.21,exact (legacy lead glass; current equivalent S-TIM8 39.24)
+1.61340,43.84,ohara,BPM4,1.61340,43.84,exact (legacy Ohara glass)
+1.51633,64.14,ohara,S-BSL7,1.51633,64.14,exact (N-BK7 equivalent)
+1.61293,36.99,ohara,PBM3,1.61293,36.99,exact (legacy lead glass; current equivalent S-TIM3 37.01)
+1.62004,36.27,ohara,PBM2Y,1.62004,36.27,exact (legacy lead glass; current equivalent S-TIM2 36.26)

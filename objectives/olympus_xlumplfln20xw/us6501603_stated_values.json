@@ -1,0 +1,32 @@
+{
+  "source": "US 6,501,603 B2 (Kasahara, Olympus Optical Co., 'Microscope objective lens'), granted 2002-12-31, filed 2001-06-20, priority JP 2000-214076 (2000-07-14). Values copied from the printed patent (Google Patents PDF, columns 9-11), not computed.",
+  "units": "lengths in mm; n_d and abbe_v_d at the d line (587.56 nm)",
+  "tube_lens_focal_length_mm": 180.0,
+  "tube_lens_note": "The patent states the magnification 'when combined with an imaging lens having a focal length of 180 mm' (Olympus infinity-corrected standard). The objective images to infinity; no tube-lens prescription is given.",
+  "object_side_first": true,
+  "working_distance_note": "WD is the distance from the object surface to surface 1 (the first lens surface), in the immersion liquid. No cover glass in embodiments 2-4.",
+  "semi_diameters_given": false,
+  "stop_position_given": false,
+  "embodiments": {
+    "3": {
+      "table": "us6501603_table3_as_printed.csv",
+      "magnification": -20.0,
+      "numerical_aperture": 0.94,
+      "focal_length_mm": 9.006,
+      "working_distance_mm": 2.04,
+      "immersion_n_d": 1.333,
+      "immersion_abbe_v_d": 55.79,
+      "condition_1_total_length_over_focal_length": 8.914
+    },
+    "4": {
+      "table": "us6501603_table4_as_printed.csv",
+      "magnification": -20.0,
+      "numerical_aperture": 0.94,
+      "focal_length_mm": 9.005,
+      "working_distance_mm": 2.05,
+      "immersion_n_d": 1.333,
+      "immersion_abbe_v_d": 55.79,
+      "condition_1_total_length_over_focal_length": 8.911
+    }
+  }
+}
