@@ -1,0 +1,33 @@
+# Run a Zemax script of this repository from any folder (Windows PowerShell).
+#
+#   & "<path to>\2p_tissue_phantom\run_zemax.ps1" z0 --check
+#   & "<path to>\2p_tissue_phantom\run_zemax.ps1" z0
+#   & "<path to>\2p_tissue_phantom\run_zemax.ps1" z1 --quick --list
+#
+# It changes to the repository root and runs the script with `uv run --script`, so uv installs
+# only what the script needs (ZOSPy, numpy) in its own cache outside Dropbox. Running uv on a
+# path that does not exist makes uv build the whole project instead (RayCrafter from GitHub,
+# a .venv in Dropbox), which is what this wrapper prevents.
+param(
+    [Parameter(Mandatory = $true, Position = 0)]
+    [ValidateSet("z0", "z1")]
+    [string]$Step,
+    [Parameter(ValueFromRemainingArguments = $true)]
+    [string[]]$ScriptArgs
+)
+
+$ErrorActionPreference = "Stop"
+$scripts = @{
+    "z0" = "phantom_tools\zemax\z0_capability_check.py"
+    "z1" = "phantom_tools\zemax\z1_sample_monte_carlo.py"
+}
+
+Set-Location -Path $PSScriptRoot
+$script = Join-Path $PSScriptRoot $scripts[$Step]
+if (-not (Test-Path $script)) {
+    Write-Error "Cannot find $script. Has Dropbox finished syncing?"
+}
+
+# uv prints progress on stderr; PowerShell would show it as a red NativeCommandError.
+$ErrorActionPreference = "Continue"
+uv run --script $script @ScriptArgs 2>&1 | ForEach-Object { "$_" }
