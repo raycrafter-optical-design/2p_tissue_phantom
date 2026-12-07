@@ -1,0 +1,41 @@
+{
+  "_comment": "Inputs to the aperture derivation (phantom_tools/olympus_forward.py). The patent gives no apertures: every number here is an assumption of ours, with its reason in the README ('Apertures'). Edit a value, run `uv run python -m phantom_tools.olympus_forward --derive` to rewrite apertures_embodiment4.csv, then re-run `phantom_tools.olympus_user_part --write` and `phantom_tools.olympus_forward_checks`. The default variant is Rob's to confirm.",
+  "embodiment": 4,
+  "field_radius_mm": 0.66,
+  "field_radii_mm": [0.0, 0.33, 0.54, 0.66],
+  "derivation_numerical_aperture": 0.95,
+  "launch_numerical_aperture": 1.1,
+  "mechanical_margin_mm": 0.2,
+  "rounding_mm": 0.05,
+  "min_edge_thickness_mm": 0.1,
+  "min_edge_gap_mm": 0.05,
+  "zmx_field_heights_mm": [0.0, 0.33, 0.66],
+  "gauss_stop": {
+    "after_surface": 15,
+    "distance_mm": 3.25
+  },
+  "default_variant": "oba_17_1",
+  "variants": {
+    "oba_17_1": {
+      "label": "Default: back aperture O17.1 mm at the rear vertex is the stop (on-axis NA 0.948, the paper's 0.95)",
+      "gauss_stop": false,
+      "oba_diameter_mm": 17.1
+    },
+    "gauss_stop_na_094": {
+      "label": "Assumed stop in the Gauss air gap sized to NA 0.94 (the patent's), back aperture O17.1 mm",
+      "gauss_stop": true,
+      "oba_diameter_mm": 17.1
+    },
+    "gauss_stop_oba_18_63": {
+      "label": "Sensitivity: Gauss stop, back aperture O18.63 mm (the rear lens's own clear aperture, the first version of this model)",
+      "gauss_stop": true,
+      "oba_diameter_mm": 18.63
+    },
+    "oba_16_93": {
+      "label": "Sensitivity: back aperture O16.93 mm (2 F NA), no Gauss stop",
+      "gauss_stop": false,
+      "oba_diameter_mm": 16.93
+    }
+  },
+  "overrides_semi_diameter_mm": {}
+}
