@@ -183,3 +183,30 @@ records the face numbers seen (`hit_faces_seen`; the basic ZRD format gives 0 on
 **Time:** from the fifth run, the trace takes 2.5 s per 2000 rays and reading about 40 000 segments a second;
 `fresnel` has about 550 segments a ray at l_s 97.9 um, depth 400 um and `no_fresnel` about 85, so the quick
 run (4 points of 50 000 rays) should take about 30 minutes and the full grid days.
+
+## 2026-12-07: Z1 comparison tolerances and planes (PROPOSED, not yet agreed by Rob)
+**Decision (proposed):** `compare_sample.py` passes a grid point when each fraction of the emitted
+power (escape, inside the NA 0.95 cone, through the O4.4 mm OFA disc) satisfies
+`|RayCrafter - Zemax| <= max(4 x combined SE, 0.5 points of emitted)` and each distribution (radius
+at the tissue top, polar angle in the water) has a Kolmogorov-Smirnov distance
+`D <= max(D_4sigma, 0.02)`. Overall PASS needs every expected point present and passing; a failed
+point gives FAIL, an unreadable one ERROR, a missing one INCOMPLETE (worst wins; exit status 1, 2, 3).
+**Why:** the plan's Z1 criterion is `max(4 x combined SE, 0.5 points)` and `max |dCDF| <= 0.02`; this
+keeps both numbers. `D_4sigma = c sqrt(1/n1 + 1/n2)` with `c = sqrt(-ln(p/2)/2) = 2.28` for the
+two-sided tail `p` of 4 Gaussian sigma and Kish effective sample sizes (Zemax's split rays carry
+fractional weights): 0.02 for about 25 000 escaped photons a side, so the plan's 0.02 is the floor for
+the quick grid and the statistical limit takes over for fewer photons. The floors stop a real but
+small model difference (Zemax's extra 0.4 % Fresnel reflections) from failing a comparison made
+precise by many rays. Zemax's SE is the spread of the per-ray power; RayCrafter's is the larger of the
+binomial error of all replicates pooled and the replicate spread (8 replicates by default, so the
+spread alone is poorly known). Four sigma over about 15 comparisons a point keeps a false failure
+rare; this is checked on synthetic data in `test_zemax_compare_sample.py`.
+**Planes:** the Zemax detector is in the water 0.02 mm above the coverslip and a segment's direction
+is the one it travelled before the hit (Z0's ray dump: a bulk-scattered segment keeps the direction it
+arrived with, the next one has the new direction), so rows at the detector have the direction in
+the water. Angles are compared there; RayCrafter's tissue directions are refracted by Snell's law.
+Radius is compared at the tissue top: Zemax's detector rows are carried back through the water and
+the coverslip (this does not depend on the coverslip rows, whose intensity is that of the segment
+before the interface splits it). The OFA disc (O4.4 mm: the Olympus front surface's clear diameter,
+`apertures_embodiment4.csv`) is at the patent's working distance (2.05 mm, as `reproduction/`
+places the objective) above the coverslip, rays straight through the water.
