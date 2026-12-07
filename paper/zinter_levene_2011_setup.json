@@ -1,0 +1,432 @@
+{
+ "source": "Zinter & Levene (2011), Opt. Express 19(16):15348; plan sections 1.2-1.4, 1.7",
+ "provenance_key": {
+  "stated": "given by the paper",
+  "derived": "computed from stated values",
+  "assumed": "not in the paper; chosen for the reproduction"
+ },
+ "monte_carlo": {
+  "emitter": {
+   "value": "rectangular volume source, constant power",
+   "provenance": "stated"
+  },
+  "emitter_size_um": {
+   "value": [
+    100,
+    100,
+    1
+   ],
+   "provenance": "stated",
+   "units": "um",
+   "note": "approximates a 100 um field of view; real use needs about 1 mm or more, so keep configurable"
+  },
+  "emitter_depth_um": {
+   "value": {
+    "min": 0,
+    "max": 1200,
+    "step": 25
+   },
+   "provenance": "stated",
+   "units": "um"
+  },
+  "rays_per_run": {
+   "value": 500000,
+   "provenance": "stated"
+  },
+  "ray_emission": {
+   "value": "random, isotropic, Sobol sampling",
+   "provenance": "stated"
+  },
+  "wavelength_nm": {
+   "value": 520,
+   "provenance": "stated",
+   "units": "nm",
+   "note": "fluorescein emission peak"
+  },
+  "emission_scattering_length_um": {
+   "value": [
+    48.95,
+    73.43,
+    97.9
+   ],
+   "provenance": "stated",
+   "units": "um",
+   "note": "called 50, 75, 100"
+  },
+  "emission_anisotropy_g": {
+   "value": 0.9254,
+   "provenance": "stated"
+  },
+  "medium_index": {
+   "value": 1.335,
+   "provenance": "stated"
+  },
+  "phase_function": {
+   "value": "Henyey-Greenstein",
+   "provenance": "stated"
+  },
+  "absorption": {
+   "value": "none",
+   "provenance": "stated",
+   "note": "brain mu_a over 100x smaller than mu_s"
+  },
+  "scattering_volume_mm": {
+   "value": [
+    10,
+    10,
+    10
+   ],
+   "provenance": "stated",
+   "units": "mm",
+   "note": "semi-infinite"
+  },
+  "coverslip_thickness_um": {
+   "value": 100,
+   "provenance": "stated",
+   "units": "um",
+   "note": "simulation value; experiment used #1 (about 130-160 um). Coverslip must become optional (water-dip, no coverslip)"
+  },
+  "above_coverslip": {
+   "value": "water immersion",
+   "provenance": "stated"
+  },
+  "objective": {
+   "value": "Olympus XLUMPLFLN 20XW, 20x, NA 0.95 water, from US 6,501,603 B2, with lens data, apertures and MgF2 AR coatings",
+   "provenance": "stated"
+  },
+  "objective_na": {
+   "value": 0.95,
+   "provenance": "stated"
+  },
+  "objective_efl_mm": {
+   "value": 9.0,
+   "provenance": "derived",
+   "units": "mm",
+   "note": "180/20"
+  },
+  "objective_oba_diameter_mm": {
+   "value": 17.1,
+   "provenance": "derived",
+   "units": "mm",
+   "note": "2 f NA"
+  },
+  "objective_working_distance_mm": {
+   "value": 2.0,
+   "provenance": "assumed",
+   "units": "mm",
+   "note": "Olympus datasheet, about 2.0; check against the patent"
+  },
+  "non_scattering_reference_fraction": {
+   "value": 0.149,
+   "provenance": "derived",
+   "note": "(1 - cos theta_NA)/2, NA 0.95 in n = 1.333, theta = 45.4 deg"
+  }
+ },
+ "collection_path": {
+  "note": "Unfolded; distances along the axis from the OBA (z = 0).",
+  "dichroic_1": {
+   "size_mm": {
+    "value": [
+     40,
+     57
+    ],
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "angle_deg": {
+    "value": 45,
+    "provenance": "stated"
+   },
+   "centre_from_oba_mm": {
+    "value": 58.45,
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "clear_aperture_diameter_mm": {
+    "value": 38,
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "cutoff": {
+    "value": "680 LP, reflects fluorescence",
+    "provenance": "stated"
+   }
+  },
+  "lens_1": {
+   "part": {
+    "value": "OptoSigma 011-2570-A55, plano-convex, AR coated",
+    "provenance": "stated"
+   },
+   "diameter_mm": {
+    "value": 40,
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "focal_length_mm": {
+    "value": 80,
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "back_focal_length_mm": {
+    "value": 75.3,
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "orientation": {
+    "value": "plano face towards the OBA",
+    "provenance": "stated"
+   },
+   "plano_from_oba_mm": {
+    "value": 79.96,
+    "provenance": "stated",
+    "units": "mm",
+    "note": "21.51 mm after the dichroic midpoint"
+   },
+   "glass": {
+    "value": "N-BK7",
+    "provenance": "assumed",
+    "note": "n_d = 1.5168"
+   },
+   "index": {
+    "value": 1.5168,
+    "provenance": "assumed"
+   },
+   "radius_of_curvature_mm": {
+    "value": 41.34,
+    "provenance": "derived",
+    "units": "mm",
+    "note": "R = f (n - 1)"
+   },
+   "centre_thickness_mm": {
+    "value": 7.13,
+    "provenance": "derived",
+    "units": "mm",
+    "note": "t_c = (f - f_b) n"
+   },
+   "edge_thickness_mm": {
+    "value": 1.97,
+    "provenance": "derived",
+    "units": "mm",
+    "note": "at diameter 40"
+   },
+   "convex_from_oba_mm": {
+    "value": 87.09,
+    "provenance": "derived",
+    "units": "mm",
+    "note": "plano position + t_c"
+   }
+  },
+  "dichroic_2": {
+   "size_mm": {
+    "value": [
+     25.4,
+     36
+    ],
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "note": "splits two channels; not a Fig 6 aperture; omit in the reproduction"
+  },
+  "lens_2": {
+   "part": {
+    "value": "Thorlabs LA1805-A, plano-convex",
+    "provenance": "stated"
+   },
+   "diameter_mm": {
+    "value": 25.4,
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "focal_length_mm": {
+    "value": 30,
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "back_focal_length_mm": {
+    "value": 24.2,
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "orientation": {
+    "value": "convex face towards Lens 1",
+    "provenance": "stated"
+   },
+   "catalogue_note": "in the Thorlabs catalogue (f = 29.99, N-BK7)",
+   "convex_from_oba_mm": {
+    "value": 175.28,
+    "provenance": "derived",
+    "units": "mm",
+    "note": "87.09 + 88.19"
+   },
+   "plano_from_oba_mm": {
+    "value": null,
+    "provenance": "derived",
+    "units": "mm",
+    "note": "convex + LA1805 centre thickness from the catalogue; the plan's photocathode at about 207.5 mm implies about 8.6 mm"
+   }
+  },
+  "lens_1_convex_to_lens_2_convex_mm": {
+   "value": 88.19,
+   "provenance": "stated",
+   "units": "mm"
+  },
+  "lens_2_plano_to_photocathode_mm": {
+   "value": 23.62,
+   "provenance": "stated",
+   "units": "mm"
+  },
+  "photocathode_from_oba_mm": {
+   "value": 207.5,
+   "provenance": "derived",
+   "units": "mm",
+   "note": "approximate"
+  },
+  "detector": {
+   "part": {
+    "value": "Hamamatsu H7422P-40mod GaAsP PMT",
+    "provenance": "stated"
+   },
+   "photocathode_mm": {
+    "value": [
+     5,
+     5
+    ],
+    "provenance": "stated",
+    "units": "mm",
+    "note": "treat as diameter 5"
+   },
+   "recessed": {
+    "value": true,
+    "provenance": "stated"
+   },
+   "angular_acceptance_deg": {
+    "value": 22,
+    "provenance": "stated",
+    "units": "deg",
+    "note": "half or full angle not stated by the paper; open point 5 of the plan"
+   }
+  },
+  "alternative_detector": {
+   "part": {
+    "value": "Hamamatsu HC125-02 multialkali PMT",
+    "provenance": "stated"
+   },
+   "photocathode_diameter_mm": {
+    "value": 21,
+    "provenance": "stated",
+    "units": "mm"
+   },
+   "relative_qe": {
+    "value": "about 4x lower than the H7422",
+    "provenance": "stated"
+   }
+  }
+ },
+ "configurations": {
+  "note": "All five keep the same OBA-to-photocathode distance (Fig 6c).",
+  "list": [
+   {
+    "id": 1,
+    "name": "Optimised",
+    "description": "Lens 1 + Lens 2 + H7422",
+    "aperture_diameter_mm": 38,
+    "aperture_provenance": "stated"
+   },
+   {
+    "id": 2,
+    "name": "Lens 2 only",
+    "description": "H7422 with LA1805 placed f (30 mm) in front of the photocathode",
+    "aperture_diameter_mm": 38,
+    "aperture_provenance": "assumed",
+    "sensitivity_aperture_diameter_mm": 23
+   },
+   {
+    "id": 3,
+    "name": "HC125",
+    "description": "HC125-02 (diameter 21) with 23 mm clear apertures, no lenses",
+    "aperture_diameter_mm": 23,
+    "aperture_provenance": "stated"
+   },
+   {
+    "id": 4,
+    "name": "Lens 1 only",
+    "description": "Lens 1 + H7422",
+    "aperture_diameter_mm": 38,
+    "aperture_provenance": "assumed",
+    "sensitivity_aperture_diameter_mm": 23
+   },
+   {
+    "id": 5,
+    "name": "No lenses",
+    "description": "H7422 alone",
+    "aperture_diameter_mm": 38,
+    "aperture_provenance": "assumed",
+    "sensitivity_aperture_diameter_mm": 23
+   }
+  ],
+  "assumption": "The paper does not say where configurations 2-5 put their apertures. Assumed: the D38 dichroic aperture at 58.45 mm, except HC125 which gets D23. Also run 2, 4 and 5 with D23 as a sensitivity check."
+ },
+ "fig_5b_definition": {
+  "aperture_position_from_oba_mm": {
+   "value": 58.45,
+   "provenance": "derived",
+   "units": "mm"
+  },
+  "oba_radius_offset_mm": {
+   "value": 8.55,
+   "provenance": "derived",
+   "units": "mm"
+  },
+  "formula": "tan(theta_f) = (D/2 - 8.55 mm) / 58.45 mm",
+  "checks_deg": {
+   "D23": 2.89,
+   "D38": 10.14
+  },
+  "note": "inferred, and it matches the figure's dashed lines at about 2.9 and 10.2 deg"
+ },
+ "phantom_recipe": {
+  "beads": {
+   "value": "polystyrene, 0.974 um diameter, n = 1.5794 at 800 nm",
+   "provenance": "stated"
+  },
+  "gel": {
+   "value": "0.5 % agarose, n = 1.3350",
+   "provenance": "stated"
+  },
+  "dye": {
+   "value": "10 uM fluorescein",
+   "provenance": "stated"
+  },
+  "chamber": {
+   "value": "wells of a 24-well plate, drilled out and capped with #1 coverslips",
+   "provenance": "stated"
+  },
+  "rejected": "Lipid phantoms (Intralipid, milk): irreproducible"
+ },
+ "table_1": {
+  "provenance": "stated",
+  "g_excitation_800nm": 0.8991,
+  "g_fluorescence_520nm": 0.9254,
+  "rows": [
+   {
+    "beads_per_mL": 8530000000.0,
+    "l_s_exc_um": 100,
+    "l_s_fluor_um": 48.95,
+    "measured_l_s_exc_um": 112
+   },
+   {
+    "beads_per_mL": 5690000000.0,
+    "l_s_exc_um": 150,
+    "l_s_fluor_um": 73.43,
+    "measured_l_s_exc_um": 156
+   },
+   {
+    "beads_per_mL": 4270000000.0,
+    "l_s_exc_um": 200,
+    "l_s_fluor_um": 97.9,
+    "measured_l_s_exc_um": 208
+   }
+  ],
+  "measured_note": "Measured l_s_exc from fitting P = P0 exp(-z/l_s_exc) to signal against depth (R^2 >= 0.997)."
+ }
+}

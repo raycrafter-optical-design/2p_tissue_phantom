@@ -1,0 +1,732 @@
+{
+ "source": "Zinter & Levene (2011), Opt. Express 19(16):15348",
+ "plan_section": "scattering_plan.md section 1.6",
+ "note": "All values digitised by eye from the figures, +-1-2 percentage points.",
+ "text_claims": [
+  {
+   "claim": "Fig 5b: from aperture D23 to D38, collection rises by about 5 percent near the surface and by 20-32 percent at depth",
+   "digitised": false
+  },
+  {
+   "claim": "Fig 6c: optimised path is about 70 percent, falling by less than 10 percent over 0-1000 um",
+   "digitised": false
+  }
+ ],
+ "figures": [
+  {
+   "figure": "5a",
+   "curve": "OFA, l_s=50 um (solid)",
+   "x_units": "depth / l_s",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 28
+    },
+    {
+     "x": 2,
+     "y": 35
+    },
+    {
+     "x_low": 4,
+     "x_high": 10,
+     "y_low": 36,
+     "y_high": 37
+    },
+    {
+     "x": 10,
+     "y": 36
+    }
+   ],
+   "l_s_um": 50,
+   "place": "OFA",
+   "note": "plateau point spans x 4-10; nearly flat beyond about 2 l_s",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "5a",
+   "curve": "OBA, l_s=50 um (dashed)",
+   "x_units": "depth / l_s",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 17
+    },
+    {
+     "x_low": 2,
+     "x_high": 3,
+     "y": 19
+    },
+    {
+     "x": 10,
+     "y": 15
+    }
+   ],
+   "l_s_um": 50,
+   "place": "OBA",
+   "note": "peak point spans x about 2-3",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "5a",
+   "curve": "OFA, l_s=75 um (solid)",
+   "x_units": "depth / l_s",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 26
+    },
+    {
+     "x": 2,
+     "y": 30
+    },
+    {
+     "x_low": 4,
+     "x_high": 10,
+     "y": 31
+    },
+    {
+     "x": 10,
+     "y": 30
+    }
+   ],
+   "l_s_um": 75,
+   "place": "OFA",
+   "note": "plateau point spans x 4-10; nearly flat beyond about 2 l_s",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "5a",
+   "curve": "OBA, l_s=75 um (dashed)",
+   "x_units": "depth / l_s",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 15
+    },
+    {
+     "x_low": 2,
+     "x_high": 3,
+     "y": 16.5
+    },
+    {
+     "x": 10,
+     "y": 11.5
+    }
+   ],
+   "l_s_um": 75,
+   "place": "OBA",
+   "note": "peak point spans x about 2-3",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "5a",
+   "curve": "OFA, l_s=100 um (solid)",
+   "x_units": "depth / l_s",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 24
+    },
+    {
+     "x": 2,
+     "y": 26
+    },
+    {
+     "x_low": 4,
+     "x_high": 10,
+     "y_low": 27,
+     "y_high": 28
+    },
+    {
+     "x": 10,
+     "y": 26
+    }
+   ],
+   "l_s_um": 100,
+   "place": "OFA",
+   "note": "plateau point spans x 4-10; nearly flat beyond about 2 l_s",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "5a",
+   "curve": "OBA, l_s=100 um (dashed)",
+   "x_units": "depth / l_s",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 14
+    },
+    {
+     "x_low": 2,
+     "x_high": 3,
+     "y": 15
+    },
+    {
+     "x": 10,
+     "y": 9
+    }
+   ],
+   "l_s_um": 100,
+   "place": "OBA",
+   "note": "peak point spans x about 2-3",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "5b",
+   "curve": "surface z=0, all three l_s",
+   "x_units": "theta_f (degrees)",
+   "y_units": "percent",
+   "normalisation": "fraction of OBA light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y_low": 90,
+     "y_high": 92
+    },
+    {
+     "x": 2.9,
+     "y": 95
+    },
+    {
+     "x": 10,
+     "y": 98
+    },
+    {
+     "x_low": 10,
+     "x_high": 18,
+     "y_low": 98,
+     "y_high": 99
+    }
+   ],
+   "z_um": 0,
+   "l_s_um": [
+    50,
+    75,
+    100
+   ],
+   "note": "last point is the plateau over 10-18 degrees",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "5b",
+   "curve": "z=1000 um, l_s=50 um",
+   "x_units": "theta_f (degrees)",
+   "y_units": "percent",
+   "normalisation": "fraction of OBA light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 56
+    },
+    {
+     "x": 2.9,
+     "y": 73
+    },
+    {
+     "x": 10,
+     "y": 87
+    },
+    {
+     "x": 18,
+     "y": 89
+    }
+   ],
+   "z_um": 1000,
+   "l_s_um": 50,
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "5b",
+   "curve": "z=1000 um, l_s=75 um",
+   "x_units": "theta_f (degrees)",
+   "y_units": "percent",
+   "normalisation": "fraction of OBA light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 62
+    },
+    {
+     "x": 2.9,
+     "y": 78
+    },
+    {
+     "x": 10,
+     "y": 90
+    },
+    {
+     "x": 18,
+     "y": 91
+    }
+   ],
+   "z_um": 1000,
+   "l_s_um": 75,
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "5b",
+   "curve": "z=1000 um, l_s=100 um",
+   "x_units": "theta_f (degrees)",
+   "y_units": "percent",
+   "normalisation": "fraction of OBA light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 68
+    },
+    {
+     "x": 2.9,
+     "y": 82
+    },
+    {
+     "x": 10,
+     "y": 92
+    },
+    {
+     "x": 18,
+     "y": 93
+    }
+   ],
+   "z_um": 1000,
+   "l_s_um": 100,
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6b",
+   "curve": "OFA",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 24
+    },
+    {
+     "x": 200,
+     "y": 27
+    },
+    {
+     "x": 400,
+     "y": 28
+    },
+    {
+     "x": 600,
+     "y": 28
+    },
+    {
+     "x": 800,
+     "y": 27
+    },
+    {
+     "x": 1000,
+     "y": 26
+    }
+   ],
+   "l_s_um": 100,
+   "place": "OFA",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6b",
+   "curve": "OBA",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 14
+    },
+    {
+     "x": 200,
+     "y": 15
+    },
+    {
+     "x": 400,
+     "y": 14
+    },
+    {
+     "x": 600,
+     "y": 13
+    },
+    {
+     "x": 800,
+     "y": 11
+    },
+    {
+     "x": 1000,
+     "y": 9
+    }
+   ],
+   "l_s_um": 100,
+   "place": "OBA",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6b",
+   "curve": "Dichroic",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y_expression": "OBA - 0.3",
+     "y_offset_from_OBA": -0.3
+    },
+    {
+     "x": 1000,
+     "y": 8.5
+    }
+   ],
+   "l_s_um": 100,
+   "place": "Dichroic",
+   "note": "value at 0 is given only relative to the OBA curve",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6b",
+   "curve": "Lens 1",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 13.5
+    },
+    {
+     "x": 1000,
+     "y": 8
+    }
+   ],
+   "l_s_um": 100,
+   "place": "Lens 1",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6b",
+   "curve": "Lens 2",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 12.5
+    },
+    {
+     "x": 1000,
+     "y": 7
+    }
+   ],
+   "l_s_um": 100,
+   "place": "Lens 2",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6b",
+   "curve": "Detector",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "fraction of all emitted light (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 9.5
+    },
+    {
+     "x": 200,
+     "y": 10.5
+    },
+    {
+     "x": 400,
+     "y": 10
+    },
+    {
+     "x": 600,
+     "y": 8.5
+    },
+    {
+     "x": 800,
+     "y": 7
+    },
+    {
+     "x": 1000,
+     "y": 5
+    }
+   ],
+   "l_s_um": 100,
+   "place": "Detector",
+   "note": "peak is near 150 um (value 10.5 read at 200 um)",
+   "peak_depth_um": 150,
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6c",
+   "curve": "Optimised",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "photocathode flux / OBA flux (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 67
+    },
+    {
+     "x": 200,
+     "y": 68
+    },
+    {
+     "x": 400,
+     "y": 68
+    },
+    {
+     "x": 600,
+     "y": 65
+    },
+    {
+     "x": 800,
+     "y": 62
+    },
+    {
+     "x": 1000,
+     "y": 58
+    }
+   ],
+   "l_s_um": 100,
+   "configuration": "Optimised",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6c",
+   "curve": "Lens 2 only",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "photocathode flux / OBA flux (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 67
+    },
+    {
+     "x": 200,
+     "y": 62
+    },
+    {
+     "x": 400,
+     "y": 55
+    },
+    {
+     "x": 600,
+     "y": 45
+    },
+    {
+     "x": 800,
+     "y": 37
+    },
+    {
+     "x": 1000,
+     "y": 28
+    }
+   ],
+   "l_s_um": 100,
+   "configuration": "Lens 2 only",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6c",
+   "curve": "HC125",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "photocathode flux / OBA flux (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 58
+    },
+    {
+     "x": 200,
+     "y": 57
+    },
+    {
+     "x": 400,
+     "y": 48
+    },
+    {
+     "x": 600,
+     "y": 38
+    },
+    {
+     "x": 800,
+     "y": 33
+    },
+    {
+     "x": 1000,
+     "y": 25
+    }
+   ],
+   "l_s_um": 100,
+   "configuration": "HC125",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6c",
+   "curve": "Lens 1 only",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "photocathode flux / OBA flux (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 32
+    },
+    {
+     "x": 200,
+     "y": 30
+    },
+    {
+     "x": 400,
+     "y": 30
+    },
+    {
+     "x": 600,
+     "y": 28
+    },
+    {
+     "x": 800,
+     "y": 26
+    },
+    {
+     "x": 1000,
+     "y": 23
+    }
+   ],
+   "l_s_um": 100,
+   "configuration": "Lens 1 only",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "6c",
+   "curve": "No lenses",
+   "x_units": "depth (um)",
+   "y_units": "percent",
+   "normalisation": "photocathode flux / OBA flux (percent)",
+   "points": [
+    {
+     "x": 0,
+     "y": 12
+    },
+    {
+     "x": 200,
+     "y": 8
+    },
+    {
+     "x": 400,
+     "y": 5
+    },
+    {
+     "x": 600,
+     "y": 3
+    },
+    {
+     "x": 800,
+     "y": 2
+    },
+    {
+     "x": 1000,
+     "y": 1
+    }
+   ],
+   "l_s_um": 100,
+   "configuration": "No lenses",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "7b",
+   "curve": "simulated: optimised over Lens 2 only",
+   "x_units": "depth (um)",
+   "y_units": "percent improvement",
+   "normalisation": "(optimised - Lens 2 only) / Lens 2 only, in percent",
+   "points": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 200,
+     "y": 10
+    },
+    {
+     "x": 400,
+     "y": 25
+    },
+    {
+     "x": 600,
+     "y": 45
+    },
+    {
+     "x": 800,
+     "y": 65
+    },
+    {
+     "x": 1000,
+     "y_low": 95,
+     "y_high": 100
+    }
+   ],
+   "source": "simulated",
+   "note": "consistent with Fig 6c: 58/28 = 2.07",
+   "digitised": true,
+   "uncertainty_points": 2
+  },
+  {
+   "figure": "7b",
+   "curve": "experiment",
+   "x_units": "depth (um)",
+   "y_units": "percent improvement",
+   "normalisation": "(optimised - Lens 2 only) / Lens 2 only, in percent",
+   "points": [],
+   "source": "experiment",
+   "remark": "Matches the simulation up to about 600 um, then plateaus near 50 percent; the paper attributes this to surface background.",
+   "plateau_percent": 50,
+   "plateau_starts_um": 600,
+   "digitised": true,
+   "uncertainty_points": 2
+  }
+ ]
+}
