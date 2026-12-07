@@ -118,15 +118,45 @@ def _apply_corrections(printed_rows: list[dict], embodiment: int) -> list[dict]:
     return corrected_rows
 
 
-def paraxial_focal_length_mm(surfaces: list[dict], immersion_index: float = 1.333) -> float:
-    """Effective focal length 1/power from a paraxial y-nu trace, independent of Optiland.
+def paraxial_system_matrix(surfaces: list[dict], index_before: float) -> np.ndarray:
+    """Paraxial (y, n*u) matrix from the first to the last listed surface, independent of Optiland.
 
     Parameters
     ----------
     surfaces : list of dict
-        Output of :func:`load_patent_table`.
+        Consecutive rows of :func:`load_patent_table`. The spacing after the last listed surface
+        is not included, so a sub-group (for example G2A) can be passed on its own.
+    index_before : float
+        Index of the medium in front of the first listed surface.
+
+    Returns
+    -------
+    numpy.ndarray
+        2x2 matrix [[A, B], [C, D]] acting on (height, reduced angle n*u). The power is -C.
+    """
+    matrix = np.eye(2)
+    for position, surface in enumerate(surfaces):
+        curvature = 0.0 if math.isinf(surface["radius_mm"]) else 1.0 / surface["radius_mm"]
+        index_after = surface["n_d"] or 1.0
+        refraction = np.array([[1.0, 0.0], [-curvature * (index_after - index_before), 1.0]])
+        matrix = refraction @ matrix
+        if position < len(surfaces) - 1:
+            transfer = np.array([[1.0, surface["spacing_mm"] / index_after], [0.0, 1.0]])
+            matrix = transfer @ matrix
+        index_before = index_after
+    return matrix
+
+
+def paraxial_focal_length_mm(surfaces: list[dict], immersion_index: float = 1.333) -> float:
+    """Effective focal length 1/power of the whole objective (or of a sub-group in air).
+
+    Parameters
+    ----------
+    surfaces : list of dict
+        Output of :func:`load_patent_table`, or consecutive rows of it.
     immersion_index : float
-        Index of the medium in front of surface 1 (the patent's water, n_d = 1.333).
+        Index of the medium in front of the first surface (the patent's water, n_d = 1.333;
+        use 1.0 for a sub-group inside the objective).
 
     Returns
     -------
@@ -134,17 +164,55 @@ def paraxial_focal_length_mm(surfaces: list[dict], immersion_index: float = 1.33
         Effective focal length in mm. For an immersion objective imaging to infinity this is the
         focal length in the air (image) space: magnification = -f_tube / EFL.
     """
-    height, reduced_angle = 1.0, 0.0  # ray parallel to the axis, height 1 at surface 1
-    index_before = immersion_index
-    for surface in surfaces:
-        curvature = 0.0 if math.isinf(surface["radius_mm"]) else 1.0 / surface["radius_mm"]
-        index_after = surface["n_d"] or 1.0
-        reduced_angle -= height * curvature * (index_after - index_before)
-        if surface["spacing_mm"] is not None:
-            height += surface["spacing_mm"] * reduced_angle / index_after
-        index_before = index_after
-    power = -reduced_angle  # exit medium is air, first height is 1
-    return 1.0 / power
+    return float(-1.0 / paraxial_system_matrix(surfaces, immersion_index)[1, 0])
+
+
+def paraxial_working_distance_mm(surfaces: list[dict], immersion_index: float = 1.333) -> float:
+    """Object distance in water in front of surface 1 that is imaged to infinity (paraxially).
+
+    An axial object point at distance WD gives height y = WD * (n*u) / n at surface 1; the
+    output ray is collimated when C*y + D*(n*u) = 0, so WD = -n * D / C.
+    """
+    matrix = paraxial_system_matrix(surfaces, immersion_index)
+    return float(-immersion_index * matrix[1, 1] / matrix[1, 0])
+
+
+def _surface_range(surfaces: list[dict], first_and_last: list[int]) -> list[dict]:
+    """Rows for surfaces first..last inclusive (patent numbering)."""
+    first, last = first_and_last
+    return surfaces[first - 1 : last]
+
+
+def patent_conditions(embodiment: int) -> dict:
+    """Compute the patent's Conditions (1), (6), (7) and (8) from the transcribed table.
+
+    (1) D/F: object to last surface over F. (6) r_n/r_p of the meniscus nearest the object.
+    (7) F/F_g2a and (8) F/F_g2c: focal length over that of each Gauss lens set (in air).
+    The surface numbers of each group are in ``us6501603_stated_values.json``. F is the
+    printed focal length, as in the patent.
+
+    Returns
+    -------
+    dict
+        Keys ``condition_1``, ``condition_6``, ``condition_7``, ``condition_8``.
+    """
+    stated = load_stated_values()["embodiments"][str(embodiment)]
+    surfaces = load_patent_table(embodiment)
+    concave_surface, convex_surface = stated["condition_6_meniscus_surfaces"]
+    focal_length_mm = stated["focal_length_mm"]
+    return {
+        "condition_1": total_length_mm(surfaces, stated["working_distance_mm"]) / focal_length_mm,
+        "condition_6": surfaces[concave_surface - 1]["radius_mm"]
+        / surfaces[convex_surface - 1]["radius_mm"],
+        "condition_7": float(
+            focal_length_mm
+            / paraxial_focal_length_mm(_surface_range(surfaces, stated["g2a_surfaces"]), 1.0)
+        ),
+        "condition_8": float(
+            focal_length_mm
+            / paraxial_focal_length_mm(_surface_range(surfaces, stated["g2c_surfaces"]), 1.0)
+        ),
+    }
 
 
 def total_length_mm(surfaces: list[dict], working_distance_mm: float) -> float:
@@ -173,7 +241,7 @@ def _make_material(n_d: float, abbe_v_d: float, glasses: str, substitutions: dic
 
 
 def build_reversed_objective(
-    embodiment: int,
+    embodiment: int = DEFAULT_EMBODIMENT,
     glasses: str = "model",
     wavelengths_um: tuple = (D_LINE_UM,),
     working_distance_mm: float | None = None,
@@ -255,7 +323,7 @@ def marginal_ray_numerical_aperture(optic: Optic, immersion_index: float) -> flo
 
 
 def on_axis_rms_wavefront_error_waves(optic: Optic, wavelength_um: float) -> float:
-    """RMS wavefront error on axis (piston removed), in waves, at the current image plane."""
+    """RMS wavefront error on axis (piston removed), in waves, over unvignetted rays."""
     wavefront_map = wavefront.Wavefront(
         optic,
         fields=[(0.0, 0.0)],
@@ -263,11 +331,15 @@ def on_axis_rms_wavefront_error_waves(optic: Optic, wavelength_um: float) -> flo
         num_rays=64,
         distribution="uniform",
     )
-    optical_path_difference = np.asarray(wavefront_map.get_data((0.0, 0.0), wavelength_um).opd)
-    return float(np.std(optical_path_difference))
+    data = wavefront_map.get_data((0.0, 0.0), wavelength_um)
+    # Optiland gives vignetted or failed rays zero intensity (and zero OPD): leave them out.
+    valid = np.asarray(data.intensity) > 0
+    return float(np.std(np.asarray(data.opd)[valid]))
 
 
-def best_focus(embodiment: int, wavelength_um: float, glasses: str = "model") -> tuple:
+def best_focus(
+    embodiment: int = DEFAULT_EMBODIMENT, wavelength_um: float = D_LINE_UM, glasses: str = "model"
+) -> tuple:
     """Working distance that minimises the on-axis RMS wavefront error at one wavelength.
 
     Returns
@@ -297,7 +369,7 @@ def strehl_from_rms(rms_waves: float) -> float:
     return math.exp(-((2 * math.pi * rms_waves) ** 2))
 
 
-def check_embodiment(embodiment: int, glasses: str = "model") -> dict:
+def check_embodiment(embodiment: int = DEFAULT_EMBODIMENT, glasses: str = "model") -> dict:
     """Run the closure checks for one embodiment and glass set.
 
     Returns
@@ -348,9 +420,16 @@ def check_embodiment(embodiment: int, glasses: str = "model") -> dict:
         "rms_waves_d_line_at_stated_working_distance": on_axis_rms_wavefront_error_waves(
             optic, D_LINE_UM
         ),
-        "stated_condition_1": stated["condition_1_total_length_over_focal_length"],
-        "computed_condition_1": total_length_mm(surfaces, stated["working_distance_mm"])
-        / stated["focal_length_mm"],
+        "stated_conditions": {
+            "condition_1": stated["condition_1_total_length_over_focal_length"],
+            "condition_6": stated["condition_6_rn_over_rp"],
+            "condition_7": stated["condition_7_f_over_f_g2a"],
+            "condition_8": stated["condition_8_f_over_f_g2c"],
+        },
+        "computed_conditions": patent_conditions(embodiment),
+        "paraxial_working_distance_mm": paraxial_working_distance_mm(
+            surfaces, stated["immersion_n_d"]
+        ),
         "wavelengths": wavelength_results,
     }
 
@@ -359,15 +438,22 @@ def format_check(result: dict) -> str:
     """Human-readable summary of :func:`check_embodiment` output."""
     lines = [
         f"Embodiment {result['embodiment']} ({result['glasses']} glasses)",
-        f"  focal length: stated {result['stated_focal_length_mm']:.3f} mm, paraxial "
+        f"  focal length: stated {result['stated_focal_length_mm']:.3f} mm, paraxial with printed "
+        "n_d "
         f"{result['paraxial_focal_length_mm']:.4f} mm, Optiland "
-        f"{result['optiland_focal_length_mm']:.4f} mm "
+        f"{result['optiland_focal_length_mm']:.4f} mm with these glasses "
         f"(magnification {result['magnification_with_180mm_tube_lens']:.2f}x with f=180 tube)",
         f"  NA: stated {result['stated_numerical_aperture']}, real marginal ray "
         f"{result['marginal_ray_numerical_aperture']:.4f} in water for a "
         f"{result['back_aperture_diameter_mm']:.2f} mm back aperture (2 F NA)",
-        f"  Condition (1) D/F: stated {result['stated_condition_1']}, computed "
-        f"{result['computed_condition_1']:.3f}",
+        "  patent conditions, stated (computed): "
+        + ", ".join(
+            f"({key.split('_')[1]}) {result['stated_conditions'][key]} "
+            f"({result['computed_conditions'][key]:.4f})"
+            for key in result["stated_conditions"]
+        ),
+        f"  WD: stated {result['stated_working_distance_mm']} mm, paraxial "
+        f"{result['paraxial_working_distance_mm']:.4f} mm",
         f"  d-line RMS WFE at the stated WD {result['stated_working_distance_mm']} mm: "
         f"{result['rms_waves_d_line_at_stated_working_distance']:.3f} waves",
         "  best focus per wavelength (on axis):",

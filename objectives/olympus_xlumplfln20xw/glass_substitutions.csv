@@ -1,5 +1,5 @@
 patent_n_d,patent_abbe_v_d,catalogue,glass,catalogue_n_d,catalogue_abbe_v_d,note
-1.45853,67.94,schott,LITHOSIL-Q,1.45844,67.83,fused silica; no exact catalogue match (delta n_d -0.00009)
+1.45853,67.94,schott,LITHOSIL-Q,1.45844,67.83,fused silica; no exact catalogue match (delta n_d -0.00009 and delta v_d -0.11)
 1.75500,52.32,ohara,S-YGH51,1.75500,52.32,exact
 1.49700,81.08,ohara,S-FPL51Y,1.49700,81.14,no exact match for v_d 81.08 (delta +0.06); used in embodiment 3
 1.49700,81.14,ohara,S-FPL51Y,1.49700,81.14,exact; used in embodiment 4

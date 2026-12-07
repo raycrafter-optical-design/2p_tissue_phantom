@@ -16,7 +16,22 @@
       "working_distance_mm": 2.04,
       "immersion_n_d": 1.333,
       "immersion_abbe_v_d": 55.79,
-      "condition_1_total_length_over_focal_length": 8.914
+      "condition_1_total_length_over_focal_length": 8.914,
+      "condition_6_rn_over_rp": 0.369,
+      "condition_7_f_over_f_g2a": -0.609,
+      "condition_8_f_over_f_g2c": -0.043,
+      "condition_6_meniscus_surfaces": [
+        2,
+        3
+      ],
+      "g2a_surfaces": [
+        14,
+        19
+      ],
+      "g2c_surfaces": [
+        22,
+        27
+      ]
     },
     "4": {
       "table": "us6501603_table4_as_printed.csv",
@@ -26,7 +41,23 @@
       "working_distance_mm": 2.05,
       "immersion_n_d": 1.333,
       "immersion_abbe_v_d": 55.79,
-      "condition_1_total_length_over_focal_length": 8.911
+      "condition_1_total_length_over_focal_length": 8.911,
+      "condition_6_rn_over_rp": 0.361,
+      "condition_7_f_over_f_g2a": -0.288,
+      "condition_8_f_over_f_g2c": -0.036,
+      "condition_6_meniscus_surfaces": [
+        2,
+        3
+      ],
+      "g2a_surfaces": [
+        13,
+        18
+      ],
+      "g2c_surfaces": [
+        21,
+        26
+      ]
     }
-  }
+  },
+  "conditions_note": "Printed Condition values. (6) r_n/r_p: radius of the object-facing concave surface over the image-facing convex surface of the meniscus nearest the object. (7) F/F_g2a and (8) F/F_g2c: F over the focal length of the Gauss lens sets G2A and G2C. Group surface ranges are read from the patent's text and Figs. 3-4 (inclusive, patent numbering)."
 }
