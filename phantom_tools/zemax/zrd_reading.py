@@ -481,19 +481,30 @@ def read_all_segments(results: Any, max_rays: int | None = None) -> list[dict[st
 
 
 def summarise_interfaces(
-    segments: list[dict[str, Any]], object_names: dict[int, str] | None = None
+    segments: list[dict[str, Any]],
+    object_names: dict[int, str] | None = None,
+    examples: int = 3,
 ) -> list[dict[str, Any]]:
     """What happened to a ray's energy at each place it was hit, from the whole record.
 
-    Segments are grouped into *events*: the children of one parent segment (``parent`` numbers
-    the parent within the same ray). With ray splitting on, an interface gives two children
-    (transmitted and reflected); with it off, one. For each (hit object, hit face) the result has
-    the number of events, how many children they had, the **sum of the children's power as a
-    fraction of the parent's power** (1 means no energy was lost or made at the event), and for each
-    combination of status flags the mean power of such a child as a fraction of its parent's.
+    A segment's ``hit_object``, ``hit_face`` and status flags describe **its own end** (Z0: a
+    bulk-scattered segment has ``hit_object`` 0 and the flag ``bulk_scattered``; a segment that
+    reaches the absorbing detector has ``hit_object`` 4 and ``terminated``), and its position is
+    where it ends. So an *event* is a segment together with the **children** that start where it
+    ends (the segments whose ``parent`` is its number): with ray splitting on an interface gives
+    two children (transmitted and reflected), with it off one. Events are grouped by the parent's
+    ``(hit_object, hit_face)`` (an earlier version grouped by the first child's, which mixed
+    the interface with the next thing the child hit).
+
+    Per group the result has the number of events, how many children they had, the **sum of the
+    children's power as a fraction of the parent's** (1 means no energy was lost or made), and the
+    mean fraction by the parent's flags and by each child's flags. Because OpticStudio drops a
+    ray below its Minimum Relative Ray Intensity, an event can legitimately lose power; so each
+    event's **deficit** (parent power minus children's, as a fraction of the ray's first segment's
+    power) and the parent's power on the same scale are kept, with the worst few events in full.
 
     ``object_names`` maps an object number to a label. This relies on a segment's intensity being
-    the power after the hit (assumed; ``z0_capability_check.py`` dumps rays to confirm).
+    the power along it (arriving at its end, before the event there), as the detector's flux shows.
     """
     names = object_names or {}
     by_ray: dict[int, dict[int, dict[str, Any]]] = defaultdict(dict)
@@ -501,33 +512,46 @@ def summarise_interfaces(
         by_ray[segment["ray"]][segment["number"]] = segment
 
     events: dict[tuple[int, int], list[dict[str, Any]]] = defaultdict(list)
-    for ray_segments in by_ray.values():
+    for ray_number, ray_segments in by_ray.items():
+        first = ray_segments.get(1)
+        source_power = first["intensity"] if first else 0.0
         children: dict[int, list[dict[str, Any]]] = defaultdict(list)
         for segment in ray_segments.values():
             if segment["parent"] in ray_segments and segment["parent"] != segment["number"]:
                 children[segment["parent"]].append(segment)
         for parent_number, kids in children.items():
-            parent_power = ray_segments[parent_number]["intensity"]
+            parent = ray_segments[parent_number]
+            parent_power = parent["intensity"]
             if parent_power <= 0:
                 continue
-            key = (kids[0]["hit_object"], kids[0]["hit_face"])
-            events[key].append(
+            total = sum(kid["intensity"] for kid in kids)
+            events[(parent["hit_object"], parent["hit_face"])].append(
                 {
+                    "ray": ray_number,
+                    "parent": parent,
                     "children": len(kids),
-                    "sum_ratio": sum(kid["intensity"] for kid in kids) / parent_power,
-                    "kids": [
-                        (tuple(kid["flags"]), kid["intensity"] / parent_power) for kid in kids
-                    ],
+                    "sum_ratio": total / parent_power,
+                    "deficit": (parent_power - total) / source_power if source_power > 0 else 0.0,
+                    "parent_over_source": parent_power / source_power if source_power > 0 else 0.0,
+                    "levels_ok": all(kid["level"] == parent["level"] + 1 for kid in kids),
+                    "kids": kids,
+                    "source_power": source_power,
                 }
             )
 
     summary = []
     for (hit_object, hit_face), found in sorted(events.items()):
         ratios = [event["sum_ratio"] for event in found]
-        by_flags: dict[tuple[str, ...], list[float]] = defaultdict(list)
+        short = [event for event in found if event["sum_ratio"] < 1 - 1e-5]
+        by_kid_flags: dict[tuple[str, ...], list[float]] = defaultdict(list)
+        by_parent_flags: dict[tuple[str, ...], list[dict[str, Any]]] = defaultdict(list)
         for event in found:
-            for flags, ratio in event["kids"]:
-                by_flags[flags].append(ratio)
+            by_parent_flags[tuple(event["parent"]["flags"])].append(event)
+            for kid in event["kids"]:
+                by_kid_flags[tuple(kid["flags"])].append(
+                    kid["intensity"] / event["parent"]["intensity"]
+                )
+        worst = sorted(found, key=lambda event: event["deficit"], reverse=True)[:examples]
         summary.append(
             {
                 "hit_object": hit_object,
@@ -540,16 +564,53 @@ def summarise_interfaces(
                     "min": min(ratios),
                     "max": max(ratios),
                 },
+                "events_short": len(short),
+                "max_deficit_over_source": max(event["deficit"] for event in found),
+                "short_events_parent_over_source_max": max(
+                    (event["parent_over_source"] for event in short), default=0.0
+                ),
+                "level_mismatches": sum(not event["levels_ok"] for event in found),
+                "by_parent_flags": {
+                    "+".join(flags) or "(none)": {
+                        "events": len(items),
+                        "mean_children": sum(item["children"] for item in items) / len(items),
+                        "mean_sum_ratio": sum(item["sum_ratio"] for item in items) / len(items),
+                    }
+                    for flags, items in sorted(by_parent_flags.items())
+                },
                 "child_power_over_parent_power_by_flags": {
                     "+".join(flags) or "(none)": {
                         "count": len(values),
                         "mean": sum(values) / len(values),
                     }
-                    for flags, values in sorted(by_flags.items())
+                    for flags, values in sorted(by_kid_flags.items())
                 },
+                "worst_events": [_event_example(event) for event in worst],
             }
         )
     return summary
+
+
+def _event_example(event: dict[str, Any]) -> dict[str, Any]:
+    """One event in full (parent and children), to show what a short sum looks like."""
+
+    def line(segment: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "number": segment["number"],
+            "level": segment["level"],
+            "hit_object": segment["hit_object"],
+            "flags": list(segment["flags"]),
+            "intensity_w": segment["intensity"],
+        }
+
+    return {
+        "ray": event["ray"],
+        "deficit_over_source": event["deficit"],
+        "parent_over_source": event["parent_over_source"],
+        "source_power_w": event["source_power"],
+        "parent": line(event["parent"]),
+        "children": [line(kid) for kid in event["kids"]],
+    }
 
 
 def mapping_verdict(
@@ -557,17 +618,23 @@ def mapping_verdict(
     split_rays: bool,
     ignore_objects: tuple[int, ...] = (0,),
     tolerance: float = 1e-5,
+    min_relative_intensity: float | None = None,
 ) -> dict[str, Any]:
     """Whether OpticStudio did to the energy at the interfaces what the mode is assumed to mean.
 
     ``fresnel`` (splitting on) must give two children at some interfaces and children whose powers
-    sum to the parent's at every one. ``no_fresnel`` (splitting off, polarisation off) must give
+    sum to the parent's at every one, **except** that a child below the Minimum Relative Ray
+    Intensity is dropped: with ``min_relative_intensity`` given, an event may lose up to twice that
+    fraction of the ray's first segment's power (two children dropped at most) and still pass; the
+    count of such events is reported. ``no_fresnel`` (splitting off, polarisation off) must give
     one child with the **full** parent's power at every one; a ratio near 0.996 (tissue to
     N-BK7 at normal incidence) would mean the transmitted ray keeps the weight T and the
     reflection is discarded, which is not RayCrafter's ``fresnel=False``.
     """
     problems = []
     events = 0
+    short_events = 0
+    level_mismatches = 0
     two_children = False
     for item in interfaces:
         if item["hit_object"] in ignore_objects:
@@ -576,8 +643,22 @@ def mapping_verdict(
         stats = item["children_power_over_parent_power"]
         where = f"object {item['hit_object']} face {item['hit_face']}"
         two_children |= 2 in item["children_per_event"]
+        level_mismatches += item.get("level_mismatches", 0)
         if split_rays:
-            if abs(stats["min"] - 1) > tolerance or abs(stats["max"] - 1) > tolerance:
+            if stats["max"] > 1 + tolerance:
+                problems.append(
+                    f"{where}: children sum to up to {stats['max']:.6f} of the parent's"
+                )
+            deficit = item.get("max_deficit_over_source")
+            if min_relative_intensity is not None and deficit is not None:
+                short_events += item.get("events_short", 0)
+                if deficit > 2 * min_relative_intensity * (1 + tolerance):
+                    problems.append(
+                        f"{where}: children sum to {stats['min']:.6f}..{stats['max']:.6f}, a deficit "
+                        f"of up to {deficit:.3g} of the ray's power (limit "
+                        f"{2 * min_relative_intensity:.3g})"
+                    )
+            elif stats["min"] < 1 - tolerance:
                 problems.append(f"{where}: children sum to {stats['min']:.6f}..{stats['max']:.6f}")
         else:
             if set(item["children_per_event"]) != {1}:
@@ -588,7 +669,15 @@ def mapping_verdict(
         problems.append("splitting is on but no interface produced two children")
     if not events:
         problems.append("no interface events were found")
-    return {"ok": not problems, "problems": problems, "events_checked": events}
+    return {
+        "ok": not problems,
+        "problems": problems,
+        "events_checked": events,
+        "events_below_cutoff": short_events,
+        # children not one level below their parent: reported, not a failure (what a level means
+        # for the second child of a split is not confirmed); wrong parent numbers would show in the sums
+        "level_mismatches": level_mismatches,
+    }
 
 
 def first_ray_points(

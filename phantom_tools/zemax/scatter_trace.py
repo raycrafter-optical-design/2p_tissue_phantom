@@ -27,6 +27,7 @@ from phantom_tools.zemax import scatter_layout as layout
 from phantom_tools.zemax import scatter_scene as scene
 from phantom_tools.zemax.scatter_layout import Mode
 from phantom_tools.zemax.zemax_session import Run, plain
+from phantom_tools.zemax.zrd_reading import ReadSetup, read_zrd
 
 LOG = logging.getLogger("phantom_zemax")
 
@@ -183,29 +184,71 @@ FACE_TEST_RAYS = 2000
 FACE_TEST_DEPTH_UM = 50
 
 
-def find_top_face(
-    zos: Any, run: Run, work: Path, *, water_index: float, sampling: str, max_segments: int, **build
-) -> dict[str, Any]:
-    """Which face of the tissue cube touches the coverslip, found by absorbing one face at a time.
+TOP_FACE_WORDS = ("back", "rear")
+LEFT_SCENE_LIMIT = 1e-3  # fraction of the power that may leave the closed cube into air
+ABSORPTION_EFFECT_MIN = 0.01  # the closed cube must lose at least this fraction less to air
 
-    A Rectangular Volume has three faces for coat/scatter settings (Z0), and which is the top is
-    not known. Isotropic rays from a source 50 um deep, without scattering, that go up must leave by
-    the top face. So: trace once with the faces as they are (the baseline detector flux), then once
-    for each face with that face alone absorbing. The face whose absorption removes the flux (below
-    1 % of the baseline) is the top; the others leave it alone.
+
+def top_face_from_names(faces: list[dict[str, Any]]) -> int:
+    """The number of the tissue's top face from the faces' names.
+
+    The cube is placed with its front face at z = -10 mm (the object's own z) and extends +z, so
+    its **back face** is at z = 0, touching the coverslip. Z0's fourth run named a Rectangular
+    Volume's faces ``0, Side Faces``, ``1, Front Face`` and ``2, Back Face``, and absorbing face 1
+    changed the detector's flux while absorbing face 2 did not, which fits Front at the bottom.
+    The name is the evidence here because face 2 cannot be tested by absorbing it (see
+    ``find_top_face``).
 
     Raises
     ------
     RuntimeError
-        If no face, or more than one, removes the flux. If none does, ``FaceIs = Absorbing`` has no
-        effect on the trace (the message says so, with the fresh read-back of each face); give
-        ``--tissue-top-face`` only if the flux can be read but the test is wrong.
+        If not exactly one face is named back or rear.
+    """
+    found = [
+        face["face"]
+        for face in faces
+        if any(word in str(face["name"]).lower() for word in TOP_FACE_WORDS)
+    ]
+    if len(found) != 1:
+        raise RuntimeError(
+            f"expected one face named back or rear among {[f['name'] for f in faces]}: "
+            "give --tissue-top-face"
+        )
+    return found[0]
+
+
+def find_top_face(
+    zos: Any, run: Run, work: Path, *, water_index: float, sampling: str, max_segments: int, **build
+) -> dict[str, Any]:
+    """The tissue's top face (the one touching the coverslip), checked by where the power goes.
+
+    The top is the face named *Back Face* (``top_face_from_names``). It cannot be found by making
+    it absorbing: it is coincident with the coverslip's front face, and where two objects share a
+    face OpticStudio's nesting rule lets the later object in the editor (the coverslip) govern it
+    (Zemax's support article on overlapping objects says this for overlaps, and no source found
+    says it for exactly coincident faces), so the tissue's setting for that face has no effect, as
+    Z0's fourth run saw (flux 0.516 W before and after). What matters is the other faces:
+    two traces without scattering, one with every face as it is (the cube in air: light leaves by
+    the sides and bottom) and one with every face but the top absorbing. The check passes when the
+    first loses power to air (``left_the_scene``) and the second loses almost none, so the setting
+    took effect on the sides and bottom, and the top stays open.
+
+    Also traces with the sides alone, and the bottom alone, absorbing. They give the same detector
+    flux when rays that return upwards need both (a ray that total-internally reflects off a side
+    and then the bottom is removed by either), as Z0's fourth run saw (0.4945 W each).
+
+    Raises
+    ------
+    RuntimeError
+        If the top face cannot be named, or making the other faces absorbing leaves more than
+        0.1 % of the power leaving into air, or changes nothing.
 
     Returns
     -------
     dict
-        ``top_face``, the baseline flux, the flux (W) with each face absorbing, and each face's
-        read-back state.
+        ``top_face``, its name, and the power fractions (detector, left the scene, absorbed at
+        object 1) with the faces as they are, with all but the top absorbing, and with each other
+        face absorbing alone.
     """
     kwargs = dict(
         scattering_length_um=layout.SCATTERING_LENGTHS_UM[-1],
@@ -217,33 +260,53 @@ def find_top_face(
         **build,
     )
 
-    def flux_of(name: str, **options: Any) -> tuple[float, dict[str, Any]]:
+    def traced(name: str, **options: Any) -> dict[str, Any]:
         description = scene.build_scene(zos, run, **kwargs, **options)
         scene.save_scene(run.oss, work / f"{name}.zmx")
-        trace_scene(zos, run, layout.MODES["no_fresnel"], f"{name}.ZRD", scatter=False)
-        value = detector_flux(run.oss, scene.DETECTOR).get("pixel_0")
-        if not isinstance(value, float):
-            raise RuntimeError(
-                f"the detector's flux cannot be read ({value}): give --tissue-top-face"
+        trace = trace_scene(zos, run, layout.MODES["no_fresnel"], f"{name}.ZRD", scatter=False)
+        source = ZrdSource(run.oss, trace["zrd_path"])
+        try:
+            summary = read_zrd(
+                source.open,
+                ReadSetup(scene.DETECTOR, scene.COVERSLIP, description["system"]["trace_cap"]),
+                reader="auto",
             )
-        return value, description
+        finally:
+            source.close()
+        fractions = summary.budget(layout.SOURCE_POWER_W)["fractions_of_emitted"]
+        return {
+            "detector_flux_w": detector_flux(run.oss, scene.DETECTOR).get("pixel_0"),
+            "fractions_of_emitted": fractions,
+            "faces": description["tissue"]["faces"],
+        }
 
-    baseline, description = flux_of("faces_baseline", absorb_tissue_faces=False)
-    faces = [entry["face"] for entry in scene.set_tissue_faces_listing(run.oss)]
-    flux: dict[int, float] = {}
-    state: dict[int, Any] = {}
-    for face in faces:
-        flux[face], described = flux_of(f"faces_{face}", only_absorb_face=face, top_face=None)
-        state[face] = described["tissue"]["faces"]
-    removed = [face for face, value in flux.items() if value < 0.01 * baseline]
-    report = {"baseline_flux_w": baseline, "flux_w_with_face_absorbing": flux, "face_state": state}
-    if baseline <= 0:
-        raise RuntimeError(f"no light reaches the detector with the faces as they are: {report}")
-    if not removed and all(abs(v - baseline) < 0.01 * baseline for v in flux.values()):
+    baseline = traced("faces_baseline", absorb_tissue_faces=False)
+    top = top_face_from_names(scene.set_tissue_faces_listing(run.oss))
+    others = [
+        face["face"] for face in scene.set_tissue_faces_listing(run.oss) if face["face"] != top
+    ]
+    closed = traced("faces_closed", top_face=top)
+    alone = {face: traced(f"faces_only_{face}", only_absorb_face=face) for face in others}
+    left_before = baseline["fractions_of_emitted"].get("left_the_scene", 0.0)
+    left_after = closed["fractions_of_emitted"].get("left_the_scene", 0.0)
+    report = {
+        "top_face": top,
+        "top_face_name": next(
+            f["name"] for f in scene.set_tissue_faces_listing(run.oss) if f["face"] == top
+        ),
+        "faces_as_they_are": baseline,
+        "all_but_top_absorbing": closed,
+        "one_face_absorbing": {str(face): value for face, value in alone.items()},
+        "left_the_scene_before_and_after": [left_before, left_after],
+    }
+    if left_after > LEFT_SCENE_LIMIT:
         raise RuntimeError(
-            "making a face Absorbing had no effect on the detector flux, for any face "
-            f"(the setting reads back but the trace ignores it): {report}"
+            f"with every face but the top absorbing {left_after:.3f} of the power still leaves "
+            f"into air: the setting did not take effect: {report}"
         )
-    if len(removed) != 1:
-        raise RuntimeError(f"exactly one face should remove the flux, not {removed}: {report}")
-    return {"top_face": removed[0], **report}
+    if left_before - left_after < ABSORPTION_EFFECT_MIN:
+        raise RuntimeError(
+            f"making the faces absorbing changed the power leaving into air by only "
+            f"{left_before - left_after:.4f}: it cannot be told whether it took effect: {report}"
+        )
+    return report

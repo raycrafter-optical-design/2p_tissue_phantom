@@ -30,10 +30,9 @@ RAYS = {
     ],
     2: [seg(1), seg(0, 1, 1.0, {"terminated"})],
     3: [
-        seg(1),
-        seg(2, 1, 0.96, {"transmitted"}),
-        seg(2, 1, 0.04, {"reflected"}),
-        seg(DETECTOR, 2, 0.95, {"terminated"}),
+        seg(2, 0, 1.0, {"reflected", "transmitted"}, level=0),
+        seg(DETECTOR, 1, 0.95, {"terminated"}, level=1),
+        seg(0, 1, 0.04, {"terminated"}, level=1),
     ],
 }
 FLAG_PROPERTY = {name: prop for prop, name in zrd_reading.STATUS_PROPERTIES}
@@ -143,13 +142,13 @@ class TupleResults:
 def test_properties_reader_keeps_only_detector_segments():
     summary = zrd_reading.read_zrd(PropertyResults, DETECTOR, reader="properties")
     assert summary.reader == "properties"
-    assert summary.rays_read == 3 and summary.segments_read == 10
+    assert summary.rays_read == 3 and summary.segments_read == 9
     assert summary.detector_segments == 2 and summary.rays_hitting_detector == 2
     assert summary.detected_power_w == pytest.approx(0.9 + 0.95)
     assert summary.columns["ray_number"] == [1, 3]
-    assert summary.columns["segment_number"] == [4, 4]
-    assert summary.columns["ray_segments"] == [4, 4]
-    assert summary.last_hit_objects == {DETECTOR: 2, 0: 1}
+    assert summary.columns["segment_number"] == [4, 2]
+    assert summary.columns["ray_segments"] == [4, 3]
+    assert summary.last_hit_objects == {DETECTOR: 1, 0: 2}
     assert summary.max_segments_in_ray == 4
 
 
@@ -202,17 +201,22 @@ def test_bulk_scatter_walk_cannot_loop():
     assert zrd_reading.count_bulk_scatters({1: (2, True), 2: (1, True)}, 1) <= 3
 
 
-def test_interface_summary_splitting_gives_two_children_that_sum_to_the_parent():
+def test_interface_summary_groups_children_by_the_parents_own_end_event():
     segments = zrd_reading.read_all_segments(PropertyResults())
-    assert len(segments) == 10
+    assert len(segments) == 9
     summary = zrd_reading.summarise_interfaces(segments, {2: "coverslip"})
     coverslip = next(item for item in summary if item["hit_object"] == 2)
+    # the segment that ends at the coverslip splits into two children, whatever they hit next
     assert coverslip["events"] == 1 and coverslip["label"] == "coverslip"
     assert coverslip["children_per_event"] == {2: 1}
-    assert coverslip["children_power_over_parent_power"]["mean"] == pytest.approx(1.0)
+    assert coverslip["children_power_over_parent_power"]["mean"] == pytest.approx(0.99)
+    assert coverslip["by_parent_flags"]["reflected+transmitted"]["mean_children"] == 2
     by_flags = coverslip["child_power_over_parent_power_by_flags"]
-    assert by_flags["transmitted"]["mean"] == pytest.approx(0.96)
-    assert by_flags["reflected"]["mean"] == pytest.approx(0.04)
+    assert by_flags["terminated"]["mean"] == pytest.approx(0.495)
+    assert coverslip["max_deficit_over_source"] == pytest.approx(0.01)
+    example = coverslip["worst_events"][0]
+    assert example["parent"]["flags"] == ["reflected", "transmitted"]
+    assert [kid["hit_object"] for kid in example["children"]] == [DETECTOR, 0]
 
 
 def results_of(rays, kind=PropertyResults):
@@ -232,9 +236,9 @@ COVERSLIP = 2
 def test_the_energy_budget_is_the_power_of_the_terminal_segments_by_fate():
     summary = zrd_reading.read_zrd(PropertyResults, DETECTOR, reader="properties")
     # ray 1 ends at the detector (0.9); ray 2 leaves the scene (1.0); ray 3: the reflected child
-    # (0.04) ends at the coverslip, the other at the detector (0.95)
+    # (0.04) leaves the scene, the other ends at the detector (0.95)
     assert summary.fate_power_w["detector"] == pytest.approx(0.9 + 0.95)
-    assert summary.fate_power_w["left_the_scene"] == pytest.approx(1.0)
+    assert summary.fate_power_w["left_the_scene"] == pytest.approx(1.04)
     budget = summary.budget(emitted_power_w=3.0)
     assert budget["fractions_of_emitted"]["detector"] == pytest.approx(1.85 / 3.0)
     assert budget["unaccounted"] == pytest.approx(1 - sum(budget["fractions_of_emitted"].values()))
@@ -434,3 +438,74 @@ def test_the_zrd_parent_index_is_converted_in_both_readers_and_in_the_dump():
         assert [s["parent"] for s in segments] == [0, 1, 2, 3]
     dumped = zrd_reading.read_all_segments(results_of(rays)())
     assert [s["parent"] for s in dumped] == [0, 1, 2, 3]
+
+
+def split_ray(source, parent_fraction, kept, dropped_fraction, hit=2):
+    """A ray whose segment 3 (power ``parent_fraction`` of the source's) ends at an interface hit
+    and splits; ``kept`` is the surviving child's power as a fraction of the parent's and the
+    other child, ``dropped_fraction`` of the parent, is dropped (not recorded) if it is 0.
+
+    The first segment splits into segment 2 (the rest of the power, which just leaves) and
+    segment 3, so that the earlier event sums to the parent's power and only the later one is odd.
+    """
+    parent = source * parent_fraction
+    rows = [
+        seg(5, 0, source, {"reflected", "transmitted"}, level=0),
+        seg(0, 1, source - parent, {"terminated"}, level=1),
+        seg(hit, 1, parent, {"reflected", "transmitted"}, level=1),
+        seg(0, 3, parent * kept, {"terminated"}, level=2),
+    ]
+    if dropped_fraction:
+        rows.append(seg(0, 3, parent * dropped_fraction, {"terminated"}, level=2))
+    return rows
+
+
+def interfaces_of(rays):
+    return zrd_reading.summarise_interfaces(
+        zrd_reading.read_all_segments(results_of(rays)()), {2: "coverslip"}
+    )
+
+
+def test_children_dropped_below_the_cutoff_do_not_fail_the_fresnel_mapping():
+    # Z0's fourth run: sums down to 0.5 at some interfaces although the whole budget closed. A child
+    # below the Minimum Relative Ray Intensity (1e-6 of the ray's power) is dropped, so a parent
+    # at 1.5e-6 of the source that splits 0.53 / 0.47 keeps one child and sums to 0.53
+    rays = {
+        1: split_ray(1.0, 1.0, 0.996, 0.004),
+        2: split_ray(1.0, 1.5e-6, 0.53, 0),  # the 0.47 child (7e-7 of the source) is dropped
+    }
+    interfaces = interfaces_of(rays)
+    coverslip = next(item for item in interfaces if item["hit_object"] == 2)
+    assert coverslip["children_power_over_parent_power"]["min"] == pytest.approx(0.53)
+    assert coverslip["events_short"] == 1
+    assert coverslip["max_deficit_over_source"] == pytest.approx(0.47 * 1.5e-6)
+    strict = zrd_reading.mapping_verdict(interfaces, split_rays=True)
+    assert not strict["ok"] and "0.530000" in strict["problems"][0]
+    lenient = zrd_reading.mapping_verdict(interfaces, split_rays=True, min_relative_intensity=1e-6)
+    assert lenient["ok"] and lenient["events_below_cutoff"] == 1
+
+
+def test_a_deficit_above_the_cutoff_still_fails_and_is_shown_in_full():
+    rays = {1: split_ray(1.0, 1.0, 0.53, 0)}  # half the power vanishes at a full-power event
+    interfaces = interfaces_of(rays)
+    verdict = zrd_reading.mapping_verdict(interfaces, split_rays=True, min_relative_intensity=1e-6)
+    assert not verdict["ok"] and "deficit of up to 0.47" in verdict["problems"][0]
+    example = next(i for i in interfaces if i["hit_object"] == 2)["worst_events"][0]
+    assert example["deficit_over_source"] == pytest.approx(0.47)
+    assert example["parent"]["intensity_w"] == pytest.approx(1.0)
+    assert len(example["children"]) == 1
+
+
+def test_children_summing_to_more_than_the_parent_fail():
+    rays = {1: split_ray(1.0, 1.0, 0.7, 0.4)}
+    verdict = zrd_reading.mapping_verdict(
+        interfaces_of(rays), split_rays=True, min_relative_intensity=1e-6
+    )
+    assert not verdict["ok"] and "up to 1.100000" in verdict["problems"][0]
+
+
+def test_events_are_keyed_by_the_parent_not_by_what_the_children_hit_next():
+    # one parent at the coverslip; its children hit the detector and nothing: the old grouping by
+    # the first child's hit object filed the event under the detector
+    interfaces = interfaces_of({1: split_ray(1.0, 1.0, 0.996, 0.004)})
+    assert {item["hit_object"] for item in interfaces} == {2, 5}

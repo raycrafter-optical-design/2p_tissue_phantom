@@ -45,6 +45,7 @@ import math
 import sys
 import tempfile
 import time
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -496,9 +497,10 @@ def small_trace(
 def probe_tissue_faces(run: Run, work: Path) -> dict[str, Any]:
     """The tissue cube's faces (what they are by default) and which one is the top.
 
-    The top face is the one that must stay open when the sides and bottom are made absorbing;
-    ``find_top_face`` absorbs one face at a time and sees which removes the detector's flux. The
-    faces' states are recorded before the search, so that a failed search still leaves them.
+    The top face is the one that must stay open when the sides and bottom are made absorbing. It is
+    the face named Back Face; ``find_top_face`` checks that making the others absorbing stops the
+    light leaving into air (it cannot test the top by absorbing it: it is coincident with the
+    coverslip). The faces' states are recorded before the check, so that a failed check keeps them.
     """
     scene.build_scene(
         run.zos,
@@ -770,8 +772,9 @@ def truncation_estimate(depth_um: float, scattering_length_um: float, g: float) 
         "fraction_exceeding_cap_about": survive,
         "depth_um": depth_um,
         "scattering_length_um": scattering_length_um,
-        "reading": "photons still wandering after the cap; RayCrafter's mean is about 213 "
-        "events per escaping photon at 1200 um, l_s 48.95 um, with a long tail",
+        "reading": "photons still wandering after the cap, by a diffusion estimate. It was far too "
+        "high: Z0's fourth run measured 0 of 2000 rays at 1000 um, l_s 48.95 um in both modes "
+        "(RayCrafter's mean is about 213 events per escaping photon at 1200 um, l_s 48.95 um)",
     }
 
 
@@ -794,8 +797,15 @@ def probe_scene_trial(run: Run, work: Path) -> dict[str, Any]:
         report["escape_fraction"] = summary.detected_power_w / layout.SOURCE_POWER_W
         report["detector_flux_w"] = detector_flux(run.oss, scene.DETECTOR)
 
+        # the full format: the basic one may not record the face that was hit (every hit_face was 0)
         _, trace = small_trace(
-            run, mode_name, work, rays=TRIAL_RAYS, scatter=False, name="interface"
+            run,
+            mode_name,
+            work,
+            rays=TRIAL_RAYS,
+            scatter=False,
+            name="interface",
+            zrd_format="UncompressedFullData",
         )
         source = ZrdSource(run.oss, trace["zrd_path"])
         try:
@@ -804,8 +814,19 @@ def probe_scene_trial(run: Run, work: Path) -> dict[str, Any]:
             source.close()
         interfaces = summarise_interfaces(segments, scene.OBJECT_LABELS)
         report["interfaces_without_scattering"] = interfaces
+        report["hit_faces_by_object"] = {
+            str(number): dict(
+                sorted(
+                    Counter(s["hit_face"] for s in segments if s["hit_object"] == number).items()
+                )
+            )
+            for number in sorted({s["hit_object"] for s in segments})
+        }
         report["mapping_verdict"] = mapping_verdict(
-            interfaces, layout.MODES[mode_name].split_rays, ignore_objects=(0, scene.DETECTOR)
+            interfaces,
+            layout.MODES[mode_name].split_rays,
+            ignore_objects=(0, scene.DETECTOR),
+            min_relative_intensity=scene.MINIMUM_RELATIVE_INTENSITY,
         )
         report["pass_if"] = (
             "fresnel: the children of every interface hit sum to the parent's power (1.000000), and "
@@ -948,6 +969,29 @@ def summary_of(findings: dict[str, Any]) -> dict[str, Any]:
             mode: value("scene_trial", "value", mode, "mapping_verdict", "ok")
             for mode in ("fresnel", "no_fresnel")
         },
+        "mapping_problems": {
+            mode: value("scene_trial", "value", mode, "mapping_verdict", "problems")
+            for mode in ("fresnel", "no_fresnel")
+        },
+        "scene_trial_budget_unaccounted": {
+            mode: value(
+                "scene_trial", "value", mode, "hit_meaning", "budget_fractions", "unaccounted"
+            )
+            for mode in ("fresnel", "no_fresnel")
+        },
+        "scene_trial_left_the_scene": {
+            mode: value(
+                "scene_trial",
+                "value",
+                mode,
+                "hit_meaning",
+                "budget_fractions",
+                "fractions_of_emitted",
+                "left_the_scene",
+            )
+            for mode in ("fresnel", "no_fresnel")
+        },
+        "hit_faces_by_object": value("scene_trial", "value", "no_fresnel", "hit_faces_by_object"),
         "detector_hits_downward": {
             mode: value("scene_trial", "value", mode, "hit_meaning", "detector_hits_downward")
             for mode in ("fresnel", "no_fresnel")

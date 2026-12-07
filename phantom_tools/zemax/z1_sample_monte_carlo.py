@@ -22,9 +22,9 @@ Polarization on, so reflected child rays go back into the tissue; RayCrafter ``f
 RayCrafter ``fresnel=False``). Splitting off with polarization on is not offered: it matches neither.
 
 The cube's sides and bottom are made **absorbing** (RayCrafter loses a photon that leaves by them);
-the detector is made absorbing too (a detector with no material is transparent). Which of the cube's
-faces is the top is found first, by tracing with one face open at a time (``--tissue-top-face``
-skips that).
+the detector is made absorbing too (a detector with no material is transparent). The cube's top
+is its Back Face (face 2 of three: sides, front = bottom, back = top), found by name and checked by
+a trace first (``--tissue-top-face`` skips that); it stays open because it touches the coverslip.
 
 Each run writes, in ``zemax_runs/z1_sample_only/Zemax_reference_output/<set>/<mode>/ls_<..>um/
 depth_<..>um/``, ``rays.csv.gz`` (the rays that reached the detector in the water, and the
@@ -758,6 +758,7 @@ def interface_probe(
                 interfaces,
                 layout.MODES[mode_name].split_rays,
                 ignore_objects=(0, scene.DETECTOR),
+                min_relative_intensity=scene.MINIMUM_RELATIVE_INTENSITY,
             )
             return {
                 "what": "energy at each interface, with bulk scattering off",

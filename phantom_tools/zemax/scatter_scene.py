@@ -581,9 +581,11 @@ def set_tissue_faces(
     total internal reflection beyond 48.5 deg). With ``open_face`` None every face is absorbing.
     With ``only_face`` given, that face alone is made absorbing (``find_top_face`` uses this).
 
-    A Rectangular Volume has **three** faces here (Z0: ``NumberOfFaces`` is 3, numbered from 0): by
-    the Cylinder Volume's pattern, 0 is the four sides, 1 the front (the end at the object's z) and
-    2 the rear; ``find_top_face`` finds which one touches the coverslip, not this docstring.
+    A Rectangular Volume has **three** faces here (Z0: ``NumberOfFaces`` is 3, numbered from 0):
+    ``0, Side Faces`` (all four), ``1, Front Face`` (at the object's z, here the bottom, -10 mm) and
+    ``2, Back Face`` (the top, z = 0, touching the coverslip). The top is left as it is: it is
+    coincident with the coverslip's front face and the later object (the coverslip) governs a shared
+    face, so a setting on the tissue's Back Face has no effect (Z0, fourth run).
 
     Each face is switched to custom settings first (``UseCustomSettings``, when ``IsCustom`` is
     false), set, and then **read again from a fresh** ``GetFaceData`` **and from the object
