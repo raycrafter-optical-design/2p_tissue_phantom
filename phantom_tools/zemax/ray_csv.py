@@ -4,8 +4,14 @@ Each run folder (``zemax_runs/z1_sample_only/Zemax_reference_output/<set>/<mode>
 depth_<..>um/``) holds:
 
 ``rays.csv.gz``
-    One row for every ray segment that **hit the detector in the water** (that is the rays that
-    escaped the sample and the coverslip). Gzipped CSV with the header row below. Positions are in
+    Two kinds of row, told apart by ``hit_object`` (the object numbers are in
+    ``meta["object_numbers"]``): every ray segment that **hit the detector in the water**
+    (``hit_object`` = detector: the rays that escaped the sample and the coverslip), and every
+    segment that **entered the coverslip through its bottom face** (``hit_object`` = coverslip,
+    z = 0, N > 0, not a reflection), for comparison at the tissue top. Whether a segment's direction
+    is the one before or after the interaction is settled by Z0's ray dump, not assumed here: for the
+    coverslip rows it is the direction in the glass if it is "after" (refract back with Snell's
+    law to compare with a direction in the tissue). Gzipped CSV with the header row below. Positions are in
     millimetres in the scene's coordinates (the axis of the source is x = y = 0; the coverslip's
     top is z = 0.1 mm), directions are unit cosines with **N > 0 pointing up, into the water**.
     ``intensity_w`` is the segment's power in watts for a source of ``source_power_w`` watts
@@ -60,6 +66,8 @@ RAY_COLUMNS: tuple[tuple[str, str, str, str], ...] = (
         "bulk-scatter events on this segment's ancestry; -1 if not read",
     ),
     ("status_flags", "int", "%d", "bit mask, see STATUS_BITS; -1 if not read"),
+    ("hit_object", "int", "%d", "NSC object the segment hit: the detector or the coverslip"),
+    ("hit_face", "int", "%d", "that object's face number (-1 if not read)"),
 )
 COLUMN_NAMES = tuple(column[0] for column in RAY_COLUMNS)
 INTEGER_COLUMNS = tuple(column[0] for column in RAY_COLUMNS if column[1] == "int")
@@ -90,6 +98,7 @@ REQUIRED_META = (
     "tissue_index",
     "water_index",
     "wavelength_um",
+    "object_numbers",
 )
 
 
@@ -155,17 +164,19 @@ class RayRun:
     rays: dict[str, np.ndarray]
     meta: dict[str, Any]
 
-    def relative_weights(self) -> np.ndarray:
-        """Each segment's power as a fraction of one launched ray's initial power.
+    def rows_at(self, kind: str) -> np.ndarray:
+        """A boolean mask of the rows at ``kind``: ``"detector"`` or ``"coverslip"``."""
+        return self.rays["hit_object"] == self.meta["object_numbers"][kind]
 
-        The sum over segments divided by ``rays_launched`` is the escape fraction.
-        """
+    def relative_weights(self) -> np.ndarray:
+        """Each segment's power as a fraction of one launched ray's initial power."""
         initial = self.meta["source_power_w"] / self.meta["rays_launched"]
         return self.rays["intensity_w"] / initial
 
     def escape_fraction(self) -> float:
-        """Detected power over emitted power, from the rows (check against ``meta``)."""
-        return float(self.relative_weights().sum() / self.meta["rays_launched"])
+        """Power at the detector over emitted power, from the rows (check against ``meta``)."""
+        weights = self.relative_weights()[self.rows_at("detector")]
+        return float(weights.sum() / self.meta["rays_launched"])
 
     def polar_angle_deg(self) -> np.ndarray:
         """The angle from the +z axis (the normal, into the water), in degrees."""

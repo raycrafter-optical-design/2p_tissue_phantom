@@ -6,8 +6,10 @@ rather than stopping the run.
 
 **ASSUMPTIONS to be confirmed by ``z0_capability_check.py``:**
 
-* ``SaveRaysFile`` accepts an absolute path. If the ZRD is not found there it is looked for beside
-  the scene file, and ``zrd_found_at`` says where it was.
+* ``SaveRaysFile`` is a bare file name and the ZRD is written beside the saved system file (the
+  Ansys examples do this: "saves to same directory as lens file"). So the system is saved in the ZRD
+  scratch folder first, and ``zrd_found_at`` says where the ZRD was found. A ZRD must never be in
+  the run's output folder, which is copied into the repository.
 * ``tool.Filter`` is the ray-save filter and takes the same strings as OpticStudio's filter box
   (``H<n>``: the ray hit object n; ``B<n>``: it bulk scattered in object n).
 * ``NCE.GetDetectorData(object, pixel, 0)`` returns ``(ok, value)``, the flux in watts, and pixel 0
@@ -21,6 +23,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+from phantom_tools.zemax import scatter_layout as layout
+from phantom_tools.zemax import scatter_scene as scene
 from phantom_tools.zemax.scatter_layout import Mode
 from phantom_tools.zemax.zemax_session import Run, plain
 
@@ -46,7 +50,7 @@ def trace_scene(
     zos: Any,
     run: Run,
     mode: Mode,
-    zrd_path: Path,
+    zrd_name: str,
     *,
     seed: int = 1,
     cores: int | None = None,
@@ -54,7 +58,9 @@ def trace_scene(
     zrd_filter: str | None = None,
     scatter: bool = True,
 ) -> dict[str, Any]:
-    """Run the NSC ray trace of the scene in ``run.oss`` and save the rays to ``zrd_path``.
+    """Run the NSC ray trace of the scene in ``run.oss`` and save the rays to ``zrd_name``.
+
+    The system must have been saved already (``scene.save_scene``); the ZRD is written beside it.
 
     Returns
     -------
@@ -70,7 +76,7 @@ def trace_scene(
         tool.ScatterNSCRays = scatter
         tool.IgnoreErrors = True
         tool.SaveRays = True
-        tool.SaveRaysFile = str(zrd_path)
+        tool.SaveRaysFile = zrd_name
         try:
             tool.ZRDFormat = getattr(zos.ZOSAPI.Tools.RayTrace.ZRDFormatType, zrd_format)
         except Exception as error:  # noqa: BLE001
@@ -98,28 +104,27 @@ def trace_scene(
     if not report["succeeded"]:
         raise RuntimeError(f"NSC ray trace failed: {report['error_message']}")
     system_file = str(run.oss.SystemFile)
-    found = find_zrd(zrd_path, Path(system_file).parent if system_file else None)
-    report["zrd_found_at"] = str(found)
+    if not system_file:
+        raise RuntimeError("the system has not been saved, so the ZRD's place is unknown")
+    found = find_zrd(zrd_name, Path(system_file).parent)
+    report["zrd_found_at"] = plain(str(found))
     report["zrd_bytes"] = found.stat().st_size
     report["zrd_path"] = found
     return report
 
 
-def find_zrd(requested: Path, scene_folder: Path | None) -> Path:
-    """Where the ZRD is: the requested path, else beside the scene file.
+def find_zrd(name: str, scene_folder: Path) -> Path:
+    """The ZRD written beside the saved system.
 
     Raises
     ------
     FileNotFoundError
-        If it is in neither place.
+        If it is not there.
     """
-    candidates = [requested]
-    if scene_folder is not None:
-        candidates.append(scene_folder / requested.name)
-    for candidate in candidates:
-        if candidate.exists():
-            return candidate
-    raise FileNotFoundError(f"no ZRD at {[str(c) for c in candidates]}")
+    found = scene_folder / name
+    if not found.exists():
+        raise FileNotFoundError(f"no ZRD {name!r} beside the saved system in {scene_folder}")
+    return found
 
 
 def detector_flux(oss: Any, detector_object: int) -> dict[str, Any]:
@@ -146,8 +151,15 @@ class ZrdSource:
         self.readers: list[Any] = []
 
     def open(self) -> Any:
-        """A fresh ``IZRDReaderResults`` for the file."""
+        """A fresh ``IZRDReaderResults`` for the file.
+
+        OpticStudio lets one system tool be open at a time (a second ``Open...`` returns None), so
+        the reader opened before is closed first.
+        """
+        self.close()
         reader = self.oss.Tools.OpenRayDatabaseReader()
+        if reader is None:
+            raise RuntimeError("OpenRayDatabaseReader returned None (another tool is open?)")
         self.readers.append(reader)
         reader.ZRDFile = str(self.path)
         if self.reader_filter:
@@ -165,3 +177,53 @@ class ZrdSource:
             except Exception as error:  # noqa: BLE001
                 LOG.debug("closing a ZRD reader: %s", error)
         self.readers.clear()
+
+
+FACE_TEST_RAYS = 2000
+FACE_TEST_DEPTH_UM = 50
+
+
+def find_top_face(
+    zos: Any, run: Run, work: Path, *, water_index: float, sampling: str, max_segments: int, **build
+) -> dict[str, Any]:
+    """Which face of the tissue cube touches the coverslip (OpticStudio's face numbering is not known).
+
+    Builds the scene with every tissue face absorbing except one, traces 2000 rays without
+    scattering, and reads the detector's flux. Only the top face lets light reach the detector, so
+    the face with the flux is the top. Raises ``RuntimeError`` if no face, or more than one, lets
+    light through (or the flux cannot be read; then give ``--tissue-top-face``).
+
+    Returns
+    -------
+    dict
+        ``top_face`` and the flux (W) found for each face.
+    """
+    kwargs = dict(
+        scattering_length_um=layout.SCATTERING_LENGTHS_UM[-1],
+        depth_um=FACE_TEST_DEPTH_UM,
+        ray_count=FACE_TEST_RAYS,
+        water_index=water_index,
+        sampling=sampling,
+        max_segments=max_segments,
+        **build,
+    )
+    faces = [
+        entry["face"]
+        for entry in scene.build_scene(zos, run, top_face=None, **kwargs)["tissue"]["faces"]
+    ]
+    flux: dict[int, float] = {}
+    for face in faces:
+        scene.build_scene(zos, run, top_face=face, **kwargs)
+        scene.save_scene(run.oss, work / "faces.zmx")
+        trace_scene(zos, run, layout.MODES["no_fresnel"], "faces.ZRD", scatter=False)
+        value = detector_flux(run.oss, scene.DETECTOR).get("pixel_0")
+        if not isinstance(value, float):
+            raise RuntimeError(
+                f"the detector's flux cannot be read ({value}): give --tissue-top-face"
+            )
+        flux[face] = value
+    best = max(flux.values())
+    lit = [face for face, value in flux.items() if value > 1e-3 * best]
+    if best <= 0 or len(lit) != 1:
+        raise RuntimeError(f"the top face is not the only one that lets light through: {flux}")
+    return {"top_face": lit[0], "detector_flux_w_by_open_face": flux}

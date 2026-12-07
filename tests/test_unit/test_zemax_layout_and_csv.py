@@ -115,6 +115,7 @@ def meta_for(**changes):
         schema_version=ray_csv.SCHEMA_VERSION,
         rays_launched=100,
         source_power_w=1.0,
+        object_numbers={"coverslip": 2, "detector": 4},
     )
     meta.update(changes)
     return meta
@@ -125,12 +126,14 @@ def test_load_run_gives_weights_and_the_escape_fraction_of_a_known_run(tmp_path)
     columns = example_columns(40)
     columns["intensity_w"] = np.full(40, 0.01)
     columns["N"] = np.full(40, 0.5)
+    columns["hit_object"] = np.full(40, 4)
     ray_csv.write_rays(tmp_path / ray_csv.RAYS_FILE, columns)
     (tmp_path / ray_csv.META_FILE).write_text(json.dumps(meta_for()))
     run = ray_csv.load_run(tmp_path)
     assert run.escape_fraction() == pytest.approx(0.4)
     np.testing.assert_allclose(run.relative_weights(), 1.0)
     np.testing.assert_allclose(run.polar_angle_deg(), 60.0)
+    assert run.rows_at("detector").all() and not run.rows_at("coverslip").any()
     np.testing.assert_allclose(run.radius_um(), 1000 * np.hypot(columns["x_mm"], columns["y_mm"]))
 
 

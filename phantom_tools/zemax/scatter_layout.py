@@ -15,6 +15,11 @@ N-BK7 coverslip and then water. Everything is in millimetres, with z up (towards
 
 Where a source slab of 1 um thickness sits is a convention: its **top face** is at depth ``d``, so
 the slab lies wholly inside the tissue even for ``d = 0`` (its centre is 0.5 um deeper than ``d``).
+
+The cube's sides and bottom, and the detector, are absorbing (RayCrafter treats the sample's sides
+and bottom as lost exits). Water is 1.33588 and N-BK7 1.52016 at 520 nm, RayCrafter's values.
+Failed runs, superseded output and session logs are kept beside, not inside, the append-only
+reference-output folder.
 """
 
 from __future__ import annotations
@@ -43,7 +48,10 @@ SOURCE_FULL_WIDTH_MM = (0.1, 0.1, 0.001)  # the object's parameters are half-wid
 COVERSLIP_THICKNESS_MM = 0.1
 COVERSLIP_GLASS = "N-BK7"
 WATER_THICKNESS_MM = 2.0
-DEFAULT_WATER_INDEX = 1.335  # not fixed by the plan: set it to RayCrafter's water at 520 nm
+# RayCrafter's WATER (Optiland H2O, Daimon and Masumura 2007, 20 C) at 520 nm; 1.333403 at 587.56 nm
+DEFAULT_WATER_INDEX = 1.33588
+COVERSLIP_INDEX = 1.52016  # N-BK7 at 520 nm, as RayCrafter has it (checked against OpticStudio's)
+COVERSLIP_INDEX_TOLERANCE = 1e-4
 DETECTOR_STANDOFF_MM = 0.02  # above the coverslip, inside the water
 
 # --- the quick first run -------------------------------------------------------------------------
@@ -150,3 +158,19 @@ def run_folder(point: GridPoint, run_set: str, root: Path = Z1_FOLDER) -> Path:
 def is_done(point: GridPoint, run_set: str, root: Path = Z1_FOLDER) -> bool:
     """Whether the run's output exists (its ``run.json`` is written last)."""
     return (run_folder(point, run_set, root) / "run.json").exists()
+
+
+# Not reference output (so a glob over Zemax_reference_output never finds a failed or old run):
+def failed_folder(point: GridPoint, run_set: str, stamp: str, root: Path = Z1_FOLDER) -> Path:
+    """Where a run that failed is kept: ``<root>/failed_runs/<set>/<stamp>/<point>``."""
+    return root / "failed_runs" / run_set / stamp / point.folder
+
+
+def superseded_folder(run_set: str, stamp: str, root: Path = Z1_FOLDER) -> Path:
+    """Where output replaced by ``--overwrite`` goes: ``<root>/superseded/<set>/<stamp>``."""
+    return root / "superseded" / run_set / stamp
+
+
+def sessions_folder(root: Path = Z1_FOLDER) -> Path:
+    """Where each session's log and summary go: ``<root>/sessions``."""
+    return root / "sessions"

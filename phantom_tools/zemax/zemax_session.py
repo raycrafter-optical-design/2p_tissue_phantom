@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import re
 import time
 import traceback
 from collections.abc import Callable
@@ -20,24 +21,34 @@ from typing import Any
 LOG = logging.getLogger("phantom_zemax")
 
 
+# A user's home folder in a Windows or POSIX path, e.g. C:\\Users\\jane or /Users/jane
+HOME_FOLDER = re.compile(r"(?i)(?:[a-z]:)?[\\/]+(?:users|home)[\\/]+[^\\/\s'\"]+")
+
+
+def scrub(text: str) -> str:
+    """Replace any user's home folder in ``text`` by ``<home>``: run.json and run.log are committed."""
+    return HOME_FOLDER.sub("<home>", text)
+
+
 def plain(value: Any) -> Any:
-    """A .NET value as something JSON can hold; numbers that are not finite become None."""
+    """A .NET value as something JSON can hold; numbers that are not finite become None.
+
+    Text is scrubbed of home folders (``scrub``).
+    """
     if isinstance(value, float):
         return value if math.isfinite(value) else None
-    if isinstance(value, bool | int | str) or value is None:
+    if isinstance(value, str):
+        return scrub(value)
+    if isinstance(value, bool | int) or value is None:
         return value
     if isinstance(value, list | tuple):
         return [plain(item) for item in value]
-    return str(value)
+    return scrub(str(value))
 
 
 def anonymise_path(text: str) -> str:
-    """Replace a user's home folder in a Windows or POSIX path by ``~`` (run.json is committed)."""
-    parts = str(text).replace("\\", "/").split("/")
-    for index, part in enumerate(parts[:-1]):
-        if part.lower() in ("users", "home") and index + 1 < len(parts) - 1:
-            return "/".join([*parts[: index + 1], "~", *parts[index + 2 :]])
-    return str(text)
+    """A path with the user's home folder replaced by ``<home>`` (alias of ``scrub``)."""
+    return scrub(str(text))
 
 
 def member_names(enumeration: Any) -> list[str]:
@@ -126,6 +137,14 @@ class Run:
         LOG.info("ok     %s (%.1f s)", key, time.monotonic() - started)
         return value
 
+    def fatal(self, message: str) -> None:
+        """Something that makes the run's numbers untrustworthy: logged, and the run is failed.
+
+        A failed run is kept in ``failed_runs/``, not in the reference output (see ``z1``).
+        """
+        LOG.error("FATAL %s", message)
+        self.failed.append(message)
+
     def warn(self, message: str) -> None:
         """Log a warning and keep it for ``run.json``."""
         LOG.warning("WARNING %s", message)
@@ -187,9 +206,19 @@ def start_logging() -> None:
     LOG.setLevel(logging.DEBUG)
 
 
+class _ScrubFilter(logging.Filter):
+    """Removes home folders from every record that goes to a log file."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        record.msg = scrub(record.getMessage())
+        record.args = ()
+        return True
+
+
 def add_file_log(path: Path) -> logging.Handler:
     """Also log (tracebacks included) to ``path``; remove the handler with ``LOG.removeHandler``."""
     handler = logging.FileHandler(path, mode="w", encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
+    handler.addFilter(_ScrubFilter())
     LOG.addHandler(handler)
     return handler

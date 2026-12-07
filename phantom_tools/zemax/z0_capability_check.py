@@ -58,6 +58,7 @@ from phantom_tools.zemax.scatter_trace import (  # noqa: E402
     ZRD_FORMATS,
     ZrdSource,
     detector_flux,
+    find_top_face,
     trace_scene,
 )
 from phantom_tools.zemax.zemax_session import (  # noqa: E402
@@ -72,12 +73,17 @@ from phantom_tools.zemax.zemax_session import (  # noqa: E402
     start_logging,
 )
 from phantom_tools.zemax.zrd_reading import (  # noqa: E402
+    ReadSetup,
+    mapping_verdict,
     read_all_segments,
     read_zrd,
     summarise_interfaces,
 )
 
 TRIAL_RAYS = 2000
+MAX_SEGMENTS = 100_000
+FOUND: dict[str, Any] = {}  # what earlier probes found that later ones use (the top face)
+SETUP = ReadSetup(scene.DETECTOR, scene.COVERSLIP, MAX_SEGMENTS)
 TRIAL_SCATTERING_LENGTH_UM = 97.90
 TRIAL_DEPTH_UM = 400
 DUMP_RAYS = 3
@@ -390,7 +396,11 @@ def probe_system_settings(run: Run) -> dict[str, Any]:
 def small_trace(
     run: Run, mode_name: str, work: Path, *, rays: int, scatter: bool = True, **trace_options: Any
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Z1's scene for the trial point, saved and traced; return ``(scene description, trace)``."""
+    """Z1's scene for the trial point, saved and traced; return ``(scene description, trace)``.
+
+    The scene is saved in ``work`` and the ZRD is written beside it. The tissue's faces are made
+    absorbing (except the top) once the tissue_faces probe has found the top face.
+    """
     point = layout.GridPoint(mode_name, TRIAL_SCATTERING_LENGTH_UM, TRIAL_DEPTH_UM)
     description = scene.build_scene(
         run.zos,
@@ -399,6 +409,9 @@ def small_trace(
         depth_um=point.depth_um,
         ray_count=rays,
         water_index=layout.DEFAULT_WATER_INDEX,
+        max_segments=MAX_SEGMENTS,
+        top_face=FOUND.get("top_face"),
+        absorb_tissue_faces="top_face" in FOUND,
     )
     scene.save_scene(run.oss, work / "trial.zmx")
     name = trace_options.pop("name", f"trial_{mode_name}")
@@ -406,11 +419,54 @@ def small_trace(
         run.zos,
         run,
         layout.MODES[mode_name],
-        work / f"{name}.ZRD",
+        f"{name}.ZRD",
         scatter=scatter,
         **trace_options,
     )
     return description, trace
+
+
+def probe_tissue_faces(run: Run, work: Path) -> dict[str, Any]:
+    """The tissue cube's faces (names, what they are by default) and which one is the top.
+
+    The top face is the one that must stay open when the sides and bottom are made absorbing;
+    find_top_face traces with each face open in turn and sees which lets light reach the detector.
+    """
+    scene.build_scene(
+        run.zos,
+        run,
+        scattering_length_um=TRIAL_SCATTERING_LENGTH_UM,
+        depth_um=TRIAL_DEPTH_UM,
+        ray_count=TRIAL_RAYS,
+        water_index=layout.DEFAULT_WATER_INDEX,
+        max_segments=MAX_SEGMENTS,
+        absorb_tissue_faces=False,
+    )
+    coat = run.oss.NCE.GetObjectAt(scene.TISSUE).CoatScatterData
+    faces = scene.face_indices(coat)
+    found: dict[str, Any] = {
+        "number_of_faces": int(coat.NumberOfFaces),
+        "face_numbering_from": faces[0],
+        "defaults": [
+            {
+                "face": face,
+                "name": str(coat.GetFaceData(face).FaceName),
+                "face_is": str(coat.GetFaceData(face).FaceIs),
+            }
+            for face in faces
+        ],
+    }
+    result = find_top_face(
+        run.zos,
+        run,
+        work,
+        water_index=layout.DEFAULT_WATER_INDEX,
+        sampling="Sobol",
+        max_segments=MAX_SEGMENTS,
+    )
+    FOUND["top_face"] = result["top_face"]
+    found["search"] = result
+    return found
 
 
 def probe_nsc_trace(run: Run, work: Path) -> dict[str, Any]:
@@ -444,11 +500,19 @@ def probe_nsc_trace(run: Run, work: Path) -> dict[str, Any]:
                 zrd_format=format_name,
                 name=f"format_{format_name}",
             )
+            source = ZrdSource(run.oss, trace["zrd_path"])
+            try:
+                summary = read_zrd(source.open, SETUP, reader="auto")
+            finally:
+                source.close()
             return {
                 "bytes": trace["zrd_bytes"],
                 "seconds": trace["seconds"],
                 "found_at": anonymise_path(trace["zrd_found_at"]),
                 "tool_settings": trace["tool_settings"],
+                "read": summary.as_dict(),
+                "has_parents_and_power": summary.detected_power_w > 0
+                and bool(summary.fate_power_w),
             }
 
         found["formats"][format_name] = _try(trace_format)
@@ -486,7 +550,7 @@ def probe_zrd_reader(run: Run, work: Path) -> dict[str, Any]:
 
             def read(reader: str = reader) -> dict[str, Any]:
                 started = time.monotonic()
-                summary = read_zrd(source.open, scene.DETECTOR, reader=reader)
+                summary = read_zrd(source.open, SETUP, reader=reader)
                 return {**summary.as_dict(), "seconds": round(time.monotonic() - started, 2)}
 
             found["readers"][reader] = _try(read)
@@ -499,7 +563,7 @@ def probe_zrd_reader(run: Run, work: Path) -> dict[str, Any]:
                 )
                 and abs(properties["detected_power_w"] - tuples["detected_power_w"]) < 1e-12
             )
-        summary = read_zrd(source.open, scene.DETECTOR, reader="auto")
+        summary = read_zrd(source.open, SETUP, reader="auto")
         found["auto_reader_used"] = summary.reader
         found["detector_hits"] = hit_meaning(summary, description)
         found["detector_flux_w"] = detector_flux(run.oss, scene.DETECTOR)
@@ -525,21 +589,37 @@ def tuple_dump(results: Any) -> list[Any]:
 
 
 def hit_meaning(summary: Any, description: dict[str, Any]) -> dict[str, Any]:
-    """Where and how detector hits sit: z against the detector's, and the sign of N."""
-    z = summary.columns["z_mm"]
-    n = summary.columns["N"]
-    if not z:
-        return {"hits": 0}
-    return {
-        "hits": len(z),
-        "z_mm_min": min(z),
-        "z_mm_max": max(z),
-        "detector_z_mm": description["detector"]["z_mm"],
-        "N_min": min(n),
-        "N_max": max(n),
-        "reading": "z equal to the detector's and N > 0 means the segment is the arrival at the "
-        "detector with the direction it arrived in",
+    """Where and how detector hits sit: z against the detector's, the sign of N, hits per ray.
+
+    The Z0 pass line: detector_hits_downward is 0 (the detector absorbs, so no light comes back
+    down through it) and, with splitting off, rays_with_multiple_detector_hits is 0.
+    """
+    rows = [
+        index for index, hit in enumerate(summary.columns["hit_object"]) if hit == scene.DETECTOR
+    ]
+    z = [summary.columns["z_mm"][i] for i in rows]
+    n = [summary.columns["N"][i] for i in rows]
+    found: dict[str, Any] = {
+        "hits": len(rows),
+        "detector_hits_downward": summary.detector_hits_downward,
+        "rays_with_multiple_detector_hits": summary.rays_with_multiple_detector_hits,
+        "coverslip_entry_segments": summary.coverslip_entry_segments,
+        "detector_material": description["detector"]["material"],
+        "budget_fractions": summary.budget(layout.SOURCE_POWER_W),
+        "rays_truncated": summary.rays_truncated,
+        "rays_with_errors": summary.rays_with_errors,
     }
+    if rows:
+        found.update(
+            z_mm_min=min(z),
+            z_mm_max=max(z),
+            detector_z_mm=description["detector"]["z_mm"],
+            N_min=min(n),
+            N_max=max(n),
+            reading="z equal to the detector's and N > 0 means the segment is the arrival at the "
+            "detector with the direction it arrived in",
+        )
+    return found
 
 
 def filter_test(run: Run, work: Path, hits: dict[str, Any]) -> dict[str, Any]:
@@ -550,7 +630,7 @@ def filter_test(run: Run, work: Path, hits: dict[str, Any]) -> dict[str, Any]:
     )
     source = ZrdSource(run.oss, trace["zrd_path"])
     try:
-        summary = read_zrd(source.open, scene.DETECTOR, reader="auto")
+        summary = read_zrd(source.open, SETUP, reader="auto")
     finally:
         source.close()
     return {
@@ -574,10 +654,11 @@ def probe_scene_trial(run: Run, work: Path) -> dict[str, Any]:
         report["trace"] = {k: v for k, v in trace.items() if k != "zrd_path"}
         source = ZrdSource(run.oss, trace["zrd_path"])
         try:
-            summary = read_zrd(source.open, scene.DETECTOR, reader="auto")
+            summary = read_zrd(source.open, SETUP, reader="auto")
         finally:
             source.close()
         report["zrd"] = summary.as_dict()
+        report["hit_meaning"] = hit_meaning(summary, description)
         report["escape_fraction"] = summary.detected_power_w / layout.SOURCE_POWER_W
         report["detector_flux_w"] = detector_flux(run.oss, scene.DETECTOR)
 
@@ -589,8 +670,16 @@ def probe_scene_trial(run: Run, work: Path) -> dict[str, Any]:
             segments = read_all_segments(source.open())
         finally:
             source.close()
-        report["interfaces_without_scattering"] = summarise_interfaces(
-            segments, scene.OBJECT_LABELS
+        interfaces = summarise_interfaces(segments, scene.OBJECT_LABELS)
+        report["interfaces_without_scattering"] = interfaces
+        report["mapping_verdict"] = mapping_verdict(
+            interfaces, layout.MODES[mode_name].split_rays, ignore_objects=(0, scene.DETECTOR)
+        )
+        report["pass_if"] = (
+            "fresnel: the children of every interface hit sum to the parent's power (1.000000), and "
+            "some hits have two children, the reflected one about 0.0042 near normal incidence at "
+            "tissue/N-BK7 and at N-BK7/water. no_fresnel: one child per hit with the full power "
+            "(1.000000); 0.996 near normal would mean the transmitted ray keeps the weight T."
         )
         found[mode_name] = report
     return found
@@ -614,6 +703,11 @@ STEPS: dict[str, tuple[str, Callable[..., dict[str, Any]], bool]] = {
     "sources": ("source sampling (Sobol?) and bulk-scatter modes", probe_sources, False),
     "materials": ("model glass and reading an NSC index", probe_materials, False),
     "system_settings": ("NSC segment and ray-power limits", probe_system_settings, False),
+    "tissue_faces": (
+        "the tissue cube's faces and which is the top (the rest are made absorbing)",
+        probe_tissue_faces,
+        True,
+    ),
     "nsc_trace": ("NSC ray-trace tool, ZRD formats and sizes", probe_nsc_trace, True),
     "zrd_reader": (
         "Tools.OpenRayDatabaseReader: readers, filter, meaning of a hit",
@@ -687,14 +781,31 @@ def summary_of(findings: dict[str, Any]) -> dict[str, Any]:
         "model_glass_index_read_back": value(
             "materials", "value", "model_glass_solve", "index_at_system_wavelength"
         ),
+        "tissue_top_face": value("tissue_faces", "value", "search", "top_face"),
         "scene_trial_built": bool(value("scene_trial", "ok")),
+        "mode_mapping_confirmed": {
+            mode: value("scene_trial", "value", mode, "mapping_verdict", "ok")
+            for mode in ("fresnel", "no_fresnel")
+        },
+        "detector_hits_downward": {
+            mode: value("scene_trial", "value", mode, "hit_meaning", "detector_hits_downward")
+            for mode in ("fresnel", "no_fresnel")
+        },
+        "rays_with_multiple_detector_hits": {
+            mode: value(
+                "scene_trial", "value", mode, "hit_meaning", "rays_with_multiple_detector_hits"
+            )
+            for mode in ("fresnel", "no_fresnel")
+        },
         "failed_probes": [key for key, item in findings.items() if not item.get("ok")],
     }
 
 
 def run_probes(zos: Any, oss: Any, names: list[str], output: Path) -> Run:
     """Run the probes in ``names`` in ``output`` and write ``probe.json`` and ``run.json``."""
-    run = Run(zos, oss, output, {"script": "z0_capability_check.py", "probes": names})
+    # a probe goes on where Z1 would stop (an index it cannot read back is a finding, not an error)
+    settings = {"script": "z0_capability_check.py", "probes": names, "accept_unverified": True}
+    run = Run(zos, oss, output, settings)
     handler = add_file_log(output / "run.log")
     try:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:

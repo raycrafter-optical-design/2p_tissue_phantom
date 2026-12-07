@@ -43,6 +43,9 @@ OBJECT_LABELS = {
 }
 TOLERANCE = 1e-9
 INDEX_TOLERANCE = 2e-6
+# Zemax's own default; relative to each ray's starting power. A reflected child of a few tenths of a
+# percent is far above it; the energy budget in meta.json records what is cut.
+MINIMUM_RELATIVE_INTENSITY = 1e-6
 HG_DLL_WORDS = ("henyey", "greenstein")
 
 
@@ -100,10 +103,13 @@ def set_parameters(
     for aliases, value, fallback, kind in wanted:
         number = next((headers[alias] for alias in aliases if alias in headers), None)
         if number is None:
-            run.warn(
+            message = (
                 f"object {row.ObjectNumber}: no parameter header among {aliases} "
-                f"(found {sorted(headers)}); assumed Par{fallback}"
+                f"(found {sorted(headers)}); Par{fallback} would be a guess"
             )
+            if not run.settings.get("accept_unverified"):
+                raise RuntimeError(message + " (--accept-unverified goes on with the guess)")
+            run.warn(message + "; assumed")
             number = fallback
         cell = row.GetObjectCell(getattr(columns, f"Par{number}"))
         if kind == "int":
@@ -185,10 +191,13 @@ def set_model_glass(
         run.oss.update_status()
         found = read_index(run.oss, row.ObjectNumber)
         if found is None:
-            run.warn(
+            message = (
                 f"object {row.ObjectNumber}: the index at the system wavelength could not be "
                 f"read (NCE.GetIndex); model glass nd = {nd}, so n(520 nm) is NOT verified"
             )
+            if not run.settings.get("accept_unverified"):
+                raise RuntimeError(message + " (--accept-unverified goes on)")
+            run.warn(message)
             break
         if abs(found - index) <= INDEX_TOLERANCE:
             break
@@ -213,17 +222,30 @@ def hg_parameter_roles(names: list[str]) -> dict[int, str]:
     return roles
 
 
-def hg_dll_parameter_names(dll: Any) -> tuple[int, list[str]]:
-    """``(first index, names)`` of the DLL's parameters; the indices are probed (1 first, then 0)."""
+def hg_dll_parameter_names(dll: Any, index_base: int | None = None) -> tuple[int, list[str]]:
+    """``(first index, names)`` of the DLL's parameters.
+
+    With ``index_base`` None the names are read under both bases (0 and 1). If only one gives a full
+    list of names the base is that one; if both do, which is right cannot be told from the names
+    and this raises, asking for ``--hg-parameter-base``.
+    """
     count = int(dll.NumberOfParameters)
-    for first in (1, 0):
+    found: dict[int, list[str]] = {}
+    for base in (0, 1) if index_base is None else (index_base,):
         try:
-            names = [str(dll.GetParameterName(first + k)) for k in range(count)]
+            names = [str(dll.GetParameterName(base + k)) for k in range(count)]
         except Exception:  # noqa: BLE001
             continue
         if all(names):
-            return first, names
-    raise RuntimeError(f"cannot read the names of the DLL's {count} parameters")
+            found[base] = names
+    if len(found) == 1:
+        return next(iter(found.items()))
+    if not found:
+        raise RuntimeError(f"cannot read the names of the DLL's {count} parameters")
+    raise RuntimeError(
+        f"the DLL's {count} parameter names read under both index bases ({found}); "
+        "run Z0 and give --hg-parameter-base 0 or 1"
+    )
 
 
 def set_hg_scatter(
@@ -234,6 +256,7 @@ def set_hg_scatter(
     anisotropy: float,
     dll_name: str | None = None,
     parameter_values: dict[int, float] | None = None,
+    index_base: int | None = None,
 ) -> dict[str, Any]:
     """Volume Physics of ``row``: DLL Defined Scattering with the Henyey-Greenstein bulk DLL.
 
@@ -272,7 +295,7 @@ def set_hg_scatter(
     dll = getattr(data.ModelSettings, "_S_DLLDefinedScattering", data.ModelSettings)
 
     dll.MeanPath = mean_path_mm
-    first, names = hg_dll_parameter_names(dll)
+    first, names = hg_dll_parameter_names(dll, index_base)
     if parameter_values is None:
         roles = hg_parameter_roles(names)
         if "g" not in roles.values():
@@ -295,7 +318,10 @@ def set_hg_scatter(
         raise RuntimeError(f"{chosen}: MeanPath reads back {dll.MeanPath}")
     unset = [n for k, n in enumerate(names) if k not in values]
     if unset:
-        run.warn(f"{chosen}: parameters {unset} were left at their defaults ({found})")
+        raise RuntimeError(
+            f"{chosen}: parameters {unset} would be left at their defaults ({found}); "
+            "give every parameter with --hg-parameters"
+        )
     return {
         "dll": chosen,
         "available_dlls": available,
@@ -340,31 +366,79 @@ def clear_to_rows(oss: Any, count: int) -> None:
 
 
 def set_system(zos: Any, run: Run, max_segments: int, wavelength_um: float) -> dict[str, Any]:
-    """Wavelength, units and the NSC limits that would silently cut rays short.
+    """Wavelength, units and the NSC limits that could silently cut rays short or change splitting.
 
-    The defaults stop a ray after 100 segments and drop rays below an absolute power of about
-    1e-6 W; with 5e5 rays of 1 W in total each ray has 2e-6 W, so both would change the answer.
+    OpticStudio's defaults (read and recorded under ``before``; Z0 reads them too) may stop a ray
+    after a small number of segments or intersections and drop rays below a minimum power. Each
+    value is set and read back; one that does not take stops the scene.
+
+    ``SimpleRaySplitting`` is pinned to False and recorded: it is OpticStudio's cheaper way of
+    splitting (assumed to be an either/or choice per ray rather than a full split), and whether it
+    changes what ``fresnel`` means is for the interface probe to show.
     """
     oss = run.oss
     oss.SystemData.Wavelengths.GetWavelength(1).Wavelength = wavelength_um
     data = oss.SystemData.NonSequentialData
-    found: dict[str, Any] = {
-        "wavelength_um": float(oss.SystemData.Wavelengths.GetWavelength(1).Wavelength)
-    }
+    wavelength = oss.SystemData.Wavelengths.GetWavelength(1).Wavelength
+    found: dict[str, Any] = {"wavelength_um": float(wavelength)}
     found["lens_units"] = str(oss.SystemData.Units.LensUnits)
     for name, value in (
         ("MaximumIntersectionsPerRay", max_segments),
         ("MaximumSegmentsPerRay", max_segments),
-        ("MinimumRelativeRayIntensity", 1e-9),
+        ("MinimumRelativeRayIntensity", MINIMUM_RELATIVE_INTENSITY),
         ("MinimumAbsoluteRayIntensity", 0.0),
+        ("SimpleRaySplitting", False),
     ):
         before = getattr(data, name)
-        try:
-            setattr(data, name, value)
-        except Exception as error:  # noqa: BLE001
-            run.warn(f"NonSequentialData.{name} refused {value} ({error}); it stays {before}")
-        found[name] = {"before": plain(before), "now": plain(getattr(data, name)), "asked": value}
+        setattr(data, name, value)
+        now = getattr(data, name)
+        found[name] = {"before": plain(before), "now": plain(now), "asked": value}
+        if now != value:
+            raise RuntimeError(f"NonSequentialData.{name}: asked {value}, reads back {now}")
     return found
+
+
+def face_indices(coat: Any) -> list[int]:
+    """The face numbers of an object's coat/scatter data: from 0 if face 0 exists, else from 1."""
+    count = int(coat.NumberOfFaces)
+    try:
+        coat.GetFaceData(0)
+        return list(range(count))
+    except Exception:  # noqa: BLE001
+        return list(range(1, count + 1))
+
+
+def set_tissue_faces(zos: Any, row: Any, open_face: int | None) -> list[dict[str, Any]]:
+    """Make every face of the tissue absorbing except ``open_face`` (the top, to the coverslip).
+
+    RayCrafter's sample loses a photon that leaves by the sides or the bottom ("a matched,
+    absorbing exit, as in the paper"); in air those faces would reflect it back in (Fresnel and
+    total internal reflection beyond 48.5 deg). With ``open_face`` None every face is absorbing
+    (used to find the top face). Each setting is read back.
+
+    ASSUMPTION: ``GetFaceData(face).FaceIs = FaceIsType.Absorbing`` (the stubs have both); if a
+    face refuses it, ``UseCustomSettings()`` is tried first.
+
+    Returns
+    -------
+    list of dict
+        Each face's number, name and ``FaceIs`` as read back.
+    """
+    coat = row.CoatScatterData
+    absorbing = nce_enum(zos, "FaceIsType").Absorbing
+    report = []
+    for face in face_indices(coat):
+        data = coat.GetFaceData(face)
+        if face != open_face:
+            try:
+                data.FaceIs = absorbing
+            except Exception:  # noqa: BLE001
+                data.UseCustomSettings()
+                data.FaceIs = absorbing
+            if str(data.FaceIs) != "Absorbing":
+                raise RuntimeError(f"tissue face {face} reads back {data.FaceIs}, not Absorbing")
+        report.append({"face": face, "name": str(data.FaceName), "face_is": str(data.FaceIs)})
+    return report
 
 
 def build_scene(
@@ -379,8 +453,16 @@ def build_scene(
     max_segments: int = 100_000,
     hg_dll: str | None = None,
     hg_parameter_values: dict[int, float] | None = None,
+    hg_index_base: int | None = None,
+    top_face: int | None = None,
+    absorb_tissue_faces: bool = True,
 ) -> dict[str, Any]:
     """Make the whole scene in a new non-sequential system and return a description of it.
+
+    ``top_face`` is the number of the tissue's face that touches the coverslip; every other face of
+    the tissue is made absorbing (the sides and bottom are matched exits, as in RayCrafter). With
+    ``top_face`` None and ``absorb_tissue_faces`` every face is absorbing (``find_top_face`` uses
+    that); with ``absorb_tissue_faces`` False the faces are left as they are (air round the cube).
 
     The caller saves the system. Raises ``RuntimeError`` naming whatever did not take.
     """
@@ -427,11 +509,24 @@ def build_scene(
             layout.ANISOTROPY_G,
             hg_dll,
             hg_parameter_values,
+            hg_index_base,
         ),
+        "faces": set_tissue_faces(zos, tissue, top_face) if absorb_tissue_faces else "not set",
+        "top_face": top_face,
     }
     cover, cover_parameters = volume(COVERSLIP, thickness, 0.0, "coverslip")
     cover.Material = layout.COVERSLIP_GLASS
-    description["coverslip"] = {"parameters": cover_parameters, "material": str(cover.Material)}
+    run.oss.update_status()
+    cover_index = read_index(oss, COVERSLIP)
+    description["coverslip"] = {
+        "parameters": cover_parameters,
+        "material": str(cover.Material),
+        "index_at_system_wavelength": cover_index,
+        "index_expected": layout.COVERSLIP_INDEX,
+    }
+    check_index(
+        run, "coverslip", cover_index, layout.COVERSLIP_INDEX, layout.COVERSLIP_INDEX_TOLERANCE
+    )
     water, water_parameters = volume(WATER, layout.WATER_THICKNESS_MM, thickness, "water")
     description["water"] = {
         "parameters": water_parameters,
@@ -440,7 +535,13 @@ def build_scene(
 
     detector = make_row(zos, oss, DETECTOR, "DetectorRectangle")
     place(detector, 0.0, 0.0, standoff, WATER, "detector in water")
+    # A detector with no material lets rays through (it is transparent, like air), so escaping light
+    # would be counted again after reflecting at the water surface.
+    detector.Material = "ABSORB"
+    if str(detector.Material).upper() != "ABSORB":
+        raise RuntimeError(f"the detector's material reads back {detector.Material!r}, not ABSORB")
     description["detector"] = {
+        "material": str(detector.Material),
         "parameters": set_parameters(
             zos,
             run,
@@ -479,6 +580,22 @@ def build_scene(
     description["objects"] = OBJECT_LABELS
     run.oss.update_status()
     return description
+
+
+def check_index(
+    run: Run, label: str, found: float | None, expected: float, tolerance: float
+) -> None:
+    """The index read back against the one expected (RayCrafter's); stops the scene if they differ.
+
+    An index that cannot be read stops it too, unless ``--accept-unverified`` was given.
+    """
+    if found is None:
+        message = f"the {label}'s index at the system wavelength cannot be read (NCE.GetIndex)"
+        if not run.settings.get("accept_unverified"):
+            raise RuntimeError(message + " (--accept-unverified goes on)")
+        run.warn(message + ": not verified")
+    elif abs(found - expected) > tolerance:
+        raise RuntimeError(f"the {label}'s index is {found}, RayCrafter's is {expected}")
 
 
 def describe_scene(zos: Any, oss: Any) -> list[dict[str, Any]]:
