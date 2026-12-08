@@ -70,6 +70,7 @@ from phantom_tools.zemax import z2_layout as layout  # noqa: E402
 from phantom_tools.zemax.compare_sequential import (  # noqa: E402
     MISSED_SURFACE_CODE,
     TIR_CODE,
+    error_surfaces,
     first_stopping_surface,
 )
 from phantom_tools.zemax.zemax_session import (  # noqa: E402
@@ -471,17 +472,6 @@ def trace_design(run: Run, key: str, limit: int | None, work: Path) -> dict[str,
     summary = {**summary_of(replies), "trace_seconds": round(trace_seconds, 2)}
     if summary["rays"] != len(rays["x"]):
         run.fatal(f"read {summary['rays']} results for {len(rays['x'])} rays")
-    try:
-        summary["surface_agreement"] = surface_agreement(key, rays["ray_id"], replies)
-        agreement = summary["surface_agreement"]
-        LOG.info(
-            "   first stopping surface as RayCrafter's: %.4f%% (%d rays differ) %s",
-            100 * agreement["fraction"],
-            agreement["differing"],
-            agreement["most_common"] or "",
-        )
-    except Exception as error:  # noqa: BLE001  (a check only; the comparison does it again)
-        run.warn(f"the surface check could not be made: {error}")
     quick = limit is not None and limit <= layout.QUICK_RAY_COUNT
     chosen = rays_to_trace_each_surface(rays, replies, quick)
     if chosen["x"].size:
@@ -495,6 +485,20 @@ def trace_design(run: Run, key: str, limit: int | None, work: Path) -> dict[str,
             trace_every_surface(run, chosen, image, manifest["start_surface"])
         except Exception as error:  # noqa: BLE001  (extra data; the main result is kept)
             run.warn(f"the per-surface trace failed: {type(error).__name__}: {error}")
+    # After the per-surface trace, so that rays stopped by an error are placed as compare does.
+    try:
+        summary["surface_agreement"] = surface_agreement(
+            key, rays["ray_id"], replies, run.output / PER_SURFACE_NAME
+        )
+        agreement = summary["surface_agreement"]
+        LOG.info(
+            "   first stopping surface as RayCrafter's: %.4f%% (%d rays differ) %s",
+            100 * agreement["fraction"],
+            agreement["differing"],
+            agreement["most_common"] or "",
+        )
+    except Exception as error:  # noqa: BLE001  (a check only; the comparison does it again)
+        run.warn(f"the surface check could not be made: {error}")
     LOG.info(
         "   %d rays: %d clear, %d vignetted, %d missed a surface, %d TIR (%.1f s)",
         summary["rays"],
@@ -520,13 +524,20 @@ def rays_to_trace_each_surface(
     return {name: values[unplaced] for name, values in rays.items()}
 
 
-def surface_agreement(key: str, ray_ids: np.ndarray, replies: list[tuple]) -> dict[str, Any]:
+def surface_agreement(
+    key: str, ray_ids: np.ndarray, replies: list[tuple], per_surface: Path | None = None
+) -> dict[str, Any]:
     """How often Zemax's first stopping surface is RayCrafter's ``first_lost_surface``
     (``raycrafter_fates.npz``), with the most common differences: a first look on the Zemax PC."""
     with np.load(layout.inputs_folder(key) / layout.RAYCRAFTER_NAME, allow_pickle=False) as data:
         ours = np.asarray(data["first_lost_surface"])[ray_ids]
     codes = np.array([reply[2:4] for reply in replies], dtype=int).reshape(-1, 2)
-    theirs, _ = first_stopping_surface(codes[:, 0], codes[:, 1])
+    errors = (
+        error_surfaces(per_surface, np.asarray(ray_ids), codes[:, 0])
+        if per_surface is not None
+        else None
+    )
+    theirs, _ = first_stopping_surface(codes[:, 0], codes[:, 1], errors)
     differ = ours != theirs
     pairs: dict[str, int] = {}
     for raycrafter, zemax in zip(ours[differ].tolist(), theirs[differ].tolist()):
