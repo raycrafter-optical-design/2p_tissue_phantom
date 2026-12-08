@@ -355,7 +355,11 @@ KEY_ASSUMPTIONS = (
         "WP5 objective transmission",
         "",
     ),
-    ("WP5 trend tolerances are proposed, awaiting Rob.", "WP5 acceptance tolerances", ""),
+    (
+        "WP5 tolerances: ±3 points (Figs 5a, 5b, 6b), ±6 (Fig. 6c), trends as logged; accepted by Rob.",
+        "WP5 acceptance tolerances",
+        "",
+    ),
     (
         "Z1 tolerances: max(4 × combined SE, 0.5 points); KS D ≤ max(D at 4σ, 0.02).",
         "Z1 comparison tolerances",
