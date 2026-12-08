@@ -1,0 +1,29 @@
+2026-12-07 16:24:31,424 {'zospy': '2.2.0', 'opticstudio': '24.1.3'}; set 'quick', 4 runs
+2026-12-07 16:24:31,424 == checking how the indices can be read back
+2026-12-07 16:24:33,400    GetIndex works (N-BK7: GetIndex 1.5201596882462758, Snell 1.520160)
+2026-12-07 16:24:42,935 == finding the tissue's top face
+2026-12-07 16:24:57,023    the top face is 2
+2026-12-07 16:24:57,024 == interface probe, fresnel
+2026-12-07 16:25:11,072    192876 segments; mapping confirmed
+2026-12-07 16:25:11,089 == interface probe, no_fresnel
+2026-12-07 16:25:19,835    59827 segments; mapping confirmed
+2026-12-07 16:25:19,846 == fresnel/ls_097.90um/depth_0000um: 50000 rays
+2026-12-07 16:35:19,521   ZRD: 25000 rays read, 400978 detector segments
+2026-12-07 16:47:02,759   ZRD: 50000 rays read, 808498 detector segments
+2026-12-07 16:47:26,600 WARNING 3 rays had errors; their power is 1.61e-05 of the emitted
+2026-12-07 16:47:26,953    escape fraction 0.82485, 50000 rays read, 1327 s
+2026-12-07 16:47:27,297 == fresnel/ls_097.90um/depth_0400um: 50000 rays
+2026-12-07 16:52:42,549   ZRD: 25000 rays read, 164305 detector segments
+2026-12-07 16:58:03,842   ZRD: 50000 rays read, 325546 detector segments
+2026-12-07 16:58:13,558    escape fraction 0.73120, 50000 rays read, 646 s
+2026-12-07 16:58:13,770 == no_fresnel/ls_097.90um/depth_0000um: 50000 rays
+2026-12-07 16:58:46,827   ZRD: 25000 rays read, 21298 detector segments
+2026-12-07 16:59:13,163   ZRD: 50000 rays read, 42643 detector segments
+2026-12-07 16:59:15,335    escape fraction 0.85286, 50000 rays read, 62 s
+2026-12-07 16:59:15,406 == no_fresnel/ls_097.90um/depth_0400um: 50000 rays
+2026-12-07 17:00:06,022   ZRD: 25000 rays read, 18490 detector segments
+2026-12-07 17:00:49,154   ZRD: 50000 rays read, 37049 detector segments
+2026-12-07 17:00:51,034    escape fraction 0.74098, 50000 rays read, 96 s
+2026-12-07 17:00:51,121 Runs: 4. Failed: 0.
+2026-12-07 17:00:51,121 Segments per ray (last run of each mode): {'fresnel': 565.27286, 'no_fresnel': 81.6669}
+2026-12-07 17:00:51,121 Projected full grid (42 runs of 500000 rays): about 84.2 hours; ZRD up to 93.3 GB each, 1106 GB in all. rough: scaled from the quick runs by ray count and 1/l_s; the deepest points may take longer. The ZRDs are deleted after reading unless --zrd-dir is given, so the disk figure is what must be free at once (the largest), or in total with --zrd-dir.

@@ -1,0 +1,70 @@
+2026-12-07 14:57:20,556 == application: licence edition, versions, CPUs
+2026-12-07 14:57:20,564 ok     application (0.0 s)
+2026-12-07 14:57:20,564 == enums: members of the enumerations the scripts use
+2026-12-07 14:57:20,564 ok     enums (0.0 s)
+2026-12-07 14:57:20,564 == batch_trace: sequential batch ray trace CreateDirectUnpol (for Z2)
+2026-12-07 14:57:20,692 ok     batch_trace (0.1 s)
+2026-12-07 14:57:20,692 == nsc_objects: NSC object types and the scene's parameter headers
+2026-12-07 14:57:20,864 ok     nsc_objects (0.2 s)
+2026-12-07 14:57:20,864 == volume_physics: bulk scatter models; Henyey-Greenstein DLL and its parameters
+2026-12-07 14:57:21,716 ok     volume_physics (0.9 s)
+2026-12-07 14:57:21,716 == sources: source sampling (Sobol?) and bulk-scatter modes
+2026-12-07 14:57:21,923 ok     sources (0.2 s)
+2026-12-07 14:57:21,923 == materials: model glass and reading an NSC index
+2026-12-07 14:57:22,369 ok     materials (0.5 s)
+2026-12-07 14:57:22,369 == system_settings: NSC segment and ray-power limits
+2026-12-07 14:57:23,861 ok     system_settings (1.5 s)
+2026-12-07 14:57:23,861 == index_by_snell: indices at 520 nm by Snell's law, against NCE.GetIndex
+2026-12-07 14:57:33,478 ok     index_by_snell (9.6 s)
+2026-12-07 14:57:33,478 == tissue_faces: the tissue cube's faces and which is the top (the rest are made absorbing)
+2026-12-07 14:57:42,635 FAILED tissue_faces: the top face is not the only one that lets light through: {0: 0.4945000000000004, 1: 0.4945000000000004, 2: 0.4945000000000004}
+2026-12-07 14:57:42,659 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 129, in probe
+    value = function()
+            ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 983, in <lambda>
+    (lambda f=function, w=work: f(run, w))
+                                ^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 526, in probe_tissue_faces
+    result = find_top_face(
+             ^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_trace.py", line 228, in find_top_face
+    raise RuntimeError(f"the top face is not the only one that lets light through: {flux}")
+RuntimeError: the top face is not the only one that lets light through: {0: 0.4945000000000004, 1: 0.4945000000000004, 2: 0.4945000000000004}
+
+2026-12-07 14:57:42,659 == nsc_trace: NSC ray-trace tool, ZRD formats and sizes
+2026-12-07 15:00:06,183 ok     nsc_trace (143.5 s)
+2026-12-07 15:00:06,183 == zrd_reader: Tools.OpenRayDatabaseReader: readers, filter, meaning of a hit
+2026-12-07 15:02:42,445 ok     zrd_reader (156.3 s)
+2026-12-07 15:02:42,445 == truncation: rays cut off by the 4000-intersection cap, deepest source at the shortest l_s
+2026-12-07 15:04:19,448 ok     truncation (97.0 s)
+2026-12-07 15:04:19,448 == scene_trial: Z1's scene at 2000 rays, both modes, interface energy
+2026-12-07 15:05:12,624 ok     scene_trial (53.2 s)
+2026-12-07 15:05:12,664 
+2026-12-07 15:05:12,664 Z0 summary
+2026-12-07 15:05:12,664   licence_edition                      PremiumEdition
+2026-12-07 15:05:12,664   nsc_available                        True
+2026-12-07 15:05:12,664   henyey_greenstein_dlls               ['Henyey-Greenstein-bulk.DLL']
+2026-12-07 15:05:12,664   hg_parameter_names_by_base           {'0': ['Transmission', 'g'], '1': ['g', '']}
+2026-12-07 15:05:12,664   hg_parameter_base_used               0
+2026-12-07 15:05:12,664   hg_set_and_read_back                 True
+2026-12-07 15:05:12,664   sobol_accepted_on_volume_source      True
+2026-12-07 15:05:12,664   batch_ray_trace_direct_unpol_ok      True
+2026-12-07 15:05:12,664   zrd_reader_opened                    True
+2026-12-07 15:05:12,664   zrd_readers_agree                    True
+2026-12-07 15:05:12,664   zrd_reader_auto_used                 properties
+2026-12-07 15:05:12,664   zrd_reader_used_by_snell_probe       properties
+2026-12-07 15:05:12,664   model_glass_index_read_back          1.3350000929226797
+2026-12-07 15:05:12,664   get_index_works                      True
+2026-12-07 15:05:12,664   n_bk7_by_snell                       1.5201596882462756
+2026-12-07 15:05:12,664   model_glass_by_snell                 {'target_1.335': {'nd': 1.3328152397773296, 'index': 1.3349857517097596, 'steps': [{'nd': 1.335, 'index': 1.3371847602226703}, {'nd': 1.3328152397773296, 'index': 1.3349857517097596}]}, 'target_1.33588': {'nd': 1.3336895007057, 'index': 1.3358657142814148, 'steps': [{'nd': 1.33588, 'index': 1.3380704992943}, {'nd': 1.3336895007057, 'index': 1.3358657142814148}]}}
+2026-12-07 15:05:12,664   trace_cap                            4000
+2026-12-07 15:05:12,664   truncated_fraction_deepest_shortest  {'fresnel': 0.003, 'no_fresnel': 0.0}
+2026-12-07 15:05:12,664   truncation_estimate                  0.08786722827693831
+2026-12-07 15:05:12,664   tissue_top_face                      None
+2026-12-07 15:05:12,674   scene_trial_built                    True
+2026-12-07 15:05:12,674   mode_mapping_confirmed               {'fresnel': False, 'no_fresnel': True}
+2026-12-07 15:05:12,674   detector_hits_downward               {'fresnel': 0, 'no_fresnel': 0}
+2026-12-07 15:05:12,674   rays_with_multiple_detector_hits     {'fresnel': 1652, 'no_fresnel': 0}
+2026-12-07 15:05:12,674   failed_probes                        ['tissue_faces']
+2026-12-07 15:05:12,674   FAILED: tissue_faces

@@ -1,0 +1,6851 @@
+{
+ "summary": {
+  "licence_edition": "PremiumEdition",
+  "nsc_available": true,
+  "henyey_greenstein_dlls": [
+   "Henyey-Greenstein-bulk.DLL"
+  ],
+  "hg_parameter_names_by_base": {
+   "0": [
+    "Transmission",
+    "g"
+   ],
+   "1": [
+    "g",
+    ""
+   ]
+  },
+  "hg_parameter_base_used": 0,
+  "hg_set_and_read_back": true,
+  "sobol_accepted_on_volume_source": true,
+  "batch_ray_trace_direct_unpol_ok": true,
+  "zrd_reader_opened": true,
+  "zrd_readers_agree": true,
+  "zrd_reader_auto_used": "properties",
+  "zrd_reader_used_by_snell_probe": "properties",
+  "model_glass_index_read_back": 1.3350000929226797,
+  "get_index_works": true,
+  "n_bk7_by_snell": 1.5201596882462756,
+  "model_glass_by_snell": {
+   "target_1.335": {
+    "nd": 1.3328152397773296,
+    "index": 1.3349857517097596,
+    "steps": [
+     {
+      "nd": 1.335,
+      "index": 1.3371847602226703
+     },
+     {
+      "nd": 1.3328152397773296,
+      "index": 1.3349857517097596
+     }
+    ]
+   },
+   "target_1.33588": {
+    "nd": 1.3336895007057,
+    "index": 1.3358657142814148,
+    "steps": [
+     {
+      "nd": 1.33588,
+      "index": 1.3380704992943
+     },
+     {
+      "nd": 1.3336895007057,
+      "index": 1.3358657142814148
+     }
+    ]
+   }
+  },
+  "trace_cap": 4000,
+  "truncated_fraction_deepest_shortest": {
+   "fresnel": 0.0,
+   "no_fresnel": 0.0
+  },
+  "truncation_estimate": 0.08786722827693831,
+  "tissue_top_face": null,
+  "tissue_faces_error": "RuntimeError: exactly one face should remove the flux, not []: {'baseline_flux_w': 0.5160000000000003, 'flux_w_with_face_absorbing': {0: 0.4945000000000004, 1: 0.4945000000000004, 2: 0.5160000000000003}, 'face_state': {0: [{'face': 0, 'asked': 'Absorbing', 'before': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'Absorbing', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'Absorbing', 'object_refetched': 'Absorbing'}, 'notes': []}, {'face': 1, 'asked': 'left as it is', 'before': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 2, 'asked': 'left as it is', 'before': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}], 1: [{'face': 0, 'asked': 'left as it is', 'before': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 1, 'asked': 'Absorbing', 'before': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'Absorbing', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'Absorbing', 'object_refetched': 'Absorbing'}, 'notes': []}, {'face': 2, 'asked': 'left as it is', 'before': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}], 2: [{'face': 0, 'asked': 'left as it is', 'before': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 1, 'asked': 'left as it is', 'before': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 2, 'asked': 'Absorbing', 'before': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'Absorbing', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'Absorbing', 'object_refetched': 'Absorbing'}, 'notes': []}]}}",
+  "scene_trial_built": true,
+  "mode_mapping_confirmed": {
+   "fresnel": false,
+   "no_fresnel": true
+  },
+  "detector_hits_downward": {
+   "fresnel": 0,
+   "no_fresnel": 0
+  },
+  "rays_with_multiple_detector_hits": {
+   "fresnel": 1652,
+   "no_fresnel": 0
+  },
+  "failed_probes": []
+ },
+ "probes": {
+  "application": {
+   "ok": true,
+   "value": {
+    "licence_edition": "PremiumEdition",
+    "valid_licence_for_api": true,
+    "versions": {
+     "zospy": "2.2.0",
+     "opticstudio": "24.1.3"
+    },
+    "mode": "Server",
+    "number_of_cpus": 32,
+    "note": "the edition is LicenseStatus (Standard / Professional / Premium ...); the non-sequential probes below show what it allows",
+    "ProgramDir": "c:\\program files\\ansys zemax opticstudio 2024 r1.03",
+    "ZemaxDataDir": "<home> Campbell\\Documents\\Zemax",
+    "SamplesDir": "<home> Campbell\\Documents\\Zemax\\SAMPLES",
+    "ObjectsDir": "<home> Campbell\\Documents\\Zemax\\OBJECTS",
+    "ScatterDir": "<home> Campbell\\Documents\\Zemax\\ScatterData"
+   }
+  },
+  "enums": {
+   "ok": true,
+   "value": {
+    "LicenseStatusType": [
+     "EnterpriseEdition",
+     "InstanceConflict",
+     "KeyExpired",
+     "KeyNotFound",
+     "KeyNotWorking",
+     "NewLicenseNeeded",
+     "NotAuthorized",
+     "OpticStudioHPCEdition",
+     "OpticsViewer",
+     "PremiumEdition",
+     "ProfessionalEdition",
+     "StandardEdition",
+     "Timeout",
+     "TooManyInstances",
+     "Unknown"
+    ],
+    "NCE.ObjectType": [
+     "AnnularAsphericLens",
+     "AnnularAxialLens",
+     "AnnularVolume",
+     "Annulus",
+     "Array",
+     "ArrayRing",
+     "AsphericSurface",
+     "AsphericSurface2",
+     "AxiconSurface",
+     "BiconicLens",
+     "BiconicSurface",
+     "BiconicZernike",
+     "BiconicZernikeSurface",
+     "Binary1",
+     "Binary2",
+     "Binary2A",
+     "Boolean",
+     "BooleanCAD",
+     "BooleanNative",
+     "CADAssemblyAutodeskInventor",
+     "CADAssemblyCreoParametric",
+     "CADAssemblySolidWorks",
+     "CADPartAutodeskInventor",
+     "CADPartCreoParametric",
+     "CADPartSTEPIGESSAT",
+     "CADPartSTL",
+     "CADPartSolidWorks",
+     "CADPartZPD",
+     "CPC",
+     "CPCRectangular",
+     "CompoundLens",
+     "Cone",
+     "Cylinder2Pipe",
+     "Cylinder2Volume",
+     "CylinderPipe",
+     "CylinderVolume",
+     "DetectorColor",
+     "DetectorPolar",
+     "DetectorRectangle",
+     "DetectorSurface",
+     "DetectorVolume",
+     "DiffractionGrating",
+     "DualBEFSurface",
+     "Ellipse",
+     "EllipticalVolume",
+     "EvenAsphereLens",
+     "ExtendedOddAsphereLens",
+     "ExtendedPolynomialLens",
+     "ExtendedPolynomialSurface",
+     "Extruded",
+     "FacetedSurface",
+     "FreeformZ",
+     "Fresnel1",
+     "Fresnel2",
+     "GridSagFrontBack",
+     "GridSagLens",
+     "GridSagSurface",
+     "HexagonalLensletArray",
+     "HologramLens",
+     "HologramSurface",
+     "JonesMatrix",
+     "LensletArray1",
+     "LensletArray2",
+     "MEMS",
+     "NullObject",
+     "OddAsphereLens",
+     "OffAxisMirror",
+     "ParaxialLens",
+     "PolygonObject",
+     "QTypeAsphereSurface",
+     "RayRotator",
+     "Rectangle",
+     "RectangularCorner",
+     "RectangularPipe",
+     "RectangularPipeGrating",
+     "RectangularRoof",
+     "RectangularTorusSurface",
+     "RectangularTorusVolume",
+     "RectangularVolume",
+     "RectangularVolumeGrating",
+     "ReverseRadianceDetector",
+     "ReverseRadianceTarget",
+     "Slide",
+     "SourceDLL",
+     "SourceDiffractive",
+     "SourceDiode",
+     "SourceEULUMDATFile",
+     "SourceEllipse",
+     "SourceFilament",
+     "SourceFile",
+     "SourceGaussian",
+     "SourceIESNAFile",
+     "SourceImported",
+     "SourceObject",
+     "SourcePoint",
+     "SourceRadial",
+     "SourceRay",
+     "SourceRectangle",
+     "SourceTube",
+     "SourceTwoAngle",
+     "SourceVolumeCylindrical",
+     "SourceVolumeElliptical",
+     "SourceVolumeRectangular",
+     "Sphere",
+     "StandardLens",
+     "StandardSurface",
+     "Swept",
+     "TabulatedFactedRadial",
+     "TabulatedFactedToroid",
+     "TabulatedFrenselRadial",
+     "ToroidalHologram",
+     "ToroidalLens",
+     "ToroidalSurface",
+     "ToroidalSurfaceOddASphere",
+     "TorusSurface",
+     "TorusVolume",
+     "Triangle",
+     "TriangularCorner",
+     "UserDefinedObject",
+     "WolterSurface",
+     "ZernikeSurface"
+    ],
+    "NCE.VolumePhysicsModelType": [
+     "AngleScattering",
+     "DLLDefinedScattering",
+     "None",
+     "PhotoluminescenceModel"
+    ],
+    "NCE.SourceSamplingMethod": [
+     "Random",
+     "Sobol"
+    ],
+    "NCE.SourceBulkScatterMode": [
+     "Many",
+     "Never",
+     "Once"
+    ],
+    "NCE.RayTraceModes": [
+     "Flat",
+     "Kernel",
+     "Shaded",
+     "Standard"
+    ],
+    "Tools.RayTrace.ZRDFormatType": [
+     "CompressedBasicData",
+     "CompressedFullData",
+     "UncompressedFullData"
+    ],
+    "Tools.RayTrace.RayStatus": [
+     "BulkScattered",
+     "Diffracted",
+     "DiffractedFrom",
+     "ExtraordinaryRay",
+     "GhostedFrom",
+     "OrdinaryRay",
+     "Parent",
+     "RayError",
+     "Reflected",
+     "Scattered",
+     "ScatteredFrom",
+     "TIR",
+     "Terminated",
+     "Transmitted",
+     "WaveShiftPL",
+     "WaveShifted"
+    ],
+    "Tools.RayTrace.NSCTraceOptions": [
+     "None",
+     "UsePolarization",
+     "UsePolarizationScattering",
+     "UsePolarizationSplitting",
+     "UsePolarizationSplittingScattering",
+     "UseScattering",
+     "UseSplitting",
+     "UseSplittingScattering"
+    ],
+    "Tools.RayTrace.RaysType": [
+     "Paraxial",
+     "Real"
+    ],
+    "SolveType": [
+     "Aplanatic",
+     "Automatic",
+     "CA_fill",
+     "CenterOfCurvature",
+     "ChiefRayAngle",
+     "ChiefRayHeight",
+     "ChiefRayNormal",
+     "CocentricRadius",
+     "CocentricSurface",
+     "Compensator",
+     "ConcentricRadius",
+     "ConcentricSurface",
+     "ConfigPickup",
+     "DIA_fill",
+     "DuplicateSag",
+     "EdgeThickness",
+     "ElementPower",
+     "FNumber",
+     "FieldPickup",
+     "Fixed",
+     "InvertSag",
+     "MarginPercent",
+     "MarginalRayAngle",
+     "MarginalRayHeight",
+     "MarginalRayNormal",
+     "MaterialModel",
+     "MaterialOffset",
+     "MaterialSubstitute",
+     "Maximum",
+     "None",
+     "ObjectPickup",
+     "OpticalPathDifference",
+     "PickupChiefRay",
+     "Position",
+     "PupilPosition",
+     "SurfacePickup",
+     "ThermalPickup",
+     "Variable",
+     "ZPLMacro"
+    ]
+   }
+  },
+  "batch_trace": {
+   "ok": true,
+   "value": {
+    "surfaces": 3,
+    "add_ray": true,
+    "has_result_data": true,
+    "read_next_result": [
+     true,
+     1,
+     0,
+     0,
+     1.005037815259212,
+     0.0,
+     0.0,
+     0.1,
+     0.0,
+     0.99498743710662,
+     0.0,
+     0.0,
+     -1.0,
+     1.0
+    ],
+    "read_returns_tuple": true,
+    "expected_x_mm": 1.005037815259212,
+    "x_agrees": true
+   }
+  },
+  "nsc_objects": {
+   "ok": true,
+   "value": {
+    "rows_in_new_system": 1,
+    "AllAvailableObjectNames": {
+     "count": 121,
+     "names": [
+      "Null Object",
+      "Annular Aspheric Lens",
+      "Annular Axial Lens",
+      "Annular Volume",
+      "Annulus",
+      "Array",
+      "Array Ring",
+      "Aspheric Surface",
+      "Aspheric Surface 2",
+      "Axicon Surface",
+      "Biconic Lens",
+      "Biconic Surface",
+      "Biconic Zernike Lens",
+      "Biconic Zernike Surface",
+      "Binary 1",
+      "Binary 2",
+      "Binary 2A",
+      "Boolean CAD",
+      "CAD Assembly: Autodesk Inventor\u00ae",
+      "CAD Assembly: Creo Parametric\u00ae",
+      "",
+      "CAD Part: Autodesk Inventor\u00ae",
+      "CAD Part: Creo Parametric\u00ae",
+      "",
+      "CAD Part: STEP/IGES/SAT",
+      "CAD Part: STL",
+      "CAD Part: Zemax Part Designer",
+      "Cone",
+      "CPC",
+      "CPC Rectangular",
+      "Cylinder Pipe",
+      "Cylinder Volume",
+      "Cylinder 2 Pipe",
+      "Cylinder 2 Volume",
+      "Detector Color",
+      "Detector Polar",
+      "Detector Rectangle",
+      "Detector Surface",
+      "Detector Volume",
+      "Diffraction Grating",
+      "Dual BEF Surface",
+      "Ellipse",
+      "Elliptical Volume",
+      "Even Asphere Lens",
+      "Extended Odd Asphere Lens",
+      "Ext. Poly. Lens",
+      "Ext. Poly. Surface",
+      "Extruded",
+      "Faceted Surface",
+      "Freeform Z",
+      "Fresnel 1",
+      "Fresnel 2",
+      "Grid Sag Lens",
+      "Grid Sag Lens 2",
+      "Grid Sag Surface",
+      "Hexagonal Lenslet Array",
+      "Hologram Lens",
+      "Hologram Surface",
+      "Jones Matrix",
+      "Lenslet Array 1",
+      "Lenslet Array 2",
+      "MEMS",
+      "Null Object",
+      "Odd Asphere Lens",
+      "Paraxial Lens",
+      "Polygon Object",
+      "Ray Rotator",
+      "Rectangular Corner",
+      "Rectangle",
+      "Rectangular Pipe",
+      "Rectangular Pipe Grating",
+      "Rectangular Roof",
+      "Rect. Torus Surface",
+      "Rect. Torus Volume",
+      "Rectangular Volume",
+      "Rectangular Volume Grating",
+      "",
+      "",
+      "Slide",
+      "Source Diffractive",
+      "Source Diode",
+      "Source DLL",
+      "Source Ellipse",
+      "Source EULUMDAT File",
+      "Source Filament",
+      "Source File",
+      "Source Gaussian",
+      "Source IESNA File",
+      "Source Imported",
+      "Source Object",
+      "Source Point",
+      "Source Radial",
+      "Source Ray",
+      "Source Rectangle",
+      "Source Tube",
+      "Source Two Angle",
+      "Source Volume Cylinder",
+      "Source Volume Ellipse",
+      "Source Volume Rectangle",
+      "Sphere",
+      "Standard Lens",
+      "Standard Surface",
+      "Swept",
+      "Tab. Faceted Radial",
+      "Tab. Faceted Toroid",
+      "Tab. Fresnel Radial",
+      "Toroidal Hologram",
+      "Toroidal Lens",
+      "Toroidal Surface",
+      "Toroidal Surface Odd Asphere",
+      "Torus Surface",
+      "Torus Volume",
+      "Triangular Corner",
+      "Triangle",
+      "User Defined Object",
+      "Wolter Surface",
+      "Zernike Surface",
+      "Boolean Native",
+      "Compound Lens",
+      "Q-Type Asphere Surface",
+      "Off-axis Mirror"
+     ]
+    },
+    "AvailableSourceNames": [
+     "Source Diffractive",
+     "Source Diode",
+     "Source DLL",
+     "Source Ellipse",
+     "Source EULUMDAT File",
+     "Source Filament",
+     "Source File",
+     "Source Gaussian",
+     "Source IESNA File",
+     "Source Imported",
+     "Source Object",
+     "Source Point",
+     "Source Radial",
+     "Source Ray",
+     "Source Rectangle",
+     "Source Tube",
+     "Source Two Angle",
+     "Source Volume Cylinder",
+     "Source Volume Ellipse",
+     "Source Volume Rectangle"
+    ],
+    "AvailableDetectorNames": [
+     "Detector Color",
+     "Detector Polar",
+     "Detector Rectangle",
+     "Detector Surface",
+     "Detector Volume"
+    ],
+    "RectangularVolume": {
+     "type_name": "Rectangular Volume",
+     "headers": [
+      {
+       "par": 1,
+       "header": "X1 Half Width",
+       "value": "1"
+      },
+      {
+       "par": 2,
+       "header": "Y1 Half Width",
+       "value": "1"
+      },
+      {
+       "par": 3,
+       "header": "Z Length",
+       "value": "1"
+      },
+      {
+       "par": 4,
+       "header": "X2 Half Width",
+       "value": "1"
+      },
+      {
+       "par": 5,
+       "header": "Y2 Half Width",
+       "value": "1"
+      },
+      {
+       "par": 6,
+       "header": "Front X Angle",
+       "value": "0"
+      },
+      {
+       "par": 7,
+       "header": "Front Y Angle",
+       "value": "0"
+      },
+      {
+       "par": 8,
+       "header": "Rear X Angle",
+       "value": "0"
+      },
+      {
+       "par": 9,
+       "header": "Rear Y Angle",
+       "value": "0"
+      },
+      {
+       "par": 10,
+       "header": "Par 10(unused)",
+       "value": ""
+      },
+      {
+       "par": 11,
+       "header": "Par 11(unused)",
+       "value": ""
+      },
+      {
+       "par": 12,
+       "header": "Par 12(unused)",
+       "value": ""
+      },
+      {
+       "par": 13,
+       "header": "Par 13(unused)",
+       "value": ""
+      },
+      {
+       "par": 14,
+       "header": "Par 14(unused)",
+       "value": ""
+      },
+      {
+       "par": 15,
+       "header": "Par 15(unused)",
+       "value": ""
+      },
+      {
+       "par": 16,
+       "header": "Par 16(unused)",
+       "value": ""
+      },
+      {
+       "par": 17,
+       "header": "Par 17(unused)",
+       "value": ""
+      },
+      {
+       "par": 18,
+       "header": "Par 18(unused)",
+       "value": ""
+      },
+      {
+       "par": 19,
+       "header": "Par 19(unused)",
+       "value": ""
+      },
+      {
+       "par": 20,
+       "header": "Par 20(unused)",
+       "value": ""
+      },
+      {
+       "par": 21,
+       "header": "Par 21(unused)",
+       "value": ""
+      },
+      {
+       "par": 22,
+       "header": "Par 22(unused)",
+       "value": ""
+      },
+      {
+       "par": 23,
+       "header": "Par 23(unused)",
+       "value": ""
+      },
+      {
+       "par": 24,
+       "header": "Par 24(unused)",
+       "value": ""
+      },
+      {
+       "par": 25,
+       "header": "Par 25(unused)",
+       "value": ""
+      },
+      {
+       "par": 26,
+       "header": "Par 26(unused)",
+       "value": ""
+      },
+      {
+       "par": 27,
+       "header": "Par 27(unused)",
+       "value": ""
+      },
+      {
+       "par": 28,
+       "header": "Par 28(unused)",
+       "value": ""
+      },
+      {
+       "par": 29,
+       "header": "Par 29(unused)",
+       "value": ""
+      },
+      {
+       "par": 30,
+       "header": "Par 30(unused)",
+       "value": ""
+      },
+      {
+       "par": 31,
+       "header": "Par 31(unused)",
+       "value": ""
+      },
+      {
+       "par": 32,
+       "header": "Par 32(unused)",
+       "value": ""
+      },
+      {
+       "par": 33,
+       "header": "Par 33(unused)",
+       "value": ""
+      },
+      {
+       "par": 34,
+       "header": "Par 34(unused)",
+       "value": ""
+      },
+      {
+       "par": 35,
+       "header": "Par 35(unused)",
+       "value": ""
+      },
+      {
+       "par": 36,
+       "header": "Par 36(unused)",
+       "value": ""
+      },
+      {
+       "par": 37,
+       "header": "Par 37(unused)",
+       "value": ""
+      },
+      {
+       "par": 38,
+       "header": "Par 38(unused)",
+       "value": ""
+      },
+      {
+       "par": 39,
+       "header": "Par 39(unused)",
+       "value": ""
+      },
+      {
+       "par": 40,
+       "header": "Par 40(unused)",
+       "value": ""
+      }
+     ],
+     "available_parameters": [
+      "Comment",
+      "Ref Object",
+      "Inside Of",
+      "X Position",
+      "Y Position",
+      "Z Position",
+      "Tilt About X",
+      "Tilt About Y",
+      "Tilt About Z",
+      "Material",
+      "X1 Half Width",
+      "Y1 Half Width",
+      "Z Length",
+      "X2 Half Width",
+      "Y2 Half Width",
+      "Front X Angle",
+      "Front Y Angle",
+      "Rear X Angle",
+      "Rear Y Angle"
+     ]
+    },
+    "SourceVolumeRectangular": {
+     "type_name": "Source Volume Rectangle",
+     "headers": [
+      {
+       "par": 1,
+       "header": "# Layout Rays",
+       "value": "0"
+      },
+      {
+       "par": 2,
+       "header": "# Analysis Rays",
+       "value": "0"
+      },
+      {
+       "par": 3,
+       "header": "Power(Watts)",
+       "value": "1"
+      },
+      {
+       "par": 4,
+       "header": "Wavenumber",
+       "value": "0"
+      },
+      {
+       "par": 5,
+       "header": "Color #",
+       "value": "0"
+      },
+      {
+       "par": 6,
+       "header": "X Half Width",
+       "value": "1"
+      },
+      {
+       "par": 7,
+       "header": "Y Half Width",
+       "value": "1"
+      },
+      {
+       "par": 8,
+       "header": "Z Half Width",
+       "value": "1"
+      },
+      {
+       "par": 9,
+       "header": "Par 9(unused)",
+       "value": ""
+      },
+      {
+       "par": 10,
+       "header": "Par 10(unused)",
+       "value": ""
+      },
+      {
+       "par": 11,
+       "header": "Par 11(unused)",
+       "value": ""
+      },
+      {
+       "par": 12,
+       "header": "Par 12(unused)",
+       "value": ""
+      },
+      {
+       "par": 13,
+       "header": "Par 13(unused)",
+       "value": ""
+      },
+      {
+       "par": 14,
+       "header": "Par 14(unused)",
+       "value": ""
+      },
+      {
+       "par": 15,
+       "header": "Par 15(unused)",
+       "value": ""
+      },
+      {
+       "par": 16,
+       "header": "Par 16(unused)",
+       "value": ""
+      },
+      {
+       "par": 17,
+       "header": "Par 17(unused)",
+       "value": ""
+      },
+      {
+       "par": 18,
+       "header": "Par 18(unused)",
+       "value": ""
+      },
+      {
+       "par": 19,
+       "header": "Par 19(unused)",
+       "value": ""
+      },
+      {
+       "par": 20,
+       "header": "Par 20(unused)",
+       "value": ""
+      },
+      {
+       "par": 21,
+       "header": "Par 21(unused)",
+       "value": ""
+      },
+      {
+       "par": 22,
+       "header": "Par 22(unused)",
+       "value": ""
+      },
+      {
+       "par": 23,
+       "header": "Par 23(unused)",
+       "value": ""
+      },
+      {
+       "par": 24,
+       "header": "Par 24(unused)",
+       "value": ""
+      },
+      {
+       "par": 25,
+       "header": "Par 25(unused)",
+       "value": ""
+      },
+      {
+       "par": 26,
+       "header": "Par 26(unused)",
+       "value": ""
+      },
+      {
+       "par": 27,
+       "header": "Par 27(unused)",
+       "value": ""
+      },
+      {
+       "par": 28,
+       "header": "Par 28(unused)",
+       "value": ""
+      },
+      {
+       "par": 29,
+       "header": "Par 29(unused)",
+       "value": ""
+      },
+      {
+       "par": 30,
+       "header": "Par 30(unused)",
+       "value": ""
+      },
+      {
+       "par": 31,
+       "header": "Par 31(unused)",
+       "value": ""
+      },
+      {
+       "par": 32,
+       "header": "Par 32(unused)",
+       "value": ""
+      },
+      {
+       "par": 33,
+       "header": "Par 33(unused)",
+       "value": ""
+      },
+      {
+       "par": 34,
+       "header": "Par 34(unused)",
+       "value": ""
+      },
+      {
+       "par": 35,
+       "header": "Par 35(unused)",
+       "value": ""
+      },
+      {
+       "par": 36,
+       "header": "Par 36(unused)",
+       "value": ""
+      },
+      {
+       "par": 37,
+       "header": "Par 37(unused)",
+       "value": ""
+      },
+      {
+       "par": 38,
+       "header": "Par 38(unused)",
+       "value": ""
+      },
+      {
+       "par": 39,
+       "header": "Par 39(unused)",
+       "value": ""
+      },
+      {
+       "par": 40,
+       "header": "Par 40(unused)",
+       "value": ""
+      }
+     ],
+     "available_parameters": [
+      "Comment",
+      "Ref Object",
+      "Inside Of",
+      "X Position",
+      "Y Position",
+      "Z Position",
+      "Tilt About X",
+      "Tilt About Y",
+      "Tilt About Z",
+      "Material",
+      "# Layout Rays",
+      "# Analysis Rays",
+      "Power(Watts)",
+      "Wavenumber",
+      "Color #",
+      "X Half Width",
+      "Y Half Width",
+      "Z Half Width"
+     ]
+    },
+    "DetectorRectangle": {
+     "type_name": "Detector Rectangle",
+     "headers": [
+      {
+       "par": 1,
+       "header": "X Half Width",
+       "value": "1"
+      },
+      {
+       "par": 2,
+       "header": "Y Half Width",
+       "value": "1"
+      },
+      {
+       "par": 3,
+       "header": "# X Pixels",
+       "value": "1"
+      },
+      {
+       "par": 4,
+       "header": "# Y Pixels",
+       "value": "1"
+      },
+      {
+       "par": 5,
+       "header": "Data Type",
+       "value": "0"
+      },
+      {
+       "par": 6,
+       "header": "Color",
+       "value": "0"
+      },
+      {
+       "par": 7,
+       "header": "Smoothing",
+       "value": "0"
+      },
+      {
+       "par": 8,
+       "header": "Scale",
+       "value": "0"
+      },
+      {
+       "par": 9,
+       "header": "Plot Scale",
+       "value": "0"
+      },
+      {
+       "par": 10,
+       "header": "Front Only",
+       "value": "0"
+      },
+      {
+       "par": 11,
+       "header": "PSF Wave #",
+       "value": "0"
+      },
+      {
+       "par": 12,
+       "header": "X Angle Min",
+       "value": "-90"
+      },
+      {
+       "par": 13,
+       "header": "X Angle Max",
+       "value": "90"
+      },
+      {
+       "par": 14,
+       "header": "Y Angle Min",
+       "value": "-90"
+      },
+      {
+       "par": 15,
+       "header": "Y Angle Max",
+       "value": "90"
+      },
+      {
+       "par": 16,
+       "header": "Polarization",
+       "value": "0"
+      },
+      {
+       "par": 17,
+       "header": "Mirroring",
+       "value": "0"
+      },
+      {
+       "par": 18,
+       "header": "Par 18(unused)",
+       "value": ""
+      },
+      {
+       "par": 19,
+       "header": "Par 19(unused)",
+       "value": ""
+      },
+      {
+       "par": 20,
+       "header": "Par 20(unused)",
+       "value": ""
+      },
+      {
+       "par": 21,
+       "header": "Par 21(unused)",
+       "value": ""
+      },
+      {
+       "par": 22,
+       "header": "Par 22(unused)",
+       "value": ""
+      },
+      {
+       "par": 23,
+       "header": "Par 23(unused)",
+       "value": ""
+      },
+      {
+       "par": 24,
+       "header": "Par 24(unused)",
+       "value": ""
+      },
+      {
+       "par": 25,
+       "header": "Par 25(unused)",
+       "value": ""
+      },
+      {
+       "par": 26,
+       "header": "Par 26(unused)",
+       "value": ""
+      },
+      {
+       "par": 27,
+       "header": "Par 27(unused)",
+       "value": ""
+      },
+      {
+       "par": 28,
+       "header": "Par 28(unused)",
+       "value": ""
+      },
+      {
+       "par": 29,
+       "header": "Par 29(unused)",
+       "value": ""
+      },
+      {
+       "par": 30,
+       "header": "Par 30(unused)",
+       "value": ""
+      },
+      {
+       "par": 31,
+       "header": "Par 31(unused)",
+       "value": ""
+      },
+      {
+       "par": 32,
+       "header": "Par 32(unused)",
+       "value": ""
+      },
+      {
+       "par": 33,
+       "header": "Par 33(unused)",
+       "value": ""
+      },
+      {
+       "par": 34,
+       "header": "Par 34(unused)",
+       "value": ""
+      },
+      {
+       "par": 35,
+       "header": "Par 35(unused)",
+       "value": ""
+      },
+      {
+       "par": 36,
+       "header": "Par 36(unused)",
+       "value": ""
+      },
+      {
+       "par": 37,
+       "header": "Par 37(unused)",
+       "value": ""
+      },
+      {
+       "par": 38,
+       "header": "Par 38(unused)",
+       "value": ""
+      },
+      {
+       "par": 39,
+       "header": "Par 39(unused)",
+       "value": ""
+      },
+      {
+       "par": 40,
+       "header": "Par 40(unused)",
+       "value": ""
+      }
+     ],
+     "available_parameters": [
+      "Comment",
+      "Ref Object",
+      "Inside Of",
+      "X Position",
+      "Y Position",
+      "Z Position",
+      "Tilt About X",
+      "Tilt About Y",
+      "Tilt About Z",
+      "Material",
+      "X Half Width",
+      "Y Half Width",
+      "# X Pixels",
+      "# Y Pixels",
+      "Data Type",
+      "Color",
+      "Smoothing",
+      "Scale",
+      "Plot Scale",
+      "Front Only",
+      "PSF Wave #",
+      "X Angle Min",
+      "X Angle Max",
+      "Y Angle Min",
+      "Y Angle Max",
+      "Polarization",
+      "Mirroring"
+     ]
+    }
+   }
+  },
+  "volume_physics": {
+   "ok": true,
+   "value": {
+    "available": true,
+    "models": {
+     "AngleScattering": {
+      "accepted": true,
+      "read_back": "AngleScattering"
+     },
+     "DLLDefinedScattering": {
+      "accepted": true,
+      "read_back": "DLLDefinedScattering"
+     },
+     "None": {
+      "accepted": true,
+      "read_back": "None"
+     },
+     "PhotoluminescenceModel": {
+      "accepted": true,
+      "read_back": "PhotoluminescenceModel"
+     }
+    },
+    "angle_scattering": {
+     "mean_path_mm": 0.0,
+     "angle_deg": 0.0
+    },
+    "dll_defined": {
+     "available_dlls": [
+      "bulk_samp_1.DLL",
+      "Henyey-Greenstein-bulk.DLL",
+      "Mie.dll",
+      "Phosphor.dll",
+      "poly_bulk_scat.DLL",
+      "Rayleigh.DLL"
+     ],
+     "chosen": {
+      "dll": "Henyey-Greenstein-bulk.DLL",
+      "number_of_parameters": 2,
+      "mean_path_required": true,
+      "angle_required": false,
+      "parameter_names_from_0": [
+       "Transmission",
+       "g"
+      ],
+      "parameter_names_from_1": [
+       "g",
+       ""
+      ],
+      "parameter_names_by_base": {
+       "0": [
+        "Transmission",
+        "g"
+       ],
+       "1": [
+        "g",
+        ""
+       ]
+      },
+      "mean_path_is_set_by": "the DLL settings' MeanPath property (not a parameter)"
+     }
+    },
+    "henyey_greenstein_dlls": [
+     "Henyey-Greenstein-bulk.DLL"
+    ],
+    "z1_set_hg_scatter": {
+     "dll": "Henyey-Greenstein-bulk.DLL",
+     "available_dlls": [
+      "bulk_samp_1.DLL",
+      "Henyey-Greenstein-bulk.DLL",
+      "Mie.dll",
+      "Phosphor.dll",
+      "poly_bulk_scat.DLL",
+      "Rayleigh.DLL"
+     ],
+     "mean_path_mm": 0.0979,
+     "parameters": {
+      "Transmission": 1.0,
+      "g": 0.9254
+     },
+     "parameter_index_base": 0
+    }
+   }
+  },
+  "sources": {
+   "ok": true,
+   "value": {
+    "SourceVolumeRectangular": {
+     "row": {
+      "type_name": "Source Volume Rectangle",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "X Half Width",
+        "value": "1"
+       },
+       {
+        "par": 7,
+        "header": "Y Half Width",
+        "value": "1"
+       },
+       {
+        "par": 8,
+        "header": "Z Half Width",
+        "value": "1"
+       },
+       {
+        "par": 9,
+        "header": "Par 9(unused)",
+        "value": ""
+       },
+       {
+        "par": 10,
+        "header": "Par 10(unused)",
+        "value": ""
+       },
+       {
+        "par": 11,
+        "header": "Par 11(unused)",
+        "value": ""
+       },
+       {
+        "par": 12,
+        "header": "Par 12(unused)",
+        "value": ""
+       },
+       {
+        "par": 13,
+        "header": "Par 13(unused)",
+        "value": ""
+       },
+       {
+        "par": 14,
+        "header": "Par 14(unused)",
+        "value": ""
+       },
+       {
+        "par": 15,
+        "header": "Par 15(unused)",
+        "value": ""
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "X Half Width",
+       "Y Half Width",
+       "Z Half Width"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Many",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    },
+    "SourcePoint": {
+     "row": {
+      "type_name": "Source Point",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "Cone Angle",
+        "value": "0"
+       },
+       {
+        "par": 7,
+        "header": "Par 7(unused)",
+        "value": ""
+       },
+       {
+        "par": 8,
+        "header": "Par 8(unused)",
+        "value": ""
+       },
+       {
+        "par": 9,
+        "header": "Par 9(unused)",
+        "value": ""
+       },
+       {
+        "par": 10,
+        "header": "Par 10(unused)",
+        "value": ""
+       },
+       {
+        "par": 11,
+        "header": "Par 11(unused)",
+        "value": ""
+       },
+       {
+        "par": 12,
+        "header": "Par 12(unused)",
+        "value": ""
+       },
+       {
+        "par": 13,
+        "header": "Par 13(unused)",
+        "value": ""
+       },
+       {
+        "par": 14,
+        "header": "Par 14(unused)",
+        "value": ""
+       },
+       {
+        "par": 15,
+        "header": "Par 15(unused)",
+        "value": ""
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "Cone Angle"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Once",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    },
+    "SourceRectangle": {
+     "row": {
+      "type_name": "Source Rectangle",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "X Half Width",
+        "value": "1"
+       },
+       {
+        "par": 7,
+        "header": "Y Half Width",
+        "value": "1"
+       },
+       {
+        "par": 8,
+        "header": "Source Distance",
+        "value": "0"
+       },
+       {
+        "par": 9,
+        "header": "Cosine Exponent",
+        "value": "0"
+       },
+       {
+        "par": 10,
+        "header": "Gauss Gx",
+        "value": "0"
+       },
+       {
+        "par": 11,
+        "header": "Gauss Gy",
+        "value": "0"
+       },
+       {
+        "par": 12,
+        "header": "Source X",
+        "value": "0"
+       },
+       {
+        "par": 13,
+        "header": "Source Y",
+        "value": "0"
+       },
+       {
+        "par": 14,
+        "header": "Par 14(unused)",
+        "value": ""
+       },
+       {
+        "par": 15,
+        "header": "Par 15(unused)",
+        "value": ""
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "X Half Width",
+       "Y Half Width",
+       "Source Distance",
+       "Cosine Exponent",
+       "Gauss Gx",
+       "Gauss Gy",
+       "Source X",
+       "Source Y"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Once",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    },
+    "SourceEllipse": {
+     "row": {
+      "type_name": "Source Ellipse",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "X Half Width",
+        "value": "0"
+       },
+       {
+        "par": 7,
+        "header": "Y Half Width",
+        "value": "0"
+       },
+       {
+        "par": 8,
+        "header": "Source Distance",
+        "value": "0"
+       },
+       {
+        "par": 9,
+        "header": "Cosine Exponent",
+        "value": "0"
+       },
+       {
+        "par": 10,
+        "header": "Gauss Gx",
+        "value": "0"
+       },
+       {
+        "par": 11,
+        "header": "Gauss Gy",
+        "value": "0"
+       },
+       {
+        "par": 12,
+        "header": "Source X",
+        "value": "0"
+       },
+       {
+        "par": 13,
+        "header": "Source Y",
+        "value": "0"
+       },
+       {
+        "par": 14,
+        "header": "Minimum X Half Width",
+        "value": "0"
+       },
+       {
+        "par": 15,
+        "header": "Minimum Y Half Width",
+        "value": "0"
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "X Half Width",
+       "Y Half Width",
+       "Source Distance",
+       "Cosine Exponent",
+       "Gauss Gx",
+       "Gauss Gy",
+       "Source X",
+       "Source Y",
+       "Minimum X Half Width",
+       "Minimum Y Half Width"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Once",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    },
+    "SourceTwoAngle": {
+     "row": {
+      "type_name": "Source Two Angle",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "X Half Width",
+        "value": "0"
+       },
+       {
+        "par": 7,
+        "header": "Y Half Width",
+        "value": "0"
+       },
+       {
+        "par": 8,
+        "header": "X Half Angle (deg)",
+        "value": "0"
+       },
+       {
+        "par": 9,
+        "header": "Y Half Angle (deg)",
+        "value": "0"
+       },
+       {
+        "par": 10,
+        "header": "Spatial Shape",
+        "value": "0"
+       },
+       {
+        "par": 11,
+        "header": "Angular Shape",
+        "value": "0"
+       },
+       {
+        "par": 12,
+        "header": "Uniform Angle",
+        "value": "0"
+       },
+       {
+        "par": 13,
+        "header": "Par 13(unused)",
+        "value": ""
+       },
+       {
+        "par": 14,
+        "header": "Par 14(unused)",
+        "value": ""
+       },
+       {
+        "par": 15,
+        "header": "Par 15(unused)",
+        "value": ""
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "X Half Width",
+       "Y Half Width",
+       "X Half Angle (deg)",
+       "Y Half Angle (deg)",
+       "Spatial Shape",
+       "Angular Shape",
+       "Uniform Angle"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Once",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    }
+   }
+  },
+  "materials": {
+   "ok": true,
+   "value": {
+    "system": {
+     "wavelengths_before": 1,
+     "wavelength_um": 0.52,
+     "lens_units": "Millimeters",
+     "MaximumIntersectionsPerRay": {
+      "before": 100,
+      "now": 4000,
+      "asked": 100000,
+      "capped_by_opticstudio": true
+     },
+     "MaximumSegmentsPerRay": {
+      "before": 500,
+      "now": 100000,
+      "asked": 100000
+     },
+     "MinimumRelativeRayIntensity": {
+      "before": 0.001,
+      "now": 1e-06,
+      "asked": 1e-06
+     },
+     "MinimumAbsoluteRayIntensity": {
+      "before": 0.0,
+      "now": 0.0,
+      "asked": 0.0
+     },
+     "SimpleRaySplitting": {
+      "before": false,
+      "now": false,
+      "asked": false
+     },
+     "trace_cap": 4000
+    },
+    "wavelengths_in_system": 1,
+    "get_index_before": {
+     "index": 1.0,
+     "errors": []
+    },
+    "get_glass_before": [
+     false,
+     "",
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model_glass_solve": {
+     "nd": 1.33282948806757,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.3350000929226797,
+     "index_from": "GetIndex"
+    },
+    "get_index_after_model": {
+     "index": 1.3350000929226797,
+     "errors": []
+    },
+    "get_glass_after_model": [
+     false,
+     "",
+     0.0,
+     0.0,
+     0.0
+    ],
+    "material_text_after_model": "1.33,64.0",
+    "material_text_N-BK7": {
+     "material": "1.33,64.0",
+     "index": {
+      "index": 1.3350000929226797,
+      "errors": []
+     }
+    },
+    "material_text_1.335": {
+     "material": "1.33,64.0",
+     "index": {
+      "index": 1.3350000929226797,
+      "errors": []
+     }
+    },
+    "material_text_MODEL": {
+     "material": "1.33,64.0",
+     "index": {
+      "index": 1.3350000929226797,
+      "errors": []
+     }
+    }
+   }
+  },
+  "system_settings": {
+   "ok": true,
+   "value": {
+    "defaults": {
+     "MaximumIntersectionsPerRay": 100,
+     "MaximumSegmentsPerRay": 500,
+     "MaximumNestedTouchingObjects": 10,
+     "MinimumRelativeRayIntensity": 0.001,
+     "MinimumAbsoluteRayIntensity": 0.0,
+     "GlueDistanceInLensUnits": 1e-06,
+     "SimpleRaySplitting": false
+    },
+    "caps": {
+     "MaximumIntersectionsPerRay": {
+      "4000": 4000,
+      "10000": 4000,
+      "100000": 4000,
+      "1000000": 4000,
+      "10000000": 4000
+     },
+     "MaximumSegmentsPerRay": {
+      "4000": 4000,
+      "10000": 10000,
+      "100000": 100000,
+      "1000000": 1000000,
+      "10000000": 2000000
+     },
+     "reading": "what each limit reads back after being set to the value in the key; the highest value that reads back as asked is the cap. A bulk-scatter event counts as an intersection (Zemax community, 'the 4,000 intersections per ray will limit the number of scattered rays generated'); the segments limit counts every segment of a ray's split tree."
+    },
+    "z1_set_system": {
+     "wavelengths_before": 1,
+     "wavelength_um": 0.52,
+     "lens_units": "Millimeters",
+     "MaximumIntersectionsPerRay": {
+      "before": 4000,
+      "now": 4000,
+      "asked": 100000,
+      "capped_by_opticstudio": true
+     },
+     "MaximumSegmentsPerRay": {
+      "before": 2000000,
+      "now": 100000,
+      "asked": 100000
+     },
+     "MinimumRelativeRayIntensity": {
+      "before": 0.001,
+      "now": 1e-06,
+      "asked": 1e-06
+     },
+     "MinimumAbsoluteRayIntensity": {
+      "before": 0.0,
+      "now": 0.0,
+      "asked": 0.0
+     },
+     "SimpleRaySplitting": {
+      "before": false,
+      "now": false,
+      "asked": false
+     },
+     "trace_cap": 4000
+    },
+    "lens_units": "Millimeters"
+   }
+  },
+  "index_by_snell": {
+   "ok": true,
+   "value": {
+    "N-BK7": {
+     "snell_index": 1.5201596882462756,
+     "expected": 1.52016,
+     "difference": -3.117537243912949e-07,
+     "get_index": 1.5201596882462758,
+     "get_index_errors": [],
+     "zrd_reader_used": "properties",
+     "points": [
+      {
+       "x": 0.0,
+       "y": 0.0,
+       "z": -1.0,
+       "hit_object": 0,
+       "hit_face": 0
+      },
+      {
+       "x": 0.5773502691896258,
+       "y": 0.0,
+       "z": 0.0,
+       "hit_object": 1,
+       "hit_face": 1
+      },
+      {
+       "x": 2.318808567797903,
+       "y": 0.0,
+       "z": 5.0,
+       "hit_object": 1,
+       "hit_face": 2
+      },
+      {
+       "x": 2.368808567797903,
+       "y": 0.0,
+       "z": 5.086602540378444,
+       "hit_object": 0,
+       "hit_face": 0
+      }
+     ]
+    },
+    "model_glass": {
+     "target_1.335": {
+      "nd": 1.3328152397773296,
+      "index": 1.3349857517097596,
+      "steps": [
+       {
+        "nd": 1.335,
+        "index": 1.3371847602226703
+       },
+       {
+        "nd": 1.3328152397773296,
+        "index": 1.3349857517097596
+       }
+      ]
+     },
+     "target_1.33588": {
+      "nd": 1.3336895007057,
+      "index": 1.3358657142814148,
+      "steps": [
+       {
+        "nd": 1.33588,
+        "index": 1.3380704992943
+       },
+       {
+        "nd": 1.3336895007057,
+        "index": 1.3358657142814148
+       }
+      ]
+     }
+    }
+   }
+  },
+  "tissue_faces": {
+   "ok": true,
+   "value": {
+    "number_of_faces": 3,
+    "face_numbering_from": 0,
+    "defaults": [
+     {
+      "face": 0,
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     {
+      "face": 1,
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     {
+      "face": 2,
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     }
+    ],
+    "search_error": "RuntimeError: exactly one face should remove the flux, not []: {'baseline_flux_w': 0.5160000000000003, 'flux_w_with_face_absorbing': {0: 0.4945000000000004, 1: 0.4945000000000004, 2: 0.5160000000000003}, 'face_state': {0: [{'face': 0, 'asked': 'Absorbing', 'before': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'Absorbing', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'Absorbing', 'object_refetched': 'Absorbing'}, 'notes': []}, {'face': 1, 'asked': 'left as it is', 'before': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 2, 'asked': 'left as it is', 'before': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}], 1: [{'face': 0, 'asked': 'left as it is', 'before': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 1, 'asked': 'Absorbing', 'before': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'Absorbing', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'Absorbing', 'object_refetched': 'Absorbing'}, 'notes': []}, {'face': 2, 'asked': 'left as it is', 'before': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}], 2: [{'face': 0, 'asked': 'left as it is', 'before': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 1, 'asked': 'left as it is', 'before': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 2, 'asked': 'Absorbing', 'before': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'Absorbing', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'Absorbing', 'object_refetched': 'Absorbing'}, 'notes': []}]}}"
+   }
+  },
+  "nsc_trace": {
+   "ok": true,
+   "value": {
+    "properties_present": {
+     "SplitNSCRays": true,
+     "ScatterNSCRays": true,
+     "UsePolarization": true,
+     "IgnoreErrors": true,
+     "SaveRays": true,
+     "SaveRaysFile": true,
+     "ZRDFormat": true,
+     "Filter": true,
+     "NumberOfCores": true,
+     "RayMultiplier": true,
+     "DeadRayThreshold": true
+    },
+    "extra_properties_present": {
+     "SavePaths": true,
+     "RayMultiplier": true,
+     "IsHPCEnabled": true,
+     "DeadRayErrors": true,
+     "SetPartialRTMode": true
+    },
+    "defaults": {
+     "SplitNSCRays": false,
+     "ScatterNSCRays": false,
+     "UsePolarization": false,
+     "IgnoreErrors": true,
+     "SaveRays": true,
+     "SaveRaysFile": "faces_2.ZRD",
+     "ZRDFormat": "CompressedBasicData",
+     "Filter": "",
+     "NumberOfCores": 32,
+     "RayMultiplier": 1.0,
+     "DeadRayThreshold": 0.0
+    },
+    "formats": {
+     "UncompressedFullData": {
+      "bytes": 482023504,
+      "seconds": 2.03,
+      "found_at": "<home> Campbell\\AppData\\Local\\Temp\\tmp4ppuoc2k\\format_UncompressedFullData.ZRD",
+      "tool_settings": {
+       "SplitNSCRays": true,
+       "ScatterNSCRays": true,
+       "UsePolarization": true,
+       "IgnoreErrors": true,
+       "SaveRays": true,
+       "SaveRaysFile": "format_UncompressedFullData.ZRD",
+       "ZRDFormat": "UncompressedFullData",
+       "Filter": "",
+       "NumberOfCores": 32,
+       "RayMultiplier": 1.0,
+       "DeadRayThreshold": 0.0
+      },
+      "read": {
+       "reader": "properties",
+       "rays_read": 2000,
+       "segments_read": 2077653,
+       "segments_per_ray_mean": 1038.8265,
+       "detector_segments": 15537,
+       "coverslip_entry_segments": 5544,
+       "rays_hitting_detector": 1737,
+       "rays_with_multiple_detector_hits": 1652,
+       "detector_hits_downward": 0,
+       "detected_power_w": 0.7398022715180294,
+       "max_segments_in_ray": 7671,
+       "rays_truncated": 0,
+       "truncated_fraction_of_rays": 0.0,
+       "segments_per_ray_percentiles": {
+        "p50": 902,
+        "p90": 1767,
+        "p99": 3765,
+        "max": 7671
+       },
+       "longest_path_percentiles": {
+        "p50": 545,
+        "p90": 951,
+        "p99": 1364,
+        "max": 2159
+       },
+       "rays_with_errors": 0,
+       "fate_power_w": {
+        "detector": 0.7398022715180294,
+        "ended_at_object_1": 6.389126231297748e-08,
+        "ended_at_object_2": 1.873010032869081e-07,
+        "ended_at_object_3": 1.5704086794101554e-07,
+        "left_the_scene": 0.26017381852056165
+       },
+       "last_segment_hit_object_counts": {
+        "0": 1070,
+        "1": 27,
+        "2": 12,
+        "3": 7,
+        "4": 884
+       }
+      },
+      "has_parents_and_power": true
+     },
+     "CompressedBasicData": {
+      "bytes": 45175238,
+      "seconds": 2.12,
+      "found_at": "<home> Campbell\\AppData\\Local\\Temp\\tmp4ppuoc2k\\format_CompressedBasicData.ZRD",
+      "tool_settings": {
+       "SplitNSCRays": true,
+       "ScatterNSCRays": true,
+       "UsePolarization": true,
+       "IgnoreErrors": true,
+       "SaveRays": true,
+       "SaveRaysFile": "format_CompressedBasicData.ZRD",
+       "ZRDFormat": "CompressedBasicData",
+       "Filter": "",
+       "NumberOfCores": 32,
+       "RayMultiplier": 1.0,
+       "DeadRayThreshold": 0.0
+      },
+      "read": {
+       "reader": "properties",
+       "rays_read": 2000,
+       "segments_read": 2077653,
+       "segments_per_ray_mean": 1038.8265,
+       "detector_segments": 15537,
+       "coverslip_entry_segments": 5544,
+       "rays_hitting_detector": 1737,
+       "rays_with_multiple_detector_hits": 1652,
+       "detector_hits_downward": 0,
+       "detected_power_w": 0.739802271137804,
+       "max_segments_in_ray": 7671,
+       "rays_truncated": 0,
+       "truncated_fraction_of_rays": 0.0,
+       "segments_per_ray_percentiles": {
+        "p50": 902,
+        "p90": 1767,
+        "p99": 3765,
+        "max": 7671
+       },
+       "longest_path_percentiles": {
+        "p50": 545,
+        "p90": 951,
+        "p99": 1364,
+        "max": 2159
+       },
+       "rays_with_errors": 0,
+       "fate_power_w": {
+        "detector": 0.739802271137804,
+        "ended_at_object_1": 6.389126228079078e-08,
+        "ended_at_object_2": 1.873010031516742e-07,
+        "ended_at_object_3": 1.5704086753220992e-07,
+        "left_the_scene": 0.2601738186572636
+       },
+       "last_segment_hit_object_counts": {
+        "0": 1070,
+        "1": 27,
+        "2": 12,
+        "3": 7,
+        "4": 884
+       }
+      },
+      "has_parents_and_power": true
+     },
+     "CompressedFullData": {
+      "bytes": 184405579,
+      "seconds": 2.03,
+      "found_at": "<home> Campbell\\AppData\\Local\\Temp\\tmp4ppuoc2k\\format_CompressedFullData.ZRD",
+      "tool_settings": {
+       "SplitNSCRays": true,
+       "ScatterNSCRays": true,
+       "UsePolarization": true,
+       "IgnoreErrors": true,
+       "SaveRays": true,
+       "SaveRaysFile": "format_CompressedFullData.ZRD",
+       "ZRDFormat": "CompressedFullData",
+       "Filter": "",
+       "NumberOfCores": 32,
+       "RayMultiplier": 1.0,
+       "DeadRayThreshold": 0.0
+      },
+      "read": {
+       "reader": "properties",
+       "rays_read": 2000,
+       "segments_read": 2077653,
+       "segments_per_ray_mean": 1038.8265,
+       "detector_segments": 15537,
+       "coverslip_entry_segments": 5544,
+       "rays_hitting_detector": 1737,
+       "rays_with_multiple_detector_hits": 1652,
+       "detector_hits_downward": 0,
+       "detected_power_w": 0.7398022711378045,
+       "max_segments_in_ray": 7671,
+       "rays_truncated": 0,
+       "truncated_fraction_of_rays": 0.0,
+       "segments_per_ray_percentiles": {
+        "p50": 902,
+        "p90": 1767,
+        "p99": 3765,
+        "max": 7671
+       },
+       "longest_path_percentiles": {
+        "p50": 545,
+        "p90": 951,
+        "p99": 1364,
+        "max": 2159
+       },
+       "rays_with_errors": 0,
+       "fate_power_w": {
+        "detector": 0.7398022711378045,
+        "ended_at_object_1": 6.389126228079078e-08,
+        "ended_at_object_2": 1.873010031516742e-07,
+        "ended_at_object_3": 1.5704086753220992e-07,
+        "left_the_scene": 0.2601738186572636
+       },
+       "last_segment_hit_object_counts": {
+        "0": 1070,
+        "1": 27,
+        "2": 12,
+        "3": 7,
+        "4": 884
+       }
+      },
+      "has_parents_and_power": true
+     }
+    }
+   }
+  },
+  "zrd_reader": {
+   "ok": true,
+   "value": {
+    "zrd_bytes": 45175238,
+    "results_members_present": {
+     "ReadNextRay": true,
+     "ReadNextRaySegment": true,
+     "ReadNextResult": true,
+     "ReadNextSegmentFull": true,
+     "SegBulkScattered": true,
+     "HitObject": true,
+     "Intensity": true
+    },
+    "dump_properties_reader": [
+     {
+      "ray": 1,
+      "number": 1,
+      "level": 0,
+      "parent": 0,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": 0.0,
+      "y": 0.0,
+      "z": -0.40049999952316284,
+      "L": -1.0,
+      "M": 1.2246467778727572e-16,
+      "N": 0.0,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.0,
+      "flags": []
+     },
+     {
+      "ray": 1,
+      "number": 2,
+      "level": 1,
+      "parent": 1,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.45074760913848877,
+      "y": 5.520066071652992e-17,
+      "z": -0.40049999952316284,
+      "L": -1.0,
+      "M": 1.2246467778727572e-16,
+      "N": 0.0,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.45074760913848877,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 3,
+      "level": 2,
+      "parent": 2,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.547479510307312,
+      "y": -0.007525923196226358,
+      "z": -0.3859729468822479,
+      "L": -0.9859963839174631,
+      "M": -0.07671236652496853,
+      "N": 0.14807546631304352,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.09810573623454645,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 4,
+      "level": 3,
+      "parent": 3,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.5947203636169434,
+      "y": -0.015841297805309296,
+      "z": -0.3820549547672272,
+      "L": -0.9815902496302281,
+      "M": -0.17278033876315424,
+      "N": 0.08140968227278825,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.048126856728077025,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 5,
+      "level": 4,
+      "parent": 4,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.6528664231300354,
+      "y": -0.02839549072086811,
+      "z": -0.37278422713279724,
+      "L": -0.9658176435005121,
+      "M": -0.208527647776816,
+      "N": 0.15398863469680465,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.06020397318726474,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 6,
+      "level": 5,
+      "parent": 5,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.7563971281051636,
+      "y": -0.09126827865839005,
+      "z": -0.35327577590942383,
+      "L": -0.8438583579440417,
+      "M": -0.5124636947180754,
+      "N": 0.15900953846824648,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.12268730172604814,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 7,
+      "level": 6,
+      "parent": 6,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.9051989316940308,
+      "y": -0.28855177760124207,
+      "z": -0.3625376522541046,
+      "L": -0.6017486935083962,
+      "M": -0.797806779732528,
+      "N": -0.037454666915508805,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.24728230438075882,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 8,
+      "level": 7,
+      "parent": 7,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.9474496841430664,
+      "y": -0.34928980469703674,
+      "z": -0.377290815114975,
+      "L": -0.5600234399838123,
+      "M": -0.8050677656698941,
+      "N": -0.19554958283765714,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.07544461433660156,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 9,
+      "level": 8,
+      "parent": 8,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.9970602989196777,
+      "y": -0.4254467189311981,
+      "z": -0.3995691239833832,
+      "L": -0.5301353013683389,
+      "M": -0.8138070624725203,
+      "N": -0.23806433439922875,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.09358104364783999,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 10,
+      "level": 9,
+      "parent": 9,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.996005117893219,
+      "y": -0.44396084547042847,
+      "z": -0.4269205927848816,
+      "L": 0.031931389324369924,
+      "M": -0.5602657436978945,
+      "N": -0.8276972168700705,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.03304525887489116,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 11,
+      "level": 10,
+      "parent": 10,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.9813007712364197,
+      "y": -0.539977490901947,
+      "z": -0.5730732679367065,
+      "L": 0.08379120711971477,
+      "M": -0.5471409789276426,
+      "N": -0.8328359879277084,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.17548794392937694,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 12,
+      "level": 11,
+      "parent": 11,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.9719642996788025,
+      "y": -0.5826457142829895,
+      "z": -0.6247063875198364,
+      "L": 0.13805359026210065,
+      "M": -0.6309130158547357,
+      "N": -0.7634723129497402,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.0676293281463488,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 13,
+      "level": 12,
+      "parent": 12,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.9687276482582092,
+      "y": -0.5954205393791199,
+      "z": -0.6388424634933472,
+      "L": 0.16747508701571964,
+      "M": -0.6610118503872994,
+      "N": -0.7314474888032878,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.019326166525827578,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 14,
+      "level": 13,
+      "parent": 13,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.9695133566856384,
+      "y": -0.6504321098327637,
+      "z": -0.7314931750297546,
+      "L": -0.007291649177367119,
+      "M": -0.5105266259602781,
+      "N": -0.8598310276082669,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.10775455707166977,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 15,
+      "level": 14,
+      "parent": 14,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.9718914031982422,
+      "y": -0.6678511500358582,
+      "z": -0.7636304497718811,
+      "L": -0.06491769648729157,
+      "M": -0.47551801826040924,
+      "N": -0.8773074187492528,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.03663171432876229,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 16,
+      "level": 15,
+      "parent": 15,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.984078586101532,
+      "y": -0.710587203502655,
+      "z": -0.8311925530433655,
+      "L": -0.15070576936777005,
+      "M": -0.528470760516544,
+      "N": -0.835467788941222,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.0808673944893854,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 17,
+      "level": 16,
+      "parent": 16,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -0.9868572950363159,
+      "y": -0.9276193976402283,
+      "z": -0.916508138179779,
+      "L": -0.011914772368492145,
+      "M": -0.9306081530934623,
+      "N": -0.36582304956820566,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.23321544456292376,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 18,
+      "level": 17,
+      "parent": 17,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.0003771781921387,
+      "y": -1.0545331239700317,
+      "z": -0.9886850714683533,
+      "L": -0.09220614400919425,
+      "M": -0.8655566909740194,
+      "N": -0.4922495725920555,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.14662670585676624,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 19,
+      "level": 18,
+      "parent": 18,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.0374449491500854,
+      "y": -1.31755530834198,
+      "z": -1.157785415649414,
+      "L": -0.11772018979705953,
+      "M": -0.835308427372942,
+      "N": -0.5370305280651062,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.3148803193559978,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 20,
+      "level": 19,
+      "parent": 19,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.0287035703659058,
+      "y": -1.2890503406524658,
+      "z": -1.2453638315200806,
+      "L": 0.0944866299652592,
+      "M": 0.3081136741408859,
+      "N": -0.9466457841057616,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.09251445191127797,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 21,
+      "level": 20,
+      "parent": 20,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.1305172443389893,
+      "y": -1.3195862770080566,
+      "z": -1.554516315460205,
+      "L": -0.31143730609516196,
+      "M": -0.09340621339519375,
+      "N": -0.9456648897317484,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.32691547216881456,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 22,
+      "level": 21,
+      "parent": 21,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.1607142686843872,
+      "y": -1.3588365316390991,
+      "z": -1.6429908275604248,
+      "L": -0.29782678003494784,
+      "M": -0.3871168502765642,
+      "N": -0.8726051531626242,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.10139123265494979,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 23,
+      "level": 22,
+      "parent": 22,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.1851601600646973,
+      "y": -1.3769508600234985,
+      "z": -1.688551902770996,
+      "L": -0.44620420643490516,
+      "M": -0.33063590916436864,
+      "N": -0.8316139138631868,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.05478633107390118,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 24,
+      "level": 23,
+      "parent": 23,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.2999929189682007,
+      "y": -1.4552282094955444,
+      "z": -1.9090856313705444,
+      "L": -0.4405286557172293,
+      "M": -0.30029249375611844,
+      "N": -0.8460253670462267,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.2606703500741467,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 25,
+      "level": 24,
+      "parent": 24,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.3027747869491577,
+      "y": -1.4581202268600464,
+      "z": -1.917134404182434,
+      "L": -0.309315527381764,
+      "M": -0.3215630225523481,
+      "N": -0.8949419685362505,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.008993625391212866,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 26,
+      "level": 25,
+      "parent": 25,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.3065348863601685,
+      "y": -1.4668149948120117,
+      "z": -1.9341299533843994,
+      "L": -0.19324890199044467,
+      "M": -0.4468643448252192,
+      "N": -0.8734798905546797,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.019457287323664394,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 27,
+      "level": 26,
+      "parent": 26,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.309779405593872,
+      "y": -1.4772902727127075,
+      "z": -1.9529356956481934,
+      "L": -0.14903917880445827,
+      "M": -0.48118895392894745,
+      "N": -0.8638544517440758,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.021769572670287406,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 28,
+      "level": 27,
+      "parent": 27,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.3116724491119385,
+      "y": -1.4830595254898071,
+      "z": -1.961549162864685,
+      "L": -0.17963143218628788,
+      "M": -0.5474460196528708,
+      "N": -0.8173343282506442,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.010538487028835877,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 29,
+      "level": 28,
+      "parent": 28,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.364442229270935,
+      "y": -1.6432801485061646,
+      "z": -2.1731064319610596,
+      "L": -0.19502703320220852,
+      "M": -0.5921448349896602,
+      "N": -0.7818752782352266,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.27057674668251586,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 30,
+      "level": 29,
+      "parent": 29,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.3765361309051514,
+      "y": -1.657188892364502,
+      "z": -2.2006096839904785,
+      "L": -0.36528558175582415,
+      "M": -0.420101282898747,
+      "N": -0.8307113553263468,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.03310807280179074,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 31,
+      "level": 30,
+      "parent": 30,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.417259693145752,
+      "y": -1.694679856300354,
+      "z": -2.2539565563201904,
+      "L": -0.5297327311809604,
+      "M": -0.48768304214176966,
+      "N": -0.6939369452067738,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.07687567681501095,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 32,
+      "level": 31,
+      "parent": 31,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.4533886909484863,
+      "y": -1.7024632692337036,
+      "z": -2.2768630981445312,
+      "L": -0.8309149761923368,
+      "M": -0.17900730065974438,
+      "N": -0.5268175098170147,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.0434809804106496,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 33,
+      "level": 32,
+      "parent": 32,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.4736018180847168,
+      "y": -1.7077332735061646,
+      "z": -2.2907557487487793,
+      "L": -0.80572653646565,
+      "M": -0.21007052797872997,
+      "N": -0.5537825581487783,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.025086833089668508,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 34,
+      "level": 33,
+      "parent": 33,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.5955322980880737,
+      "y": -1.7335103750228882,
+      "z": -2.3912770748138428,
+      "L": -0.7615296741131128,
+      "M": -0.16099360649667524,
+      "N": -0.6278165449495335,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.16011257886353375,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 35,
+      "level": 34,
+      "parent": 34,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.7206988334655762,
+      "y": -1.7429370880126953,
+      "z": -2.4734978675842285,
+      "L": -0.8341510510751171,
+      "M": -0.06282272274226769,
+      "N": -0.5479464659047686,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.15005260164352527,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 36,
+      "level": 35,
+      "parent": 35,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.7760390043258667,
+      "y": -1.743280291557312,
+      "z": -2.509089708328247,
+      "L": -0.8410562897728582,
+      "M": -0.005215984977728695,
+      "N": -0.5409224629595504,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.0657984150802036,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 37,
+      "level": 36,
+      "parent": 36,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.8737390041351318,
+      "y": -1.7498325109481812,
+      "z": -2.5816168785095215,
+      "L": -0.8017787815280459,
+      "M": -0.05377103878988236,
+      "N": -0.5951969933382215,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.12185406007261321,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 38,
+      "level": 37,
+      "parent": 37,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -1.887335181236267,
+      "y": -1.75100576877594,
+      "z": -2.599600315093994,
+      "L": -0.6022634760709042,
+      "M": -0.05197125136112018,
+      "N": -0.7966038503691472,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.022575131385743505,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 39,
+      "level": 38,
+      "parent": 38,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -2.0106990337371826,
+      "y": -1.756038784980774,
+      "z": -2.7718803882598877,
+      "L": -0.5820319226219923,
+      "M": -0.023745822126180982,
+      "N": -0.8128191539207839,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.21195375666883426,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 40,
+      "level": 39,
+      "parent": 39,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -2.0467214584350586,
+      "y": -1.7515242099761963,
+      "z": -2.8216187953948975,
+      "L": -0.5849842628785821,
+      "M": 0.07331420228962658,
+      "N": -0.8077242350747178,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.06157845088108414,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 41,
+      "level": 40,
+      "parent": 40,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -2.1025121212005615,
+      "y": -1.7488577365875244,
+      "z": -2.9013242721557617,
+      "L": -0.5732252205743121,
+      "M": 0.027396874684953214,
+      "N": -0.8189397155804743,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.09732764847577097,
+      "flags": [
+       "bulk_scattered"
+      ]
+     },
+     {
+      "ray": 1,
+      "number": 42,
+      "level": 41,
+      "parent": 41,
+      "hit_object": 0,
+      "hit_face": 0,
+      "inside_of": 0,
+      "x": -2.0499937534332275,
+      "y": -1.6594438552856445,
+      "z": -2.9785008430480957,
+      "L": 0.406286897458274,
+      "M": 0.6917139653841011,
+      "N": -0.597045012579732,
+      "intensity": 0.0005000000237487257,
+      "path_length": 0.12926424183474355,
+      "flags": [
+       "bulk_scattered"
+      ]
+     }
+    ],
+    "dump_tuple_reader": [
+     {
+      "header": [
+       true,
+       1,
+       1,
+       0.5199999809265137,
+       481
+      ],
+      "segments": [
+       [
+        true,
+        0,
+        0,
+        5,
+        0,
+        0,
+        "Parent",
+        0.0,
+        0.0,
+        -0.40049999952316284,
+        -1.0,
+        1.2246467778727572e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.0,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        1,
+        0,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.45074760913848877,
+        5.520066071652992e-17,
+        -0.40049999952316284,
+        -1.0,
+        1.2246467778727572e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.45074760913848877,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        2,
+        1,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.547479510307312,
+        -0.007525923196226358,
+        -0.3859729468822479,
+        -0.9859963839174631,
+        -0.07671236652496853,
+        0.14807546631304352,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.09810573623454645,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        3,
+        2,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.5947203636169434,
+        -0.015841297805309296,
+        -0.3820549547672272,
+        -0.9815902496302281,
+        -0.17278033876315424,
+        0.08140968227278825,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.048126856728077025,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        4,
+        3,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.6528664231300354,
+        -0.02839549072086811,
+        -0.37278422713279724,
+        -0.9658176435005121,
+        -0.208527647776816,
+        0.15398863469680465,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.06020397318726474,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        5,
+        4,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.7563971281051636,
+        -0.09126827865839005,
+        -0.35327577590942383,
+        -0.8438583579440417,
+        -0.5124636947180754,
+        0.15900953846824648,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.12268730172604814,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        6,
+        5,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.9051989316940308,
+        -0.28855177760124207,
+        -0.3625376522541046,
+        -0.6017486935083962,
+        -0.797806779732528,
+        -0.037454666915508805,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.24728230438075882,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        7,
+        6,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.9474496841430664,
+        -0.34928980469703674,
+        -0.377290815114975,
+        -0.5600234399838123,
+        -0.8050677656698941,
+        -0.19554958283765714,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.07544461433660156,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        8,
+        7,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.9970602989196777,
+        -0.4254467189311981,
+        -0.3995691239833832,
+        -0.5301353013683389,
+        -0.8138070624725203,
+        -0.23806433439922875,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.09358104364783999,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        9,
+        8,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.996005117893219,
+        -0.44396084547042847,
+        -0.4269205927848816,
+        0.031931389324369924,
+        -0.5602657436978945,
+        -0.8276972168700705,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.03304525887489116,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        10,
+        9,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.9813007712364197,
+        -0.539977490901947,
+        -0.5730732679367065,
+        0.08379120711971477,
+        -0.5471409789276426,
+        -0.8328359879277084,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.17548794392937694,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        11,
+        10,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.9719642996788025,
+        -0.5826457142829895,
+        -0.6247063875198364,
+        0.13805359026210065,
+        -0.6309130158547357,
+        -0.7634723129497402,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.0676293281463488,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        12,
+        11,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.9687276482582092,
+        -0.5954205393791199,
+        -0.6388424634933472,
+        0.16747508701571964,
+        -0.6610118503872994,
+        -0.7314474888032878,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.019326166525827578,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        13,
+        12,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.9695133566856384,
+        -0.6504321098327637,
+        -0.7314931750297546,
+        -0.007291649177367119,
+        -0.5105266259602781,
+        -0.8598310276082669,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.10775455707166977,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     },
+     {
+      "header": [
+       true,
+       2,
+       1,
+       0.5199999809265137,
+       1066
+      ],
+      "segments": [
+       [
+        true,
+        0,
+        0,
+        5,
+        0,
+        0,
+        "Parent",
+        -0.02500000037252903,
+        -0.02500000037252903,
+        -0.40024998784065247,
+        0.0,
+        -0.8660254858170823,
+        0.4999998579152664,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.0,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        1,
+        0,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.02500000037252903,
+        -0.09863106161355972,
+        -0.35773909091949463,
+        0.0,
+        -0.8660254858170823,
+        0.4999998579152664,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.0850218180029204,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        2,
+        1,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.014844691380858421,
+        -0.18384601175785065,
+        -0.3392961919307709,
+        0.415650781625296,
+        -0.8889430203867471,
+        0.19239213663756582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.0958609811765179,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        3,
+        2,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.058752041310071945,
+        -0.25597378611564636,
+        -0.3107909560203552,
+        0.4926629169354931,
+        -0.8093105087067414,
+        0.31984332222737927,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.08912249820288898,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        4,
+        3,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.08916980773210526,
+        -0.3008972108364105,
+        -0.27751296758651733,
+        0.47792311887725974,
+        -0.7058356276167439,
+        0.5228628493491482,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.06364573133329673,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        5,
+        4,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.3427905738353729,
+        -0.5637973546981812,
+        -0.13543660938739777,
+        0.6470724578606597,
+        -0.6707472927957738,
+        0.36248490104458886,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.3919511069004304,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        6,
+        5,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.3994259238243103,
+        -0.6257644295692444,
+        -0.10853397846221924,
+        0.6424548757609443,
+        -0.7029364062433512,
+        0.3051755910761415,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.08815459595019284,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        7,
+        6,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.4126608967781067,
+        -0.6480774283409119,
+        -0.09352783113718033,
+        0.4416029523630063,
+        -0.7445036848990363,
+        0.5007006047889625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.02997029997869439,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        8,
+        7,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.44817787408828735,
+        -0.6926987767219543,
+        -0.032889582216739655,
+        0.42666252134936233,
+        -0.5360325807006866,
+        0.7284422868719023,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.08324372433241785,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        9,
+        8,
+        2,
+        0,
+        0,
+        "Reflected, Transmitted",
+        0.46679025888442993,
+        -0.7165230512619019,
+        1.3877787807814457e-16,
+        0.41662936213081386,
+        -0.5332950298161073,
+        0.7362176212125788,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.04467372318876228,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        10,
+        9,
+        3,
+        0,
+        0,
+        "Reflected, Transmitted",
+        0.5122849941253662,
+        -0.7747573852539062,
+        0.10000000149011612,
+        0.3658829963779062,
+        -0.46833886383174894,
+        0.804231522377923,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0004997640498913825,
+        0.12434230530337777,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        11,
+        10,
+        4,
+        0,
+        0,
+        "Terminated",
+        0.5235893726348877,
+        -0.7892272472381592,
+        0.11999999731779099,
+        0.41635532872916853,
+        -0.5329443045493307,
+        0.7366265054199831,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0004995421622879803,
+        0.02715079579748762,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        11,
+        10,
+        2,
+        0,
+        0,
+        "Transmitted, GhostedFrom",
+        0.5577797293663025,
+        -0.8329917192459106,
+        3.469446951953614e-16,
+        0.3658829963779067,
+        -0.46833886383174955,
+        -0.8042315223779223,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.2184092074439832e-07,
+        0.1243423053033776,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        12,
+        12,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.585651695728302,
+        -0.8686685562133789,
+        -0.04925202950835228,
+        0.41662897204812266,
+        -0.5332958471114642,
+        -0.736217249936315,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.216558954160064e-07,
+        0.0668987714056049,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     },
+     {
+      "header": [
+       true,
+       3,
+       1,
+       0.5199999809265137,
+       820
+      ],
+      "segments": [
+       [
+        true,
+        0,
+        0,
+        5,
+        0,
+        0,
+        "Parent",
+        0.02500000037252903,
+        0.02500000037252903,
+        -0.4007500112056732,
+        0.0,
+        0.8660259944655365,
+        -0.49999897690893197,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.0,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        1,
+        0,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.02500000037252903,
+        0.03836887702345848,
+        -0.4084685146808624,
+        0.0,
+        0.8660259944655365,
+        -0.49999897690893197,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.015437038537370908,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        2,
+        1,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.024315571412444115,
+        0.05786148086190224,
+        -0.4012310802936554,
+        -0.032898756385667145,
+        0.9369598050376466,
+        0.34788503211850297,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.020804098248014546,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        3,
+        2,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.03233923017978668,
+        0.1920701116323471,
+        -0.386855810880661,
+        0.05934018698479117,
+        0.9925603114261872,
+        0.10631448814794993,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.13521458517478255,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        4,
+        3,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.033046409487724304,
+        0.20624487102031708,
+        -0.3840027451515198,
+        0.048850759327054766,
+        0.9791685808795041,
+        0.19708499062990156,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.01447632171289441,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        5,
+        4,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.029644975438714027,
+        0.23269076645374298,
+        -0.3770259618759155,
+        -0.12341297363705818,
+        0.9595266434413021,
+        0.25313604734278183,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.0275613977102072,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        6,
+        5,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.021405763924121857,
+        0.3122178614139557,
+        -0.3559696674346924,
+        -0.099653057855049,
+        0.9618782308329092,
+        0.25467535630659444,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.08267896331466888,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        7,
+        6,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.0003002200974151492,
+        0.42203325033187866,
+        -0.28543439507484436,
+        -0.1640546602553765,
+        0.8299889238776926,
+        0.5331082954605403,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.1323094631249626,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        8,
+        7,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        -0.0008535969536751509,
+        0.4496421217918396,
+        -0.2673757076263428,
+        -0.016771520020365797,
+        0.8367584137145089,
+        0.5473153325042022,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.03299503298377437,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        9,
+        8,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.01823399029672146,
+        0.4828074872493744,
+        -0.2434321790933609,
+        0.4228582081666559,
+        0.7347312589376148,
+        0.5304346452919837,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.04513945072309877,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        10,
+        9,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.05080016329884529,
+        0.5266818404197693,
+        -0.21896594762802124,
+        0.5439713185639931,
+        0.7328582865320268,
+        0.4086733860200496,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.05986744501179565,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        11,
+        10,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.07630275189876556,
+        0.5736204385757446,
+        -0.17529533803462982,
+        0.36961297471116966,
+        0.6802883881856804,
+        0.6329249227395688,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.06899808812136266,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        12,
+        11,
+        0,
+        0,
+        0,
+        "BulkScattered",
+        0.11363738030195236,
+        0.6569344401359558,
+        -0.10459799319505692,
+        0.3233288387258692,
+        0.7215237040304648,
+        0.6122597541651247,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.1154695280207917,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        true,
+        13,
+        12,
+        2,
+        0,
+        0,
+        "Reflected, Transmitted",
+        0.17944222688674927,
+        0.7809702157974243,
+        -7.494005416219807e-16,
+        0.3758381872023019,
+        0.7084186574732912,
+        0.5974015925524696,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000000237487257,
+        0.17508823963483047,
+        0,
+        0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     }
+    ],
+    "readers": {
+     "properties": {
+      "reader": "properties",
+      "rays_read": 2000,
+      "segments_read": 2077653,
+      "segments_per_ray_mean": 1038.8265,
+      "detector_segments": 15537,
+      "coverslip_entry_segments": 5544,
+      "rays_hitting_detector": 1737,
+      "rays_with_multiple_detector_hits": 1652,
+      "detector_hits_downward": 0,
+      "detected_power_w": 0.7398022711378046,
+      "max_segments_in_ray": 7671,
+      "rays_truncated": 0,
+      "truncated_fraction_of_rays": 0.0,
+      "segments_per_ray_percentiles": {
+       "p50": 902,
+       "p90": 1767,
+       "p99": 3765,
+       "max": 7671
+      },
+      "longest_path_percentiles": {
+       "p50": 545,
+       "p90": 951,
+       "p99": 1364,
+       "max": 2159
+      },
+      "rays_with_errors": 0,
+      "fate_power_w": {
+       "detector": 0.7398022711378046,
+       "ended_at_object_1": 6.389126228079078e-08,
+       "ended_at_object_2": 1.873010031516742e-07,
+       "ended_at_object_3": 1.5704086753220992e-07,
+       "left_the_scene": 0.2601738186572636
+      },
+      "last_segment_hit_object_counts": {
+       "0": 1070,
+       "1": 27,
+       "2": 12,
+       "3": 7,
+       "4": 884
+      },
+      "seconds": 47.53
+     },
+     "tuple": {
+      "reader": "tuple",
+      "rays_read": 2000,
+      "segments_read": 2077653,
+      "segments_per_ray_mean": 1038.8265,
+      "detector_segments": 15537,
+      "coverslip_entry_segments": 5544,
+      "rays_hitting_detector": 1737,
+      "rays_with_multiple_detector_hits": 1652,
+      "detector_hits_downward": 0,
+      "detected_power_w": 0.7398022711378046,
+      "max_segments_in_ray": 7671,
+      "rays_truncated": 0,
+      "truncated_fraction_of_rays": 0.0,
+      "segments_per_ray_percentiles": {
+       "p50": 902,
+       "p90": 1767,
+       "p99": 3765,
+       "max": 7671
+      },
+      "longest_path_percentiles": {
+       "p50": 545,
+       "p90": 951,
+       "p99": 1364,
+       "max": 2159
+      },
+      "rays_with_errors": 0,
+      "fate_power_w": {
+       "detector": 0.7398022711378046,
+       "ended_at_object_1": 6.389126228079078e-08,
+       "ended_at_object_2": 1.873010031516742e-07,
+       "ended_at_object_3": 1.5704086753220992e-07,
+       "left_the_scene": 0.2601738186572636
+      },
+      "last_segment_hit_object_counts": {
+       "0": 1070,
+       "1": 27,
+       "2": 12,
+       "3": 7,
+       "4": 884
+      },
+      "seconds": 60.3
+     }
+    },
+    "readers_agree": true,
+    "auto_reader_used": "properties",
+    "detector_hits": {
+     "hits": 15537,
+     "detector_hits_downward": 0,
+     "rays_with_multiple_detector_hits": 1652,
+     "coverslip_entry_segments": 5544,
+     "detector_material": "ABSORB",
+     "budget_fractions": {
+      "fractions_of_emitted": {
+       "detector": 0.7398022711378046,
+       "ended_at_object_1": 6.389126228079078e-08,
+       "ended_at_object_2": 1.873010031516742e-07,
+       "ended_at_object_3": 1.5704086753220992e-07,
+       "left_the_scene": 0.2601738186572636
+      },
+      "unaccounted": 2.3501971798900456e-05,
+      "reading": "unaccounted is power cut off below the minimum ray intensity, or lost if the segment intensities do not mean what is assumed"
+     },
+     "rays_truncated": 0,
+     "truncated_fraction_of_rays": 0.0,
+     "truncated_power_fraction": 0.0,
+     "segments_per_ray_percentiles": {
+      "p50": 902,
+      "p90": 1767,
+      "p99": 3765,
+      "max": 7671
+     },
+     "rays_with_errors": 0,
+     "z_mm_min": 0.11999999731779099,
+     "z_mm_max": 0.11999999731779099,
+     "detector_z_mm": 0.12000000000000001,
+     "N_min": 0.03939622802448091,
+     "N_max": 0.999981059666893,
+     "reading": "z equal to the detector's and N > 0 means the segment is the arrival at the detector with the direction it arrived in"
+    },
+    "detector_flux_w": {
+     "pixel_0": 0.7398022715180286,
+     "pixel_1": 0.7398022715180286
+    },
+    "zrd_detected_power_w": 0.7398022711378046,
+    "filter": {
+     "filter": "H4",
+     "rays_saved": 1737,
+     "rays_hitting_detector": 1737,
+     "zrd_bytes": 20005672,
+     "detected_power_w": 0.7398022711378044,
+     "reading": "rays_saved equal to rays_hitting_detector means the filter works as assumed"
+    }
+   }
+  },
+  "truncation": {
+   "ok": true,
+   "value": {
+    "estimate": {
+     "cap": 4000,
+     "fraction_exceeding_cap_about": 0.08786722827693831,
+     "depth_um": 1000.0,
+     "scattering_length_um": 48.95,
+     "reading": "photons still wandering after the cap; RayCrafter's mean is about 213 events per escaping photon at 1200 um, l_s 48.95 um, with a long tail"
+    },
+    "fresnel": {
+     "cap": 4000,
+     "rays_truncated": 0,
+     "rays_read": 2000,
+     "fraction_of_rays": 0.0,
+     "power_fraction_of_emitted": 0.0,
+     "segments_per_ray_percentiles": {
+      "p50": 1847,
+      "p90": 3722,
+      "p99": 8382,
+      "max": 20958
+     },
+     "seconds": 2.55,
+     "escape_fraction": 0.7080788201360234,
+     "budget": {
+      "fractions_of_emitted": {
+       "detector": 0.7080788201360234,
+       "ended_at_object_1": 4.9402054058678146e-08,
+       "ended_at_object_2": 2.2292383367039648e-07,
+       "ended_at_object_3": 1.9446894511387924e-07,
+       "left_the_scene": 0.2918987830822257
+      },
+      "unaccounted": 2.192998691796788e-05,
+      "reading": "unaccounted is power cut off below the minimum ray intensity, or lost if the segment intensities do not mean what is assumed"
+     }
+    },
+    "no_fresnel": {
+     "cap": 4000,
+     "rays_truncated": 0,
+     "rays_read": 2000,
+     "fraction_of_rays": 0.0,
+     "power_fraction_of_emitted": 0.0,
+     "segments_per_ray_percentiles": {
+      "p50": 216,
+      "p90": 866,
+      "p99": 1819,
+      "max": 3884
+     },
+     "seconds": 2.56,
+     "escape_fraction": 0.6995000332244672,
+     "budget": {
+      "fractions_of_emitted": {
+       "detector": 0.6995000332244672,
+       "left_the_scene": 0.3005000142729841
+      },
+      "unaccounted": -4.7497451305389404e-08,
+      "reading": "unaccounted is power cut off below the minimum ray intensity, or lost if the segment intensities do not mean what is assumed"
+     }
+    }
+   }
+  },
+  "scene_trial": {
+   "ok": true,
+   "value": {
+    "fresnel": {
+     "scene": {
+      "system": {
+       "wavelengths_before": 1,
+       "wavelength_um": 0.52,
+       "lens_units": "Millimeters",
+       "MaximumIntersectionsPerRay": {
+        "before": 100,
+        "now": 4000,
+        "asked": 100000,
+        "capped_by_opticstudio": true
+       },
+       "MaximumSegmentsPerRay": {
+        "before": 500,
+        "now": 100000,
+        "asked": 100000
+       },
+       "MinimumRelativeRayIntensity": {
+        "before": 0.001,
+        "now": 1e-06,
+        "asked": 1e-06
+       },
+       "MinimumAbsoluteRayIntensity": {
+        "before": 0.0,
+        "now": 0.0,
+        "asked": 0.0
+       },
+       "SimpleRaySplitting": {
+        "before": false,
+        "now": false,
+        "asked": false
+       },
+       "trace_cap": 4000
+      },
+      "tissue": {
+       "parameters": {
+        "x1halfwidth": 5.0,
+        "y1halfwidth": 5.0,
+        "zlength": 10.0,
+        "x2halfwidth": 5.0,
+        "y2halfwidth": 5.0
+       },
+       "model_glass": {
+        "nd": 1.33282948806757,
+        "abbe": 64.0,
+        "dpgf": 0.0,
+        "index_at_system_wavelength": 1.3350000929226797,
+        "index_from": "GetIndex"
+       },
+       "scatter": {
+        "dll": "Henyey-Greenstein-bulk.DLL",
+        "available_dlls": [
+         "bulk_samp_1.DLL",
+         "Henyey-Greenstein-bulk.DLL",
+         "Mie.dll",
+         "Phosphor.dll",
+         "poly_bulk_scat.DLL",
+         "Rayleigh.DLL"
+        ],
+        "mean_path_mm": 0.0979,
+        "parameters": {
+         "Transmission": 1.0,
+         "g": 0.9254
+        },
+        "parameter_index_base": 0
+       },
+       "faces": "not set",
+       "top_face": null
+      },
+      "coverslip": {
+       "parameters": {
+        "x1halfwidth": 5.0,
+        "y1halfwidth": 5.0,
+        "zlength": 0.1,
+        "x2halfwidth": 5.0,
+        "y2halfwidth": 5.0
+       },
+       "material": "N-BK7",
+       "index_at_system_wavelength": 1.5201596882462758,
+       "index_from": "GetIndex",
+       "index_expected": 1.52016
+      },
+      "water": {
+       "parameters": {
+        "x1halfwidth": 5.0,
+        "y1halfwidth": 5.0,
+        "zlength": 2.0,
+        "x2halfwidth": 5.0,
+        "y2halfwidth": 5.0
+       },
+       "model_glass": {
+        "nd": 1.333703786424285,
+        "abbe": 64.0,
+        "dpgf": 0.0,
+        "index_at_system_wavelength": 1.3358800931667802,
+        "index_from": "GetIndex"
+       }
+      },
+      "detector": {
+       "material": "ABSORB",
+       "parameters": {
+        "xhalfwidth": 5.0,
+        "yhalfwidth": 5.0,
+        "xpixels": 1.0,
+        "ypixels": 1.0
+       },
+       "z_mm": 0.12000000000000001
+      },
+      "source": {
+       "parameters": {
+        "analysisrays": 2000.0,
+        "layoutrays": 20.0,
+        "powerwatts": 1.0,
+        "wavenumber": 1.0,
+        "xhalfwidth": 0.05,
+        "yhalfwidth": 0.05,
+        "zhalfwidth": 0.0005
+       },
+       "z_centre_mm": -0.4005,
+       "bulk_scatter": "Many",
+       "random_polarization": true,
+       "sampling_requested": "Sobol",
+       "sampling_read_back": "Sobol"
+      },
+      "objects": {
+       "1": "tissue (scattering volume)",
+       "2": "coverslip",
+       "3": "water",
+       "4": "detector in water",
+       "5": "source volume"
+      }
+     },
+     "objects": [
+      {
+       "object": 1,
+       "type": "Rectangular Volume",
+       "comment": "tissue",
+       "inside_of": 0,
+       "position_mm": [
+        0.0,
+        0.0,
+        -10.0
+       ],
+       "material": "1.33,64.0",
+       "parameters": {
+        "x1halfwidth": "5",
+        "y1halfwidth": "5",
+        "zlength": "10",
+        "x2halfwidth": "5",
+        "y2halfwidth": "5",
+        "frontxangle": "0",
+        "frontyangle": "0",
+        "rearxangle": "0",
+        "rearyangle": "0",
+        "par10unused": "",
+        "par11unused": "",
+        "par12unused": "",
+        "par13unused": "",
+        "par14unused": "",
+        "par15unused": "",
+        "par16unused": "",
+        "par17unused": "",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      },
+      {
+       "object": 2,
+       "type": "Rectangular Volume",
+       "comment": "coverslip",
+       "inside_of": 0,
+       "position_mm": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "material": "N-BK7",
+       "parameters": {
+        "x1halfwidth": "5",
+        "y1halfwidth": "5",
+        "zlength": "0.1",
+        "x2halfwidth": "5",
+        "y2halfwidth": "5",
+        "frontxangle": "0",
+        "frontyangle": "0",
+        "rearxangle": "0",
+        "rearyangle": "0",
+        "par10unused": "",
+        "par11unused": "",
+        "par12unused": "",
+        "par13unused": "",
+        "par14unused": "",
+        "par15unused": "",
+        "par16unused": "",
+        "par17unused": "",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      },
+      {
+       "object": 3,
+       "type": "Rectangular Volume",
+       "comment": "water",
+       "inside_of": 0,
+       "position_mm": [
+        0.0,
+        0.0,
+        0.1
+       ],
+       "material": "1.33,64.0",
+       "parameters": {
+        "x1halfwidth": "5",
+        "y1halfwidth": "5",
+        "zlength": "2",
+        "x2halfwidth": "5",
+        "y2halfwidth": "5",
+        "frontxangle": "0",
+        "frontyangle": "0",
+        "rearxangle": "0",
+        "rearyangle": "0",
+        "par10unused": "",
+        "par11unused": "",
+        "par12unused": "",
+        "par13unused": "",
+        "par14unused": "",
+        "par15unused": "",
+        "par16unused": "",
+        "par17unused": "",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      },
+      {
+       "object": 4,
+       "type": "Detector Rectangle",
+       "comment": "detector in water",
+       "inside_of": 3,
+       "position_mm": [
+        0.0,
+        0.0,
+        0.12
+       ],
+       "material": "ABSORB",
+       "parameters": {
+        "xhalfwidth": "5",
+        "yhalfwidth": "5",
+        "xpixels": "1",
+        "ypixels": "1",
+        "datatype": "0",
+        "color": "0",
+        "smoothing": "0",
+        "scale": "0",
+        "plotscale": "0",
+        "frontonly": "0",
+        "psfwave": "0",
+        "xanglemin": "-90",
+        "xanglemax": "90",
+        "yanglemin": "-90",
+        "yanglemax": "90",
+        "polarization": "0",
+        "mirroring": "0",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      },
+      {
+       "object": 5,
+       "type": "Source Volume Rectangle",
+       "comment": "isotropic source volume",
+       "inside_of": 1,
+       "position_mm": [
+        0.0,
+        0.0,
+        -0.4005
+       ],
+       "material": "-",
+       "parameters": {
+        "layoutrays": "20",
+        "analysisrays": "2000",
+        "powerwatts": "1",
+        "wavenumber": "1",
+        "color": "0",
+        "xhalfwidth": "0.05",
+        "yhalfwidth": "0.05",
+        "zhalfwidth": "0.0005",
+        "par9unused": "",
+        "par10unused": "",
+        "par11unused": "",
+        "par12unused": "",
+        "par13unused": "",
+        "par14unused": "",
+        "par15unused": "",
+        "par16unused": "",
+        "par17unused": "",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      }
+     ],
+     "trace": {
+      "requested": {
+       "mode": "fresnel",
+       "seed": 1,
+       "scatter": true
+      },
+      "tool_settings": {
+       "SplitNSCRays": true,
+       "ScatterNSCRays": true,
+       "UsePolarization": true,
+       "IgnoreErrors": true,
+       "SaveRays": true,
+       "SaveRaysFile": "trial_fresnel.ZRD",
+       "ZRDFormat": "CompressedBasicData",
+       "Filter": "",
+       "NumberOfCores": 32,
+       "RayMultiplier": 1.0,
+       "DeadRayThreshold": 0.0
+      },
+      "seconds": 2.55,
+      "succeeded": true,
+      "error_message": "None",
+      "total_ray_energy_w": 1.0,
+      "zrd_found_at": "<home> Campbell\\AppData\\Local\\Temp\\tmp4ppuoc2k\\trial_fresnel.ZRD",
+      "zrd_bytes": 45175238
+     },
+     "zrd": {
+      "reader": "properties",
+      "rays_read": 2000,
+      "segments_read": 2077653,
+      "segments_per_ray_mean": 1038.8265,
+      "detector_segments": 15537,
+      "coverslip_entry_segments": 5544,
+      "rays_hitting_detector": 1737,
+      "rays_with_multiple_detector_hits": 1652,
+      "detector_hits_downward": 0,
+      "detected_power_w": 0.7398022711378052,
+      "max_segments_in_ray": 7671,
+      "rays_truncated": 0,
+      "truncated_fraction_of_rays": 0.0,
+      "segments_per_ray_percentiles": {
+       "p50": 902,
+       "p90": 1767,
+       "p99": 3765,
+       "max": 7671
+      },
+      "longest_path_percentiles": {
+       "p50": 545,
+       "p90": 951,
+       "p99": 1364,
+       "max": 2159
+      },
+      "rays_with_errors": 0,
+      "fate_power_w": {
+       "detector": 0.7398022711378052,
+       "ended_at_object_1": 6.389126228079078e-08,
+       "ended_at_object_2": 1.873010031516742e-07,
+       "ended_at_object_3": 1.5704086753220992e-07,
+       "left_the_scene": 0.2601738186572636
+      },
+      "last_segment_hit_object_counts": {
+       "0": 1070,
+       "1": 27,
+       "2": 12,
+       "3": 7,
+       "4": 884
+      }
+     },
+     "hit_meaning": {
+      "hits": 15537,
+      "detector_hits_downward": 0,
+      "rays_with_multiple_detector_hits": 1652,
+      "coverslip_entry_segments": 5544,
+      "detector_material": "ABSORB",
+      "budget_fractions": {
+       "fractions_of_emitted": {
+        "detector": 0.7398022711378052,
+        "ended_at_object_1": 6.389126228079078e-08,
+        "ended_at_object_2": 1.873010031516742e-07,
+        "ended_at_object_3": 1.5704086753220992e-07,
+        "left_the_scene": 0.2601738186572636
+       },
+       "unaccounted": 2.3501971798234322e-05,
+       "reading": "unaccounted is power cut off below the minimum ray intensity, or lost if the segment intensities do not mean what is assumed"
+      },
+      "rays_truncated": 0,
+      "truncated_fraction_of_rays": 0.0,
+      "truncated_power_fraction": 0.0,
+      "segments_per_ray_percentiles": {
+       "p50": 902,
+       "p90": 1767,
+       "p99": 3765,
+       "max": 7671
+      },
+      "rays_with_errors": 0,
+      "z_mm_min": 0.11999999731779099,
+      "z_mm_max": 0.11999999731779099,
+      "detector_z_mm": 0.12000000000000001,
+      "N_min": 0.03939622802448091,
+      "N_max": 0.999981059666893,
+      "reading": "z equal to the detector's and N > 0 means the segment is the arrival at the detector with the direction it arrived in"
+     },
+     "escape_fraction": 0.7398022711378052,
+     "detector_flux_w": {
+      "pixel_0": 0.7398022715180285,
+      "pixel_1": 0.7398022715180285
+     },
+     "interfaces_without_scattering": [
+      {
+       "hit_object": 0,
+       "label": "",
+       "hit_face": 0,
+       "events": 13329,
+       "children_per_event": {
+        "1": 3826,
+        "2": 9503
+       },
+       "children_power_over_parent_power": {
+        "mean": 0.983508534902696,
+        "min": 0.51938159988117,
+        "max": 1.0000001078720029
+       },
+       "child_power_over_parent_power_by_flags": {
+        "reflected": {
+         "count": 7,
+         "mean": 0.2122263149244412
+        },
+        "reflected+tir": {
+         "count": 5003,
+         "mean": 0.10217823410829474
+        },
+        "reflected+transmitted": {
+         "count": 2620,
+         "mean": 0.12748903518897012
+        },
+        "terminated": {
+         "count": 13417,
+         "mean": 0.9024583463242314
+        },
+        "transmitted": {
+         "count": 1785,
+         "mean": 0.08638491173246506
+        }
+       }
+      },
+      {
+       "hit_object": 1,
+       "label": "tissue (scattering volume)",
+       "hit_face": 0,
+       "events": 16922,
+       "children_per_event": {
+        "1": 14155,
+        "2": 2767
+       },
+       "children_power_over_parent_power": {
+        "mean": 0.9968475428051312,
+        "min": 0.5293212305991545,
+        "max": 1.0000000279159729
+       },
+       "child_power_over_parent_power_by_flags": {
+        "reflected": {
+         "count": 42,
+         "mean": 0.9014591547004429
+        },
+        "reflected+tir": {
+         "count": 7951,
+         "mean": 0.9817382561119022
+        },
+        "reflected+transmitted": {
+         "count": 8189,
+         "mean": 0.8043611041479709
+        },
+        "terminated": {
+         "count": 153,
+         "mean": 0.8150421157409471
+        },
+        "transmitted": {
+         "count": 3354,
+         "mean": 0.6897368619347576
+        }
+       }
+      },
+      {
+       "hit_object": 2,
+       "label": "coverslip",
+       "hit_face": 0,
+       "events": 3425,
+       "children_per_event": {
+        "1": 3403,
+        "2": 22
+       },
+       "children_power_over_parent_power": {
+        "mean": 0.9948087935484009,
+        "min": 0.5304064049427117,
+        "max": 1.0
+       },
+       "child_power_over_parent_power_by_flags": {
+        "reflected": {
+         "count": 28,
+         "mean": 0.6978241274148608
+        },
+        "reflected+tir": {
+         "count": 57,
+         "mean": 0.7267595324586985
+        },
+        "reflected+transmitted": {
+         "count": 1881,
+         "mean": 0.9973511293799248
+        },
+        "terminated": {
+         "count": 35,
+         "mean": 0.7205165451185416
+        },
+        "transmitted": {
+         "count": 1446,
+         "mean": 0.9993224035565172
+        }
+       }
+      },
+      {
+       "hit_object": 3,
+       "label": "water",
+       "hit_face": 0,
+       "events": 4615,
+       "children_per_event": {
+        "1": 2256,
+        "2": 2359
+       },
+       "children_power_over_parent_power": {
+        "mean": 0.9900543580072,
+        "min": 0.5083276205994011,
+        "max": 0.9999999961782237
+       },
+       "child_power_over_parent_power_by_flags": {
+        "reflected": {
+         "count": 44,
+         "mean": 0.7584011869027942
+        },
+        "reflected+tir": {
+         "count": 1167,
+         "mean": 0.03537894020483711
+        },
+        "reflected+transmitted": {
+         "count": 3399,
+         "mean": 0.6919011800255855
+        },
+        "terminated": {
+         "count": 42,
+         "mean": 0.6983746108399593
+        },
+        "transmitted": {
+         "count": 2322,
+         "mean": 0.9101378734703771
+        }
+       }
+      },
+      {
+       "hit_object": 4,
+       "label": "detector in water",
+       "hit_face": 0,
+       "events": 7112,
+       "children_per_event": {
+        "1": 2955,
+        "2": 4157
+       },
+       "children_power_over_parent_power": {
+        "mean": 0.9917175662848955,
+        "min": 0.530938297637875,
+        "max": 1.0000000628257908
+       },
+       "child_power_over_parent_power_by_flags": {
+        "reflected": {
+         "count": 56,
+         "mean": 0.660852348079804
+        },
+        "reflected+tir": {
+         "count": 12,
+         "mean": 0.01828387947145523
+        },
+        "reflected+transmitted": {
+         "count": 2719,
+         "mean": 0.2171538127439805
+        },
+        "terminated": {
+         "count": 7161,
+         "mean": 0.89184348508838
+        },
+        "transmitted": {
+         "count": 1321,
+         "mean": 0.029474473734503473
+        }
+       }
+      }
+     ],
+     "mapping_verdict": {
+      "ok": false,
+      "problems": [
+       "object 1 face 0: children sum to 0.529321..1.000000",
+       "object 2 face 0: children sum to 0.530406..1.000000",
+       "object 3 face 0: children sum to 0.508328..1.000000"
+      ],
+      "events_checked": 24962
+     },
+     "pass_if": "fresnel: the children of every interface hit sum to the parent's power (1.000000), and some hits have two children, the reflected one about 0.0042 near normal incidence at tissue/N-BK7 and at N-BK7/water. no_fresnel: one child per hit with the full power (1.000000); 0.996 near normal would mean the transmitted ray keeps the weight T."
+    },
+    "no_fresnel": {
+     "scene": {
+      "system": {
+       "wavelengths_before": 1,
+       "wavelength_um": 0.52,
+       "lens_units": "Millimeters",
+       "MaximumIntersectionsPerRay": {
+        "before": 100,
+        "now": 4000,
+        "asked": 100000,
+        "capped_by_opticstudio": true
+       },
+       "MaximumSegmentsPerRay": {
+        "before": 500,
+        "now": 100000,
+        "asked": 100000
+       },
+       "MinimumRelativeRayIntensity": {
+        "before": 0.001,
+        "now": 1e-06,
+        "asked": 1e-06
+       },
+       "MinimumAbsoluteRayIntensity": {
+        "before": 0.0,
+        "now": 0.0,
+        "asked": 0.0
+       },
+       "SimpleRaySplitting": {
+        "before": false,
+        "now": false,
+        "asked": false
+       },
+       "trace_cap": 4000
+      },
+      "tissue": {
+       "parameters": {
+        "x1halfwidth": 5.0,
+        "y1halfwidth": 5.0,
+        "zlength": 10.0,
+        "x2halfwidth": 5.0,
+        "y2halfwidth": 5.0
+       },
+       "model_glass": {
+        "nd": 1.33282948806757,
+        "abbe": 64.0,
+        "dpgf": 0.0,
+        "index_at_system_wavelength": 1.3350000929226797,
+        "index_from": "GetIndex"
+       },
+       "scatter": {
+        "dll": "Henyey-Greenstein-bulk.DLL",
+        "available_dlls": [
+         "bulk_samp_1.DLL",
+         "Henyey-Greenstein-bulk.DLL",
+         "Mie.dll",
+         "Phosphor.dll",
+         "poly_bulk_scat.DLL",
+         "Rayleigh.DLL"
+        ],
+        "mean_path_mm": 0.0979,
+        "parameters": {
+         "Transmission": 1.0,
+         "g": 0.9254
+        },
+        "parameter_index_base": 0
+       },
+       "faces": "not set",
+       "top_face": null
+      },
+      "coverslip": {
+       "parameters": {
+        "x1halfwidth": 5.0,
+        "y1halfwidth": 5.0,
+        "zlength": 0.1,
+        "x2halfwidth": 5.0,
+        "y2halfwidth": 5.0
+       },
+       "material": "N-BK7",
+       "index_at_system_wavelength": 1.5201596882462758,
+       "index_from": "GetIndex",
+       "index_expected": 1.52016
+      },
+      "water": {
+       "parameters": {
+        "x1halfwidth": 5.0,
+        "y1halfwidth": 5.0,
+        "zlength": 2.0,
+        "x2halfwidth": 5.0,
+        "y2halfwidth": 5.0
+       },
+       "model_glass": {
+        "nd": 1.333703786424285,
+        "abbe": 64.0,
+        "dpgf": 0.0,
+        "index_at_system_wavelength": 1.3358800931667802,
+        "index_from": "GetIndex"
+       }
+      },
+      "detector": {
+       "material": "ABSORB",
+       "parameters": {
+        "xhalfwidth": 5.0,
+        "yhalfwidth": 5.0,
+        "xpixels": 1.0,
+        "ypixels": 1.0
+       },
+       "z_mm": 0.12000000000000001
+      },
+      "source": {
+       "parameters": {
+        "analysisrays": 2000.0,
+        "layoutrays": 20.0,
+        "powerwatts": 1.0,
+        "wavenumber": 1.0,
+        "xhalfwidth": 0.05,
+        "yhalfwidth": 0.05,
+        "zhalfwidth": 0.0005
+       },
+       "z_centre_mm": -0.4005,
+       "bulk_scatter": "Many",
+       "random_polarization": true,
+       "sampling_requested": "Sobol",
+       "sampling_read_back": "Sobol"
+      },
+      "objects": {
+       "1": "tissue (scattering volume)",
+       "2": "coverslip",
+       "3": "water",
+       "4": "detector in water",
+       "5": "source volume"
+      }
+     },
+     "objects": [
+      {
+       "object": 1,
+       "type": "Rectangular Volume",
+       "comment": "tissue",
+       "inside_of": 0,
+       "position_mm": [
+        0.0,
+        0.0,
+        -10.0
+       ],
+       "material": "1.33,64.0",
+       "parameters": {
+        "x1halfwidth": "5",
+        "y1halfwidth": "5",
+        "zlength": "10",
+        "x2halfwidth": "5",
+        "y2halfwidth": "5",
+        "frontxangle": "0",
+        "frontyangle": "0",
+        "rearxangle": "0",
+        "rearyangle": "0",
+        "par10unused": "",
+        "par11unused": "",
+        "par12unused": "",
+        "par13unused": "",
+        "par14unused": "",
+        "par15unused": "",
+        "par16unused": "",
+        "par17unused": "",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      },
+      {
+       "object": 2,
+       "type": "Rectangular Volume",
+       "comment": "coverslip",
+       "inside_of": 0,
+       "position_mm": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "material": "N-BK7",
+       "parameters": {
+        "x1halfwidth": "5",
+        "y1halfwidth": "5",
+        "zlength": "0.1",
+        "x2halfwidth": "5",
+        "y2halfwidth": "5",
+        "frontxangle": "0",
+        "frontyangle": "0",
+        "rearxangle": "0",
+        "rearyangle": "0",
+        "par10unused": "",
+        "par11unused": "",
+        "par12unused": "",
+        "par13unused": "",
+        "par14unused": "",
+        "par15unused": "",
+        "par16unused": "",
+        "par17unused": "",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      },
+      {
+       "object": 3,
+       "type": "Rectangular Volume",
+       "comment": "water",
+       "inside_of": 0,
+       "position_mm": [
+        0.0,
+        0.0,
+        0.1
+       ],
+       "material": "1.33,64.0",
+       "parameters": {
+        "x1halfwidth": "5",
+        "y1halfwidth": "5",
+        "zlength": "2",
+        "x2halfwidth": "5",
+        "y2halfwidth": "5",
+        "frontxangle": "0",
+        "frontyangle": "0",
+        "rearxangle": "0",
+        "rearyangle": "0",
+        "par10unused": "",
+        "par11unused": "",
+        "par12unused": "",
+        "par13unused": "",
+        "par14unused": "",
+        "par15unused": "",
+        "par16unused": "",
+        "par17unused": "",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      },
+      {
+       "object": 4,
+       "type": "Detector Rectangle",
+       "comment": "detector in water",
+       "inside_of": 3,
+       "position_mm": [
+        0.0,
+        0.0,
+        0.12
+       ],
+       "material": "ABSORB",
+       "parameters": {
+        "xhalfwidth": "5",
+        "yhalfwidth": "5",
+        "xpixels": "1",
+        "ypixels": "1",
+        "datatype": "0",
+        "color": "0",
+        "smoothing": "0",
+        "scale": "0",
+        "plotscale": "0",
+        "frontonly": "0",
+        "psfwave": "0",
+        "xanglemin": "-90",
+        "xanglemax": "90",
+        "yanglemin": "-90",
+        "yanglemax": "90",
+        "polarization": "0",
+        "mirroring": "0",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      },
+      {
+       "object": 5,
+       "type": "Source Volume Rectangle",
+       "comment": "isotropic source volume",
+       "inside_of": 1,
+       "position_mm": [
+        0.0,
+        0.0,
+        -0.4005
+       ],
+       "material": "-",
+       "parameters": {
+        "layoutrays": "20",
+        "analysisrays": "2000",
+        "powerwatts": "1",
+        "wavenumber": "1",
+        "color": "0",
+        "xhalfwidth": "0.05",
+        "yhalfwidth": "0.05",
+        "zhalfwidth": "0.0005",
+        "par9unused": "",
+        "par10unused": "",
+        "par11unused": "",
+        "par12unused": "",
+        "par13unused": "",
+        "par14unused": "",
+        "par15unused": "",
+        "par16unused": "",
+        "par17unused": "",
+        "par18unused": "",
+        "par19unused": "",
+        "par20unused": "",
+        "par21unused": "",
+        "par22unused": "",
+        "par23unused": "",
+        "par24unused": "",
+        "par25unused": "",
+        "par26unused": "",
+        "par27unused": "",
+        "par28unused": "",
+        "par29unused": "",
+        "par30unused": "",
+        "par31unused": "",
+        "par32unused": "",
+        "par33unused": "",
+        "par34unused": "",
+        "par35unused": "",
+        "par36unused": "",
+        "par37unused": "",
+        "par38unused": "",
+        "par39unused": "",
+        "par40unused": ""
+       }
+      }
+     ],
+     "trace": {
+      "requested": {
+       "mode": "no_fresnel",
+       "seed": 1,
+       "scatter": true
+      },
+      "tool_settings": {
+       "SplitNSCRays": false,
+       "ScatterNSCRays": true,
+       "UsePolarization": false,
+       "IgnoreErrors": true,
+       "SaveRays": true,
+       "SaveRaysFile": "trial_no_fresnel.ZRD",
+       "ZRDFormat": "CompressedBasicData",
+       "Filter": "",
+       "NumberOfCores": 32,
+       "RayMultiplier": 1.0,
+       "DeadRayThreshold": 0.0
+      },
+      "seconds": 2.53,
+      "succeeded": true,
+      "error_message": "None",
+      "total_ray_energy_w": 1.0,
+      "zrd_found_at": "<home> Campbell\\AppData\\Local\\Temp\\tmp4ppuoc2k\\trial_no_fresnel.ZRD",
+      "zrd_bytes": 3962799
+     },
+     "zrd": {
+      "reader": "properties",
+      "rays_read": 2000,
+      "segments_read": 188059,
+      "segments_per_ray_mean": 94.0295,
+      "detector_segments": 1509,
+      "coverslip_entry_segments": 1511,
+      "rays_hitting_detector": 1509,
+      "rays_with_multiple_detector_hits": 0,
+      "detector_hits_downward": 0,
+      "detected_power_w": 0.754500035836827,
+      "max_segments_in_ray": 1130,
+      "rays_truncated": 0,
+      "truncated_fraction_of_rays": 0.0,
+      "segments_per_ray_percentiles": {
+       "p50": 41,
+       "p90": 249,
+       "p99": 565,
+       "max": 1130
+      },
+      "longest_path_percentiles": {
+       "p50": 41,
+       "p90": 249,
+       "p99": 565,
+       "max": 1130
+      },
+      "rays_with_errors": 0,
+      "fate_power_w": {
+       "detector": 0.754500035836827,
+       "left_the_scene": 0.2455000116606243
+      },
+      "last_segment_hit_object_counts": {
+       "0": 491,
+       "4": 1509
+      }
+     },
+     "hit_meaning": {
+      "hits": 1509,
+      "detector_hits_downward": 0,
+      "rays_with_multiple_detector_hits": 0,
+      "coverslip_entry_segments": 1511,
+      "detector_material": "ABSORB",
+      "budget_fractions": {
+       "fractions_of_emitted": {
+        "detector": 0.754500035836827,
+        "left_the_scene": 0.2455000116606243
+       },
+       "unaccounted": -4.7497451305389404e-08,
+       "reading": "unaccounted is power cut off below the minimum ray intensity, or lost if the segment intensities do not mean what is assumed"
+      },
+      "rays_truncated": 0,
+      "truncated_fraction_of_rays": 0.0,
+      "truncated_power_fraction": 0.0,
+      "segments_per_ray_percentiles": {
+       "p50": 41,
+       "p90": 249,
+       "p99": 565,
+       "max": 1130
+      },
+      "rays_with_errors": 0,
+      "z_mm_min": 0.11999999731779099,
+      "z_mm_max": 0.11999999731779099,
+      "detector_z_mm": 0.12000000000000001,
+      "N_min": 0.04854432344732817,
+      "N_max": 0.9999682617980339,
+      "reading": "z equal to the detector's and N > 0 means the segment is the arrival at the detector with the direction it arrived in"
+     },
+     "escape_fraction": 0.754500035836827,
+     "detector_flux_w": {
+      "pixel_0": 0.7545000000000004,
+      "pixel_1": 0.7545000000000004
+     },
+     "interfaces_without_scattering": [
+      {
+       "hit_object": 0,
+       "label": "",
+       "hit_face": 0,
+       "events": 1035,
+       "children_per_event": {
+        "1": 1035
+       },
+       "children_power_over_parent_power": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+       },
+       "child_power_over_parent_power_by_flags": {
+        "terminated": {
+         "count": 1035,
+         "mean": 1.0
+        }
+       }
+      },
+      {
+       "hit_object": 1,
+       "label": "tissue (scattering volume)",
+       "hit_face": 0,
+       "events": 1438,
+       "children_per_event": {
+        "1": 1438
+       },
+       "children_power_over_parent_power": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+       },
+       "child_power_over_parent_power_by_flags": {
+        "reflected+tir": {
+         "count": 409,
+         "mean": 1.0
+        },
+        "transmitted": {
+         "count": 1029,
+         "mean": 1.0
+        }
+       }
+      },
+      {
+       "hit_object": 2,
+       "label": "coverslip",
+       "hit_face": 0,
+       "events": 975,
+       "children_per_event": {
+        "1": 975
+       },
+       "children_power_over_parent_power": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+       },
+       "child_power_over_parent_power_by_flags": {
+        "reflected+tir": {
+         "count": 1,
+         "mean": 1.0
+        },
+        "transmitted": {
+         "count": 974,
+         "mean": 1.0
+        }
+       }
+      },
+      {
+       "hit_object": 3,
+       "label": "water",
+       "hit_face": 0,
+       "events": 971,
+       "children_per_event": {
+        "1": 971
+       },
+       "children_power_over_parent_power": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+       },
+       "child_power_over_parent_power_by_flags": {
+        "transmitted": {
+         "count": 971,
+         "mean": 1.0
+        }
+       }
+      },
+      {
+       "hit_object": 4,
+       "label": "detector in water",
+       "hit_face": 0,
+       "events": 965,
+       "children_per_event": {
+        "1": 965
+       },
+       "children_power_over_parent_power": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+       },
+       "child_power_over_parent_power_by_flags": {
+        "terminated": {
+         "count": 965,
+         "mean": 1.0
+        }
+       }
+      }
+     ],
+     "mapping_verdict": {
+      "ok": true,
+      "problems": [],
+      "events_checked": 3384
+     },
+     "pass_if": "fresnel: the children of every interface hit sum to the parent's power (1.000000), and some hits have two children, the reflected one about 0.0042 near normal incidence at tissue/N-BK7 and at N-BK7/water. no_fresnel: one child per hit with the full power (1.000000); 0.996 near normal would mean the transmitted ray keeps the weight T."
+    }
+   }
+  }
+ }
+}

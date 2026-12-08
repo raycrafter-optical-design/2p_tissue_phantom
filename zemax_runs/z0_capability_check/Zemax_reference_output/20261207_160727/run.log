@@ -1,0 +1,60 @@
+2026-12-07 16:07:27,310 == application: licence edition, versions, CPUs
+2026-12-07 16:07:27,315 ok     application (0.0 s)
+2026-12-07 16:07:27,316 == enums: members of the enumerations the scripts use
+2026-12-07 16:07:27,319 ok     enums (0.0 s)
+2026-12-07 16:07:27,319 == batch_trace: sequential batch ray trace CreateDirectUnpol (for Z2)
+2026-12-07 16:07:27,449 ok     batch_trace (0.1 s)
+2026-12-07 16:07:27,449 == nsc_objects: NSC object types and the scene's parameter headers
+2026-12-07 16:07:27,664 ok     nsc_objects (0.2 s)
+2026-12-07 16:07:27,664 == volume_physics: bulk scatter models; Henyey-Greenstein DLL and its parameters
+2026-12-07 16:07:27,841 ok     volume_physics (0.2 s)
+2026-12-07 16:07:27,841 == sources: source sampling (Sobol?) and bulk-scatter modes
+2026-12-07 16:07:28,092 ok     sources (0.2 s)
+2026-12-07 16:07:28,092 == materials: model glass and reading an NSC index
+2026-12-07 16:07:28,559 ok     materials (0.5 s)
+2026-12-07 16:07:28,559 == system_settings: NSC segment and ray-power limits
+2026-12-07 16:07:30,052 ok     system_settings (1.5 s)
+2026-12-07 16:07:30,052 == index_by_snell: indices at 520 nm by Snell's law, against NCE.GetIndex
+2026-12-07 16:07:39,753 ok     index_by_snell (9.7 s)
+2026-12-07 16:07:39,753 == tissue_faces: the tissue cube's faces and which is the top (the rest are made absorbing)
+2026-12-07 16:07:55,111 ok     tissue_faces (15.4 s)
+2026-12-07 16:07:55,111 == nsc_trace: NSC ray-trace tool, ZRD formats and sizes
+2026-12-07 16:09:20,150 ok     nsc_trace (85.0 s)
+2026-12-07 16:09:20,150 == zrd_reader: Tools.OpenRayDatabaseReader: readers, filter, meaning of a hit
+2026-12-07 16:11:03,050 ok     zrd_reader (102.9 s)
+2026-12-07 16:11:03,050 == truncation: rays cut off by the 4000-intersection cap, deepest source at the shortest l_s
+2026-12-07 16:12:26,781 ok     truncation (83.7 s)
+2026-12-07 16:12:26,781 == scene_trial: Z1's scene at 2000 rays, both modes, interface energy
+2026-12-07 16:13:12,451 ok     scene_trial (45.7 s)
+2026-12-07 16:13:12,495 
+2026-12-07 16:13:12,495 Z0 summary
+2026-12-07 16:13:12,495   licence_edition                      PremiumEdition
+2026-12-07 16:13:12,495   nsc_available                        True
+2026-12-07 16:13:12,495   henyey_greenstein_dlls               ['Henyey-Greenstein-bulk.DLL']
+2026-12-07 16:13:12,495   hg_parameter_names_by_base           {'0': ['Transmission', 'g'], '1': ['g', '']}
+2026-12-07 16:13:12,495   hg_parameter_base_used               0
+2026-12-07 16:13:12,495   hg_set_and_read_back                 True
+2026-12-07 16:13:12,495   sobol_accepted_on_volume_source      True
+2026-12-07 16:13:12,495   batch_ray_trace_direct_unpol_ok      True
+2026-12-07 16:13:12,495   zrd_reader_opened                    True
+2026-12-07 16:13:12,495   zrd_readers_agree                    True
+2026-12-07 16:13:12,495   zrd_reader_auto_used                 properties
+2026-12-07 16:13:12,495   zrd_reader_used_by_snell_probe       properties
+2026-12-07 16:13:12,495   model_glass_index_read_back          1.3350000929226797
+2026-12-07 16:13:12,495   get_index_works                      True
+2026-12-07 16:13:12,495   n_bk7_by_snell                       1.5201596882462756
+2026-12-07 16:13:12,495   model_glass_by_snell                 {'target_1.335': {'nd': 1.3328152397773296, 'index': 1.3349857517097596, 'steps': [{'nd': 1.335, 'index': 1.3371847602226703}, {'nd': 1.3328152397773296, 'index': 1.3349857517097596}]}, 'target_1.33588': {'nd': 1.3336895007057, 'index': 1.3358657142814148, 'steps': [{'nd': 1.33588, 'index': 1.3380704992943}, {'nd': 1.3336895007057, 'index': 1.3358657142814148}]}}
+2026-12-07 16:13:12,495   trace_cap                            4000
+2026-12-07 16:13:12,495   truncated_fraction_deepest_shortest  {'fresnel': 0.0, 'no_fresnel': 0.0}
+2026-12-07 16:13:12,495   truncation_estimate                  0.08786722827693831
+2026-12-07 16:13:12,495   tissue_top_face                      2
+2026-12-07 16:13:12,495   tissue_faces_error                   None
+2026-12-07 16:13:12,495   scene_trial_built                    True
+2026-12-07 16:13:12,495   mode_mapping_confirmed               {'fresnel': False, 'no_fresnel': True}
+2026-12-07 16:13:12,495   mapping_problems                     {'fresnel': ["object 2 face 0: children sum to 0.887603..1.000000, a deficit of up to 4.7e-06 of the ray's power (limit 2e-06)", "object 2 face 1: children sum to 0.508328..1.000000, a deficit of up to 3.57e-05 of the ray's power (limit 2e-06)", "object 3 face 1: children sum to 0.530406..1.000000, a deficit of up to 1.01e-05 of the ray's power (limit 2e-06)"], 'no_fresnel': []}
+2026-12-07 16:13:12,495   scene_trial_budget_unaccounted       {'fresnel': 2.2218052102229713e-05, 'no_fresnel': -4.7497451305389404e-08}
+2026-12-07 16:13:12,495   scene_trial_left_the_scene           {'fresnel': 0.0004578415308547634, 'no_fresnel': 0.0010000000474974513}
+2026-12-07 16:13:12,495   hit_faces_by_object                  {'0': {'0': 2006}, '1': {'0': 934, '1': 138}, '2': {'0': 3, '1': 928}, '3': {'0': 3, '1': 925}, '4': {'0': 922}}
+2026-12-07 16:13:12,495   detector_hits_downward               {'fresnel': 0, 'no_fresnel': 0}
+2026-12-07 16:13:12,495   rays_with_multiple_detector_hits     {'fresnel': 1486, 'no_fresnel': 0}
+2026-12-07 16:13:12,495   failed_probes                        []

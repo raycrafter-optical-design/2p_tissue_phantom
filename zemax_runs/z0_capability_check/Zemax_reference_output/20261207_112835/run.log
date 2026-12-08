@@ -1,0 +1,114 @@
+2026-12-07 11:28:35,095 == application: licence edition, versions, CPUs
+2026-12-07 11:28:35,103 ok     application (0.0 s)
+2026-12-07 11:28:35,103 == enums: members of the enumerations the scripts use
+2026-12-07 11:28:35,103 ok     enums (0.0 s)
+2026-12-07 11:28:35,103 == batch_trace: sequential batch ray trace CreateDirectUnpol (for Z2)
+2026-12-07 11:28:35,236 ok     batch_trace (0.1 s)
+2026-12-07 11:28:35,236 == nsc_objects: NSC object types and the scene's parameter headers
+2026-12-07 11:28:35,408 ok     nsc_objects (0.2 s)
+2026-12-07 11:28:35,408 == volume_physics: bulk scatter models; Henyey-Greenstein DLL and its parameters
+2026-12-07 11:28:36,306 ok     volume_physics (0.9 s)
+2026-12-07 11:28:36,306 == sources: source sampling (Sobol?) and bulk-scatter modes
+2026-12-07 11:28:36,519 ok     sources (0.2 s)
+2026-12-07 11:28:36,519 == materials: model glass and reading an NSC index
+2026-12-07 11:28:36,642 GetIndex(1): numberOfWavelengths does not match indexAtWavelength
+
+Server stack trace: 
+   at ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)
+   at System.Runtime.Remoting.Messaging.StackBuilderSink._PrivateProcessMessage(IntPtr md, Object[] args, Object server, Object[]& outArgs)
+   at System.Runtime.Remoting.Messaging.StackBuilderSink.SyncProcessMessage(IMessage msg)
+
+Exception rethrown at [0]: 
+   at System.Runtime.Remoting.Proxies.RealProxy.HandleReturnMessage(IMessage reqMsg, IMessage retMsg)
+   at System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)
+   at ZOSAPI.Editors.NCE.INonSeqEditor.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)
+2026-12-07 11:28:36,642 WARNING object 1: the index at the system wavelength could not be read (NCE.GetIndex); model glass nd = 1.335, so n(520 nm) is NOT verified
+2026-12-07 11:28:36,642 ok     materials (0.1 s)
+2026-12-07 11:28:36,642 == system_settings: NSC segment and ray-power limits
+2026-12-07 11:28:36,774 ok     system_settings (0.1 s)
+2026-12-07 11:28:36,774 == tissue_faces: the tissue cube's faces and which is the top (the rest are made absorbing)
+2026-12-07 11:28:36,903 FAILED tissue_faces: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000
+2026-12-07 11:28:36,937 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 129, in probe
+    value = function()
+            ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 818, in <lambda>
+    (lambda f=function, w=work: f(run, w))
+                                ^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 435, in probe_tissue_faces
+    scene.build_scene(
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 473, in build_scene
+    "system": set_system(zos, run, max_segments, layout.WAVELENGTH_UM),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 397, in set_system
+    raise RuntimeError(f"NonSequentialData.{name}: asked {value}, reads back {now}")
+RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000
+
+2026-12-07 11:28:36,937 == nsc_trace: NSC ray-trace tool, ZRD formats and sizes
+2026-12-07 11:28:37,843 ok     nsc_trace (0.9 s)
+2026-12-07 11:28:37,843 == zrd_reader: Tools.OpenRayDatabaseReader: readers, filter, meaning of a hit
+2026-12-07 11:28:37,975 FAILED zrd_reader: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000
+2026-12-07 11:28:37,975 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 129, in probe
+    value = function()
+            ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 818, in <lambda>
+    (lambda f=function, w=work: f(run, w))
+                                ^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 529, in probe_zrd_reader
+    description, trace = small_trace(run, "fresnel", work, rays=TRIAL_RAYS, name="reader")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 405, in small_trace
+    description = scene.build_scene(
+                  ^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 473, in build_scene
+    "system": set_system(zos, run, max_segments, layout.WAVELENGTH_UM),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 397, in set_system
+    raise RuntimeError(f"NonSequentialData.{name}: asked {value}, reads back {now}")
+RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000
+
+2026-12-07 11:28:37,975 == scene_trial: Z1's scene at 2000 rays, both modes, interface energy
+2026-12-07 11:28:38,102 FAILED scene_trial: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000
+2026-12-07 11:28:38,102 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 129, in probe
+    value = function()
+            ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 818, in <lambda>
+    (lambda f=function, w=work: f(run, w))
+                                ^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 651, in probe_scene_trial
+    description, trace = small_trace(run, mode_name, work, rays=TRIAL_RAYS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 405, in small_trace
+    description = scene.build_scene(
+                  ^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 473, in build_scene
+    "system": set_system(zos, run, max_segments, layout.WAVELENGTH_UM),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 397, in set_system
+    raise RuntimeError(f"NonSequentialData.{name}: asked {value}, reads back {now}")
+RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000
+
+2026-12-07 11:28:38,113 
+2026-12-07 11:28:38,113 Z0 summary
+2026-12-07 11:28:38,113   licence_edition                      PremiumEdition
+2026-12-07 11:28:38,113   nsc_available                        True
+2026-12-07 11:28:38,113   henyey_greenstein_dlls               ['Henyey-Greenstein-bulk.DLL']
+2026-12-07 11:28:38,113   hg_parameter_names_from_1            ['g', '']
+2026-12-07 11:28:38,113   hg_set_and_read_back                 True
+2026-12-07 11:28:38,113   sobol_accepted_on_volume_source      True
+2026-12-07 11:28:38,113   batch_ray_trace_direct_unpol_ok      True
+2026-12-07 11:28:38,113   zrd_reader_opened                    False
+2026-12-07 11:28:38,113   zrd_readers_agree                    None
+2026-12-07 11:28:38,113   zrd_reader_auto_used                 None
+2026-12-07 11:28:38,113   model_glass_index_read_back          None
+2026-12-07 11:28:38,113   tissue_top_face                      None
+2026-12-07 11:28:38,113   scene_trial_built                    False
+2026-12-07 11:28:38,113   mode_mapping_confirmed               {'fresnel': None, 'no_fresnel': None}
+2026-12-07 11:28:38,113   detector_hits_downward               {'fresnel': None, 'no_fresnel': None}
+2026-12-07 11:28:38,113   rays_with_multiple_detector_hits     {'fresnel': None, 'no_fresnel': None}
+2026-12-07 11:28:38,113   failed_probes                        ['tissue_faces', 'zrd_reader', 'scene_trial']
+2026-12-07 11:28:38,113   FAILED: tissue_faces
+2026-12-07 11:28:38,113   FAILED: zrd_reader
+2026-12-07 11:28:38,113   FAILED: scene_trial

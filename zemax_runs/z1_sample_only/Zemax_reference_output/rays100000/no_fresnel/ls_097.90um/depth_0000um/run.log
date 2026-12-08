@@ -1,0 +1,7 @@
+2026-12-08 11:27:34,428 == no_fresnel/ls_097.90um/depth_0000um: 100000 rays
+2026-12-08 11:28:09,104   ZRD: 25000 rays read, 21281 detector segments
+2026-12-08 11:28:35,414   ZRD: 50000 rays read, 42680 detector segments
+2026-12-08 11:29:01,778   ZRD: 75000 rays read, 63976 detector segments
+2026-12-08 11:29:28,086   ZRD: 100000 rays read, 85253 detector segments
+2026-12-08 11:29:32,249 WARNING 2 rays had errors; their power is 2.00e-05 of the emitted
+2026-12-08 11:29:32,284    escape fraction 0.85253, 100000 rays read, 118 s

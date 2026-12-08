@@ -20,3 +20,6 @@ cache/
 # ZRD ray databases are large; the scripts delete them after reading
 *.ZRD
 zemax_runs/**/zrd/
+
+# Z1 ray files are up to 140 MB each (over GitHub's limit): they stay in Dropbox only (Rob, 2026-12-08)
+zemax_runs/**/rays.csv.gz

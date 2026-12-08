@@ -1,0 +1,697 @@
+{
+ "options": {
+  "check": false,
+  "list": false,
+  "quick": false,
+  "mode": "both",
+  "ls": null,
+  "depths": null,
+  "rays": 100000,
+  "seed": 1,
+  "cores": null,
+  "water_index": 1.33588,
+  "sampling": "Sobol",
+  "max_segments": 100000,
+  "zrd_format": "CompressedFullData",
+  "zrd_filter": "none",
+  "zrd_reader": "auto",
+  "scatter_detail": false,
+  "zrd_dir": null,
+  "hg_dll": null,
+  "hg_parameters": null,
+  "hg_parameter_base": null,
+  "tissue_top_face": null,
+  "accept_unverified": false,
+  "skip_interface_probe": false,
+  "overwrite": false,
+  "mapping_verdicts": {},
+  "index_overrides": {}
+ },
+ "index_overrides": {
+  "model:1.335": {
+   "nd": 1.3328152397773296,
+   "index": 1.3349857517097596,
+   "steps": [
+    {
+     "nd": 1.335,
+     "index": 1.3371847602226703
+    },
+    {
+     "nd": 1.3328152397773296,
+     "index": 1.3349857517097596
+    }
+   ]
+  },
+  "model:1.33588": {
+   "nd": 1.3336895007057,
+   "index": 1.3358657142814148,
+   "steps": [
+    {
+     "nd": 1.33588,
+     "index": 1.3380704992943
+    },
+    {
+     "nd": 1.3336895007057,
+     "index": 1.3358657142814148
+    }
+   ]
+  }
+ },
+ "top_face_search": {
+  "top_face": 2,
+  "top_face_name": "2, Back Face",
+  "faces_as_they_are": {
+   "detector_flux_w": 0.5160000000000003,
+   "fractions_of_emitted": {
+    "detector": 0.5160000245086849,
+    "left_the_scene": 0.48400002298876643
+   },
+   "faces": "not set"
+  },
+  "all_but_top_absorbing": {
+   "detector_flux_w": 0.4945000000000004,
+   "fractions_of_emitted": {
+    "detector": 0.49450002348748967,
+    "ended_at_object_1": 0.5050000239862129,
+    "left_the_scene": 0.0005000000237487257
+   },
+   "faces": [
+    {
+     "face": 0,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 1,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 2,
+     "asked": "left as it is",
+     "before": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "ObjectDefault",
+      "object_refetched": "ObjectDefault"
+     },
+     "notes": []
+    }
+   ]
+  },
+  "one_face_absorbing": {
+   "0": {
+    "detector_flux_w": 0.4945000000000004,
+    "fractions_of_emitted": {
+     "detector": 0.49450002348748967,
+     "ended_at_object_1": 0.4405000209226273,
+     "left_the_scene": 0.06500000308733433
+    },
+    "faces": [
+     {
+      "face": 0,
+      "asked": "Absorbing",
+      "before": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "Absorbing",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "Absorbing",
+       "object_refetched": "Absorbing"
+      },
+      "notes": []
+     },
+     {
+      "face": 1,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     },
+     {
+      "face": 2,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     }
+    ]
+   },
+   "1": {
+    "detector_flux_w": 0.4945000000000004,
+    "fractions_of_emitted": {
+     "detector": 0.49450002348748967,
+     "ended_at_object_1": 0.17200000816956162,
+     "left_the_scene": 0.3335000158404
+    },
+    "faces": [
+     {
+      "face": 0,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     },
+     {
+      "face": 1,
+      "asked": "Absorbing",
+      "before": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "Absorbing",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "Absorbing",
+       "object_refetched": "Absorbing"
+      },
+      "notes": []
+     },
+     {
+      "face": 2,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     }
+    ]
+   }
+  },
+  "left_the_scene_before_and_after": [
+   0.48400002298876643,
+   0.0005000000237487257
+  ]
+ },
+ "projection_full_grid": {
+  "hours": 105.27275730476494,
+  "zrd_total_gb": 1294.4467879843407,
+  "zrd_largest_gb": 124.172268765,
+  "runs": 42,
+  "based_on": [
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 0,
+    "seconds": 8943.26,
+    "zrd_bytes": 24834453753,
+    "segments_per_ray": 2792.42991
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 100,
+    "seconds": 4585.76,
+    "zrd_bytes": 16113377101,
+    "segments_per_ray": 1812.96001
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 200,
+    "seconds": 4179.32,
+    "zrd_bytes": 15122915886,
+    "segments_per_ray": 1701.71603
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 400,
+    "seconds": 3950.19,
+    "zrd_bytes": 14219026365,
+    "segments_per_ray": 1600.19318
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 600,
+    "seconds": 3585.42,
+    "zrd_bytes": 13617123253,
+    "segments_per_ray": 1532.59064
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 800,
+    "seconds": 3483.58,
+    "zrd_bytes": 13180270555,
+    "segments_per_ray": 1483.52752
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 1000,
+    "seconds": 3299.31,
+    "zrd_bytes": 12707047856,
+    "segments_per_ray": 1430.37566
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 0,
+    "seconds": 4631.8099999999995,
+    "zrd_bytes": 14242344553,
+    "segments_per_ray": 1602.37246
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 100,
+    "seconds": 2446.56,
+    "zrd_bytes": 9174119041,
+    "segments_per_ray": 1033.26536
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 200,
+    "seconds": 2212.98,
+    "zrd_bytes": 8484011975,
+    "segments_per_ray": 955.75643
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 400,
+    "seconds": 1802.7099999999998,
+    "zrd_bytes": 7794158026,
+    "segments_per_ray": 878.26878
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 600,
+    "seconds": 1740.1799999999998,
+    "zrd_bytes": 7406147223,
+    "segments_per_ray": 834.67772
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 800,
+    "seconds": 1705.4099999999999,
+    "zrd_bytes": 7049835574,
+    "segments_per_ray": 794.64533
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 1000,
+    "seconds": 1703.29,
+    "zrd_bytes": 6799733682,
+    "segments_per_ray": 766.5437
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 0,
+    "seconds": 2695.62,
+    "zrd_bytes": 9321700361,
+    "segments_per_ray": 1049.47057
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 100,
+    "seconds": 1485.6899999999998,
+    "zrd_bytes": 6001989707,
+    "segments_per_ray": 676.75651
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 200,
+    "seconds": 1274.51,
+    "zrd_bytes": 5492609612,
+    "segments_per_ray": 619.53782
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 400,
+    "seconds": 1194.11,
+    "zrd_bytes": 4971008358,
+    "segments_per_ray": 560.92353
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 600,
+    "seconds": 1111.6799999999998,
+    "zrd_bytes": 4659891535,
+    "segments_per_ray": 525.94632
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 800,
+    "seconds": 1045.09,
+    "zrd_bytes": 4446797352,
+    "segments_per_ray": 501.98381
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 1000,
+    "seconds": 1004.06,
+    "zrd_bytes": 4264002784,
+    "segments_per_ray": 481.4225
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 0,
+    "seconds": 195.81,
+    "zrd_bytes": 626791466,
+    "segments_per_ray": 97.32391
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 100,
+    "seconds": 278.84,
+    "zrd_bytes": 903893897,
+    "segments_per_ray": 140.32391
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 200,
+    "seconds": 300.18,
+    "zrd_bytes": 1081244281,
+    "segments_per_ray": 167.83712
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 400,
+    "seconds": 427.89,
+    "zrd_bytes": 1384363682,
+    "segments_per_ray": 214.8487
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 600,
+    "seconds": 521.12,
+    "zrd_bytes": 1655162206,
+    "segments_per_ray": 256.82509
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 800,
+    "seconds": 572.24,
+    "zrd_bytes": 1906583193,
+    "segments_per_ray": 295.77336
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 48.95,
+    "depth_um": 1000,
+    "seconds": 660.76,
+    "zrd_bytes": 2137645801,
+    "segments_per_ray": 331.5622
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 0,
+    "seconds": 138.18,
+    "zrd_bytes": 413185216,
+    "segments_per_ray": 64.40001
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 100,
+    "seconds": 178.22,
+    "zrd_bytes": 550393585,
+    "segments_per_ray": 85.77035
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 200,
+    "seconds": 204.39000000000001,
+    "zrd_bytes": 638775602,
+    "segments_per_ray": 99.53313
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 400,
+    "seconds": 229.59,
+    "zrd_bytes": 777288876,
+    "segments_per_ray": 121.0997
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 600,
+    "seconds": 301.19,
+    "zrd_bytes": 896810710,
+    "segments_per_ray": 139.70601
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 800,
+    "seconds": 314.61,
+    "zrd_bytes": 1000955949,
+    "segments_per_ray": 155.91855
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 73.43,
+    "depth_um": 1000,
+    "seconds": 345.36,
+    "zrd_bytes": 1106935511,
+    "segments_per_ray": 172.40345
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 0,
+    "seconds": 112.61,
+    "zrd_bytes": 309327589,
+    "segments_per_ray": 48.32603
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 100,
+    "seconds": 136.49,
+    "zrd_bytes": 392385597,
+    "segments_per_ray": 61.28889
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 200,
+    "seconds": 112.62,
+    "zrd_bytes": 444910423,
+    "segments_per_ray": 69.4866
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 400,
+    "seconds": 108.89,
+    "zrd_bytes": 524347713,
+    "segments_per_ray": 81.88492
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 600,
+    "seconds": 108.81,
+    "zrd_bytes": 594703021,
+    "segments_per_ray": 92.86389
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 800,
+    "seconds": 184.29,
+    "zrd_bytes": 655139774,
+    "segments_per_ray": 102.29746
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 1000,
+    "seconds": 220.51000000000002,
+    "zrd_bytes": 713090391,
+    "segments_per_ray": 111.33725
+   }
+  ],
+  "reading": "rough: scaled from the quick runs by ray count and 1/l_s; the deepest points may take longer. The ZRDs are deleted after reading unless --zrd-dir is given, so the disk figure is what must be free at once (the largest), or in total with --zrd-dir."
+ },
+ "failed": []
+}

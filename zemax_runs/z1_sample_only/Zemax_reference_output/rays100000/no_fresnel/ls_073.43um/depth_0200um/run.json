@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-08",
+ "seconds": 209.4,
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "script": "z1_sample_monte_carlo.py",
+  "point": {
+   "mode": "no_fresnel",
+   "scattering_length_um": 73.43,
+   "depth_um": 200
+  },
+  "rays": 100000,
+  "seed": 1,
+  "cores": null,
+  "water_index": 1.33588,
+  "sampling": "Sobol",
+  "max_segments": 100000,
+  "zrd_format": "CompressedFullData",
+  "zrd_filter": null,
+  "zrd_reader": "auto",
+  "scatter_detail": false,
+  "hg_dll": null,
+  "hg_parameters": null,
+  "hg_parameter_base": null,
+  "tissue_top_face": 2,
+  "accept_unverified": false,
+  "index_overrides": {
+   "model:1.335": {
+    "nd": 1.3328152397773296,
+    "index": 1.3349857517097596,
+    "steps": [
+     {
+      "nd": 1.335,
+      "index": 1.3371847602226703
+     },
+     {
+      "nd": 1.3328152397773296,
+      "index": 1.3349857517097596
+     }
+    ]
+   },
+   "model:1.33588": {
+    "nd": 1.3336895007057,
+    "index": 1.3358657142814148,
+    "steps": [
+     {
+      "nd": 1.33588,
+      "index": 1.3380704992943
+     },
+     {
+      "nd": 1.3336895007057,
+      "index": 1.3358657142814148
+     }
+    ]
+   }
+  },
+  "tissue_index": 1.335,
+  "anisotropy_g": 0.9254,
+  "wavelength_um": 0.52,
+  "nsc_requested": {
+   "SplitNSCRays": false,
+   "UsePolarization": false,
+   "ScatterNSCRays": true,
+   "IgnoreErrors": true
+  },
+  "raycrafter_equivalent": "fresnel=False",
+  "source_top_face_at_depth": true,
+  "source_centre_offset_below_depth_um": 0.5,
+  "nsc_trace_settings_read_back": {
+   "SplitNSCRays": false,
+   "ScatterNSCRays": true,
+   "UsePolarization": false,
+   "IgnoreErrors": true,
+   "SaveRays": true,
+   "SaveRaysFile": "no_fresnel_ls073.43_d0200.ZRD",
+   "ZRDFormat": "CompressedFullData",
+   "Filter": "",
+   "NumberOfCores": 32,
+   "RayMultiplier": 1.0,
+   "DeadRayThreshold": 0.0
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "complete": true,
+ "written": [
+  "scene.zmx",
+  "rays.csv.gz",
+  "meta.json"
+ ]
+}
