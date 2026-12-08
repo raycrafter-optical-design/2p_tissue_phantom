@@ -171,10 +171,12 @@ def table(headers: list[str], rows: list[list[str]], numeric: set[int] | None = 
     )
 
 
-def figure(src: str, caption_html: str, alt: str) -> str:
-    """A figure on a white plate (``src`` relative to ``docs/``)."""
+def figure(src: str, caption_html: str, alt: str, full_height: bool = False) -> str:
+    """A figure on a white plate (``src`` relative to ``docs/``); ``full_height`` lifts the
+    usual height cap, for a figure of many panels that must be read at the page's width."""
+    opening = '<figure class="full-height">' if full_height else "<figure>"
     return (
-        f'<figure><div class="plate"><img src="{escape(src)}" alt="{escape(alt)}" '
+        f'{opening}<div class="plate"><img src="{escape(src)}" alt="{escape(alt)}" '
         f'loading="lazy"></div><figcaption>{caption_html}</figcaption></figure>'
     )
 

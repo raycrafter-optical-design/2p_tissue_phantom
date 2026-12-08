@@ -215,6 +215,7 @@ def reproduction_page(context: SiteContext) -> Page:
         "no difference in points and show only their verdict. Computed from the results file by "
         f"{source_link('reproduction/acceptance.py')}.",
         "Overview of the WP5 checks",
+        full_height=True,
     )
     figures_html = (
         "<p>One figure per paper figure, one panel per curve, on the paper's axes. Each panel "
@@ -233,6 +234,7 @@ def reproduction_page(context: SiteContext) -> Page:
                 context.copy_figure(PLOTS.format(mode="full", figure=name)),
                 f"{escape(caption)} Paper points are {DIGITISED} (±1–2 points).",
                 caption,
+                full_height=True,
             )
             for name, caption in FIGURES
         )
@@ -284,6 +286,7 @@ def reproduction_page(context: SiteContext) -> Page:
                         context.copy_figure(OVERVIEW.format(mode="full_patent_wd")),
                         "Variant 'patent WD behind coverslip': every check, as above.",
                         "Overview of the checks, variant patent WD",
+                        full_height=True,
                     )
                     + acceptance_table(rows_patent),
                     f"Variant 'patent WD behind coverslip': {failing_patent} of {len(rows_patent)} "
@@ -306,6 +309,7 @@ def reproduction_page(context: SiteContext) -> Page:
                         "Every design against its Fig. 6c curve (sensitivity runs, not verdicts). "
                         f"Paper points are {DIGITISED}.",
                         "Fig. 6c sensitivity",
+                        full_height=True,
                     ),
                     "Sensitivity: every design against its Fig. 6c curve",
                 ),

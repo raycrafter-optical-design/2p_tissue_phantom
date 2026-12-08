@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import math
 import re
-import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -164,7 +163,7 @@ def improvement_percent(
 # ---------------------------------------------------------------- drawing blocks
 
 
-def _grid(rows: int, columns: int, width: float = 11.0, panel_height: float = 2.4):
+def _grid(rows: int, columns: int, width: float = 10.0, panel_height: float = 2.4):
     """A figure of rows × columns panels, each a main axis over a residual strip. Main axes
     share y with each other, residual strips with each other."""
     figure = plt.figure(figsize=(width, rows * (panel_height + 1.0) + 1.6), layout="constrained")
@@ -381,7 +380,7 @@ def fig_5a(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                 _, calibrated, _ = acceptance.curve(run, acceptance.EXTRA_OBA_KEY, "emitted")
                 _calibrated(main, depths / l_s, calibrated)
             _heading(
-                main, f"{place}, l_s {l_s:g} um (paper: {nominal})",
+                main, f"{place}, l_s {l_s:g} um (paper's {nominal})",
                 [_badge("", point_row), _badge("trend: ", row_named(rows, trend))],
             )  # fmt: skip
     _axis_labels(panels, 3, 2, "depth / l_s", "% of all light emitted")
@@ -422,7 +421,8 @@ def fig_5b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                 lines = [_badge("Ø38: ", verdict), _badge("all points (extra): ", extra, False)]
             else:
                 lines = [("no WP5 check at z 0", NEUTRAL), _badge("all points (extra): ", extra, False)]  # fmt: skip
-            _heading(main, f"z {depth} um, l_s {model['l_s_um']:g} um (paper: {nominal})", lines)
+            _heading(main, f"z {depth} um, l_s {model['l_s_um']:g} (paper's {nominal})", lines)
+            main.set_xticks(range(0, 20, 5))
             for diameter in (23.0, 38.0):
                 angle = theta_f_deg(diameter)
                 for axes in (main, residual):
@@ -503,11 +503,9 @@ def fig_6c(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
     all_main.set_xlabel("depth (um)", fontsize=9)
     all_residual.axis("off")
     handles, labels = all_main.get_legend_handles_labels()
-    all_residual.legend(handles, labels, fontsize=7.5, frameon=False, loc="upper left", ncol=3,
-                        bbox_to_anchor=(0.0, 1.0), borderaxespad=0.0)  # fmt: skip
-    wrapped = "\n".join(textwrap.wrap("Out of the paper's order: " + ordering["detail"], 50))
-    all_residual.text(0.0, 0.45, wrapped, transform=all_residual.transAxes, fontsize=7.5,
-                      va="top", color=NEUTRAL)  # fmt: skip
+    legend = all_residual.legend(handles, labels, fontsize=7.5, frameon=False, loc="upper left",
+                                 ncol=3, bbox_to_anchor=(0.0, 1.0), borderaxespad=0.0)  # fmt: skip
+    legend.set_in_layout(False)  # it fits under the panel: keep the panel as wide as the others
     _axis_labels(panels[:5], 3, 2, "depth (um)", "% of the OBA's light")
     _legend(figure)
     _title(figure, "Fig. 6c: photocathode / OBA for the five configurations, l_s 97.9 um", results)
@@ -527,7 +525,7 @@ def fig_6c_sensitivity(
     columns = 2
     lines = math.ceil(len(entries) / columns)
     figure, grid = plt.subplots(
-        lines, columns, figsize=(11, 3.2 * lines + 1.4), layout="constrained", sharey=True,
+        lines, columns, figsize=(10, 3.2 * lines + 1.4), layout="constrained", sharey=True,
         squeeze=False,
     )  # fmt: skip
     tolerance = None
@@ -625,7 +623,7 @@ def overview(results: dict, rows: list[dict], path: Path) -> Path:
             position += 1
         position += 0.4
     figure, (dots, verdicts) = plt.subplots(
-        1, 2, figsize=(11, 0.26 * position + 1.4), sharey=True, layout="constrained",
+        1, 2, figsize=(10, 0.27 * position + 1.4), sharey=True, layout="constrained",
         gridspec_kw={"width_ratios": (4.0, 1.3)},
     )  # fmt: skip
     ratios = [abs(entry["ratio"]) for entry in entries if entry["ratio"] is not None]
@@ -637,14 +635,14 @@ def overview(results: dict, rows: list[dict], path: Path) -> Path:
         marker = PASS_MARKER if entry["passed"] else FAIL_MARKER
         if entry["ratio"] is None:
             dots.text(-limit + 0.1, entry["y"], "trend or order check: no Δ in points",
-                      va="center", fontsize=8, color=NEUTRAL, style="italic")  # fmt: skip
+                      va="center", fontsize=8.5, color=NEUTRAL, style="italic")  # fmt: skip
             numbers = ""
         else:
             dots.plot(entry["ratio"], entry["y"], marker=marker, color=colour, markersize=8)
             numbers = f"  Δ {entry['worst']:+.1f} (±{entry['tolerance']:g})"
         verdicts.plot(0.04, entry["y"], marker=marker, color=colour, markersize=8)
         verdicts.text(0.12, entry["y"], ("PASS" if entry["passed"] else "FAIL") + numbers,
-                      va="center", fontsize=8.5, color=colour, fontweight="bold")  # fmt: skip
+                      va="center", fontsize=9.5, color=colour, fontweight="bold")  # fmt: skip
     for y, _ in headers[1:]:
         for axes in (dots, verdicts):
             axes.axhline(y - 0.7, color="#c2c2c2", linewidth=0.7)
@@ -653,17 +651,17 @@ def overview(results: dict, rows: list[dict], path: Path) -> Path:
         [entry["label"] for entry in entries] + [header for _, header in headers],
     )
     for label in dots.get_yticklabels():
-        label.set_fontsize(8.5)
+        label.set_fontsize(9.5)
     for label in dots.get_yticklabels()[len(entries) :]:
         label.set_fontweight("bold")
-        label.set_fontsize(10)
+        label.set_fontsize(11)
     dots.tick_params(axis="y", length=0)
     dots.set_ylim(position - 0.2, -0.8)
     dots.set_xlim(-limit, limit)
     dots.grid(axis="x", **GRID)
     dots.tick_params(axis="x", labelsize=8.5)
     dots.set_xlabel(
-        "worst Δ / tolerance: ours − paper (digitised); shaded: within tolerance", fontsize=9
+        "worst Δ / tolerance: ours − paper (digitised); shaded: within tolerance", fontsize=9.5
     )
     verdicts.set_xlim(0, 1)
     verdicts.axis("off")
@@ -671,7 +669,7 @@ def overview(results: dict, rows: list[dict], path: Path) -> Path:
     figure.suptitle(
         f"WP5 checks: {failing} of {len(entries)} fail ({results['mode']} run, RayCrafter "
         f"{results['raycrafter_pin'][:7]})",
-        fontsize=11,
+        fontsize=12,
     )
     figure.savefig(path, dpi=DPI)
     plt.close(figure)
