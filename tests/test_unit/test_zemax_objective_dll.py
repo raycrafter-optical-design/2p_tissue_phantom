@@ -337,10 +337,9 @@ def test_parameter_response():
     assert plan.parameter_response(base, [{**base[0], "ErrorCode": 3}])["reads_parameter"]
 
 
-def test_default_media_is_the_sample_set_up_only():
-    # The DLL expects index 1 after it (run 20261208_150126); immersion stays selectable.
-    assert plan.select_media(None) == ["sample_air"]
-    assert plan.select_media("sample_air,immersion") == ["sample_air", "immersion"]
+def test_both_media_run_by_default():
+    assert plan.select_media(None) == ["sample_air", "immersion"]
+    assert plan.select_media("sample_air") == ["sample_air"]
 
 
 def test_on_axis_rms_wavefront_reads_the_first_field():

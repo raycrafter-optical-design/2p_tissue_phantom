@@ -101,15 +101,14 @@ PARAMETER_RESPONSE_MIN = 1e-9
 
 # The image-space medium after the DLL surface. "sample_air" copies the author's sample file (no
 # material); "immersion" puts a model glass of the immersion index there, as the sample would be.
-# The DLL expects index 1 after it: run 20261208_150126 (failed_runs) showed it already bends the rays
-# to the angles they have in the immersion medium (sin theta = NA / n at the edge) when the space
-# after it has index 1, and makes sin theta n times larger (= NA) with a real medium there, so the
-# h = f n sin(theta) check fails by 1 - 1/n and the NA 1.0 objective cannot be traced at all. So only
-# sample_air is run by default; "immersion" stays available to show that.
+# The DLL sends rays on at their angles in the immersion medium (sin theta = h / (n f)) whatever
+# the index after it. In "immersion" the image surface gets the same glass: in the first run
+# (20261208_150126) it had none, so Zemax refracted the rays into air at the image plane (sin theta
+# n times larger there, the NA 1.0 objective's edge rays lost) although they were right in the glass.
 MEDIA = ("sample_air", "immersion")
-DEFAULT_MEDIA = ("sample_air",)
+DEFAULT_MEDIA = MEDIA
 # A warning (not a failure) if the on-axis RMS wavefront is above this: the surface is aplanatic and
-# focused at n f, so a large value means the OPD reference or the DLL's path term is wrong.
+# focused at n f, so a large value means the OPD Zemax reports is not the wavefront.
 ON_AXIS_WAVEFRONT_WARNING_WAVES = 0.1
 
 

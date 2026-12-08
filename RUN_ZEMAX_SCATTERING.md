@@ -341,7 +341,7 @@ writes `zemax_runs/z3_end_to_end/comparison/full/` (Z1's test per place: `|RayCr
 max(4 x combined SE, 0.5 points)`; the paper's digitised Figs 6b and 6c are reported beside, with
 no verdict).
 
-## 5. The virtual objective: the MRC-LMB DLL (issue #5), about 10 to 20 minutes
+## 5. The virtual objective: the MRC-LMB DLL (issue #5), about a minute
 
 **Before the first run, install the DLL** (once). It is `ImmersionObjective.dll`, a 64-bit sequential
 user-defined surface by David Nguyen (MRC-LMB), attached to
@@ -364,8 +364,9 @@ send that output. It then traces one on-axis ray through the DLL and prints wher
 Windows blocking the file).
 
 Step 3 builds, for each of four objectives (the three patent objectives with the values the repository
-and RayCrafter's catalogue use, and the Olympus 20x with its datasheet NA 1.0), a system with no
-material after the DLL surface (`sample_air`, as in the author's sample file): the back aperture (2 f NA across) f in front of the DLL
+and RayCrafter's catalogue use, and the Olympus 20x with its datasheet NA 1.0), and for two image-space
+media (`sample_air`: no material after the DLL surface, as in the author's sample file; `immersion`: a
+model glass of the immersion index after the DLL surface and on the image surface), a system: the back aperture (2 f NA across) f in front of the DLL
 surface (radius n f), the focus n f behind it. Then, with single real rays:
 
 - **Consistency (not validation):** on-axis rays at 12 pupil heights have h = f n sin(theta) to 1e-6
@@ -381,16 +382,16 @@ surface (radius n f), the focus n f behind it. Then, with single real rays:
   the image plane by more than 0.1 um, the wave-optics analyses are also run at Zemax's best focus
   (Quick Focus, RMS wavefront), in `at_best_focus_not_n_f\`, labelled as such.
 
-The DLL expects index 1 after it. The first run (2026-12-08, `failed_runs\20261208_150126\`) also
-tried a model glass of the immersion index there (`--media immersion`): the DLL then makes sin(theta)
-n times too large, the check above fails by 1 - 1/n and the NA 1.0 objective cannot be traced. So only
-`sample_air` runs by default. In it Zemax counts path lengths after the DLL at index 1, so OPD in the
-medium is about n times what it reports. OPD is referenced at infinity (Reference OPD: Infinity),
-because the exit pupil is at infinity; with the default reference the first run gave about 1700 waves
-RMS on the axis, the path difference between a sphere and a plane. A warning is printed if the
-on-axis RMS wavefront is still above 0.1 waves.
+What the first run (2026-12-08, `failed_runs\20261208_150126\`) showed. The DLL sends rays on at
+their angles in the immersion medium whatever the index after it. `sample_air` passed. In `immersion`
+the image surface had no glass, so Zemax refracted the rays into air at the image plane: the check
+above failed by n - 1 and the NA 1.0 objective's edge rays were lost. The image surface now gets the
+same glass. Also, the OPD Zemax reports equals the DLL surface's sag / lambda in both media (about
+1700 waves RMS on the axis): the DLL appears to add no path term, so the wavefront, Zernike, PSF and
+Strehl exports are not the objective's wavefront. They are kept as raw data; the geometric rays are
+what the DLL gives. A warning is printed if the on-axis RMS wavefront is above 0.1 waves.
 
-Then it exports the reference set. **What counts as a pass:** the summary at the end lists all four
+Then it exports the reference set. **What counts as a pass:** the summary at the end lists all eight
 systems with `consistency_ok: True` and `near_axis_coma_ok: True`, and there are no `FAILED` lines.
 Report `reads_n`, `reads_f` and `focus_at_n_f` too. Notes printed with the summary: the image space is
 telecentric, and in `sample_air` Zemax's ISNA reads about NA / n (its image space has index 1). The

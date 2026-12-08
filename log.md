@@ -402,18 +402,18 @@ names matched without folder, case or `.dll`; INDX wrapped in `attempt`; the sum
 image space is telecentric and that ISNA in `sample_air` reads about NA / n.
 **Why:** the review's findings (coordinator, 2026-12-08).
 
-## 2026-12-08: First DLL run (#5): image-space medium and OPD reference
-**Decision:** (1) Only `sample_air` (index 1 after the DLL, as in the author's sample) runs by default;
-`--media immersion` stays available. (2) Reference OPD is set to Infinity. (3) A warning if the
-on-axis RMS wavefront is above 0.1 waves. (4) Notes in the summary: OPD in `sample_air` is at index
-1, about 1/n of the OPD in the medium.
+## 2026-12-08: First DLL run (#5): image surface in the medium; OPD not usable
+**Decision:** (1) In `immersion` the image surface also gets the model glass; both media still run.
+(2) Zemax's wave-optics exports from the DLL are kept as raw data but are not the objective's
+wavefront (summary note; a warning if the on-axis RMS wavefront is above 0.1 waves). No change to
+Zemax's OPD reference.
 **Why:** run 20261208_150126 (in `zemax_runs/objective_dll/failed_runs/`). In `sample_air` all four
 objectives passed: h = f n sin(theta) to machine precision, near-axis OSC about 1e-13, both parameters
-read, real rays focused at n f. With a model glass of index n after the DLL, sin(theta) was n times
-larger (edge sin(theta) = NA, not NA / n), so the DLL already bends rays to their angles in the medium
-and expects index 1 behind it; the NA 1.0 objective then failed at the pupil edge, and Zemax's
-RMS-vs-field analyses aborted for the 20x. In both media the on-axis RMS wavefront was about 1700
-waves; the OPD fan at the pupil edge equals n f (1 - cos theta) / lambda to about 1e-3, the path
-difference between a sphere about the focus and a plane, so Zemax was referencing the OPD to the exit
-pupil, which is at infinity in this telecentric image space. Infinity is Zemax's reference for that
-case; the rerun checks it. Whether the DLL's own path term is right is not yet known.
+read, real rays focused at n f. In `immersion` the rays leaving the DLL surface had the same
+direction cosines as in `sample_air` (sin theta = NA / n at the edge, right for the medium), but the
+image surface had no glass, so Zemax refracted them into air there (sin theta x n): the check failed
+by n - 1 and the NA 1.0 objective's edge rays were lost (error 3 at the image only). The OPD at the
+pupil edge equals n f (1 - cos theta) / lambda, the DLL surface's sag / lambda, to machine precision,
+and is the same in both media: path before the surface, not after it, so the DLL appears to return
+no path term. (A first version of this fix blamed the DLL for the angles and the exit-pupil
+reference for the OPD; the independent review showed both were wrong.)
