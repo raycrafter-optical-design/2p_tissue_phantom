@@ -450,3 +450,13 @@ With the codes read correctly the quick sets agree 100 % and the full sets 98.3 
 for Lens 2 only); every remaining disagreement is a ray lost in both tools whose Zemax surface the
 first full runs did not record (519, 2685 and 600 rays). Detector share agrees to 0.000 points in
 every set.
+
+## 2026-12-08: Z3 end-to-end runs: PASS (#34)
+**Decision:** `zemax_runs/z3_end_to_end/Zemax_reference_output/{quick,full}/` are the Z3 reference
+(small files in git; `rays.npz`, `segments.npz` in Dropbox only). Both sets PASS at every place and
+depth: full set (500k rays, Optimised and Lens 2 only, 0 to 1000 um) detector differences at most
+0.06 points (Zemax SE 0.03 to 0.05), e.g. Optimised 0 um 10.69 against 10.69, Lens 2 only 1000 um
+4.72 against 4.72. The block ZRD reader was used (12 runs, 14 minutes); the Z1 reader test
+(`rays2000`) had it agree with the properties reader, 8.6 times faster.
+**Why:** Z3's pass criterion (Z1 tolerances, per place). The paper's digitised values are shown
+beside, not tested.

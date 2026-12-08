@@ -1,0 +1,3209 @@
+{
+ "schema": "z3 meta 1",
+ "configuration": "optimised",
+ "design": "0 Optimised (paper)",
+ "paper_curve": "Optimised",
+ "depth_um": 0,
+ "scattering_length_um": 97.9,
+ "anisotropy_g": 0.9254,
+ "mode": "no_fresnel",
+ "rays_launched": 500000,
+ "source_power_w": 1.0,
+ "objective_shift_mm": 0.0,
+ "water_gap_mm": 1.969386704528377,
+ "water_top": "absorbing",
+ "places": {
+  "OFA": {
+   "fraction_of_emitted": 0.2324859994130293,
+   "standard_error": 0.0005973886771210433,
+   "rays": 116243,
+   "surface": 0
+  },
+  "OBA": {
+   "fraction_of_emitted": 0.18324399953735337,
+   "standard_error": 0.0005471123011597002,
+   "rays": 91622,
+   "surface": 26
+  },
+  "Dichroic": {
+   "fraction_of_emitted": 0.18293399953813608,
+   "standard_error": 0.0005467530518033767,
+   "rays": 91467,
+   "surface": 27
+  },
+  "Lens 1": {
+   "fraction_of_emitted": 0.1817319995411708,
+   "standard_error": 0.0005453545210900212,
+   "rays": 90866,
+   "surface": 29
+  },
+  "Lens 2": {
+   "fraction_of_emitted": 0.1817319995411708,
+   "standard_error": 0.0005453545210900212,
+   "rays": 90866,
+   "surface": 31
+  },
+  "H7422 window": {
+   "fraction_of_emitted": 0.1817319995411708,
+   "standard_error": 0.0005453545210900212,
+   "rays": 90866,
+   "surface": 33
+  },
+  "Bore stop (window end)": {
+   "fraction_of_emitted": 0.1817319995411708,
+   "standard_error": 0.0005453545210900212,
+   "rays": 90866,
+   "surface": 34
+  },
+  "Bore stop (PMT end)": {
+   "fraction_of_emitted": 0.18108799954279675,
+   "standard_error": 0.0005446015646287582,
+   "rays": 90544,
+   "surface": 35
+  },
+  "Image plane": {
+   "fraction_of_emitted": 0.18108799954279675,
+   "standard_error": 0.0005446015646287582,
+   "rays": 90544,
+   "surface": 36
+  },
+  "Detector": {
+   "fraction_of_emitted": 0.1069139997300681,
+   "standard_error": 0.00043699791095388405,
+   "rays": 53457,
+   "surface": 37
+  }
+ },
+ "fraction_of_oba": {
+  "OFA": 1.2687236689877979,
+  "OBA": 1.0,
+  "Dichroic": 0.9983082665735306,
+  "Lens 1": 0.9917487066425095,
+  "Lens 2": 0.9917487066425095,
+  "H7422 window": 0.9917487066425095,
+  "Bore stop (window end)": 0.9917487066425095,
+  "Bore stop (PMT end)": 0.9882342668791338,
+  "Image plane": 0.9882342668791338,
+  "Detector": 0.5834515727663662
+ },
+ "losses_w": {
+  "1: Olympus L1 (face)": 0.010497999973495098,
+  "2: Olympus L1 (face)": 1.5999999959603883e-05,
+  "3: Olympus L2 (face)": 0.0006259999984195019,
+  "5: Olympus L3 (face)": 0.0018219999953998922,
+  "6: Olympus L3 (face)": 0.0008639999978186097,
+  "7: Olympus L3 (face)": 0.0002199999994445534,
+  "8: Olympus L4 (face)": 0.0014279999963946466,
+  "9: Olympus L4 (face)": 0.0008579999978337582,
+  "10: Olympus L4 (face)": 0.0005659999985709874,
+  "11: Olympus L4 (face)": 0.0010579999973288068,
+  "12: Olympus L5 (face)": 0.0025399999935871165,
+  "13: Olympus L5 (face)": 0.001013999997439896,
+  "14: Olympus L5 (face)": 0.0009699999975509854,
+  "15: Olympus L6 (face)": 0.004349999989017306,
+  "16: Olympus L6 (face)": 0.004675999988194235,
+  "17: Olympus L6 (face)": 1.9999999949504854e-06,
+  "18: Olympus L7 (face)": 0.0018019999954503874,
+  "19: Olympus L7 (face)": 0.00012599999968188058,
+  "20: Olympus L8 (face)": 0.004387999988921365,
+  "21: Olympus L8 (face)": 0.001091999997242965,
+  "22: Olympus L8 (face)": 0.004547999988517404,
+  "23: Olympus L9 (face)": 0.00012599999968188058,
+  "24: Olympus L9 (face)": 0.0013659999965511815,
+  "25: Olympus L9 (face)": 1.3999999964653398e-05,
+  "26: Olympus back aperture (plane)": 0.004271999989214237,
+  "27: Dichroic 1 clear aperture (\u00d838) (plane)": 0.00030999999921732524,
+  "28: Lens 1 (OptoSigma 011-2570-A55, derived) (face)": 0.0011119999971924699,
+  "29: Lens 1 (OptoSigma 011-2570-A55, derived) (face)": 8.999999977277184e-05,
+  "35: H7422 bore stop (PMT end) (plane)": 0.0006439999983740563,
+  "37: detector (plane)": 0.07417399981272865
+ },
+ "raycrafter_no_fresnel_fraction_of_emitted": {
+  "OFA": 0.2325725555419922,
+  "OBA": 0.1833209991455078,
+  "Dichroic": 0.18305206298828125,
+  "Lens 1": 0.18182373046875,
+  "Lens 2": 0.18182373046875,
+  "H7422 window": 0.18182373046875,
+  "Bore stop (window end)": 0.18182373046875,
+  "Bore stop (PMT end)": 0.18117904663085938,
+  "Image plane": 0.18117904663085938,
+  "Detector": 0.10691070556640625
+ },
+ "photocathode_detector_flux_w": {
+  "pixel_0": 0.21883000000000358,
+  "pixel_1": 0.21883000000000358
+ },
+ "zrd": {
+  "reader": "block",
+  "rays_read": 116265,
+  "segments_read": 5643622,
+  "max_segments_in_ray": 899,
+  "kept_segments": 5526265,
+  "segments_with_errors": 1,
+  "power_of_rays_with_errors_w": 1.9999999949504854e-06,
+  "power_at_start_w": 0.2325299994129182,
+  "power_at_end_w": 0.2325299994129182,
+  "filter": "H5|H6",
+  "read_seconds": 21.8,
+  "rays_at_intersection_cap": 0,
+  "trace": {
+   "requested": {
+    "mode": "no_fresnel",
+    "seed": 1,
+    "scatter": true
+   },
+   "tool_settings": {
+    "SplitNSCRays": false,
+    "ScatterNSCRays": true,
+    "UsePolarization": false,
+    "IgnoreErrors": true,
+    "SaveRays": true,
+    "SaveRaysFile": "z3_optimised_d0000.ZRD",
+    "ZRDFormat": "CompressedFullData",
+    "Filter": "H5|H6",
+    "NumberOfCores": 32,
+    "RayMultiplier": 1.0,
+    "DeadRayThreshold": 0.0
+   },
+   "seconds": 4.09,
+   "succeeded": true,
+   "error_message": "None",
+   "total_ray_energy_w": 1.0,
+   "zrd_found_at": "<home> Campbell\\AppData\\Local\\Temp\\tmp778fqera\\zrd\\z3_optimised_d0000.ZRD",
+   "zrd_bytes": 355810663
+  }
+ },
+ "rays_npz": {
+  "crossing_surfaces": {
+   "0": "Olympus L1",
+   "26": "Olympus back aperture",
+   "27": "Dichroic 1 clear aperture (\u00d838)"
+  },
+  "crossing_columns": [
+   "x_mm",
+   "y_mm",
+   "L",
+   "M",
+   "N"
+  ]
+ },
+ "configuration_at_depth": {
+  "design": "0 Optimised (paper)",
+  "coverslip_thickness_mm": 0.09999999999999964,
+  "medium_after_coverslip": "WATER",
+  "water_gap_mm": 1.969386704528377,
+  "lenses": [
+   {
+    "label": "Olympus L1: LITHOSIL-Q",
+    "element": "Olympus L1",
+    "material": "LITHOSIL-Q",
+    "index": 1.4612548441657092,
+    "front_z_mm": 2.0693867045283767,
+    "radius_1_mm": null,
+    "radius_2_mm": -2.339,
+    "thickness_mm": 1.65,
+    "clear_1_mm": 2.201,
+    "clear_2_mm": 2.201,
+    "edge_mm": 2.201
+   },
+   {
+    "label": "Olympus L1: S-YGH51",
+    "element": "Olympus L1",
+    "material": "S-YGH51",
+    "index": 1.7610293951764122,
+    "front_z_mm": 3.7193867045283766,
+    "radius_1_mm": -2.339,
+    "radius_2_mm": -6.4851,
+    "thickness_mm": 5.6698,
+    "clear_1_mm": 2.201,
+    "clear_2_mm": 6.4,
+    "edge_mm": 6.4
+   },
+   {
+    "label": "Olympus L2: S-FPL51Y",
+    "element": "Olympus L2",
+    "material": "S-FPL51Y",
+    "index": 1.4995631813209676,
+    "front_z_mm": 9.539186704528385,
+    "radius_1_mm": -27.7022,
+    "radius_2_mm": -11.0264,
+    "thickness_mm": 3.0,
+    "clear_1_mm": 8.35,
+    "clear_2_mm": 8.55,
+    "edge_mm": 8.55
+   },
+   {
+    "label": "Olympus L3: SSL2",
+    "element": "Olympus L3",
+    "material": "SSL2",
+    "index": 1.5337167220248318,
+    "front_z_mm": 12.68918670452839,
+    "radius_1_mm": 45.4018,
+    "radius_2_mm": 16.3243,
+    "thickness_mm": 1.9,
+    "clear_1_mm": 9.55,
+    "clear_2_mm": 9.8,
+    "edge_mm": 9.8
+   },
+   {
+    "label": "Olympus L3: FPL53",
+    "element": "Olympus L3",
+    "material": "FPL53",
+    "index": 1.4406793959590931,
+    "front_z_mm": 14.589186704528391,
+    "radius_1_mm": 16.3243,
+    "radius_2_mm": -18.5578,
+    "thickness_mm": 7.0,
+    "clear_1_mm": 9.8,
+    "clear_2_mm": 9.9,
+    "edge_mm": 9.9
+   },
+   {
+    "label": "Olympus L4: SSL2",
+    "element": "Olympus L4",
+    "material": "SSL2",
+    "index": 1.5337167220248318,
+    "front_z_mm": 21.7391867045284,
+    "radius_1_mm": 51.9571,
+    "radius_2_mm": 13.6959,
+    "thickness_mm": 1.9,
+    "clear_1_mm": 9.65,
+    "clear_2_mm": 9.25,
+    "edge_mm": 9.65
+   },
+   {
+    "label": "Olympus L4: FPL53",
+    "element": "Olympus L4",
+    "material": "FPL53",
+    "index": 1.4406793959590931,
+    "front_z_mm": 23.6391867045284,
+    "radius_1_mm": 13.6959,
+    "radius_2_mm": -13.040199999999999,
+    "thickness_mm": 8.8687,
+    "clear_1_mm": 9.25,
+    "clear_2_mm": 9.15,
+    "edge_mm": 9.25
+   },
+   {
+    "label": "Olympus L4: SSL2",
+    "element": "Olympus L4",
+    "material": "SSL2",
+    "index": 1.5337167220248318,
+    "front_z_mm": 32.5078867045284,
+    "radius_1_mm": -13.040199999999999,
+    "radius_2_mm": -45.0735,
+    "thickness_mm": 1.9,
+    "clear_1_mm": 9.15,
+    "clear_2_mm": 9.25,
+    "edge_mm": 9.25
+   },
+   {
+    "label": "Olympus L5: S-FPL51Y",
+    "element": "Olympus L5",
+    "material": "S-FPL51Y",
+    "index": 1.4995631813209676,
+    "front_z_mm": 34.55788670452845,
+    "radius_1_mm": 10.3689,
+    "radius_2_mm": null,
+    "thickness_mm": 8.0809,
+    "clear_1_mm": 8.75,
+    "clear_2_mm": 7.15,
+    "edge_mm": 8.75
+   },
+   {
+    "label": "Olympus L5: BPM4",
+    "element": "Olympus L5",
+    "material": "BPM4",
+    "index": 1.6192496112979415,
+    "front_z_mm": 42.63878670452845,
+    "radius_1_mm": null,
+    "radius_2_mm": 6.3851,
+    "thickness_mm": 1.5,
+    "clear_1_mm": 7.15,
+    "clear_2_mm": 5.4,
+    "edge_mm": 7.15
+   },
+   {
+    "label": "Olympus L6: SSL2",
+    "element": "Olympus L6",
+    "material": "SSL2",
+    "index": 1.5337167220248318,
+    "front_z_mm": 50.638786704528464,
+    "radius_1_mm": -6.6718,
+    "radius_2_mm": 96.0772,
+    "thickness_mm": 1.5,
+    "clear_1_mm": 5.5,
+    "clear_2_mm": 7.45,
+    "edge_mm": 7.45
+   },
+   {
+    "label": "Olympus L6: FPL53",
+    "element": "Olympus L6",
+    "material": "FPL53",
+    "index": 1.4406793959590931,
+    "front_z_mm": 52.138786704528464,
+    "radius_1_mm": 96.0772,
+    "radius_2_mm": -9.8547,
+    "thickness_mm": 4.8455,
+    "clear_1_mm": 7.45,
+    "clear_2_mm": 7.9,
+    "edge_mm": 7.9
+   },
+   {
+    "label": "Olympus L7: S-FPL51Y",
+    "element": "Olympus L7",
+    "material": "S-FPL51Y",
+    "index": 1.4995631813209676,
+    "front_z_mm": 57.18428670452844,
+    "radius_1_mm": -26.396,
+    "radius_2_mm": -12.9282,
+    "thickness_mm": 3.0,
+    "clear_1_mm": 8.45,
+    "clear_2_mm": 8.75,
+    "edge_mm": 8.75
+   },
+   {
+    "label": "Olympus L8: FPL53",
+    "element": "Olympus L8",
+    "material": "FPL53",
+    "index": 1.4406793959590931,
+    "front_z_mm": 60.334286704528445,
+    "radius_1_mm": 11.4024,
+    "radius_2_mm": -31.5209,
+    "thickness_mm": 6.5186,
+    "clear_1_mm": 8.6,
+    "clear_2_mm": 8.05,
+    "edge_mm": 8.6
+   },
+   {
+    "label": "Olympus L8: SSL2",
+    "element": "Olympus L8",
+    "material": "SSL2",
+    "index": 1.5337167220248318,
+    "front_z_mm": 66.85288670452844,
+    "radius_1_mm": -31.5209,
+    "radius_2_mm": 9.6596,
+    "thickness_mm": 1.5,
+    "clear_1_mm": 8.05,
+    "clear_2_mm": 6.52,
+    "edge_mm": 8.05
+   },
+   {
+    "label": "Olympus L9: S-BSL7",
+    "element": "Olympus L9",
+    "material": "S-BSL7",
+    "index": 1.5196882223862132,
+    "front_z_mm": 73.85288670452844,
+    "radius_1_mm": -8.7467,
+    "radius_2_mm": -57.32800000000001,
+    "thickness_mm": 2.7692,
+    "clear_1_mm": 6.52,
+    "clear_2_mm": 8.5,
+    "edge_mm": 8.5
+   },
+   {
+    "label": "Olympus L9: PBM2Y",
+    "element": "Olympus L9",
+    "material": "PBM2Y",
+    "index": 1.627201091332685,
+    "front_z_mm": 76.62208670452844,
+    "radius_1_mm": -57.32800000000001,
+    "radius_2_mm": -12.2264,
+    "thickness_mm": 3.6452,
+    "clear_1_mm": 8.5,
+    "clear_2_mm": 8.75,
+    "edge_mm": 8.75
+   },
+   {
+    "label": "Lens 1 (OptoSigma 011-2570-A55, derived): N-BK7",
+    "element": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+    "material": "N-BK7",
+    "index": 1.5201596882462758,
+    "front_z_mm": 160.22728670452844,
+    "radius_1_mm": null,
+    "radius_2_mm": -41.34,
+    "thickness_mm": 7.13,
+    "clear_1_mm": 20.0,
+    "clear_2_mm": 20.0,
+    "edge_mm": 20.0
+   },
+   {
+    "label": "Lens 2 (LA1805-A): N-BK7",
+    "element": "Lens 2 (LA1805-A)",
+    "material": "N-BK7",
+    "index": 1.5201596882462758,
+    "front_z_mm": 255.5472867045284,
+    "radius_1_mm": 15.449999999999998,
+    "radius_2_mm": null,
+    "thickness_mm": 8.64,
+    "clear_1_mm": 12.7,
+    "clear_2_mm": 12.7,
+    "edge_mm": 12.7
+   },
+   {
+    "label": "H7422 window (fused silica, assumed): SILICA",
+    "element": "H7422 window (fused silica, assumed)",
+    "material": "SILICA",
+    "index": 1.4612804060401898,
+    "front_z_mm": 277.9072867045284,
+    "radius_1_mm": null,
+    "radius_2_mm": null,
+    "thickness_mm": 1.0,
+    "clear_1_mm": 5.1,
+    "clear_2_mm": 5.1,
+    "edge_mm": 5.1
+   }
+  ],
+  "surfaces": [
+   {
+    "kind": "face",
+    "element": "Olympus L1",
+    "z_mm": 2.0693867045283767,
+    "radius_mm": null,
+    "semi_aperture_mm": 2.201
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L1",
+    "z_mm": 3.7193867045283766,
+    "radius_mm": -2.339,
+    "semi_aperture_mm": 2.201
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L1",
+    "z_mm": 9.389186704528377,
+    "radius_mm": -6.4851,
+    "semi_aperture_mm": 6.4
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L2",
+    "z_mm": 9.539186704528385,
+    "radius_mm": -27.7022,
+    "semi_aperture_mm": 8.35
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L2",
+    "z_mm": 12.539186704528385,
+    "radius_mm": -11.0264,
+    "semi_aperture_mm": 8.55
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L3",
+    "z_mm": 12.68918670452839,
+    "radius_mm": 45.4018,
+    "semi_aperture_mm": 9.55
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L3",
+    "z_mm": 14.589186704528391,
+    "radius_mm": 16.3243,
+    "semi_aperture_mm": 9.8
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L3",
+    "z_mm": 21.58918670452839,
+    "radius_mm": -18.5578,
+    "semi_aperture_mm": 9.9
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L4",
+    "z_mm": 21.7391867045284,
+    "radius_mm": 51.9571,
+    "semi_aperture_mm": 9.65
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L4",
+    "z_mm": 23.6391867045284,
+    "radius_mm": 13.6959,
+    "semi_aperture_mm": 9.25
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L4",
+    "z_mm": 32.5078867045284,
+    "radius_mm": -13.040199999999999,
+    "semi_aperture_mm": 9.15
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L4",
+    "z_mm": 34.4078867045284,
+    "radius_mm": -45.0735,
+    "semi_aperture_mm": 9.25
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L5",
+    "z_mm": 34.55788670452845,
+    "radius_mm": 10.3689,
+    "semi_aperture_mm": 8.75
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L5",
+    "z_mm": 42.63878670452845,
+    "radius_mm": null,
+    "semi_aperture_mm": 7.15
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L5",
+    "z_mm": 44.13878670452845,
+    "radius_mm": 6.3851,
+    "semi_aperture_mm": 5.4
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L6",
+    "z_mm": 50.638786704528464,
+    "radius_mm": -6.6718,
+    "semi_aperture_mm": 5.5
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L6",
+    "z_mm": 52.138786704528464,
+    "radius_mm": 96.0772,
+    "semi_aperture_mm": 7.45
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L6",
+    "z_mm": 56.984286704528465,
+    "radius_mm": -9.8547,
+    "semi_aperture_mm": 7.9
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L7",
+    "z_mm": 57.18428670452844,
+    "radius_mm": -26.396,
+    "semi_aperture_mm": 8.45
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L7",
+    "z_mm": 60.18428670452844,
+    "radius_mm": -12.9282,
+    "semi_aperture_mm": 8.75
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L8",
+    "z_mm": 60.334286704528445,
+    "radius_mm": 11.4024,
+    "semi_aperture_mm": 8.6
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L8",
+    "z_mm": 66.85288670452844,
+    "radius_mm": -31.5209,
+    "semi_aperture_mm": 8.05
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L8",
+    "z_mm": 68.35288670452844,
+    "radius_mm": 9.6596,
+    "semi_aperture_mm": 6.52
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L9",
+    "z_mm": 73.85288670452844,
+    "radius_mm": -8.7467,
+    "semi_aperture_mm": 6.52
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L9",
+    "z_mm": 76.62208670452844,
+    "radius_mm": -57.32800000000001,
+    "semi_aperture_mm": 8.5
+   },
+   {
+    "kind": "face",
+    "element": "Olympus L9",
+    "z_mm": 80.26728670452844,
+    "radius_mm": -12.2264,
+    "semi_aperture_mm": 8.75
+   },
+   {
+    "kind": "plane",
+    "element": "Olympus back aperture",
+    "z_mm": 80.26728670452844,
+    "radius_mm": null,
+    "semi_aperture_mm": 8.55
+   },
+   {
+    "kind": "plane",
+    "element": "Dichroic 1 clear aperture (\u00d838)",
+    "z_mm": 138.71728670452845,
+    "radius_mm": null,
+    "semi_aperture_mm": 19.0
+   },
+   {
+    "kind": "face",
+    "element": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+    "z_mm": 160.22728670452844,
+    "radius_mm": null,
+    "semi_aperture_mm": 20.0
+   },
+   {
+    "kind": "face",
+    "element": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+    "z_mm": 167.35728670452843,
+    "radius_mm": -41.34,
+    "semi_aperture_mm": 20.0
+   },
+   {
+    "kind": "face",
+    "element": "Lens 2 (LA1805-A)",
+    "z_mm": 255.5472867045284,
+    "radius_mm": 15.449999999999998,
+    "semi_aperture_mm": 12.7
+   },
+   {
+    "kind": "face",
+    "element": "Lens 2 (LA1805-A)",
+    "z_mm": 264.1872867045284,
+    "radius_mm": null,
+    "semi_aperture_mm": 12.7
+   },
+   {
+    "kind": "face",
+    "element": "H7422 window (fused silica, assumed)",
+    "z_mm": 277.9072867045284,
+    "radius_mm": null,
+    "semi_aperture_mm": 5.1
+   },
+   {
+    "kind": "face",
+    "element": "H7422 window (fused silica, assumed)",
+    "z_mm": 278.9072867045284,
+    "radius_mm": null,
+    "semi_aperture_mm": 5.1
+   },
+   {
+    "kind": "plane",
+    "element": "H7422 bore stop (window end)",
+    "z_mm": 278.9072867045284,
+    "radius_mm": null,
+    "semi_aperture_mm": 3.6
+   },
+   {
+    "kind": "plane",
+    "element": "H7422 bore stop (PMT end)",
+    "z_mm": 286.3072867045284,
+    "radius_mm": null,
+    "semi_aperture_mm": 3.6
+   },
+   {
+    "kind": "plane",
+    "element": "image plane",
+    "z_mm": 287.8072867045284,
+    "radius_mm": null,
+    "semi_aperture_mm": null
+   },
+   {
+    "kind": "plane",
+    "element": "detector",
+    "z_mm": 287.8072867045284,
+    "radius_mm": null,
+    "semi_aperture_mm": 2.5
+   }
+  ],
+  "places": {
+   "OFA": 0,
+   "OBA": 26,
+   "Dichroic": 27,
+   "Lens 1": 29,
+   "Lens 2": 31,
+   "H7422 window": 33,
+   "Bore stop (window end)": 34,
+   "Bore stop (PMT end)": 35,
+   "Image plane": 36,
+   "Detector": 37
+  },
+  "photocathode": {
+   "z_mm": 287.8072867045284,
+   "diameter_mm": 5.0
+  },
+  "paper_curve": "Optimised"
+ },
+ "geometry_source": {
+  "written_by": "phantom_tools/zemax/z3_geometry.py",
+  "from_project": "reproduction/zinter_levene_2011.raycrafter",
+  "raycrafter_version": "0.0.11.dev141+gfad9b4a11",
+  "raycrafter_pin": "fad9b4a11a28f9ba2a03e75b69450811e3fd8fcc",
+  "frame": "mm; z = 0 at the tissue top (RayCrafter's coverslip front), +z towards the objective; designs in focus on the tissue top",
+  "wavelength_nm": 520.0,
+  "water_index": 1.335883699865966,
+  "coverslip_index": 1.5201596882462758,
+  "refocus_mm_per_mm_depth": 1.0006697853865738,
+  "refocus_rule": "depth x n_water / n_tissue towards the sample (in focus on the emitter, Rob's decision of 2026-12-07)"
+ },
+ "scene": {
+  "system": {
+   "wavelengths_before": 1,
+   "wavelength_um": 0.52,
+   "lens_units": "Millimeters",
+   "MaximumIntersectionsPerRay": {
+    "before": 100,
+    "now": 4000,
+    "asked": 100000,
+    "capped_by_opticstudio": true
+   },
+   "MaximumSegmentsPerRay": {
+    "before": 500,
+    "now": 100000,
+    "asked": 100000
+   },
+   "MinimumRelativeRayIntensity": {
+    "before": 0.001,
+    "now": 1e-06,
+    "asked": 1e-06
+   },
+   "MinimumAbsoluteRayIntensity": {
+    "before": 0.0,
+    "now": 0.0,
+    "asked": 0.0
+   },
+   "SimpleRaySplitting": {
+    "before": false,
+    "now": false,
+    "asked": false
+   },
+   "trace_cap": 4000
+  },
+  "tissue": {
+   "parameters": {
+    "x1halfwidth": 5.0,
+    "y1halfwidth": 5.0,
+    "zlength": 10.0,
+    "x2halfwidth": 5.0,
+    "y2halfwidth": 5.0
+   },
+   "model_glass": {
+    "nd": 1.33282948806757,
+    "abbe": 64.0,
+    "dpgf": 0.0,
+    "index_at_system_wavelength": 1.3350000929226797,
+    "index_from": "GetIndex"
+   },
+   "scatter": {
+    "dll": "Henyey-Greenstein-bulk.DLL",
+    "available_dlls": [
+     "bulk_samp_1.DLL",
+     "Henyey-Greenstein-bulk.DLL",
+     "Mie.dll",
+     "Phosphor.dll",
+     "poly_bulk_scat.DLL",
+     "Rayleigh.DLL"
+    ],
+    "mean_path_mm": 0.0979,
+    "parameters": {
+     "Transmission": 1.0,
+     "g": 0.9254
+    },
+    "parameter_index_base": 0
+   },
+   "faces": [
+    {
+     "face": 0,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 1,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 2,
+     "asked": "left as it is",
+     "before": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "ObjectDefault",
+      "object_refetched": "ObjectDefault"
+     },
+     "notes": []
+    }
+   ],
+   "top_face": 2
+  },
+  "coverslip": {
+   "parameters": {
+    "x1halfwidth": 5.0,
+    "y1halfwidth": 5.0,
+    "zlength": 0.0999999999999996,
+    "x2halfwidth": 5.0,
+    "y2halfwidth": 5.0
+   },
+   "material": "N-BK7",
+   "index_at_system_wavelength": 1.5201596882462758,
+   "index_expected": 1.5201596882462758
+  },
+  "water": {
+   "parameters": {
+    "x1halfwidth": 5.0,
+    "y1halfwidth": 5.0,
+    "zlength": 1.96938670452838,
+    "x2halfwidth": 5.0,
+    "y2halfwidth": 5.0
+   },
+   "gap_mm": 1.969386704528377,
+   "model_glass": {
+    "nd": 1.3337074623182998,
+    "abbe": 64.0,
+    "dpgf": 0.0,
+    "index_at_system_wavelength": 1.3358837930337664,
+    "index_from": "GetIndex"
+   },
+   "absorbing_faces": [
+    [
+     {
+      "face": 0,
+      "asked": "Absorbing",
+      "before": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "Absorbing",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "Absorbing",
+       "object_refetched": "Absorbing"
+      },
+      "notes": []
+     },
+     {
+      "face": 1,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     },
+     {
+      "face": 2,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     }
+    ],
+    [
+     {
+      "face": 0,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "Absorbing",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "Absorbing",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "Absorbing",
+       "object_refetched": "Absorbing"
+      },
+      "notes": []
+     },
+     {
+      "face": 1,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     },
+     {
+      "face": 2,
+      "asked": "Absorbing",
+      "before": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "Absorbing",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "Absorbing",
+       "object_refetched": "Absorbing"
+      },
+      "notes": []
+     }
+    ]
+   ]
+  },
+  "source": {
+   "parameters": {
+    "analysisrays": 500000.0,
+    "layoutrays": 20.0,
+    "powerwatts": 1.0,
+    "wavenumber": 1.0,
+    "xhalfwidth": 0.05,
+    "yhalfwidth": 0.05,
+    "zhalfwidth": 0.0005
+   },
+   "z_centre_mm": -0.0005,
+   "bulk_scatter": "Many",
+   "random_polarization": true,
+   "sampling_requested": "Sobol",
+   "sampling_read_back": "Sobol"
+  },
+  "lenses": [
+   {
+    "object": 5,
+    "label": "Olympus L1: LITHOSIL-Q",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 2.0693867045283767,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 2.06938670452838,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 0.0,
+     "conic1": 0.0,
+     "clear1": 2.201,
+     "edge1": 2.201,
+     "thickness": 1.65,
+     "radius2": -2.339,
+     "conic2": 0.0,
+     "clear2": 2.201,
+     "edge2": 2.201
+    },
+    "model_glass": {
+     "nd": 1.4582663094100332,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.4612549721091015,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 6,
+    "label": "Olympus L1: S-YGH51",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 3.7193867045283766,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 3.71938670452838,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": -2.339,
+     "conic1": 0.0,
+     "clear1": 2.201,
+     "edge1": 6.4,
+     "thickness": 5.6698,
+     "radius2": -6.4851,
+     "conic2": 0.0,
+     "clear2": 6.4,
+     "edge2": 6.4
+    },
+    "model_glass": {
+     "nd": 1.756098579107274,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.7610296062716015,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 7,
+    "label": "Olympus L2: S-FPL51Y",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 9.539186704528385,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 9.53918670452838,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": -27.7022,
+     "conic1": 0.0,
+     "clear1": 8.35,
+     "edge1": 8.55,
+     "thickness": 3.0,
+     "radius2": -11.0264,
+     "conic2": 0.0,
+     "clear2": 8.55,
+     "edge2": 8.55
+    },
+    "model_glass": {
+     "nd": 1.4963264414819812,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.4995633198903657,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 8,
+    "label": "Olympus L3: SSL2",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 12.68918670452839,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 12.6891867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 45.4018,
+     "conic1": 0.0,
+     "clear1": 9.55,
+     "edge1": 9.8,
+     "thickness": 1.9,
+     "radius2": 16.3243,
+     "conic2": 0.0,
+     "clear2": 9.8,
+     "edge2": 9.8
+    },
+    "model_glass": {
+     "nd": 1.5302586966108254,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.5337168700677861,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 9,
+    "label": "Olympus L3: FPL53",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 14.589186704528391,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 14.5891867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 16.3243,
+     "conic1": 0.0,
+     "clear1": 9.8,
+     "edge1": 9.9,
+     "thickness": 7.0,
+     "radius2": -18.5578,
+     "conic2": 0.0,
+     "clear2": 9.9,
+     "edge2": 9.9
+    },
+    "model_glass": {
+     "nd": 1.4378241724149032,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.440679518195245,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 10,
+    "label": "Olympus L4: SSL2",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 21.7391867045284,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 21.7391867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 51.9571,
+     "conic1": 0.0,
+     "clear1": 9.65,
+     "edge1": 9.65,
+     "thickness": 1.9,
+     "radius2": 13.6959,
+     "conic2": 0.0,
+     "clear2": 9.25,
+     "edge2": 9.65
+    },
+    "model_glass": {
+     "nd": 1.5302586966108254,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.5337168700677861,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 11,
+    "label": "Olympus L4: FPL53",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 23.6391867045284,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 23.6391867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 13.6959,
+     "conic1": 0.0,
+     "clear1": 9.25,
+     "edge1": 9.25,
+     "thickness": 8.8687,
+     "radius2": -13.0402,
+     "conic2": 0.0,
+     "clear2": 9.15,
+     "edge2": 9.25
+    },
+    "model_glass": {
+     "nd": 1.4378241724149032,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.440679518195245,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 12,
+    "label": "Olympus L4: SSL2",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 32.5078867045284,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 32.5078867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": -13.0402,
+     "conic1": 0.0,
+     "clear1": 9.15,
+     "edge1": 9.25,
+     "thickness": 1.9,
+     "radius2": -45.0735,
+     "conic2": 0.0,
+     "clear2": 9.25,
+     "edge2": 9.25
+    },
+    "model_glass": {
+     "nd": 1.5302586966108254,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.5337168700677861,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 13,
+    "label": "Olympus L5: S-FPL51Y",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 34.55788670452845,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 34.5578867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 10.3689,
+     "conic1": 0.0,
+     "clear1": 8.75,
+     "edge1": 8.75,
+     "thickness": 8.0809,
+     "radius2": 0.0,
+     "conic2": 0.0,
+     "clear2": 7.15,
+     "edge2": 8.75
+    },
+    "model_glass": {
+     "nd": 1.4963264414819812,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.4995633198903657,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 14,
+    "label": "Olympus L5: BPM4",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 42.63878670452845,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 42.6387867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 0.0,
+     "conic1": 0.0,
+     "clear1": 7.15,
+     "edge1": 7.15,
+     "thickness": 1.5,
+     "radius2": 6.3851,
+     "conic2": 0.0,
+     "clear2": 5.4,
+     "edge2": 7.15
+    },
+    "model_glass": {
+     "nd": 1.615237406311454,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.6192497830661008,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 15,
+    "label": "Olympus L6: SSL2",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 50.638786704528464,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 50.6387867045285,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": -6.6718,
+     "conic1": 0.0,
+     "clear1": 5.5,
+     "edge1": 7.45,
+     "thickness": 1.5,
+     "radius2": 96.0772,
+     "conic2": 0.0,
+     "clear2": 7.45,
+     "edge2": 7.45
+    },
+    "model_glass": {
+     "nd": 1.5302586966108254,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.5337168700677861,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 16,
+    "label": "Olympus L6: FPL53",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 52.138786704528464,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 52.1387867045285,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 96.0772,
+     "conic1": 0.0,
+     "clear1": 7.45,
+     "edge1": 7.9,
+     "thickness": 4.8455,
+     "radius2": -9.8547,
+     "conic2": 0.0,
+     "clear2": 7.9,
+     "edge2": 7.9
+    },
+    "model_glass": {
+     "nd": 1.4378241724149032,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.440679518195245,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 17,
+    "label": "Olympus L7: S-FPL51Y",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 57.18428670452844,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 57.1842867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": -26.396,
+     "conic1": 0.0,
+     "clear1": 8.45,
+     "edge1": 8.75,
+     "thickness": 3.0,
+     "radius2": -12.9282,
+     "conic2": 0.0,
+     "clear2": 8.75,
+     "edge2": 8.75
+    },
+    "model_glass": {
+     "nd": 1.4963264414819812,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.4995633198903657,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 18,
+    "label": "Olympus L8: FPL53",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 60.334286704528445,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 60.3342867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 11.4024,
+     "conic1": 0.0,
+     "clear1": 8.6,
+     "edge1": 8.6,
+     "thickness": 6.5186,
+     "radius2": -31.5209,
+     "conic2": 0.0,
+     "clear2": 8.05,
+     "edge2": 8.6
+    },
+    "model_glass": {
+     "nd": 1.4378241724149032,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.440679518195245,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 19,
+    "label": "Olympus L8: SSL2",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 66.85288670452844,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 66.8528867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": -31.5209,
+     "conic1": 0.0,
+     "clear1": 8.05,
+     "edge1": 8.05,
+     "thickness": 1.5,
+     "radius2": 9.6596,
+     "conic2": 0.0,
+     "clear2": 6.52,
+     "edge2": 8.05
+    },
+    "model_glass": {
+     "nd": 1.5302586966108254,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.5337168700677861,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 20,
+    "label": "Olympus L9: S-BSL7",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 73.85288670452844,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 73.8528867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": -8.7467,
+     "conic1": 0.0,
+     "clear1": 6.52,
+     "edge1": 8.5,
+     "thickness": 2.7692,
+     "radius2": -57.328,
+     "conic2": 0.0,
+     "clear2": 8.5,
+     "edge2": 8.5
+    },
+    "model_glass": {
+     "nd": 1.5163210895867103,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.5196883665379184,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 21,
+    "label": "Olympus L9: PBM2Y",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 76.62208670452844,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 76.6220867045284,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": -57.328,
+     "conic1": 0.0,
+     "clear1": 8.5,
+     "edge1": 8.75,
+     "thickness": 3.6452,
+     "radius2": -12.2264,
+     "conic2": 0.0,
+     "clear2": 8.75,
+     "edge2": 8.75
+    },
+    "model_glass": {
+     "nd": 1.6231373675930745,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.6272012653064334,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 22,
+    "label": "Lens 1 (OptoSigma 011-2570-A55, derived): N-BK7",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 160.22728670452844,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 160.227286704528,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 0.0,
+     "conic1": 0.0,
+     "clear1": 20.0,
+     "edge1": 20.0,
+     "thickness": 7.13,
+     "radius2": -41.34,
+     "conic2": 0.0,
+     "clear2": 20.0,
+     "edge2": 20.0
+    },
+    "model_glass": {
+     "nd": 1.5167895007534171,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.5201598325287624,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 23,
+    "label": "Lens 2 (LA1805-A): N-BK7",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 255.5472867045284,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 255.547286704528,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 15.45,
+     "conic1": 0.0,
+     "clear1": 12.7,
+     "edge1": 12.7,
+     "thickness": 8.64,
+     "radius2": 0.0,
+     "conic2": 0.0,
+     "clear2": 12.7,
+     "edge2": 12.7
+    },
+    "model_glass": {
+     "nd": 1.5167895007534171,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.5201598325287624,
+     "index_from": "GetIndex"
+    }
+   },
+   {
+    "object": 24,
+    "label": "H7422 window (fused silica, assumed): SILICA",
+    "placed": {
+     "asked": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 277.9072867045284,
+      "inside_of": 0
+     },
+     "read": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 277.907286704528,
+      "inside_of": 0
+     }
+    },
+    "parameters": {
+     "radius1": 0.0,
+     "conic1": 0.0,
+     "clear1": 5.1,
+     "edge1": 5.1,
+     "thickness": 1.0,
+     "radius2": 0.0,
+     "conic2": 0.0,
+     "clear2": 5.1,
+     "edge2": 5.1
+    },
+    "model_glass": {
+     "nd": 1.4582917056655407,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": 1.4612805339906674,
+     "index_from": "GetIndex"
+    }
+   }
+  ],
+  "photocathode": {
+   "object": 25,
+   "z_mm": 287.8072867045284,
+   "parameters": {
+    "xhalfwidth": 500.0,
+    "yhalfwidth": 500.0,
+    "xpixels": 1.0,
+    "ypixels": 1.0
+   }
+  },
+  "objects_read_back": [
+   {
+    "object": 1,
+    "type": "Rectangular Volume",
+    "comment": "tissue",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "material": "1.33,64.0",
+    "parameters": {
+     "x1halfwidth": "5",
+     "y1halfwidth": "5",
+     "zlength": "10",
+     "x2halfwidth": "5",
+     "y2halfwidth": "5",
+     "frontxangle": "0",
+     "frontyangle": "0",
+     "rearxangle": "0",
+     "rearyangle": "0",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 2,
+    "type": "Rectangular Volume",
+    "comment": "coverslip",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "material": "N-BK7",
+    "parameters": {
+     "x1halfwidth": "5",
+     "y1halfwidth": "5",
+     "zlength": "0.0999999999999996",
+     "x2halfwidth": "5",
+     "y2halfwidth": "5",
+     "frontxangle": "0",
+     "frontyangle": "0",
+     "rearxangle": "0",
+     "rearyangle": "0",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 3,
+    "type": "Rectangular Volume",
+    "comment": "water (to the objective)",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     0.0999999999999996
+    ],
+    "material": "1.33,64.0",
+    "parameters": {
+     "x1halfwidth": "5",
+     "y1halfwidth": "5",
+     "zlength": "1.96938670452838",
+     "x2halfwidth": "5",
+     "y2halfwidth": "5",
+     "frontxangle": "0",
+     "frontyangle": "0",
+     "rearxangle": "0",
+     "rearyangle": "0",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 4,
+    "type": "Source Volume Rectangle",
+    "comment": "isotropic source volume",
+    "inside_of": 1,
+    "position_mm": [
+     0.0,
+     0.0,
+     -0.0005
+    ],
+    "material": "-",
+    "parameters": {
+     "layoutrays": "20",
+     "analysisrays": "500000",
+     "powerwatts": "1",
+     "wavenumber": "1",
+     "color": "0",
+     "xhalfwidth": "0.05",
+     "yhalfwidth": "0.05",
+     "zhalfwidth": "0.0005",
+     "par9unused": "",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 5,
+    "type": "Standard Lens",
+    "comment": "Olympus L1: LITHOSIL-Q",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     2.06938670452838
+    ],
+    "material": "1.46,64.0",
+    "parameters": {
+     "radius1": "0",
+     "conic1": "0",
+     "clear1": "2.201",
+     "edge1": "2.201",
+     "thickness": "1.65",
+     "radius2": "-2.339",
+     "conic2": "0",
+     "clear2": "2.201",
+     "edge2": "2.201",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 6,
+    "type": "Standard Lens",
+    "comment": "Olympus L1: S-YGH51",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     3.71938670452838
+    ],
+    "material": "1.76,64.0",
+    "parameters": {
+     "radius1": "-2.339",
+     "conic1": "0",
+     "clear1": "2.201",
+     "edge1": "6.4",
+     "thickness": "5.6698",
+     "radius2": "-6.4851",
+     "conic2": "0",
+     "clear2": "6.4",
+     "edge2": "6.4",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 7,
+    "type": "Standard Lens",
+    "comment": "Olympus L2: S-FPL51Y",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     9.53918670452838
+    ],
+    "material": "1.50,64.0",
+    "parameters": {
+     "radius1": "-27.7022",
+     "conic1": "0",
+     "clear1": "8.35",
+     "edge1": "8.55",
+     "thickness": "3",
+     "radius2": "-11.0264",
+     "conic2": "0",
+     "clear2": "8.55",
+     "edge2": "8.55",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 8,
+    "type": "Standard Lens",
+    "comment": "Olympus L3: SSL2",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     12.6891867045284
+    ],
+    "material": "1.53,64.0",
+    "parameters": {
+     "radius1": "45.4018",
+     "conic1": "0",
+     "clear1": "9.55",
+     "edge1": "9.8",
+     "thickness": "1.9",
+     "radius2": "16.3243",
+     "conic2": "0",
+     "clear2": "9.8",
+     "edge2": "9.8",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 9,
+    "type": "Standard Lens",
+    "comment": "Olympus L3: FPL53",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     14.5891867045284
+    ],
+    "material": "1.44,64.0",
+    "parameters": {
+     "radius1": "16.3243",
+     "conic1": "0",
+     "clear1": "9.8",
+     "edge1": "9.9",
+     "thickness": "7",
+     "radius2": "-18.5578",
+     "conic2": "0",
+     "clear2": "9.9",
+     "edge2": "9.9",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 10,
+    "type": "Standard Lens",
+    "comment": "Olympus L4: SSL2",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     21.7391867045284
+    ],
+    "material": "1.53,64.0",
+    "parameters": {
+     "radius1": "51.9571",
+     "conic1": "0",
+     "clear1": "9.65",
+     "edge1": "9.65",
+     "thickness": "1.9",
+     "radius2": "13.6959",
+     "conic2": "0",
+     "clear2": "9.25",
+     "edge2": "9.65",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 11,
+    "type": "Standard Lens",
+    "comment": "Olympus L4: FPL53",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     23.6391867045284
+    ],
+    "material": "1.44,64.0",
+    "parameters": {
+     "radius1": "13.6959",
+     "conic1": "0",
+     "clear1": "9.25",
+     "edge1": "9.25",
+     "thickness": "8.8687",
+     "radius2": "-13.0402",
+     "conic2": "0",
+     "clear2": "9.15",
+     "edge2": "9.25",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 12,
+    "type": "Standard Lens",
+    "comment": "Olympus L4: SSL2",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     32.5078867045284
+    ],
+    "material": "1.53,64.0",
+    "parameters": {
+     "radius1": "-13.0402",
+     "conic1": "0",
+     "clear1": "9.15",
+     "edge1": "9.25",
+     "thickness": "1.9",
+     "radius2": "-45.0735",
+     "conic2": "0",
+     "clear2": "9.25",
+     "edge2": "9.25",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 13,
+    "type": "Standard Lens",
+    "comment": "Olympus L5: S-FPL51Y",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     34.5578867045284
+    ],
+    "material": "1.50,64.0",
+    "parameters": {
+     "radius1": "10.3689",
+     "conic1": "0",
+     "clear1": "8.75",
+     "edge1": "8.75",
+     "thickness": "8.0809",
+     "radius2": "0",
+     "conic2": "0",
+     "clear2": "7.15",
+     "edge2": "8.75",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 14,
+    "type": "Standard Lens",
+    "comment": "Olympus L5: BPM4",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     42.6387867045284
+    ],
+    "material": "1.62,64.0",
+    "parameters": {
+     "radius1": "0",
+     "conic1": "0",
+     "clear1": "7.15",
+     "edge1": "7.15",
+     "thickness": "1.5",
+     "radius2": "6.3851",
+     "conic2": "0",
+     "clear2": "5.4",
+     "edge2": "7.15",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 15,
+    "type": "Standard Lens",
+    "comment": "Olympus L6: SSL2",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     50.6387867045285
+    ],
+    "material": "1.53,64.0",
+    "parameters": {
+     "radius1": "-6.6718",
+     "conic1": "0",
+     "clear1": "5.5",
+     "edge1": "7.45",
+     "thickness": "1.5",
+     "radius2": "96.0772",
+     "conic2": "0",
+     "clear2": "7.45",
+     "edge2": "7.45",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 16,
+    "type": "Standard Lens",
+    "comment": "Olympus L6: FPL53",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     52.1387867045285
+    ],
+    "material": "1.44,64.0",
+    "parameters": {
+     "radius1": "96.0772",
+     "conic1": "0",
+     "clear1": "7.45",
+     "edge1": "7.9",
+     "thickness": "4.8455",
+     "radius2": "-9.8547",
+     "conic2": "0",
+     "clear2": "7.9",
+     "edge2": "7.9",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 17,
+    "type": "Standard Lens",
+    "comment": "Olympus L7: S-FPL51Y",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     57.1842867045284
+    ],
+    "material": "1.50,64.0",
+    "parameters": {
+     "radius1": "-26.396",
+     "conic1": "0",
+     "clear1": "8.45",
+     "edge1": "8.75",
+     "thickness": "3",
+     "radius2": "-12.9282",
+     "conic2": "0",
+     "clear2": "8.75",
+     "edge2": "8.75",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 18,
+    "type": "Standard Lens",
+    "comment": "Olympus L8: FPL53",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     60.3342867045284
+    ],
+    "material": "1.44,64.0",
+    "parameters": {
+     "radius1": "11.4024",
+     "conic1": "0",
+     "clear1": "8.6",
+     "edge1": "8.6",
+     "thickness": "6.5186",
+     "radius2": "-31.5209",
+     "conic2": "0",
+     "clear2": "8.05",
+     "edge2": "8.6",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 19,
+    "type": "Standard Lens",
+    "comment": "Olympus L8: SSL2",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     66.8528867045284
+    ],
+    "material": "1.53,64.0",
+    "parameters": {
+     "radius1": "-31.5209",
+     "conic1": "0",
+     "clear1": "8.05",
+     "edge1": "8.05",
+     "thickness": "1.5",
+     "radius2": "9.6596",
+     "conic2": "0",
+     "clear2": "6.52",
+     "edge2": "8.05",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 20,
+    "type": "Standard Lens",
+    "comment": "Olympus L9: S-BSL7",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     73.8528867045284
+    ],
+    "material": "1.52,64.0",
+    "parameters": {
+     "radius1": "-8.7467",
+     "conic1": "0",
+     "clear1": "6.52",
+     "edge1": "8.5",
+     "thickness": "2.7692",
+     "radius2": "-57.328",
+     "conic2": "0",
+     "clear2": "8.5",
+     "edge2": "8.5",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 21,
+    "type": "Standard Lens",
+    "comment": "Olympus L9: PBM2Y",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     76.6220867045284
+    ],
+    "material": "1.62,64.0",
+    "parameters": {
+     "radius1": "-57.328",
+     "conic1": "0",
+     "clear1": "8.5",
+     "edge1": "8.75",
+     "thickness": "3.6452",
+     "radius2": "-12.2264",
+     "conic2": "0",
+     "clear2": "8.75",
+     "edge2": "8.75",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 22,
+    "type": "Standard Lens",
+    "comment": "Lens 1 (OptoSigma 011-2570-A55, derived): N-BK7",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     160.227286704528
+    ],
+    "material": "1.52,64.0",
+    "parameters": {
+     "radius1": "0",
+     "conic1": "0",
+     "clear1": "20",
+     "edge1": "20",
+     "thickness": "7.13",
+     "radius2": "-41.34",
+     "conic2": "0",
+     "clear2": "20",
+     "edge2": "20",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 23,
+    "type": "Standard Lens",
+    "comment": "Lens 2 (LA1805-A): N-BK7",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     255.547286704528
+    ],
+    "material": "1.52,64.0",
+    "parameters": {
+     "radius1": "15.45",
+     "conic1": "0",
+     "clear1": "12.7",
+     "edge1": "12.7",
+     "thickness": "8.64",
+     "radius2": "0",
+     "conic2": "0",
+     "clear2": "12.7",
+     "edge2": "12.7",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 24,
+    "type": "Standard Lens",
+    "comment": "H7422 window (fused silica, assumed): SILICA",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     277.907286704528
+    ],
+    "material": "1.46,64.0",
+    "parameters": {
+     "radius1": "0",
+     "conic1": "0",
+     "clear1": "5.1",
+     "edge1": "5.1",
+     "thickness": "1",
+     "radius2": "0",
+     "conic2": "0",
+     "clear2": "5.1",
+     "edge2": "5.1",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 25,
+    "type": "Detector Rectangle",
+    "comment": "photocathode (image plane, absorbing)",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     287.807286704528
+    ],
+    "material": "ABSORB",
+    "parameters": {
+     "xhalfwidth": "500",
+     "yhalfwidth": "500",
+     "xpixels": "1",
+     "ypixels": "1",
+     "datatype": "0",
+     "color": "0",
+     "smoothing": "0",
+     "scale": "0",
+     "plotscale": "0",
+     "frontonly": "0",
+     "psfwave": "0",
+     "xanglemin": "-90",
+     "xanglemax": "90",
+     "yanglemin": "-90",
+     "yanglemax": "90",
+     "polarization": "0",
+     "mirroring": "0",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   }
+  ]
+ },
+ "notes": [
+  "no_fresnel: no partial reflection anywhere, total internal reflection kept; RayCrafter WP5 has Fresnel reflection at the coverslip (Stage A) and a geometric objective",
+  "a place is reached if the ray met every surface before it in order, inside its clear semi-diameter (z3_sequence.py); the scene itself has no stops",
+  "the water's sides and top are absorbing beyond the objective's front face"
+ ]
+}
