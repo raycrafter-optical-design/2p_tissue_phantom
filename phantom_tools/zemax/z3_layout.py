@@ -1,0 +1,173 @@
+"""The Z3 end-to-end scene, grid and output layout: numbers and paths only (no Zemax, no RayCrafter).
+
+Z3 (plan WP6, issue #34) is Zinter & Levene's whole system in OpticStudio's non-sequential mode: the
+Z1 sample (scattering tissue, coverslip, water), the Olympus 20x objective, the dichroic's clear
+aperture, Lens 1, Lens 2 and the H7422 recess, ending on the photocathode. Everything behind the
+water comes from ``geometry.json``, which ``z3_geometry.py`` writes from RayCrafter's own WP5 designs
+(``reproduction/``), so that both programs trace the same system. The frame is Z1's: millimetres,
+z up from the tissue top (z = 0) towards the objective.
+
+The places of Figs 6b and 6c are not detectors in the scene. A ray *reaches* a place when, from the
+objective's front surface on, it meets every surface of the sequential design in order, each inside
+its clear semi-diameter (``z3_sequence.py``): the same test as RayCrafter's sequential trace. Pure
+apertures (the OBA, the dichroic, the bore stops) need no object: the ray's crossing of their plane
+is found from its path. Only the photocathode is an object (an absorbing detector) so that the rays
+end there.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+
+from phantom_tools.zemax import scatter_layout as z1_layout
+
+REPOSITORY_ROOT = z1_layout.REPOSITORY_ROOT
+Z3_FOLDER = z1_layout.RUNS_FOLDER / "z3_end_to_end"
+GEOMETRY_FILE = Z3_FOLDER / "geometry.json"
+RAYCRAFTER_RESULTS = REPOSITORY_ROOT / "reproduction" / "results" / "zinter_levene_full.json"
+# RayCrafter's WP5 set-up run in Zemax's mode (fresnel=False) by ``compare_z3`` at every point
+RAYCRAFTER_NO_FRESNEL = Z3_FOLDER / "raycrafter_no_fresnel.json"
+OUTPUT_FOLDER = z1_layout.OUTPUT_FOLDER
+
+# --- the grid (plan WP6 Z3) ----------------------------------------------------------------------
+SCATTERING_LENGTH_UM = 97.90  # the paper's "100"
+DEPTHS_UM = (0, 200, 400, 600, 800, 1000)
+# Configuration key -> the WP5 design it reproduces (reproduction/zinter_levene_design.py)
+CONFIGURATIONS = {
+    "optimised": "0 Optimised (paper)",
+    "lens_2_only": "1 Lens 2 only",
+    "hc125": "2 HC125",
+    "lens_1_only": "3 Lens 1 only",
+    "no_lenses": "4 No lenses",
+}
+DEFAULT_CONFIGURATIONS = ("optimised", "lens_2_only")  # the plan's minimum
+FULL_RAY_COUNT = z1_layout.FULL_RAY_COUNT
+QUICK_RAY_COUNT = 50_000
+QUICK_DEPTHS_UM = (0, 1000)
+MODE = "no_fresnel"  # see log.md (2026-12-08, Z3): the objective is geometric in RayCrafter
+
+# --- the scene ------------------------------------------------------------------------------------
+# The absorbing plane at the image plane: wide enough to end every ray going forwards (at 207 mm
+# behind the OBA it catches rays up to about 68 degrees off the axis), so no ray leaves the scene
+PHOTOCATHODE_HALF_WIDTH_MM = 500.0
+
+# The places, in the order of the light, with the RayCrafter WP5 key of each (results JSON)
+PLACES = (
+    "OFA",
+    "OBA",
+    "Dichroic",
+    "Lens 1",
+    "Lens 2",
+    "H7422 window",
+    "Bore stop (window end)",
+    "Bore stop (PMT end)",
+    "Image plane",
+    "Detector",
+)
+PAPER_PLACES = ("OFA", "OBA", "Dichroic", "Lens 1", "Lens 2", "Detector")  # Fig. 6b
+
+
+@dataclass(frozen=True)
+class GridPoint:
+    """One run: a configuration and a source depth (l_s is always 97.9 um)."""
+
+    configuration: str
+    depth_um: int
+
+    @property
+    def folder(self) -> str:
+        """The run's folder relative to its set, e.g. ``optimised/depth_0400um``."""
+        return f"{self.configuration}/depth_{self.depth_um:04d}um"
+
+
+def grid_points(configurations=DEFAULT_CONFIGURATIONS, depths_um=DEPTHS_UM) -> list[GridPoint]:
+    """Every run, configuration by configuration, shallow first.
+
+    Raises
+    ------
+    ValueError
+        If a configuration is unknown or a depth is negative.
+    """
+    for name in configurations:
+        if name not in CONFIGURATIONS:
+            raise ValueError(
+                f"unknown configuration {name!r}; choose from {sorted(CONFIGURATIONS)}"
+            )
+    if any(depth < 0 for depth in depths_um):
+        raise ValueError("depths must not be negative")
+    return [GridPoint(name, int(depth)) for name in configurations for depth in depths_um]
+
+
+def set_name(ray_count: int, quick: bool) -> str:
+    """``quick``, ``full`` (5e5 rays) or ``rays<N>``."""
+    return z1_layout.set_name(ray_count, quick)
+
+
+def set_folder(run_set: str, root: Path = Z3_FOLDER) -> Path:
+    """``<root>/Zemax_reference_output/<set>``."""
+    return root / OUTPUT_FOLDER / run_set
+
+
+def run_folder(point: GridPoint, run_set: str, root: Path = Z3_FOLDER) -> Path:
+    """The folder of one run."""
+    return set_folder(run_set, root) / point.folder
+
+
+def is_done(point: GridPoint, run_set: str, root: Path = Z3_FOLDER) -> bool:
+    """Whether the run's output exists (its ``run.json`` is written last)."""
+    return (run_folder(point, run_set, root) / "run.json").exists()
+
+
+def failed_folder(point: GridPoint, run_set: str, stamp: str, root: Path = Z3_FOLDER) -> Path:
+    """Where a failed run is kept, outside the reference output."""
+    return root / "failed_runs" / run_set / stamp / point.folder
+
+
+def superseded_folder(run_set: str, stamp: str, root: Path = Z3_FOLDER) -> Path:
+    """Where output replaced by ``--overwrite`` goes."""
+    return root / "superseded" / run_set / stamp
+
+
+def sessions_folder(root: Path = Z3_FOLDER) -> Path:
+    """Where each session's log and summary go."""
+    return root / "sessions"
+
+
+# --- the geometry ----------------------------------------------------------------------------------
+
+
+def load_geometry(path: Path = GEOMETRY_FILE) -> dict:
+    """``geometry.json`` (written by ``z3_geometry.py``)."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def sag_mm(radius_mm: float | None, r_mm):
+    """The sag of a sphere (conic 0) at radius ``r_mm`` (array or float); 0 for a flat face.
+
+    Positive radius: the centre of curvature is towards +z, so the surface bends towards +z away
+    from its vertex (the sequential sign convention, which OpticStudio's Standard Lens shares).
+    """
+    if radius_mm is None or math.isinf(radius_mm) or radius_mm == 0:
+        return 0.0 * r_mm
+    curvature = 1.0 / radius_mm
+    return curvature * r_mm**2 / (1.0 + (1.0 - (curvature * r_mm) ** 2) ** 0.5)
+
+
+def objective_shift_mm(geometry: dict, depth_um: float) -> float:
+    """How far the objective and everything behind it move towards the sample for a source at
+    ``depth_um`` (RayCrafter's ``refocus_mm``: depth x n_water / n_tissue, from geometry.json)."""
+    return depth_um / 1000.0 * geometry["refocus_mm_per_mm_depth"]
+
+
+def at_depth(configuration: dict, shift_mm: float) -> dict:
+    """A configuration's lenses, surfaces and photocathode moved ``shift_mm`` towards the sample."""
+    moved = json.loads(json.dumps(configuration))
+    for lens in moved["lenses"]:
+        lens["front_z_mm"] -= shift_mm
+    for surface in moved["surfaces"]:
+        surface["z_mm"] -= shift_mm
+    moved["photocathode"]["z_mm"] -= shift_mm
+    return moved

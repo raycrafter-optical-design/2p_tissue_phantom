@@ -273,8 +273,22 @@ def compile_block_reader() -> Any:
         If the ZOS-API assembly is not loaded or the C# does not compile (the message has the
         compiler's errors).
     """
-    if "class" in _COMPILED:
-        return _COMPILED["class"]
+    return compile_csharp(BLOCK_READER_SOURCE, "PhantomZrd", "BlockReader")
+
+
+def compile_csharp(source: str, namespace: str, class_name: str) -> Any:
+    """Compile C# ``source`` against the loaded ZOS-API and return ``namespace.class_name``
+    (compiled once per process and class).
+
+    Raises
+    ------
+    RuntimeError
+        If the ZOS-API assembly is not loaded or the C# does not compile (the message has the
+        compiler's errors).
+    """
+    key = f"{namespace}.{class_name}"
+    if key in _COMPILED:
+        return _COMPILED[key]
     import clr  # noqa: PLC0415  (pythonnet: only on the Zemax machine)
 
     clr.AddReference("System")
@@ -293,21 +307,20 @@ def compile_block_reader() -> Any:
         raise RuntimeError("no loaded assembly defines ZOSAPI.Tools.RayTrace.IZRDReaderResults")
     # Compiled to a DLL file, which pythonnet's ``AddReference`` takes by path (an in-memory
     # assembly could not be imported by name for certain).
-    path = Path(tempfile.mkdtemp(prefix="phantom_zrd_")) / "PhantomZrd.dll"
+    path = Path(tempfile.mkdtemp(prefix="phantom_zrd_")) / f"{namespace}.dll"
     parameters = CompilerParameters()
     parameters.GenerateInMemory = False
     parameters.OutputAssembly = str(path)
     for name in ("System.dll", "System.Core.dll", *locations):
         parameters.ReferencedAssemblies.Add(name)
-    compiled = CSharpCodeProvider().CompileAssemblyFromSource(parameters, BLOCK_READER_SOURCE)
+    compiled = CSharpCodeProvider().CompileAssemblyFromSource(parameters, source)
     if compiled.Errors.HasErrors:
         errors = "; ".join(str(error) for error in compiled.Errors)
-        raise RuntimeError(f"the ZRD block reader did not compile: {errors}")
+        raise RuntimeError(f"the ZRD reader {key} did not compile: {errors}")
     clr.AddReference(str(path))
-    from PhantomZrd import BlockReader  # noqa: PLC0415
-
-    _COMPILED["class"] = BlockReader
-    return BlockReader
+    module = __import__(namespace, fromlist=[class_name])
+    _COMPILED[key] = getattr(module, class_name)
+    return _COMPILED[key]
 
 
 def _to_numpy(net_array: Any, kind: str, copier: Any) -> np.ndarray:

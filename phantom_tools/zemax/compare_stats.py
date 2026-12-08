@@ -143,8 +143,31 @@ def compare_fraction(
     replicate_error = (
         float(replicates.std(ddof=1) / math.sqrt(replicates.size)) if replicates.size > 1 else 0.0
     )
-    raycrafter_error = max(binomial_error, replicate_error)
+    return fraction_verdict(
+        zemax_value,
+        zemax_error,
+        raycrafter_value,
+        binomial_error,
+        replicate_error,
+        sigma=sigma,
+        floor=floor,
+    )
 
+
+def fraction_verdict(
+    zemax_value: float,
+    zemax_error: float,
+    raycrafter_value: float,
+    raycrafter_binomial_error: float,
+    raycrafter_replicate_error: float,
+    *,
+    sigma: float = SIGMA,
+    floor: float = FRACTION_FLOOR,
+) -> FractionComparison:
+    """The test of ``compare_fraction`` from the summary numbers: RayCrafter's error is the larger
+    of its two errors, and the difference passes if ``|difference| <= max(sigma * combined
+    standard error, floor)``. Z3 (``compare_z3``) uses it per place."""
+    raycrafter_error = max(raycrafter_binomial_error, raycrafter_replicate_error)
     difference = raycrafter_value - zemax_value
     combined = math.hypot(zemax_error, raycrafter_error)
     sigmas = abs(difference) / combined if combined > 0 else (0.0 if difference == 0 else math.inf)
@@ -154,8 +177,8 @@ def compare_fraction(
         zemax_standard_error=zemax_error,
         raycrafter=raycrafter_value,
         raycrafter_standard_error=raycrafter_error,
-        raycrafter_binomial_error=binomial_error,
-        raycrafter_replicate_error=replicate_error,
+        raycrafter_binomial_error=raycrafter_binomial_error,
+        raycrafter_replicate_error=raycrafter_replicate_error,
         difference=difference,
         combined_standard_error=combined,
         sigmas=sigmas,

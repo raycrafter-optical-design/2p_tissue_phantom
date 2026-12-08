@@ -29,6 +29,7 @@ dev = [
 [project.scripts]
 compare-sample = "phantom_tools.zemax.compare_sample:main"
 compare-sequential = "phantom_tools.zemax.compare_sequential:main"
+compare-z3 = "phantom_tools.zemax.compare_z3:main"
 
 [build-system]
 requires = ["setuptools>=77"]
