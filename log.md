@@ -323,8 +323,11 @@ the path. (3) Mode `no_fresnel` only, and the comparison runs RayCrafter's WP5 s
 `fresnel=False` to match (WP5's own `fresnel=True` values are shown, not tested: at 0 um they differ by
 1.2 points at the OFA, 24.5 against 23.3 %). (4) The water's sides and top are absorbing beyond the
 objective's front face, which is coincident with the water's top and governs it as the later object.
-(5) The ZRD keeps only rays that hit the objective's first two pieces of glass (`H5|H6`), with a retrace
-without filter if that saves none. (6) The tissue's top face is Z0's (2) and is not searched again.
+(5) The ZRD keeps only rays that hit the objective's first two pieces of glass (`H5|H6`); if that saves
+none, the point fails as a broken scene (suggesting `--water-top open`) rather than being traced again
+without the filter. With no filter (`--zrd-filter none`) the run also checks that every launched ray is in
+the ZRD and that the energy budget closes (each ray's power on its last segment against its first; no
+bulk absorption in `no_fresnel`), as Z1 does. (6) The tissue's top face is Z0's (2) and is not searched again.
 (7) Test per place: Z1's (`max(4 x combined SE, 0.5 points)`), via `compare_stats.fraction_verdict`.
 **Why:** (1) the conversion tool's output (object types, apertures, origin) cannot be checked without
 Zemax, and building from RayCrafter's designs makes the two traces the same system by construction; a test
@@ -336,6 +339,14 @@ rule is applied to the paths instead. (3) RayCrafter's objective and path are ge
 coating loss); Zemax's `fresnel` mode would add a loss at each of about 40 surfaces and split every ray.
 (4) RayCrafter loses light that misses the OFA; open, it would be totally reflected back into the tissue.
 (5) Reading is the bottleneck; about three quarters of the rays never reach the objective.
+**Known approximation (review of PR #59, not corrected):** a ray totally reflected at the last face of
+Lens 1, Lens 2 or the window is counted as reaching that place, because the place is the face it met
+in sequence. RayCrafter's sequential trace would stop it there. With these indices and angles it is
+negligible.
+**Safeguard (review of PR #59):** the "scene is broken" check tests the OBA, not the OFA: a ray reaches the
+OFA by geometry even if the water's absorbing top took it there, but the OBA only if the objective
+transmitted it. `compare-z3` flags every point not run with `--water-top absorbing` and gives it no
+verdict.
 
 ## 2026-12-08: Z3 cuts (deadline: the Zemax licence ends on 14 December)
 **Decision:** Z3 runs l_s 97.9 um only, depths 0-1000 um by 200, configurations Optimised and Lens 2

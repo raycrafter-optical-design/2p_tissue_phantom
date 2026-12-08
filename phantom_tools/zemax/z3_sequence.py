@@ -10,8 +10,9 @@ stops at all, and the rule is applied here to each ray's path, read from the ZRD
    up, inside its clear semi-diameter: the OFA. Everything before (the tissue, the coverslip, the
    water) is Stage A's business and is not looked at.
 2. Each following **face** must be the end of the ray's next segment: on the face's sphere (within
-   ``Z_TOLERANCE_MM``) and inside its clear semi-diameter. A segment that ends at the same point as
-   the one before (a touching face recorded twice) is skipped.
+   ``Z_TOLERANCE_MM``) and inside its clear semi-diameter. A segment that still ends on the face
+   before, within ``Z_TOLERANCE_MM`` of the point where the ray met it (a touching face recorded
+   twice; the ZRD may store the two ends in single precision), is skipped.
 3. A **plane** (an aperture, the image plane, the detector) has no object: the ray's crossing is
    found from the segment that spans it (its end must be at or beyond the plane), and its radius
    there is tested. If that segment ends on the plane (the photocathode), it is used up, unless the
@@ -35,7 +36,6 @@ from phantom_tools.zemax.z3_layout import sag_mm
 
 Z_TOLERANCE_MM = 1e-4  # a segment end within this of a face's sphere is on the face
 RADIUS_TOLERANCE_MM = 1e-6  # on the edge of a clear semi-diameter counts as inside
-SAME_POINT_MM = 1e-7  # a segment end this close to the last one is the same event
 
 
 @dataclass(frozen=True)
@@ -124,16 +124,19 @@ def follow(path: RayPath, surfaces: list[Surface], record: tuple[int, ...] = ())
     if 0 in record:
         result.crossings[0] = (path.x[k], path.y[k], path.L[k], path.M[k], path.N[k])
     position = (path.x[k], path.y[k], path.z[k])
+    last_face = first
     k += 1
     for number in range(1, len(surfaces)):
         surface = surfaces[number]
-        # a touching face recorded twice: the same point again (a plane keeps its segment)
+        # a touching face recorded twice: still on the face before, at the same point within the
+        # tolerance (a plane keeps its segment)
         while (
             surface.kind == "face"
             and k < count
-            and abs(path.x[k] - position[0]) <= SAME_POINT_MM
-            and abs(path.y[k] - position[1]) <= SAME_POINT_MM
-            and abs(path.z[k] - position[2]) <= SAME_POINT_MM
+            and abs(path.x[k] - position[0]) <= Z_TOLERANCE_MM
+            and abs(path.y[k] - position[1]) <= Z_TOLERANCE_MM
+            and abs(path.z[k] - position[2]) <= Z_TOLERANCE_MM
+            and on_face(last_face, path.x[k], path.y[k], path.z[k])
         ):
             k += 1
         if k >= count:
@@ -142,6 +145,7 @@ def follow(path: RayPath, surfaces: list[Surface], record: tuple[int, ...] = ())
             if not on_face(surface, path.x[k], path.y[k], path.z[k]):
                 return result
             position = (path.x[k], path.y[k], path.z[k])
+            last_face = surface
             if number in record:  # the direction after the face is the next segment's
                 after = k + 1 < count
                 result.crossings[number] = (

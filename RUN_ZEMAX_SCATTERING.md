@@ -329,9 +329,13 @@ The `.npz` files stay in Dropbox (not in git): about 100 to 200 MB a run in the 
   semi-diameter. This is RayCrafter's own test, applied to each ray's path from the ZRD; a test
   checks it against RayCrafter's trace ray by ray.
 - The water's sides and top are absorbing beyond the objective's front face (RayCrafter loses that
-  light). If no light reaches the front face, the run fails and suggests `--water-top open`.
+  light). If no light gets through the objective, the run fails and suggests `--water-top open`
+  (a diagnostic only: the comparison gives such points no verdict).
 - The ZRD keeps only rays that enter the objective (filter `H5|H6`); if that saves no ray, the
-  point is traced again with no filter.
+  point fails in the same way.
+- The ZRD is read by a compiled C# loop; if that fails (while compiling or while reading), the
+  point is read again in Python with a warning. If a run still fails in the reader, add
+  `--zrd-reader properties` (the Python reader only; slower, perhaps 5 to 10 times).
 
 **Comparison** (on the Mac, by the agent): `uv run compare-z3 zemax_runs/z3_end_to_end/Zemax_reference_output/full`
 writes `zemax_runs/z3_end_to_end/comparison/full/` (Z1's test per place: `|RayCrafter - Zemax| <=

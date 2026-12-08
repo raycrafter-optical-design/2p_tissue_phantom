@@ -74,7 +74,8 @@ from phantom_tools.zemax.zemax_session import (  # noqa: E402
     start_logging,
 )
 
-OFA_MISSING_LIMIT = 1e-3  # an OFA share below this means the scene is broken (it is about 0.25)
+OBA_MISSING_LIMIT = 1e-3  # an OBA share below this means the scene is broken (it is 0.1 to 0.2)
+UNACCOUNTED_POWER_LIMIT = 1e-3  # with no ZRD filter: emitted power not at any ray's end
 ERROR_POWER_LIMIT = 1e-3  # rays with errors, as a share of the emitted power
 PRINTED_PLACES = ("OFA", "OBA", "Dichroic", "Lens 1", "Lens 2", "Detector")
 
@@ -125,7 +126,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--zrd-reader",
         choices=["auto", "block", "properties"],
         default="auto",
-        help="auto: the compiled reader, or the Python one if it cannot be compiled",
+        help="auto: the compiled reader, and the Python one (properties) if that fails while "
+        "compiling or reading; properties: Python only (slower; the manual fallback)",
     )
     parser.add_argument(
         "--zrd-dir",
@@ -226,14 +228,36 @@ def settings_of(options: argparse.Namespace, point: layout.GridPoint, rays: int)
 def read_rays(
     source_open: Any, first_object: int, reader: str, surfaces: list, record: tuple[int, ...]
 ) -> dict[str, Any]:
-    """Read the ZRD and follow every saved ray (``z3_sequence``); return arrays and counts."""
-    reader_used, iterator = z3_zrd.blocks(source_open, first_object, reader)
+    """Read the ZRD and follow every saved ray (``z3_sequence``); return arrays and counts.
+
+    ``auto`` reads with the compiled reader and, if anything fails (compiling, the first block or a
+    later one), reads the whole ZRD again with the Python one, with a warning.
+    """
+    order = z3_zrd.READERS if reader == "auto" else (reader,)
+    for number, name in enumerate(order):
+        try:
+            return _read_rays_with(name, source_open, first_object, surfaces, record)
+        except Exception as error:  # noqa: BLE001  (pythonnet raises many kinds)
+            if number == len(order) - 1:
+                raise
+            LOG.warning(
+                "   the %s ZRD reader failed (%s); reading again with the next", name, error
+            )
+    raise AssertionError("unreachable")
+
+
+def _read_rays_with(
+    reader_used: str, source_open: Any, first_object: int, surfaces: list, record: tuple[int, ...]
+) -> dict[str, Any]:
+    """``read_rays`` with one reader."""
+    iterator = z3_zrd.blocks(source_open, first_object, reader_used)
     rays: dict[str, list] = {"ray_number": [], "progress": [], "power": []}
     crossings: dict[int, list] = {number: [] for number in record}
     raw: dict[str, list] = {name: [] for name in ("ray_number", *z3_zrd.PER_KEPT_INT[1:],
                                                   *z3_zrd.PER_KEPT_FLOAT)}  # fmt: skip
     counts = {"rays_read": 0, "segments_read": 0, "max_segments_in_ray": 0, "kept_segments": 0,
-              "segments_with_errors": 0, "power_of_rays_with_errors_w": 0.0}  # fmt: skip
+              "segments_with_errors": 0, "power_of_rays_with_errors_w": 0.0,
+              "power_at_start_w": 0.0, "power_at_end_w": 0.0}  # fmt: skip
     ray_counts: list[np.ndarray] = []
     for block in iterator:
         counts["rays_read"] += int(block.ray_number.size)
@@ -242,6 +266,8 @@ def read_rays(
             counts["max_segments_in_ray"], int(block.ray_count.max())
         )
         counts["kept_segments"] += int(block.kept_ray.size)
+        counts["power_at_start_w"] += float(block.ray_start_w.sum())
+        counts["power_at_end_w"] += float(block.ray_end_w.sum())
         ray_counts.append(block.ray_count)
         columns = {name: getattr(block, name) for name in z3_zrd.PER_KEPT_FLOAT}
         columns["hit_object"] = block.hit_object
@@ -364,9 +390,11 @@ def trace_and_read(
 
     trace, flux, found, read_seconds = traced_and_read(filter_text)
     if filter_text and found["counts"]["rays_read"] == 0:
-        run.warn(f"the ZRD filter {filter_text!r} saved no ray; traced again with no filter")
-        filter_text = None
-        trace, flux, found, read_seconds = traced_and_read(None)
+        run.fatal(
+            f"the ZRD filter {filter_text!r} saved no ray: no light reached the objective's back "
+            "aperture, so the scene is broken. If the water's absorbing top took the objective's "
+            "front face, run again with --water-top open and send run.log"
+        )
     run.settings["nsc_trace_settings_read_back"] = trace["tool_settings"]
     run.settings["zrd_filter_used"] = filter_text
     LOG.info(
@@ -399,6 +427,7 @@ def trace_and_read(
         "source_power_w": power,
         "objective_shift_mm": shift,
         "water_gap_mm": description["water"]["gap_mm"],
+        "water_top": options.water_top,
         "places": fractions,
         "fraction_of_oba": {
             place: value["fraction_of_emitted"] / fractions["OBA"]["fraction_of_emitted"]
@@ -442,14 +471,31 @@ def trace_and_read(
 
 def check_run(run: Run, meta: dict[str, Any]) -> None:
     """Fail the run where the counts show that the numbers cannot be trusted."""
-    ofa = meta["places"]["OFA"]["fraction_of_emitted"]
-    if ofa < OFA_MISSING_LIMIT:
+    oba = meta["places"]["OBA"]["fraction_of_emitted"]
+    if oba < OBA_MISSING_LIMIT:
+        # the OBA, not the OFA: a ray counts as reaching the OFA by geometry even if the water's
+        # absorbing top took it there, but it reaches the OBA only if the objective transmitted it
         run.fatal(
-            f"only {ofa:.2e} of the light reached the objective's front face (about 0.25 expected):"
-            " the scene is broken. If the water's absorbing top took the front face too, run again "
-            "with --water-top open and send run.log"
+            f"only {oba:.2e} of the light got through the objective (about 0.1 to 0.2 expected): "
+            "the scene is broken. If the water's absorbing top took the objective's front face, "
+            "run again with --water-top open and send run.log"
         )
     zrd = meta["zrd"]
+    if zrd["filter"] is None:
+        launched = meta["rays_launched"]
+        if zrd["rays_read"] != launched:
+            run.fatal(f"the ZRD holds {zrd['rays_read']} rays, but {launched} were launched")
+        unaccounted = (zrd["power_at_start_w"] - zrd["power_at_end_w"]
+                       - zrd["power_of_rays_with_errors_w"]) / meta["source_power_w"]  # fmt: skip
+        launched_share = zrd["power_at_start_w"] / meta["source_power_w"]
+        if (
+            abs(unaccounted) > UNACCOUNTED_POWER_LIMIT
+            or abs(launched_share - 1) > UNACCOUNTED_POWER_LIMIT
+        ):
+            run.fatal(
+                f"the energy budget does not close: the rays start with {launched_share:.4f} of "
+                f"the source power and {unaccounted:+.4f} of it is not at any ray's end"
+            )
     error_share = zrd["power_of_rays_with_errors_w"] / meta["source_power_w"]
     if zrd["segments_with_errors"]:
         message = f"{zrd['segments_with_errors']} saved segments have ray errors ({error_share:.2e} of the power)"
@@ -551,6 +597,11 @@ def run_point(
     }
 
 
+def full_grid_runs(points: list[layout.GridPoint]) -> int:
+    """The runs of the full grid for the configurations chosen (``--configs``): every depth."""
+    return len(layout.DEPTHS_UM) * len(dict.fromkeys(point.configuration for point in points))
+
+
 def projected_hours(measurements: list[dict[str, Any]], runs: int) -> float | None:
     """Hours for ``runs`` points of 5e5 rays, scaled from the slowest measured second per ray."""
     rates = [m["seconds"] / m["rays"] for m in measurements if m.get("rays")]
@@ -615,7 +666,7 @@ def main(argv: list[str] | None = None) -> int:
             LOG.info("  FAILED: %s", failure)
         session["measurements"] = measurements
         if options.quick or rays != layout.FULL_RAY_COUNT:
-            full_runs = len(layout.DEPTHS_UM) * len(layout.DEFAULT_CONFIGURATIONS)
+            full_runs = full_grid_runs(points)
             hours = projected_hours(measurements, full_runs)
             if hours is not None:
                 session["projected_full_grid_hours"] = hours

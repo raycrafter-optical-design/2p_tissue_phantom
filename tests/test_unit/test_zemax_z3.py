@@ -55,6 +55,10 @@ def test_at_depth_moves_everything_behind_the_water():
     configuration = GEOMETRY["configurations"]["optimised"]
     shift = z3_layout.objective_shift_mm(GEOMETRY, 1000)
     moved = z3_layout.at_depth(configuration, shift)
+    assert moved["water_gap_mm"] == pytest.approx(configuration["water_gap_mm"] - shift)
+    assert moved["water_gap_mm"] == pytest.approx(
+        moved["lenses"][0]["front_z_mm"] - moved["coverslip_thickness_mm"]
+    )
     assert shift == pytest.approx(1.00067, abs=1e-5)
     assert moved["lenses"][3]["front_z_mm"] == pytest.approx(
         configuration["lenses"][3]["front_z_mm"] - shift
@@ -186,6 +190,17 @@ def test_a_duplicate_hit_and_hits_before_the_ofa_are_ignored():
     assert follow(path, SLAB).progress == len(SLAB)
 
 
+def test_a_duplicate_hit_stored_in_single_precision_is_still_skipped():
+    """The two ends of a touching face may differ by about 1e-5 mm (float32 in the ZRD)."""
+    path = straight(0.0, 0.0, [1.0, 1.0 + 1e-5, 2.0, 10.0, lens_back_z(0), 20.0])
+    path.x[1] = 1.2e-5
+    assert follow(path, SLAB).progress == len(SLAB)
+    # a second hit far from the first on the same face is not a duplicate: the sequence breaks
+    moved = straight(0.0, 0.0, [1.0, 1.0, 2.0])
+    moved.x[1] = 0.5
+    assert follow(moved, SLAB).progress == 1
+
+
 def test_a_ray_that_leaves_the_scene_still_crosses_the_planes_before():
     """A segment that left the scene (object 0) has no end: it crosses the stop and goes on."""
     path = straight(0.0, 0.0, [1.0, 2.0, 0.0])  # the last end is meaningless
@@ -286,6 +301,47 @@ def test_read_rays_end_to_end_on_a_fake_zrd():
     assert found["segments"]["ray_number"].tolist().count(1) == 6
 
 
+def test_read_rays_budget_counts_each_rays_first_and_last_power():
+    rays = [[(1, 0.0, 0.0, -1.0), (3, 0.0, 0.0, 0.5)], [(1, 0.0, 0.0, -1.0)]]
+    found = script.read_rays(lambda: FakeResults(rays), 3, "properties", SLAB, (0,))
+    assert found["counts"]["power_at_start_w"] == pytest.approx(1.0)  # 0.5 W each
+    assert found["counts"]["power_at_end_w"] == pytest.approx(1.0)
+
+
+class FailingResults(FakeResults):
+    """Fails on the first ray, as a reader that breaks while reading (not while compiling)."""
+
+    def ReadNextRay(self):
+        raise RuntimeError("CopyInts failed")
+
+
+def test_auto_reads_again_with_python_if_the_compiled_reader_fails_while_reading(monkeypatch):
+    rays = [[(1, 0.0, 0.0, -1.0), (3, 0.0, 0.0, 0.5)]]
+    opened = []
+
+    def fake_blocks(open_results, first_object, reader):
+        opened.append(reader)
+        if reader == "block":  # compiles, then fails on the first block
+            return z3_zrd.python_blocks(FailingResults(rays), first_object)
+        return z3_zrd.python_blocks(open_results(), first_object)
+
+    monkeypatch.setattr(z3_zrd, "blocks", fake_blocks)
+    found = script.read_rays(lambda: FakeResults(rays), 3, "auto", SLAB, (0,))
+    assert opened == ["block", "properties"] and found["reader"] == "properties"
+    assert found["counts"]["rays_read"] == 1
+    with pytest.raises(RuntimeError, match="CopyInts"):
+        script.read_rays(lambda: FakeResults(rays), 3, "block", SLAB, (0,))
+
+
+def test_blocks_names_its_readers():
+    rays = [[(3, 0.0, 0.0, 0.5)]]
+    assert next(z3_zrd.blocks(lambda: FakeResults(rays), 3, "properties")).ray_number.tolist() == [
+        1
+    ]
+    with pytest.raises(ValueError):
+        z3_zrd.blocks(lambda: FakeResults(rays), 3, "auto")
+
+
 def test_the_csharp_reader_is_a_copy_of_the_python_one():
     """The C# keeps the same objects and fills the same fields (it is compiled only in Zemax)."""
     source = z3_zrd.READER_SOURCE
@@ -339,10 +395,10 @@ def test_raycrafter_reference_reads_the_no_fresnel_values():
 # --- the comparison --------------------------------------------------------------------------------
 
 
-def fake_point(ofa, detector, se=0.001):
+def fake_point(ofa, detector, se=0.001, water_top="absorbing"):
     places = {"OFA": ofa, "OBA": 0.18, "Detector": detector}
     return {
-        "meta": {"paper_curve": "Optimised", "rays_launched": 500_000},
+        "meta": {"paper_curve": "Optimised", "rays_launched": 500_000, "water_top": water_top},
         "places": {k: {"fraction_of_emitted": v, "standard_error": se} for k, v in places.items()},
     }
 
@@ -379,6 +435,15 @@ def test_comparison_verdicts():
     assert compare_z3.compare_set(broken, raycrafter, expected)["status"] == "ERROR"
     text = compare_z3.markdown(compare_z3.compare_set(differ, raycrafter, expected), "full")
     assert "## Failures" in text and "optimised/200 OFA" in text
+    # a point run with the water's top open is a diagnostic: no verdict, and the set says so
+    opened = {**agree, ("optimised", 0): fake_point(0.247, 0.112, water_top="open")}
+    report = compare_z3.compare_set(opened, raycrafter, expected)
+    assert (
+        report["status"] == "ERROR"
+        and "--water-top open" in report["points"]["optimised/0"]["error"]
+    )
+    assert "places" not in report["points"]["optimised/0"]
+    assert "--water-top open" in compare_z3.markdown(report, "full")
 
 
 def test_comparison_plot(tmp_path):
@@ -411,9 +476,11 @@ def test_zemax_set_reads_folders(tmp_path):
     bad = tmp_path / "lens_2_only" / "depth_0000um"
     bad.mkdir(parents=True)
     (bad / "meta.json").write_text("{")
+    (folder / "run.json").write_text(json.dumps({"settings": {"water_top": "open"}}))
     found = compare_z3.zemax_set(tmp_path)
     assert set(found) == {("optimised", 200), ("lens_2_only", 0)}
     assert "error" in found[("lens_2_only", 0)]
+    assert found[("optimised", 200)]["meta"]["water_top"] == "open"  # from run.json if not in meta
 
 
 def test_fraction_verdict_matches_compare_fraction():
@@ -438,3 +505,211 @@ def test_quick_projection():
 
 def test_scene_builder_is_importable_without_zemax():
     assert callable(z3_scene.build_scene) and SimpleNamespace  # duck-typed: no ZOSPy needed
+
+
+def test_projection_uses_the_chosen_configurations():
+    quick_one = script.plan(script.build_parser().parse_args(["--quick", "--configs", "hc125"]))
+    assert script.full_grid_runs(quick_one[0]) == len(z3_layout.DEPTHS_UM)
+    quick = script.plan(script.build_parser().parse_args(["--quick"]))
+    assert script.full_grid_runs(quick[0]) == 12
+    every = script.plan(script.build_parser().parse_args(["--quick", "--configs", "all"]))
+    assert script.full_grid_runs(every[0]) == 30
+
+
+# --- check_run ---------------------------------------------------------------------------------------
+
+
+class FatalRun:
+    def __init__(self):
+        self.warnings, self.fatals = [], []
+
+    def warn(self, message):
+        self.warnings.append(message)
+
+    def fatal(self, message):
+        self.fatals.append(message)
+        raise RuntimeError(message)
+
+
+def good_meta(**zrd):
+    places = {"OFA": 0.25, "OBA": 0.18, "Image plane": 0.11, "Detector": 0.10}
+    meta = {
+        "places": {k: {"fraction_of_emitted": v} for k, v in places.items()},
+        "source_power_w": 1.0,
+        "rays_launched": 1000,
+        "photocathode_detector_flux_w": {"pixel_0": 0.11},
+        "zrd": {"filter": None, "rays_read": 1000, "segments_with_errors": 0,
+                "power_of_rays_with_errors_w": 0.0, "rays_at_intersection_cap": 0,
+                "power_at_start_w": 1.0, "power_at_end_w": 1.0},
+    }  # fmt: skip
+    meta["zrd"].update(zrd)
+    return meta
+
+
+def test_check_run_passes_a_good_run_and_tests_the_oba_not_the_ofa():
+    script.check_run(FatalRun(), good_meta())
+    meta = good_meta()
+    meta["places"]["OBA"]["fraction_of_emitted"] = 0.0  # the OFA is still 0.25 by geometry
+    with pytest.raises(RuntimeError, match="--water-top open"):
+        script.check_run(FatalRun(), meta)
+
+
+def test_check_run_with_no_filter_checks_the_ray_count_and_the_energy_budget():
+    with pytest.raises(RuntimeError, match="999 rays"):
+        script.check_run(FatalRun(), good_meta(rays_read=999))
+    with pytest.raises(RuntimeError, match="energy budget"):
+        script.check_run(FatalRun(), good_meta(power_at_end_w=0.99))
+    with pytest.raises(RuntimeError, match="energy budget"):
+        script.check_run(FatalRun(), good_meta(power_at_start_w=0.9, power_at_end_w=0.9))
+    # power lost to rays with errors is accounted for (and only warned about, below the limit)
+    run = FatalRun()
+    script.check_run(run, good_meta(power_at_end_w=0.9995, power_of_rays_with_errors_w=0.0005,
+                                    segments_with_errors=1))  # fmt: skip
+    assert run.warnings
+    # with the filter, most rays are not saved: neither is checked
+    script.check_run(FatalRun(), good_meta(filter="H5|H6", rays_read=10, power_at_end_w=0.0))
+
+
+# --- the scene, on a fake non-sequential editor ----------------------------------------------------
+
+HEADERS = {
+    "RectangularVolume": ["X1 Half Width", "Y1 Half Width", "Z Length", "X2 Half Width",
+                          "Y2 Half Width"],
+    "SourceVolumeRectangular": ["# Layout Rays", "# Analysis Rays", "Power(Watts)", "Wavenumber",
+                                "Color #", "X Half Width", "Y Half Width", "Z Half Width"],
+    "StandardLens": ["Radius 1", "Conic 1", "Clear 1", "Edge 1", "Thickness", "Radius 2",
+                     "Conic 2", "Clear 2", "Edge 2"],
+    "DetectorRectangle": ["X Half Width", "Y Half Width", "# X Pixels", "# Y Pixels"],
+}  # fmt: skip
+
+
+class Cell:
+    def __init__(self, header):
+        self.Header, self.DoubleValue, self.IntegerValue = header, 0.0, 0
+
+
+class EditorRow:
+    def __init__(self, number):
+        self.ObjectNumber, self.Type, self.TypeName = number, "Null", "Null Object"
+        self.Material, self.cells = "", {}
+        self.XPosition = self.YPosition = self.ZPosition = 0.0
+        self.InsideOf, self.Comment = 0, ""
+
+    def GetObjectTypeSettings(self, kind):
+        return kind
+
+    def ChangeType(self, kind):
+        self.Type = self.TypeName = kind
+        self.cells = {f"Par{i}": Cell(h) for i, h in enumerate(HEADERS[kind], start=1)}
+
+    def GetObjectCell(self, column):
+        return self.cells[column]
+
+
+class FakeEditor:
+    def __init__(self):
+        self.rows = {}
+        self.NumberOfObjects = 0
+
+    def AddObject(self):
+        self.NumberOfObjects += 1
+        self.rows[self.NumberOfObjects] = EditorRow(self.NumberOfObjects)
+
+    def DeleteRowAt(self, number):
+        del self.rows[number]
+        self.NumberOfObjects -= 1
+
+    def GetObjectAt(self, number):
+        return self.rows[number]
+
+
+def test_build_scene_on_a_fake_editor(monkeypatch):
+    """Object types, parameter cells (by header), positions and materials of the whole scene."""
+    from phantom_tools.zemax import scatter_layout as z1_layout
+    from phantom_tools.zemax import scatter_scene as scene
+    from phantom_tools.zemax.zemax_session import Run
+
+    columns = SimpleNamespace(**{f"Par{i}": f"Par{i}" for i in range(1, 60)})
+    types = SimpleNamespace(**{name: name for name in HEADERS})
+    zos = SimpleNamespace(ZOSAPI=SimpleNamespace(Editors=SimpleNamespace(
+        NCE=SimpleNamespace(ObjectColumn=columns, ObjectType=types))))  # fmt: skip
+    editor = FakeEditor()
+    oss = SimpleNamespace(NCE=editor, new=lambda saveifneeded: None,
+                          make_nonsequential=lambda: None, update_status=lambda: None)  # fmt: skip
+    glasses, faces = {}, []
+    monkeypatch.setattr(scene, "set_system", lambda *a, **k: {"trace_cap": 4000})
+    monkeypatch.setattr(scene, "set_hg_scatter", lambda *a, **k: {})
+    monkeypatch.setattr(scene, "set_source", lambda *a, **k: {})
+    monkeypatch.setattr(scene, "read_index", lambda oss, number: GEOMETRY["coverslip_index"])
+
+    def model_glass(zos, run, row, index, **k):
+        glasses[row.ObjectNumber] = index
+        row.Material = f"model {index}"
+        return {"n": index}
+
+    def tissue_faces(zos, row, open_face, oss=None, only_face=None):
+        faces.append((row.ObjectNumber, open_face, only_face))
+        return []
+
+    monkeypatch.setattr(scene, "set_model_glass", model_glass)
+    monkeypatch.setattr(scene, "set_tissue_faces", tissue_faces)
+
+    configuration = GEOMETRY["configurations"]["lens_2_only"]
+    shift = z3_layout.objective_shift_mm(GEOMETRY, 400)
+    moved = z3_layout.at_depth(configuration, shift)
+    run = Run(zos, oss, None, {})
+    description = z3_scene.build_scene(
+        zos, run, geometry=GEOMETRY, configuration=moved, depth_um=400, ray_count=1000
+    )
+    lenses = moved["lenses"]
+    rows = editor.rows
+    count = z3_scene.object_count(moved)
+    assert editor.NumberOfObjects == count == 4 + len(lenses) + 1
+    assert [rows[n].Type for n in range(1, count + 1)] == (
+        ["RectangularVolume"] * 3 + ["SourceVolumeRectangular"] + ["StandardLens"] * len(lenses)
+        + ["DetectorRectangle"]
+    )  # fmt: skip
+
+    def cells(row):
+        return {cell.Header: cell.DoubleValue or cell.IntegerValue for cell in row.cells.values()}
+
+    # the water reaches from the coverslip to the objective's front vertex at this depth
+    water = cells(rows[z3_scene.WATER])
+    assert water["Z Length"] == pytest.approx(moved["water_gap_mm"])
+    assert rows[z3_scene.WATER].ZPosition == pytest.approx(moved["coverslip_thickness_mm"])
+    assert description["water"]["gap_mm"] == pytest.approx(moved["water_gap_mm"])
+    assert faces == [(1, 2, None), (3, None, 0), (3, None, 2)]  # tissue top open; water sides, top
+    # every lens: front vertex, radii, clear and edge radii, thickness, and its index
+    for offset, lens in enumerate(lenses):
+        row = rows[z3_scene.FIRST_LENS + offset]
+        found = cells(row)
+        assert row.ZPosition == pytest.approx(lens["front_z_mm"]) and row.InsideOf == 0
+        assert found["Radius 1"] == pytest.approx(lens["radius_1_mm"] or 0.0)
+        assert found["Radius 2"] == pytest.approx(lens["radius_2_mm"] or 0.0)
+        assert found["Thickness"] == pytest.approx(lens["thickness_mm"])
+        assert (found["Clear 1"], found["Clear 2"]) == pytest.approx(
+            (lens["clear_1_mm"], lens["clear_2_mm"])
+        )
+        assert found["Edge 1"] == found["Edge 2"] == pytest.approx(lens["edge_mm"])
+        assert found["Conic 1"] == found["Conic 2"] == 0.0
+        assert glasses[row.ObjectNumber] == lens["index"]
+    # materials: model glasses for tissue, water and lenses; N-BK7 coverslip; absorbing detector
+    assert glasses[z3_scene.TISSUE] == z1_layout.TISSUE_INDEX
+    assert glasses[z3_scene.WATER] == GEOMETRY["water_index"]
+    assert rows[z3_scene.COVERSLIP].Material == z1_layout.COVERSLIP_GLASS
+    photocathode = rows[count]
+    assert photocathode.Material == "ABSORB"
+    assert photocathode.ZPosition == pytest.approx(moved["photocathode"]["z_mm"])
+    assert cells(photocathode)["# X Pixels"] == 1
+    # the source sits in the tissue with its top at the depth
+    source = rows[z3_scene.SOURCE]
+    assert source.InsideOf == z3_scene.TISSUE
+    assert source.ZPosition + cells(source)["Z Half Width"] == pytest.approx(-0.4)
+    assert cells(source)["# Analysis Rays"] == 1000
+    # and with the water's top open, the water's faces are left alone
+    faces.clear()
+    z3_scene.build_scene(
+        zos, run, geometry=GEOMETRY, configuration=moved, depth_um=400, ray_count=1000,
+        absorb_water=False,
+    )  # fmt: skip
+    assert faces == [(1, 2, None)]

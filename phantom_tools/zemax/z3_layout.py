@@ -170,4 +170,6 @@ def at_depth(configuration: dict, shift_mm: float) -> dict:
     for surface in moved["surfaces"]:
         surface["z_mm"] -= shift_mm
     moved["photocathode"]["z_mm"] -= shift_mm
+    if "water_gap_mm" in moved:  # the objective moves towards the coverslip
+        moved["water_gap_mm"] -= shift_mm
     return moved

@@ -5,11 +5,12 @@ object after it (the objective, the lenses, the photocathode), and those that le
 (object 0), in order: ``z3_sequence`` decides from them which places the ray reached. The segments
 in the tissue and the coverslip are only counted. Each kept segment has its end (x, y, z), its
 direction (L, M, N), power, hit object and face, and status bits; each ray its number and its
-segment count.
+segment count, and its power on its first and last segment (for the energy budget).
 
 As for Z1 (``zrd_block``), the loop over segments runs in a short C# class compiled at run time
 (``READER_SOURCE``), and ``python_blocks`` is the same loop through the ZOS-API's properties: the
-tests run it on fake ZRDs, and it is the fallback if the C# does not compile.
+tests run it on fake ZRDs, and it is the fallback if the C# fails, while compiling or while
+reading (``z3_end_to_end.read_rays`` then reads the whole ZRD again).
 """
 
 from __future__ import annotations
@@ -32,15 +33,17 @@ ERROR_BIT = STATUS_BITS["ray_error"]
 PER_RAY = ("ray_number", "ray_count", "ray_read")
 PER_KEPT_INT = ("kept_ray", "hit_object", "hit_face", "flags")
 PER_KEPT_FLOAT = ("x", "y", "z", "L", "M", "N", "intensity")
+PER_RAY_FLOAT = ("ray_start_w", "ray_end_w")  # each ray's power on its first and last segment
 INT_FIELDS = PER_RAY + PER_KEPT_INT
-FLOAT_FIELDS = PER_KEPT_FLOAT
+FLOAT_FIELDS = PER_KEPT_FLOAT + PER_RAY_FLOAT
 PROPERTY_OF = {"x": "X", "y": "Y", "z": "Z", "L": "L", "M": "M", "N": "N", "intensity": "Intensity"}
 
 
 @dataclass
 class Block:
     """Whole rays: per ray ``ray_number``, ``ray_count`` (NumSegments), ``ray_read``; per kept
-    segment its ray's row in this block (``kept_ray``) and its columns."""
+    segment its ray's row in this block (``kept_ray``) and its columns; per ray again its power
+    on its first and last segment read (``ray_start_w``, ``ray_end_w``)."""
 
     ray_number: np.ndarray
     ray_count: np.ndarray
@@ -56,6 +59,8 @@ class Block:
     M: np.ndarray
     N: np.ndarray
     intensity: np.ndarray
+    ray_start_w: np.ndarray
+    ray_end_w: np.ndarray
 
 
 def _kept(hit: int, first_object: int) -> bool:
@@ -79,10 +84,14 @@ def python_blocks(
             count = int(results.NumSegments)
             row = len(lists["ray_number"])
             read = 0
+            start = end = 0.0
             for _ in range(count):
                 if not results.ReadNextRaySegment():
                     break
                 read += 1
+                end = float(results.Intensity)
+                if read == 1:
+                    start = end
                 hit = int(results.HitObject)
                 if not _kept(hit, first_object):
                     continue
@@ -94,12 +103,14 @@ def python_blocks(
                 lists["hit_object"].append(hit)
                 lists["hit_face"].append(int(results.HitFace))
                 lists["flags"].append(flags)
-                for name in FLOAT_FIELDS:
+                for name in PER_KEPT_FLOAT:
                     lists[name].append(float(getattr(results, PROPERTY_OF[name])))
             segments += read
             lists["ray_number"].append(int(results.RayNumber))
             lists["ray_count"].append(count)
             lists["ray_read"].append(read)
+            lists["ray_start_w"].append(start)
+            lists["ray_end_w"].append(end)
         if lists["ray_number"]:
             yield Block(
                 **{name: np.asarray(lists[name], dtype=np.int64) for name in INT_FIELDS},
@@ -130,7 +141,7 @@ namespace PhantomZrdZ3
         private readonly int firstObject;
         public bool Finished;
         public int[] ray_number, ray_count, ray_read, kept_ray, hit_object, hit_face, flags;
-        public double[] x, y, z, L, M, N, intensity;
+        public double[] x, y, z, L, M, N, intensity, ray_start_w, ray_end_w;
 
         public CollectionReader(IZRDReaderResults results, int first)
         {
@@ -145,7 +156,7 @@ namespace PhantomZrdZ3
             var fl = new List<int>();
             var cx = new List<double>(); var cy = new List<double>(); var cz = new List<double>();
             var cL = new List<double>(); var cM = new List<double>(); var cN = new List<double>();
-            var ci = new List<double>();
+            var ci = new List<double>(); var rs = new List<double>(); var re = new List<double>();
             long segments = 0;
             while (segments < blockSegments)
             {
@@ -153,10 +164,14 @@ namespace PhantomZrdZ3
                 int count = r.NumSegments;
                 int row = rn.Count;
                 int read = 0;
+                double start = 0, end = 0;
                 for (int k = 0; k < count; k++)
                 {
                     if (!r.ReadNextRaySegment()) break;
                     read++;
+                    double power = r.Intensity;
+                    end = power;
+                    if (read == 1) start = power;
                     int hit = r.HitObject;
                     if (!(hit == 0 || hit >= firstObject)) continue;
                     int f = 0;
@@ -165,16 +180,17 @@ namespace PhantomZrdZ3
     + """
                     kr.Add(row); ho.Add(hit); hf.Add(r.HitFace); fl.Add(f);
                     cx.Add(r.X); cy.Add(r.Y); cz.Add(r.Z);
-                    cL.Add(r.L); cM.Add(r.M); cN.Add(r.N); ci.Add(r.Intensity);
+                    cL.Add(r.L); cM.Add(r.M); cN.Add(r.N); ci.Add(power);
                 }
                 segments += read;
-                rn.Add(r.RayNumber); rc.Add(count); rr.Add(read);
+                rn.Add(r.RayNumber); rc.Add(count); rr.Add(read); rs.Add(start); re.Add(end);
             }
             ray_number = rn.ToArray(); ray_count = rc.ToArray(); ray_read = rr.ToArray();
             kept_ray = kr.ToArray(); hit_object = ho.ToArray(); hit_face = hf.ToArray();
             flags = fl.ToArray();
             x = cx.ToArray(); y = cy.ToArray(); z = cz.ToArray();
             L = cL.ToArray(); M = cM.ToArray(); N = cN.ToArray(); intensity = ci.ToArray();
+            ray_start_w = rs.ToArray(); ray_end_w = re.ToArray();
             return rn.Count;
         }
 
@@ -226,17 +242,15 @@ def dotnet_blocks(
             return
 
 
-def blocks(open_results: Any, first_object: int, reader: str = "auto") -> tuple[str, Iterator]:
-    """``(reader used, blocks)``. ``auto`` compiles the C# reader and falls back to the
-    properties loop if that fails; ``open_results`` gives a fresh ``IZRDReaderResults``."""
-    if reader in ("auto", "block"):
-        try:
-            compile_csharp(READER_SOURCE, "PhantomZrdZ3", "CollectionReader")
-            return "block", dotnet_blocks(open_results(), first_object)
-        except Exception as error:  # noqa: BLE001
-            if reader == "block":
-                raise
-            LOG.warning(
-                "   the compiled ZRD reader is not available (%s); reading in Python", error
-            )
-    return "properties", python_blocks(open_results(), first_object)
+READERS = ("block", "properties")  # "auto" tries them in this order
+
+
+def blocks(open_results: Any, first_object: int, reader: str) -> Iterator[Block]:
+    """The blocks of one reader, ``block`` (the compiled C#) or ``properties`` (Python), from a
+    fresh ``IZRDReaderResults`` (``open_results()``). The caller falls back from one to the next
+    if anything fails, while compiling or while reading (``z3_end_to_end.read_rays``)."""
+    if reader == "block":
+        return dotnet_blocks(open_results(), first_object)
+    if reader == "properties":
+        return python_blocks(open_results(), first_object)
+    raise ValueError(f"reader must be one of {READERS}, not {reader!r}")

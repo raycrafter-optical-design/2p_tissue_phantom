@@ -115,7 +115,7 @@ def _configuration(state, design_name: str, medium_index) -> dict:
     image_z = state.image_z - offset
     surfaces.append(
         {"kind": "plane", "element": "image plane", "z_mm": image_z, "radius_mm": None,
-         "semi_aperture_mm": None}
+         "semi_aperture_mm": state.image_semi_aperture_mm}
     )  # fmt: skip
     places["Image plane"] = len(surfaces) - 1
     detector_diameter = state.detector.diameter_mm

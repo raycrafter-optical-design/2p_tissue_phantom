@@ -41,6 +41,8 @@ from phantom_tools.zemax import z3_sequence
 from phantom_tools.zemax.compare_definitions import EXIT_STATUS, STATUS_ORDER
 from phantom_tools.zemax.compare_report import check_not_reference_output
 
+WATER_TOP_COMPARED = "absorbing"  # the only --water-top setting that matches RayCrafter's model
+
 # --- Zemax ----------------------------------------------------------------------------------------
 
 
@@ -48,6 +50,9 @@ def zemax_point(folder: Path, recompute: bool = False) -> dict[str, Any]:
     """One run's places (share of the emitted light and its SE) from its ``meta.json``, or worked
     out again from ``segments.npz`` with ``recompute``."""
     meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+    if "water_top" not in meta and (folder / "run.json").exists():
+        run = json.loads((folder / "run.json").read_text(encoding="utf-8"))
+        meta["water_top"] = run.get("settings", {}).get("water_top")
     places = meta["places"]
     if recompute:
         places = recompute_places(folder, meta)
@@ -233,6 +238,13 @@ def compare_set(
             entry["status"] = "INCOMPLETE"
         elif "error" in found:
             entry.update(status="ERROR", error=found["error"])
+        elif found["meta"].get("water_top") != WATER_TOP_COMPARED:
+            # the open top is a diagnostic: light RayCrafter loses can come back into the tissue
+            entry.update(
+                status="ERROR",
+                error=f"run with --water-top {found['meta'].get('water_top')}, not "
+                f"{WATER_TOP_COMPARED}: a diagnostic, not comparable with RayCrafter (no verdict)",
+            )
         else:
             ours = raycrafter["results"][key]
             entry.update(compare_point(found, ours))
@@ -285,7 +297,7 @@ def markdown(report: dict[str, Any], set_name: str) -> str:
         if row["verdict"] != stats.PASS
     ]
     others = [
-        (k, e["status"])
+        (k, e["status"] + (f" ({e['error']})" if e.get("error") else ""))
         for k, e in report["points"].items()
         if e["status"] in ("ERROR", "INCOMPLETE")
     ]
