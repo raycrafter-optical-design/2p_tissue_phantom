@@ -634,7 +634,8 @@ def set_tissue_faces(
         )
         if wanted and any(v not in (None, "Absorbing") for v in reads.values()):
             raise RuntimeError(
-                f"tissue face {face}: asked Absorbing, read back {reads} (before: {before}; {notes})"
+                f"object {number} ({getattr(row, 'TypeName', '?')}) face {face}: asked "
+                f"Absorbing, read back {reads} (before: {before}; {notes})"
             )
     return report
 

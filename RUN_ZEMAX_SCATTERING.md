@@ -1,4 +1,4 @@
-# Running Zemax for the scattering validation (Z0, Z1 and Z2)
+# Running Zemax for the scattering validation (Z0 to Z3)
 
 Two scripts in `phantom_tools\zemax\`, both uv single-file scripts on ZOSPy (OpticStudio 2024 R1.03,
 ZOSPy 2.2.0), modelled on evaluation's `make_zemax_reference.py`. **Z0 has passed** (Rob's fifth run,
@@ -268,6 +268,80 @@ If something goes wrong:
 
 The Cousa designs are not in Z2 yet (see `log.md`, 2026-12-08).
 
+## 4. Z3: the whole system end to end (issue #34)
+
+`z3_end_to_end.py` builds Zinter & Levene's whole system in non-sequential mode and traces it: Z1's
+sample (l_s 97.9 um only) with the water up to the objective, the Olympus 20x objective, the
+dichroic's clear aperture, Lens 1, Lens 2, the H7422 recess and the photocathode. Everything behind
+the water is read from `zemax_runs\z3_end_to_end\geometry.json`, which is RayCrafter's own WP5
+designs (so both programs trace the same system). The objective is refocused on the emitter at
+each depth, as in WP5. **Z3 has not been run yet.** First the short run (about 5 to 15 minutes: 2
+configurations x depths 0 and 1000 um x 50 000 rays):
+
+```
+& "$R\run_zemax.ps1" z3 --quick --list    # 1. what it will do (no Zemax)
+& "$R\run_zemax.ps1" z3 --quick           # 2. the short first run
+```
+
+Each point prints one line, e.g. `OFA 23.31±0.19 (RC 23.26); OBA ...; Detector ...`: Zemax's share
+of all the emitted light at each place (percent, ± its standard error) and, in brackets,
+RayCrafter's in the same mode (`zemax_runs\z3_end_to_end\raycrafter_no_fresnel.json`). **The quick
+run is good** if every point completes and each Zemax number is within about 1 point of RayCrafter's
+(at 50 000 rays the error is about 0.2 points). RayCrafter expects, in percent of the emitted light:
+
+| Point | OFA | OBA | Dichroic | Lens 1 | Lens 2 | Detector |
+|---|---|---|---|---|---|---|
+| optimised, 0 um | 23.3 | 18.3 | 18.3 | 18.2 | 18.2 | 10.7 |
+| optimised, 1000 um | 27.5 | 10.9 | 10.8 | 10.6 | 10.6 | 6.3 |
+| lens_2_only, 0 um | 23.3 | 18.3 | 18.3 | — | 16.5 | 16.4 |
+| lens_2_only, 1000 um | 27.5 | 10.9 | 10.8 | — | 5.2 | 4.7 |
+
+It ends with the projected time of the full grid. **Send that line and the printout back**, wait for
+Dropbox, then run the full grid (12 runs of 5 x 10^5 rays; very roughly 1 to 3 hours, the projection
+replaces this guess):
+
+```
+& "$R\run_zemax.ps1" z3 --list
+& "$R\run_zemax.ps1" z3
+```
+
+A run that is done is skipped, so an interrupted session is started again with the same command; a
+failed run is kept in `zemax_runs\z3_end_to_end\failed_runs\` and the others go on. The three other
+Fig. 6c configurations (HC125, Lens 1 only, No lenses) are there if time allows: `z3 --configs all`
+(15 more runs). `--zrd-dir D:\zrd_scratch` keeps the ZRD files outside Dropbox (by default they
+go to a temporary folder and are deleted after reading).
+
+**Output**, in `zemax_runs\z3_end_to_end\Zemax_reference_output\<set>\<configuration>\depth_<d>um\`:
+`meta.json` (each place's share with its standard error, the losses by surface, the geometry and
+every setting read back), `rays.npz` (each saved ray: how far it got, its power, and where it
+crossed the OFA, the OBA and the dichroic plane), `segments.npz` (every saved ray's segments from
+the water on: the raw data, so that nothing needs Zemax again), `scene.zmx`, `run.json`, `run.log`.
+The `.npz` files stay in Dropbox (not in git): about 100 to 200 MB a run in the full grid.
+
+**How it works** (details in `z3_scene.py` and `z3_sequence.py`; decisions in `log.md`):
+
+- Mode `no_fresnel` only (Split NSC Rays and Use Polarization off): RayCrafter's objective and
+  collection path are geometric, with no surface loss. The comparison runs RayCrafter's WP5
+  set-up with `fresnel=False` to match.
+- Each lens is an NSC Standard Lens with a model glass of RayCrafter's index at 520 nm (read back
+  with `GetIndex`). **The scene has no stops**: a ray *reaches* a place if, from the objective's
+  front face on, it met every surface of the sequential design in order, each inside its clear
+  semi-diameter. This is RayCrafter's own test, applied to each ray's path from the ZRD; a test
+  checks it against RayCrafter's trace ray by ray.
+- The water's sides and top are absorbing beyond the objective's front face (RayCrafter loses that
+  light). If no light gets through the objective, the run fails and suggests `--water-top open`
+  (a diagnostic only: the comparison gives such points no verdict).
+- The ZRD keeps only rays that enter the objective (filter `H5|H6`); if that saves no ray, the
+  point fails in the same way.
+- The ZRD is read by a compiled C# loop; if that fails (while compiling or while reading), the
+  point is read again in Python with a warning. If a run still fails in the reader, add
+  `--zrd-reader properties` (the Python reader only; slower, perhaps 5 to 10 times).
+
+**Comparison** (on the Mac, by the agent): `uv run compare-z3 zemax_runs/z3_end_to_end/Zemax_reference_output/full`
+writes `zemax_runs/z3_end_to_end/comparison/full/` (Z1's test per place: `|RayCrafter - Zemax| <=
+max(4 x combined SE, 0.5 points)`; the paper's digitised Figs 6b and 6c are reported beside, with
+no verdict).
+
 ## If something fails
 
 - **Connection or licence error**: send the output. It needs a licence that allows the ZOS-API.
@@ -282,5 +356,10 @@ The Cousa designs are not in Z2 yet (see `log.md`, 2026-12-08).
   scene stops rather than guess. Send Z0's `probe.json`. `--accept-unverified` goes on past the first two
   (with a warning in `run.json`); `--hg-parameter-base 0|1` settles an ambiguous parameter list.
 - **Any other `FAILED`**: send that run's `run.log`. Usually one name to correct.
+- **Z3: "only ... of the light reached the objective's front face"**: run that point again with
+  `--water-top open` and send its `run.log`.
+- **Z3: "no parameter header among ('radius1',)"** (a Standard Lens's columns are named otherwise):
+  send the `run.log`; `--accept-unverified` goes on with the parameter order Radius 1, Conic 1,
+  Clear 1, Edge 1, Thickness, Radius 2, Conic 2, Clear 2, Edge 2.
 - To run again after a fix: the same command (done points are skipped; failed ones were not kept
   as output; they are in `failed_runs\`).

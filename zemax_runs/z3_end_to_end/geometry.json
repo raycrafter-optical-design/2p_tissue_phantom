@@ -1,0 +1,2567 @@
+{
+ "written_by": "phantom_tools/zemax/z3_geometry.py",
+ "from_project": "reproduction/zinter_levene_2011.raycrafter",
+ "raycrafter_version": "0.0.11.dev141+gfad9b4a11",
+ "raycrafter_pin": "fad9b4a11a28f9ba2a03e75b69450811e3fd8fcc",
+ "frame": "mm; z = 0 at the tissue top (RayCrafter's coverslip front), +z towards the objective; designs in focus on the tissue top",
+ "wavelength_nm": 520.0,
+ "water_index": 1.335883699865966,
+ "coverslip_index": 1.5201596882462758,
+ "refocus_mm_per_mm_depth": 1.0006697853865738,
+ "refocus_rule": "depth x n_water / n_tissue towards the sample (in focus on the emitter, Rob's decision of 2026-12-07)",
+ "configurations": {
+  "optimised": {
+   "design": "0 Optimised (paper)",
+   "coverslip_thickness_mm": 0.09999999999999964,
+   "medium_after_coverslip": "WATER",
+   "water_gap_mm": 1.969386704528377,
+   "lenses": [
+    {
+     "label": "Olympus L1: LITHOSIL-Q",
+     "element": "Olympus L1",
+     "material": "LITHOSIL-Q",
+     "index": 1.4612548441657092,
+     "front_z_mm": 2.0693867045283767,
+     "radius_1_mm": null,
+     "radius_2_mm": -2.339,
+     "thickness_mm": 1.65,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 2.201,
+     "edge_mm": 2.201
+    },
+    {
+     "label": "Olympus L1: S-YGH51",
+     "element": "Olympus L1",
+     "material": "S-YGH51",
+     "index": 1.7610293951764122,
+     "front_z_mm": 3.7193867045283766,
+     "radius_1_mm": -2.339,
+     "radius_2_mm": -6.4851,
+     "thickness_mm": 5.6698,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 6.4,
+     "edge_mm": 6.4
+    },
+    {
+     "label": "Olympus L2: S-FPL51Y",
+     "element": "Olympus L2",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 9.539186704528385,
+     "radius_1_mm": -27.7022,
+     "radius_2_mm": -11.0264,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.35,
+     "clear_2_mm": 8.55,
+     "edge_mm": 8.55
+    },
+    {
+     "label": "Olympus L3: SSL2",
+     "element": "Olympus L3",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 12.68918670452839,
+     "radius_1_mm": 45.4018,
+     "radius_2_mm": 16.3243,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.55,
+     "clear_2_mm": 9.8,
+     "edge_mm": 9.8
+    },
+    {
+     "label": "Olympus L3: FPL53",
+     "element": "Olympus L3",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 14.589186704528391,
+     "radius_1_mm": 16.3243,
+     "radius_2_mm": -18.5578,
+     "thickness_mm": 7.0,
+     "clear_1_mm": 9.8,
+     "clear_2_mm": 9.9,
+     "edge_mm": 9.9
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 21.7391867045284,
+     "radius_1_mm": 51.9571,
+     "radius_2_mm": 13.6959,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.65,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.65
+    },
+    {
+     "label": "Olympus L4: FPL53",
+     "element": "Olympus L4",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 23.6391867045284,
+     "radius_1_mm": 13.6959,
+     "radius_2_mm": -13.040199999999999,
+     "thickness_mm": 8.8687,
+     "clear_1_mm": 9.25,
+     "clear_2_mm": 9.15,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 32.5078867045284,
+     "radius_1_mm": -13.040199999999999,
+     "radius_2_mm": -45.0735,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.15,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L5: S-FPL51Y",
+     "element": "Olympus L5",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 34.55788670452845,
+     "radius_1_mm": 10.3689,
+     "radius_2_mm": null,
+     "thickness_mm": 8.0809,
+     "clear_1_mm": 8.75,
+     "clear_2_mm": 7.15,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L5: BPM4",
+     "element": "Olympus L5",
+     "material": "BPM4",
+     "index": 1.6192496112979415,
+     "front_z_mm": 42.63878670452845,
+     "radius_1_mm": null,
+     "radius_2_mm": 6.3851,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 7.15,
+     "clear_2_mm": 5.4,
+     "edge_mm": 7.15
+    },
+    {
+     "label": "Olympus L6: SSL2",
+     "element": "Olympus L6",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 50.638786704528464,
+     "radius_1_mm": -6.6718,
+     "radius_2_mm": 96.0772,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 5.5,
+     "clear_2_mm": 7.45,
+     "edge_mm": 7.45
+    },
+    {
+     "label": "Olympus L6: FPL53",
+     "element": "Olympus L6",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 52.138786704528464,
+     "radius_1_mm": 96.0772,
+     "radius_2_mm": -9.8547,
+     "thickness_mm": 4.8455,
+     "clear_1_mm": 7.45,
+     "clear_2_mm": 7.9,
+     "edge_mm": 7.9
+    },
+    {
+     "label": "Olympus L7: S-FPL51Y",
+     "element": "Olympus L7",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 57.18428670452844,
+     "radius_1_mm": -26.396,
+     "radius_2_mm": -12.9282,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.45,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L8: FPL53",
+     "element": "Olympus L8",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 60.334286704528445,
+     "radius_1_mm": 11.4024,
+     "radius_2_mm": -31.5209,
+     "thickness_mm": 6.5186,
+     "clear_1_mm": 8.6,
+     "clear_2_mm": 8.05,
+     "edge_mm": 8.6
+    },
+    {
+     "label": "Olympus L8: SSL2",
+     "element": "Olympus L8",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 66.85288670452844,
+     "radius_1_mm": -31.5209,
+     "radius_2_mm": 9.6596,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 8.05,
+     "clear_2_mm": 6.52,
+     "edge_mm": 8.05
+    },
+    {
+     "label": "Olympus L9: S-BSL7",
+     "element": "Olympus L9",
+     "material": "S-BSL7",
+     "index": 1.5196882223862132,
+     "front_z_mm": 73.85288670452844,
+     "radius_1_mm": -8.7467,
+     "radius_2_mm": -57.32800000000001,
+     "thickness_mm": 2.7692,
+     "clear_1_mm": 6.52,
+     "clear_2_mm": 8.5,
+     "edge_mm": 8.5
+    },
+    {
+     "label": "Olympus L9: PBM2Y",
+     "element": "Olympus L9",
+     "material": "PBM2Y",
+     "index": 1.627201091332685,
+     "front_z_mm": 76.62208670452844,
+     "radius_1_mm": -57.32800000000001,
+     "radius_2_mm": -12.2264,
+     "thickness_mm": 3.6452,
+     "clear_1_mm": 8.5,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Lens 1 (OptoSigma 011-2570-A55, derived): N-BK7",
+     "element": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+     "material": "N-BK7",
+     "index": 1.5201596882462758,
+     "front_z_mm": 160.22728670452844,
+     "radius_1_mm": null,
+     "radius_2_mm": -41.34,
+     "thickness_mm": 7.13,
+     "clear_1_mm": 20.0,
+     "clear_2_mm": 20.0,
+     "edge_mm": 20.0
+    },
+    {
+     "label": "Lens 2 (LA1805-A): N-BK7",
+     "element": "Lens 2 (LA1805-A)",
+     "material": "N-BK7",
+     "index": 1.5201596882462758,
+     "front_z_mm": 255.5472867045284,
+     "radius_1_mm": 15.449999999999998,
+     "radius_2_mm": null,
+     "thickness_mm": 8.64,
+     "clear_1_mm": 12.7,
+     "clear_2_mm": 12.7,
+     "edge_mm": 12.7
+    },
+    {
+     "label": "H7422 window (fused silica, assumed): SILICA",
+     "element": "H7422 window (fused silica, assumed)",
+     "material": "SILICA",
+     "index": 1.4612804060401898,
+     "front_z_mm": 277.9072867045284,
+     "radius_1_mm": null,
+     "radius_2_mm": null,
+     "thickness_mm": 1.0,
+     "clear_1_mm": 5.1,
+     "clear_2_mm": 5.1,
+     "edge_mm": 5.1
+    }
+   ],
+   "surfaces": [
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 2.0693867045283767,
+     "radius_mm": null,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 3.7193867045283766,
+     "radius_mm": -2.339,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 9.389186704528377,
+     "radius_mm": -6.4851,
+     "semi_aperture_mm": 6.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 9.539186704528385,
+     "radius_mm": -27.7022,
+     "semi_aperture_mm": 8.35
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 12.539186704528385,
+     "radius_mm": -11.0264,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 12.68918670452839,
+     "radius_mm": 45.4018,
+     "semi_aperture_mm": 9.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 14.589186704528391,
+     "radius_mm": 16.3243,
+     "semi_aperture_mm": 9.8
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 21.58918670452839,
+     "radius_mm": -18.5578,
+     "semi_aperture_mm": 9.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 21.7391867045284,
+     "radius_mm": 51.9571,
+     "semi_aperture_mm": 9.65
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 23.6391867045284,
+     "radius_mm": 13.6959,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 32.5078867045284,
+     "radius_mm": -13.040199999999999,
+     "semi_aperture_mm": 9.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 34.4078867045284,
+     "radius_mm": -45.0735,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 34.55788670452845,
+     "radius_mm": 10.3689,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 42.63878670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 7.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 44.13878670452845,
+     "radius_mm": 6.3851,
+     "semi_aperture_mm": 5.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 50.638786704528464,
+     "radius_mm": -6.6718,
+     "semi_aperture_mm": 5.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 52.138786704528464,
+     "radius_mm": 96.0772,
+     "semi_aperture_mm": 7.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 56.984286704528465,
+     "radius_mm": -9.8547,
+     "semi_aperture_mm": 7.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 57.18428670452844,
+     "radius_mm": -26.396,
+     "semi_aperture_mm": 8.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 60.18428670452844,
+     "radius_mm": -12.9282,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 60.334286704528445,
+     "radius_mm": 11.4024,
+     "semi_aperture_mm": 8.6
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 66.85288670452844,
+     "radius_mm": -31.5209,
+     "semi_aperture_mm": 8.05
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 68.35288670452844,
+     "radius_mm": 9.6596,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 73.85288670452844,
+     "radius_mm": -8.7467,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 76.62208670452844,
+     "radius_mm": -57.32800000000001,
+     "semi_aperture_mm": 8.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 80.26728670452844,
+     "radius_mm": -12.2264,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "plane",
+     "element": "Olympus back aperture",
+     "z_mm": 80.26728670452844,
+     "radius_mm": null,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "plane",
+     "element": "Dichroic 1 clear aperture (\u00d838)",
+     "z_mm": 138.71728670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 19.0
+    },
+    {
+     "kind": "face",
+     "element": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+     "z_mm": 160.22728670452844,
+     "radius_mm": null,
+     "semi_aperture_mm": 20.0
+    },
+    {
+     "kind": "face",
+     "element": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+     "z_mm": 167.35728670452843,
+     "radius_mm": -41.34,
+     "semi_aperture_mm": 20.0
+    },
+    {
+     "kind": "face",
+     "element": "Lens 2 (LA1805-A)",
+     "z_mm": 255.5472867045284,
+     "radius_mm": 15.449999999999998,
+     "semi_aperture_mm": 12.7
+    },
+    {
+     "kind": "face",
+     "element": "Lens 2 (LA1805-A)",
+     "z_mm": 264.1872867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 12.7
+    },
+    {
+     "kind": "face",
+     "element": "H7422 window (fused silica, assumed)",
+     "z_mm": 277.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 5.1
+    },
+    {
+     "kind": "face",
+     "element": "H7422 window (fused silica, assumed)",
+     "z_mm": 278.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 5.1
+    },
+    {
+     "kind": "plane",
+     "element": "H7422 bore stop (window end)",
+     "z_mm": 278.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 3.6
+    },
+    {
+     "kind": "plane",
+     "element": "H7422 bore stop (PMT end)",
+     "z_mm": 286.3072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 3.6
+    },
+    {
+     "kind": "plane",
+     "element": "image plane",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": null
+    },
+    {
+     "kind": "plane",
+     "element": "detector",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 2.5
+    }
+   ],
+   "places": {
+    "OFA": 0,
+    "OBA": 26,
+    "Dichroic": 27,
+    "Lens 1": 29,
+    "Lens 2": 31,
+    "H7422 window": 33,
+    "Bore stop (window end)": 34,
+    "Bore stop (PMT end)": 35,
+    "Image plane": 36,
+    "Detector": 37
+   },
+   "photocathode": {
+    "z_mm": 287.8072867045284,
+    "diameter_mm": 5.0
+   },
+   "paper_curve": "Optimised"
+  },
+  "lens_2_only": {
+   "design": "1 Lens 2 only",
+   "coverslip_thickness_mm": 0.09999999999999964,
+   "medium_after_coverslip": "WATER",
+   "water_gap_mm": 1.969386704528377,
+   "lenses": [
+    {
+     "label": "Olympus L1: LITHOSIL-Q",
+     "element": "Olympus L1",
+     "material": "LITHOSIL-Q",
+     "index": 1.4612548441657092,
+     "front_z_mm": 2.0693867045283767,
+     "radius_1_mm": null,
+     "radius_2_mm": -2.339,
+     "thickness_mm": 1.65,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 2.201,
+     "edge_mm": 2.201
+    },
+    {
+     "label": "Olympus L1: S-YGH51",
+     "element": "Olympus L1",
+     "material": "S-YGH51",
+     "index": 1.7610293951764122,
+     "front_z_mm": 3.7193867045283766,
+     "radius_1_mm": -2.339,
+     "radius_2_mm": -6.4851,
+     "thickness_mm": 5.6698,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 6.4,
+     "edge_mm": 6.4
+    },
+    {
+     "label": "Olympus L2: S-FPL51Y",
+     "element": "Olympus L2",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 9.539186704528385,
+     "radius_1_mm": -27.7022,
+     "radius_2_mm": -11.0264,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.35,
+     "clear_2_mm": 8.55,
+     "edge_mm": 8.55
+    },
+    {
+     "label": "Olympus L3: SSL2",
+     "element": "Olympus L3",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 12.68918670452839,
+     "radius_1_mm": 45.4018,
+     "radius_2_mm": 16.3243,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.55,
+     "clear_2_mm": 9.8,
+     "edge_mm": 9.8
+    },
+    {
+     "label": "Olympus L3: FPL53",
+     "element": "Olympus L3",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 14.589186704528391,
+     "radius_1_mm": 16.3243,
+     "radius_2_mm": -18.5578,
+     "thickness_mm": 7.0,
+     "clear_1_mm": 9.8,
+     "clear_2_mm": 9.9,
+     "edge_mm": 9.9
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 21.7391867045284,
+     "radius_1_mm": 51.9571,
+     "radius_2_mm": 13.6959,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.65,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.65
+    },
+    {
+     "label": "Olympus L4: FPL53",
+     "element": "Olympus L4",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 23.6391867045284,
+     "radius_1_mm": 13.6959,
+     "radius_2_mm": -13.040199999999999,
+     "thickness_mm": 8.8687,
+     "clear_1_mm": 9.25,
+     "clear_2_mm": 9.15,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 32.5078867045284,
+     "radius_1_mm": -13.040199999999999,
+     "radius_2_mm": -45.0735,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.15,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L5: S-FPL51Y",
+     "element": "Olympus L5",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 34.55788670452845,
+     "radius_1_mm": 10.3689,
+     "radius_2_mm": null,
+     "thickness_mm": 8.0809,
+     "clear_1_mm": 8.75,
+     "clear_2_mm": 7.15,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L5: BPM4",
+     "element": "Olympus L5",
+     "material": "BPM4",
+     "index": 1.6192496112979415,
+     "front_z_mm": 42.63878670452845,
+     "radius_1_mm": null,
+     "radius_2_mm": 6.3851,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 7.15,
+     "clear_2_mm": 5.4,
+     "edge_mm": 7.15
+    },
+    {
+     "label": "Olympus L6: SSL2",
+     "element": "Olympus L6",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 50.638786704528464,
+     "radius_1_mm": -6.6718,
+     "radius_2_mm": 96.0772,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 5.5,
+     "clear_2_mm": 7.45,
+     "edge_mm": 7.45
+    },
+    {
+     "label": "Olympus L6: FPL53",
+     "element": "Olympus L6",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 52.138786704528464,
+     "radius_1_mm": 96.0772,
+     "radius_2_mm": -9.8547,
+     "thickness_mm": 4.8455,
+     "clear_1_mm": 7.45,
+     "clear_2_mm": 7.9,
+     "edge_mm": 7.9
+    },
+    {
+     "label": "Olympus L7: S-FPL51Y",
+     "element": "Olympus L7",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 57.18428670452844,
+     "radius_1_mm": -26.396,
+     "radius_2_mm": -12.9282,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.45,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L8: FPL53",
+     "element": "Olympus L8",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 60.334286704528445,
+     "radius_1_mm": 11.4024,
+     "radius_2_mm": -31.5209,
+     "thickness_mm": 6.5186,
+     "clear_1_mm": 8.6,
+     "clear_2_mm": 8.05,
+     "edge_mm": 8.6
+    },
+    {
+     "label": "Olympus L8: SSL2",
+     "element": "Olympus L8",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 66.85288670452844,
+     "radius_1_mm": -31.5209,
+     "radius_2_mm": 9.6596,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 8.05,
+     "clear_2_mm": 6.52,
+     "edge_mm": 8.05
+    },
+    {
+     "label": "Olympus L9: S-BSL7",
+     "element": "Olympus L9",
+     "material": "S-BSL7",
+     "index": 1.5196882223862132,
+     "front_z_mm": 73.85288670452844,
+     "radius_1_mm": -8.7467,
+     "radius_2_mm": -57.32800000000001,
+     "thickness_mm": 2.7692,
+     "clear_1_mm": 6.52,
+     "clear_2_mm": 8.5,
+     "edge_mm": 8.5
+    },
+    {
+     "label": "Olympus L9: PBM2Y",
+     "element": "Olympus L9",
+     "material": "PBM2Y",
+     "index": 1.627201091332685,
+     "front_z_mm": 76.62208670452844,
+     "radius_1_mm": -57.32800000000001,
+     "radius_2_mm": -12.2264,
+     "thickness_mm": 3.6452,
+     "clear_1_mm": 8.5,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Lens 2 (LA1805-A): N-BK7",
+     "element": "Lens 2 (LA1805-A)",
+     "material": "N-BK7",
+     "index": 1.5201596882462758,
+     "front_z_mm": 254.96728670452842,
+     "radius_1_mm": 15.449999999999998,
+     "radius_2_mm": null,
+     "thickness_mm": 8.64,
+     "clear_1_mm": 12.7,
+     "clear_2_mm": 12.7,
+     "edge_mm": 12.7
+    },
+    {
+     "label": "H7422 window (fused silica, assumed): SILICA",
+     "element": "H7422 window (fused silica, assumed)",
+     "material": "SILICA",
+     "index": 1.4612804060401898,
+     "front_z_mm": 277.9072867045284,
+     "radius_1_mm": null,
+     "radius_2_mm": null,
+     "thickness_mm": 1.0,
+     "clear_1_mm": 5.1,
+     "clear_2_mm": 5.1,
+     "edge_mm": 5.1
+    }
+   ],
+   "surfaces": [
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 2.0693867045283767,
+     "radius_mm": null,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 3.7193867045283766,
+     "radius_mm": -2.339,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 9.389186704528377,
+     "radius_mm": -6.4851,
+     "semi_aperture_mm": 6.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 9.539186704528385,
+     "radius_mm": -27.7022,
+     "semi_aperture_mm": 8.35
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 12.539186704528385,
+     "radius_mm": -11.0264,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 12.68918670452839,
+     "radius_mm": 45.4018,
+     "semi_aperture_mm": 9.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 14.589186704528391,
+     "radius_mm": 16.3243,
+     "semi_aperture_mm": 9.8
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 21.58918670452839,
+     "radius_mm": -18.5578,
+     "semi_aperture_mm": 9.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 21.7391867045284,
+     "radius_mm": 51.9571,
+     "semi_aperture_mm": 9.65
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 23.6391867045284,
+     "radius_mm": 13.6959,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 32.5078867045284,
+     "radius_mm": -13.040199999999999,
+     "semi_aperture_mm": 9.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 34.4078867045284,
+     "radius_mm": -45.0735,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 34.55788670452845,
+     "radius_mm": 10.3689,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 42.63878670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 7.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 44.13878670452845,
+     "radius_mm": 6.3851,
+     "semi_aperture_mm": 5.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 50.638786704528464,
+     "radius_mm": -6.6718,
+     "semi_aperture_mm": 5.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 52.138786704528464,
+     "radius_mm": 96.0772,
+     "semi_aperture_mm": 7.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 56.984286704528465,
+     "radius_mm": -9.8547,
+     "semi_aperture_mm": 7.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 57.18428670452844,
+     "radius_mm": -26.396,
+     "semi_aperture_mm": 8.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 60.18428670452844,
+     "radius_mm": -12.9282,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 60.334286704528445,
+     "radius_mm": 11.4024,
+     "semi_aperture_mm": 8.6
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 66.85288670452844,
+     "radius_mm": -31.5209,
+     "semi_aperture_mm": 8.05
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 68.35288670452844,
+     "radius_mm": 9.6596,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 73.85288670452844,
+     "radius_mm": -8.7467,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 76.62208670452844,
+     "radius_mm": -57.32800000000001,
+     "semi_aperture_mm": 8.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 80.26728670452844,
+     "radius_mm": -12.2264,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "plane",
+     "element": "Olympus back aperture",
+     "z_mm": 80.26728670452844,
+     "radius_mm": null,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "plane",
+     "element": "Dichroic 1 clear aperture (\u00d838)",
+     "z_mm": 138.71728670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 19.0
+    },
+    {
+     "kind": "face",
+     "element": "Lens 2 (LA1805-A)",
+     "z_mm": 254.96728670452842,
+     "radius_mm": 15.449999999999998,
+     "semi_aperture_mm": 12.7
+    },
+    {
+     "kind": "face",
+     "element": "Lens 2 (LA1805-A)",
+     "z_mm": 263.6072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 12.7
+    },
+    {
+     "kind": "face",
+     "element": "H7422 window (fused silica, assumed)",
+     "z_mm": 277.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 5.1
+    },
+    {
+     "kind": "face",
+     "element": "H7422 window (fused silica, assumed)",
+     "z_mm": 278.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 5.1
+    },
+    {
+     "kind": "plane",
+     "element": "H7422 bore stop (window end)",
+     "z_mm": 278.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 3.6
+    },
+    {
+     "kind": "plane",
+     "element": "H7422 bore stop (PMT end)",
+     "z_mm": 286.3072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 3.6
+    },
+    {
+     "kind": "plane",
+     "element": "image plane",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": null
+    },
+    {
+     "kind": "plane",
+     "element": "detector",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 2.5
+    }
+   ],
+   "places": {
+    "OFA": 0,
+    "OBA": 26,
+    "Dichroic": 27,
+    "Lens 2": 29,
+    "H7422 window": 31,
+    "Bore stop (window end)": 32,
+    "Bore stop (PMT end)": 33,
+    "Image plane": 34,
+    "Detector": 35
+   },
+   "photocathode": {
+    "z_mm": 287.8072867045284,
+    "diameter_mm": 5.0
+   },
+   "paper_curve": "Lens 2 only"
+  },
+  "hc125": {
+   "design": "2 HC125",
+   "coverslip_thickness_mm": 0.09999999999999964,
+   "medium_after_coverslip": "WATER",
+   "water_gap_mm": 1.969386704528377,
+   "lenses": [
+    {
+     "label": "Olympus L1: LITHOSIL-Q",
+     "element": "Olympus L1",
+     "material": "LITHOSIL-Q",
+     "index": 1.4612548441657092,
+     "front_z_mm": 2.0693867045283767,
+     "radius_1_mm": null,
+     "radius_2_mm": -2.339,
+     "thickness_mm": 1.65,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 2.201,
+     "edge_mm": 2.201
+    },
+    {
+     "label": "Olympus L1: S-YGH51",
+     "element": "Olympus L1",
+     "material": "S-YGH51",
+     "index": 1.7610293951764122,
+     "front_z_mm": 3.7193867045283766,
+     "radius_1_mm": -2.339,
+     "radius_2_mm": -6.4851,
+     "thickness_mm": 5.6698,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 6.4,
+     "edge_mm": 6.4
+    },
+    {
+     "label": "Olympus L2: S-FPL51Y",
+     "element": "Olympus L2",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 9.539186704528385,
+     "radius_1_mm": -27.7022,
+     "radius_2_mm": -11.0264,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.35,
+     "clear_2_mm": 8.55,
+     "edge_mm": 8.55
+    },
+    {
+     "label": "Olympus L3: SSL2",
+     "element": "Olympus L3",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 12.68918670452839,
+     "radius_1_mm": 45.4018,
+     "radius_2_mm": 16.3243,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.55,
+     "clear_2_mm": 9.8,
+     "edge_mm": 9.8
+    },
+    {
+     "label": "Olympus L3: FPL53",
+     "element": "Olympus L3",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 14.589186704528391,
+     "radius_1_mm": 16.3243,
+     "radius_2_mm": -18.5578,
+     "thickness_mm": 7.0,
+     "clear_1_mm": 9.8,
+     "clear_2_mm": 9.9,
+     "edge_mm": 9.9
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 21.7391867045284,
+     "radius_1_mm": 51.9571,
+     "radius_2_mm": 13.6959,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.65,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.65
+    },
+    {
+     "label": "Olympus L4: FPL53",
+     "element": "Olympus L4",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 23.6391867045284,
+     "radius_1_mm": 13.6959,
+     "radius_2_mm": -13.040199999999999,
+     "thickness_mm": 8.8687,
+     "clear_1_mm": 9.25,
+     "clear_2_mm": 9.15,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 32.5078867045284,
+     "radius_1_mm": -13.040199999999999,
+     "radius_2_mm": -45.0735,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.15,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L5: S-FPL51Y",
+     "element": "Olympus L5",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 34.55788670452845,
+     "radius_1_mm": 10.3689,
+     "radius_2_mm": null,
+     "thickness_mm": 8.0809,
+     "clear_1_mm": 8.75,
+     "clear_2_mm": 7.15,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L5: BPM4",
+     "element": "Olympus L5",
+     "material": "BPM4",
+     "index": 1.6192496112979415,
+     "front_z_mm": 42.63878670452845,
+     "radius_1_mm": null,
+     "radius_2_mm": 6.3851,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 7.15,
+     "clear_2_mm": 5.4,
+     "edge_mm": 7.15
+    },
+    {
+     "label": "Olympus L6: SSL2",
+     "element": "Olympus L6",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 50.638786704528464,
+     "radius_1_mm": -6.6718,
+     "radius_2_mm": 96.0772,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 5.5,
+     "clear_2_mm": 7.45,
+     "edge_mm": 7.45
+    },
+    {
+     "label": "Olympus L6: FPL53",
+     "element": "Olympus L6",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 52.138786704528464,
+     "radius_1_mm": 96.0772,
+     "radius_2_mm": -9.8547,
+     "thickness_mm": 4.8455,
+     "clear_1_mm": 7.45,
+     "clear_2_mm": 7.9,
+     "edge_mm": 7.9
+    },
+    {
+     "label": "Olympus L7: S-FPL51Y",
+     "element": "Olympus L7",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 57.18428670452844,
+     "radius_1_mm": -26.396,
+     "radius_2_mm": -12.9282,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.45,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L8: FPL53",
+     "element": "Olympus L8",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 60.334286704528445,
+     "radius_1_mm": 11.4024,
+     "radius_2_mm": -31.5209,
+     "thickness_mm": 6.5186,
+     "clear_1_mm": 8.6,
+     "clear_2_mm": 8.05,
+     "edge_mm": 8.6
+    },
+    {
+     "label": "Olympus L8: SSL2",
+     "element": "Olympus L8",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 66.85288670452844,
+     "radius_1_mm": -31.5209,
+     "radius_2_mm": 9.6596,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 8.05,
+     "clear_2_mm": 6.52,
+     "edge_mm": 8.05
+    },
+    {
+     "label": "Olympus L9: S-BSL7",
+     "element": "Olympus L9",
+     "material": "S-BSL7",
+     "index": 1.5196882223862132,
+     "front_z_mm": 73.85288670452844,
+     "radius_1_mm": -8.7467,
+     "radius_2_mm": -57.32800000000001,
+     "thickness_mm": 2.7692,
+     "clear_1_mm": 6.52,
+     "clear_2_mm": 8.5,
+     "edge_mm": 8.5
+    },
+    {
+     "label": "Olympus L9: PBM2Y",
+     "element": "Olympus L9",
+     "material": "PBM2Y",
+     "index": 1.627201091332685,
+     "front_z_mm": 76.62208670452844,
+     "radius_1_mm": -57.32800000000001,
+     "radius_2_mm": -12.2264,
+     "thickness_mm": 3.6452,
+     "clear_1_mm": 8.5,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    }
+   ],
+   "surfaces": [
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 2.0693867045283767,
+     "radius_mm": null,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 3.7193867045283766,
+     "radius_mm": -2.339,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 9.389186704528377,
+     "radius_mm": -6.4851,
+     "semi_aperture_mm": 6.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 9.539186704528385,
+     "radius_mm": -27.7022,
+     "semi_aperture_mm": 8.35
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 12.539186704528385,
+     "radius_mm": -11.0264,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 12.68918670452839,
+     "radius_mm": 45.4018,
+     "semi_aperture_mm": 9.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 14.589186704528391,
+     "radius_mm": 16.3243,
+     "semi_aperture_mm": 9.8
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 21.58918670452839,
+     "radius_mm": -18.5578,
+     "semi_aperture_mm": 9.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 21.7391867045284,
+     "radius_mm": 51.9571,
+     "semi_aperture_mm": 9.65
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 23.6391867045284,
+     "radius_mm": 13.6959,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 32.5078867045284,
+     "radius_mm": -13.040199999999999,
+     "semi_aperture_mm": 9.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 34.4078867045284,
+     "radius_mm": -45.0735,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 34.55788670452845,
+     "radius_mm": 10.3689,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 42.63878670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 7.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 44.13878670452845,
+     "radius_mm": 6.3851,
+     "semi_aperture_mm": 5.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 50.638786704528464,
+     "radius_mm": -6.6718,
+     "semi_aperture_mm": 5.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 52.138786704528464,
+     "radius_mm": 96.0772,
+     "semi_aperture_mm": 7.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 56.984286704528465,
+     "radius_mm": -9.8547,
+     "semi_aperture_mm": 7.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 57.18428670452844,
+     "radius_mm": -26.396,
+     "semi_aperture_mm": 8.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 60.18428670452844,
+     "radius_mm": -12.9282,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 60.334286704528445,
+     "radius_mm": 11.4024,
+     "semi_aperture_mm": 8.6
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 66.85288670452844,
+     "radius_mm": -31.5209,
+     "semi_aperture_mm": 8.05
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 68.35288670452844,
+     "radius_mm": 9.6596,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 73.85288670452844,
+     "radius_mm": -8.7467,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 76.62208670452844,
+     "radius_mm": -57.32800000000001,
+     "semi_aperture_mm": 8.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 80.26728670452844,
+     "radius_mm": -12.2264,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "plane",
+     "element": "Olympus back aperture",
+     "z_mm": 80.26728670452844,
+     "radius_mm": null,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "plane",
+     "element": "Dichroic 1 clear aperture (\u00d823)",
+     "z_mm": 138.71728670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 11.5
+    },
+    {
+     "kind": "plane",
+     "element": "image plane",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": null
+    },
+    {
+     "kind": "plane",
+     "element": "detector",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 10.5
+    }
+   ],
+   "places": {
+    "OFA": 0,
+    "OBA": 26,
+    "Dichroic": 27,
+    "Image plane": 28,
+    "Detector": 29
+   },
+   "photocathode": {
+    "z_mm": 287.8072867045284,
+    "diameter_mm": 21.0
+   },
+   "paper_curve": "HC125"
+  },
+  "lens_1_only": {
+   "design": "3 Lens 1 only",
+   "coverslip_thickness_mm": 0.09999999999999964,
+   "medium_after_coverslip": "WATER",
+   "water_gap_mm": 1.969386704528377,
+   "lenses": [
+    {
+     "label": "Olympus L1: LITHOSIL-Q",
+     "element": "Olympus L1",
+     "material": "LITHOSIL-Q",
+     "index": 1.4612548441657092,
+     "front_z_mm": 2.0693867045283767,
+     "radius_1_mm": null,
+     "radius_2_mm": -2.339,
+     "thickness_mm": 1.65,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 2.201,
+     "edge_mm": 2.201
+    },
+    {
+     "label": "Olympus L1: S-YGH51",
+     "element": "Olympus L1",
+     "material": "S-YGH51",
+     "index": 1.7610293951764122,
+     "front_z_mm": 3.7193867045283766,
+     "radius_1_mm": -2.339,
+     "radius_2_mm": -6.4851,
+     "thickness_mm": 5.6698,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 6.4,
+     "edge_mm": 6.4
+    },
+    {
+     "label": "Olympus L2: S-FPL51Y",
+     "element": "Olympus L2",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 9.539186704528385,
+     "radius_1_mm": -27.7022,
+     "radius_2_mm": -11.0264,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.35,
+     "clear_2_mm": 8.55,
+     "edge_mm": 8.55
+    },
+    {
+     "label": "Olympus L3: SSL2",
+     "element": "Olympus L3",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 12.68918670452839,
+     "radius_1_mm": 45.4018,
+     "radius_2_mm": 16.3243,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.55,
+     "clear_2_mm": 9.8,
+     "edge_mm": 9.8
+    },
+    {
+     "label": "Olympus L3: FPL53",
+     "element": "Olympus L3",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 14.589186704528391,
+     "radius_1_mm": 16.3243,
+     "radius_2_mm": -18.5578,
+     "thickness_mm": 7.0,
+     "clear_1_mm": 9.8,
+     "clear_2_mm": 9.9,
+     "edge_mm": 9.9
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 21.7391867045284,
+     "radius_1_mm": 51.9571,
+     "radius_2_mm": 13.6959,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.65,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.65
+    },
+    {
+     "label": "Olympus L4: FPL53",
+     "element": "Olympus L4",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 23.6391867045284,
+     "radius_1_mm": 13.6959,
+     "radius_2_mm": -13.040199999999999,
+     "thickness_mm": 8.8687,
+     "clear_1_mm": 9.25,
+     "clear_2_mm": 9.15,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 32.5078867045284,
+     "radius_1_mm": -13.040199999999999,
+     "radius_2_mm": -45.0735,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.15,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L5: S-FPL51Y",
+     "element": "Olympus L5",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 34.55788670452845,
+     "radius_1_mm": 10.3689,
+     "radius_2_mm": null,
+     "thickness_mm": 8.0809,
+     "clear_1_mm": 8.75,
+     "clear_2_mm": 7.15,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L5: BPM4",
+     "element": "Olympus L5",
+     "material": "BPM4",
+     "index": 1.6192496112979415,
+     "front_z_mm": 42.63878670452845,
+     "radius_1_mm": null,
+     "radius_2_mm": 6.3851,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 7.15,
+     "clear_2_mm": 5.4,
+     "edge_mm": 7.15
+    },
+    {
+     "label": "Olympus L6: SSL2",
+     "element": "Olympus L6",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 50.638786704528464,
+     "radius_1_mm": -6.6718,
+     "radius_2_mm": 96.0772,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 5.5,
+     "clear_2_mm": 7.45,
+     "edge_mm": 7.45
+    },
+    {
+     "label": "Olympus L6: FPL53",
+     "element": "Olympus L6",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 52.138786704528464,
+     "radius_1_mm": 96.0772,
+     "radius_2_mm": -9.8547,
+     "thickness_mm": 4.8455,
+     "clear_1_mm": 7.45,
+     "clear_2_mm": 7.9,
+     "edge_mm": 7.9
+    },
+    {
+     "label": "Olympus L7: S-FPL51Y",
+     "element": "Olympus L7",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 57.18428670452844,
+     "radius_1_mm": -26.396,
+     "radius_2_mm": -12.9282,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.45,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L8: FPL53",
+     "element": "Olympus L8",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 60.334286704528445,
+     "radius_1_mm": 11.4024,
+     "radius_2_mm": -31.5209,
+     "thickness_mm": 6.5186,
+     "clear_1_mm": 8.6,
+     "clear_2_mm": 8.05,
+     "edge_mm": 8.6
+    },
+    {
+     "label": "Olympus L8: SSL2",
+     "element": "Olympus L8",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 66.85288670452844,
+     "radius_1_mm": -31.5209,
+     "radius_2_mm": 9.6596,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 8.05,
+     "clear_2_mm": 6.52,
+     "edge_mm": 8.05
+    },
+    {
+     "label": "Olympus L9: S-BSL7",
+     "element": "Olympus L9",
+     "material": "S-BSL7",
+     "index": 1.5196882223862132,
+     "front_z_mm": 73.85288670452844,
+     "radius_1_mm": -8.7467,
+     "radius_2_mm": -57.32800000000001,
+     "thickness_mm": 2.7692,
+     "clear_1_mm": 6.52,
+     "clear_2_mm": 8.5,
+     "edge_mm": 8.5
+    },
+    {
+     "label": "Olympus L9: PBM2Y",
+     "element": "Olympus L9",
+     "material": "PBM2Y",
+     "index": 1.627201091332685,
+     "front_z_mm": 76.62208670452844,
+     "radius_1_mm": -57.32800000000001,
+     "radius_2_mm": -12.2264,
+     "thickness_mm": 3.6452,
+     "clear_1_mm": 8.5,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Lens 1 (OptoSigma 011-2570-A55, derived): N-BK7",
+     "element": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+     "material": "N-BK7",
+     "index": 1.5201596882462758,
+     "front_z_mm": 160.22728670452844,
+     "radius_1_mm": null,
+     "radius_2_mm": -41.34,
+     "thickness_mm": 7.13,
+     "clear_1_mm": 20.0,
+     "clear_2_mm": 20.0,
+     "edge_mm": 20.0
+    },
+    {
+     "label": "H7422 window (fused silica, assumed): SILICA",
+     "element": "H7422 window (fused silica, assumed)",
+     "material": "SILICA",
+     "index": 1.4612804060401898,
+     "front_z_mm": 277.9072867045284,
+     "radius_1_mm": null,
+     "radius_2_mm": null,
+     "thickness_mm": 1.0,
+     "clear_1_mm": 5.1,
+     "clear_2_mm": 5.1,
+     "edge_mm": 5.1
+    }
+   ],
+   "surfaces": [
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 2.0693867045283767,
+     "radius_mm": null,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 3.7193867045283766,
+     "radius_mm": -2.339,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 9.389186704528377,
+     "radius_mm": -6.4851,
+     "semi_aperture_mm": 6.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 9.539186704528385,
+     "radius_mm": -27.7022,
+     "semi_aperture_mm": 8.35
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 12.539186704528385,
+     "radius_mm": -11.0264,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 12.68918670452839,
+     "radius_mm": 45.4018,
+     "semi_aperture_mm": 9.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 14.589186704528391,
+     "radius_mm": 16.3243,
+     "semi_aperture_mm": 9.8
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 21.58918670452839,
+     "radius_mm": -18.5578,
+     "semi_aperture_mm": 9.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 21.7391867045284,
+     "radius_mm": 51.9571,
+     "semi_aperture_mm": 9.65
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 23.6391867045284,
+     "radius_mm": 13.6959,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 32.5078867045284,
+     "radius_mm": -13.040199999999999,
+     "semi_aperture_mm": 9.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 34.4078867045284,
+     "radius_mm": -45.0735,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 34.55788670452845,
+     "radius_mm": 10.3689,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 42.63878670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 7.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 44.13878670452845,
+     "radius_mm": 6.3851,
+     "semi_aperture_mm": 5.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 50.638786704528464,
+     "radius_mm": -6.6718,
+     "semi_aperture_mm": 5.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 52.138786704528464,
+     "radius_mm": 96.0772,
+     "semi_aperture_mm": 7.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 56.984286704528465,
+     "radius_mm": -9.8547,
+     "semi_aperture_mm": 7.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 57.18428670452844,
+     "radius_mm": -26.396,
+     "semi_aperture_mm": 8.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 60.18428670452844,
+     "radius_mm": -12.9282,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 60.334286704528445,
+     "radius_mm": 11.4024,
+     "semi_aperture_mm": 8.6
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 66.85288670452844,
+     "radius_mm": -31.5209,
+     "semi_aperture_mm": 8.05
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 68.35288670452844,
+     "radius_mm": 9.6596,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 73.85288670452844,
+     "radius_mm": -8.7467,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 76.62208670452844,
+     "radius_mm": -57.32800000000001,
+     "semi_aperture_mm": 8.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 80.26728670452844,
+     "radius_mm": -12.2264,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "plane",
+     "element": "Olympus back aperture",
+     "z_mm": 80.26728670452844,
+     "radius_mm": null,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "plane",
+     "element": "Dichroic 1 clear aperture (\u00d838)",
+     "z_mm": 138.71728670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 19.0
+    },
+    {
+     "kind": "face",
+     "element": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+     "z_mm": 160.22728670452844,
+     "radius_mm": null,
+     "semi_aperture_mm": 20.0
+    },
+    {
+     "kind": "face",
+     "element": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+     "z_mm": 167.35728670452843,
+     "radius_mm": -41.34,
+     "semi_aperture_mm": 20.0
+    },
+    {
+     "kind": "face",
+     "element": "H7422 window (fused silica, assumed)",
+     "z_mm": 277.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 5.1
+    },
+    {
+     "kind": "face",
+     "element": "H7422 window (fused silica, assumed)",
+     "z_mm": 278.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 5.1
+    },
+    {
+     "kind": "plane",
+     "element": "H7422 bore stop (window end)",
+     "z_mm": 278.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 3.6
+    },
+    {
+     "kind": "plane",
+     "element": "H7422 bore stop (PMT end)",
+     "z_mm": 286.3072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 3.6
+    },
+    {
+     "kind": "plane",
+     "element": "image plane",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": null
+    },
+    {
+     "kind": "plane",
+     "element": "detector",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 2.5
+    }
+   ],
+   "places": {
+    "OFA": 0,
+    "OBA": 26,
+    "Dichroic": 27,
+    "Lens 1": 29,
+    "H7422 window": 31,
+    "Bore stop (window end)": 32,
+    "Bore stop (PMT end)": 33,
+    "Image plane": 34,
+    "Detector": 35
+   },
+   "photocathode": {
+    "z_mm": 287.8072867045284,
+    "diameter_mm": 5.0
+   },
+   "paper_curve": "Lens 1 only"
+  },
+  "no_lenses": {
+   "design": "4 No lenses",
+   "coverslip_thickness_mm": 0.09999999999999964,
+   "medium_after_coverslip": "WATER",
+   "water_gap_mm": 1.969386704528377,
+   "lenses": [
+    {
+     "label": "Olympus L1: LITHOSIL-Q",
+     "element": "Olympus L1",
+     "material": "LITHOSIL-Q",
+     "index": 1.4612548441657092,
+     "front_z_mm": 2.0693867045283767,
+     "radius_1_mm": null,
+     "radius_2_mm": -2.339,
+     "thickness_mm": 1.65,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 2.201,
+     "edge_mm": 2.201
+    },
+    {
+     "label": "Olympus L1: S-YGH51",
+     "element": "Olympus L1",
+     "material": "S-YGH51",
+     "index": 1.7610293951764122,
+     "front_z_mm": 3.7193867045283766,
+     "radius_1_mm": -2.339,
+     "radius_2_mm": -6.4851,
+     "thickness_mm": 5.6698,
+     "clear_1_mm": 2.201,
+     "clear_2_mm": 6.4,
+     "edge_mm": 6.4
+    },
+    {
+     "label": "Olympus L2: S-FPL51Y",
+     "element": "Olympus L2",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 9.539186704528385,
+     "radius_1_mm": -27.7022,
+     "radius_2_mm": -11.0264,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.35,
+     "clear_2_mm": 8.55,
+     "edge_mm": 8.55
+    },
+    {
+     "label": "Olympus L3: SSL2",
+     "element": "Olympus L3",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 12.68918670452839,
+     "radius_1_mm": 45.4018,
+     "radius_2_mm": 16.3243,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.55,
+     "clear_2_mm": 9.8,
+     "edge_mm": 9.8
+    },
+    {
+     "label": "Olympus L3: FPL53",
+     "element": "Olympus L3",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 14.589186704528391,
+     "radius_1_mm": 16.3243,
+     "radius_2_mm": -18.5578,
+     "thickness_mm": 7.0,
+     "clear_1_mm": 9.8,
+     "clear_2_mm": 9.9,
+     "edge_mm": 9.9
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 21.7391867045284,
+     "radius_1_mm": 51.9571,
+     "radius_2_mm": 13.6959,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.65,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.65
+    },
+    {
+     "label": "Olympus L4: FPL53",
+     "element": "Olympus L4",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 23.6391867045284,
+     "radius_1_mm": 13.6959,
+     "radius_2_mm": -13.040199999999999,
+     "thickness_mm": 8.8687,
+     "clear_1_mm": 9.25,
+     "clear_2_mm": 9.15,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L4: SSL2",
+     "element": "Olympus L4",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 32.5078867045284,
+     "radius_1_mm": -13.040199999999999,
+     "radius_2_mm": -45.0735,
+     "thickness_mm": 1.9,
+     "clear_1_mm": 9.15,
+     "clear_2_mm": 9.25,
+     "edge_mm": 9.25
+    },
+    {
+     "label": "Olympus L5: S-FPL51Y",
+     "element": "Olympus L5",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 34.55788670452845,
+     "radius_1_mm": 10.3689,
+     "radius_2_mm": null,
+     "thickness_mm": 8.0809,
+     "clear_1_mm": 8.75,
+     "clear_2_mm": 7.15,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L5: BPM4",
+     "element": "Olympus L5",
+     "material": "BPM4",
+     "index": 1.6192496112979415,
+     "front_z_mm": 42.63878670452845,
+     "radius_1_mm": null,
+     "radius_2_mm": 6.3851,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 7.15,
+     "clear_2_mm": 5.4,
+     "edge_mm": 7.15
+    },
+    {
+     "label": "Olympus L6: SSL2",
+     "element": "Olympus L6",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 50.638786704528464,
+     "radius_1_mm": -6.6718,
+     "radius_2_mm": 96.0772,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 5.5,
+     "clear_2_mm": 7.45,
+     "edge_mm": 7.45
+    },
+    {
+     "label": "Olympus L6: FPL53",
+     "element": "Olympus L6",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 52.138786704528464,
+     "radius_1_mm": 96.0772,
+     "radius_2_mm": -9.8547,
+     "thickness_mm": 4.8455,
+     "clear_1_mm": 7.45,
+     "clear_2_mm": 7.9,
+     "edge_mm": 7.9
+    },
+    {
+     "label": "Olympus L7: S-FPL51Y",
+     "element": "Olympus L7",
+     "material": "S-FPL51Y",
+     "index": 1.4995631813209676,
+     "front_z_mm": 57.18428670452844,
+     "radius_1_mm": -26.396,
+     "radius_2_mm": -12.9282,
+     "thickness_mm": 3.0,
+     "clear_1_mm": 8.45,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "Olympus L8: FPL53",
+     "element": "Olympus L8",
+     "material": "FPL53",
+     "index": 1.4406793959590931,
+     "front_z_mm": 60.334286704528445,
+     "radius_1_mm": 11.4024,
+     "radius_2_mm": -31.5209,
+     "thickness_mm": 6.5186,
+     "clear_1_mm": 8.6,
+     "clear_2_mm": 8.05,
+     "edge_mm": 8.6
+    },
+    {
+     "label": "Olympus L8: SSL2",
+     "element": "Olympus L8",
+     "material": "SSL2",
+     "index": 1.5337167220248318,
+     "front_z_mm": 66.85288670452844,
+     "radius_1_mm": -31.5209,
+     "radius_2_mm": 9.6596,
+     "thickness_mm": 1.5,
+     "clear_1_mm": 8.05,
+     "clear_2_mm": 6.52,
+     "edge_mm": 8.05
+    },
+    {
+     "label": "Olympus L9: S-BSL7",
+     "element": "Olympus L9",
+     "material": "S-BSL7",
+     "index": 1.5196882223862132,
+     "front_z_mm": 73.85288670452844,
+     "radius_1_mm": -8.7467,
+     "radius_2_mm": -57.32800000000001,
+     "thickness_mm": 2.7692,
+     "clear_1_mm": 6.52,
+     "clear_2_mm": 8.5,
+     "edge_mm": 8.5
+    },
+    {
+     "label": "Olympus L9: PBM2Y",
+     "element": "Olympus L9",
+     "material": "PBM2Y",
+     "index": 1.627201091332685,
+     "front_z_mm": 76.62208670452844,
+     "radius_1_mm": -57.32800000000001,
+     "radius_2_mm": -12.2264,
+     "thickness_mm": 3.6452,
+     "clear_1_mm": 8.5,
+     "clear_2_mm": 8.75,
+     "edge_mm": 8.75
+    },
+    {
+     "label": "H7422 window (fused silica, assumed): SILICA",
+     "element": "H7422 window (fused silica, assumed)",
+     "material": "SILICA",
+     "index": 1.4612804060401898,
+     "front_z_mm": 277.9072867045284,
+     "radius_1_mm": null,
+     "radius_2_mm": null,
+     "thickness_mm": 1.0,
+     "clear_1_mm": 5.1,
+     "clear_2_mm": 5.1,
+     "edge_mm": 5.1
+    }
+   ],
+   "surfaces": [
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 2.0693867045283767,
+     "radius_mm": null,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 3.7193867045283766,
+     "radius_mm": -2.339,
+     "semi_aperture_mm": 2.201
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L1",
+     "z_mm": 9.389186704528377,
+     "radius_mm": -6.4851,
+     "semi_aperture_mm": 6.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 9.539186704528385,
+     "radius_mm": -27.7022,
+     "semi_aperture_mm": 8.35
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L2",
+     "z_mm": 12.539186704528385,
+     "radius_mm": -11.0264,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 12.68918670452839,
+     "radius_mm": 45.4018,
+     "semi_aperture_mm": 9.55
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 14.589186704528391,
+     "radius_mm": 16.3243,
+     "semi_aperture_mm": 9.8
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L3",
+     "z_mm": 21.58918670452839,
+     "radius_mm": -18.5578,
+     "semi_aperture_mm": 9.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 21.7391867045284,
+     "radius_mm": 51.9571,
+     "semi_aperture_mm": 9.65
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 23.6391867045284,
+     "radius_mm": 13.6959,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 32.5078867045284,
+     "radius_mm": -13.040199999999999,
+     "semi_aperture_mm": 9.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L4",
+     "z_mm": 34.4078867045284,
+     "radius_mm": -45.0735,
+     "semi_aperture_mm": 9.25
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 34.55788670452845,
+     "radius_mm": 10.3689,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 42.63878670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 7.15
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L5",
+     "z_mm": 44.13878670452845,
+     "radius_mm": 6.3851,
+     "semi_aperture_mm": 5.4
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 50.638786704528464,
+     "radius_mm": -6.6718,
+     "semi_aperture_mm": 5.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 52.138786704528464,
+     "radius_mm": 96.0772,
+     "semi_aperture_mm": 7.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L6",
+     "z_mm": 56.984286704528465,
+     "radius_mm": -9.8547,
+     "semi_aperture_mm": 7.9
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 57.18428670452844,
+     "radius_mm": -26.396,
+     "semi_aperture_mm": 8.45
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L7",
+     "z_mm": 60.18428670452844,
+     "radius_mm": -12.9282,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 60.334286704528445,
+     "radius_mm": 11.4024,
+     "semi_aperture_mm": 8.6
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 66.85288670452844,
+     "radius_mm": -31.5209,
+     "semi_aperture_mm": 8.05
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L8",
+     "z_mm": 68.35288670452844,
+     "radius_mm": 9.6596,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 73.85288670452844,
+     "radius_mm": -8.7467,
+     "semi_aperture_mm": 6.52
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 76.62208670452844,
+     "radius_mm": -57.32800000000001,
+     "semi_aperture_mm": 8.5
+    },
+    {
+     "kind": "face",
+     "element": "Olympus L9",
+     "z_mm": 80.26728670452844,
+     "radius_mm": -12.2264,
+     "semi_aperture_mm": 8.75
+    },
+    {
+     "kind": "plane",
+     "element": "Olympus back aperture",
+     "z_mm": 80.26728670452844,
+     "radius_mm": null,
+     "semi_aperture_mm": 8.55
+    },
+    {
+     "kind": "plane",
+     "element": "Dichroic 1 clear aperture (\u00d838)",
+     "z_mm": 138.71728670452845,
+     "radius_mm": null,
+     "semi_aperture_mm": 19.0
+    },
+    {
+     "kind": "face",
+     "element": "H7422 window (fused silica, assumed)",
+     "z_mm": 277.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 5.1
+    },
+    {
+     "kind": "face",
+     "element": "H7422 window (fused silica, assumed)",
+     "z_mm": 278.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 5.1
+    },
+    {
+     "kind": "plane",
+     "element": "H7422 bore stop (window end)",
+     "z_mm": 278.9072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 3.6
+    },
+    {
+     "kind": "plane",
+     "element": "H7422 bore stop (PMT end)",
+     "z_mm": 286.3072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 3.6
+    },
+    {
+     "kind": "plane",
+     "element": "image plane",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": null
+    },
+    {
+     "kind": "plane",
+     "element": "detector",
+     "z_mm": 287.8072867045284,
+     "radius_mm": null,
+     "semi_aperture_mm": 2.5
+    }
+   ],
+   "places": {
+    "OFA": 0,
+    "OBA": 26,
+    "Dichroic": 27,
+    "H7422 window": 29,
+    "Bore stop (window end)": 30,
+    "Bore stop (PMT end)": 31,
+    "Image plane": 32,
+    "Detector": 33
+   },
+   "photocathode": {
+    "z_mm": 287.8072867045284,
+    "diameter_mm": 5.0
+   },
+   "paper_curve": "No lenses"
+  }
+ }
+}

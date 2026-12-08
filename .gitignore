@@ -23,3 +23,6 @@ zemax_runs/**/zrd/
 
 # Z1 ray files are up to 140 MB each (over GitHub's limit): they stay in Dropbox only (Rob, 2026-12-08)
 zemax_runs/**/rays.csv.gz
+
+# Z3 ray and segment files (tens to hundreds of MB a run): Dropbox only, like Z1's rays.csv.gz
+zemax_runs/z3_end_to_end/**/*.npz

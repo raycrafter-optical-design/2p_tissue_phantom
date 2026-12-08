@@ -310,3 +310,50 @@ False, or a batch run that does not complete, now fails the design. The fate is 
 quick sets also trace each ray to every surface (`per_surface.npz`). If INDX cannot report the object
 space, RayCrafter's index is assumed for it, with a warning. Rob runs both glass settings in one
 session.
+
+## 2026-12-08: Z3 end to end: how the scene is built (agent's choices, logged as Rob asked)
+**Decision:** (1) The NSC scene is built object by object from `zemax_runs/z3_end_to_end/geometry.json`,
+which `z3_geometry.py` writes from RayCrafter's own WP5 designs (`reproduction/`), not with the ZOS-API's
+Convert to NSC Group tool. Each piece of glass is a Standard Lens with a model glass of RayCrafter's index
+at 520 nm (no absorption; read back with `GetIndex`), edges at the larger clear radius of its two faces.
+(2) **The scene has no stops.** A ray reaches a place if, from the objective's front face on, its ZRD
+path meets every surface of the sequential design in order, each inside its clear semi-diameter
+(`z3_sequence.py`); apertures with no glass (OBA, dichroic, bore stops, detector) are planes crossed by
+the path. (3) Mode `no_fresnel` only, and the comparison runs RayCrafter's WP5 set-up with
+`fresnel=False` to match (WP5's own `fresnel=True` values are shown, not tested: at 0 um they differ by
+1.2 points at the OFA, 24.5 against 23.3 %). (4) The water's sides and top are absorbing beyond the
+objective's front face, which is coincident with the water's top and governs it as the later object.
+(5) The ZRD keeps only rays that hit the objective's first two pieces of glass (`H5|H6`); if that saves
+none, the point fails as a broken scene (suggesting `--water-top open`) rather than being traced again
+without the filter. With no filter (`--zrd-filter none`) the run also checks that every launched ray is in
+the ZRD and that the energy budget closes (each ray's power on its last segment against its first; no
+bulk absorption in `no_fresnel`), as Z1 does. (6) The tissue's top face is Z0's (2) and is not searched again.
+(7) Test per place: Z1's (`max(4 x combined SE, 0.5 points)`), via `compare_stats.fraction_verdict`.
+**Why:** (1) the conversion tool's output (object types, apertures, origin) cannot be checked without
+Zemax, and building from RayCrafter's designs makes the two traces the same system by construction; a test
+traces rays through RayCrafter's sequential system and finds every ray stopped at the same surface by
+`z3_sequence` (Optimised, Lens 2 only, HC125), which also checks positions, radii and signs. (2) In NSC a
+ray outside a lens's clear aperture goes on through the air beside it; absorbing annuli at each rim would
+cut through the neighbouring lenses (the front meniscus wraps the hemisphere), so RayCrafter's sequential
+rule is applied to the paths instead. (3) RayCrafter's objective and path are geometric (no Fresnel or
+coating loss); Zemax's `fresnel` mode would add a loss at each of about 40 surfaces and split every ray.
+(4) RayCrafter loses light that misses the OFA; open, it would be totally reflected back into the tissue.
+(5) Reading is the bottleneck; about three quarters of the rays never reach the objective.
+**Known approximation (review of PR #59, not corrected):** a ray totally reflected at the last face of
+Lens 1, Lens 2 or the window is counted as reaching that place, because the place is the face it met
+in sequence. RayCrafter's sequential trace would stop it there. With these indices and angles it is
+negligible.
+**Safeguard (review of PR #59):** the "scene is broken" check tests the OBA, not the OFA: a ray reaches the
+OFA by geometry even if the water's absorbing top took it there, but the OBA only if the objective
+transmitted it. `compare-z3` flags every point not run with `--water-top absorbing` and gives it no
+verdict.
+
+## 2026-12-08: Z3 cuts (deadline: the Zemax licence ends on 14 December)
+**Decision:** Z3 runs l_s 97.9 um only, depths 0-1000 um by 200, configurations Optimised and Lens 2
+only (the plan's minimum; the other three of Fig. 6c are available with `--configs all`), one seed per
+point (the error is the per-ray spread). Not done: Fig. 5a (the other l_s) and Fig. 5b (theta_f; `rays.npz`
+keeps each ray's OBA and dichroic-plane crossings, so it can be done later without Zemax), the "patent
+WD behind coverslip" focus, the `fresnel` mode, MgF2 coatings and glass absorption (RayCrafter has neither in
+its places), any recess beyond WP5's geometric one. The paper's values are reported only.
+**Why:** Rob must be able to run Z3 by 10 December with time for one fix and a rerun; these are what the
+plan names as the minimum or what can be done afterwards from the saved rays.
