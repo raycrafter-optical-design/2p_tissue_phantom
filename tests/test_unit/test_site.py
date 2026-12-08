@@ -1,0 +1,271 @@
+"""Tests of the site builder (phantom_tools/site): the log parser, the Markdown and HTML helpers,
+the evaluation snapshot reader, the link checker and the small calculations behind the pages."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from phantom_tools.site.decision_log import (
+    cite,
+    find_entry,
+    first_sentence,
+    markdown_blocks_to_html,
+    parse_log,
+)
+from phantom_tools.site.evaluation_snapshot import read_page
+from phantom_tools.site.frame import callout, inline_markdown
+from phantom_tools.site.link_check import broken_links
+from phantom_tools.site.pages_paths import dll_system_passes, z2_disagreements, z3_worst
+from phantom_tools.site.pages_sample import worst_ratio, z1_grid_rows
+from phantom_tools.site.pages_user_designs import load_results, relative_fall, summary_rows
+
+LOG = """# Decision log
+
+Preamble, ignored.
+
+## 2026-12-07: Tolerances (proposed, awaiting Rob)
+**Decision:** use these tolerances:
+- three points for Fig. 5a, which is
+  wrapped;
+- six for Fig. 6c.
+**Why:** the paper's spread.
+
+## 2026-12-08: Focus (decided, Rob)
+**Decision:** in focus on the emitter (see #45 and raycrafter#316).
+
+## 2026-12-08: A run result
+**Decision:** run 20261208 is the reference.
+"""
+
+
+# ---------------------------------------------------------------- decision log
+
+
+def test_parse_log_reads_every_entry_and_its_status():
+    entries = parse_log(LOG)
+    assert [entry.title for entry in entries] == [
+        "Tolerances (proposed, awaiting Rob)",
+        "Focus (decided, Rob)",
+        "A run result",
+    ]
+    assert [entry.status for entry in entries] == ["proposed", "decided (Rob)", "logged"]
+    assert entries[0].body.startswith("**Decision:**")
+    assert entries[2].anchor == "log-2026-12-08-a-run-result"
+
+
+def test_find_entry_is_unique_or_raises():
+    entries = parse_log(LOG)
+    assert find_entry(entries, "focus").date == "2026-12-08"
+    with pytest.raises(KeyError):
+        find_entry(entries, "no such entry")
+    with pytest.raises(KeyError):
+        find_entry(entries, "2026")  # matches no title: dates are not in titles
+    with pytest.raises(KeyError):
+        find_entry(entries, "o")  # matches several
+
+
+def test_cite_links_to_the_entry_without_nesting_links():
+    entries = parse_log(LOG.replace("Focus (decided, Rob)", "Focus (#45, decided, Rob)"))
+    html = cite(entries, "Focus")
+    assert 'href="assumptions.html#log-2026-12-08-focus-45-decided-rob"' in html
+    assert html.count("<a ") == 1  # the #45 inside the link text is not linked again
+
+
+def test_markdown_blocks_make_paragraphs_and_lists():
+    html = markdown_blocks_to_html(parse_log(LOG)[0].body)
+    assert html.count("<ul>") == 1 and html.count("<li>") == 2
+    assert "<li>three points for Fig. 5a, which is wrapped;</li>" in html
+    assert "<p><strong>Why:</strong> the paper&#x27;s spread.</p>" in html
+
+
+def test_first_sentence_skips_abbreviations_and_parentheses():
+    body = "**Decision:** ±3 points for Figs 5a and 6b, and ±6 for Fig. 6c (a; b). Then more."
+    assert first_sentence(body) == "±3 points for Figs 5a and 6b, and ±6 for Fig. 6c (a; b)."
+    long_body = "word " * 100
+    summary = first_sentence(long_body, maximum_length=50)
+    assert summary.endswith(" ...") and len(summary) <= 54
+
+
+# ---------------------------------------------------------------- HTML helpers
+
+
+def test_inline_markdown_code_bold_and_issue_links():
+    html = inline_markdown("**bold** `code #12` see #45 and raycrafter#316 <x>")
+    assert "<strong>bold</strong>" in html
+    assert "<code>code #12</code>" in html  # not linked inside code
+    assert "/2p_tissue_phantom/issues/45" in html
+    assert "/raycrafter/issues/316" in html
+    assert "&lt;x&gt;" in html
+    assert "<a " not in inline_markdown("see #45", link_issues=False)
+
+
+def test_callout_heading_is_html():
+    assert '<strong class="h"><a href="x">#1</a></strong>' in callout('<a href="x">#1</a>', "")
+
+
+# ---------------------------------------------------------------- evaluation snapshot
+
+EVALUATION_PAGE = """<html><body><h1>Lens X at infinity: RayCrafter (dev) against Zemax</h1>
+<section><div class="callout"><strong class="h">Not working on this page</strong><ul>
+<li><a class="row-link" href="#a">Rays at the image</a>: differs by 20 mm</li>
+<li><a href="#b">Footprint</a>: differs by 36 %</li></ul></div></section>
+<div class="callout warn"><strong class="h">Something else</strong><ul><li>not this</li></ul></div>
+<div class="tally"><div><b style="x">13</b><span>matching</span></div><div><b>1</b><span>partial</span>
+</div><div><b>7</b><span>failing</span></div></div></body></html>"""
+
+
+def test_read_evaluation_page():
+    page = read_page(EVALUATION_PAGE)
+    assert page["heading"] == "Lens X at infinity: RayCrafter (dev) against Zemax"
+    assert page["tally"] == {"matching": 13, "partial": 1, "failing": 7}
+    assert page["not_working"] == [
+        "Rays at the image: differs by 20 mm",
+        "Footprint: differs by 36 %",
+    ]
+
+
+# ---------------------------------------------------------------- link checker
+
+
+def test_link_checker_finds_missing_files_and_anchors(tmp_path):
+    (tmp_path / "figures").mkdir()
+    (tmp_path / "figures" / "a.png").write_bytes(b"")
+    (tmp_path / "index.html").write_text(
+        '<a href="other.html#here">ok</a><a href="other.html#gone">bad anchor</a>'
+        '<img src="figures/a.png"><img src="figures/missing.png">'
+        '<a href="https://example.org/x">external</a><a href="#top">self</a><p id="top"></p>'
+    )
+    (tmp_path / "other.html").write_text('<h2 id="here">x</h2>')
+    assert broken_links(tmp_path) == [
+        "index.html: other.html#gone (no such anchor)",
+        "index.html: figures/missing.png (no such file)",
+    ]
+
+
+# ---------------------------------------------------------------- page calculations
+
+
+def _z1_point(mode, scattering_length, depth, difference, verdict="PASS"):
+    fraction = {"difference": difference, "tolerance": 0.005}
+    return {
+        "mode": mode,
+        "scattering_length_um": scattering_length,
+        "depth_um": depth,
+        "verdict": verdict,
+        "fractions": {
+            "escape_fraction": fraction,
+            # the labelled variant is not in the verdict and must not count
+            "ofa_patent_wd_fraction": {"difference": 1.0, "tolerance": 0.005},
+        },
+        "distributions": {"radius_um": {"ratio_to_tolerance": 0.3}},
+    }
+
+
+def test_z1_worst_ratio_skips_the_variant():
+    assert worst_ratio(_z1_point("fresnel", 50, 0, -0.004)) == pytest.approx(
+        (0.8, "escape_fraction")
+    )
+    assert worst_ratio(_z1_point("fresnel", 50, 0, 0.0))[1] == "radius_um"
+
+
+def test_z1_grid_marks_failures_and_missing_points():
+    points_list = [
+        _z1_point("fresnel", 50, 0, 0.001),
+        _z1_point("fresnel", 50, 400, 0.01, verdict="FAIL"),
+        _z1_point("no_fresnel", 50, 0, 0.001),
+    ]
+    depths, rows = z1_grid_rows(points_list)
+    assert depths == [0, 400]
+    assert rows[0][3][1] == "cell-bad" and "2.00" in rows[0][3][0]
+    assert rows[1][3] == ("not run", "cell-none")
+
+
+def test_z2_disagreements_and_z3_worst_and_dll():
+    comparison = {
+        "designs": [
+            {"design_name": "A", "disagreements": [{"rays": 2, "raycrafter": "x", "zemax": "y"}]},
+            {"design_name": "B", "disagreements": []},
+        ]
+    }
+    assert z2_disagreements(comparison) == ["A: 2 rays, RayCrafter 'x', Zemax 'y'"]
+    z3 = {
+        "points": {
+            "optimised/0": {"places": {"OFA": {"difference": 0.001, "tolerance": 0.005}}},
+            "optimised/200": {"places": {"OBA": {"difference": -0.003, "tolerance": 0.006}}},
+        }
+    }
+    assert z3_worst(z3) == pytest.approx((0.5, "optimised/200, OBA"))
+    system = dict.fromkeys(
+        ["consistency_ok", "near_axis_coma_ok", "reads_f", "reads_n", "focus_at_n_f"], True
+    )
+    assert dll_system_passes(system)
+    assert not dll_system_passes({**system, "consistency_ok": False})
+
+
+# ---------------------------------------------------------------- user designs
+
+
+def test_user_designs_results_pending_valid_and_invalid(tmp_path):
+    path = tmp_path / "results.json"
+    assert load_results(path) is None
+    design = {
+        "name": "D1",
+        "depths_um": [1000, 0],
+        "delivered_over_emitted": [0.08, 0.10],
+        "delivered_over_oba": [0.5, 0.6],
+    }
+    path.write_text(
+        json.dumps(
+            {"designs": [design, {**design, "name": "D2", "delivered_over_emitted": [0.095, 0.10]}]}
+        )
+    )
+    results = load_results(path)
+    assert relative_fall(results["designs"][0]) == pytest.approx(0.2)  # depth order is sorted
+    rows = summary_rows(results)
+    assert rows[0][4][1] == "cell-bad" and "yes" in rows[0][5]
+    assert rows[1][4][1] == "cell-ok" and rows[1][5] == "no"
+    path.write_text(json.dumps({"designs": [{**design, "delivered_over_oba": [0.5]}]}))
+    with pytest.raises(ValueError, match="wrong length"):
+        load_results(path)
+    path.write_text(json.dumps({"designs": [{"name": "D3"}]}))
+    with pytest.raises(ValueError, match="lacks"):
+        load_results(path)
+
+
+# ---------------------------------------------------------------- the whole site
+
+
+def test_site_builds_from_the_repository_with_no_broken_links(tmp_path):
+    """Builds every page from the committed outputs (about 2 s) and checks its internal links."""
+    from phantom_tools.site.build_site import PAGE_BUILDERS, REPOSITORY_ROOT, build
+
+    written = build(REPOSITORY_ROOT, tmp_path / "docs")
+    assert len(written) == len(PAGE_BUILDERS)
+    assert broken_links(tmp_path / "docs") == []
+    landing = (tmp_path / "docs" / "index.html").read_text(encoding="utf-8")
+    assert "digitised" in landing and "chip bad" in landing
+
+
+def test_status_reads_robs_decisions_in_the_body_and_via_the_coordinator():
+    log = """## 2026-12-07: Set-up
+**Why:** Rob's decisions at the start of the project.
+
+## 2026-12-08: Output in git
+**Decision:** commit the reports (Rob chose this).
+
+## 2026-12-07: Tolerances (decided, Rob via the coordinator)
+**Decision:** x.
+
+## 2026-12-08: a reference run
+**Decision:** raw data only, pending Rob's decision on whether to use them.
+"""
+    entries = parse_log(log)
+    assert [entry.status for entry in entries] == [
+        "decided (Rob)",
+        "decided (Rob)",
+        "decided (Rob, via the coordinator)",
+        "logged",  # "pending Rob's decision" is not a decision
+    ]
+    assert entries[3].display_title == "A reference run"

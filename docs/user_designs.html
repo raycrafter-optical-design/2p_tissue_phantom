@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>User designs under scattering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var saved = localStorage.getItem("theme");
+  if (saved) document.documentElement.setAttribute("data-theme", saved);
+})();
+</script>
+</head>
+<body>
+<div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+<main>
+<nav class="sitebar" aria-label="Site"><a href="index.html">Overview</a> <a href="model.html">Phantom model</a> <a href="reproduction.html">Paper reproduction</a> <a href="z0.html">Z0</a> <a href="z1.html">Z1</a> <a href="z2.html">Z2</a> <a href="z3.html">Z3</a> <a href="objective_dll.html">Objective DLL</a> <a href="patent_objectives.html">Patent objectives</a> <b aria-current="page">User designs</b> <a href="assumptions.html">Assumptions and log</a><button class="theme-toggle" id="theme-toggle" type="button">Light / dark</button></nav>
+<header class="top">
+  <p class="eyebrow">WP7</p>
+  <h1>The user&#x27;s collection paths under scattering</h1>
+  <p class="lede">How much scattered fluorescence the DFM-cube collection designs deliver to the detector from 0 to 1000 um deep.</p>
+</header>
+
+<section id="pending">
+<h2>Results pending</h2>
+<div class="callout info"><strong class="h">Not run yet</strong><p>WP7 runs the user's DFM-cube collection paths (paraxial objective and Cousa designs) through the phantom at 0–1000 um. This page fills from <code>user_designs/results.json</code> when the results are committed.</p></div><div class="callout warn"><strong class="h">Assumptions that will apply</strong><p>The phantom uses the paper's 520 nm tissue properties, while the designs' fields are at 555 nm (Rob: use 520 nm for now; GFP peaks near 510 nm). The paraxial objective has a Ø20 mm back aperture by default (Ø12 for comparison). The emitter is a disc of the design's field radius. Issues <a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/issues/35">#35</a>, <a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/issues/37">#37</a>, <a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/issues/24">#24</a>.</p></div>
+</section>
+
+<footer>Built from commit 0c9e0beb (the last to change the pages' sources or data)
+by <code>phantom_tools/site/build_site.py</code>.
+<a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom">Source on GitHub</a>.</footer>
+</main>
+</div>
+<script>
+document.getElementById("theme-toggle").addEventListener("click", function () {
+  var root = document.documentElement;
+  var dark = root.getAttribute("data-theme") === "dark" ||
+    (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  var next = dark ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The phantom model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var saved = localStorage.getItem("theme");
+  if (saved) document.documentElement.setAttribute("data-theme", saved);
+})();
+</script>
+</head>
+<body>
+<div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+<main>
+<nav class="sitebar" aria-label="Site"><a href="index.html">Overview</a> <b aria-current="page">Phantom model</b> <a href="reproduction.html">Paper reproduction</a> <a href="z0.html">Z0</a> <a href="z1.html">Z1</a> <a href="z2.html">Z2</a> <a href="z3.html">Z3</a> <a href="objective_dll.html">Objective DLL</a> <a href="patent_objectives.html">Patent objectives</a> <a href="user_designs.html">User designs</a> <a href="assumptions.html">Assumptions and log</a><button class="theme-toggle" id="theme-toggle" type="button">Light / dark</button></nav>
+<header class="top">
+  <p class="eyebrow">Model</p>
+  <h1>The tissue-phantom model</h1>
+  <p class="lede">A Monte Carlo of fluorescence scattered in brain-like tissue (Stage A), traced through the optics by RayCrafter's sequential tracer (Stage B).</p>
+</header>
+
+<section id="limits">
+<h2>Limits first</h2>
+<div class="callout warn"><strong class="h">Tissue properties are for 520 nm only</strong><p>The presets are the paper's values at 520 nm (fluorescein's emission peak; GFP peaks near 510 nm). RayCrafter records the wavelength but does not scale with it: another emission band needs l_s, g and n measured or scaled for that band (<a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/issues/37">#37</a>).</p></div><div class="callout warn"><strong class="h">No coating or Fresnel loss inside the objective</strong><p>Shares behind the objective are geometric. RayCrafter cannot coat an imported lens (raycrafter#316); a single-layer MgF₂ estimate is shown beside them on the reproduction page, never in a verdict (<a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/issues/45">#45</a>).</p><p class="cites">Decision log: <a href="assumptions.html#log-2026-12-07-wp5-objective-transmission-an-estimate-not-in-verdicts-decid">2026-12-07: WP5 objective transmission: an estimate, not in verdicts (decided, Rob)</a></p></div>
+</section>
+<section id="physics">
+<h2>Physics</h2>
+<p><strong>Stage A</strong> (non-sequential, <code>raycrafter/core/tissue_scattering.py</code>): photons start isotropically in an emitter inside a box of tissue, fly exponential free paths of mean l_s and scatter by the Henyey-Greenstein phase function of anisotropy g. Photons are equal-weight (absorption, if any, is an event), so collection counts rays. The box's sides and bottom absorb, as in the paper; photons leaving through the top are kept with their position and direction in the tissue.</p><p><strong>Stage B</strong> (sequential): the escaping photons become rays at the tissue top, the design's source plane, and are traced through the coverslip, immersion, objective and collection path, counting where each is lost. This is exact for a flat sample, because nothing above sends light back except the Fresnel reflections Stage A handles.</p>
+</section>
+<section id="presets">
+<h2>Parameters and presets</h2>
+<div class="scroll"><table><thead><tr><th>Preset</th><th class="num">l_s (um)</th><th class="num">g</th><th class="num">l_t = l_s/(1−g) (um)</th><th class="num">n</th><th>Absorption length (um)</th><th>Box (mm)</th><th class="num">λ (nm)</th></tr></thead><tbody><tr><td><code>Zinter 2011 l_s 50</code></td><td class="num">48.95</td><td class="num">0.9254</td><td class="num">656</td><td class="num">1.335</td><td>none</td><td>10 × 10 × 10</td><td class="num">520</td></tr><tr><td><code>Zinter 2011 l_s 75</code></td><td class="num">73.43</td><td class="num">0.9254</td><td class="num">984</td><td class="num">1.335</td><td>none</td><td>10 × 10 × 10</td><td class="num">520</td></tr><tr><td><code>Zinter 2011 l_s 100</code></td><td class="num">97.9</td><td class="num">0.9254</td><td class="num">1312</td><td class="num">1.335</td><td>none</td><td>10 × 10 × 10</td><td class="num">520</td></tr></tbody></table></div><p>The paper's "l_s = 50, 75, 100 um". Read from RayCrafter at the pinned commit. The paper's emitter is a 100 × 100 × 1 um box; for the user's designs it is a disc of the field radius. Paper set-up values: <a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/tree/main/paper/zinter_levene_2011_setup.json"><code>paper/zinter_levene_2011_setup.json</code></a>.</p>
+</section>
+<section id="fresnel">
+<h2>Fresnel handling</h2>
+<p>At the tissue top the photon meets the flat layers above (coverslip, immersion). With <code>fresnel=True</code> it reflects at each face with the unpolarised Fresnel reflectance (mean of s and p) and reflected photons go back into the tissue and keep scattering. With <code>fresnel=False</code> only total internal reflection reflects. These match Zemax NSC with ray splitting and polarisation both on, or both off.</p><p class="cites">Decision log: <a href="assumptions.html#log-2026-12-07-z1-modes-mirror-raycrafter-s-fresnel-modes-zrd-files-are-not">2026-12-07: Z1 modes mirror RayCrafter&#x27;s Fresnel modes; ZRD files are not kept</a></p>
+</section>
+<section id="geometry">
+<h2>Coverslip, detector and focus</h2>
+<ul><li><strong>Coverslip as a window:</strong> a normal window element just after the source plane, so its front face is the tissue top; rays are not refracted twice.</li><li><strong>H7422 acceptance as geometry:</strong> the paper's "22°" is the on-axis half-angle seen by the photocathode through the Ø7.2 mm bore behind the window. It is modelled as the bore's two stops and the Ø5 mm photocathode, not as one angle (<a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/issues/30">#30</a>, decided by Rob). The 1 mm window is assumed fused silica (not stated).</li><li><strong>Focus:</strong> the objective is in focus on the emitter at every depth; the patent's working distance behind the coverslip is a labelled variant.</li></ul><p class="cites">Decision log: <a href="assumptions.html#log-2026-12-07-wp5-reproduction-focus-on-the-emitter-decided-rob">2026-12-07: WP5 reproduction: focus on the emitter (decided, Rob)</a></p>
+</section>
+<section id="objectives">
+<h2>Objective models</h2>
+<ul><li><strong>Paraxial objective</strong> (user designs): Ø20 mm back aperture by default, Ø12 mm (NA 0.3 by the sine condition) for comparison (<a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/issues/24">#24</a>). A paraxial lens maps by tangents, so its collection solid angle is not that of a real objective.</li><li><strong>Patent objectives:</strong> Olympus XLUMPLFLN 20XW (the paper's), Nikon CFI75 LWD 16X W and Olympus LUMPLFLN40XW from their patents, with clear apertures (<a href="patent_objectives.html">status</a>).</li><li><strong>Virtual (aplanatic) objective:</strong> checked against the MRC-LMB Zemax DLL, using its rays only, because the DLL adds no optical-path term (<a href="objective_dll.html">DLL page</a>). A field limit is proposed (<a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/issues/6">#6</a>).</li></ul><p class="cites">Decision log entries: <a href="assumptions.html#log-2026-12-08-objective-dll-only-its-rays-are-used-5">2026-12-08: Objective DLL: only its rays are used (#5)</a> · <a href="assumptions.html#log-2026-12-07-nikon-16x-and-olympus-40x-from-patents-defaults-and-assumpti">2026-12-07: Nikon 16x and Olympus 40x from patents: defaults and assumptions (#53, logged at the coordinator&#x27;s request)</a></p>
+</section>
+
+<footer>Built from commit 0c9e0beb (the last to change the pages' sources or data)
+by <code>phantom_tools/site/build_site.py</code>.
+<a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom">Source on GitHub</a>.</footer>
+</main>
+</div>
+<script>
+document.getElementById("theme-toggle").addEventListener("click", function () {
+  var root = document.documentElement;
+  var dark = root.getAttribute("data-theme") === "dark" ||
+    (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  var next = dark ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
+});
+</script>
+</body>
+</html>

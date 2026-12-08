@@ -1,8 +1,7 @@
 name: tests
 
-# Lint and unit tests only. Nothing is built or published here: the HTML summaries are
-# generated locally and committed, and GitHub Pages
-# serves the repository root.
+# Lint and unit tests only. Nothing is built or published here: the site is generated locally
+# (phantom_tools/site/build_site.py) and committed, and GitHub Pages serves main's docs/ folder.
 on:
   push:
     branches:
