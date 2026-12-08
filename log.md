@@ -272,3 +272,35 @@ detail, and on records shorter than `NumSegments`. The C# itself has not been co
 ## 2026-12-08: Zemax output in git without the ray files
 **Decision:** commit `zemax_runs/` (meta.json, run.json, run.log, scene.zmx, sessions, comparison reports: about 10 MB) but not Z1's `rays.csv.gz`, which stay in Rob's Dropbox copy (Rob chose this).
 **Why:** the 42 ray files of the `rays100000` set are 1.4 GB, three are over GitHub's 100 MB limit; Git LFS was the alternative. The verdicts, the numbers behind them and the plots are in the committed reports; only re-running `compare-sample` needs the ray files.
+
+## 2026-12-08: Z2 (#33): scope, rays, places and the Zemax trace
+**Cut: Cousa.** Z2 runs the Zinter Optimised and Lens 2 only designs and `paraxial_collection` design 1.
+`cousa_collection` designs 1 and 4 are left out: RayCrafter's `save_zmx` refuses a black box, and
+evaluation's splice (`black_box_export.py`) exports only a box that is the bench's **last** element,
+whereas there the Cousa is the objective, at the front and turned round, and the space its surrogate's
+rays are defined in (air at the source, against the vendor's coverslip and SEAWATER) is still open (plan
+WP4.4). A front-box export would not fit before the Zemax licence ends (14 December); a follow-up is for the coordinator to decide.
+**Rays.** One Stage A run per design (`z2_make_inputs.py`): l_s 97.90 um, g 0.9254, n 1.335, depth 400 um,
+65 536 photons, seed 17, `fresnel=True`. Zinter designs: the paper's 100 x 100 x 1 um box, the designs
+as in the project file (in focus on the tissue top, not refocused for the depth: Z2 compares two tracers
+on the same rays, not collection). Paraxial design: a 1 um disc of the field radius (2 mm), at the
+design's 555 nm (the phantom's index kept at 1.335), the tissue directly under air as the design has no
+coverslip. The rays given to Zemax are RayCrafter's own launched rays (refracted into the source gap and
+stepped back to the source plane), so both sides trace identical rays. 47 759, 47 759 and 35 343 rays;
+the inputs (8 MB) are committed.
+**Places** (`z2_layout.py`): the objective's elements are one place (front surface, or inside up to the
+OBA), as RayCrafter's `scattered_collection` reports them; RayCrafter's "missed image" and "outside image
+opening" are one (Zemax tells them apart only as error against vignetting); Zemax rays that reach the
+image are put on or beside the detector by RayCrafter's own `detector.contains`. RayCrafter's places
+come from `objective_trace` and `_behind_objective` (private functions used, not copied); a
+surface-by-surface trace gives the first surface each ray is lost at, compared as a diagnostic (it
+agrees with the places for every ray of the three designs).
+**Zemax trace:** `CreateDirectUnpol` (real coordinates and direction cosines, not Hx/Hy/Px/Py) from
+surface 0, the object surface, which the `.zmx` puts on the source plane in the source medium; a check
+first traces two rays to surface 1 against a straight run through the object gap. Ray aiming is turned
+off (a direct trace does not use it). A glass Zemax lacks (old Ohara names) gets a model glass with
+RayCrafter's index at the wavelength, with a warning; `--glass model` does that everywhere. `--quick`
+takes 2000 rays spread through each file (Stage A writes the early, mostly unscattered photons first).
+**Verdict:** as the issue: place agreement >= 99.5 % and detector share within 0.5 points (of the rays
+traced) for real-lens designs. The rays are the same on both sides, so there is no sampling error: any
+difference is a ray the two tracers send to different places.

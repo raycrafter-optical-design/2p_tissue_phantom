@@ -28,6 +28,7 @@ dev = [
 
 [project.scripts]
 compare-sample = "phantom_tools.zemax.compare_sample:main"
+compare-sequential = "phantom_tools.zemax.compare_sequential:main"
 
 [build-system]
 requires = ["setuptools>=77"]
@@ -54,4 +55,4 @@ max-line-length = 120
 [tool.codespell]
 skip = '.git,*.json,*.zmx,*.ZMX,*.zda,*.ZDA,*.csv'
 check-hidden = true
-ignore-words-list = "nce,nd,ot,faceis"
+ignore-words-list = "nce,nd,ot,faceis,indx"
