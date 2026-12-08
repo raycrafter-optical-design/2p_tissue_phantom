@@ -250,6 +250,20 @@ after a fix the same command runs only what is missing (`--overwrite` redoes, mo
 `superseded\`). **Send back the printout and wait for Dropbox**; the agent then runs
 `uv run compare-sequential quick quick_model_glass full full_model_glass` on the Mac.
 
+**Rerun after 2026-12-08 (a minute or two each).** The first full sets did not trace every lost ray
+surface by surface, so for a few hundred rays per design the surface where Zemax stopped them is
+unknown. Zemax's error code says what went wrong (2: the ray missed a surface, 3: total internal
+reflection), not where; the place comes from the vignetting code or the per-surface trace. Runs now
+trace each lost ray to every surface. Run
+
+```
+& "$R\run_zemax.ps1" z2 --rays 50000
+& "$R\run_zemax.ps1" z2 --rays 50000 --glass model
+```
+
+which write new sets `rays50000` and `rays50000_model_glass` (every ray of each design), then
+`uv run compare-sequential rays50000 rays50000_model_glass` on the Mac.
+
 **What counts as a pass** (per design): the place each ray ends (stopped in front of the objective, at
 its front surface, inside it, at each element behind it, the image plane, beside the detector, or on
 it) agrees for at least **99.5 %** of the rays, and the share on the detector differs by at most

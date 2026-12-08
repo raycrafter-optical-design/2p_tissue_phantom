@@ -1,0 +1,563 @@
+{
+ "set": "quick_model_glass",
+ "verdict": "PASS",
+ "designs": [
+  {
+   "design": "zinter_optimised",
+   "design_name": "0 Optimised (paper)",
+   "real_lenses": true,
+   "escaped": 47759,
+   "not_launched": 0,
+   "rays_compared": 2000,
+   "agreement": 1.0,
+   "agreement_min": 0.995,
+   "detector_fraction_raycrafter": 0.195,
+   "detector_fraction_zemax": 0.195,
+   "detector_difference_points": 0.0,
+   "detector_difference_max_points": 0.5,
+   "rays_error_surface_unknown": 0,
+   "rays_past_front_in_either": 668,
+   "agreement_past_front": 1.0,
+   "detector_relative_difference": 0.0,
+   "verdict": "PASS",
+   "reasons": [],
+   "places": {
+    "beside the detector": {
+     "raycrafter": 69,
+     "zemax": 69
+    },
+    "detector": {
+     "raycrafter": 390,
+     "zemax": 390
+    },
+    "element 11: Dichroic 1 clear aperture (\u00d838)": {
+     "raycrafter": 2,
+     "zemax": 2
+    },
+    "element 12: Lens 1 (OptoSigma 011-2570-A55, derived)": {
+     "raycrafter": 7,
+     "zemax": 7
+    },
+    "element 16: H7422 bore stop (PMT end)": {
+     "raycrafter": 4,
+     "zemax": 4
+    },
+    "inside the objective (past its front, lost before the OBA)": {
+     "raycrafter": 196,
+     "zemax": 196
+    },
+    "objective front surface (not at the OFA)": {
+     "raycrafter": 1332,
+     "zemax": 1332
+    }
+   },
+   "disagreements": [],
+   "diagnostics": {
+    "first_lost_surface_agreement": 1.0,
+    "raycrafter_places_against_its_surface_trace": 1.0,
+    "image_position": {
+     "rays_reaching_image_in_both": 459,
+     "x_max_difference": 1.1715783898580412e-10,
+     "x_median_difference": 3.236588774768734e-11,
+     "y_max_difference": 1.1080159012522017e-10,
+     "y_median_difference": 3.2937208516159444e-11,
+     "L_max_difference": 1.5625294461085737e-11,
+     "L_median_difference": 4.503598882710236e-12,
+     "M_max_difference": 1.524309845013505e-11,
+     "M_median_difference": 4.41383821853103e-12
+    }
+   },
+   "zemax": {
+    "warnings": [],
+    "ray_limit": 2000,
+    "index_max_difference": 9.667822098435863e-13,
+    "glasses_replaced": [
+     {
+      "surface": 0,
+      "material_in_file": "1.33,55.8",
+      "nd": 1.3328190068786703,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 1,
+      "material_in_file": "N-BK7",
+      "nd": 1.516789357405547,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 2,
+      "material_in_file": "1.33,55.9",
+      "nd": 1.3337073697535293,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 3,
+      "material_in_file": "LITHOSIL-Q",
+      "nd": 1.4582661822960716,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 4,
+      "material_in_file": "S-YGH51",
+      "nd": 1.7560983693805727,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 6,
+      "material_in_file": "S-FPL51Y",
+      "nd": 1.4963263038094736,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 8,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 9,
+      "material_in_file": "FPL53",
+      "nd": 1.437824050969923,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 11,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 12,
+      "material_in_file": "FPL53",
+      "nd": 1.437824050969923,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 13,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 15,
+      "material_in_file": "S-FPL51Y",
+      "nd": 1.4963263038094736,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 16,
+      "material_in_file": "BPM4",
+      "nd": 1.6152372356559475,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 18,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 19,
+      "material_in_file": "FPL53",
+      "nd": 1.437824050969923,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 21,
+      "material_in_file": "S-FPL51Y",
+      "nd": 1.4963263038094736,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 23,
+      "material_in_file": "FPL53",
+      "nd": 1.437824050969923,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 24,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 26,
+      "material_in_file": "S-BSL7",
+      "nd": 1.5163209463687712,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 27,
+      "material_in_file": "PBM2Y",
+      "nd": 1.623137194747162,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 31,
+      "material_in_file": "N-BK7",
+      "nd": 1.516789357405547,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 33,
+      "material_in_file": "N-BK7",
+      "nd": 1.516789357405547,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 35,
+      "material_in_file": "SILICA",
+      "nd": 1.4582915785438828,
+      "vd": 64.0,
+      "dpgf": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "design": "zinter_lens2_only",
+   "design_name": "1 Lens 2 only",
+   "real_lenses": true,
+   "escaped": 47759,
+   "not_launched": 0,
+   "rays_compared": 2000,
+   "agreement": 1.0,
+   "agreement_min": 0.995,
+   "detector_fraction_raycrafter": 0.1825,
+   "detector_fraction_zemax": 0.1825,
+   "detector_difference_points": 0.0,
+   "detector_difference_max_points": 0.5,
+   "rays_error_surface_unknown": 0,
+   "rays_past_front_in_either": 668,
+   "agreement_past_front": 1.0,
+   "detector_relative_difference": 0.0,
+   "verdict": "PASS",
+   "reasons": [],
+   "places": {
+    "beside the detector": {
+     "raycrafter": 2,
+     "zemax": 2
+    },
+    "detector": {
+     "raycrafter": 365,
+     "zemax": 365
+    },
+    "element 11: Dichroic 1 clear aperture (\u00d838)": {
+     "raycrafter": 2,
+     "zemax": 2
+    },
+    "element 12: Lens 2 (LA1805-A)": {
+     "raycrafter": 103,
+     "zemax": 103
+    },
+    "inside the objective (past its front, lost before the OBA)": {
+     "raycrafter": 196,
+     "zemax": 196
+    },
+    "objective front surface (not at the OFA)": {
+     "raycrafter": 1332,
+     "zemax": 1332
+    }
+   },
+   "disagreements": [],
+   "diagnostics": {
+    "first_lost_surface_agreement": 1.0,
+    "raycrafter_places_against_its_surface_trace": 1.0,
+    "image_position": {
+     "rays_reaching_image_in_both": 367,
+     "x_max_difference": 7.961982184667704e-10,
+     "x_median_difference": 4.047739921020366e-11,
+     "y_max_difference": 9.101048803472622e-10,
+     "y_median_difference": 3.884692567623915e-11,
+     "L_max_difference": 4.480416038177282e-11,
+     "L_median_difference": 1.0934420036079473e-11,
+     "M_max_difference": 4.9744652841354764e-11,
+     "M_median_difference": 1.1297088264861088e-11
+    }
+   },
+   "zemax": {
+    "warnings": [],
+    "ray_limit": 2000,
+    "index_max_difference": 9.667822098435863e-13,
+    "glasses_replaced": [
+     {
+      "surface": 0,
+      "material_in_file": "1.33,55.8",
+      "nd": 1.3328190068786703,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 1,
+      "material_in_file": "N-BK7",
+      "nd": 1.516789357405547,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 2,
+      "material_in_file": "1.33,55.9",
+      "nd": 1.3337073697535293,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 3,
+      "material_in_file": "LITHOSIL-Q",
+      "nd": 1.4582661822960716,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 4,
+      "material_in_file": "S-YGH51",
+      "nd": 1.7560983693805727,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 6,
+      "material_in_file": "S-FPL51Y",
+      "nd": 1.4963263038094736,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 8,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 9,
+      "material_in_file": "FPL53",
+      "nd": 1.437824050969923,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 11,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 12,
+      "material_in_file": "FPL53",
+      "nd": 1.437824050969923,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 13,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 15,
+      "material_in_file": "S-FPL51Y",
+      "nd": 1.4963263038094736,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 16,
+      "material_in_file": "BPM4",
+      "nd": 1.6152372356559475,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 18,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 19,
+      "material_in_file": "FPL53",
+      "nd": 1.437824050969923,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 21,
+      "material_in_file": "S-FPL51Y",
+      "nd": 1.4963263038094736,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 23,
+      "material_in_file": "FPL53",
+      "nd": 1.437824050969923,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 24,
+      "material_in_file": "SSL2",
+      "nd": 1.5302585495271077,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 26,
+      "material_in_file": "S-BSL7",
+      "nd": 1.5163209463687712,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 27,
+      "material_in_file": "PBM2Y",
+      "nd": 1.623137194747162,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 31,
+      "material_in_file": "N-BK7",
+      "nd": 1.516789357405547,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 33,
+      "material_in_file": "SILICA",
+      "nd": 1.4582915785438828,
+      "vd": 64.0,
+      "dpgf": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "design": "paraxial_design1",
+   "design_name": "1 DFM2/M + AC508-100-A + ACL2520U-A",
+   "real_lenses": true,
+   "escaped": 35343,
+   "not_launched": 0,
+   "rays_compared": 2000,
+   "agreement": 1.0,
+   "agreement_min": 0.995,
+   "detector_fraction_raycrafter": 0.1225,
+   "detector_fraction_zemax": 0.1225,
+   "detector_difference_points": 0.0,
+   "detector_difference_max_points": 0.5,
+   "rays_error_surface_unknown": 0,
+   "rays_past_front_in_either": 517,
+   "agreement_past_front": 1.0,
+   "detector_relative_difference": 0.0,
+   "verdict": "PASS",
+   "reasons": [],
+   "places": {
+    "beside the detector": {
+     "raycrafter": 13,
+     "zemax": 13
+    },
+    "detector": {
+     "raycrafter": 245,
+     "zemax": 245
+    },
+    "element 2: Back of collection cube": {
+     "raycrafter": 23,
+     "zemax": 23
+    },
+    "element 3: L1 AC508-100-A (2\")": {
+     "raycrafter": 10,
+     "zemax": 10
+    },
+    "element 4: DFM2/M entrance port (\u00d848.3)": {
+     "raycrafter": 8,
+     "zemax": 8
+    },
+    "element 6: L2 ACL2520U-A (1\" asphere)": {
+     "raycrafter": 90,
+     "zemax": 90
+    },
+    "inside the objective (past its front, lost before the OBA)": {
+     "raycrafter": 128,
+     "zemax": 128
+    },
+    "objective front surface (not at the OFA)": {
+     "raycrafter": 1483,
+     "zemax": 1483
+    }
+   },
+   "disagreements": [],
+   "diagnostics": {
+    "first_lost_surface_agreement": 1.0,
+    "raycrafter_places_against_its_surface_trace": 1.0,
+    "image_position": {
+     "rays_reaching_image_in_both": 258,
+     "x_max_difference": 2.427872347610105e-07,
+     "x_median_difference": 1.0992934340592342e-10,
+     "y_max_difference": 2.6108056161433524e-07,
+     "y_median_difference": 8.6617268912903e-11,
+     "L_max_difference": 4.161599564955765e-09,
+     "L_median_difference": 2.7143842729060452e-12,
+     "M_max_difference": 3.0763305236547467e-09,
+     "M_median_difference": 3.3585079162179454e-12
+    }
+   },
+   "zemax": {
+    "warnings": [
+     "INDX gave 1.0 for the object surface: RayCrafter's index 1.0 is assumed for it"
+    ],
+    "ray_limit": 2000,
+    "index_max_difference": 6.032951915813101e-13,
+    "glasses_replaced": [
+     {
+      "surface": 4,
+      "material_in_file": "N-BAF10",
+      "nd": 1.6706968860817097,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 5,
+      "material_in_file": "SF10",
+      "nd": 1.730776239246418,
+      "vd": 64.0,
+      "dpgf": 0.0
+     },
+     {
+      "surface": 9,
+      "material_in_file": "B270",
+      "nd": 1.523212993660648,
+      "vd": 64.0,
+      "dpgf": 0.0
+     }
+    ]
+   }
+  }
+ ]
+}

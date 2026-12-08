@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-08",
+ "seconds": 0.8,
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "design": "paraxial_design1",
+  "set": "quick_model_glass",
+  "ray_limit": 2000,
+  "glass": "model"
+ },
+ "summary": {
+  "manifest_sha256": {
+   "design.zmx": "d347ee8d764a26c3b2913f51992dc89a5003cd8aa4bbd6c85ff8cdcac139201b",
+   "rays.npz": "b65796970b1644a258895403c1fb4f618485e5e9e5f091670c98b23f1afa2806",
+   "raycrafter_fates.npz": "fe34eb9bd8609d38f326bfa3a4821dacb0884781de3a25fe67e517ecec88b61e"
+  },
+  "rays": 2000,
+  "not_ok": 0,
+  "error_missed": 856,
+  "error_tir": 0,
+  "vignetted": 1712,
+  "clear": 258,
+  "trace_seconds": 0.03,
+  "surface_agreement": {
+   "fraction": 0.971,
+   "differing": 58,
+   "most_common": {
+    "RayCrafter 9 / Zemax 2": 30,
+    "RayCrafter 3 / Zemax 2": 9,
+    "RayCrafter 9 / Zemax 3": 6,
+    "RayCrafter 4 / Zemax 2": 6,
+    "RayCrafter 7 / Zemax 2": 4
+   }
+  }
+ },
+ "failed_steps": [],
+ "warnings": [
+  "INDX gave 1.0 for the object surface: RayCrafter's index 1.0 is assumed for it"
+ ],
+ "complete": true,
+ "written": [
+  "system.json",
+  "traced_rays.csv.gz",
+  "per_surface.npz"
+ ]
+}

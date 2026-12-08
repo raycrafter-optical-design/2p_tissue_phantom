@@ -1,0 +1,89 @@
+{
+ "options": {
+  "check": false,
+  "list": false,
+  "quick": true,
+  "rays": null,
+  "designs": null,
+  "glass": "model",
+  "overwrite": false
+ },
+ "designs": {
+  "zinter_optimised": {
+   "manifest_sha256": {
+    "design.zmx": "d24e8ece263035cd3716589c20a2bcfd3515d35f0a19710d173bb02346a2dba4",
+    "rays.npz": "91ab935df635de5bd088dc00726ec6fabea7cf50d49185ff2445486504593696",
+    "raycrafter_fates.npz": "348cfc0a315b3ab7235760788be82ebda4abd7e0a12a709f9489df8613d16b5d"
+   },
+   "rays": 2000,
+   "not_ok": 0,
+   "error_missed": 897,
+   "error_tir": 0,
+   "vignetted": 1515,
+   "clear": 459,
+   "trace_seconds": 0.06,
+   "surface_agreement": {
+    "fraction": 0.5609999999999999,
+    "differing": 878,
+    "most_common": {
+     "RayCrafter 3 / Zemax 2": 775,
+     "RayCrafter 17 / Zemax 3": 21,
+     "RayCrafter 19 / Zemax 2": 10,
+     "RayCrafter 18 / Zemax 2": 8,
+     "RayCrafter 15 / Zemax 3": 6
+    }
+   }
+  },
+  "zinter_lens2_only": {
+   "manifest_sha256": {
+    "design.zmx": "703dd3023424df232cd763dd685dd3b4135e6b49ff03f76e599c901d285f947d",
+    "rays.npz": "91ab935df635de5bd088dc00726ec6fabea7cf50d49185ff2445486504593696",
+    "raycrafter_fates.npz": "a145021879874ce0c8a2bfedcbfc9a9b0593e6b79ffe2a449dad78fb9bf17342"
+   },
+   "rays": 2000,
+   "not_ok": 0,
+   "error_missed": 1294,
+   "error_tir": 0,
+   "vignetted": 1525,
+   "clear": 367,
+   "trace_seconds": 0.03,
+   "surface_agreement": {
+    "fraction": 0.36050000000000004,
+    "differing": 1279,
+    "most_common": {
+     "RayCrafter 3 / Zemax 2": 1020,
+     "RayCrafter 31 / Zemax 2": 82,
+     "RayCrafter 23 / Zemax 2": 22,
+     "RayCrafter 17 / Zemax 3": 21,
+     "RayCrafter 19 / Zemax 2": 19
+    }
+   }
+  },
+  "paraxial_design1": {
+   "manifest_sha256": {
+    "design.zmx": "d347ee8d764a26c3b2913f51992dc89a5003cd8aa4bbd6c85ff8cdcac139201b",
+    "rays.npz": "b65796970b1644a258895403c1fb4f618485e5e9e5f091670c98b23f1afa2806",
+    "raycrafter_fates.npz": "fe34eb9bd8609d38f326bfa3a4821dacb0884781de3a25fe67e517ecec88b61e"
+   },
+   "rays": 2000,
+   "not_ok": 0,
+   "error_missed": 856,
+   "error_tir": 0,
+   "vignetted": 1712,
+   "clear": 258,
+   "trace_seconds": 0.03,
+   "surface_agreement": {
+    "fraction": 0.971,
+    "differing": 58,
+    "most_common": {
+     "RayCrafter 9 / Zemax 2": 30,
+     "RayCrafter 3 / Zemax 2": 9,
+     "RayCrafter 9 / Zemax 3": 6,
+     "RayCrafter 4 / Zemax 2": 6,
+     "RayCrafter 7 / Zemax 2": 4
+    }
+   }
+  }
+ },
+ "failed": []
+}

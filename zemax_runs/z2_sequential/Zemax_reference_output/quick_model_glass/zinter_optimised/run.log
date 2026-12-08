@@ -1,0 +1,5 @@
+2026-12-08 18:01:33,484 == zinter_optimised
+2026-12-08 18:01:33,877    tracing 2000 rays from surface 0 to 39
+2026-12-08 18:01:33,998    first stopping surface as RayCrafter's: 56.1000% (878 rays differ) {'RayCrafter 3 / Zemax 2': 775, 'RayCrafter 17 / Zemax 3': 21, 'RayCrafter 19 / Zemax 2': 10, 'RayCrafter 18 / Zemax 2': 8, 'RayCrafter 15 / Zemax 3': 6}
+2026-12-08 18:01:34,006    tracing the same rays to each of surfaces 1 to 39
+2026-12-08 18:01:37,081    2000 rays: 459 clear, 1515 vignetted, 897 missed a surface, 0 TIR (3.6 s)

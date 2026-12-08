@@ -24,10 +24,12 @@ operand), and traces every ray of ``rays.npz`` with the batch ray trace ``Create
   ray's coordinates are in that surface's frame, and Zemax carries it through the object gap to
   surface 1. A check traces two rays to surface 1 first and stops the design if they do not land
   where a straight run through the object gap puts them (``start_surface_check``);
-- to the image surface. Each ray's ``ReadNextResult`` is kept as it is: error code (the surface
-  where the trace failed: positive, missed it; negative, total internal reflection), vignetting
-  code (the first surface whose aperture stopped it; 0 for none) and x, y, z, L, M, N at the image
-  surface, with the surface normal and the last value Zemax gives (intensity).
+- to the image surface. Each ray's ``ReadNextResult`` is kept as it is: error code (the kind of
+  error, not its surface: 2 the ray missed a surface, 3 total internal reflection, as Z2's own
+  output shows, see ``compare_sequential``), vignetting code (the first surface whose aperture
+  stopped it; 0 for none; Zemax traces on past it) and x, y, z, L, M, N at the image surface (at
+  the failing surface for a ray with an error), with the surface normal and the last value Zemax
+  gives (intensity).
 
 Glass: Zemax uses the glasses the file names. If it has no index for one (an old Ohara name, say),
 that surface gets a model glass whose index at the wavelength is RayCrafter's (``manifest.json``),
@@ -65,7 +67,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from phantom_tools.zemax import z2_layout as layout  # noqa: E402
-from phantom_tools.zemax.compare_sequential import first_stopping_surface  # noqa: E402
+from phantom_tools.zemax.compare_sequential import (  # noqa: E402
+    MISSED_SURFACE_CODE,
+    TIR_CODE,
+    first_stopping_surface,
+)
 from phantom_tools.zemax.zemax_session import (  # noqa: E402
     LOG,
     Run,
@@ -77,7 +83,7 @@ from phantom_tools.zemax.zemax_session import (  # noqa: E402
     start_logging,
 )
 
-PER_SURFACE_NAME = "per_surface.npz"  # --quick: every ray at every surface
+PER_SURFACE_NAME = layout.PER_SURFACE_NAME  # --quick: every ray at every surface
 CHUNK_RAYS = 10_000  # rays per batch ray trace
 WAVE_NUMBER = 1  # the .zmx has one wavelength
 START_CHECK_TOLERANCE_MM = 1e-6
@@ -435,8 +441,8 @@ def summary_of(replies: list[tuple]) -> dict[str, Any]:
     return {
         "rays": len(replies),
         "not_ok": int((~ok).sum()),
-        "error_missed": int((errors > 0).sum()),
-        "error_tir": int((errors < 0).sum()),
+        "error_missed": int((errors == MISSED_SURFACE_CODE).sum()),
+        "error_tir": int((errors == TIR_CODE).sum()),
         "vignetted": int((vignetted > 0).sum()),
         "clear": int(((errors == 0) & (vignetted == 0)).sum()),
     }
@@ -476,10 +482,17 @@ def trace_design(run: Run, key: str, limit: int | None, work: Path) -> dict[str,
         )
     except Exception as error:  # noqa: BLE001  (a check only; the comparison does it again)
         run.warn(f"the surface check could not be made: {error}")
-    if limit is not None and limit <= layout.QUICK_RAY_COUNT:
-        LOG.info("   tracing the same rays to each of surfaces 1 to %d", image)
+    quick = limit is not None and limit <= layout.QUICK_RAY_COUNT
+    chosen = rays_to_trace_each_surface(rays, replies, quick)
+    if chosen["x"].size:
+        LOG.info(
+            "   tracing %s (%d rays) to each of surfaces 1 to %d",
+            "the same rays" if quick else "the rays with an error and no vignetting",
+            chosen["x"].size,
+            image,
+        )
         try:
-            trace_every_surface(run, rays, image, manifest["start_surface"])
+            trace_every_surface(run, chosen, image, manifest["start_surface"])
         except Exception as error:  # noqa: BLE001  (extra data; the main result is kept)
             run.warn(f"the per-surface trace failed: {type(error).__name__}: {error}")
     LOG.info(
@@ -492,6 +505,19 @@ def trace_design(run: Run, key: str, limit: int | None, work: Path) -> dict[str,
         time.monotonic() - started,
     )
     return {"manifest_sha256": manifest["sha256"], **summary}
+
+
+def rays_to_trace_each_surface(
+    rays: dict[str, np.ndarray], replies: list[tuple], quick: bool
+) -> dict[str, np.ndarray]:
+    """The rays to trace to each surface: all of a quick set's; otherwise those with an error and
+    no vignetting, the only ones whose stopping surface the trace to the image does not give
+    (the error code is the kind of error, not its surface: ``compare_sequential``)."""
+    if quick:
+        return rays
+    codes = np.array([reply[2:4] for reply in replies], dtype=int).reshape(-1, 2)
+    unplaced = (codes[:, 0] != 0) & (codes[:, 1] == 0)
+    return {name: values[unplaced] for name, values in rays.items()}
 
 
 def surface_agreement(key: str, ray_ids: np.ndarray, replies: list[tuple]) -> dict[str, Any]:

@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-08",
+ "seconds": 2.2,
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "design": "zinter_lens2_only",
+  "set": "quick_model_glass",
+  "ray_limit": 2000,
+  "glass": "model"
+ },
+ "summary": {
+  "manifest_sha256": {
+   "design.zmx": "703dd3023424df232cd763dd685dd3b4135e6b49ff03f76e599c901d285f947d",
+   "rays.npz": "91ab935df635de5bd088dc00726ec6fabea7cf50d49185ff2445486504593696",
+   "raycrafter_fates.npz": "a145021879874ce0c8a2bfedcbfc9a9b0593e6b79ffe2a449dad78fb9bf17342"
+  },
+  "rays": 2000,
+  "not_ok": 0,
+  "error_missed": 1294,
+  "error_tir": 0,
+  "vignetted": 1525,
+  "clear": 367,
+  "trace_seconds": 0.03,
+  "surface_agreement": {
+   "fraction": 0.36050000000000004,
+   "differing": 1279,
+   "most_common": {
+    "RayCrafter 3 / Zemax 2": 1020,
+    "RayCrafter 31 / Zemax 2": 82,
+    "RayCrafter 23 / Zemax 2": 22,
+    "RayCrafter 17 / Zemax 3": 21,
+    "RayCrafter 19 / Zemax 2": 19
+   }
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "complete": true,
+ "written": [
+  "system.json",
+  "traced_rays.csv.gz",
+  "per_surface.npz"
+ ]
+}
