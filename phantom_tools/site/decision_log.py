@@ -37,6 +37,11 @@ class LogEntry:
     body: str
 
     @property
+    def display_title(self) -> str:
+        """The title with its first letter capitalised (some entries start lower case)."""
+        return self.title[:1].upper() + self.title[1:]
+
+    @property
     def anchor(self) -> str:
         """A stable HTML id from the date and title."""
         words = re.sub(r"[^a-z0-9]+", "-", self.title.lower()).strip("-")
@@ -44,12 +49,16 @@ class LogEntry:
 
     @property
     def status(self) -> str:
-        """ "proposed" if the entry says it awaits Rob, "decided (Rob)" if it records Rob's
-        decision, else "logged" (an agent's recorded choice or a run's result)."""
+        """ "proposed" if the entry says it awaits Rob; "decided (Rob, via the coordinator)" or
+        "decided (Rob)" if it records Rob's decision; else "logged" (an agent's recorded choice
+        or a run's result)."""
         text = f"{self.title}\n{self.body}"
         if re.search(r"proposed, awaiting Rob|\(proposed", text):
             return "proposed"
-        if re.search(r"decided, Rob|\(decided|Decision \(Rob\)|Decided by Rob|Rob accepted", text):
+        if "Rob via the coordinator" in text:
+            return "decided (Rob, via the coordinator)"
+        decided = r"decided, Rob|\(decided|Decision \(Rob\)|Decided by Rob|Rob accepted"
+        if re.search(decided + r"|Rob's decisions\b|Rob chose", text):
             return "decided (Rob)"
         return "logged"
 
@@ -100,7 +109,7 @@ def cite(entries: list[LogEntry], *title_fragments: str) -> str:
         entry = find_entry(entries, fragment)
         links.append(
             f'<a href="assumptions.html#{entry.anchor}">{escape(entry.date)}: '
-            f"{inline_markdown(entry.title, link_issues=False)}</a>"
+            f"{inline_markdown(entry.display_title, link_issues=False)}</a>"
         )
     label = "Decision log" if len(links) == 1 else "Decision log entries"
     return f'<p class="cites">{label}: ' + " · ".join(links) + "</p>"

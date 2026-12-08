@@ -58,7 +58,8 @@ FRAME = """<!doctype html>
 
 @@BODY@@
 
-<footer>Generated from <code>main</code> at @@COMMIT@@ by <code>phantom_tools/site/build_site.py</code>.
+<footer>Built from commit @@COMMIT@@ (the last to change the pages' sources or data)
+by <code>phantom_tools/site/build_site.py</code>.
 <a href="@@REPOSITORY@@">Source on GitHub</a>.</footer>
 </main>
 </div>

@@ -27,6 +27,19 @@ from phantom_tools.site.pages_sample import z0_page, z1_page
 from phantom_tools.site.pages_user_designs import user_designs_page
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+
+# What the pages are built from: a change in any of these moves the footer's commit.
+SOURCE_PATHS = (
+    "phantom_tools/site",
+    "phantom_tools/paper.py",
+    "zemax_runs",
+    "reproduction",
+    "paper",
+    "objectives",
+    "user_designs",
+    "log.md",
+    "pyproject.toml",
+)
 STYLE_SHEET = Path(__file__).with_name("style.css")
 
 PAGE_BUILDERS = (
@@ -45,7 +58,9 @@ PAGE_BUILDERS = (
 
 
 def source_commit(repository_root: Path) -> str:
-    """The short hash of the checkout's HEAD, marked if the working tree has changes."""
+    """The short hash of the last commit that changed the site's sources or data, marked if any
+    of them has uncommitted changes. Committing docs/ does not move it, so rebuilding a committed
+    site gives identical files."""
 
     def git(*arguments: str) -> str:
         return subprocess.run(
@@ -55,8 +70,8 @@ def source_commit(repository_root: Path) -> str:
             text=True,
         ).stdout.strip()
 
-    commit = git("rev-parse", "--short=8", "HEAD")
-    changed = git("status", "--porcelain", "--untracked-files=no", "--", ":!docs")
+    commit = git("log", "-1", "--format=%h", "--abbrev=8", "--", *SOURCE_PATHS)
+    changed = git("status", "--porcelain", "--untracked-files=no", "--", *SOURCE_PATHS)
     return commit + (" (with uncommitted changes)" if changed else "")
 
 

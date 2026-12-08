@@ -65,8 +65,9 @@ def glance_rows(context: SiteContext) -> list[list[str]]:
             '<a href="reproduction.html">Paper reproduction (WP5)</a>',
             chip("FAIL" if failing else "PASS"),
             escape(
-                f"{failing} of {total} checks fail against the paper's digitised values; "
-                "Zemax (Z3) agrees with RayCrafter on the same set-up."
+                f"{failing} of {total} checks fail against the paper's digitised values. Zemax "
+                "(Z3) agrees with RayCrafter on a subset (l_s 97.9 um, Optimised and Lens 2 "
+                "only, no Fresnel)."
             ),
         ]
     )
@@ -391,6 +392,17 @@ KEY_ASSUMPTIONS = (
 )
 
 
+# Opens the collapsed log entry a link points at (on load and when the #anchor changes).
+OPEN_TARGET_SCRIPT = """<script>
+function openTarget() {
+  var target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target && target.tagName === "DETAILS") { target.open = true; target.scrollIntoView(); }
+}
+window.addEventListener("hashchange", openTarget);
+openTarget();
+</script>"""
+
+
 def assumptions_page(context: SiteContext) -> Page:
     """Key assumptions and caveats, then every decision-log entry."""
     entries = context.log_entries
@@ -401,7 +413,7 @@ def assumptions_page(context: SiteContext) -> Page:
             entry = find_entry(entries, fragment)
             links.append(
                 f'<a href="#{entry.anchor}">Log, {escape(entry.date)}: '
-                f"{inline_markdown(entry.title, link_issues=False)}</a>"
+                f"{inline_markdown(entry.display_title, link_issues=False)}</a>"
             )
         if extra:
             links.append(extra)
@@ -414,17 +426,21 @@ def assumptions_page(context: SiteContext) -> Page:
     index_rows = [
         [
             escape(entry.date),
-            f'<a href="#{entry.anchor}">{inline_markdown(entry.title, link_issues=False)}</a>',
+            f'<a href="#{entry.anchor}">{inline_markdown(entry.display_title, link_issues=False)}</a>',
             escape(entry.status),
             inline_markdown(first_sentence(entry.body)),
         ]
         for entry in entries
     ]
-    full_entries = "".join(
-        f'<div class="log-entry" id="{entry.anchor}"><h3>{escape(entry.date)}: '
-        f'{inline_markdown(entry.title)}</h3><p class="cites">Status: {escape(entry.status)}</p>'
-        f"{markdown_blocks_to_html(entry.body)}</div>"
-        for entry in entries
+    # Each entry collapsed (the table above stays open); a link to one opens it (script).
+    full_entries = (
+        "".join(
+            f'<details class="drilldown log-entry" id="{entry.anchor}"><summary>'
+            f"{escape(entry.date)}: {inline_markdown(entry.display_title, link_issues=False)} "
+            f"({escape(entry.status)})</summary>{markdown_blocks_to_html(entry.body)}</details>"
+            for entry in entries
+        )
+        + OPEN_TARGET_SCRIPT
     )
     body = "\n".join(
         [

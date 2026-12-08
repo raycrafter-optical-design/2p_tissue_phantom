@@ -246,3 +246,26 @@ def test_site_builds_from_the_repository_with_no_broken_links(tmp_path):
     assert broken_links(tmp_path / "docs") == []
     landing = (tmp_path / "docs" / "index.html").read_text(encoding="utf-8")
     assert "digitised" in landing and "chip bad" in landing
+
+
+def test_status_reads_robs_decisions_in_the_body_and_via_the_coordinator():
+    log = """## 2026-12-07: Set-up
+**Why:** Rob's decisions at the start of the project.
+
+## 2026-12-08: Output in git
+**Decision:** commit the reports (Rob chose this).
+
+## 2026-12-07: Tolerances (decided, Rob via the coordinator)
+**Decision:** x.
+
+## 2026-12-08: a reference run
+**Decision:** raw data only, pending Rob's decision on whether to use them.
+"""
+    entries = parse_log(log)
+    assert [entry.status for entry in entries] == [
+        "decided (Rob)",
+        "decided (Rob)",
+        "decided (Rob, via the coordinator)",
+        "logged",  # "pending Rob's decision" is not a decision
+    ]
+    assert entries[3].display_title == "A reference run"

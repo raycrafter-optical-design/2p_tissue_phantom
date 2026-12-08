@@ -497,7 +497,8 @@ def patent_objectives_page(context: SiteContext) -> Page:
                     f"({issue_link(325, 'raycrafter')}). This accounts for the ray-by-ray rows "
                     "(position, slope, stopped rays, rim rays); totals such as RMS spot are "
                     "unaffected. Whether it also explains the footprint-limit and surface rows "
-                    "is not established here.</p>",
+                    'is not established here. The "3 warnings" settings rows come from Zemax\'s '
+                    "RMSField analysis aborting, not from #325.</p>",
                     kind="warn",
                 )
                 + "".join(blocks)

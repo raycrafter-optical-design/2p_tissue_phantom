@@ -95,6 +95,12 @@ def sensitivity_table(rows: list[dict]) -> str:
     )
 
 
+def photons_per_depth(results: dict) -> str:
+    """The photons traced per depth (all replicates together), or their range if they differ."""
+    counts = sorted({count for run in results["runs"] for count in run["photons"]})
+    return f"{counts[0]:,}" if len(counts) == 1 else f"{counts[0]:,} to {counts[-1]:,}"
+
+
 def count_failures(rows: list[dict]) -> tuple[int, int]:
     """(failing, total) checks."""
     return sum(not row["passed"] for row in rows), len(rows)
@@ -128,10 +134,11 @@ def reproduction_page(context: SiteContext) -> Page:
         "depth where the paper falls.</li></ul>",
     )
     z3_note = callout(
-        "Zemax agrees with RayCrafter on this set-up",
-        "<p>Z3 traces the same geometry in Zemax NSC and passes at every place and depth "
-        '(<a href="z3.html">Z3</a>). So the differences from the paper are in the set-up or in '
-        "the paper's own model, not in RayCrafter's tracing.</p>",
+        "Zemax agrees with RayCrafter on a subset",
+        "<p>Z3 traces this geometry in Zemax NSC for a subset (l_s 97.9 um, Optimised and Lens 2 "
+        'only, no Fresnel) and passes at every place and depth (<a href="z3.html">Z3</a>). '
+        "HC125, Lens 1 only, No lenses, the other l_s and the Fresnel mode were not traced in "
+        "Zemax.</p>",
         kind="info",
     )
     open_45 = callout(
@@ -139,7 +146,8 @@ def reproduction_page(context: SiteContext) -> Page:
         "<p>Opened on the first run, where the OBA was high and the OFA fell with depth. In focus "
         "on the emitter the OFA trend checks now pass (table below). The OBA level remains 5–7 "
         "points high: our shares are geometric, with no coating or Fresnel loss in the objective. "
-        "Whether to show the OBA geometric, × transmission or both is Rob's decision.</p>",
+        "Rob decided the × T curves are shown as an estimate, never in a verdict.</p>"
+        + cite(entries, "WP5 objective transmission"),
         kind="warn",
     )
     figures_html = "".join(
@@ -156,9 +164,10 @@ def reproduction_page(context: SiteContext) -> Page:
                 "verdict",
                 "Verdict",
                 f"<p>{chip('FAIL')} RayCrafter (commit <code>{escape(in_focus['raycrafter_pin'][:7])}"
-                f"</code>, {in_focus['photons_requested_per_depth']:,} photons a depth in "
+                f"</code>, {photons_per_depth(in_focus)} photons a depth in "
                 f"{in_focus['replicates']} replicates, depths every 25 um) against the paper's "
-                f"values, all {DIGITISED} by eye (±1–2 points). Nothing is tuned.</p>"
+                f"values, all {DIGITISED} by eye (±1–2 points). Nothing is tuned. The "
+                "tolerances are proposed, awaiting Rob's review (decision log, below).</p>"
                 + tally(
                     [
                         (str(total - failing), "passing", "ok"),
