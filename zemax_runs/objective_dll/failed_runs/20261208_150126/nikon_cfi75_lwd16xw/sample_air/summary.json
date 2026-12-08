@@ -1,0 +1,287 @@
+{
+ "objective": {
+  "key": "nikon_cfi75_lwd16xw",
+  "label": "Nikon CFI75 LWD 16X W (JP2005189732, example 1): patent values",
+  "focal_length_mm": 12.5,
+  "numerical_aperture": 0.8,
+  "immersion_index": 1.33306,
+  "field_radius_mm": 0.69,
+  "source": "objectives/nikon_cfi75_lwd16xw/jp2005189732_stated_values.json, Example 1",
+  "field_source": "objectives/nikon_cfi75_lwd16xw/apertures.json field_radius_mm",
+  "back_aperture_diameter_mm": 20.0,
+  "surface_radius_mm": 16.663249999999998,
+  "max_field_angle_deg": 3.159520570619382,
+  "field_angles_deg": [
+   0.0,
+   0.7898801426548455,
+   1.579760285309691,
+   2.3696404279645367,
+   3.159520570619382
+  ]
+ },
+ "medium": "sample_air",
+ "notes": [
+  "Image space is telecentric: the stop is at the DLL surface's front focal plane (f before it).",
+  "In sample_air the image space has index 1, so Zemax's ISNA reads about NA / n, not the NA.",
+  "The on-axis h = f n sin(theta) check holds by geometry for any ray reaching the focus of a surface of radius n f: it checks the set-up, not the DLL. The near-axis coma and the parameter response are what test the DLL."
+ ],
+ "readback": {
+  "dll": {
+   "type_name": "User Defined",
+   "file_name": "ImmersionObjective.dll",
+   "parameter_headers": {
+    "1": "Objective lens focal length",
+    "2": "Immersion medium refractive index",
+    "3": "Par 3(unused)",
+    "4": "Par 4(unused)",
+    "5": "Par 5(unused)",
+    "6": "Par 6(unused)",
+    "7": "Par 7(unused)",
+    "8": "Par 8(unused)"
+   },
+   "parameter_columns": {
+    "focal_length": 1,
+    "index": 2
+   },
+   "parameter_columns_found": "by name"
+  },
+  "parameter_values": {
+   "focal_length": 12.5,
+   "index": 1.33306
+  },
+  "stop_thickness_mm": 12.5,
+  "surface_radius_mm": 16.66325,
+  "surface_thickness_mm": 16.66325,
+  "surface_material": "",
+  "aperture_value_mm": 20.0,
+  "wavelength_um": 0.5875618,
+  "field_angles_deg": [
+   0.0,
+   0.7898801426548455,
+   1.579760285309691,
+   2.3696404279645367,
+   3.159520570619382
+  ],
+  "image_space_index": 1.0
+ },
+ "sine_condition": {
+  "ok": true,
+  "problems": [],
+  "max_relative_residual": 0.0,
+  "max_abs_residual_mm": 0.0,
+  "max_image_y_mm": 3.552713678800501e-15,
+  "edge_ray_na": 0.8,
+  "tolerance_relative": 1e-06,
+  "tolerance_focus_mm": 1e-06,
+  "meaning": "consistency of the set-up only: holds by geometry for any ray reaching the focus of a surface of radius n f (see the module docstring)"
+ },
+ "focus": {
+  "at_image_plane": true,
+  "max_real_crossing_from_image_mm": 5.647182282369222e-15,
+  "real_marginal_crossing_from_image_mm": -4.7354341794235436e-15,
+  "paraxial_marginal_crossing_from_image_mm": -4.163250000000002,
+  "tolerance_mm": 0.0001
+ },
+ "near_axis_coma": {
+  "ok": true,
+  "osc_at_criterion_field": 6.178359008119971e-14,
+  "criterion_field": 0.01,
+  "tolerance": 0.001,
+  "osc_ratio_double_field": -0.8492869107859725,
+  "problems": [],
+  "rows": [
+   {
+    "hy": 0.005,
+    "chief_y_mm": 0.003446502383698622,
+    "marginal_mean_y_mm": 0.0034465023837011444,
+    "tangential_coma_mm": 2.5222879340702775e-15,
+    "osc": 7.318398925241649e-13
+   },
+   {
+    "hy": 0.01,
+    "chief_y_mm": 0.006893005291414696,
+    "marginal_mean_y_mm": 0.006893005291415122,
+    "tangential_coma_mm": 4.2587461335230614e-16,
+    "osc": 6.178359008119971e-14
+   },
+   {
+    "hy": 0.02,
+    "chief_y_mm": 0.013786014774970936,
+    "marginal_mean_y_mm": 0.013786014774970212,
+    "tangential_coma_mm": -7.233796894823286e-16,
+    "osc": -5.247199435732896e-14
+   }
+  ],
+  "zemax_oscd": {
+   "int1_wave_1": 0.3330600005549862,
+   "int2_wave_1": 0.3330600005549862
+  }
+ },
+ "parameter_response": {
+  "index": {
+   "max_change": {
+    "L": 0.0,
+    "M": 0.024466938464412946,
+    "N": 0.019244901856877883,
+    "opd": 13.413464404282422
+   },
+   "rays_failing_after_change": 0,
+   "reads_parameter": true
+  },
+  "focal_length": {
+   "max_change": {
+    "L": 0.0,
+    "M": 0.02576320495765516,
+    "N": 0.020230569550565125,
+    "opd": 48.12002642502466
+   },
+   "rays_failing_after_change": 0,
+   "reads_parameter": true
+  },
+  "scale": 1.05
+ },
+ "first_order": {
+  "effective_focal_length_mm": 12.499999999999998,
+  "image_space_f_number": 0.6249999999999999,
+  "working_f_number": 0.8331625,
+  "image_space_na": 0.6246950475544244,
+  "entrance_pupil_diameter_mm": 20.0,
+  "entrance_pupil_position_mm": 0.0,
+  "exit_pupil_diameter_mm": 12002462665.732935,
+  "exit_pupil_position_mm": 10000000000.0,
+  "fields": [
+   {
+    "field": 1,
+    "angle_deg": 0.0,
+    "hy": 0.0,
+    "rms_spot_centroid_mm": 1.4408911765858867e-15,
+    "rms_wavefront_centroid_waves": 1634.7430559732684,
+    "chief_image_y_mm": 0.0,
+    "f_tan_alpha_mm": 0.0,
+    "f_sin_alpha_mm": 0.0
+   },
+   {
+    "field": 2,
+    "angle_deg": 0.7898801426548455,
+    "hy": 0.25,
+    "rms_spot_centroid_mm": 1.4863202118499915e-15,
+    "rms_wavefront_centroid_waves": 1635.0352224168364,
+    "chief_image_y_mm": 0.17233603267673378,
+    "f_tan_alpha_mm": 0.17233603267673372,
+    "f_sin_alpha_mm": 0.17231965635567978
+   },
+   {
+    "field": 3,
+    "angle_deg": 1.579760285309691,
+    "hy": 0.5,
+    "rms_spot_centroid_mm": 1.7513367503509612e-15,
+    "rms_wavefront_centroid_waves": 1635.9191175785913,
+    "chief_image_y_mm": 0.34473759243114144,
+    "f_tan_alpha_mm": 0.34473759243114144,
+    "f_sin_alpha_mm": 0.3446065631815885
+   },
+   {
+    "field": 4,
+    "angle_deg": 2.3696404279645367,
+    "hy": 0.75,
+    "rms_spot_centroid_mm": 1.6718963189608236e-15,
+    "rms_wavefront_centroid_waves": 1637.4173334678428,
+    "chief_image_y_mm": 0.5172703060398655,
+    "f_tan_alpha_mm": 0.5172703060398651,
+    "f_sin_alpha_mm": 0.5168279771720373
+   },
+   {
+    "field": 5,
+    "angle_deg": 3.159520570619382,
+    "hy": 1.0,
+    "rms_spot_centroid_mm": 1.5543467234413896e-15,
+    "rms_wavefront_centroid_waves": 1639.5689187533542,
+    "chief_image_y_mm": 0.6900000000000001,
+    "f_tan_alpha_mm": 0.69,
+    "f_sin_alpha_mm": 0.6889511674683187
+   }
+  ]
+ },
+ "footprints": {
+  "stop_field_1": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.000000000000002,
+   "y_min_mm": -10.0,
+   "y_max_mm": 10.0
+  },
+  "stop_field_2": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.000000000000002,
+   "y_min_mm": -10.0,
+   "y_max_mm": 10.0
+  },
+  "stop_field_3": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.000000000000002,
+   "y_min_mm": -10.0,
+   "y_max_mm": 10.0
+  },
+  "stop_field_4": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.000000000000002,
+   "y_min_mm": -10.0,
+   "y_max_mm": 10.0
+  },
+  "stop_field_5": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.000000000000002,
+   "y_min_mm": -10.0,
+   "y_max_mm": 10.0
+  },
+  "dll_surface_field_1": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.000000000000002,
+   "y_min_mm": -10.0,
+   "y_max_mm": 10.0
+  },
+  "dll_surface_field_2": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.220625969326369,
+   "y_min_mm": -9.783893902506158,
+   "y_max_mm": 10.220625969326369
+  },
+  "dll_surface_field_3": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.44625502487325,
+   "y_min_mm": -9.571877562224238,
+   "y_max_mm": 10.44625502487325
+  },
+  "dll_surface_field_4": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.677434921368327,
+   "y_min_mm": -9.36356498256017,
+   "y_max_mm": 10.677434921368327
+  },
+  "dll_surface_field_5": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 10.914792762730201,
+   "y_min_mm": -9.15860713091656,
+   "y_max_mm": 10.914792762730201
+  }
+ }
+}

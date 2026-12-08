@@ -101,8 +101,24 @@ PARAMETER_RESPONSE_MIN = 1e-9
 
 # The image-space medium after the DLL surface. "sample_air" copies the author's sample file (no
 # material); "immersion" puts a model glass of the immersion index there, as the sample would be.
+# The DLL expects index 1 after it: run 20261208_150126 (failed_runs) showed it already bends the rays
+# to the angles they have in the immersion medium (sin theta = NA / n at the edge) when the space
+# after it has index 1, and makes sin theta n times larger (= NA) with a real medium there, so the
+# h = f n sin(theta) check fails by 1 - 1/n and the NA 1.0 objective cannot be traced at all. So only
+# sample_air is run by default; "immersion" stays available to show that.
 MEDIA = ("sample_air", "immersion")
-DEFAULT_MEDIA = MEDIA
+DEFAULT_MEDIA = ("sample_air",)
+# A warning (not a failure) if the on-axis RMS wavefront is above this: the surface is aplanatic and
+# focused at n f, so a large value means the OPD reference or the DLL's path term is wrong.
+ON_AXIS_WAVEFRONT_WARNING_WAVES = 0.1
+
+
+def on_axis_rms_wavefront(fields: list[dict[str, Any]]) -> float | None:
+    """The RMS wavefront (waves, centroid reference) of the first (on-axis) field, if it was read."""
+    if not fields:
+        return None
+    value = fields[0].get("rms_wavefront_centroid_waves")
+    return None if value is None else float(value)
 
 
 @dataclass(frozen=True)
@@ -256,7 +272,7 @@ def select_objectives(names: str | None) -> list[ObjectiveSpec]:
 
 
 def select_media(names: str | None) -> list[str]:
-    """The image-space media named in a comma-separated list (all if None)."""
+    """The image-space media named in a comma-separated list (``DEFAULT_MEDIA`` if None)."""
     if not names:
         return list(DEFAULT_MEDIA)
     wanted = [name.strip() for name in names.split(",") if name.strip()]

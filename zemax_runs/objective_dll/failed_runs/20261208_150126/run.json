@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-08",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "script": "objective_dll_reference.py",
+  "issue": 5,
+  "wavelength_um": 0.5875618,
+  "pupil_heights": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   0.95,
+   1.0
+  ],
+  "field_fractions": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "options": {
+   "check": false,
+   "list": false,
+   "objectives": null,
+   "media": null,
+   "dll": null
+  },
+  "dll": {
+   "name": "ImmersionObjective.dll",
+   "type_name": "User Defined",
+   "file_name": "ImmersionObjective.dll",
+   "parameter_headers": {
+    "1": "Objective lens focal length",
+    "2": "Immersion medium refractive index",
+    "3": "Par 3(unused)",
+    "4": "Par 4(unused)",
+    "5": "Par 5(unused)",
+    "6": "Par 6(unused)",
+    "7": "Par 7(unused)",
+    "8": "Par 8(unused)"
+   },
+   "parameter_columns": {
+    "focal_length": 1,
+    "index": 2
+   },
+   "parameter_columns_found": "by name",
+   "available_matching": [
+    "ImmersionObjective.dll"
+   ]
+  }
+ },
+ "failed_steps": [
+  "olympus_xlumplfln20xw/immersion: consistency check ['|h - f n sin(theta)| / h is 0.333 > 1e-06']",
+  "olympus_xlumplfln20xw/immersion/rms_spot_vs_field",
+  "olympus_xlumplfln20xw/immersion/rms_wavefront_vs_field",
+  "olympus_xlumplfln20xw/immersion/strehl_vs_field",
+  "nikon_cfi75_lwd16xw/immersion: consistency check ['|h - f n sin(theta)| / h is 0.333 > 1e-06']",
+  "olympus_lumplfln40xw/immersion: consistency check ['|h - f n sin(theta)| / h is 0.333 > 1e-06']",
+  "olympus_xlumplfln20xw_datasheet_na1/immersion: consistency check ['ray errors at py [1.0]', '|h - f n sin(theta)| / h is 1 > 1e-06']",
+  "olympus_xlumplfln20xw_datasheet_na1/immersion: near-axis coma ['near-axis OSC None at hy 0.01']",
+  "olympus_xlumplfln20xw_datasheet_na1/immersion/rms_spot_vs_field",
+  "olympus_xlumplfln20xw_datasheet_na1/immersion/rms_wavefront_vs_field",
+  "olympus_xlumplfln20xw_datasheet_na1/immersion/strehl_vs_field"
+ ],
+ "warnings": [
+  "olympus_xlumplfln20xw/immersion/rms_spot_vs_field: Zemax says 'Computation aborted; invalid results!'",
+  "olympus_xlumplfln20xw/immersion/rms_wavefront_vs_field: Zemax says 'Computation aborted; invalid results!'",
+  "olympus_xlumplfln20xw/immersion/strehl_vs_field: Zemax says 'Computation aborted; invalid results!'",
+  "olympus_xlumplfln20xw_datasheet_na1/immersion/rms_spot_vs_field: Zemax says 'Computation aborted; invalid results!'",
+  "olympus_xlumplfln20xw_datasheet_na1/immersion/rms_wavefront_vs_field: Zemax says 'Computation aborted; invalid results!'",
+  "olympus_xlumplfln20xw_datasheet_na1/immersion/strehl_vs_field: Zemax says 'Computation aborted; invalid results!'"
+ ]
+}

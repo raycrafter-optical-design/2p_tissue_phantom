@@ -1,0 +1,150 @@
+2026-12-08 15:01:07,261 DLL ImmersionObjective.dll: parameters {1: 'Objective lens focal length', 2: 'Immersion medium refractive index', 3: 'Par 3(unused)', 4: 'Par 4(unused)', 5: 'Par 5(unused)', 6: 'Par 6(unused)', 7: 'Par 7(unused)', 8: 'Par 8(unused)'}
+2026-12-08 15:01:07,261 == olympus_xlumplfln20xw/sample_air
+2026-12-08 15:01:07,409    consistency (h = f n sin theta, not validation): ok (max relative 2.0985467168360962e-16, edge NA 0.9400000000000001)
+2026-12-08 15:01:07,439    near-axis coma: pass (OSC 2.005081338504709e-13 at hy 0.01; ratio at double field -0.22652647100036183)
+2026-12-08 15:01:09,909 == olympus_xlumplfln20xw/immersion
+2026-12-08 15:01:09,995    consistency (h = f n sin theta, not validation): FAIL (max relative 0.33300118306487625, edge NA 1.2530211120809835)
+2026-12-08 15:01:09,995 FATAL olympus_xlumplfln20xw/immersion: consistency check ['|h - f n sin(theta)| / h is 0.333 > 1e-06']
+2026-12-08 15:01:10,022    near-axis coma: pass (OSC 2.005081338504709e-13 at hy 0.01; ratio at double field -0.22652647100036183)
+2026-12-08 15:01:10,877 WARNING olympus_xlumplfln20xw/immersion/rms_spot_vs_field: Zemax says 'Computation aborted; invalid results!'
+2026-12-08 15:01:10,904 FAILED olympus_xlumplfln20xw/immersion/rms_spot_vs_field: AttributeError: 'NoneType' object has no attribute 'Data'
+2026-12-08 15:01:10,912 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 114, in attempt
+    return function()
+           ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 600, in <lambda>
+    lambda n=name, v=values: run_analysis(run, f"{folder}/{n}", "RMSField", v),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 188, in run_analysis
+    write_curves(run, relative, results)
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 199, in write_curves
+    x = list(series.XData.Data)
+             ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'Data'
+
+2026-12-08 15:01:10,931 WARNING olympus_xlumplfln20xw/immersion/rms_wavefront_vs_field: Zemax says 'Computation aborted; invalid results!'
+2026-12-08 15:01:10,939 FAILED olympus_xlumplfln20xw/immersion/rms_wavefront_vs_field: AttributeError: 'NoneType' object has no attribute 'Data'
+2026-12-08 15:01:10,939 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 114, in attempt
+    return function()
+           ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 600, in <lambda>
+    lambda n=name, v=values: run_analysis(run, f"{folder}/{n}", "RMSField", v),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 188, in run_analysis
+    write_curves(run, relative, results)
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 199, in write_curves
+    x = list(series.XData.Data)
+             ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'Data'
+
+2026-12-08 15:01:10,949 WARNING olympus_xlumplfln20xw/immersion/strehl_vs_field: Zemax says 'Computation aborted; invalid results!'
+2026-12-08 15:01:10,957 FAILED olympus_xlumplfln20xw/immersion/strehl_vs_field: AttributeError: 'NoneType' object has no attribute 'Data'
+2026-12-08 15:01:10,957 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 114, in attempt
+    return function()
+           ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 600, in <lambda>
+    lambda n=name, v=values: run_analysis(run, f"{folder}/{n}", "RMSField", v),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 188, in run_analysis
+    write_curves(run, relative, results)
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 199, in write_curves
+    x = list(series.XData.Data)
+             ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'Data'
+
+2026-12-08 15:01:12,316 == nikon_cfi75_lwd16xw/sample_air
+2026-12-08 15:01:12,379    consistency (h = f n sin theta, not validation): ok (max relative 0.0, edge NA 0.8)
+2026-12-08 15:01:12,413    near-axis coma: pass (OSC 6.178359008119971e-14 at hy 0.01; ratio at double field -0.8492869107859725)
+2026-12-08 15:01:14,551 == nikon_cfi75_lwd16xw/immersion
+2026-12-08 15:01:14,628    consistency (h = f n sin theta, not validation): FAIL (max relative 0.3330611832780406, edge NA 1.0664489466224325)
+2026-12-08 15:01:14,628 FATAL nikon_cfi75_lwd16xw/immersion: consistency check ['|h - f n sin(theta)| / h is 0.333 > 1e-06']
+2026-12-08 15:01:14,652    near-axis coma: pass (OSC 6.178359008119971e-14 at hy 0.01; ratio at double field -0.8492869107859725)
+2026-12-08 15:01:17,183 == olympus_lumplfln40xw/sample_air
+2026-12-08 15:01:17,257    consistency (h = f n sin theta, not validation): ok (max relative 1.2985064615498906e-16, edge NA 0.7999999999999999)
+2026-12-08 15:01:17,277    near-axis coma: pass (OSC -4.4893899585893586e-14 at hy 0.01; ratio at double field 1.0527853596100636)
+2026-12-08 15:01:19,354 == olympus_lumplfln40xw/immersion
+2026-12-08 15:01:19,426    consistency (h = f n sin theta, not validation): FAIL (max relative 0.33304118320698595, edge NA 1.0664329465655886)
+2026-12-08 15:01:19,426 FATAL olympus_lumplfln40xw/immersion: consistency check ['|h - f n sin(theta)| / h is 0.333 > 1e-06']
+2026-12-08 15:01:19,451    near-axis coma: pass (OSC -4.4893899585893586e-14 at hy 0.01; ratio at double field 1.0527853596100636)
+2026-12-08 15:01:21,779 == olympus_xlumplfln20xw_datasheet_na1/sample_air
+2026-12-08 15:01:21,844    consistency (h = f n sin theta, not validation): ok (max relative 2.1930331350620377e-16, edge NA 1.0)
+2026-12-08 15:01:21,870    near-axis coma: pass (OSC -1.124322294614461e-13 at hy 0.01; ratio at double field -0.778688107323805)
+2026-12-08 15:01:23,966 == olympus_xlumplfln20xw_datasheet_na1/immersion
+2026-12-08 15:01:24,040    consistency (h = f n sin theta, not validation): FAIL (max relative 1.0, edge NA 0.0)
+2026-12-08 15:01:24,040 FATAL olympus_xlumplfln20xw_datasheet_na1/immersion: consistency check ['ray errors at py [1.0]', '|h - f n sin(theta)| / h is 1 > 1e-06']
+2026-12-08 15:01:24,066    near-axis coma: FAIL (OSC None at hy 0.01; ratio at double field None)
+2026-12-08 15:01:24,066 FATAL olympus_xlumplfln20xw_datasheet_na1/immersion: near-axis coma ['near-axis OSC None at hy 0.01']
+2026-12-08 15:01:24,780 WARNING olympus_xlumplfln20xw_datasheet_na1/immersion/rms_spot_vs_field: Zemax says 'Computation aborted; invalid results!'
+2026-12-08 15:01:24,799 FAILED olympus_xlumplfln20xw_datasheet_na1/immersion/rms_spot_vs_field: AttributeError: 'NoneType' object has no attribute 'Data'
+2026-12-08 15:01:24,799 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 114, in attempt
+    return function()
+           ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 600, in <lambda>
+    lambda n=name, v=values: run_analysis(run, f"{folder}/{n}", "RMSField", v),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 188, in run_analysis
+    write_curves(run, relative, results)
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 199, in write_curves
+    x = list(series.XData.Data)
+             ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'Data'
+
+2026-12-08 15:01:24,808 WARNING olympus_xlumplfln20xw_datasheet_na1/immersion/rms_wavefront_vs_field: Zemax says 'Computation aborted; invalid results!'
+2026-12-08 15:01:24,808 FAILED olympus_xlumplfln20xw_datasheet_na1/immersion/rms_wavefront_vs_field: AttributeError: 'NoneType' object has no attribute 'Data'
+2026-12-08 15:01:24,816 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 114, in attempt
+    return function()
+           ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 600, in <lambda>
+    lambda n=name, v=values: run_analysis(run, f"{folder}/{n}", "RMSField", v),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 188, in run_analysis
+    write_curves(run, relative, results)
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 199, in write_curves
+    x = list(series.XData.Data)
+             ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'Data'
+
+2026-12-08 15:01:24,820 WARNING olympus_xlumplfln20xw_datasheet_na1/immersion/strehl_vs_field: Zemax says 'Computation aborted; invalid results!'
+2026-12-08 15:01:24,830 FAILED olympus_xlumplfln20xw_datasheet_na1/immersion/strehl_vs_field: AttributeError: 'NoneType' object has no attribute 'Data'
+2026-12-08 15:01:24,830 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 114, in attempt
+    return function()
+           ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 600, in <lambda>
+    lambda n=name, v=values: run_analysis(run, f"{folder}/{n}", "RMSField", v),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 188, in run_analysis
+    write_curves(run, relative, results)
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\objective_dll_reference.py", line 199, in write_curves
+    x = list(series.XData.Data)
+             ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'Data'
+
+2026-12-08 15:01:26,491 
+2026-12-08 15:01:26,491 Summary (pass: consistency_ok and near_axis_coma_ok True, no FAILED lines; reads_n / reads_f say whether the DLL reads each parameter)
+2026-12-08 15:01:26,491   note: Image space is telecentric: the stop is at the DLL surface's front focal plane (f before it).
+2026-12-08 15:01:26,491   note: In sample_air the image space has index 1, so Zemax's ISNA reads about NA / n, not the NA.
+2026-12-08 15:01:26,491   note: The on-axis h = f n sin(theta) check holds by geometry for any ray reaching the focus of a surface of radius n f: it checks the set-up, not the DLL. The near-axis coma and the parameter response are what test the DLL.
+2026-12-08 15:01:26,491   olympus_xlumplfln20xw/sample_air                   {'consistency_ok': True, 'near_axis_coma_ok': True, 'near_axis_osc': 2.005081338504709e-13, 'reads_n': True, 'reads_f': True, 'focus_at_n_f': True, 'real_marginal_crossing_mm': 1.786069490353859e-15, 'edge_ray_na': 0.9400000000000001, 'effective_focal_length_mm': 9.005, 'rms_wavefront_waves_by_field': [1707.6804820665216, 1708.751997865893, 1712.0305163504454, 1717.718503937164, 1726.1925521323437]}
+2026-12-08 15:01:26,491   olympus_xlumplfln20xw/immersion                    {'consistency_ok': False, 'near_axis_coma_ok': True, 'near_axis_osc': 2.005081338504709e-13, 'reads_n': True, 'reads_f': True, 'focus_at_n_f': True, 'real_marginal_crossing_mm': 6.447265242899871e-16, 'edge_ray_na': 1.2530211120809835, 'effective_focal_length_mm': 9.005, 'rms_wavefront_waves_by_field': [1707.6804820665218, 1708.7980444316322, 1712.2162165536606, 1718.1421740812407, 1726.9609593609653]}
+2026-12-08 15:01:26,491   nikon_cfi75_lwd16xw/sample_air                     {'consistency_ok': True, 'near_axis_coma_ok': True, 'near_axis_osc': 6.178359008119971e-14, 'reads_n': True, 'reads_f': True, 'focus_at_n_f': True, 'real_marginal_crossing_mm': -4.7354341794235436e-15, 'edge_ray_na': 0.8, 'effective_focal_length_mm': 12.499999999999998, 'rms_wavefront_waves_by_field': [1634.7430559732684, 1635.0352224168364, 1635.9191175785913, 1637.4173334678428, 1639.5689187533542]}
+2026-12-08 15:01:26,491   nikon_cfi75_lwd16xw/immersion                      {'consistency_ok': False, 'near_axis_coma_ok': True, 'near_axis_osc': 6.178359008119971e-14, 'reads_n': True, 'reads_f': True, 'focus_at_n_f': True, 'real_marginal_crossing_mm': -2.6645286892415767e-15, 'edge_ray_na': 1.0664489466224325, 'effective_focal_length_mm': 12.499999999999998, 'rms_wavefront_waves_by_field': [1634.7430559732684, 1635.0614990997112, 1636.0245972479345, 1637.6560772751097, 1639.9969341715816]}
+2026-12-08 15:01:26,491   olympus_lumplfln40xw/sample_air                    {'consistency_ok': True, 'near_axis_coma_ok': True, 'near_axis_osc': -4.4893899585893586e-14, 'reads_n': True, 'reads_f': True, 'focus_at_n_f': True, 'real_marginal_crossing_mm': -5.919153929804789e-16, 'edge_ray_na': 0.7999999999999999, 'effective_focal_length_mm': 4.5, 'rms_wavefront_waves_by_field': [588.518447111025, 588.7041103504286, 589.2694261512587, 590.2401873691211, 591.6622689512236]}
+2026-12-08 15:01:26,491   olympus_lumplfln40xw/immersion                     {'consistency_ok': False, 'near_axis_coma_ok': True, 'near_axis_osc': -4.4893899585893586e-14, 'reads_n': True, 'reads_f': True, 'focus_at_n_f': True, 'real_marginal_crossing_mm': -3.3306608619219077e-16, 'edge_ray_na': 1.0664329465655886, 'effective_focal_length_mm': 4.5, 'rms_wavefront_waves_by_field': [588.518447111025, 588.7207946869829, 589.3365826853346, 590.3928936617325, 591.9378644697471]}
+2026-12-08 15:01:26,491   olympus_xlumplfln20xw_datasheet_na1/sample_air     {'consistency_ok': True, 'near_axis_coma_ok': True, 'near_axis_osc': -1.124322294614461e-13, 'reads_n': True, 'reads_f': True, 'focus_at_n_f': True, 'real_marginal_crossing_mm': 0.0, 'edge_ray_na': 1.0, 'effective_focal_length_mm': 9.0, 'rms_wavefront_waves_by_field': [1982.934708254314, 1984.6212078820674, 1989.8039507778697, 1998.8800184987529, 2012.6168951917057]}
+2026-12-08 15:01:26,491   olympus_xlumplfln20xw_datasheet_na1/immersion      {'consistency_ok': False, 'near_axis_coma_ok': False, 'near_axis_osc': None, 'reads_n': True, 'reads_f': True, 'focus_at_n_f': True, 'real_marginal_crossing_mm': 0.0, 'edge_ray_na': 0.0, 'effective_focal_length_mm': 9.000000000000002, 'rms_wavefront_waves_by_field': [1982.9347082543143, 0.0, 0.0, 0.0, 0.0]}
+2026-12-08 15:01:26,491   FAILED: olympus_xlumplfln20xw/immersion: consistency check ['|h - f n sin(theta)| / h is 0.333 > 1e-06']
+2026-12-08 15:01:26,491   FAILED: olympus_xlumplfln20xw/immersion/rms_spot_vs_field
+2026-12-08 15:01:26,491   FAILED: olympus_xlumplfln20xw/immersion/rms_wavefront_vs_field
+2026-12-08 15:01:26,491   FAILED: olympus_xlumplfln20xw/immersion/strehl_vs_field
+2026-12-08 15:01:26,491   FAILED: nikon_cfi75_lwd16xw/immersion: consistency check ['|h - f n sin(theta)| / h is 0.333 > 1e-06']
+2026-12-08 15:01:26,491   FAILED: olympus_lumplfln40xw/immersion: consistency check ['|h - f n sin(theta)| / h is 0.333 > 1e-06']
+2026-12-08 15:01:26,491   FAILED: olympus_xlumplfln20xw_datasheet_na1/immersion: consistency check ['ray errors at py [1.0]', '|h - f n sin(theta)| / h is 1 > 1e-06']
+2026-12-08 15:01:26,491   FAILED: olympus_xlumplfln20xw_datasheet_na1/immersion: near-axis coma ['near-axis OSC None at hy 0.01']
+2026-12-08 15:01:26,491   FAILED: olympus_xlumplfln20xw_datasheet_na1/immersion/rms_spot_vs_field
+2026-12-08 15:01:26,491   FAILED: olympus_xlumplfln20xw_datasheet_na1/immersion/rms_wavefront_vs_field
+2026-12-08 15:01:26,491   FAILED: olympus_xlumplfln20xw_datasheet_na1/immersion/strehl_vs_field

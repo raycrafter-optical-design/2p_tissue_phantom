@@ -401,3 +401,19 @@ start stops the run. `--check` traces one ray through the DLL. (6) Any failure s
 names matched without folder, case or `.dll`; INDX wrapped in `attempt`; the summary notes that
 image space is telecentric and that ISNA in `sample_air` reads about NA / n.
 **Why:** the review's findings (coordinator, 2026-12-08).
+
+## 2026-12-08: First DLL run (#5): image-space medium and OPD reference
+**Decision:** (1) Only `sample_air` (index 1 after the DLL, as in the author's sample) runs by default;
+`--media immersion` stays available. (2) Reference OPD is set to Infinity. (3) A warning if the
+on-axis RMS wavefront is above 0.1 waves. (4) Notes in the summary: OPD in `sample_air` is at index
+1, about 1/n of the OPD in the medium.
+**Why:** run 20261208_150126 (in `zemax_runs/objective_dll/failed_runs/`). In `sample_air` all four
+objectives passed: h = f n sin(theta) to machine precision, near-axis OSC about 1e-13, both parameters
+read, real rays focused at n f. With a model glass of index n after the DLL, sin(theta) was n times
+larger (edge sin(theta) = NA, not NA / n), so the DLL already bends rays to their angles in the medium
+and expects index 1 behind it; the NA 1.0 objective then failed at the pupil edge, and Zemax's
+RMS-vs-field analyses aborted for the 20x. In both media the on-axis RMS wavefront was about 1700
+waves; the OPD fan at the pupil edge equals n f (1 - cos theta) / lambda to about 1e-3, the path
+difference between a sphere about the focus and a plane, so Zemax was referencing the OPD to the exit
+pupil, which is at infinity in this telecentric image space. Infinity is Zemax's reference for that
+case; the rerun checks it. Whether the DLL's own path term is right is not yet known.

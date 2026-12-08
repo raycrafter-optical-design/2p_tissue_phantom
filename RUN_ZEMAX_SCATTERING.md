@@ -364,9 +364,8 @@ send that output. It then traces one on-axis ray through the DLL and prints wher
 Windows blocking the file).
 
 Step 3 builds, for each of four objectives (the three patent objectives with the values the repository
-and RayCrafter's catalogue use, and the Olympus 20x with its datasheet NA 1.0), and for two image-space
-media (`sample_air`: no material after the DLL surface, as in the author's sample file; `immersion`: a
-model glass of the immersion index), a system: the back aperture (2 f NA across) f in front of the DLL
+and RayCrafter's catalogue use, and the Olympus 20x with its datasheet NA 1.0), a system with no
+material after the DLL surface (`sample_air`, as in the author's sample file): the back aperture (2 f NA across) f in front of the DLL
 surface (radius n f), the focus n f behind it. Then, with single real rays:
 
 - **Consistency (not validation):** on-axis rays at 12 pupil heights have h = f n sin(theta) to 1e-6
@@ -382,7 +381,16 @@ surface (radius n f), the focus n f behind it. Then, with single real rays:
   the image plane by more than 0.1 um, the wave-optics analyses are also run at Zemax's best focus
   (Quick Focus, RMS wavefront), in `at_best_focus_not_n_f\`, labelled as such.
 
-Then it exports the reference set. **What counts as a pass:** the summary at the end lists all eight
+The DLL expects index 1 after it. The first run (2026-12-08, `failed_runs\20261208_150126\`) also
+tried a model glass of the immersion index there (`--media immersion`): the DLL then makes sin(theta)
+n times too large, the check above fails by 1 - 1/n and the NA 1.0 objective cannot be traced. So only
+`sample_air` runs by default. In it Zemax counts path lengths after the DLL at index 1, so OPD in the
+medium is about n times what it reports. OPD is referenced at infinity (Reference OPD: Infinity),
+because the exit pupil is at infinity; with the default reference the first run gave about 1700 waves
+RMS on the axis, the path difference between a sphere and a plane. A warning is printed if the
+on-axis RMS wavefront is still above 0.1 waves.
+
+Then it exports the reference set. **What counts as a pass:** the summary at the end lists all four
 systems with `consistency_ok: True` and `near_axis_coma_ok: True`, and there are no `FAILED` lines.
 Report `reads_n`, `reads_f` and `focus_at_n_f` too. Notes printed with the summary: the image space is
 telecentric, and in `sample_air` Zemax's ISNA reads about NA / n (its image space has index 1). The
