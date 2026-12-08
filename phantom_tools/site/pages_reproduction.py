@@ -16,27 +16,84 @@ from phantom_tools.site.frame import (
     figure,
     inline_markdown,
     issue_link,
+    more_detail,
     section,
     source_link,
     table,
     tally,
 )
-from reproduction import acceptance
+from reproduction import acceptance, plots
 
 RESULTS = "reproduction/results/zinter_levene_{mode}.json"
 PLOTS = "reproduction/plots/{mode}_fig_{figure}.png"
+OVERVIEW = "reproduction/plots/{mode}_overview.png"
 
+# One figure per figure of the paper that has data (see PAPER_FIGURES): (file suffix, caption)
 FIGURES = (
-    ("5a", "Fig. 5a: light at the OFA and OBA, share of all light emitted, against depth / l_s."),
+    (
+        "5a",
+        "Fig. 5a: light at the OFA (top) and OBA (bottom), one panel per l_s, against depth / l_s. "
+        "The OFA passes; the OBA is high (objective surface loss, #45).",
+    ),
     (
         "5b",
-        "Fig. 5b: share of the OBA's light inside a diameter at the dichroic plane, against "
-        "the angle θ_f it subtends.",
+        "Fig. 5b: share of the OBA's light inside a circle at the dichroic plane, against θ_f, at "
+        "z 0 (top, no check) and 1000 um (bottom). Ours has no wide-angle tail, so Ø38 is high "
+        "at 1000 um.",
     ),
-    ("6b", "Fig. 6b: each place of the Optimised path, share of all light emitted."),
-    ("6c", "Fig. 6c: detector / OBA for the five configurations."),
-    ("7b_simulated", "Fig. 7b (simulated): the Optimised path's detector against depth."),
+    (
+        "6b",
+        "Fig. 6b: each place of the Optimised path, share of all light emitted. The OFA and the "
+        "detector pass; the OBA, Dichroic, Lens 1 and Lens 2 are high near the surface.",
+    ),
+    (
+        "6c",
+        "Fig. 6c: photocathode / OBA, one panel per configuration, and all five together for the "
+        "ordering check. Lens 2 only and HC125 are far too high, Optimised too low at 0 um.",
+    ),
+    (
+        "7b_simulated",
+        "Fig. 7b (simulated): improvement of the Optimised path over Lens 2 only. Not a WP5 check.",
+    ),
 )
+
+# Every figure of the paper (PMC3482884): (figure, what it shows, how it is used here). The
+# reproduced ones link to their figure above.
+PAPER_FIGURES = (
+    ("1", "Ray diagram: emission through the objective, with and without scattering",
+     "Schematic, no data."),
+    ("2", "Zemax and SolidWorks drawings of the Olympus 20× objective",
+     "No data; used to choose patent embodiment 4 (#20)."),
+    ("3a, 3b", "Zemax ray traces: scattered photons at the OFA; the unfolded collection path",
+     "Diagrams, no data."),
+    ("4a–c", "Renderings of the objective, detector housing and PMT", "Drawings, no data."),
+    ("5a", "OFA and OBA against depth / l_s, three l_s", "Reproduced."),
+    ("5b", "OBA light inside a circle against θ_f, z 0 and 1000 um", "Reproduced."),
+    ("6a", "Schematic of the optimised collection path", "No data; its layout is our set-up."),
+    ("6b", "Each aperture of the Optimised path against depth", "Reproduced."),
+    ("6c", "Photocathode / OBA, five configurations", "Reproduced."),
+    ("7a", "Measured phantom intensity against depth (log), three phantoms",
+     "Not reproduced: a bench measurement (it fits the phantoms' l_s), not a model output; "
+     "not digitised."),
+    ("7b", "Improvement of Optimised over Lens 2 only: simulated and measured",
+     "Simulated curve reproduced (no WP5 check). The measured curve is not digitised (the text "
+     "gives a plateau near 50 % beyond 600 um, attributed to surface background)."),
+    ("8a–e", "In-vivo images of mouse cortex", "Micrographs, no data."),
+    ("Table 1", "Phantom scattering properties", "Used as inputs: the l_s 48.95, 73.43, 97.9 um."),
+)  # fmt: skip
+
+
+def paper_figures_table(rows: list[dict]) -> str:
+    """Every figure of the paper and what is done with it here; for a reproduced figure, its
+    WP5 checks (counted from ``rows``, the acceptance rows) and how many fail."""
+    body = []
+    for number, shows, here in PAPER_FIGURES:
+        checks = [row for row in rows if plots.figure_of_check(row["check"]) == number]
+        if checks:
+            failing, total = count_failures(checks)
+            here += f" {total} checks, {failing} fail."
+        body.append([escape(number), escape(shows), escape(here)])
+    return table(["Paper figure", "Shows", "Here"], body)
 
 
 def _at_text(at: list | None) -> str:
@@ -150,14 +207,45 @@ def reproduction_page(context: SiteContext) -> Page:
         + cite(entries, "WP5 objective transmission"),
         kind="warn",
     )
-    figures_html = "".join(
-        figure(
-            context.copy_figure(PLOTS.format(mode="full", figure=name)),
-            f"{escape(caption)} Paper points are {DIGITISED} (±1–2 points).",
-            caption,
-        )
-        for name, caption in FIGURES
+    below = sorted(-difference for difference in plots.fig_7b_differences(in_focus, digitised))
+    extra_captions = {
+        "7b_simulated": f" Ours is {below[0]:.0f}–{below[-1]:.0f} points below the paper's, "
+        "because our Fig. 6c Lens 2 only reads too high."
+    }
+    overview_figure = figure(
+        context.copy_figure(OVERVIEW.format(mode="full")),
+        "Every WP5 check: its worst difference from the paper's "
+        f"{DIGITISED} values over its tolerance (shaded: within). Trend and ordering checks have "
+        "no difference in points and show only their verdict. Computed from the results file by "
+        f"{source_link('reproduction/acceptance.py')}.",
+        "Overview of the WP5 checks",
+        full_height=True,
     )
+    figures_html = (
+        "<p>One figure per paper figure, one panel per curve, on the paper's axes. Each panel "
+        "gives its check's verdict and worst Δ; the strip below it is ours − paper.</p>"
+        + more_detail(
+            "<p>Blue line: ours, with a ±1 standard error band (often thinner than the line). Open "
+            f"black markers: the paper's values, {DIGITISED} by eye (a bar is a range). Orange "
+            "boxes: the WP5 tolerance around each paper value. Residuals: green circles within "
+            "tolerance, red crosses outside; over an x range, the worst value in it. Dashed blue: "
+            "× T(MgF₂), calibrated, not independent (" + issue_link(45) + "), in no verdict. Grey "
+            "lines in a panel's heading are extras, not verdicts.</p>",
+            "How to read the figures",
+        )
+        + "".join(
+            figure(
+                context.copy_figure(PLOTS.format(mode="full", figure=name)),
+                f"{escape(caption)}{escape(extra_captions.get(name, ''))} Paper points are "
+                f"{DIGITISED} (±1–2 points).",
+                caption,
+                full_height=True,
+            )
+            for name, caption in FIGURES
+        )
+        + drilldown(paper_figures_table(rows), "Every figure of the paper, and why some are not "
+                    "reproduced")
+    )  # fmt: skip
     body = "\n".join(
         [
             section(
@@ -174,6 +262,7 @@ def reproduction_page(context: SiteContext) -> Page:
                         (str(failing), "failing", "bad"),
                     ]
                 )
+                + overview_figure
                 + causes
                 + z3_note
                 + open_45,
@@ -198,6 +287,12 @@ def reproduction_page(context: SiteContext) -> Page:
                     f"<p>The patent's 2.05 mm of water behind the coverslip at depth 0 (focus about "
                     f"80 um above the emitter), which the paper's model may have had: "
                     f"{failing_patent} of {len(rows_patent)} fail.</p>"
+                    + figure(
+                        context.copy_figure(OVERVIEW.format(mode="full_patent_wd")),
+                        "Variant 'patent WD behind coverslip': every check, as above.",
+                        "Overview of the checks, variant patent WD",
+                        full_height=True,
+                    )
                     + acceptance_table(rows_patent),
                     f"Variant 'patent WD behind coverslip': {failing_patent} of {len(rows_patent)} "
                     "fail",
@@ -213,7 +308,14 @@ def reproduction_page(context: SiteContext) -> Page:
                     "Extra: × T (MgF₂) and every Fig. 5b point",
                 )
                 + drilldown(
-                    sensitivity_table(acceptance.sensitivity_rows(in_focus, digitised)),
+                    sensitivity_table(acceptance.sensitivity_rows(in_focus, digitised))
+                    + figure(
+                        context.copy_figure(PLOTS.format(mode="full", figure="6c_sensitivity")),
+                        "Every design against its Fig. 6c curve (sensitivity runs, not verdicts). "
+                        f"Paper points are {DIGITISED}.",
+                        "Fig. 6c sensitivity",
+                        full_height=True,
+                    ),
                     "Sensitivity: every design against its Fig. 6c curve",
                 ),
             ),

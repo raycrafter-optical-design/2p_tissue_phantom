@@ -49,7 +49,9 @@ Fig. 5b uses RayCrafter's `scattered_rays_at` at the dichroic's plane. The detec
   other. The Optimised fall over 0–1000 um must be within 5 points of the digitised fall (13.4 %),
   not "< 10 %" as the plan says: the paper's own curve fails that (Rob, 2026-12-07). A digitised
   range is met if every model value over it is within tolerance of the y range.
-- Plots: `plots/<mode>_fig_*.png`. Results: `results/zinter_levene_<mode>.json`.
+- Plots (#70): `plots/<mode>_overview.png` (every check as worst Δ / tolerance) and
+  `plots/<mode>_fig_*.png`, one panel per curve with its tolerance, residuals and verdict.
+  Results: `results/zinter_levene_<mode>.json`.
 
 </details>
 
