@@ -335,3 +335,16 @@ def test_parameter_response():
     found = plan.parameter_response(base, moved)
     assert found["reads_parameter"] and found["max_change"]["M"] == pytest.approx(0.01)
     assert plan.parameter_response(base, [{**base[0], "ErrorCode": 3}])["reads_parameter"]
+
+
+def test_both_media_run_by_default():
+    assert plan.select_media(None) == ["sample_air", "immersion"]
+    assert plan.select_media("sample_air") == ["sample_air"]
+
+
+def test_on_axis_rms_wavefront_reads_the_first_field():
+    assert plan.on_axis_rms_wavefront([]) is None
+    assert plan.on_axis_rms_wavefront([{"rms_wavefront_centroid_waves": None}]) is None
+    fields = [{"rms_wavefront_centroid_waves": 1707.7}, {"rms_wavefront_centroid_waves": 0.01}]
+    assert plan.on_axis_rms_wavefront(fields) == 1707.7
+    assert plan.on_axis_rms_wavefront(fields) > plan.ON_AXIS_WAVEFRONT_WARNING_WAVES

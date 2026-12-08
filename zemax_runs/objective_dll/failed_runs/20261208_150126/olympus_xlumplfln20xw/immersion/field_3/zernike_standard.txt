@@ -1,0 +1,75 @@
+Listing of Zernike Standard Coefficient Data
+
+File : <home> Campbell\Documents\Zemax\SAMPLES\LENS.zmx
+Title: 
+Date : 08/12/2026
+
+
+Note that RMS (to chief) is the RMS of the OPD after subtracting out piston.
+The RMS (to centroid) is the RMS after subtracting out both piston and tilt.
+The RMS (to centroid) is most physically significant and is generally what
+is meant by 'the RMS'. Although OpticStudio uses the term 'centroid' for brevity,
+the reference point is not the diffraction intensity centroid, but the reference
+point which minimizes the variance of the wavefront.
+
+Using Zernike Standard polynomials.
+OPD referenced to chief ray.
+
+Surface                      :	Image
+Field                        :	2.0959 (deg)
+Wavelength                   :	0.5876 µm
+Peak to Valley (to chief)    :	 6786.61924288 waves
+Peak to Valley (to centroid) :	 6166.61569756 waves
+
+From integration of the rays:
+RMS (to chief)               :	 1731.86179276 waves
+RMS (to centroid)            :	 1704.57355668 waves
+Variance                     :	2905571.01014153 waves squared
+Strehl Ratio (Est)           :	    0.00000000
+
+From integration of the fitted coefficients:
+RMS (to chief)               :	 1744.23896287 waves
+RMS (to centroid)            :	 1716.80957372 waves
+Variance                     :	2947435.11242572 waves squared
+Strehl Ratio (Est)           :	    0.00000000
+
+RMS fit error                :	    0.18354225 waves
+Maximum fit error            :	    1.84744939 waves
+
+Z   1	-2813.66288813	:	  1
+Z   2	    0.00000000	:	   4^(1/2) (p) * COS (A)
+Z   3	 -308.11434107	:	   4^(1/2) (p) * SIN (A)
+Z   4	-1714.36451861	:	   3^(1/2) (2p^2 - 1)
+Z   5	    0.00000000	:	   6^(1/2) (p^2) * SIN (2A)
+Z   6	    6.19550588	:	   6^(1/2) (p^2) * COS (2A)
+Z   7	  -48.47723463	:	   8^(1/2) (3p^3 - 2p) * SIN (A)
+Z   8	    0.00000000	:	   8^(1/2) (3p^3 - 2p) * COS (A)
+Z   9	    0.25229519	:	   8^(1/2) (p^3) * SIN (3A)
+Z  10	    0.00000000	:	   8^(1/2) (p^3) * COS (3A)
+Z  11	  -76.87091161	:	   5^(1/2) (6p^4 - 6p^2 + 1)
+Z  12	    1.72551209	:	  10^(1/2) (4p^4 - 3p^2) * COS (2A)
+Z  13	    0.00000000	:	  10^(1/2) (4p^4 - 3p^2) * SIN (2A)
+Z  14	   -0.01032656	:	  10^(1/2) (p^4) * COS (4A)
+Z  15	    0.00000000	:	  10^(1/2) (p^4) * SIN (4A)
+Z  16	    0.00000000	:	  12^(1/2) (10p^5 - 12p^3 + 3p) * COS (A)
+Z  17	   -6.30538530	:	  12^(1/2) (10p^5 - 12p^3 + 3p) * SIN (A)
+Z  18	    0.00000000	:	  12^(1/2) (5p^5 - 4p^3) * COS (3A)
+Z  19	    0.07792385	:	  12^(1/2) (5p^5 - 4p^3) * SIN (3A)
+Z  20	    0.00000000	:	  12^(1/2) (p^5) * COS (5A)
+Z  21	    0.00155730	:	  12^(1/2) (p^5) * SIN (5A)
+Z  22	   -6.89081617	:	   7^(1/2) (20p^6 - 30p^4 + 12p^2 - 1)
+Z  23	    0.00000000	:	  14^(1/2) (15p^6 - 20p^4 + 6p^2) * SIN (2A)
+Z  24	    0.34809899	:	  14^(1/2) (15p^6 - 20p^4 + 6p^2) * COS (2A)
+Z  25	    0.00000000	:	  14^(1/2) (6p^6 - 5p^4) * SIN (4A)
+Z  26	   -0.00246026	:	  14^(1/2) (6p^6 - 5p^4) * COS (4A)
+Z  27	    0.00000000	:	  14^(1/2) (p^6) * SIN (6A)
+Z  28	   -0.00318192	:	  14^(1/2) (p^6) * COS (6A)
+Z  29	   -0.91384009	:	  16^(1/2) (35p^7 - 60p^5 + 30p^3 - 4p) * SIN (A)
+Z  30	    0.00000000	:	  16^(1/2) (35p^7 - 60p^5 + 30p^3 - 4p) * COS (A)
+Z  31	    0.01856562	:	  16^(1/2) (21p^7 - 30p^5 + 10p^3) * SIN (3A)
+Z  32	    0.00000000	:	  16^(1/2) (21p^7 - 30p^5 + 10p^3) * COS (3A)
+Z  33	    0.00188412	:	  16^(1/2) (7p^7 - 6p^5) * SIN (5A)
+Z  34	    0.00000000	:	  16^(1/2) (7p^7 - 6p^5) * COS (5A)
+Z  35	   -0.00466291	:	  16^(1/2) (p^7) * SIN (7A)
+Z  36	    0.00000000	:	  16^(1/2) (p^7) * COS (7A)
+Z  37	   -0.77524129	:	   9^(1/2) (70p^8 - 140p^6 + 90p^4 - 20p^2 + 1)

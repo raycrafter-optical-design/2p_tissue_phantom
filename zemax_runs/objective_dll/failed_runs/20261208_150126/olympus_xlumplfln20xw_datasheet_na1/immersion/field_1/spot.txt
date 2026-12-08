@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : <home> Campbell\Documents\Zemax\SAMPLES\LENS.zmx
+Title: 
+Date : 08/12/2026
+
+
+Angle in degrees
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.58756 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  0.00000000E+00
+Image coordinate  :	  8.87685238E-33	  0.00000000E+00
+RMS Spot Radius   :	  4.17034559E-13 µm
+RMS Spot X Size   :	  2.84127103E-13 µm
+RMS Spot Y Size   :	  3.05269737E-13 µm
+Max Spot Radius   :	  1.77635684E-12 µm
+

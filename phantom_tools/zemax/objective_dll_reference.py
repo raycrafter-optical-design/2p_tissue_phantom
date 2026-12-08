@@ -384,9 +384,13 @@ def build_system(run: Run, spec: plan.ObjectiveSpec, medium: str, dll_name: str)
     }
     cells["focal_length"].DoubleValue = spec.focal_length_mm
     cells["index"].DoubleValue = spec.immersion_index
+    image = lde.GetSurfaceAt(DLL_SURFACE + 1)
     if medium == "immersion":
         apply_model_glass(run.zos, surface, spec.immersion_index, IMMERSION_ABBE, 0.0)
-    lde.GetSurfaceAt(DLL_SURFACE + 1).Comment = "focus (in the sample)"
+        # Without glass on the image surface Zemax refracts the rays into air at the image plane
+        # (run 20261208_150126): the image is in the sample, so it gets the sample's index too.
+        apply_model_glass(run.zos, image, spec.immersion_index, IMMERSION_ABBE, 0.0)
+    image.Comment = "focus (in the sample)"
 
     readback = {
         "dll": loaded,
@@ -395,6 +399,7 @@ def build_system(run: Run, spec: plan.ObjectiveSpec, medium: str, dll_name: str)
         "surface_radius_mm": plain(surface.Radius),
         "surface_thickness_mm": plain(surface.Thickness),
         "surface_material": str(surface.Material),
+        "image_surface_material": str(image.Material),
         "aperture_value_mm": plain(data.Aperture.ApertureValue),
         "wavelength_um": plain(data.Wavelengths.GetWavelength(1).Wavelength),
         "field_angles_deg": [
@@ -403,6 +408,10 @@ def build_system(run: Run, spec: plan.ObjectiveSpec, medium: str, dll_name: str)
         "image_space_index": run.attempt(
             f"{spec.key}/{medium}/image_space_index (INDX)",
             lambda: operand(run, "INDX", DLL_SURFACE, 1),
+        ),
+        "image_surface_index": run.attempt(
+            f"{spec.key}/{medium}/image_surface_index (INDX)",
+            lambda: operand(run, "INDX", DLL_SURFACE + 1, 1),
         ),
     }
     if loaded["parameter_columns_found"] != "by name":
@@ -414,6 +423,12 @@ def build_system(run: Run, spec: plan.ObjectiveSpec, medium: str, dll_name: str)
         found = readback["image_space_index"]
         if found is None or abs(found - spec.immersion_index) > 1e-5:
             run.fatal(f"{spec.key}/{medium}: image-space index {found}, not {spec.immersion_index}")
+        at_image = readback["image_surface_index"]
+        if at_image is None or abs(at_image - spec.immersion_index) > 1e-5:
+            run.warn(
+                f"{spec.key}/{medium}: the image surface's index reads {at_image}, not "
+                f"{spec.immersion_index}; directions at the image are then refracted into it"
+            )
     return readback
 
 
@@ -622,6 +637,10 @@ SYSTEM_NOTES = [
     "The on-axis h = f n sin(theta) check holds by geometry for any ray reaching the focus of a "
     "surface of radius n f: it checks the set-up, not the DLL. The near-axis coma and the "
     "parameter response are what test the DLL.",
+    "The OPD Zemax reports equals the DLL surface's sag / lambda (n f (1 - cos theta) at the pupil "
+    "edge, ~1700 waves RMS on the axis) in both media in run 20261208_150126: the DLL appears to "
+    "add no path term, so Zemax's wavefront, Zernike, PSF and Strehl exports are not the "
+    "objective's wavefront. The geometric rays are what the DLL gives.",
 ]
 
 
@@ -774,6 +793,13 @@ def run_all(run: Run, options: argparse.Namespace) -> dict[str, Any]:
                     if isinstance(error, SystemFailed):
                         LOG.error("  %s", plan.DLL_RUN_HINT)
                     run.failed.append(f"{key}: {type(error).__name__}: {error}")
+    for key, item in results.items():
+        on_axis = plan.on_axis_rms_wavefront((item.get("first_order") or {}).get("fields", []))
+        if on_axis is not None and on_axis > plan.ON_AXIS_WAVEFRONT_WARNING_WAVES:
+            run.warn(
+                f"{key}: on-axis RMS wavefront {on_axis:.3g} waves at the n f plane; an aplanatic "
+                "surface focused there should be near 0, so the wave-optics exports are suspect"
+            )
     return {
         key: {
             "consistency_ok": item["sine_condition"]["ok"],

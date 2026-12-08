@@ -1,0 +1,255 @@
+System/Prescription Data
+
+File : <home> Campbell\Documents\Zemax\SAMPLES\LENS.zmx
+Title: 
+Date : 08/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	               3
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	20
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	            12.5	(in air at system temperature and pressure)
+Effective Focal Length  :	            12.5	(in image space)
+Back Focal Length       :	              25
+Total Track             :	        29.16325
+Image Space F/#         :	           0.625
+Paraxial Working F/#    :	           0.625
+Working F/#             :	       0.8331625
+Image Space NA          :	        0.624695
+Object Space NA         :	           1e-09
+Stop Radius             :	              10
+Paraxial Image Height   :	            0.69
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	              20
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	    1.200246e+10
+Exit Pupil Position     :	           1e+10
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	        3.159521
+Primary Wavelength [µm] :	       0.5875618
+Angular Magnification   :	               0
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 5
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      0.789880 	      1.000000
+ 3 	      0.000000 	      1.579760 	      1.000000
+ 4 	      0.000000 	      2.369640 	      1.000000
+ 5 	      0.000000 	      3.159521 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 3 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 4 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 5 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.587562 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	        12.5
+B = 	           0
+C = 	           0
+D = 	        12.5
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	           12.5	                     	            20	             0	            20	              0	 back aperture (stop)
+   2	 USERSURF	       16.66325	       16.66325	                     	      21.82959	             0	      21.82959	              0	 ImmersionObjective.dll
+ IMA	 STANDARD	       Infinity	               	                     	          1.38	             0	          1.38	              0	 focus (in the sample)
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD back aperture (stop)
+
+Surface   2 USERSURF (ImmersionObjective.dll) ImmersionObjective.dll
+Objective lens focal length          :             12.5
+Immersion medium refractive index          :          1.33306
+
+Surface IMA STANDARD focus (in the sample)
+ 
+EDGE THICKNESS DATA:
+
+Surf           	Edge
+ STO 	     16.572333
+   2 	     12.590917
+ IMA 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000272 at wavelength 0.587562 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.58756180
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	
+   2 	                       	  20.00 	    1.00  	  1.0000000000	
+   3 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                         	  0.0000000000
+  3  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	back aperture (stop)
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	ImmersionObjective.dll
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.250000000E+01 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focus (in the sample)
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.916325000E+01 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	back aperture (stop)
+  2 	  0.0000000000 	  0.0000000000 	 29.1632500000 	ImmersionObjective.dll
+  3              	-              	-              	- 	focus (in the sample)
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Total Mass:                                           	      0.000000
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.587562    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	   0.8332 	   0.8332
+2	        0.7899 (deg):	   0.8328 	   0.8331
+3	        1.5798 (deg):	   0.8318 	   0.8329
+4	        2.3696 (deg):	   0.8302 	   0.8325
+5	        3.1595 (deg):	   0.8278 	   0.8319
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.587562	(Primary)
+Focal Length          : 	         -12.500000 	          12.500000
+Focal Planes          : 	           0.000000 	          -4.163250
+Principal Planes      : 	          12.500000 	         -16.663250
+Anti-Principal Planes : 	         -12.500000 	           8.336750
+Nodal Planes          : 	          12.500000 	         -16.663250
+Anti-Nodal Planes     : 	         -12.500000 	           8.336750
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARDback aperture (stop)
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 USERSURFImmersionObjective.dll
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARDfocus (in the sample)
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  <home> Campbell\Documents\Zemax\SAMPLES\LENS.zmx
+Glass Catalogs
+  <home> Campbell\Documents\Zemax\GLASSCAT\SCHOTT.AGF
+Coating Data
+  <home> Campbell\Documents\Zemax\COATINGS\COATING.DAT
+Surface DLLs
+  <home> Campbell\Documents\Zemax\DLL\Surfaces\ImmersionObjective.dll
+ABg Data
+  <home> Campbell\Documents\Zemax\ABG_DATA\ABG_DATA.DAT
