@@ -1,0 +1,290 @@
+{
+ "objective": {
+  "key": "olympus_xlumplfln20xw",
+  "label": "Olympus XLUMPLFLN20XW (US6501603, embodiment 4): patent values",
+  "focal_length_mm": 9.005,
+  "numerical_aperture": 0.94,
+  "immersion_index": 1.333,
+  "field_radius_mm": 0.66,
+  "source": "objectives/olympus_xlumplfln20xw/us6501603_stated_values.json, Embodiment 4",
+  "field_source": "objectives/olympus_xlumplfln20xw/apertures.json field_radius_mm",
+  "back_aperture_diameter_mm": 16.9294,
+  "surface_radius_mm": 12.003665000000002,
+  "max_field_angle_deg": 4.191862284218209,
+  "field_angles_deg": [
+   0.0,
+   1.0479655710545523,
+   2.0959311421091047,
+   3.143896713163657,
+   4.191862284218209
+  ]
+ },
+ "medium": "sample_air",
+ "notes": [
+  "Image space is telecentric: the stop is at the DLL surface's front focal plane (f before it).",
+  "In sample_air the image space has index 1, so Zemax's ISNA reads about NA / n, not the NA.",
+  "The on-axis h = f n sin(theta) check holds by geometry for any ray reaching the focus of a surface of radius n f: it checks the set-up, not the DLL. The near-axis coma and the parameter response are what test the DLL.",
+  "The OPD Zemax reports equals the DLL surface's sag / lambda (n f (1 - cos theta) at the pupil edge, ~1700 waves RMS on the axis) in both media in run 20261208_150126: the DLL appears to add no path term, so Zemax's wavefront, Zernike, PSF and Strehl exports are not the objective's wavefront. The geometric rays are what the DLL gives."
+ ],
+ "readback": {
+  "dll": {
+   "type_name": "User Defined",
+   "file_name": "ImmersionObjective.dll",
+   "parameter_headers": {
+    "1": "Objective lens focal length",
+    "2": "Immersion medium refractive index",
+    "3": "Par 3(unused)",
+    "4": "Par 4(unused)",
+    "5": "Par 5(unused)",
+    "6": "Par 6(unused)",
+    "7": "Par 7(unused)",
+    "8": "Par 8(unused)"
+   },
+   "parameter_columns": {
+    "focal_length": 1,
+    "index": 2
+   },
+   "parameter_columns_found": "by name"
+  },
+  "parameter_values": {
+   "focal_length": 9.005,
+   "index": 1.333
+  },
+  "stop_thickness_mm": 9.005,
+  "surface_radius_mm": 12.003665,
+  "surface_thickness_mm": 12.003665,
+  "surface_material": "",
+  "image_surface_material": "",
+  "aperture_value_mm": 16.9294,
+  "wavelength_um": 0.5875618,
+  "field_angles_deg": [
+   0.0,
+   1.0479655710545523,
+   2.0959311421091047,
+   3.143896713163657,
+   4.191862284218209
+  ],
+  "image_space_index": 1.0,
+  "image_surface_index": 1.0
+ },
+ "sine_condition": {
+  "ok": true,
+  "problems": [],
+  "max_relative_residual": 2.0985467168360962e-16,
+  "max_abs_residual_mm": 1.7763568394002505e-15,
+  "max_image_y_mm": 2.6645352591003757e-15,
+  "edge_ray_na": 0.9400000000000001,
+  "tolerance_relative": 1e-06,
+  "tolerance_focus_mm": 1e-06,
+  "meaning": "consistency of the set-up only: holds by geometry for any ray reaching the focus of a surface of radius n f (see the module docstring)"
+ },
+ "focus": {
+  "at_image_plane": true,
+  "max_real_crossing_from_image_mm": 3.244473297582309e-15,
+  "real_marginal_crossing_from_image_mm": 1.786069490353859e-15,
+  "paraxial_marginal_crossing_from_image_mm": -2.998664999999999,
+  "tolerance_mm": 0.0001
+ },
+ "near_axis_coma": {
+  "ok": true,
+  "osc_at_criterion_field": 2.005081338504709e-13,
+  "criterion_field": 0.01,
+  "tolerance": 0.001,
+  "osc_ratio_double_field": -0.22652647100036183,
+  "problems": [],
+  "rows": [
+   {
+    "hy": 0.005,
+    "chief_y_mm": 0.0032941101311413827,
+    "marginal_mean_y_mm": 0.003294110131141892,
+    "tangential_coma_mm": 5.091413401991929e-16,
+    "osc": 1.5456111663843475e-13
+   },
+   {
+    "hy": 0.01,
+    "chief_y_mm": 0.006588221143893691,
+    "marginal_mean_y_mm": 0.006588221143895012,
+    "tangential_coma_mm": 1.3209919269563386e-15,
+    "osc": 2.005081338504709e-13
+   },
+   {
+    "hy": 0.02,
+    "chief_y_mm": 0.01317644934068045,
+    "marginal_mean_y_mm": 0.013176449340679852,
+    "tangential_coma_mm": -5.984795992119984e-16,
+    "osc": -4.5420399968015364e-14
+   }
+  ],
+  "zemax_oscd": {
+   "int1_wave_1": 0.333000000399722,
+   "int2_wave_1": 0.333000000399722
+  }
+ },
+ "parameter_response": {
+  "index": {
+   "max_change": {
+    "L": 0.0,
+    "M": 0.025438121098305677,
+    "N": 0.02915920242562453,
+    "opd": 14.721686134677839
+   },
+   "rays_failing_after_change": 0,
+   "reads_parameter": true
+  },
+  "focal_length": {
+   "max_change": {
+    "L": 0.0,
+    "M": 0.02669527531613536,
+    "N": 0.030542580549672405,
+    "opd": 55.14618470261394
+   },
+   "rays_failing_after_change": 0,
+   "reads_parameter": true
+  },
+  "scale": 1.05
+ },
+ "first_order": {
+  "effective_focal_length_mm": 9.005,
+  "image_space_f_number": 0.5319148936170213,
+  "working_f_number": 0.7090425531914895,
+  "image_space_na": 0.6849100087678869,
+  "entrance_pupil_diameter_mm": 16.9294,
+  "entrance_pupil_position_mm": 0.0,
+  "exit_pupil_diameter_mm": 14103529388.127258,
+  "exit_pupil_position_mm": 10000000000.0,
+  "fields": [
+   {
+    "field": 1,
+    "angle_deg": 0.0,
+    "hy": 0.0,
+    "rms_spot_centroid_mm": 6.617481995177302e-16,
+    "rms_wavefront_centroid_waves": 1707.6804820665216,
+    "chief_image_y_mm": 0.0,
+    "f_tan_alpha_mm": 0.0,
+    "f_sin_alpha_mm": 0.0
+   },
+   {
+    "field": 2,
+    "angle_deg": 1.0479655710545523,
+    "hy": 0.25,
+    "rms_spot_centroid_mm": 9.087113033001174e-16,
+    "rms_wavefront_centroid_waves": 1708.751997865893,
+    "chief_image_y_mm": 0.1647238685578019,
+    "f_tan_alpha_mm": 0.16472386855780188,
+    "f_sin_alpha_mm": 0.16469631591923925
+   },
+   {
+    "field": 3,
+    "angle_deg": 2.0959311421091047,
+    "hy": 0.5,
+    "rms_spot_centroid_mm": 1.2151860574213786e-15,
+    "rms_wavefront_centroid_waves": 1712.0305163504454,
+    "chief_image_y_mm": 0.32955801222740194,
+    "f_tan_alpha_mm": 0.32955801222740183,
+    "f_sin_alpha_mm": 0.3293375357785711
+   },
+   {
+    "field": 4,
+    "angle_deg": 3.143896713163657,
+    "hy": 0.75,
+    "rms_spot_centroid_mm": 1.3378075630466094e-15,
+    "rms_wavefront_centroid_waves": 1717.718503937164,
+    "chief_image_y_mm": 0.494613001615035,
+    "f_tan_alpha_mm": 0.4946130016150349,
+    "f_sin_alpha_mm": 0.49386858194944044
+   },
+   {
+    "field": 5,
+    "angle_deg": 4.191862284218209,
+    "hy": 1.0,
+    "rms_spot_centroid_mm": 1.0815614746148914e-15,
+    "rms_wavefront_centroid_waves": 1726.1925521323437,
+    "chief_image_y_mm": 0.6600000000000001,
+    "f_tan_alpha_mm": 0.6599999999999999,
+    "f_sin_alpha_mm": 0.6582344136598309
+   }
+  ]
+ },
+ "footprints": {
+  "stop_field_1": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 8.464700000000002,
+   "y_min_mm": -8.4647,
+   "y_max_mm": 8.4647
+  },
+  "stop_field_2": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 8.464700000000002,
+   "y_min_mm": -8.4647,
+   "y_max_mm": 8.4647
+  },
+  "stop_field_3": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 8.464700000000002,
+   "y_min_mm": -8.4647,
+   "y_max_mm": 8.4647
+  },
+  "stop_field_4": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 8.464700000000002,
+   "y_min_mm": -8.4647,
+   "y_max_mm": 8.4647
+  },
+  "stop_field_5": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 8.464700000000002,
+   "y_min_mm": -8.4647,
+   "y_max_mm": 8.4647
+  },
+  "dll_surface_field_1": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 8.464700000000002,
+   "y_min_mm": -8.4647,
+   "y_max_mm": 8.4647
+  },
+  "dll_surface_field_2": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 8.697671491109654,
+   "y_min_mm": -8.240067874125812,
+   "y_max_mm": 8.697671491109654
+  },
+  "dll_surface_field_3": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 8.940422567608547,
+   "y_min_mm": -8.02261487660167,
+   "y_max_mm": 8.940422567608547
+  },
+  "dll_surface_field_4": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 9.194794181387083,
+   "y_min_mm": -7.811383711349833,
+   "y_max_mm": 9.194794181387083
+  },
+  "dll_surface_field_5": {
+   "rays": 217,
+   "vignetted": 0,
+   "errors": 0,
+   "max_radius_mm": 9.46322866748342,
+   "y_min_mm": -7.605568518734127,
+   "y_max_mm": 9.46322866748342
+  }
+ }
+}

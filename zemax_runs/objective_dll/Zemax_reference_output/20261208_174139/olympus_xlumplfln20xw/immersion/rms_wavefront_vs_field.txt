@@ -1,0 +1,18 @@
+RMS Wave Error vs. Field
+
+File : <home> Campbell\Documents\Zemax\SAMPLES\LENS.zmx
+Title: 
+Date : 08/12/2026
+
+
+RMS units are in waves.
+Reference: Centroid.
+Field units are in degrees.
+Field is oriented along the +y direction.
+
+       Field	   0.5876
+     0.00000	1707.6805 
+     1.04797	1708.7980 
+     2.09593	1712.2162 
+     3.14390	1718.1422 
+     4.19186	1726.9610 

@@ -417,3 +417,12 @@ pupil edge equals n f (1 - cos theta) / lambda, the DLL surface's sag / lambda, 
 and is the same in both media: path before the surface, not after it, so the DLL appears to return
 no path term. (A first version of this fix blamed the DLL for the angles and the exit-pupil
 reference for the OPD; the independent review showed both were wrong.)
+
+## 2026-12-08: Objective DLL reference run (#5)
+**Decision:** `zemax_runs/objective_dll/Zemax_reference_output/20261208_174139/` is the Zemax reference
+for the virtual objective. All eight systems (four objectives x `sample_air`, `immersion`) pass:
+h = f n sin(theta) to 1e-6, near-axis OSC below 2e-13, both parameters read, real rays focused at
+n f; in `immersion` the image surface's index reads back n. The on-axis RMS wavefront warning fired
+for every system (589 to 1983 waves), as expected from the DLL's missing path term: its wave-optics
+exports are raw data only, pending Rob's decision on whether to use any of them.
+**Why:** rerun after PR #61.
