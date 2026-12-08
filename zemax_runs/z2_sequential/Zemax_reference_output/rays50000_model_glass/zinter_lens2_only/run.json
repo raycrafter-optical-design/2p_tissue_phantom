@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-08",
+ "seconds": 6.5,
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "design": "zinter_lens2_only",
+  "set": "rays50000_model_glass",
+  "ray_limit": 50000,
+  "glass": "model"
+ },
+ "summary": {
+  "manifest_sha256": {
+   "design.zmx": "703dd3023424df232cd763dd685dd3b4135e6b49ff03f76e599c901d285f947d",
+   "rays.npz": "91ab935df635de5bd088dc00726ec6fabea7cf50d49185ff2445486504593696",
+   "raycrafter_fates.npz": "a145021879874ce0c8a2bfedcbfc9a9b0593e6b79ffe2a449dad78fb9bf17342"
+  },
+  "rays": 47759,
+  "not_ok": 0,
+  "error_missed": 29285,
+  "error_tir": 1438,
+  "vignetted": 36274,
+  "clear": 8800,
+  "trace_seconds": 1.0,
+  "surface_agreement": {
+   "fraction": 1.0,
+   "differing": 0,
+   "most_common": {}
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "complete": true,
+ "written": [
+  "system.json",
+  "traced_rays.csv.gz",
+  "per_surface.npz"
+ ]
+}

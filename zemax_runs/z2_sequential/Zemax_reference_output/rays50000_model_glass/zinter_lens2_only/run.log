@@ -1,0 +1,5 @@
+2026-12-08 18:28:22,898 == zinter_lens2_only
+2026-12-08 18:28:23,160    tracing 47759 rays from surface 0 to 37
+2026-12-08 18:28:25,515    tracing the rays with an error and no vignetting (2685 rays) to each of surfaces 1 to 37
+2026-12-08 18:28:29,353    first stopping surface as RayCrafter's: 100.0000% (0 rays differ) 
+2026-12-08 18:28:29,353    47759 rays: 8800 clear, 36274 vignetted, 29285 missed a surface, 1438 TIR (6.4 s)

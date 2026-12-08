@@ -1,0 +1,234 @@
+{
+ "set": "rays50000",
+ "verdict": "PASS",
+ "designs": [
+  {
+   "design": "zinter_optimised",
+   "design_name": "0 Optimised (paper)",
+   "real_lenses": true,
+   "escaped": 47759,
+   "not_launched": 0,
+   "rays_compared": 47759,
+   "agreement": 1.0,
+   "agreement_min": 0.995,
+   "detector_fraction_raycrafter": 0.2007579723193534,
+   "detector_fraction_zemax": 0.2007579723193534,
+   "detector_difference_points": 0.0,
+   "detector_difference_max_points": 0.5,
+   "rays_error_surface_unknown": 0,
+   "rays_past_front_in_either": 15929,
+   "agreement_past_front": 1.0,
+   "detector_relative_difference": 0.0,
+   "verdict": "PASS",
+   "reasons": [],
+   "places": {
+    "beside the detector": {
+     "raycrafter": 1588,
+     "zemax": 1588
+    },
+    "detector": {
+     "raycrafter": 9588,
+     "zemax": 9588
+    },
+    "element 11: Dichroic 1 clear aperture (\u00d838)": {
+     "raycrafter": 43,
+     "zemax": 43
+    },
+    "element 12: Lens 1 (OptoSigma 011-2570-A55, derived)": {
+     "raycrafter": 152,
+     "zemax": 152
+    },
+    "element 16: H7422 bore stop (PMT end)": {
+     "raycrafter": 80,
+     "zemax": 80
+    },
+    "inside the objective (past its front, lost before the OBA)": {
+     "raycrafter": 4478,
+     "zemax": 4478
+    },
+    "objective front surface (not at the OFA)": {
+     "raycrafter": 31830,
+     "zemax": 31830
+    }
+   },
+   "disagreements": [],
+   "diagnostics": {
+    "first_lost_surface_agreement": 1.0,
+    "raycrafter_places_against_its_surface_trace": 1.0,
+    "image_position": {
+     "rays_reaching_image_in_both": 11176,
+     "x_max_difference": 6.763860227465557e-08,
+     "x_median_difference": 1.187676446079422e-08,
+     "y_max_difference": 6.699776067264906e-08,
+     "y_median_difference": 1.1690001744391054e-08,
+     "L_max_difference": 7.3897970659375645e-09,
+     "L_median_difference": 1.4679938827033556e-09,
+     "M_max_difference": 7.263819497282942e-09,
+     "M_median_difference": 1.4632869464736853e-09
+    }
+   },
+   "zemax": {
+    "warnings": [],
+    "ray_limit": 50000,
+    "index_max_difference": 8.009152008270348e-09,
+    "glasses_replaced": []
+   }
+  },
+  {
+   "design": "zinter_lens2_only",
+   "design_name": "1 Lens 2 only",
+   "real_lenses": true,
+   "escaped": 47759,
+   "not_launched": 0,
+   "rays_compared": 47759,
+   "agreement": 1.0,
+   "agreement_min": 0.995,
+   "detector_fraction_raycrafter": 0.1808454950899307,
+   "detector_fraction_zemax": 0.1808454950899307,
+   "detector_difference_points": 0.0,
+   "detector_difference_max_points": 0.5,
+   "rays_error_surface_unknown": 0,
+   "rays_past_front_in_either": 15929,
+   "agreement_past_front": 1.0,
+   "detector_relative_difference": 0.0,
+   "verdict": "PASS",
+   "reasons": [],
+   "places": {
+    "beside the detector": {
+     "raycrafter": 163,
+     "zemax": 163
+    },
+    "detector": {
+     "raycrafter": 8637,
+     "zemax": 8637
+    },
+    "element 11: Dichroic 1 clear aperture (\u00d838)": {
+     "raycrafter": 43,
+     "zemax": 43
+    },
+    "element 12: Lens 2 (LA1805-A)": {
+     "raycrafter": 2608,
+     "zemax": 2608
+    },
+    "inside the objective (past its front, lost before the OBA)": {
+     "raycrafter": 4478,
+     "zemax": 4478
+    },
+    "objective front surface (not at the OFA)": {
+     "raycrafter": 31830,
+     "zemax": 31830
+    }
+   },
+   "disagreements": [],
+   "diagnostics": {
+    "first_lost_surface_agreement": 1.0,
+    "raycrafter_places_against_its_surface_trace": 1.0,
+    "image_position": {
+     "rays_reaching_image_in_both": 8800,
+     "x_max_difference": 7.484850135242027e-07,
+     "x_median_difference": 1.3111772917406839e-08,
+     "y_max_difference": 6.741394367182352e-07,
+     "y_median_difference": 1.3129610412776493e-08,
+     "L_max_difference": 3.252991659374871e-08,
+     "L_median_difference": 3.846339885482664e-09,
+     "M_max_difference": 3.0444909260296527e-08,
+     "M_median_difference": 3.819641348871972e-09
+    }
+   },
+   "zemax": {
+    "warnings": [],
+    "ray_limit": 50000,
+    "index_max_difference": 8.009152008270348e-09,
+    "glasses_replaced": []
+   }
+  },
+  {
+   "design": "paraxial_design1",
+   "design_name": "1 DFM2/M + AC508-100-A + ACL2520U-A",
+   "real_lenses": true,
+   "escaped": 35343,
+   "not_launched": 0,
+   "rays_compared": 35343,
+   "agreement": 0.9999434117081176,
+   "agreement_min": 0.995,
+   "detector_fraction_raycrafter": 0.12268341680106386,
+   "detector_fraction_zemax": 0.12268341680106386,
+   "detector_difference_points": 0.0,
+   "detector_difference_max_points": 0.5,
+   "rays_error_surface_unknown": 0,
+   "rays_past_front_in_either": 9217,
+   "agreement_past_front": 0.9997830096560703,
+   "detector_relative_difference": 0.0,
+   "verdict": "PASS",
+   "reasons": [],
+   "places": {
+    "beside the detector": {
+     "raycrafter": 238,
+     "zemax": 238
+    },
+    "detector": {
+     "raycrafter": 4336,
+     "zemax": 4336
+    },
+    "element 2: Back of collection cube": {
+     "raycrafter": 282,
+     "zemax": 282
+    },
+    "element 3: L1 AC508-100-A (2\")": {
+     "raycrafter": 172,
+     "zemax": 174
+    },
+    "element 4: DFM2/M entrance port (\u00d848.3)": {
+     "raycrafter": 63,
+     "zemax": 63
+    },
+    "element 5: DFM2/M exit port (\u00d848.3)": {
+     "raycrafter": 2,
+     "zemax": 2
+    },
+    "element 6: L2 ACL2520U-A (1\" asphere)": {
+     "raycrafter": 1647,
+     "zemax": 1647
+    },
+    "inside the objective (past its front, lost before the OBA)": {
+     "raycrafter": 2475,
+     "zemax": 2475
+    },
+    "objective front surface (not at the OFA)": {
+     "raycrafter": 26128,
+     "zemax": 26126
+    }
+   },
+   "disagreements": [
+    {
+     "raycrafter": "objective front surface (not at the OFA)",
+     "zemax": "element 3: L1 AC508-100-A (2\")",
+     "rays": 2
+    }
+   ],
+   "diagnostics": {
+    "first_lost_surface_agreement": 0.9999434117081176,
+    "raycrafter_places_against_its_surface_trace": 1.0,
+    "image_position": {
+     "rays_reaching_image_in_both": 4574,
+     "x_max_difference": 3.43664352087103e-07,
+     "x_median_difference": 1.7976620192428072e-11,
+     "y_max_difference": 3.8023883686122417e-07,
+     "y_median_difference": 1.6215542797404225e-11,
+     "L_max_difference": 5.610991504756413e-09,
+     "L_median_difference": 4.0092928976775966e-13,
+     "M_max_difference": 5.356123988775607e-09,
+     "M_median_difference": 3.597434850011183e-13
+    }
+   },
+   "zemax": {
+    "warnings": [
+     "INDX gave 1.0 for the object surface: RayCrafter's index 1.0 is assumed for it"
+    ],
+    "ray_limit": 50000,
+    "index_max_difference": 0.0,
+    "glasses_replaced": []
+   }
+  }
+ ]
+}

@@ -460,3 +460,10 @@ depth: full set (500k rays, Optimised and Lens 2 only, 0 to 1000 um) detector di
 (`rays2000`) had it agree with the properties reader, 8.6 times faster.
 **Why:** Z3's pass criterion (Z1 tolerances, per place). The paper's digitised values are shown
 beside, not tested.
+
+## 2026-12-08: Z2 rerun with every ray: PASS (#33)
+**Decision:** sets `rays50000` and `rays50000_model_glass` (every ray of each design, lost rays
+traced surface by surface) are the Z2 reference. Both PASS: place agreement 100 % (Optimised, Lens 2
+only) and 99.9943 % (Paraxial design 1: 2 of 35343 rays, objective front in RayCrafter against L1 in
+Zemax), detector share identical (Δ 0.000 points) in every design, with catalogue and model glass.
+**Why:** the first full sets lacked the per-surface trace for rays stopped by an error (log entry above).

@@ -1,0 +1,5 @@
+2026-12-08 18:27:57,335 == zinter_optimised
+2026-12-08 18:27:57,732    tracing 47759 rays from surface 0 to 39
+2026-12-08 18:28:00,602    tracing the rays with an error and no vignetting (519 rays) to each of surfaces 1 to 39
+2026-12-08 18:28:01,718    first stopping surface as RayCrafter's: 100.0000% (0 rays differ) 
+2026-12-08 18:28:01,718    47759 rays: 11176 clear, 36064 vignetted, 19849 missed a surface, 1591 TIR (4.3 s)

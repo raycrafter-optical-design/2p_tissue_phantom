@@ -1,0 +1,6 @@
+2026-12-08 18:28:08,617 == paraxial_design1
+2026-12-08 18:28:08,727 WARNING INDX gave 1.0 for the object surface: RayCrafter's index 1.0 is assumed for it
+2026-12-08 18:28:08,737    tracing 35343 rays from surface 0 to 11
+2026-12-08 18:28:10,568    tracing the rays with an error and no vignetting (600 rays) to each of surfaces 1 to 11
+2026-12-08 18:28:10,959    first stopping surface as RayCrafter's: 99.9943% (2 rays differ) {'RayCrafter 1 / Zemax 4': 2}
+2026-12-08 18:28:10,959    35343 rays: 4574 clear, 30169 vignetted, 15179 missed a surface, 330 TIR (2.3 s)
