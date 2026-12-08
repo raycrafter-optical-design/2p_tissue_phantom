@@ -426,3 +426,12 @@ n f; in `immersion` the image surface's index reads back n. The on-axis RMS wave
 for every system (589 to 1983 waves), as expected from the DLL's missing path term: its wave-optics
 exports are raw data only, pending Rob's decision on whether to use any of them.
 **Why:** rerun after PR #61.
+
+## 2026-12-08: Objective DLL: only its rays are used (#5)
+**Decision (Rob):** from the DLL reference, only geometric ray output is used as Zemax reference:
+single rays, fans, footprints, spot diagrams, the sine-condition and near-axis coma checks, focus.
+Its OPD, wavefront maps, Zernikes, Huygens PSFs, RMS wavefront and Strehl are kept in the run
+folder as raw data but are not compared against or quoted.
+**Why:** the OPD Zemax reports for this DLL is the surface's sag / lambda (the DLL adds no path
+term), so it is not the objective's wavefront. Subtracting the sag would give a wavefront we had
+derived ourselves, not an independent Zemax reference.
