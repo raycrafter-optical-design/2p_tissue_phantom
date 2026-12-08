@@ -1,0 +1,393 @@
+{
+ "options": {
+  "check": false,
+  "list": false,
+  "quick": true,
+  "mode": "both",
+  "ls": null,
+  "depths": null,
+  "rays": null,
+  "seed": 1,
+  "cores": null,
+  "water_index": 1.33588,
+  "sampling": "Sobol",
+  "max_segments": 100000,
+  "zrd_format": "CompressedFullData",
+  "zrd_filter": "none",
+  "zrd_reader": "auto",
+  "scatter_detail": false,
+  "zrd_dir": null,
+  "hg_dll": null,
+  "hg_parameters": null,
+  "hg_parameter_base": null,
+  "tissue_top_face": null,
+  "accept_unverified": false,
+  "skip_interface_probe": false,
+  "overwrite": false,
+  "mapping_verdicts": {},
+  "index_overrides": {}
+ },
+ "index_overrides": {
+  "model:1.335": {
+   "nd": 1.3328152397773296,
+   "index": 1.3349857517097596,
+   "steps": [
+    {
+     "nd": 1.335,
+     "index": 1.3371847602226703
+    },
+    {
+     "nd": 1.3328152397773296,
+     "index": 1.3349857517097596
+    }
+   ]
+  },
+  "model:1.33588": {
+   "nd": 1.3336895007057,
+   "index": 1.3358657142814148,
+   "steps": [
+    {
+     "nd": 1.33588,
+     "index": 1.3380704992943
+    },
+    {
+     "nd": 1.3336895007057,
+     "index": 1.3358657142814148
+    }
+   ]
+  }
+ },
+ "top_face_search": {
+  "top_face": 2,
+  "top_face_name": "2, Back Face",
+  "faces_as_they_are": {
+   "detector_flux_w": 0.5160000000000003,
+   "fractions_of_emitted": {
+    "detector": 0.5160000245086849,
+    "left_the_scene": 0.48400002298876643
+   },
+   "faces": "not set"
+  },
+  "all_but_top_absorbing": {
+   "detector_flux_w": 0.4945000000000004,
+   "fractions_of_emitted": {
+    "detector": 0.49450002348748967,
+    "ended_at_object_1": 0.5050000239862129,
+    "left_the_scene": 0.0005000000237487257
+   },
+   "faces": [
+    {
+     "face": 0,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 1,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 2,
+     "asked": "left as it is",
+     "before": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "ObjectDefault",
+      "object_refetched": "ObjectDefault"
+     },
+     "notes": []
+    }
+   ]
+  },
+  "one_face_absorbing": {
+   "0": {
+    "detector_flux_w": 0.4945000000000004,
+    "fractions_of_emitted": {
+     "detector": 0.49450002348748967,
+     "ended_at_object_1": 0.4405000209226273,
+     "left_the_scene": 0.06500000308733433
+    },
+    "faces": [
+     {
+      "face": 0,
+      "asked": "Absorbing",
+      "before": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "Absorbing",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "Absorbing",
+       "object_refetched": "Absorbing"
+      },
+      "notes": []
+     },
+     {
+      "face": 1,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     },
+     {
+      "face": 2,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     }
+    ]
+   },
+   "1": {
+    "detector_flux_w": 0.4945000000000004,
+    "fractions_of_emitted": {
+     "detector": 0.49450002348748967,
+     "ended_at_object_1": 0.17200000816956162,
+     "left_the_scene": 0.3335000158404
+    },
+    "faces": [
+     {
+      "face": 0,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 0,
+       "FaceName": "0, Side Faces",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     },
+     {
+      "face": 1,
+      "asked": "Absorbing",
+      "before": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 1,
+       "FaceName": "1, Front Face",
+       "FaceIs": "Absorbing",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "Absorbing",
+       "object_refetched": "Absorbing"
+      },
+      "notes": []
+     },
+     {
+      "face": 2,
+      "asked": "left as it is",
+      "before": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "after": {
+       "FaceNumber": 2,
+       "FaceName": "2, Back Face",
+       "FaceIs": "ObjectDefault",
+       "IsCustom": true,
+       "IsProfile": false,
+       "IsReadOnly": false,
+       "IsValid": true
+      },
+      "reads": {
+       "fresh": "ObjectDefault",
+       "object_refetched": "ObjectDefault"
+      },
+      "notes": []
+     }
+    ]
+   }
+  },
+  "left_the_scene_before_and_after": [
+   0.48400002298876643,
+   0.0005000000237487257
+  ]
+ },
+ "projection_full_grid": {
+  "hours": 84.18214363641867,
+  "zrd_total_gb": 1105.7026946016329,
+  "zrd_largest_gb": 93.25520068,
+  "runs": 42,
+  "based_on": [
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 0,
+    "seconds": 1301.96,
+    "zrd_bytes": 4662760034,
+    "segments_per_ray": 1049.90216
+   },
+   {
+    "mode": "fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 400,
+    "seconds": 635.49,
+    "zrd_bytes": 2504873589,
+    "segments_per_ray": 565.27286
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 0,
+    "seconds": 58.379999999999995,
+    "zrd_bytes": 154344477,
+    "segments_per_ray": 48.22386
+   },
+   {
+    "mode": "no_fresnel",
+    "scattering_length_um": 97.9,
+    "depth_um": 400,
+    "seconds": 92.69,
+    "zrd_bytes": 261485688,
+    "segments_per_ray": 81.6669
+   }
+  ],
+  "reading": "rough: scaled from the quick runs by ray count and 1/l_s; the deepest points may take longer. The ZRDs are deleted after reading unless --zrd-dir is given, so the disk figure is what must be free at once (the largest), or in total with --zrd-dir."
+ },
+ "failed": []
+}

@@ -1,0 +1,2663 @@
+{
+ "summary": {
+  "licence_edition": "PremiumEdition",
+  "nsc_available": true,
+  "henyey_greenstein_dlls": [
+   "Henyey-Greenstein-bulk.DLL"
+  ],
+  "hg_parameter_names_from_1": [
+   "g",
+   ""
+  ],
+  "hg_set_and_read_back": true,
+  "sobol_accepted_on_volume_source": true,
+  "batch_ray_trace_direct_unpol_ok": true,
+  "zrd_reader_opened": false,
+  "zrd_readers_agree": null,
+  "zrd_reader_auto_used": null,
+  "model_glass_index_read_back": null,
+  "tissue_top_face": null,
+  "scene_trial_built": false,
+  "mode_mapping_confirmed": {
+   "fresnel": null,
+   "no_fresnel": null
+  },
+  "detector_hits_downward": {
+   "fresnel": null,
+   "no_fresnel": null
+  },
+  "rays_with_multiple_detector_hits": {
+   "fresnel": null,
+   "no_fresnel": null
+  },
+  "failed_probes": [
+   "tissue_faces",
+   "zrd_reader",
+   "scene_trial"
+  ]
+ },
+ "probes": {
+  "application": {
+   "ok": true,
+   "value": {
+    "licence_edition": "PremiumEdition",
+    "valid_licence_for_api": true,
+    "versions": {
+     "zospy": "2.2.0",
+     "opticstudio": "24.1.3"
+    },
+    "mode": "Server",
+    "number_of_cpus": 32,
+    "note": "the edition is LicenseStatus (Standard / Professional / Premium ...); the non-sequential probes below show what it allows",
+    "ProgramDir": "c:\\program files\\ansys zemax opticstudio 2024 r1.03",
+    "ZemaxDataDir": "<home> Campbell\\Documents\\Zemax",
+    "SamplesDir": "<home> Campbell\\Documents\\Zemax\\SAMPLES",
+    "ObjectsDir": "<home> Campbell\\Documents\\Zemax\\OBJECTS",
+    "ScatterDir": "<home> Campbell\\Documents\\Zemax\\ScatterData"
+   }
+  },
+  "enums": {
+   "ok": true,
+   "value": {
+    "LicenseStatusType": [
+     "EnterpriseEdition",
+     "InstanceConflict",
+     "KeyExpired",
+     "KeyNotFound",
+     "KeyNotWorking",
+     "NewLicenseNeeded",
+     "NotAuthorized",
+     "OpticStudioHPCEdition",
+     "OpticsViewer",
+     "PremiumEdition",
+     "ProfessionalEdition",
+     "StandardEdition",
+     "Timeout",
+     "TooManyInstances",
+     "Unknown"
+    ],
+    "NCE.ObjectType": [
+     "AnnularAsphericLens",
+     "AnnularAxialLens",
+     "AnnularVolume",
+     "Annulus",
+     "Array",
+     "ArrayRing",
+     "AsphericSurface",
+     "AsphericSurface2",
+     "AxiconSurface",
+     "BiconicLens",
+     "BiconicSurface",
+     "BiconicZernike",
+     "BiconicZernikeSurface",
+     "Binary1",
+     "Binary2",
+     "Binary2A",
+     "Boolean",
+     "BooleanCAD",
+     "BooleanNative",
+     "CADAssemblyAutodeskInventor",
+     "CADAssemblyCreoParametric",
+     "CADAssemblySolidWorks",
+     "CADPartAutodeskInventor",
+     "CADPartCreoParametric",
+     "CADPartSTEPIGESSAT",
+     "CADPartSTL",
+     "CADPartSolidWorks",
+     "CADPartZPD",
+     "CPC",
+     "CPCRectangular",
+     "CompoundLens",
+     "Cone",
+     "Cylinder2Pipe",
+     "Cylinder2Volume",
+     "CylinderPipe",
+     "CylinderVolume",
+     "DetectorColor",
+     "DetectorPolar",
+     "DetectorRectangle",
+     "DetectorSurface",
+     "DetectorVolume",
+     "DiffractionGrating",
+     "DualBEFSurface",
+     "Ellipse",
+     "EllipticalVolume",
+     "EvenAsphereLens",
+     "ExtendedOddAsphereLens",
+     "ExtendedPolynomialLens",
+     "ExtendedPolynomialSurface",
+     "Extruded",
+     "FacetedSurface",
+     "FreeformZ",
+     "Fresnel1",
+     "Fresnel2",
+     "GridSagFrontBack",
+     "GridSagLens",
+     "GridSagSurface",
+     "HexagonalLensletArray",
+     "HologramLens",
+     "HologramSurface",
+     "JonesMatrix",
+     "LensletArray1",
+     "LensletArray2",
+     "MEMS",
+     "NullObject",
+     "OddAsphereLens",
+     "OffAxisMirror",
+     "ParaxialLens",
+     "PolygonObject",
+     "QTypeAsphereSurface",
+     "RayRotator",
+     "Rectangle",
+     "RectangularCorner",
+     "RectangularPipe",
+     "RectangularPipeGrating",
+     "RectangularRoof",
+     "RectangularTorusSurface",
+     "RectangularTorusVolume",
+     "RectangularVolume",
+     "RectangularVolumeGrating",
+     "ReverseRadianceDetector",
+     "ReverseRadianceTarget",
+     "Slide",
+     "SourceDLL",
+     "SourceDiffractive",
+     "SourceDiode",
+     "SourceEULUMDATFile",
+     "SourceEllipse",
+     "SourceFilament",
+     "SourceFile",
+     "SourceGaussian",
+     "SourceIESNAFile",
+     "SourceImported",
+     "SourceObject",
+     "SourcePoint",
+     "SourceRadial",
+     "SourceRay",
+     "SourceRectangle",
+     "SourceTube",
+     "SourceTwoAngle",
+     "SourceVolumeCylindrical",
+     "SourceVolumeElliptical",
+     "SourceVolumeRectangular",
+     "Sphere",
+     "StandardLens",
+     "StandardSurface",
+     "Swept",
+     "TabulatedFactedRadial",
+     "TabulatedFactedToroid",
+     "TabulatedFrenselRadial",
+     "ToroidalHologram",
+     "ToroidalLens",
+     "ToroidalSurface",
+     "ToroidalSurfaceOddASphere",
+     "TorusSurface",
+     "TorusVolume",
+     "Triangle",
+     "TriangularCorner",
+     "UserDefinedObject",
+     "WolterSurface",
+     "ZernikeSurface"
+    ],
+    "NCE.VolumePhysicsModelType": [
+     "AngleScattering",
+     "DLLDefinedScattering",
+     "None",
+     "PhotoluminescenceModel"
+    ],
+    "NCE.SourceSamplingMethod": [
+     "Random",
+     "Sobol"
+    ],
+    "NCE.SourceBulkScatterMode": [
+     "Many",
+     "Never",
+     "Once"
+    ],
+    "NCE.RayTraceModes": [
+     "Flat",
+     "Kernel",
+     "Shaded",
+     "Standard"
+    ],
+    "Tools.RayTrace.ZRDFormatType": [
+     "CompressedBasicData",
+     "CompressedFullData",
+     "UncompressedFullData"
+    ],
+    "Tools.RayTrace.RayStatus": [
+     "BulkScattered",
+     "Diffracted",
+     "DiffractedFrom",
+     "ExtraordinaryRay",
+     "GhostedFrom",
+     "OrdinaryRay",
+     "Parent",
+     "RayError",
+     "Reflected",
+     "Scattered",
+     "ScatteredFrom",
+     "TIR",
+     "Terminated",
+     "Transmitted",
+     "WaveShiftPL",
+     "WaveShifted"
+    ],
+    "Tools.RayTrace.NSCTraceOptions": [
+     "None",
+     "UsePolarization",
+     "UsePolarizationScattering",
+     "UsePolarizationSplitting",
+     "UsePolarizationSplittingScattering",
+     "UseScattering",
+     "UseSplitting",
+     "UseSplittingScattering"
+    ],
+    "Tools.RayTrace.RaysType": [
+     "Paraxial",
+     "Real"
+    ],
+    "SolveType": [
+     "Aplanatic",
+     "Automatic",
+     "CA_fill",
+     "CenterOfCurvature",
+     "ChiefRayAngle",
+     "ChiefRayHeight",
+     "ChiefRayNormal",
+     "CocentricRadius",
+     "CocentricSurface",
+     "Compensator",
+     "ConcentricRadius",
+     "ConcentricSurface",
+     "ConfigPickup",
+     "DIA_fill",
+     "DuplicateSag",
+     "EdgeThickness",
+     "ElementPower",
+     "FNumber",
+     "FieldPickup",
+     "Fixed",
+     "InvertSag",
+     "MarginPercent",
+     "MarginalRayAngle",
+     "MarginalRayHeight",
+     "MarginalRayNormal",
+     "MaterialModel",
+     "MaterialOffset",
+     "MaterialSubstitute",
+     "Maximum",
+     "None",
+     "ObjectPickup",
+     "OpticalPathDifference",
+     "PickupChiefRay",
+     "Position",
+     "PupilPosition",
+     "SurfacePickup",
+     "ThermalPickup",
+     "Variable",
+     "ZPLMacro"
+    ]
+   }
+  },
+  "batch_trace": {
+   "ok": true,
+   "value": {
+    "surfaces": 3,
+    "add_ray": true,
+    "has_result_data": true,
+    "read_next_result": [
+     true,
+     1,
+     0,
+     0,
+     1.005037815259212,
+     0.0,
+     0.0,
+     0.1,
+     0.0,
+     0.99498743710662,
+     0.0,
+     0.0,
+     -1.0,
+     1.0
+    ],
+    "read_returns_tuple": true,
+    "expected_x_mm": 1.005037815259212,
+    "x_agrees": true
+   }
+  },
+  "nsc_objects": {
+   "ok": true,
+   "value": {
+    "rows_in_new_system": 1,
+    "AllAvailableObjectNames": {
+     "count": 121,
+     "names": [
+      "Null Object",
+      "Annular Aspheric Lens",
+      "Annular Axial Lens",
+      "Annular Volume",
+      "Annulus",
+      "Array",
+      "Array Ring",
+      "Aspheric Surface",
+      "Aspheric Surface 2",
+      "Axicon Surface",
+      "Biconic Lens",
+      "Biconic Surface",
+      "Biconic Zernike Lens",
+      "Biconic Zernike Surface",
+      "Binary 1",
+      "Binary 2",
+      "Binary 2A",
+      "Boolean CAD",
+      "CAD Assembly: Autodesk Inventor\u00ae",
+      "CAD Assembly: Creo Parametric\u00ae",
+      "",
+      "CAD Part: Autodesk Inventor\u00ae",
+      "CAD Part: Creo Parametric\u00ae",
+      "",
+      "CAD Part: STEP/IGES/SAT",
+      "CAD Part: STL",
+      "CAD Part: Zemax Part Designer",
+      "Cone",
+      "CPC",
+      "CPC Rectangular",
+      "Cylinder Pipe",
+      "Cylinder Volume",
+      "Cylinder 2 Pipe",
+      "Cylinder 2 Volume",
+      "Detector Color",
+      "Detector Polar",
+      "Detector Rectangle",
+      "Detector Surface",
+      "Detector Volume",
+      "Diffraction Grating",
+      "Dual BEF Surface",
+      "Ellipse",
+      "Elliptical Volume",
+      "Even Asphere Lens",
+      "Extended Odd Asphere Lens",
+      "Ext. Poly. Lens",
+      "Ext. Poly. Surface",
+      "Extruded",
+      "Faceted Surface",
+      "Freeform Z",
+      "Fresnel 1",
+      "Fresnel 2",
+      "Grid Sag Lens",
+      "Grid Sag Lens 2",
+      "Grid Sag Surface",
+      "Hexagonal Lenslet Array",
+      "Hologram Lens",
+      "Hologram Surface",
+      "Jones Matrix",
+      "Lenslet Array 1",
+      "Lenslet Array 2",
+      "MEMS",
+      "Null Object",
+      "Odd Asphere Lens",
+      "Paraxial Lens",
+      "Polygon Object",
+      "Ray Rotator",
+      "Rectangular Corner",
+      "Rectangle",
+      "Rectangular Pipe",
+      "Rectangular Pipe Grating",
+      "Rectangular Roof",
+      "Rect. Torus Surface",
+      "Rect. Torus Volume",
+      "Rectangular Volume",
+      "Rectangular Volume Grating",
+      "",
+      "",
+      "Slide",
+      "Source Diffractive",
+      "Source Diode",
+      "Source DLL",
+      "Source Ellipse",
+      "Source EULUMDAT File",
+      "Source Filament",
+      "Source File",
+      "Source Gaussian",
+      "Source IESNA File",
+      "Source Imported",
+      "Source Object",
+      "Source Point",
+      "Source Radial",
+      "Source Ray",
+      "Source Rectangle",
+      "Source Tube",
+      "Source Two Angle",
+      "Source Volume Cylinder",
+      "Source Volume Ellipse",
+      "Source Volume Rectangle",
+      "Sphere",
+      "Standard Lens",
+      "Standard Surface",
+      "Swept",
+      "Tab. Faceted Radial",
+      "Tab. Faceted Toroid",
+      "Tab. Fresnel Radial",
+      "Toroidal Hologram",
+      "Toroidal Lens",
+      "Toroidal Surface",
+      "Toroidal Surface Odd Asphere",
+      "Torus Surface",
+      "Torus Volume",
+      "Triangular Corner",
+      "Triangle",
+      "User Defined Object",
+      "Wolter Surface",
+      "Zernike Surface",
+      "Boolean Native",
+      "Compound Lens",
+      "Q-Type Asphere Surface",
+      "Off-axis Mirror"
+     ]
+    },
+    "AvailableSourceNames": [
+     "Source Diffractive",
+     "Source Diode",
+     "Source DLL",
+     "Source Ellipse",
+     "Source EULUMDAT File",
+     "Source Filament",
+     "Source File",
+     "Source Gaussian",
+     "Source IESNA File",
+     "Source Imported",
+     "Source Object",
+     "Source Point",
+     "Source Radial",
+     "Source Ray",
+     "Source Rectangle",
+     "Source Tube",
+     "Source Two Angle",
+     "Source Volume Cylinder",
+     "Source Volume Ellipse",
+     "Source Volume Rectangle"
+    ],
+    "AvailableDetectorNames": [
+     "Detector Color",
+     "Detector Polar",
+     "Detector Rectangle",
+     "Detector Surface",
+     "Detector Volume"
+    ],
+    "RectangularVolume": {
+     "type_name": "Rectangular Volume",
+     "headers": [
+      {
+       "par": 1,
+       "header": "X1 Half Width",
+       "value": "1"
+      },
+      {
+       "par": 2,
+       "header": "Y1 Half Width",
+       "value": "1"
+      },
+      {
+       "par": 3,
+       "header": "Z Length",
+       "value": "1"
+      },
+      {
+       "par": 4,
+       "header": "X2 Half Width",
+       "value": "1"
+      },
+      {
+       "par": 5,
+       "header": "Y2 Half Width",
+       "value": "1"
+      },
+      {
+       "par": 6,
+       "header": "Front X Angle",
+       "value": "0"
+      },
+      {
+       "par": 7,
+       "header": "Front Y Angle",
+       "value": "0"
+      },
+      {
+       "par": 8,
+       "header": "Rear X Angle",
+       "value": "0"
+      },
+      {
+       "par": 9,
+       "header": "Rear Y Angle",
+       "value": "0"
+      },
+      {
+       "par": 10,
+       "header": "Par 10(unused)",
+       "value": ""
+      },
+      {
+       "par": 11,
+       "header": "Par 11(unused)",
+       "value": ""
+      },
+      {
+       "par": 12,
+       "header": "Par 12(unused)",
+       "value": ""
+      },
+      {
+       "par": 13,
+       "header": "Par 13(unused)",
+       "value": ""
+      },
+      {
+       "par": 14,
+       "header": "Par 14(unused)",
+       "value": ""
+      },
+      {
+       "par": 15,
+       "header": "Par 15(unused)",
+       "value": ""
+      },
+      {
+       "par": 16,
+       "header": "Par 16(unused)",
+       "value": ""
+      },
+      {
+       "par": 17,
+       "header": "Par 17(unused)",
+       "value": ""
+      },
+      {
+       "par": 18,
+       "header": "Par 18(unused)",
+       "value": ""
+      },
+      {
+       "par": 19,
+       "header": "Par 19(unused)",
+       "value": ""
+      },
+      {
+       "par": 20,
+       "header": "Par 20(unused)",
+       "value": ""
+      },
+      {
+       "par": 21,
+       "header": "Par 21(unused)",
+       "value": ""
+      },
+      {
+       "par": 22,
+       "header": "Par 22(unused)",
+       "value": ""
+      },
+      {
+       "par": 23,
+       "header": "Par 23(unused)",
+       "value": ""
+      },
+      {
+       "par": 24,
+       "header": "Par 24(unused)",
+       "value": ""
+      },
+      {
+       "par": 25,
+       "header": "Par 25(unused)",
+       "value": ""
+      },
+      {
+       "par": 26,
+       "header": "Par 26(unused)",
+       "value": ""
+      },
+      {
+       "par": 27,
+       "header": "Par 27(unused)",
+       "value": ""
+      },
+      {
+       "par": 28,
+       "header": "Par 28(unused)",
+       "value": ""
+      },
+      {
+       "par": 29,
+       "header": "Par 29(unused)",
+       "value": ""
+      },
+      {
+       "par": 30,
+       "header": "Par 30(unused)",
+       "value": ""
+      },
+      {
+       "par": 31,
+       "header": "Par 31(unused)",
+       "value": ""
+      },
+      {
+       "par": 32,
+       "header": "Par 32(unused)",
+       "value": ""
+      },
+      {
+       "par": 33,
+       "header": "Par 33(unused)",
+       "value": ""
+      },
+      {
+       "par": 34,
+       "header": "Par 34(unused)",
+       "value": ""
+      },
+      {
+       "par": 35,
+       "header": "Par 35(unused)",
+       "value": ""
+      },
+      {
+       "par": 36,
+       "header": "Par 36(unused)",
+       "value": ""
+      },
+      {
+       "par": 37,
+       "header": "Par 37(unused)",
+       "value": ""
+      },
+      {
+       "par": 38,
+       "header": "Par 38(unused)",
+       "value": ""
+      },
+      {
+       "par": 39,
+       "header": "Par 39(unused)",
+       "value": ""
+      },
+      {
+       "par": 40,
+       "header": "Par 40(unused)",
+       "value": ""
+      }
+     ],
+     "available_parameters": [
+      "Comment",
+      "Ref Object",
+      "Inside Of",
+      "X Position",
+      "Y Position",
+      "Z Position",
+      "Tilt About X",
+      "Tilt About Y",
+      "Tilt About Z",
+      "Material",
+      "X1 Half Width",
+      "Y1 Half Width",
+      "Z Length",
+      "X2 Half Width",
+      "Y2 Half Width",
+      "Front X Angle",
+      "Front Y Angle",
+      "Rear X Angle",
+      "Rear Y Angle"
+     ]
+    },
+    "SourceVolumeRectangular": {
+     "type_name": "Source Volume Rectangle",
+     "headers": [
+      {
+       "par": 1,
+       "header": "# Layout Rays",
+       "value": "0"
+      },
+      {
+       "par": 2,
+       "header": "# Analysis Rays",
+       "value": "0"
+      },
+      {
+       "par": 3,
+       "header": "Power(Watts)",
+       "value": "1"
+      },
+      {
+       "par": 4,
+       "header": "Wavenumber",
+       "value": "0"
+      },
+      {
+       "par": 5,
+       "header": "Color #",
+       "value": "0"
+      },
+      {
+       "par": 6,
+       "header": "X Half Width",
+       "value": "1"
+      },
+      {
+       "par": 7,
+       "header": "Y Half Width",
+       "value": "1"
+      },
+      {
+       "par": 8,
+       "header": "Z Half Width",
+       "value": "1"
+      },
+      {
+       "par": 9,
+       "header": "Par 9(unused)",
+       "value": ""
+      },
+      {
+       "par": 10,
+       "header": "Par 10(unused)",
+       "value": ""
+      },
+      {
+       "par": 11,
+       "header": "Par 11(unused)",
+       "value": ""
+      },
+      {
+       "par": 12,
+       "header": "Par 12(unused)",
+       "value": ""
+      },
+      {
+       "par": 13,
+       "header": "Par 13(unused)",
+       "value": ""
+      },
+      {
+       "par": 14,
+       "header": "Par 14(unused)",
+       "value": ""
+      },
+      {
+       "par": 15,
+       "header": "Par 15(unused)",
+       "value": ""
+      },
+      {
+       "par": 16,
+       "header": "Par 16(unused)",
+       "value": ""
+      },
+      {
+       "par": 17,
+       "header": "Par 17(unused)",
+       "value": ""
+      },
+      {
+       "par": 18,
+       "header": "Par 18(unused)",
+       "value": ""
+      },
+      {
+       "par": 19,
+       "header": "Par 19(unused)",
+       "value": ""
+      },
+      {
+       "par": 20,
+       "header": "Par 20(unused)",
+       "value": ""
+      },
+      {
+       "par": 21,
+       "header": "Par 21(unused)",
+       "value": ""
+      },
+      {
+       "par": 22,
+       "header": "Par 22(unused)",
+       "value": ""
+      },
+      {
+       "par": 23,
+       "header": "Par 23(unused)",
+       "value": ""
+      },
+      {
+       "par": 24,
+       "header": "Par 24(unused)",
+       "value": ""
+      },
+      {
+       "par": 25,
+       "header": "Par 25(unused)",
+       "value": ""
+      },
+      {
+       "par": 26,
+       "header": "Par 26(unused)",
+       "value": ""
+      },
+      {
+       "par": 27,
+       "header": "Par 27(unused)",
+       "value": ""
+      },
+      {
+       "par": 28,
+       "header": "Par 28(unused)",
+       "value": ""
+      },
+      {
+       "par": 29,
+       "header": "Par 29(unused)",
+       "value": ""
+      },
+      {
+       "par": 30,
+       "header": "Par 30(unused)",
+       "value": ""
+      },
+      {
+       "par": 31,
+       "header": "Par 31(unused)",
+       "value": ""
+      },
+      {
+       "par": 32,
+       "header": "Par 32(unused)",
+       "value": ""
+      },
+      {
+       "par": 33,
+       "header": "Par 33(unused)",
+       "value": ""
+      },
+      {
+       "par": 34,
+       "header": "Par 34(unused)",
+       "value": ""
+      },
+      {
+       "par": 35,
+       "header": "Par 35(unused)",
+       "value": ""
+      },
+      {
+       "par": 36,
+       "header": "Par 36(unused)",
+       "value": ""
+      },
+      {
+       "par": 37,
+       "header": "Par 37(unused)",
+       "value": ""
+      },
+      {
+       "par": 38,
+       "header": "Par 38(unused)",
+       "value": ""
+      },
+      {
+       "par": 39,
+       "header": "Par 39(unused)",
+       "value": ""
+      },
+      {
+       "par": 40,
+       "header": "Par 40(unused)",
+       "value": ""
+      }
+     ],
+     "available_parameters": [
+      "Comment",
+      "Ref Object",
+      "Inside Of",
+      "X Position",
+      "Y Position",
+      "Z Position",
+      "Tilt About X",
+      "Tilt About Y",
+      "Tilt About Z",
+      "Material",
+      "# Layout Rays",
+      "# Analysis Rays",
+      "Power(Watts)",
+      "Wavenumber",
+      "Color #",
+      "X Half Width",
+      "Y Half Width",
+      "Z Half Width"
+     ]
+    },
+    "DetectorRectangle": {
+     "type_name": "Detector Rectangle",
+     "headers": [
+      {
+       "par": 1,
+       "header": "X Half Width",
+       "value": "1"
+      },
+      {
+       "par": 2,
+       "header": "Y Half Width",
+       "value": "1"
+      },
+      {
+       "par": 3,
+       "header": "# X Pixels",
+       "value": "1"
+      },
+      {
+       "par": 4,
+       "header": "# Y Pixels",
+       "value": "1"
+      },
+      {
+       "par": 5,
+       "header": "Data Type",
+       "value": "0"
+      },
+      {
+       "par": 6,
+       "header": "Color",
+       "value": "0"
+      },
+      {
+       "par": 7,
+       "header": "Smoothing",
+       "value": "0"
+      },
+      {
+       "par": 8,
+       "header": "Scale",
+       "value": "0"
+      },
+      {
+       "par": 9,
+       "header": "Plot Scale",
+       "value": "0"
+      },
+      {
+       "par": 10,
+       "header": "Front Only",
+       "value": "0"
+      },
+      {
+       "par": 11,
+       "header": "PSF Wave #",
+       "value": "0"
+      },
+      {
+       "par": 12,
+       "header": "X Angle Min",
+       "value": "-90"
+      },
+      {
+       "par": 13,
+       "header": "X Angle Max",
+       "value": "90"
+      },
+      {
+       "par": 14,
+       "header": "Y Angle Min",
+       "value": "-90"
+      },
+      {
+       "par": 15,
+       "header": "Y Angle Max",
+       "value": "90"
+      },
+      {
+       "par": 16,
+       "header": "Polarization",
+       "value": "0"
+      },
+      {
+       "par": 17,
+       "header": "Mirroring",
+       "value": "0"
+      },
+      {
+       "par": 18,
+       "header": "Par 18(unused)",
+       "value": ""
+      },
+      {
+       "par": 19,
+       "header": "Par 19(unused)",
+       "value": ""
+      },
+      {
+       "par": 20,
+       "header": "Par 20(unused)",
+       "value": ""
+      },
+      {
+       "par": 21,
+       "header": "Par 21(unused)",
+       "value": ""
+      },
+      {
+       "par": 22,
+       "header": "Par 22(unused)",
+       "value": ""
+      },
+      {
+       "par": 23,
+       "header": "Par 23(unused)",
+       "value": ""
+      },
+      {
+       "par": 24,
+       "header": "Par 24(unused)",
+       "value": ""
+      },
+      {
+       "par": 25,
+       "header": "Par 25(unused)",
+       "value": ""
+      },
+      {
+       "par": 26,
+       "header": "Par 26(unused)",
+       "value": ""
+      },
+      {
+       "par": 27,
+       "header": "Par 27(unused)",
+       "value": ""
+      },
+      {
+       "par": 28,
+       "header": "Par 28(unused)",
+       "value": ""
+      },
+      {
+       "par": 29,
+       "header": "Par 29(unused)",
+       "value": ""
+      },
+      {
+       "par": 30,
+       "header": "Par 30(unused)",
+       "value": ""
+      },
+      {
+       "par": 31,
+       "header": "Par 31(unused)",
+       "value": ""
+      },
+      {
+       "par": 32,
+       "header": "Par 32(unused)",
+       "value": ""
+      },
+      {
+       "par": 33,
+       "header": "Par 33(unused)",
+       "value": ""
+      },
+      {
+       "par": 34,
+       "header": "Par 34(unused)",
+       "value": ""
+      },
+      {
+       "par": 35,
+       "header": "Par 35(unused)",
+       "value": ""
+      },
+      {
+       "par": 36,
+       "header": "Par 36(unused)",
+       "value": ""
+      },
+      {
+       "par": 37,
+       "header": "Par 37(unused)",
+       "value": ""
+      },
+      {
+       "par": 38,
+       "header": "Par 38(unused)",
+       "value": ""
+      },
+      {
+       "par": 39,
+       "header": "Par 39(unused)",
+       "value": ""
+      },
+      {
+       "par": 40,
+       "header": "Par 40(unused)",
+       "value": ""
+      }
+     ],
+     "available_parameters": [
+      "Comment",
+      "Ref Object",
+      "Inside Of",
+      "X Position",
+      "Y Position",
+      "Z Position",
+      "Tilt About X",
+      "Tilt About Y",
+      "Tilt About Z",
+      "Material",
+      "X Half Width",
+      "Y Half Width",
+      "# X Pixels",
+      "# Y Pixels",
+      "Data Type",
+      "Color",
+      "Smoothing",
+      "Scale",
+      "Plot Scale",
+      "Front Only",
+      "PSF Wave #",
+      "X Angle Min",
+      "X Angle Max",
+      "Y Angle Min",
+      "Y Angle Max",
+      "Polarization",
+      "Mirroring"
+     ]
+    }
+   }
+  },
+  "volume_physics": {
+   "ok": true,
+   "value": {
+    "available": true,
+    "models": {
+     "AngleScattering": {
+      "accepted": true,
+      "read_back": "AngleScattering"
+     },
+     "DLLDefinedScattering": {
+      "accepted": true,
+      "read_back": "DLLDefinedScattering"
+     },
+     "None": {
+      "accepted": true,
+      "read_back": "None"
+     },
+     "PhotoluminescenceModel": {
+      "accepted": true,
+      "read_back": "PhotoluminescenceModel"
+     }
+    },
+    "angle_scattering": {
+     "mean_path_mm": 0.0,
+     "angle_deg": 0.0
+    },
+    "dll_defined": {
+     "available_dlls": [
+      "bulk_samp_1.DLL",
+      "Henyey-Greenstein-bulk.DLL",
+      "Mie.dll",
+      "Phosphor.dll",
+      "poly_bulk_scat.DLL",
+      "Rayleigh.DLL"
+     ],
+     "chosen": {
+      "dll": "Henyey-Greenstein-bulk.DLL",
+      "number_of_parameters": 2,
+      "mean_path_required": true,
+      "angle_required": false,
+      "parameter_names_from_0": [
+       "Transmission",
+       "g"
+      ],
+      "parameter_names_from_1": [
+       "g",
+       ""
+      ]
+     }
+    },
+    "henyey_greenstein_dlls": [
+     "Henyey-Greenstein-bulk.DLL"
+    ],
+    "z1_set_hg_scatter": {
+     "dll": "Henyey-Greenstein-bulk.DLL",
+     "available_dlls": [
+      "bulk_samp_1.DLL",
+      "Henyey-Greenstein-bulk.DLL",
+      "Mie.dll",
+      "Phosphor.dll",
+      "poly_bulk_scat.DLL",
+      "Rayleigh.DLL"
+     ],
+     "mean_path_mm": 0.0979,
+     "parameters": {
+      "Transmission": 1.0,
+      "g": 0.9254
+     },
+     "parameter_index_base": 0
+    }
+   }
+  },
+  "sources": {
+   "ok": true,
+   "value": {
+    "SourceVolumeRectangular": {
+     "row": {
+      "type_name": "Source Volume Rectangle",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "X Half Width",
+        "value": "1"
+       },
+       {
+        "par": 7,
+        "header": "Y Half Width",
+        "value": "1"
+       },
+       {
+        "par": 8,
+        "header": "Z Half Width",
+        "value": "1"
+       },
+       {
+        "par": 9,
+        "header": "Par 9(unused)",
+        "value": ""
+       },
+       {
+        "par": 10,
+        "header": "Par 10(unused)",
+        "value": ""
+       },
+       {
+        "par": 11,
+        "header": "Par 11(unused)",
+        "value": ""
+       },
+       {
+        "par": 12,
+        "header": "Par 12(unused)",
+        "value": ""
+       },
+       {
+        "par": 13,
+        "header": "Par 13(unused)",
+        "value": ""
+       },
+       {
+        "par": 14,
+        "header": "Par 14(unused)",
+        "value": ""
+       },
+       {
+        "par": 15,
+        "header": "Par 15(unused)",
+        "value": ""
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "X Half Width",
+       "Y Half Width",
+       "Z Half Width"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Many",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    },
+    "SourcePoint": {
+     "row": {
+      "type_name": "Source Point",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "Cone Angle",
+        "value": "0"
+       },
+       {
+        "par": 7,
+        "header": "Par 7(unused)",
+        "value": ""
+       },
+       {
+        "par": 8,
+        "header": "Par 8(unused)",
+        "value": ""
+       },
+       {
+        "par": 9,
+        "header": "Par 9(unused)",
+        "value": ""
+       },
+       {
+        "par": 10,
+        "header": "Par 10(unused)",
+        "value": ""
+       },
+       {
+        "par": 11,
+        "header": "Par 11(unused)",
+        "value": ""
+       },
+       {
+        "par": 12,
+        "header": "Par 12(unused)",
+        "value": ""
+       },
+       {
+        "par": 13,
+        "header": "Par 13(unused)",
+        "value": ""
+       },
+       {
+        "par": 14,
+        "header": "Par 14(unused)",
+        "value": ""
+       },
+       {
+        "par": 15,
+        "header": "Par 15(unused)",
+        "value": ""
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "Cone Angle"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Once",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    },
+    "SourceRectangle": {
+     "row": {
+      "type_name": "Source Rectangle",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "X Half Width",
+        "value": "1"
+       },
+       {
+        "par": 7,
+        "header": "Y Half Width",
+        "value": "1"
+       },
+       {
+        "par": 8,
+        "header": "Source Distance",
+        "value": "0"
+       },
+       {
+        "par": 9,
+        "header": "Cosine Exponent",
+        "value": "0"
+       },
+       {
+        "par": 10,
+        "header": "Gauss Gx",
+        "value": "0"
+       },
+       {
+        "par": 11,
+        "header": "Gauss Gy",
+        "value": "0"
+       },
+       {
+        "par": 12,
+        "header": "Source X",
+        "value": "0"
+       },
+       {
+        "par": 13,
+        "header": "Source Y",
+        "value": "0"
+       },
+       {
+        "par": 14,
+        "header": "Par 14(unused)",
+        "value": ""
+       },
+       {
+        "par": 15,
+        "header": "Par 15(unused)",
+        "value": ""
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "X Half Width",
+       "Y Half Width",
+       "Source Distance",
+       "Cosine Exponent",
+       "Gauss Gx",
+       "Gauss Gy",
+       "Source X",
+       "Source Y"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Once",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    },
+    "SourceEllipse": {
+     "row": {
+      "type_name": "Source Ellipse",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "X Half Width",
+        "value": "0"
+       },
+       {
+        "par": 7,
+        "header": "Y Half Width",
+        "value": "0"
+       },
+       {
+        "par": 8,
+        "header": "Source Distance",
+        "value": "0"
+       },
+       {
+        "par": 9,
+        "header": "Cosine Exponent",
+        "value": "0"
+       },
+       {
+        "par": 10,
+        "header": "Gauss Gx",
+        "value": "0"
+       },
+       {
+        "par": 11,
+        "header": "Gauss Gy",
+        "value": "0"
+       },
+       {
+        "par": 12,
+        "header": "Source X",
+        "value": "0"
+       },
+       {
+        "par": 13,
+        "header": "Source Y",
+        "value": "0"
+       },
+       {
+        "par": 14,
+        "header": "Minimum X Half Width",
+        "value": "0"
+       },
+       {
+        "par": 15,
+        "header": "Minimum Y Half Width",
+        "value": "0"
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "X Half Width",
+       "Y Half Width",
+       "Source Distance",
+       "Cosine Exponent",
+       "Gauss Gx",
+       "Gauss Gy",
+       "Source X",
+       "Source Y",
+       "Minimum X Half Width",
+       "Minimum Y Half Width"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Once",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    },
+    "SourceTwoAngle": {
+     "row": {
+      "type_name": "Source Two Angle",
+      "headers": [
+       {
+        "par": 1,
+        "header": "# Layout Rays",
+        "value": "0"
+       },
+       {
+        "par": 2,
+        "header": "# Analysis Rays",
+        "value": "0"
+       },
+       {
+        "par": 3,
+        "header": "Power(Watts)",
+        "value": "1"
+       },
+       {
+        "par": 4,
+        "header": "Wavenumber",
+        "value": "0"
+       },
+       {
+        "par": 5,
+        "header": "Color #",
+        "value": "0"
+       },
+       {
+        "par": 6,
+        "header": "X Half Width",
+        "value": "0"
+       },
+       {
+        "par": 7,
+        "header": "Y Half Width",
+        "value": "0"
+       },
+       {
+        "par": 8,
+        "header": "X Half Angle (deg)",
+        "value": "0"
+       },
+       {
+        "par": 9,
+        "header": "Y Half Angle (deg)",
+        "value": "0"
+       },
+       {
+        "par": 10,
+        "header": "Spatial Shape",
+        "value": "0"
+       },
+       {
+        "par": 11,
+        "header": "Angular Shape",
+        "value": "0"
+       },
+       {
+        "par": 12,
+        "header": "Uniform Angle",
+        "value": "0"
+       },
+       {
+        "par": 13,
+        "header": "Par 13(unused)",
+        "value": ""
+       },
+       {
+        "par": 14,
+        "header": "Par 14(unused)",
+        "value": ""
+       },
+       {
+        "par": 15,
+        "header": "Par 15(unused)",
+        "value": ""
+       },
+       {
+        "par": 16,
+        "header": "Par 16(unused)",
+        "value": ""
+       },
+       {
+        "par": 17,
+        "header": "Par 17(unused)",
+        "value": ""
+       },
+       {
+        "par": 18,
+        "header": "Par 18(unused)",
+        "value": ""
+       },
+       {
+        "par": 19,
+        "header": "Par 19(unused)",
+        "value": ""
+       },
+       {
+        "par": 20,
+        "header": "Par 20(unused)",
+        "value": ""
+       },
+       {
+        "par": 21,
+        "header": "Par 21(unused)",
+        "value": ""
+       },
+       {
+        "par": 22,
+        "header": "Par 22(unused)",
+        "value": ""
+       },
+       {
+        "par": 23,
+        "header": "Par 23(unused)",
+        "value": ""
+       },
+       {
+        "par": 24,
+        "header": "Par 24(unused)",
+        "value": ""
+       },
+       {
+        "par": 25,
+        "header": "Par 25(unused)",
+        "value": ""
+       },
+       {
+        "par": 26,
+        "header": "Par 26(unused)",
+        "value": ""
+       },
+       {
+        "par": 27,
+        "header": "Par 27(unused)",
+        "value": ""
+       },
+       {
+        "par": 28,
+        "header": "Par 28(unused)",
+        "value": ""
+       },
+       {
+        "par": 29,
+        "header": "Par 29(unused)",
+        "value": ""
+       },
+       {
+        "par": 30,
+        "header": "Par 30(unused)",
+        "value": ""
+       },
+       {
+        "par": 31,
+        "header": "Par 31(unused)",
+        "value": ""
+       },
+       {
+        "par": 32,
+        "header": "Par 32(unused)",
+        "value": ""
+       },
+       {
+        "par": 33,
+        "header": "Par 33(unused)",
+        "value": ""
+       },
+       {
+        "par": 34,
+        "header": "Par 34(unused)",
+        "value": ""
+       },
+       {
+        "par": 35,
+        "header": "Par 35(unused)",
+        "value": ""
+       },
+       {
+        "par": 36,
+        "header": "Par 36(unused)",
+        "value": ""
+       },
+       {
+        "par": 37,
+        "header": "Par 37(unused)",
+        "value": ""
+       },
+       {
+        "par": 38,
+        "header": "Par 38(unused)",
+        "value": ""
+       },
+       {
+        "par": 39,
+        "header": "Par 39(unused)",
+        "value": ""
+       },
+       {
+        "par": 40,
+        "header": "Par 40(unused)",
+        "value": ""
+       }
+      ],
+      "available_parameters": [
+       "Comment",
+       "Ref Object",
+       "Inside Of",
+       "X Position",
+       "Y Position",
+       "Z Position",
+       "Tilt About X",
+       "Tilt About Y",
+       "Tilt About Z",
+       "Material",
+       "# Layout Rays",
+       "# Analysis Rays",
+       "Power(Watts)",
+       "Wavenumber",
+       "Color #",
+       "X Half Width",
+       "Y Half Width",
+       "X Half Angle (deg)",
+       "Y Half Angle (deg)",
+       "Spatial Shape",
+       "Angular Shape",
+       "Uniform Angle"
+      ]
+     },
+     "sources_data_available": true,
+     "default_sampling": "Sobol",
+     "default_bulk_scatter": "Once",
+     "sampling": {
+      "Random": {
+       "accepted": true,
+       "read_back": "Random"
+      },
+      "Sobol": {
+       "accepted": true,
+       "read_back": "Sobol"
+      }
+     },
+     "bulk_scatter": {
+      "Many": {
+       "accepted": true,
+       "read_back": "Many"
+      },
+      "Never": {
+       "accepted": true,
+       "read_back": "Never"
+      },
+      "Once": {
+       "accepted": true,
+       "read_back": "Once"
+      }
+     },
+     "random_polarization_read_back": true
+    }
+   }
+  },
+  "materials": {
+   "ok": true,
+   "value": {
+    "get_index_before": {
+     "failed": "ArgumentException: numberOfWavelengths does not match indexAtWavelength\r\n\r\nServer stack trace: \r\n   at ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink._PrivateProcessMessage(IntPtr md, Object[] args, Object server, Object[]& outArgs)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink.SyncProcessMessage(IMessage msg)\r\n\r\nException rethrown at [0]: \r\n   at System.Runtime.Remoting.Proxies.RealProxy.HandleReturnMessage(IMessage reqMsg, IMessage retMsg)\r\n   at System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)\r\n   at ZOSAPI.Editors.NCE.INonSeqEditor.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)"
+    },
+    "get_glass_before": [
+     false,
+     "",
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model_glass_solve": {
+     "nd": 1.335,
+     "abbe": 64.0,
+     "dpgf": 0.0,
+     "index_at_system_wavelength": null
+    },
+    "get_index_after_model": {
+     "failed": "ArgumentException: numberOfWavelengths does not match indexAtWavelength\r\n\r\nServer stack trace: \r\n   at ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink._PrivateProcessMessage(IntPtr md, Object[] args, Object server, Object[]& outArgs)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink.SyncProcessMessage(IMessage msg)\r\n\r\nException rethrown at [0]: \r\n   at System.Runtime.Remoting.Proxies.RealProxy.HandleReturnMessage(IMessage reqMsg, IMessage retMsg)\r\n   at System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)\r\n   at ZOSAPI.Editors.NCE.INonSeqEditor.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)"
+    },
+    "get_glass_after_model": [
+     false,
+     "",
+     0.0,
+     0.0,
+     0.0
+    ],
+    "material_text_after_model": "1.33,64.0",
+    "material_text_N-BK7": {
+     "failed": "ArgumentException: numberOfWavelengths does not match indexAtWavelength\r\n\r\nServer stack trace: \r\n   at ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink._PrivateProcessMessage(IntPtr md, Object[] args, Object server, Object[]& outArgs)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink.SyncProcessMessage(IMessage msg)\r\n\r\nException rethrown at [0]: \r\n   at System.Runtime.Remoting.Proxies.RealProxy.HandleReturnMessage(IMessage reqMsg, IMessage retMsg)\r\n   at System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)\r\n   at ZOSAPI.Editors.NCE.INonSeqEditor.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)"
+    },
+    "material_text_1.335": {
+     "failed": "ArgumentException: numberOfWavelengths does not match indexAtWavelength\r\n\r\nServer stack trace: \r\n   at ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink._PrivateProcessMessage(IntPtr md, Object[] args, Object server, Object[]& outArgs)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink.SyncProcessMessage(IMessage msg)\r\n\r\nException rethrown at [0]: \r\n   at System.Runtime.Remoting.Proxies.RealProxy.HandleReturnMessage(IMessage reqMsg, IMessage retMsg)\r\n   at System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)\r\n   at ZOSAPI.Editors.NCE.INonSeqEditor.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)"
+    },
+    "material_text_MODEL": {
+     "failed": "ArgumentException: numberOfWavelengths does not match indexAtWavelength\r\n\r\nServer stack trace: \r\n   at ZemaxUI.ZOSAPI.Editors.ZOSAPI_NCE.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink._PrivateProcessMessage(IntPtr md, Object[] args, Object server, Object[]& outArgs)\r\n   at System.Runtime.Remoting.Messaging.StackBuilderSink.SyncProcessMessage(IMessage msg)\r\n\r\nException rethrown at [0]: \r\n   at System.Runtime.Remoting.Proxies.RealProxy.HandleReturnMessage(IMessage reqMsg, IMessage retMsg)\r\n   at System.Runtime.Remoting.Proxies.RealProxy.PrivateInvoke(MessageData& msgData, Int32 type)\r\n   at ZOSAPI.Editors.NCE.INonSeqEditor.GetIndex(Int32 ObjectNumber, Int32 NumberOfWavelengths, Double[] indexAtWavelength)"
+    }
+   }
+  },
+  "system_settings": {
+   "ok": true,
+   "value": {
+    "defaults": {
+     "MaximumIntersectionsPerRay": 100,
+     "MaximumSegmentsPerRay": 500,
+     "MaximumNestedTouchingObjects": 10,
+     "MinimumRelativeRayIntensity": 0.001,
+     "MinimumAbsoluteRayIntensity": 0.0,
+     "GlueDistanceInLensUnits": 1e-06,
+     "SimpleRaySplitting": false
+    },
+    "z1_set_system": {
+     "failed": "RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000"
+    },
+    "lens_units": "Millimeters"
+   }
+  },
+  "tissue_faces": {
+   "ok": false,
+   "error": "RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000"
+  },
+  "nsc_trace": {
+   "ok": true,
+   "value": {
+    "properties_present": {
+     "SplitNSCRays": true,
+     "ScatterNSCRays": true,
+     "UsePolarization": true,
+     "IgnoreErrors": true,
+     "SaveRays": true,
+     "SaveRaysFile": true,
+     "ZRDFormat": true,
+     "Filter": true,
+     "NumberOfCores": true,
+     "RayMultiplier": true,
+     "DeadRayThreshold": true
+    },
+    "extra_properties_present": {
+     "SavePaths": true,
+     "RayMultiplier": true,
+     "IsHPCEnabled": true,
+     "DeadRayErrors": true,
+     "SetPartialRTMode": true
+    },
+    "defaults": {
+     "SplitNSCRays": false,
+     "ScatterNSCRays": false,
+     "UsePolarization": false,
+     "IgnoreErrors": false,
+     "SaveRays": false,
+     "SaveRaysFile": "LENS.ZRD",
+     "ZRDFormat": "CompressedFullData",
+     "Filter": "",
+     "NumberOfCores": 32,
+     "RayMultiplier": 1.0,
+     "DeadRayThreshold": 0.0
+    },
+    "formats": {
+     "UncompressedFullData": {
+      "failed": "RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000"
+     },
+     "CompressedBasicData": {
+      "failed": "RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000"
+     },
+     "CompressedFullData": {
+      "failed": "RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000"
+     }
+    }
+   }
+  },
+  "zrd_reader": {
+   "ok": false,
+   "error": "RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000"
+  },
+  "scene_trial": {
+   "ok": false,
+   "error": "RuntimeError: NonSequentialData.MaximumIntersectionsPerRay: asked 100000, reads back 4000"
+  }
+ }
+}

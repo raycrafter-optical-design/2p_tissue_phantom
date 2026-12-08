@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-07",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "script": "z0_capability_check.py",
+  "probes": [
+   "application",
+   "enums",
+   "batch_trace",
+   "nsc_objects",
+   "volume_physics",
+   "sources",
+   "materials",
+   "system_settings",
+   "index_by_snell",
+   "tissue_faces",
+   "nsc_trace",
+   "zrd_reader",
+   "truncation",
+   "scene_trial"
+  ],
+  "accept_unverified": true,
+  "min_trace_cap": 0
+ },
+ "failed_steps": [],
+ "warnings": []
+}

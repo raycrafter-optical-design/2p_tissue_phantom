@@ -1,0 +1,624 @@
+{
+  "set": "quick",
+  "set_folder": "/Users/rob/UCL Dropbox/Rob Campbell/work/Projects/2026_RayCrafter/2p_tissue_phantom/zemax_runs/z1_sample_only/Zemax_reference_output/quick",
+  "verdict": "PASS",
+  "points_compared": 4,
+  "points_failed": 0,
+  "points_expected": 4,
+  "not_done": [],
+  "errors": [],
+  "points": [
+    {
+      "mode": "fresnel",
+      "scattering_length_um": 97.9,
+      "depth_um": 0,
+      "folder": "/Users/rob/UCL Dropbox/Rob Campbell/work/Projects/2026_RayCrafter/2p_tissue_phantom/zemax_runs/z1_sample_only/Zemax_reference_output/quick/fresnel/ls_097.90um/depth_0000um",
+      "relative_folder": "fresnel/ls_097.90um/depth_0000um",
+      "verdict": "PASS",
+      "failing": [],
+      "zemax_rays_launched": 50000,
+      "zemax_detector_rows": 808498,
+      "raycrafter_photons_per_replicate": 50000,
+      "raycrafter_replicates": 8,
+      "raycrafter_seconds": 1.9,
+      "ofa_front_gaps_mm": {
+        "ofa_fraction": 1.969386704528377,
+        "ofa_patent_wd_fraction": 2.05
+      },
+      "emitter_um": [
+        100.0,
+        100.0,
+        1.0
+      ],
+      "box_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "fractions": {
+        "escape_fraction": {
+          "zemax": 0.8248450748293824,
+          "zemax_standard_error": 0.001578340929326623,
+          "raycrafter": 0.8261825,
+          "raycrafter_standard_error": 0.0005991764696100598,
+          "raycrafter_binomial_error": 0.0005991764696100598,
+          "raycrafter_replicate_error": 0.000472129484357834,
+          "difference": 0.0013374251706176343,
+          "combined_standard_error": 0.0016882454000890991,
+          "sigmas": 0.792198320544543,
+          "tolerance": 0.0067529816003563965,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "na_cone_fraction": {
+          "zemax": 0.32094274325836913,
+          "zemax_standard_error": 0.0019789369605471693,
+          "raycrafter": 0.31975,
+          "raycrafter_standard_error": 0.0007374109056353859,
+          "raycrafter_binomial_error": 0.0007374109056353859,
+          "raycrafter_replicate_error": 0.0004922397789695573,
+          "difference": -0.0011927432583691555,
+          "combined_standard_error": 0.00211186323836788,
+          "sigmas": 0.5647824332085766,
+          "tolerance": 0.00844745295347152,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "ofa_fraction": {
+          "zemax": 0.24639149364719226,
+          "zemax_standard_error": 0.0018635002802696284,
+          "raycrafter": 0.2461975,
+          "raycrafter_standard_error": 0.0006811466270079997,
+          "raycrafter_binomial_error": 0.0006811466270079997,
+          "raycrafter_replicate_error": 0.0005989089782978007,
+          "difference": -0.00019399364719224765,
+          "combined_standard_error": 0.001984085185179648,
+          "sigmas": 0.09777485797550703,
+          "tolerance": 0.007936340740718592,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "ofa_patent_wd_fraction": {
+          "zemax": 0.23612225942627307,
+          "zemax_standard_error": 0.0018372868310478606,
+          "raycrafter": 0.2360625,
+          "raycrafter_standard_error": 0.0006714480547550755,
+          "raycrafter_binomial_error": 0.0006714480547550755,
+          "raycrafter_replicate_error": 0.0005438675981208234,
+          "difference": -5.9759426273064964e-05,
+          "combined_standard_error": 0.001956135319904087,
+          "sigmas": 0.030549740432065344,
+          "tolerance": 0.007824541279616348,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        }
+      },
+      "distributions": {
+        "radius_um": {
+          "max_abs_cdf_difference": 0.0026388882346465303,
+          "at_value": 1059.0,
+          "resolution": 0.007874063680829838,
+          "zemax_effective_samples": 49175.0069010867,
+          "raycrafter_effective_samples": 330473.0,
+          "critical_distance": 0.011000625066656,
+          "tolerance": 0.02,
+          "tolerance_set_by": "floor",
+          "ratio_to_tolerance": 0.13194441173232652,
+          "verdict": "PASS"
+        },
+        "polar_angle_deg": {
+          "max_abs_cdf_difference": 0.004164708549643348,
+          "at_value": 55.44,
+          "resolution": 0.0003657313396920171,
+          "zemax_effective_samples": 49175.0069010867,
+          "raycrafter_effective_samples": 330473.0,
+          "critical_distance": 0.011000625066656,
+          "tolerance": 0.02,
+          "tolerance_set_by": "floor",
+          "ratio_to_tolerance": 0.2082354274821674,
+          "verdict": "PASS"
+        }
+      },
+      "quantiles": {
+        "radius_um": {
+          "p50": {
+            "zemax": 64.5,
+            "raycrafter": 65.0
+          },
+          "p90": {
+            "zemax": 2815.5,
+            "raycrafter": 2795.0
+          }
+        },
+        "polar_angle_deg": {
+          "p50": {
+            "zemax": 52.17,
+            "raycrafter": 52.35
+          },
+          "p90": {
+            "zemax": 76.59,
+            "raycrafter": 76.68
+          }
+        }
+      },
+      "checks": [
+        {
+          "name": "escape fraction from the rows equals meta.json's",
+          "ok": true,
+          "detail": "rows 0.824845, meta 0.824845"
+        },
+        {
+          "name": "no detector row travels downward",
+          "ok": true,
+          "detail": "0 rows with N <= 0"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "mode": "fresnel",
+      "scattering_length_um": 97.9,
+      "depth_um": 400,
+      "folder": "/Users/rob/UCL Dropbox/Rob Campbell/work/Projects/2026_RayCrafter/2p_tissue_phantom/zemax_runs/z1_sample_only/Zemax_reference_output/quick/fresnel/ls_097.90um/depth_0400um",
+      "relative_folder": "fresnel/ls_097.90um/depth_0400um",
+      "verdict": "PASS",
+      "failing": [],
+      "zemax_rays_launched": 50000,
+      "zemax_detector_rows": 325546,
+      "raycrafter_photons_per_replicate": 50000,
+      "raycrafter_replicates": 8,
+      "raycrafter_seconds": 2.7,
+      "ofa_front_gaps_mm": {
+        "ofa_fraction": 1.569123034116392,
+        "ofa_patent_wd_fraction": 1.6497363295880147
+      },
+      "emitter_um": [
+        100.0,
+        100.0,
+        1.0
+      ],
+      "box_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "fractions": {
+        "escape_fraction": {
+          "zemax": 0.7311987498640843,
+          "zemax_standard_error": 0.0019348382845018827,
+          "raycrafter": 0.73078,
+          "raycrafter_standard_error": 0.000875124480941342,
+          "raycrafter_binomial_error": 0.0007013212380927873,
+          "raycrafter_replicate_error": 0.000875124480941342,
+          "difference": -0.00041874986408430015,
+          "combined_standard_error": 0.0021235446885613314,
+          "sigmas": 0.19719380823014215,
+          "tolerance": 0.008494178754245326,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "na_cone_fraction": {
+          "zemax": 0.39266114148762005,
+          "zemax_standard_error": 0.0021434348535584766,
+          "raycrafter": 0.39553499999999997,
+          "raycrafter_standard_error": 0.0011273530946424913,
+          "raycrafter_binomial_error": 0.0007731220210532746,
+          "raycrafter_replicate_error": 0.0011273530946424913,
+          "difference": 0.002873858512379923,
+          "combined_standard_error": 0.002421825338757783,
+          "sigmas": 1.186649782867496,
+          "tolerance": 0.009687301355031132,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "ofa_fraction": {
+          "zemax": 0.29197973269774463,
+          "zemax_standard_error": 0.002007260494607312,
+          "raycrafter": 0.29279,
+          "raycrafter_standard_error": 0.0009401063769595464,
+          "raycrafter_binomial_error": 0.0007194859552138597,
+          "raycrafter_replicate_error": 0.0009401063769595464,
+          "difference": 0.000810267302255363,
+          "combined_standard_error": 0.0022165050627533417,
+          "sigmas": 0.3655607721684377,
+          "tolerance": 0.008866020251013367,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "ofa_patent_wd_fraction": {
+          "zemax": 0.28167901083250624,
+          "zemax_standard_error": 0.001986110364331794,
+          "raycrafter": 0.2820325,
+          "raycrafter_standard_error": 0.0009326378680158462,
+          "raycrafter_binomial_error": 0.0007114952019229469,
+          "raycrafter_replicate_error": 0.0009326378680158462,
+          "difference": 0.00035348916749378123,
+          "combined_standard_error": 0.0021941849904151918,
+          "sigmas": 0.16110271879441337,
+          "tolerance": 0.008776739961660767,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        }
+      },
+      "distributions": {
+        "radius_um": {
+          "max_abs_cdf_difference": 0.005680850983092733,
+          "at_value": 683.5,
+          "resolution": 0.0007056512779102148,
+          "zemax_effective_samples": 38943.96350292135,
+          "raycrafter_effective_samples": 292312.0,
+          "critical_distance": 0.012277373351383758,
+          "tolerance": 0.02,
+          "tolerance_set_by": "floor",
+          "ratio_to_tolerance": 0.28404254915463667,
+          "verdict": "PASS"
+        },
+        "polar_angle_deg": {
+          "max_abs_cdf_difference": 0.006203299557923647,
+          "at_value": 52.72,
+          "resolution": 0.00045897893824344693,
+          "zemax_effective_samples": 38943.96350292135,
+          "raycrafter_effective_samples": 292312.0,
+          "critical_distance": 0.012277373351383758,
+          "tolerance": 0.02,
+          "tolerance_set_by": "floor",
+          "ratio_to_tolerance": 0.31016497789618236,
+          "verdict": "PASS"
+        }
+      },
+      "quantiles": {
+        "radius_um": {
+          "p50": {
+            "zemax": 1051.5,
+            "raycrafter": 1042.5
+          },
+          "p90": {
+            "zemax": 3503.5,
+            "raycrafter": 3504.5
+          }
+        },
+        "polar_angle_deg": {
+          "p50": {
+            "zemax": 43.33,
+            "raycrafter": 43.2
+          },
+          "p90": {
+            "zemax": 67.03,
+            "raycrafter": 66.82000000000001
+          }
+        }
+      },
+      "checks": [
+        {
+          "name": "escape fraction from the rows equals meta.json's",
+          "ok": true,
+          "detail": "rows 0.731199, meta 0.731199"
+        },
+        {
+          "name": "no detector row travels downward",
+          "ok": true,
+          "detail": "0 rows with N <= 0"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "mode": "no_fresnel",
+      "scattering_length_um": 97.9,
+      "depth_um": 0,
+      "folder": "/Users/rob/UCL Dropbox/Rob Campbell/work/Projects/2026_RayCrafter/2p_tissue_phantom/zemax_runs/z1_sample_only/Zemax_reference_output/quick/no_fresnel/ls_097.90um/depth_0000um",
+      "relative_folder": "no_fresnel/ls_097.90um/depth_0000um",
+      "verdict": "PASS",
+      "failing": [],
+      "zemax_rays_launched": 50000,
+      "zemax_detector_rows": 42643,
+      "raycrafter_photons_per_replicate": 50000,
+      "raycrafter_replicates": 8,
+      "raycrafter_seconds": 1.6,
+      "ofa_front_gaps_mm": {
+        "ofa_fraction": 1.969386704528377,
+        "ofa_patent_wd_fraction": 2.05
+      },
+      "emitter_um": [
+        100.0,
+        100.0,
+        1.0
+      ],
+      "box_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "fractions": {
+        "escape_fraction": {
+          "zemax": 0.8528599786784997,
+          "zemax_standard_error": 0.0015842495003754208,
+          "raycrafter": 0.8532200000000001,
+          "raycrafter_standard_error": 0.0005595436345808964,
+          "raycrafter_binomial_error": 0.0005595436345808964,
+          "raycrafter_replicate_error": 0.00035024481234049635,
+          "difference": 0.00036002132150037003,
+          "combined_standard_error": 0.0016801593848322159,
+          "sigmas": 0.21427807668158963,
+          "tolerance": 0.0067206375393288635,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "na_cone_fraction": {
+          "zemax": 0.29215999269599996,
+          "zemax_standard_error": 0.002033748559645844,
+          "raycrafter": 0.29302,
+          "raycrafter_standard_error": 0.0007196514427137626,
+          "raycrafter_binomial_error": 0.0007196514427137626,
+          "raycrafter_replicate_error": 0.0004906264217449821,
+          "difference": 0.0008600073040000433,
+          "combined_standard_error": 0.002157320421926596,
+          "sigmas": 0.39864606817749093,
+          "tolerance": 0.008629281687706384,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "ofa_fraction": {
+          "zemax": 0.2327799941805,
+          "zemax_standard_error": 0.001889957854614852,
+          "raycrafter": 0.232775,
+          "raycrafter_standard_error": 0.0006681893432534673,
+          "raycrafter_binomial_error": 0.0006681893432534673,
+          "raycrafter_replicate_error": 0.0003607086279612852,
+          "difference": -4.994180499984235e-06,
+          "combined_standard_error": 0.002004599134654576,
+          "sigmas": 0.0024913611971826037,
+          "tolerance": 0.008018396538618303,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "ofa_patent_wd_fraction": {
+          "zemax": 0.22247999443799998,
+          "zemax_standard_error": 0.0018600327990273776,
+          "raycrafter": 0.22300499999999998,
+          "raycrafter_standard_error": 0.0006581674748401807,
+          "raycrafter_binomial_error": 0.0006581674748401807,
+          "raycrafter_replicate_error": 0.00039313302001812555,
+          "difference": 0.0005250055619999972,
+          "combined_standard_error": 0.0019730449661361296,
+          "sigmas": 0.2660890000029399,
+          "tolerance": 0.007892179864544518,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        }
+      },
+      "distributions": {
+        "radius_um": {
+          "max_abs_cdf_difference": 0.002763333143567359,
+          "at_value": 2114.0,
+          "resolution": 0.009192599019768682,
+          "zemax_effective_samples": 42642.99999999998,
+          "raycrafter_effective_samples": 341288.0,
+          "critical_distance": 0.011689857381174736,
+          "tolerance": 0.02,
+          "tolerance_set_by": "floor",
+          "ratio_to_tolerance": 0.13816665717836796,
+          "verdict": "PASS"
+        },
+        "polar_angle_deg": {
+          "max_abs_cdf_difference": 0.0024965295422604283,
+          "at_value": 66.5,
+          "resolution": 0.00042210913866284764,
+          "zemax_effective_samples": 42642.99999999998,
+          "raycrafter_effective_samples": 341288.0,
+          "critical_distance": 0.011689857381174736,
+          "tolerance": 0.02,
+          "tolerance_set_by": "floor",
+          "ratio_to_tolerance": 0.12482647711302142,
+          "verdict": "PASS"
+        }
+      },
+      "quantiles": {
+        "radius_um": {
+          "p50": {
+            "zemax": 53.0,
+            "raycrafter": 53.0
+          },
+          "p90": {
+            "zemax": 2485.0,
+            "raycrafter": 2501.0
+          }
+        },
+        "polar_angle_deg": {
+          "p50": {
+            "zemax": 56.2,
+            "raycrafter": 56.120000000000005
+          },
+          "p90": {
+            "zemax": 81.9,
+            "raycrafter": 81.84
+          }
+        }
+      },
+      "checks": [
+        {
+          "name": "escape fraction from the rows equals meta.json's",
+          "ok": true,
+          "detail": "rows 0.852860, meta 0.852860"
+        },
+        {
+          "name": "no detector row travels downward",
+          "ok": true,
+          "detail": "0 rows with N <= 0"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "mode": "no_fresnel",
+      "scattering_length_um": 97.9,
+      "depth_um": 400,
+      "folder": "/Users/rob/UCL Dropbox/Rob Campbell/work/Projects/2026_RayCrafter/2p_tissue_phantom/zemax_runs/z1_sample_only/Zemax_reference_output/quick/no_fresnel/ls_097.90um/depth_0400um",
+      "relative_folder": "no_fresnel/ls_097.90um/depth_0400um",
+      "verdict": "PASS",
+      "failing": [],
+      "zemax_rays_launched": 50000,
+      "zemax_detector_rows": 37049,
+      "raycrafter_photons_per_replicate": 50000,
+      "raycrafter_replicates": 8,
+      "raycrafter_seconds": 2.5,
+      "ofa_front_gaps_mm": {
+        "ofa_fraction": 1.569123034116392,
+        "ofa_patent_wd_fraction": 1.6497363295880147
+      },
+      "emitter_um": [
+        100.0,
+        100.0,
+        1.0
+      ],
+      "box_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "fractions": {
+        "escape_fraction": {
+          "zemax": 0.7409799814754998,
+          "zemax_standard_error": 0.0019592471444559575,
+          "raycrafter": 0.742445,
+          "raycrafter_standard_error": 0.001077449037575063,
+          "raycrafter_binomial_error": 0.0006914123624419077,
+          "raycrafter_replicate_error": 0.001077449037575063,
+          "difference": 0.0014650185245002056,
+          "combined_standard_error": 0.0022359664133502215,
+          "sigmas": 0.6552059618396148,
+          "tolerance": 0.008943865653400886,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "na_cone_fraction": {
+          "zemax": 0.38805999029849997,
+          "zemax_standard_error": 0.002179330970779833,
+          "raycrafter": 0.39171500000000004,
+          "raycrafter_standard_error": 0.0009398157114182409,
+          "raycrafter_binomial_error": 0.0007718069039193029,
+          "raycrafter_replicate_error": 0.0009398157114182409,
+          "difference": 0.003655009701500067,
+          "combined_standard_error": 0.0023733387983237335,
+          "sigmas": 1.5400286314290927,
+          "tolerance": 0.009493355193294934,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "ofa_fraction": {
+          "zemax": 0.292239992694,
+          "zemax_standard_error": 0.002033912037706587,
+          "raycrafter": 0.2919875,
+          "raycrafter_standard_error": 0.0007974865650458098,
+          "raycrafter_binomial_error": 0.0007189068087098459,
+          "raycrafter_replicate_error": 0.0007974865650458098,
+          "difference": -0.00025249269399996166,
+          "combined_standard_error": 0.002184669997632669,
+          "sigmas": 0.11557475237613249,
+          "tolerance": 0.008738679990530676,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        },
+        "ofa_patent_wd_fraction": {
+          "zemax": 0.28121999296949995,
+          "zemax_standard_error": 0.0020106682684128685,
+          "raycrafter": 0.2811675,
+          "raycrafter_standard_error": 0.0007675558378943631,
+          "raycrafter_binomial_error": 0.0007108310927072443,
+          "raycrafter_replicate_error": 0.0007675558378943631,
+          "difference": -5.249296949993987e-05,
+          "combined_standard_error": 0.002152191638745983,
+          "sigmas": 0.024390471812503617,
+          "tolerance": 0.008608766554983932,
+          "tolerance_set_by": "sigma",
+          "verdict": "PASS"
+        }
+      },
+      "distributions": {
+        "radius_um": {
+          "max_abs_cdf_difference": 0.0056163159968114496,
+          "at_value": 1370.5,
+          "resolution": 0.0006207994817673817,
+          "zemax_effective_samples": 37049.000000000015,
+          "raycrafter_effective_samples": 296978.0,
+          "critical_distance": 0.01254028507516131,
+          "tolerance": 0.02,
+          "tolerance_set_by": "floor",
+          "ratio_to_tolerance": 0.2808157998405725,
+          "verdict": "PASS"
+        },
+        "polar_angle_deg": {
+          "max_abs_cdf_difference": 0.004901320051632019,
+          "at_value": 51.160000000000004,
+          "resolution": 0.000458851790871543,
+          "zemax_effective_samples": 37049.000000000015,
+          "raycrafter_effective_samples": 296978.0,
+          "critical_distance": 0.01254028507516131,
+          "tolerance": 0.02,
+          "tolerance_set_by": "floor",
+          "ratio_to_tolerance": 0.24506600258160094,
+          "verdict": "PASS"
+        }
+      },
+      "quantiles": {
+        "radius_um": {
+          "p50": {
+            "zemax": 1018.5,
+            "raycrafter": 1027.0
+          },
+          "p90": {
+            "zemax": 3435.0,
+            "raycrafter": 3451.0
+          }
+        },
+        "polar_angle_deg": {
+          "p50": {
+            "zemax": 44.06,
+            "raycrafter": 43.87
+          },
+          "p90": {
+            "zemax": 68.53,
+            "raycrafter": 68.4
+          }
+        }
+      },
+      "checks": [
+        {
+          "name": "escape fraction from the rows equals meta.json's",
+          "ok": true,
+          "detail": "rows 0.740980, meta 0.740980"
+        },
+        {
+          "name": "no detector row travels downward",
+          "ok": true,
+          "detail": "0 rows with N <= 0"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "settings": {
+    "raycrafter_commit": "fad9b4a11a28f9ba2a03e75b69450811e3fd8fcc",
+    "replicates": 8,
+    "seed": 0,
+    "sigma": 4.0,
+    "fraction_floor": 0.005,
+    "cdf_floor": 0.02,
+    "na_cone": 0.95,
+    "ofa_diameter_mm": 4.4,
+    "in_focus_water_gap_at_depth_0_mm": 1.969386704528377,
+    "patent_water_gap_at_depth_0_mm": 2.05,
+    "radius_bin_um": 0.5,
+    "angle_bin_deg": 0.01,
+    "tolerances": "decided, see log.md"
+  },
+  "zemax_side_differences": [
+    "fresnel mode only: each Zemax ray has a definite random polarisation, RayCrafter uses the s/p mean at each face (equal in expectation); N-BK7 absorbs about 2e-4 per mm in OpticStudio, RayCrafter's coverslip absorbs nothing.",
+    "OpticStudio cuts a ray at 4000 intersections (a bulk scatter counts as one); the share of power this affects is in each run's meta.json and shown as a warning when above 1 %.",
+    "Edge footprint: RayCrafter counts photons that leave the tissue top near the box edge. In Zemax those leave through the coverslip's side (0.02 to 0.09 % of emitted) or miss the 10 mm detector (0.03 to 0.13 %; the reviewer's estimate from RayCrafter's rays)."
+  ],
+  "limits": [
+    "The floors set every tolerance on the planned grid: the escape fraction is at least about 0.6, so the KS limit D_4sigma is about 0.013 on the quick grid and 0.004 on the full grid (the floor is 0.02), and 4 x SE of a fraction is about 0.8 points on quick and below the 0.5-point floor on full. Noise alone fails nothing; a real difference has to exceed the floors. Reviewer's checks of what that detects (RayCrafter against itself, 200 000 photons): radius scaled by 5 % gives D = 0.018 at depth 400 (passes) and 0.041 at depth 0 (fails); polar angle shifted by 1 degree gives D = 0.020 (borderline) and by 2 degrees 0.037 (fails); g from 0.9254 to 0.90 moves the escape fraction by 1.8 to 3 points (caught) but the radius D only to 0.017 to 0.021; l_s changed by 10 % moves the escape fraction by 0.8 to 1.3 points (caught) and the radius D by less than 0.008.",
+    "In this stack (tissue 1.335, water 1.33588, N-BK7 1.52016) nothing is totally internally reflected, so Z1 does not test RayCrafter's total-internal-reflection branch in either mode (a point for Z2 and Z3)."
+  ]
+}

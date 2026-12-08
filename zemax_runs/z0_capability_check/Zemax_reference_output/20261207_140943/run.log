@@ -1,0 +1,130 @@
+2026-12-07 14:09:43,992 == application: licence edition, versions, CPUs
+2026-12-07 14:09:43,997 ok     application (0.0 s)
+2026-12-07 14:09:43,997 == enums: members of the enumerations the scripts use
+2026-12-07 14:09:43,997 ok     enums (0.0 s)
+2026-12-07 14:09:43,997 == batch_trace: sequential batch ray trace CreateDirectUnpol (for Z2)
+2026-12-07 14:09:44,094 ok     batch_trace (0.1 s)
+2026-12-07 14:09:44,094 == nsc_objects: NSC object types and the scene's parameter headers
+2026-12-07 14:09:44,224 ok     nsc_objects (0.1 s)
+2026-12-07 14:09:44,224 == volume_physics: bulk scatter models; Henyey-Greenstein DLL and its parameters
+2026-12-07 14:09:45,019 ok     volume_physics (0.8 s)
+2026-12-07 14:09:45,019 == sources: source sampling (Sobol?) and bulk-scatter modes
+2026-12-07 14:09:45,197 ok     sources (0.2 s)
+2026-12-07 14:09:45,197 == materials: model glass and reading an NSC index
+2026-12-07 14:09:45,659 ok     materials (0.5 s)
+2026-12-07 14:09:45,659 == system_settings: NSC segment and ray-power limits
+2026-12-07 14:09:47,139 ok     system_settings (1.5 s)
+2026-12-07 14:09:47,139 == index_by_snell: indices at 520 nm by Snell's law, against NCE.GetIndex
+2026-12-07 14:09:56,343 ok     index_by_snell (9.2 s)
+2026-12-07 14:09:56,343 == tissue_faces: the tissue cube's faces and which is the top (the rest are made absorbing)
+2026-12-07 14:09:56,863 FAILED tissue_faces: object 4 did not take its position or InsideOf
+2026-12-07 14:09:56,882 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 129, in probe
+    value = function()
+            ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 979, in <lambda>
+    (lambda f=function, w=work: f(run, w))
+                                ^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 501, in probe_tissue_faces
+    scene.build_scene(
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 624, in build_scene
+    place(detector, 0.0, 0.0, standoff, WATER, "detector in water")
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 147, in place
+    raise RuntimeError(f"object {row.ObjectNumber} did not take its position or InsideOf")
+RuntimeError: object 4 did not take its position or InsideOf
+
+2026-12-07 14:09:56,882 == nsc_trace: NSC ray-trace tool, ZRD formats and sizes
+2026-12-07 14:09:58,265 ok     nsc_trace (1.4 s)
+2026-12-07 14:09:58,265 == zrd_reader: Tools.OpenRayDatabaseReader: readers, filter, meaning of a hit
+2026-12-07 14:09:58,470 FAILED zrd_reader: object 4 did not take its position or InsideOf
+2026-12-07 14:09:58,470 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 129, in probe
+    value = function()
+            ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 979, in <lambda>
+    (lambda f=function, w=work: f(run, w))
+                                ^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 595, in probe_zrd_reader
+    description, trace = small_trace(run, "fresnel", work, rays=TRIAL_RAYS, name="reader")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 470, in small_trace
+    description = scene.build_scene(
+                  ^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 624, in build_scene
+    place(detector, 0.0, 0.0, standoff, WATER, "detector in water")
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 147, in place
+    raise RuntimeError(f"object {row.ObjectNumber} did not take its position or InsideOf")
+RuntimeError: object 4 did not take its position or InsideOf
+
+2026-12-07 14:09:58,470 == truncation: rays cut off by the 4000-intersection cap, deepest source at the shortest l_s
+2026-12-07 14:09:58,715 FAILED truncation: object 4 did not take its position or InsideOf
+2026-12-07 14:09:58,715 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 129, in probe
+    value = function()
+            ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 979, in <lambda>
+    (lambda f=function, w=work: f(run, w))
+                                ^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 726, in probe_truncation
+    description, trace = small_trace(
+                         ^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 470, in small_trace
+    description = scene.build_scene(
+                  ^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 624, in build_scene
+    place(detector, 0.0, 0.0, standoff, WATER, "detector in water")
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 147, in place
+    raise RuntimeError(f"object {row.ObjectNumber} did not take its position or InsideOf")
+RuntimeError: object 4 did not take its position or InsideOf
+
+2026-12-07 14:09:58,715 == scene_trial: Z1's scene at 2000 rays, both modes, interface energy
+2026-12-07 14:09:58,920 FAILED scene_trial: object 4 did not take its position or InsideOf
+2026-12-07 14:09:58,920 Traceback (most recent call last):
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\zemax_session.py", line 129, in probe
+    value = function()
+            ^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 979, in <lambda>
+    (lambda f=function, w=work: f(run, w))
+                                ^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 782, in probe_scene_trial
+    description, trace = small_trace(run, mode_name, work, rays=TRIAL_RAYS)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\z0_capability_check.py", line 470, in small_trace
+    description = scene.build_scene(
+                  ^^^^^^^^^^^^^^^^^^
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 624, in build_scene
+    place(detector, 0.0, 0.0, standoff, WATER, "detector in water")
+  File "<home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\phantom_tools\zemax\scatter_scene.py", line 147, in place
+    raise RuntimeError(f"object {row.ObjectNumber} did not take its position or InsideOf")
+RuntimeError: object 4 did not take its position or InsideOf
+
+2026-12-07 14:09:58,929 
+2026-12-07 14:09:58,929 Z0 summary
+2026-12-07 14:09:58,929   licence_edition                      PremiumEdition
+2026-12-07 14:09:58,929   nsc_available                        True
+2026-12-07 14:09:58,929   henyey_greenstein_dlls               ['Henyey-Greenstein-bulk.DLL']
+2026-12-07 14:09:58,929   hg_parameter_names_by_base           {'0': ['Transmission', 'g'], '1': ['g', '']}
+2026-12-07 14:09:58,929   hg_parameter_base_used               0
+2026-12-07 14:09:58,929   hg_set_and_read_back                 True
+2026-12-07 14:09:58,929   sobol_accepted_on_volume_source      True
+2026-12-07 14:09:58,929   batch_ray_trace_direct_unpol_ok      True
+2026-12-07 14:09:58,929   zrd_reader_opened                    False
+2026-12-07 14:09:58,929   zrd_readers_agree                    None
+2026-12-07 14:09:58,929   zrd_reader_auto_used                 None
+2026-12-07 14:09:58,929   model_glass_index_read_back          1.3350000929226797
+2026-12-07 14:09:58,929   get_index_works                      True
+2026-12-07 14:09:58,929   n_bk7_by_snell                       1.5201596882462756
+2026-12-07 14:09:58,929   model_glass_by_snell                 {'target_1.335': {'nd': 1.3328152397773296, 'index': 1.3349857517097596, 'steps': [{'nd': 1.335, 'index': 1.3371847602226703}, {'nd': 1.3328152397773296, 'index': 1.3349857517097596}]}, 'target_1.33588': {'nd': 1.3336895007057, 'index': 1.3358657142814148, 'steps': [{'nd': 1.33588, 'index': 1.3380704992943}, {'nd': 1.3336895007057, 'index': 1.3358657142814148}]}}
+2026-12-07 14:09:58,929   trace_cap                            4000
+2026-12-07 14:09:58,929   truncated_fraction_deepest_shortest  {'fresnel': None, 'no_fresnel': None}
+2026-12-07 14:09:58,929   truncation_estimate                  None
+2026-12-07 14:09:58,929   tissue_top_face                      None
+2026-12-07 14:09:58,929   scene_trial_built                    False
+2026-12-07 14:09:58,929   mode_mapping_confirmed               {'fresnel': None, 'no_fresnel': None}
+2026-12-07 14:09:58,929   detector_hits_downward               {'fresnel': None, 'no_fresnel': None}
+2026-12-07 14:09:58,929   rays_with_multiple_detector_hits     {'fresnel': None, 'no_fresnel': None}
+2026-12-07 14:09:58,929   failed_probes                        ['tissue_faces', 'zrd_reader', 'truncation', 'scene_trial']
+2026-12-07 14:09:58,929   FAILED: tissue_faces
+2026-12-07 14:09:58,929   FAILED: zrd_reader
+2026-12-07 14:09:58,929   FAILED: truncation
+2026-12-07 14:09:58,929   FAILED: scene_trial

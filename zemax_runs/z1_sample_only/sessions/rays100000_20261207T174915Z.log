@@ -1,0 +1,279 @@
+2026-12-07 17:49:15,130 {'zospy': '2.2.0', 'opticstudio': '24.1.3'}; set 'rays100000', 42 runs
+2026-12-07 17:49:15,130 == checking how the indices can be read back
+2026-12-07 17:49:17,172    GetIndex works (N-BK7: GetIndex 1.5201596882462758, Snell 1.520160)
+2026-12-07 17:49:26,806 == finding the tissue's top face
+2026-12-07 17:49:41,110    the top face is 2
+2026-12-07 17:49:41,118 == interface probe, fresnel
+2026-12-07 17:49:56,113    192876 segments; mapping confirmed
+2026-12-07 17:49:56,129 == interface probe, no_fresnel
+2026-12-07 17:50:05,005    59827 segments; mapping confirmed
+2026-12-07 17:50:05,014 == fresnel/ls_048.95um/depth_0000um: 100000 rays
+2026-12-07 18:18:16,052   ZRD: 25000 rays read, 534054 detector segments
+2026-12-07 18:51:52,560   ZRD: 50000 rays read, 1059067 detector segments
+2026-12-07 19:32:18,069   ZRD: 75000 rays read, 1582669 detector segments
+2026-12-07 20:19:09,211   ZRD: 100000 rays read, 2115429 detector segments
+2026-12-07 20:20:17,100 WARNING 9 rays had errors; their power is 2.01e-05 of the emitted
+2026-12-07 20:20:18,117    escape fraction 0.90274, 100000 rays read, 9013 s
+2026-12-07 20:20:19,316 == fresnel/ls_048.95um/depth_0100um: 100000 rays
+2026-12-07 20:36:46,499   ZRD: 25000 rays read, 286550 detector segments
+2026-12-07 20:54:15,791   ZRD: 50000 rays read, 573456 detector segments
+2026-12-07 21:14:43,319   ZRD: 75000 rays read, 857747 detector segments
+2026-12-07 21:36:47,219   ZRD: 100000 rays read, 1141319 detector segments
+2026-12-07 21:37:23,673 WARNING 4 rays had errors; their power is 6.32e-09 of the emitted
+2026-12-07 21:37:24,219    escape fraction 0.87325, 100000 rays read, 4624 s
+2026-12-07 21:37:24,945 == fresnel/ls_048.95um/depth_0200um: 100000 rays
+2026-12-07 21:52:44,555   ZRD: 25000 rays read, 259167 detector segments
+2026-12-07 22:10:09,357   ZRD: 50000 rays read, 520718 detector segments
+2026-12-07 22:28:19,803   ZRD: 75000 rays read, 778196 detector segments
+2026-12-07 22:47:05,353   ZRD: 100000 rays read, 1039176 detector segments
+2026-12-07 22:47:38,872    escape fraction 0.85068, 100000 rays read, 4214 s
+2026-12-07 22:47:39,563 == fresnel/ls_048.95um/depth_0400um: 100000 rays
+2026-12-07 23:02:02,288   ZRD: 25000 rays read, 234334 detector segments
+2026-12-07 23:18:02,947   ZRD: 50000 rays read, 472931 detector segments
+2026-12-07 23:35:12,985   ZRD: 75000 rays read, 706936 detector segments
+2026-12-07 23:53:30,634   ZRD: 100000 rays read, 942518 detector segments
+2026-12-07 23:54:01,154    escape fraction 0.80361, 100000 rays read, 3982 s
+2026-12-07 23:54:01,789 == fresnel/ls_048.95um/depth_0600um: 100000 rays
+2026-12-08 00:06:00,613   ZRD: 25000 rays read, 218839 detector segments
+2026-12-08 00:20:31,992   ZRD: 50000 rays read, 436446 detector segments
+2026-12-08 00:36:34,705   ZRD: 75000 rays read, 654383 detector segments
+2026-12-08 00:53:48,281   ZRD: 100000 rays read, 873887 detector segments
+2026-12-08 00:54:14,277    escape fraction 0.76133, 100000 rays read, 3612 s
+2026-12-08 00:54:14,922 == fresnel/ls_048.95um/depth_0800um: 100000 rays
+2026-12-08 01:07:23,093   ZRD: 25000 rays read, 205544 detector segments
+2026-12-08 01:20:58,270   ZRD: 50000 rays read, 408444 detector segments
+2026-12-08 01:36:04,972   ZRD: 75000 rays read, 612375 detector segments
+2026-12-08 01:52:19,476   ZRD: 100000 rays read, 817350 detector segments
+2026-12-08 01:52:45,088 WARNING 1 rays had errors; their power is 3.75e-11 of the emitted
+2026-12-08 01:52:45,491    escape fraction 0.72036, 100000 rays read, 3511 s
+2026-12-08 01:52:46,091 == fresnel/ls_048.95um/depth_1000um: 100000 rays
+2026-12-08 02:04:58,586   ZRD: 25000 rays read, 190961 detector segments
+2026-12-08 02:18:13,889   ZRD: 50000 rays read, 382929 detector segments
+2026-12-08 02:32:40,668   ZRD: 75000 rays read, 572014 detector segments
+2026-12-08 02:47:46,367   ZRD: 100000 rays read, 763809 detector segments
+2026-12-08 02:48:05,804 WARNING 1 rays had errors; their power is 9.86e-08 of the emitted
+2026-12-08 02:48:06,174    escape fraction 0.67974, 100000 rays read, 3320 s
+2026-12-08 02:48:06,825 == fresnel/ls_073.43um/depth_0000um: 100000 rays
+2026-12-08 03:03:47,562   ZRD: 25000 rays read, 459376 detector segments
+2026-12-08 03:21:54,197   ZRD: 50000 rays read, 917810 detector segments
+2026-12-08 03:42:05,742   ZRD: 75000 rays read, 1376927 detector segments
+2026-12-08 04:05:19,708   ZRD: 100000 rays read, 1839760 detector segments
+2026-12-08 04:06:15,854 WARNING 14 rays had errors; their power is 3.93e-05 of the emitted
+2026-12-08 04:06:16,686    escape fraction 0.86277, 100000 rays read, 4690 s
+2026-12-08 04:06:17,374 == fresnel/ls_073.43um/depth_0100um: 100000 rays
+2026-12-08 04:15:25,951   ZRD: 25000 rays read, 247575 detector segments
+2026-12-08 04:25:09,141   ZRD: 50000 rays read, 494706 detector segments
+2026-12-08 04:35:47,762   ZRD: 75000 rays read, 735915 detector segments
+2026-12-08 04:47:05,035   ZRD: 100000 rays read, 976423 detector segments
+2026-12-08 04:47:35,390    escape fraction 0.83063, 100000 rays read, 2478 s
+2026-12-08 04:47:35,857 == fresnel/ls_073.43um/depth_0200um: 100000 rays
+2026-12-08 04:55:59,037   ZRD: 25000 rays read, 216942 detector segments
+2026-12-08 05:05:00,920   ZRD: 50000 rays read, 433948 detector segments
+2026-12-08 05:13:55,903   ZRD: 75000 rays read, 649194 detector segments
+2026-12-08 05:24:29,816   ZRD: 100000 rays read, 870924 detector segments
+2026-12-08 05:24:56,802    escape fraction 0.80671, 100000 rays read, 2241 s
+2026-12-08 05:24:57,264 == fresnel/ls_073.43um/depth_0400um: 100000 rays
+2026-12-08 05:32:26,129   ZRD: 25000 rays read, 192049 detector segments
+2026-12-08 05:38:14,921   ZRD: 50000 rays read, 383140 detector segments
+2026-12-08 05:46:16,766   ZRD: 75000 rays read, 574565 detector segments
+2026-12-08 05:55:00,873   ZRD: 100000 rays read, 766965 detector segments
+2026-12-08 05:55:23,577 WARNING 1 rays had errors; their power is 2.28e-11 of the emitted
+2026-12-08 05:55:23,917    escape fraction 0.76412, 100000 rays read, 1827 s
+2026-12-08 05:55:24,342 == fresnel/ls_073.43um/depth_0600um: 100000 rays
+2026-12-08 06:01:50,329   ZRD: 25000 rays read, 175718 detector segments
+2026-12-08 06:08:38,530   ZRD: 50000 rays read, 354145 detector segments
+2026-12-08 06:15:50,374   ZRD: 75000 rays read, 529981 detector segments
+2026-12-08 06:24:25,655   ZRD: 100000 rays read, 708219 detector segments
+2026-12-08 06:24:47,629    escape fraction 0.72456, 100000 rays read, 1763 s
+2026-12-08 06:24:48,075 == fresnel/ls_073.43um/depth_0800um: 100000 rays
+2026-12-08 06:31:53,275   ZRD: 25000 rays read, 161030 detector segments
+2026-12-08 06:38:12,470   ZRD: 50000 rays read, 325561 detector segments
+2026-12-08 06:45:08,781   ZRD: 75000 rays read, 487321 detector segments
+2026-12-08 06:53:14,563   ZRD: 100000 rays read, 650335 detector segments
+2026-12-08 06:53:34,054 WARNING 1 rays had errors; their power is 4.68e-10 of the emitted
+2026-12-08 06:53:34,344    escape fraction 0.68339, 100000 rays read, 1726 s
+2026-12-08 06:53:34,748 == fresnel/ls_073.43um/depth_1000um: 100000 rays
+2026-12-08 07:00:20,445   ZRD: 25000 rays read, 149941 detector segments
+2026-12-08 07:07:03,625   ZRD: 50000 rays read, 305686 detector segments
+2026-12-08 07:14:20,331   ZRD: 75000 rays read, 457794 detector segments
+2026-12-08 07:21:59,145   ZRD: 100000 rays read, 610277 detector segments
+2026-12-08 07:22:17,569 WARNING 1 rays had errors; their power is 1.48e-08 of the emitted
+2026-12-08 07:22:17,849    escape fraction 0.64605, 100000 rays read, 1723 s
+2026-12-08 07:22:18,239 == fresnel/ls_097.90um/depth_0000um: 100000 rays
+2026-12-08 07:31:33,104   ZRD: 25000 rays read, 398895 detector segments
+2026-12-08 07:42:17,504   ZRD: 50000 rays read, 802644 detector segments
+2026-12-08 07:54:27,617   ZRD: 75000 rays read, 1210478 detector segments
+2026-12-08 08:07:14,902   ZRD: 100000 rays read, 1615165 detector segments
+2026-12-08 08:08:01,899 WARNING 10 rays had errors; their power is 1.55e-05 of the emitted
+2026-12-08 08:08:02,595    escape fraction 0.82452, 100000 rays read, 2744 s
+2026-12-08 08:08:03,090 == fresnel/ls_097.90um/depth_0100um: 100000 rays
+2026-12-08 08:13:56,089   ZRD: 25000 rays read, 212355 detector segments
+2026-12-08 08:19:56,727   ZRD: 50000 rays read, 425657 detector segments
+2026-12-08 08:26:26,452   ZRD: 75000 rays read, 635400 detector segments
+2026-12-08 08:32:49,681   ZRD: 100000 rays read, 848561 detector segments
+2026-12-08 08:33:12,049 WARNING 1 rays had errors; their power is 1.46e-09 of the emitted
+2026-12-08 08:33:12,420    escape fraction 0.79740, 100000 rays read, 1509 s
+2026-12-08 08:33:12,776 == fresnel/ls_097.90um/depth_0200um: 100000 rays
+2026-12-08 08:38:33,372   ZRD: 25000 rays read, 186017 detector segments
+2026-12-08 08:43:59,890   ZRD: 50000 rays read, 371055 detector segments
+2026-12-08 08:49:37,613   ZRD: 75000 rays read, 558227 detector segments
+2026-12-08 08:54:28,372   ZRD: 100000 rays read, 745233 detector segments
+2026-12-08 08:54:50,368    escape fraction 0.77520, 100000 rays read, 1298 s
+2026-12-08 08:54:50,702 == fresnel/ls_097.90um/depth_0400um: 100000 rays
+2026-12-08 08:59:55,273   ZRD: 25000 rays read, 162721 detector segments
+2026-12-08 09:05:01,554   ZRD: 50000 rays read, 327361 detector segments
+2026-12-08 09:09:50,137   ZRD: 75000 rays read, 485847 detector segments
+2026-12-08 09:14:45,606   ZRD: 100000 rays read, 645532 detector segments
+2026-12-08 09:15:04,630    escape fraction 0.73041, 100000 rays read, 1214 s
+2026-12-08 09:15:04,954 == fresnel/ls_097.90um/depth_0600um: 100000 rays
+2026-12-08 09:19:49,451   ZRD: 25000 rays read, 145440 detector segments
+2026-12-08 09:23:43,600   ZRD: 50000 rays read, 292036 detector segments
+2026-12-08 09:28:30,696   ZRD: 75000 rays read, 436288 detector segments
+2026-12-08 09:33:37,667   ZRD: 100000 rays read, 582330 detector segments
+2026-12-08 09:33:54,478 WARNING 1 rays had errors; their power is 4.82e-11 of the emitted
+2026-12-08 09:33:54,715    escape fraction 0.69064, 100000 rays read, 1130 s
+2026-12-08 09:33:55,026 == fresnel/ls_097.90um/depth_0800um: 100000 rays
+2026-12-08 09:38:20,562   ZRD: 25000 rays read, 134680 detector segments
+2026-12-08 09:42:37,677   ZRD: 50000 rays read, 267969 detector segments
+2026-12-08 09:46:44,616   ZRD: 75000 rays read, 402997 detector segments
+2026-12-08 09:51:21,174   ZRD: 100000 rays read, 536742 detector segments
+2026-12-08 09:51:36,689    escape fraction 0.65347, 100000 rays read, 1062 s
+2026-12-08 09:51:36,990 == fresnel/ls_097.90um/depth_1000um: 100000 rays
+2026-12-08 09:55:51,663   ZRD: 25000 rays read, 125341 detector segments
+2026-12-08 09:59:42,497   ZRD: 50000 rays read, 250932 detector segments
+2026-12-08 10:03:54,916   ZRD: 75000 rays read, 374134 detector segments
+2026-12-08 10:08:22,029   ZRD: 100000 rays read, 501782 detector segments
+2026-12-08 10:08:35,995 WARNING 2 rays had errors; their power is 1.00e-05 of the emitted
+2026-12-08 10:08:36,195    escape fraction 0.61673, 100000 rays read, 1019 s
+2026-12-08 10:08:36,458 == no_fresnel/ls_048.95um/depth_0000um: 100000 rays
+2026-12-08 10:09:28,395   ZRD: 25000 rays read, 22879 detector segments
+2026-12-08 10:10:20,349   ZRD: 50000 rays read, 45841 detector segments
+2026-12-08 10:11:00,043   ZRD: 75000 rays read, 68759 detector segments
+2026-12-08 10:11:53,170   ZRD: 100000 rays read, 91660 detector segments
+2026-12-08 10:11:57,636 WARNING 4 rays had errors; their power is 4.00e-05 of the emitted
+2026-12-08 10:11:57,686    escape fraction 0.91660, 100000 rays read, 201 s
+2026-12-08 10:11:57,786 == no_fresnel/ls_048.95um/depth_0100um: 100000 rays
+2026-12-08 10:13:06,101   ZRD: 25000 rays read, 21994 detector segments
+2026-12-08 10:14:09,869   ZRD: 50000 rays read, 44028 detector segments
+2026-12-08 10:15:24,864   ZRD: 75000 rays read, 65978 detector segments
+2026-12-08 10:16:37,572   ZRD: 100000 rays read, 87972 detector segments
+2026-12-08 10:16:41,992    escape fraction 0.87972, 100000 rays read, 284 s
+2026-12-08 10:16:42,102 == no_fresnel/ls_048.95um/depth_0200um: 100000 rays
+2026-12-08 10:18:08,594   ZRD: 25000 rays read, 21332 detector segments
+2026-12-08 10:19:35,937   ZRD: 50000 rays read, 42730 detector segments
+2026-12-08 10:20:43,224   ZRD: 75000 rays read, 64053 detector segments
+2026-12-08 10:21:43,321   ZRD: 100000 rays read, 85432 detector segments
+2026-12-08 10:21:47,524    escape fraction 0.85432, 100000 rays read, 305 s
+2026-12-08 10:21:47,644 == no_fresnel/ls_048.95um/depth_0400um: 100000 rays
+2026-12-08 10:23:34,254   ZRD: 25000 rays read, 20248 detector segments
+2026-12-08 10:25:24,213   ZRD: 50000 rays read, 40471 detector segments
+2026-12-08 10:27:16,918   ZRD: 75000 rays read, 60727 detector segments
+2026-12-08 10:28:56,633   ZRD: 100000 rays read, 80957 detector segments
+2026-12-08 10:29:00,644    escape fraction 0.80957, 100000 rays read, 433 s
+2026-12-08 10:29:00,783 == no_fresnel/ls_048.95um/depth_0600um: 100000 rays
+2026-12-08 10:31:13,396   ZRD: 25000 rays read, 19153 detector segments
+2026-12-08 10:33:20,525   ZRD: 50000 rays read, 38362 detector segments
+2026-12-08 10:35:30,464   ZRD: 75000 rays read, 57407 detector segments
+2026-12-08 10:37:42,887   ZRD: 100000 rays read, 76546 detector segments
+2026-12-08 10:37:46,615    escape fraction 0.76546, 100000 rays read, 526 s
+2026-12-08 10:37:46,763 == no_fresnel/ls_048.95um/depth_0800um: 100000 rays
+2026-12-08 10:40:14,015   ZRD: 25000 rays read, 18096 detector segments
+2026-12-08 10:42:22,691   ZRD: 50000 rays read, 36226 detector segments
+2026-12-08 10:44:48,101   ZRD: 75000 rays read, 54280 detector segments
+2026-12-08 10:47:20,200   ZRD: 100000 rays read, 72370 detector segments
+2026-12-08 10:47:23,749    escape fraction 0.72370, 100000 rays read, 577 s
+2026-12-08 10:47:23,912 == no_fresnel/ls_048.95um/depth_1000um: 100000 rays
+2026-12-08 10:50:13,375   ZRD: 25000 rays read, 17142 detector segments
+2026-12-08 10:53:02,907   ZRD: 50000 rays read, 34268 detector segments
+2026-12-08 10:55:37,726   ZRD: 75000 rays read, 51216 detector segments
+2026-12-08 10:58:25,721   ZRD: 100000 rays read, 68329 detector segments
+2026-12-08 10:58:29,004    escape fraction 0.68329, 100000 rays read, 665 s
+2026-12-08 10:58:29,173 == no_fresnel/ls_073.43um/depth_0000um: 100000 rays
+2026-12-08 10:59:03,279   ZRD: 25000 rays read, 22015 detector segments
+2026-12-08 10:59:37,448   ZRD: 50000 rays read, 44202 detector segments
+2026-12-08 11:00:13,349   ZRD: 75000 rays read, 66251 detector segments
+2026-12-08 11:00:48,348   ZRD: 100000 rays read, 88367 detector segments
+2026-12-08 11:00:52,699 WARNING 1 rays had errors; their power is 1.00e-05 of the emitted
+2026-12-08 11:00:52,739    escape fraction 0.88367, 100000 rays read, 144 s
+2026-12-08 11:00:52,809 == no_fresnel/ls_073.43um/depth_0100um: 100000 rays
+2026-12-08 11:01:41,344   ZRD: 25000 rays read, 20995 detector segments
+2026-12-08 11:02:19,823   ZRD: 50000 rays read, 42166 detector segments
+2026-12-08 11:03:05,886   ZRD: 75000 rays read, 63252 detector segments
+2026-12-08 11:03:52,043   ZRD: 100000 rays read, 84382 detector segments
+2026-12-08 11:03:56,139    escape fraction 0.84382, 100000 rays read, 183 s
+2026-12-08 11:03:56,227 == no_fresnel/ls_073.43um/depth_0200um: 100000 rays
+2026-12-08 11:04:52,628   ZRD: 25000 rays read, 20376 detector segments
+2026-12-08 11:05:35,392   ZRD: 50000 rays read, 40862 detector segments
+2026-12-08 11:06:28,483   ZRD: 75000 rays read, 61300 detector segments
+2026-12-08 11:07:21,768   ZRD: 100000 rays read, 81727 detector segments
+2026-12-08 11:07:25,641    escape fraction 0.81727, 100000 rays read, 209 s
+2026-12-08 11:07:25,743 == no_fresnel/ls_073.43um/depth_0400um: 100000 rays
+2026-12-08 11:08:28,426   ZRD: 25000 rays read, 19205 detector segments
+2026-12-08 11:09:16,013   ZRD: 50000 rays read, 38541 detector segments
+2026-12-08 11:10:20,898   ZRD: 75000 rays read, 57810 detector segments
+2026-12-08 11:11:16,280   ZRD: 100000 rays read, 77160 detector segments
+2026-12-08 11:11:20,057    escape fraction 0.77160, 100000 rays read, 234 s
+2026-12-08 11:11:20,157 == no_fresnel/ls_073.43um/depth_0600um: 100000 rays
+2026-12-08 11:12:41,539   ZRD: 25000 rays read, 18216 detector segments
+2026-12-08 11:13:55,041   ZRD: 50000 rays read, 36575 detector segments
+2026-12-08 11:15:08,903   ZRD: 75000 rays read, 54852 detector segments
+2026-12-08 11:16:22,292   ZRD: 100000 rays read, 73114 detector segments
+2026-12-08 11:16:25,673    escape fraction 0.73114, 100000 rays read, 306 s
+2026-12-08 11:16:25,783 == no_fresnel/ls_073.43um/depth_0800um: 100000 rays
+2026-12-08 11:17:39,790   ZRD: 25000 rays read, 17262 detector segments
+2026-12-08 11:18:57,797   ZRD: 50000 rays read, 34532 detector segments
+2026-12-08 11:20:19,988   ZRD: 75000 rays read, 51828 detector segments
+2026-12-08 11:21:41,471   ZRD: 100000 rays read, 69119 detector segments
+2026-12-08 11:21:44,685    escape fraction 0.69119, 100000 rays read, 319 s
+2026-12-08 11:21:44,803 == no_fresnel/ls_073.43um/depth_1000um: 100000 rays
+2026-12-08 11:23:15,172   ZRD: 25000 rays read, 16292 detector segments
+2026-12-08 11:24:38,271   ZRD: 50000 rays read, 32669 detector segments
+2026-12-08 11:26:04,723   ZRD: 75000 rays read, 49031 detector segments
+2026-12-08 11:27:31,257   ZRD: 100000 rays read, 65249 detector segments
+2026-12-08 11:27:34,305    escape fraction 0.65249, 100000 rays read, 350 s
+2026-12-08 11:27:34,428 == no_fresnel/ls_097.90um/depth_0000um: 100000 rays
+2026-12-08 11:28:09,104   ZRD: 25000 rays read, 21281 detector segments
+2026-12-08 11:28:35,414   ZRD: 50000 rays read, 42680 detector segments
+2026-12-08 11:29:01,778   ZRD: 75000 rays read, 63976 detector segments
+2026-12-08 11:29:28,086   ZRD: 100000 rays read, 85253 detector segments
+2026-12-08 11:29:32,249 WARNING 2 rays had errors; their power is 2.00e-05 of the emitted
+2026-12-08 11:29:32,284    escape fraction 0.85253, 100000 rays read, 118 s
+2026-12-08 11:29:32,380 == no_fresnel/ls_097.90um/depth_0100um: 100000 rays
+2026-12-08 11:30:10,791   ZRD: 25000 rays read, 20299 detector segments
+2026-12-08 11:30:43,896   ZRD: 50000 rays read, 40620 detector segments
+2026-12-08 11:31:16,984   ZRD: 75000 rays read, 60897 detector segments
+2026-12-08 11:31:49,914   ZRD: 100000 rays read, 81148 detector segments
+2026-12-08 11:31:53,844    escape fraction 0.81148, 100000 rays read, 141 s
+2026-12-08 11:31:53,924 == no_fresnel/ls_097.90um/depth_0200um: 100000 rays
+2026-12-08 11:32:37,076   ZRD: 25000 rays read, 19506 detector segments
+2026-12-08 11:33:08,318   ZRD: 50000 rays read, 39274 detector segments
+2026-12-08 11:33:33,605   ZRD: 75000 rays read, 58892 detector segments
+2026-12-08 11:33:47,567   ZRD: 100000 rays read, 78444 detector segments
+2026-12-08 11:33:50,096    escape fraction 0.78444, 100000 rays read, 116 s
+2026-12-08 11:33:50,176 == no_fresnel/ls_097.90um/depth_0400um: 100000 rays
+2026-12-08 11:34:24,884   ZRD: 25000 rays read, 18425 detector segments
+2026-12-08 11:34:46,910   ZRD: 50000 rays read, 37073 detector segments
+2026-12-08 11:35:15,855   ZRD: 75000 rays read, 55590 detector segments
+2026-12-08 11:35:39,940   ZRD: 100000 rays read, 74086 detector segments
+2026-12-08 11:35:42,862    escape fraction 0.74086, 100000 rays read, 113 s
+2026-12-08 11:35:42,988 == no_fresnel/ls_097.90um/depth_0600um: 100000 rays
+2026-12-08 11:36:22,029   ZRD: 25000 rays read, 17409 detector segments
+2026-12-08 11:36:40,610   ZRD: 50000 rays read, 35023 detector segments
+2026-12-08 11:36:58,894   ZRD: 75000 rays read, 52522 detector segments
+2026-12-08 11:37:32,807   ZRD: 100000 rays read, 69896 detector segments
+2026-12-08 11:37:34,939    escape fraction 0.69896, 100000 rays read, 112 s
+2026-12-08 11:37:35,033 == no_fresnel/ls_097.90um/depth_0800um: 100000 rays
+2026-12-08 11:38:15,595   ZRD: 25000 rays read, 16457 detector segments
+2026-12-08 11:38:59,915   ZRD: 50000 rays read, 33164 detector segments
+2026-12-08 11:39:47,797   ZRD: 75000 rays read, 49633 detector segments
+2026-12-08 11:40:40,083   ZRD: 100000 rays read, 66065 detector segments
+2026-12-08 11:40:43,151    escape fraction 0.66065, 100000 rays read, 188 s
+2026-12-08 11:40:43,266 == no_fresnel/ls_097.90um/depth_1000um: 100000 rays
+2026-12-08 11:41:45,572   ZRD: 25000 rays read, 15514 detector segments
+2026-12-08 11:42:36,874   ZRD: 50000 rays read, 31249 detector segments
+2026-12-08 11:43:35,079   ZRD: 75000 rays read, 46732 detector segments
+2026-12-08 11:44:24,809   ZRD: 100000 rays read, 62328 detector segments
+2026-12-08 11:44:27,539    escape fraction 0.62328, 100000 rays read, 224 s
+2026-12-08 11:44:27,639 Runs: 42. Failed: 0.
+2026-12-08 11:44:27,639 Segments per ray (last run of each mode): {'fresnel': 481.4225, 'no_fresnel': 111.33725}
+2026-12-08 11:44:27,639 Projected full grid (42 runs of 500000 rays): about 105.3 hours; ZRD up to 124.2 GB each, 1294 GB in all. rough: scaled from the quick runs by ray count and 1/l_s; the deepest points may take longer. The ZRDs are deleted after reading unless --zrd-dir is given, so the disk figure is what must be free at once (the largest), or in total with --zrd-dir.

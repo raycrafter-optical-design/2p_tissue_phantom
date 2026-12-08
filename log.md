@@ -268,3 +268,7 @@ detail, and on records shorter than `NumSegments`. The C# itself has not been co
 .NET on the Mac. Its first run is the Zemax test in RUN_ZEMAX_SCATTERING.md.
 **Also fixed:** `ZrdSummary.as_dict` raised if a ray had no segments (a `None` key in the sort).
 
+
+## 2026-12-08: Zemax output in git without the ray files
+**Decision:** commit `zemax_runs/` (meta.json, run.json, run.log, scene.zmx, sessions, comparison reports: about 10 MB) but not Z1's `rays.csv.gz`, which stay in Rob's Dropbox copy (Rob chose this).
+**Why:** the 42 ray files of the `rays100000` set are 1.4 GB, three are over GitHub's 100 MB limit; Git LFS was the alternative. The verdicts, the numbers behind them and the plots are in the committed reports; only re-running `compare-sample` needs the ray files.

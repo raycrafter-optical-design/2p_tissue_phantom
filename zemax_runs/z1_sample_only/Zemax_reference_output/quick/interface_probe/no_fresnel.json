@@ -1,0 +1,2119 @@
+{
+ "what": "energy at each interface, with bulk scattering off",
+ "mode": "no_fresnel",
+ "rays": 20000,
+ "segments": 59827,
+ "mapping_verdict": {
+  "ok": true,
+  "problems": [],
+  "events_checked": 19827,
+  "events_below_cutoff": 0,
+  "events_short_in_glass": 0,
+  "implied_absorption_per_mm_median": null,
+  "implied_absorption_per_mm_max": null,
+  "level_mismatches": 0
+ },
+ "interfaces": [
+  {
+   "hit_object": 0,
+   "label": "",
+   "hit_face": 0,
+   "events": 20000,
+   "children_per_event": {
+    "1": 20000
+   },
+   "children_power_over_parent_power": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "events_short": 0,
+   "max_deficit_over_source": 0.0,
+   "max_unexplained_deficit_over_source": 0.0,
+   "events_in_glass": 0,
+   "events_short_in_glass": 0,
+   "implied_absorption_per_mm": {
+    "events": 0,
+    "median": null,
+    "max": null
+   },
+   "short_events_parent_over_source_max": 0.0,
+   "level_mismatches": 0,
+   "by_parent_flags": {
+    "(none)": {
+     "events": 20000,
+     "mean_children": 1.0,
+     "mean_sum_ratio": 1.0
+    }
+   },
+   "child_power_over_parent_power_by_flags": {
+    "terminated": {
+     "count": 10092,
+     "mean": 1.0
+    },
+    "transmitted": {
+     "count": 9908,
+     "mean": 1.0
+    }
+   },
+   "worst_events": [
+    {
+     "ray": 1,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 1,
+      "level": 0,
+      "hit_object": 0,
+      "flags": [],
+      "intensity_w": 5e-05,
+      "z_mm": -0.050905517578125004,
+      "path_mm": 0.0
+     },
+     "children": [
+      {
+       "number": 2,
+       "level": 1,
+       "hit_object": 1,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": -1.2163612015159062,
+       "path_mm": 5.177555836669362
+      }
+     ]
+    },
+    {
+     "ray": 2,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 1,
+      "level": 0,
+      "hit_object": 0,
+      "flags": [],
+      "intensity_w": 5e-05,
+      "z_mm": -0.050655517578125,
+      "path_mm": 0.0
+     },
+     "children": [
+      {
+       "number": 2,
+       "level": 1,
+       "hit_object": 2,
+       "flags": [
+        "transmitted"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 1.3877787807814457e-16,
+       "path_mm": 0.18426731793960976
+      }
+     ]
+    },
+    {
+     "ray": 3,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 1,
+      "level": 0,
+      "hit_object": 0,
+      "flags": [],
+      "intensity_w": 5e-05,
+      "z_mm": -0.050155517578125,
+      "path_mm": 0.0
+     },
+     "children": [
+      {
+       "number": 2,
+       "level": 1,
+       "hit_object": 1,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": -5.381079955246472,
+       "path_mm": 7.352008921444292
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hit_object": 2,
+   "label": "coverslip",
+   "hit_face": 0,
+   "events": 5,
+   "children_per_event": {
+    "1": 5
+   },
+   "children_power_over_parent_power": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "events_short": 0,
+   "max_deficit_over_source": 0.0,
+   "max_unexplained_deficit_over_source": 0.0,
+   "events_in_glass": 1,
+   "events_short_in_glass": 0,
+   "implied_absorption_per_mm": {
+    "events": 0,
+    "median": null,
+    "max": null
+   },
+   "short_events_parent_over_source_max": 0.0,
+   "level_mismatches": 0,
+   "by_parent_flags": {
+    "reflected+tir": {
+     "events": 1,
+     "mean_children": 1.0,
+     "mean_sum_ratio": 1.0
+    },
+    "transmitted": {
+     "events": 4,
+     "mean_children": 1.0,
+     "mean_sum_ratio": 1.0
+    }
+   },
+   "child_power_over_parent_power_by_flags": {
+    "terminated": {
+     "count": 4,
+     "mean": 1.0
+    },
+    "transmitted": {
+     "count": 1,
+     "mean": 1.0
+    }
+   },
+   "worst_events": [
+    {
+     "ray": 9108,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 3,
+      "level": 2,
+      "hit_object": 2,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 0.0751140289195777,
+      "path_mm": 0.1570220335785815
+     },
+     "children": [
+      {
+       "number": 4,
+       "level": 3,
+       "hit_object": 0,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.8110333134759151,
+       "path_mm": 1.0119999999999991
+      }
+     ]
+    },
+    {
+     "ray": 11224,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 3,
+      "level": 2,
+      "hit_object": 2,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 0.06770327553320818,
+      "path_mm": 0.1415307623924118
+     },
+     "children": [
+      {
+       "number": 4,
+       "level": 3,
+       "hit_object": 0,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.8036198066811574,
+       "path_mm": 1.0120000000000005
+      }
+     ]
+    },
+    {
+     "ray": 11698,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 3,
+      "level": 2,
+      "hit_object": 2,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 0.03185255482287763,
+      "path_mm": 0.06658663075632391
+     },
+     "children": [
+      {
+       "number": 4,
+       "level": 3,
+       "hit_object": 0,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.7677663695108451,
+       "path_mm": 1.012
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hit_object": 2,
+   "label": "coverslip",
+   "hit_face": 1,
+   "events": 9908,
+   "children_per_event": {
+    "1": 9908
+   },
+   "children_power_over_parent_power": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "events_short": 0,
+   "max_deficit_over_source": 0.0,
+   "max_unexplained_deficit_over_source": -1.9935502681913826e-05,
+   "events_in_glass": 9908,
+   "events_short_in_glass": 0,
+   "implied_absorption_per_mm": {
+    "events": 0,
+    "median": null,
+    "max": null
+   },
+   "short_events_parent_over_source_max": 0.0,
+   "level_mismatches": 0,
+   "by_parent_flags": {
+    "transmitted": {
+     "events": 9908,
+     "mean_children": 1.0,
+     "mean_sum_ratio": 1.0
+    }
+   },
+   "child_power_over_parent_power_by_flags": {
+    "reflected+tir": {
+     "count": 1,
+     "mean": 1.0
+    },
+    "transmitted": {
+     "count": 9907,
+     "mean": 1.0
+    }
+   },
+   "worst_events": [
+    {
+     "ray": 2,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 3.7329259693803735e-05,
+     "glass_path_mm": 0.18664629846901865,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 2,
+      "level": 1,
+      "hit_object": 2,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 1.3877787807814457e-16,
+      "path_mm": 0.18426731793960976
+     },
+     "children": [
+      {
+       "number": 3,
+       "level": 2,
+       "hit_object": 3,
+       "flags": [
+        "transmitted"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.1,
+       "path_mm": 0.18664629846901865
+      }
+     ]
+    },
+    {
+     "ray": 4,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 4.177124289391963e-05,
+     "glass_path_mm": 0.20885621446959812,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 2,
+      "level": 1,
+      "hit_object": 2,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 1.249000902703301e-16,
+      "path_mm": 2.01910784313726
+     },
+     "children": [
+      {
+       "number": 3,
+       "level": 2,
+       "hit_object": 3,
+       "flags": [
+        "transmitted"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.10000000000000002,
+       "path_mm": 0.20885621446959812
+      }
+     ]
+    },
+    {
+     "ray": 6,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 3.010802638366057e-05,
+     "glass_path_mm": 0.15054013191830284,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 2,
+      "level": 1,
+      "hit_object": 2,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": -4.579669976578771e-16,
+      "path_mm": 0.09626651162790612
+     },
+     "children": [
+      {
+       "number": 3,
+       "level": 2,
+       "hit_object": 3,
+       "flags": [
+        "transmitted"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.1,
+       "path_mm": 0.15054013191830284
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hit_object": 3,
+   "label": "water",
+   "hit_face": 0,
+   "events": 10,
+   "children_per_event": {
+    "1": 10
+   },
+   "children_power_over_parent_power": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "events_short": 0,
+   "max_deficit_over_source": 0.0,
+   "max_unexplained_deficit_over_source": 0.0,
+   "events_in_glass": 0,
+   "events_short_in_glass": 0,
+   "implied_absorption_per_mm": {
+    "events": 0,
+    "median": null,
+    "max": null
+   },
+   "short_events_parent_over_source_max": 0.0,
+   "level_mismatches": 0,
+   "by_parent_flags": {
+    "transmitted": {
+     "events": 10,
+     "mean_children": 1.0,
+     "mean_sum_ratio": 1.0
+    }
+   },
+   "child_power_over_parent_power_by_flags": {
+    "terminated": {
+     "count": 10,
+     "mean": 1.0
+    }
+   },
+   "worst_events": [
+    {
+     "ray": 1416,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 4,
+      "level": 3,
+      "hit_object": 3,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 0.11761950030485273,
+      "path_mm": 0.4638305287789248
+     },
+     "children": [
+      {
+       "number": 5,
+       "level": 4,
+       "hit_object": 0,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.16897444291290528,
+       "path_mm": 1.012
+      }
+     ]
+    },
+    {
+     "ray": 3212,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 4,
+      "level": 3,
+      "hit_object": 3,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 0.11279060746235017,
+      "path_mm": 0.3379677840908459
+     },
+     "children": [
+      {
+       "number": 5,
+       "level": 4,
+       "hit_object": 0,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.16395453289282136,
+       "path_mm": 1.012000000000001
+      }
+     ]
+    },
+    {
+     "ray": 5254,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 4,
+      "level": 3,
+      "hit_object": 3,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 0.11088837352107046,
+      "path_mm": 0.28717420811042504
+     },
+     "children": [
+      {
+       "number": 5,
+       "level": 4,
+       "hit_object": 0,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.16214683530224555,
+       "path_mm": 1.0120000000000007
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hit_object": 3,
+   "label": "water",
+   "hit_face": 1,
+   "events": 9904,
+   "children_per_event": {
+    "1": 9904
+   },
+   "children_power_over_parent_power": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "events_short": 0,
+   "max_deficit_over_source": 0.0,
+   "max_unexplained_deficit_over_source": 0.0,
+   "events_in_glass": 0,
+   "events_short_in_glass": 0,
+   "implied_absorption_per_mm": {
+    "events": 0,
+    "median": null,
+    "max": null
+   },
+   "short_events_parent_over_source_max": 0.0,
+   "level_mismatches": 0,
+   "by_parent_flags": {
+    "transmitted": {
+     "events": 9904,
+     "mean_children": 1.0,
+     "mean_sum_ratio": 1.0
+    }
+   },
+   "child_power_over_parent_power_by_flags": {
+    "terminated": {
+     "count": 9894,
+     "mean": 1.0
+    },
+    "transmitted": {
+     "count": 10,
+     "mean": 1.0
+    }
+   },
+   "worst_events": [
+    {
+     "ray": 2,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 3,
+      "level": 2,
+      "hit_object": 3,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 0.1,
+      "path_mm": 0.18664629846901865
+     },
+     "children": [
+      {
+       "number": 4,
+       "level": 3,
+       "hit_object": 4,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.12,
+       "path_mm": 0.07217403837125161
+      }
+     ]
+    },
+    {
+     "ray": 4,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 3,
+      "level": 2,
+      "hit_object": 3,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 0.10000000000000002,
+      "path_mm": 0.20885621446959812
+     },
+     "children": [
+      {
+       "number": 4,
+       "level": 3,
+       "hit_object": 4,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.12,
+       "path_mm": 0.45450320774577646
+      }
+     ]
+    },
+    {
+     "ray": 6,
+     "deficit_over_source": 0.0,
+     "expected_absorption_over_source": 0.0,
+     "glass_path_mm": 0.0,
+     "parent_over_source": 1.0,
+     "source_power_w": 5e-05,
+     "parent": {
+      "number": 3,
+      "level": 2,
+      "hit_object": 3,
+      "flags": [
+       "transmitted"
+      ],
+      "intensity_w": 5e-05,
+      "z_mm": 0.1,
+      "path_mm": 0.15054013191830284
+     },
+     "children": [
+      {
+       "number": 4,
+       "level": 3,
+       "hit_object": 4,
+       "flags": [
+        "terminated"
+       ],
+       "intensity_w": 5e-05,
+       "z_mm": 0.12,
+       "path_mm": 0.03803651959612183
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "first_segments": [
+  {
+   "ray": 1,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.0065673828125000005,
+   "y": 0.0364990234375,
+   "z": -0.050905517578125004,
+   "L": 0.9644381972324018,
+   "M": 0.13852800752870037,
+   "N": -0.22509765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 1,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 5.0,
+   "y": 0.7537355173599,
+   "z": -1.2163612015159062,
+   "L": 0.9644381972324018,
+   "M": 0.13852800752870037,
+   "N": -0.22509765625,
+   "intensity": 5e-05,
+   "path_length": 5.177555836669362,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 2,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.0184326171875,
+   "y": -0.038500976562500004,
+   "z": -0.050655517578125,
+   "L": -0.13669903741654224,
+   "M": 0.9517048253372195,
+   "N": 0.27490234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 2,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": -0.0436217821771726,
+   "y": 0.13686711907257418,
+   "z": 1.3877787807814457e-16,
+   "L": -0.13669903741654224,
+   "M": 0.9517048253372195,
+   "N": 0.27490234375,
+   "intensity": 5e-05,
+   "path_length": 0.18426731793960976,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 2,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": -0.06602843175521096,
+   "y": 0.29286321769966484,
+   "z": 0.1,
+   "L": -0.120048721897143,
+   "M": 0.8357845824249466,
+   "N": 0.5357727467421425,
+   "intensity": 5e-05,
+   "path_length": 0.18664629846901865,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 2,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": -0.07588805409896174,
+   "y": 0.3615063503645827,
+   "z": 0.12,
+   "L": -0.13660898802744648,
+   "M": 0.9510778974543261,
+   "N": 0.27710795254552917,
+   "intensity": 5e-05,
+   "path_length": 0.07217403837125161,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 3,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.0315673828125,
+   "y": 0.0114990234375,
+   "z": -0.050155517578125,
+   "L": 0.09790949483901014,
+   "M": -0.6816502913673012,
+   "N": -0.72509765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 3,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.7513988623630065,
+   "y": -4.999999999999999,
+   "z": -5.381079955246472,
+   "L": 0.09790949483901014,
+   "M": -0.6816502913673012,
+   "N": -0.72509765625,
+   "intensity": 5e-05,
+   "path_length": 7.352008921444292,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 4,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.0309326171875,
+   "y": 0.048999023437500004,
+   "z": -0.050280517578125,
+   "L": 0.5992034209181154,
+   "M": 0.8002094311089973,
+   "N": 0.02490234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 4,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": 1.1789237096229437,
+   "y": 1.6647081619420814,
+   "z": 1.249000902703301e-16,
+   "L": 0.5992034209181154,
+   "M": 0.8002094311089973,
+   "N": 0.02490234375,
+   "intensity": 5e-05,
+   "path_length": 2.01910784313726,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 4,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": 1.2888277783235642,
+   "y": 1.8114801415758661,
+   "z": 0.10000000000000002,
+   "L": 0.5262188102936174,
+   "M": 0.7027417403236967,
+   "N": 0.47879829792929746,
+   "intensity": 5e-05,
+   "path_length": 0.20885621446959812,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 4,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": 1.5609882535242585,
+   "y": 2.1749383119197625,
+   "z": 0.12,
+   "L": 0.5988087004942009,
+   "M": 0.79968229959599,
+   "N": 0.04400408987033344,
+   "intensity": 5e-05,
+   "path_length": 0.45450320774577646,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 5,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.019067382812500002,
+   "y": -0.0010009765625000001,
+   "z": -0.050780517578125,
+   "L": -0.13293011590701104,
+   "M": -0.17752223821455568,
+   "N": -0.97509765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 5,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": -1.337259227661426,
+   "y": -1.8123146431339288,
+   "z": -9.999999999999998,
+   "L": -0.13293011590701104,
+   "M": -0.17752223821455568,
+   "N": -0.97509765625,
+   "intensity": 5e-05,
+   "path_length": 10.203305708562842,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 6,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.0059326171875,
+   "y": 0.023999023437500003,
+   "z": -0.050530517578125,
+   "L": 0.6813195110967872,
+   "M": -0.5101776683907202,
+   "N": 0.52490234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 6,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": 0.05965563544981818,
+   "y": -0.025114001008933295,
+   "z": -4.579669976578771e-16,
+   "L": 0.6813195110967872,
+   "M": -0.5101776683907202,
+   "N": 0.52490234375,
+   "intensity": 5e-05,
+   "path_length": 0.09626651162790612,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 6,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": 0.14972875468189134,
+   "y": -0.09256149547525624,
+   "z": 0.1,
+   "L": 0.598332936767687,
+   "M": -0.44803663718672887,
+   "N": 0.6642746935698836,
+   "intensity": 5e-05,
+   "path_length": 0.15054013191830284,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 6,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": 0.1756267063044626,
+   "y": -0.11195409521693914,
+   "z": 0.12,
+   "L": 0.6808706973603281,
+   "M": -0.5098415929637302,
+   "N": 0.5258104635325039,
+   "intensity": 5e-05,
+   "path_length": 0.03803651959612183,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 7,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.0440673828125,
+   "y": -0.0260009765625,
+   "z": -0.050030517578125,
+   "L": -0.7043491723491728,
+   "M": 0.5274224686499354,
+   "N": -0.47509765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 7,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -4.999999999999999,
+   "y": 3.7510382754418274,
+   "z": -3.4523552247239304,
+   "L": -0.7043491723491728,
+   "M": 0.5274224686499354,
+   "N": -0.47509765625,
+   "intensity": 5e-05,
+   "path_length": 7.16131654700371,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 8,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.0128173828125,
+   "y": 0.0302490234375,
+   "z": -0.050843017578125003,
+   "L": 0.46758202657486736,
+   "M": -0.7883179332524388,
+   "N": 0.39990234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 8,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": 0.07226509940608636,
+   "y": -0.06997660205310913,
+   "z": -7.424616477180734e-16,
+   "L": 0.46758202657486736,
+   "M": -0.7883179332524388,
+   "N": 0.39990234375,
+   "intensity": 5e-05,
+   "path_length": 0.1271385836385818,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 8,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": 0.14146621112493885,
+   "y": -0.18664592266105634,
+   "z": 0.1,
+   "L": 0.41062926069731087,
+   "M": -0.6922986593327715,
+   "N": 0.5933853524862465,
+   "intensity": 5e-05,
+   "path_length": 0.16852455083531667,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 8,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": 0.1647551931496497,
+   "y": -0.22590988306551746,
+   "z": 0.12,
+   "L": 0.46727401068360014,
+   "M": -0.7877986351677982,
+   "N": 0.40128332804568,
+   "intensity": 5e-05,
+   "path_length": 0.04984009701425546,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 9,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.0371826171875,
+   "y": -0.0197509765625,
+   "z": -0.050343017578125,
+   "L": -0.40808270810479896,
+   "M": 0.6880053097971776,
+   "N": -0.60009765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 9,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -3.0145921565575082,
+   "y": 5.0,
+   "z": -4.42871154627718,
+   "L": -0.40808270810479896,
+   "M": 0.6880053097971776,
+   "N": -0.60009765625,
+   "intensity": 5e-05,
+   "path_length": 7.296093365968806,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 10,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.0378173828125,
+   "y": 0.0052490234375,
+   "z": -0.050093017578125,
+   "L": 0.37507590372347693,
+   "M": 0.2224721064746633,
+   "N": 0.89990234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 10,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": 0.058695963659457555,
+   "y": 0.01763292177677759,
+   "z": -7.7021722333370235e-16,
+   "L": 0.37507590372347693,
+   "M": 0.2224721064746633,
+   "N": 0.89990234375,
+   "intensity": 5e-05,
+   "path_length": 0.055664948453607394,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 10,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": 0.09435360194439275,
+   "y": 0.03878285389027741,
+   "z": 0.10000000000000003,
+   "L": 0.3293906358624469,
+   "M": 0.19537439725099712,
+   "N": 0.923758980419104,
+   "intensity": 5e-05,
+   "path_length": 0.1082533454285136,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 10,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": 0.1026827473462693,
+   "y": 0.04372319397689452,
+   "z": 0.12,
+   "L": 0.37482882549503327,
+   "M": 0.22232555476766158,
+   "N": 0.9000414986406269,
+   "intensity": 5e-05,
+   "path_length": 0.02222119761167331,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 11,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.012182617187500001,
+   "y": -0.0447509765625,
+   "z": -0.050593017578125,
+   "L": -0.855765712567273,
+   "M": -0.507587927759796,
+   "N": -0.10009765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 11,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -5.0,
+   "y": -3.003219459473424,
+   "z": -0.6340106779150271,
+   "L": -0.855765712567273,
+   "M": -0.507587927759796,
+   "N": -0.10009765625,
+   "intensity": 5e-05,
+   "path_length": 5.828484723755978,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 12,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.0003173828125,
+   "y": -0.007250976562500001,
+   "z": -0.050968017578125004,
+   "L": -0.7363833062444269,
+   "M": 0.18806001667761116,
+   "N": 0.64990234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 12,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": -0.057432827904298406,
+   "y": 0.007497464227019678,
+   "z": -1.457167719820518e-16,
+   "L": -0.7363833062444269,
+   "M": 0.18806001667761116,
+   "N": 0.64990234375,
+   "intensity": 5e-05,
+   "path_length": 0.07842411720510872,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 12,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": -0.1442766196743956,
+   "y": 0.029675920460532468,
+   "z": 0.1,
+   "L": -0.6466898115139046,
+   "M": 0.165153793828914,
+   "N": 0.744658654732507,
+   "intensity": 5e-05,
+   "path_length": 0.1342897169924409,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 12,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": -0.16690267676288317,
+   "y": 0.03545423813466667,
+   "z": 0.12,
+   "L": -0.7358982196767317,
+   "M": 0.18793613365739972,
+   "N": 0.6504873710861147,
+   "intensity": 5e-05,
+   "path_length": 0.030746177234165388,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 13,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.0496826171875,
+   "y": 0.042749023437500006,
+   "z": -0.050468017578125,
+   "L": 0.9075840529748835,
+   "M": -0.23178183249327566,
+   "N": -0.35009765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 13,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 5.000000000000001,
+   "y": -1.2468557097932516,
+   "z": -1.9983669954071617,
+   "L": 0.9075840529748835,
+   "M": -0.23178183249327566,
+   "N": -0.35009765625,
+   "intensity": 5e-05,
+   "path_length": 5.5638732309537895,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 14,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.0253173828125,
+   "y": -0.0322509765625,
+   "z": -0.050218017578125,
+   "L": -0.24464572875375204,
+   "M": -0.9579549857591444,
+   "N": 0.14990234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 14,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": -0.05664013165744357,
+   "y": -0.35317057735363194,
+   "z": -1.734723475976807e-16,
+   "L": -0.24464572875375204,
+   "M": -0.9579549857591444,
+   "N": 0.14990234375,
+   "intensity": 5e-05,
+   "path_length": 0.3350048859934842,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 14,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": -0.09994873978827357,
+   "y": -0.5227533340057091,
+   "z": 0.1,
+   "L": -0.21484721187165437,
+   "M": -0.8412734562640348,
+   "N": 0.4960843147455297,
+   "intensity": 5e-05,
+   "path_length": 0.2015786369929796,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 14,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": -0.13167179308588195,
+   "y": -0.6469707369612102,
+   "z": 0.12,
+   "L": -0.24448457035179466,
+   "M": -0.9573239406334498,
+   "N": 0.15413684682755696,
+   "intensity": 5e-05,
+   "path_length": 0.12975482768487737,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 15,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.024682617187500002,
+   "y": 0.0177490234375,
+   "z": -0.050718017578125,
+   "L": 0.13030896247857532,
+   "M": 0.5102485170346056,
+   "N": -0.85009765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 15,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 1.2477011995001954,
+   "y": 5.0,
+   "z": -8.351378845834498,
+   "L": 0.13030896247857532,
+   "M": 0.5102485170346056,
+   "N": -0.85009765625,
+   "intensity": 5e-05,
+   "path_length": 9.76436150273926,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 16,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.0028076171875,
+   "y": 0.0021240234375000003,
+   "z": -0.05049926757812501,
+   "L": -0.6528965757204397,
+   "M": 0.7270566042489616,
+   "N": 0.21240234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 16,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": -0.15803565420462082,
+   "y": 0.17498382034080726,
+   "z": 2.7755575615628914e-16,
+   "L": -0.6528965757204397,
+   "M": 0.7270566042489616,
+   "N": 0.21240234375,
+   "intensity": 5e-05,
+   "path_length": 0.23775287356321972,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 16,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": -0.26972041172059386,
+   "y": 0.29935442292258757,
+   "z": 0.1,
+   "L": -0.5733719924261528,
+   "M": 0.6384991272542972,
+   "N": 0.5133842837453877,
+   "intensity": 5e-05,
+   "path_length": 0.19478586151966157,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 16,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": -0.3303184377864222,
+   "y": 0.36683554733650436,
+   "z": 0.12,
+   "L": -0.6524664853635692,
+   "M": 0.7265776615710321,
+   "N": 0.21534248810507017,
+   "intensity": 5e-05,
+   "path_length": 0.09287530842608992,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 17,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.0471923828125,
+   "y": -0.047875976562500006,
+   "z": -0.050999267578125,
+   "L": 0.4117023446249522,
+   "M": -0.4584660415994013,
+   "N": -0.78759765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 17,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 4.49419801971905,
+   "y": -5.0,
+   "z": -8.558240634271725,
+   "L": 0.4117023446249522,
+   "M": -0.4584660415994013,
+   "N": -0.78759765625,
+   "intensity": 5e-05,
+   "path_length": 10.801506707370423,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 18,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.0278076171875,
+   "y": 0.027124023437500002,
+   "z": -0.050749267578125,
+   "L": -0.5221414977420695,
+   "M": -0.4688828819174097,
+   "N": 0.71240234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 18,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": -0.06500330978316335,
+   "y": -0.006277695473154373,
+   "z": -2.983724378680108e-16,
+   "L": -0.5221414977420695,
+   "M": -0.4688828819174097,
+   "N": 0.71240234375,
+   "intensity": 5e-05,
+   "path_length": 0.07123680603152803,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 18,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": -0.12322980496217792,
+   "y": -0.05856506773057457,
+   "z": 0.1,
+   "L": -0.45854323949913994,
+   "M": -0.4117716683118533,
+   "N": 0.7875164701041546,
+   "intensity": 5e-05,
+   "path_length": 0.1269814712405629,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 18,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": -0.1378694093190089,
+   "y": -0.07171142731058334,
+   "z": 0.12,
+   "L": -0.5217975412389235,
+   "M": -0.4685740090981706,
+   "N": 0.7128574359257831,
+   "intensity": 5e-05,
+   "path_length": 0.02805610069007154,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 19,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 0.0221923828125,
+   "y": -0.0228759765625,
+   "z": -0.050249267578125006,
+   "L": 0.7125992995088675,
+   "M": 0.6399139211323491,
+   "N": -0.28759765625,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 19,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 1,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": 5.0,
+   "y": 4.447193518527272,
+   "z": -2.0592405828280884,
+   "L": 0.7125992995088675,
+   "M": 0.6399139211323491,
+   "N": -0.28759765625,
+   "intensity": 5e-05,
+   "path_length": 6.985423113127207,
+   "flags": [
+    "terminated"
+   ]
+  },
+  {
+   "ray": 20,
+   "number": 1,
+   "level": 0,
+   "parent": 0,
+   "hit_object": 0,
+   "hit_face": 0,
+   "inside_of": 1,
+   "x": -0.0153076171875,
+   "y": -0.0353759765625,
+   "z": -0.05037426757812501,
+   "L": 0.27123652767730094,
+   "M": -0.014576515292331903,
+   "N": 0.96240234375,
+   "intensity": 5e-05,
+   "path_length": 0.0,
+   "flags": []
+  },
+  {
+   "ray": 20,
+   "number": 2,
+   "level": 1,
+   "parent": 1,
+   "hit_object": 2,
+   "hit_face": 1,
+   "inside_of": 1,
+   "x": -0.0011104973333041137,
+   "y": -0.03613894361724701,
+   "z": -3.191891195797325e-16,
+   "L": 0.27123652767730094,
+   "M": -0.014576515292331903,
+   "N": 0.96240234375,
+   "intensity": 5e-05,
+   "path_length": 0.05234221207508846,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 20,
+   "number": 3,
+   "level": 2,
+   "parent": 2,
+   "hit_object": 3,
+   "hit_face": 1,
+   "inside_of": 2,
+   "x": 0.023417495642024846,
+   "y": -0.03745710186000575,
+   "z": 0.1,
+   "L": 0.23819917897635964,
+   "M": -0.01280105598129725,
+   "N": 0.9711319601891145,
+   "intensity": 5e-05,
+   "path_length": 0.10297261762503081,
+   "flags": [
+    "transmitted"
+   ]
+  },
+  {
+   "ray": 20,
+   "number": 4,
+   "level": 3,
+   "parent": 3,
+   "hit_object": 4,
+   "hit_face": 0,
+   "inside_of": 3,
+   "x": 0.0290501426665861,
+   "y": -0.03775980579960015,
+   "z": 0.12,
+   "L": 0.2710578528008761,
+   "M": -0.014566913130370661,
+   "N": 0.9624528276631696,
+   "intensity": 5e-05,
+   "path_length": 0.020780239223318488,
+   "flags": [
+    "terminated"
+   ]
+  }
+ ],
+ "trace": {
+  "requested": {
+   "mode": "no_fresnel",
+   "seed": 1,
+   "scatter": false
+  },
+  "tool_settings": {
+   "SplitNSCRays": false,
+   "ScatterNSCRays": false,
+   "UsePolarization": false,
+   "IgnoreErrors": true,
+   "SaveRays": true,
+   "SaveRaysFile": "probe.ZRD",
+   "ZRDFormat": "UncompressedFullData",
+   "Filter": "",
+   "NumberOfCores": 32,
+   "RayMultiplier": 1.0,
+   "DeadRayThreshold": 0.0
+  },
+  "seconds": 4.59,
+  "succeeded": true,
+  "error_message": "None",
+  "total_ray_energy_w": 1.0,
+  "zrd_found_at": "<home> Campbell\\AppData\\Local\\Temp\\tmposh1363w\\probe.ZRD",
+  "zrd_bytes": 13959872
+ },
+ "scene": {
+  "system": {
+   "wavelengths_before": 1,
+   "wavelength_um": 0.52,
+   "lens_units": "Millimeters",
+   "MaximumIntersectionsPerRay": {
+    "before": 100,
+    "now": 4000,
+    "asked": 100000,
+    "capped_by_opticstudio": true
+   },
+   "MaximumSegmentsPerRay": {
+    "before": 500,
+    "now": 100000,
+    "asked": 100000
+   },
+   "MinimumRelativeRayIntensity": {
+    "before": 0.001,
+    "now": 1e-06,
+    "asked": 1e-06
+   },
+   "MinimumAbsoluteRayIntensity": {
+    "before": 0.0,
+    "now": 0.0,
+    "asked": 0.0
+   },
+   "SimpleRaySplitting": {
+    "before": false,
+    "now": false,
+    "asked": false
+   },
+   "trace_cap": 4000
+  },
+  "tissue": {
+   "parameters": {
+    "x1halfwidth": 5.0,
+    "y1halfwidth": 5.0,
+    "zlength": 10.0,
+    "x2halfwidth": 5.0,
+    "y2halfwidth": 5.0
+   },
+   "model_glass": {
+    "nd": 1.33282948806757,
+    "abbe": 64.0,
+    "dpgf": 0.0,
+    "index_at_system_wavelength": 1.3350000929226797,
+    "index_from": "GetIndex"
+   },
+   "scatter": {
+    "dll": "Henyey-Greenstein-bulk.DLL",
+    "available_dlls": [
+     "bulk_samp_1.DLL",
+     "Henyey-Greenstein-bulk.DLL",
+     "Mie.dll",
+     "Phosphor.dll",
+     "poly_bulk_scat.DLL",
+     "Rayleigh.DLL"
+    ],
+    "mean_path_mm": 0.0979,
+    "parameters": {
+     "Transmission": 1.0,
+     "g": 0.9254
+    },
+    "parameter_index_base": 0
+   },
+   "faces": [
+    {
+     "face": 0,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 1,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 2,
+     "asked": "left as it is",
+     "before": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "ObjectDefault",
+      "object_refetched": "ObjectDefault"
+     },
+     "notes": []
+    }
+   ],
+   "top_face": 2
+  },
+  "coverslip": {
+   "parameters": {
+    "x1halfwidth": 5.0,
+    "y1halfwidth": 5.0,
+    "zlength": 0.1,
+    "x2halfwidth": 5.0,
+    "y2halfwidth": 5.0
+   },
+   "material": "N-BK7",
+   "index_at_system_wavelength": 1.5201596882462758,
+   "index_from": "GetIndex",
+   "index_expected": 1.52016
+  },
+  "water": {
+   "parameters": {
+    "x1halfwidth": 5.0,
+    "y1halfwidth": 5.0,
+    "zlength": 2.0,
+    "x2halfwidth": 5.0,
+    "y2halfwidth": 5.0
+   },
+   "model_glass": {
+    "nd": 1.333703786424285,
+    "abbe": 64.0,
+    "dpgf": 0.0,
+    "index_at_system_wavelength": 1.3358800931667802,
+    "index_from": "GetIndex"
+   }
+  },
+  "detector": {
+   "material": "ABSORB",
+   "parameters": {
+    "xhalfwidth": 5.0,
+    "yhalfwidth": 5.0,
+    "xpixels": 1.0,
+    "ypixels": 1.0
+   },
+   "z_mm": 0.12000000000000001
+  },
+  "source": {
+   "parameters": {
+    "analysisrays": 20000.0,
+    "layoutrays": 20.0,
+    "powerwatts": 1.0,
+    "wavenumber": 1.0,
+    "xhalfwidth": 0.05,
+    "yhalfwidth": 0.05,
+    "zhalfwidth": 0.0005
+   },
+   "z_centre_mm": -0.0505,
+   "bulk_scatter": "Many",
+   "random_polarization": true,
+   "sampling_requested": "Sobol",
+   "sampling_read_back": "Sobol"
+  },
+  "objects": {
+   "1": "tissue (scattering volume)",
+   "2": "coverslip",
+   "3": "water",
+   "4": "detector in water",
+   "5": "source volume"
+  }
+ }
+}

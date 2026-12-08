@@ -1,0 +1,659 @@
+{
+ "schema_version": 1,
+ "mode": "no_fresnel",
+ "mode_settings": {
+  "split_rays": false,
+  "use_polarization": false
+ },
+ "raycrafter_equivalent": "fresnel=False",
+ "mode_mapping_verified": {
+  "ok": true,
+  "problems": [],
+  "events_checked": 19827,
+  "events_below_cutoff": 0,
+  "events_short_in_glass": 0,
+  "implied_absorption_per_mm_median": null,
+  "implied_absorption_per_mm_max": null,
+  "level_mismatches": 0
+ },
+ "scattering_length_um": 73.43,
+ "depth_um": 1000,
+ "anisotropy_g": 0.9254,
+ "wavelength_um": 0.52,
+ "tissue_index": 1.335,
+ "water_index": 1.33588,
+ "coverslip": {
+  "glass": "N-BK7",
+  "thickness_mm": 0.1,
+  "index": 1.5201596882462758
+ },
+ "object_numbers": {
+  "tissue": 1,
+  "coverslip": 2,
+  "water": 3,
+  "detector": 4,
+  "source": 5
+ },
+ "detector_z_mm": 0.12000000000000001,
+ "rays_launched": 100000,
+ "source_power_w": 1.0,
+ "rays_read": 100000,
+ "detector_segments": 65249,
+ "detected_power_w": 0.6524899835167162,
+ "escape_fraction": 0.6524899835167162,
+ "csv_rows": 130533,
+ "energy_budget": {
+  "fractions_of_emitted": {
+   "detector": 0.6524899835167162,
+   "ended_at_object_1": 0.34714999123025336,
+   "left_the_scene": 0.00035999999090563506
+  },
+  "unaccounted": 2.5262124836444855e-08,
+  "reading": "unaccounted is power cut off below the minimum ray intensity, or lost if the segment intensities do not mean what is assumed"
+ },
+ "truncation": {
+  "cap": 4000,
+  "rays": 0,
+  "fraction_of_rays": 0.0,
+  "power_fraction_of_emitted": 0.0,
+  "reading": "rays with a path (the chain of parent segments to one end) that reached OpticStudio's cap on intersections per ray; a bulk scatter counts as an intersection. Their later escape is missing, so the escape fraction is a lower bound by about this power fraction"
+ },
+ "hit_faces_seen": [
+  0,
+  1
+ ],
+ "trace_limits": {
+  "wavelengths_before": 1,
+  "wavelength_um": 0.52,
+  "lens_units": "Millimeters",
+  "MaximumIntersectionsPerRay": {
+   "before": 100,
+   "now": 4000,
+   "asked": 100000,
+   "capped_by_opticstudio": true
+  },
+  "MaximumSegmentsPerRay": {
+   "before": 500,
+   "now": 100000,
+   "asked": 100000
+  },
+  "MinimumRelativeRayIntensity": {
+   "before": 0.001,
+   "now": 1e-06,
+   "asked": 1e-06
+  },
+  "MinimumAbsoluteRayIntensity": {
+   "before": 0.0,
+   "now": 0.0,
+   "asked": 0.0
+  },
+  "SimpleRaySplitting": {
+   "before": false,
+   "now": false,
+   "asked": false
+  },
+  "trace_cap": 4000
+ },
+ "zrd": {
+  "reader": "properties",
+  "rays_read": 100000,
+  "segments_read": 17240345,
+  "segments_per_ray_mean": 172.40345,
+  "detector_segments": 65249,
+  "coverslip_entry_segments": 65284,
+  "rays_hitting_detector": 65249,
+  "rays_with_multiple_detector_hits": 0,
+  "detector_hits_downward": 0,
+  "detected_power_w": 0.6524899835167162,
+  "max_segments_in_ray": 2382,
+  "rays_truncated": 0,
+  "truncated_fraction_of_rays": 0.0,
+  "segments_per_ray_percentiles": {
+   "p50": 115,
+   "p90": 400,
+   "p99": 809,
+   "max": 2382
+  },
+  "longest_path_percentiles": {
+   "p50": 115,
+   "p90": 400,
+   "p99": 809,
+   "max": 2382
+  },
+  "rays_with_errors": 0,
+  "fate_power_w": {
+   "detector": 0.6524899835167162,
+   "ended_at_object_1": 0.34714999123025336,
+   "left_the_scene": 0.00035999999090563506
+  },
+  "last_segment_hit_object_counts": {
+   "0": 36,
+   "1": 34715,
+   "4": 65249
+  },
+  "trace": {
+   "requested": {
+    "mode": "no_fresnel",
+    "seed": 1,
+    "scatter": true
+   },
+   "tool_settings": {
+    "SplitNSCRays": false,
+    "ScatterNSCRays": true,
+    "UsePolarization": false,
+    "IgnoreErrors": true,
+    "SaveRays": true,
+    "SaveRaysFile": "no_fresnel_ls073.43_d1000.ZRD",
+    "ZRDFormat": "CompressedFullData",
+    "Filter": "",
+    "NumberOfCores": 32,
+    "RayMultiplier": 1.0,
+    "DeadRayThreshold": 0.0
+   },
+   "seconds": 7.56,
+   "succeeded": true,
+   "error_message": "None",
+   "total_ray_energy_w": 1.0,
+   "zrd_found_at": "<home> Campbell\\AppData\\Local\\Temp\\tmp3p5s7qs6\\zrd\\no_fresnel_ls073.43_d1000.ZRD",
+   "zrd_bytes": 1106935511
+  },
+  "read_seconds": 337.8,
+  "filter": null
+ },
+ "detector_flux_w": {
+  "pixel_0": 0.6524899999999949,
+  "pixel_1": 0.6524899999999949
+ },
+ "scene": {
+  "system": {
+   "wavelengths_before": 1,
+   "wavelength_um": 0.52,
+   "lens_units": "Millimeters",
+   "MaximumIntersectionsPerRay": {
+    "before": 100,
+    "now": 4000,
+    "asked": 100000,
+    "capped_by_opticstudio": true
+   },
+   "MaximumSegmentsPerRay": {
+    "before": 500,
+    "now": 100000,
+    "asked": 100000
+   },
+   "MinimumRelativeRayIntensity": {
+    "before": 0.001,
+    "now": 1e-06,
+    "asked": 1e-06
+   },
+   "MinimumAbsoluteRayIntensity": {
+    "before": 0.0,
+    "now": 0.0,
+    "asked": 0.0
+   },
+   "SimpleRaySplitting": {
+    "before": false,
+    "now": false,
+    "asked": false
+   },
+   "trace_cap": 4000
+  },
+  "tissue": {
+   "parameters": {
+    "x1halfwidth": 5.0,
+    "y1halfwidth": 5.0,
+    "zlength": 10.0,
+    "x2halfwidth": 5.0,
+    "y2halfwidth": 5.0
+   },
+   "model_glass": {
+    "nd": 1.33282948806757,
+    "abbe": 64.0,
+    "dpgf": 0.0,
+    "index_at_system_wavelength": 1.3350000929226797,
+    "index_from": "GetIndex"
+   },
+   "scatter": {
+    "dll": "Henyey-Greenstein-bulk.DLL",
+    "available_dlls": [
+     "bulk_samp_1.DLL",
+     "Henyey-Greenstein-bulk.DLL",
+     "Mie.dll",
+     "Phosphor.dll",
+     "poly_bulk_scat.DLL",
+     "Rayleigh.DLL"
+    ],
+    "mean_path_mm": 0.07343000000000001,
+    "parameters": {
+     "Transmission": 1.0,
+     "g": 0.9254
+    },
+    "parameter_index_base": 0
+   },
+   "faces": [
+    {
+     "face": 0,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 0,
+      "FaceName": "0, Side Faces",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 1,
+     "asked": "Absorbing",
+     "before": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 1,
+      "FaceName": "1, Front Face",
+      "FaceIs": "Absorbing",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "Absorbing",
+      "object_refetched": "Absorbing"
+     },
+     "notes": []
+    },
+    {
+     "face": 2,
+     "asked": "left as it is",
+     "before": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "after": {
+      "FaceNumber": 2,
+      "FaceName": "2, Back Face",
+      "FaceIs": "ObjectDefault",
+      "IsCustom": true,
+      "IsProfile": false,
+      "IsReadOnly": false,
+      "IsValid": true
+     },
+     "reads": {
+      "fresh": "ObjectDefault",
+      "object_refetched": "ObjectDefault"
+     },
+     "notes": []
+    }
+   ],
+   "top_face": 2
+  },
+  "coverslip": {
+   "parameters": {
+    "x1halfwidth": 5.0,
+    "y1halfwidth": 5.0,
+    "zlength": 0.1,
+    "x2halfwidth": 5.0,
+    "y2halfwidth": 5.0
+   },
+   "material": "N-BK7",
+   "index_at_system_wavelength": 1.5201596882462758,
+   "index_from": "GetIndex",
+   "index_expected": 1.52016
+  },
+  "water": {
+   "parameters": {
+    "x1halfwidth": 5.0,
+    "y1halfwidth": 5.0,
+    "zlength": 2.0,
+    "x2halfwidth": 5.0,
+    "y2halfwidth": 5.0
+   },
+   "model_glass": {
+    "nd": 1.333703786424285,
+    "abbe": 64.0,
+    "dpgf": 0.0,
+    "index_at_system_wavelength": 1.3358800931667802,
+    "index_from": "GetIndex"
+   }
+  },
+  "detector": {
+   "material": "ABSORB",
+   "parameters": {
+    "xhalfwidth": 5.0,
+    "yhalfwidth": 5.0,
+    "xpixels": 1.0,
+    "ypixels": 1.0
+   },
+   "z_mm": 0.12000000000000001
+  },
+  "source": {
+   "parameters": {
+    "analysisrays": 100000.0,
+    "layoutrays": 20.0,
+    "powerwatts": 1.0,
+    "wavenumber": 1.0,
+    "xhalfwidth": 0.05,
+    "yhalfwidth": 0.05,
+    "zhalfwidth": 0.0005
+   },
+   "z_centre_mm": -1.0005,
+   "bulk_scatter": "Many",
+   "random_polarization": true,
+   "sampling_requested": "Sobol",
+   "sampling_read_back": "Sobol"
+  },
+  "objects": {
+   "1": "tissue (scattering volume)",
+   "2": "coverslip",
+   "3": "water",
+   "4": "detector in water",
+   "5": "source volume"
+  },
+  "objects_read_back": [
+   {
+    "object": 1,
+    "type": "Rectangular Volume",
+    "comment": "tissue",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "material": "1.33,64.0",
+    "parameters": {
+     "x1halfwidth": "5",
+     "y1halfwidth": "5",
+     "zlength": "10",
+     "x2halfwidth": "5",
+     "y2halfwidth": "5",
+     "frontxangle": "0",
+     "frontyangle": "0",
+     "rearxangle": "0",
+     "rearyangle": "0",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 2,
+    "type": "Rectangular Volume",
+    "comment": "coverslip",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "material": "N-BK7",
+    "parameters": {
+     "x1halfwidth": "5",
+     "y1halfwidth": "5",
+     "zlength": "0.1",
+     "x2halfwidth": "5",
+     "y2halfwidth": "5",
+     "frontxangle": "0",
+     "frontyangle": "0",
+     "rearxangle": "0",
+     "rearyangle": "0",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 3,
+    "type": "Rectangular Volume",
+    "comment": "water",
+    "inside_of": 0,
+    "position_mm": [
+     0.0,
+     0.0,
+     0.1
+    ],
+    "material": "1.33,64.0",
+    "parameters": {
+     "x1halfwidth": "5",
+     "y1halfwidth": "5",
+     "zlength": "2",
+     "x2halfwidth": "5",
+     "y2halfwidth": "5",
+     "frontxangle": "0",
+     "frontyangle": "0",
+     "rearxangle": "0",
+     "rearyangle": "0",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 4,
+    "type": "Detector Rectangle",
+    "comment": "detector in water",
+    "inside_of": 3,
+    "position_mm": [
+     0.0,
+     0.0,
+     0.12
+    ],
+    "material": "ABSORB",
+    "parameters": {
+     "xhalfwidth": "5",
+     "yhalfwidth": "5",
+     "xpixels": "1",
+     "ypixels": "1",
+     "datatype": "0",
+     "color": "0",
+     "smoothing": "0",
+     "scale": "0",
+     "plotscale": "0",
+     "frontonly": "0",
+     "psfwave": "0",
+     "xanglemin": "-90",
+     "xanglemax": "90",
+     "yanglemin": "-90",
+     "yanglemax": "90",
+     "polarization": "0",
+     "mirroring": "0",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   },
+   {
+    "object": 5,
+    "type": "Source Volume Rectangle",
+    "comment": "isotropic source volume",
+    "inside_of": 1,
+    "position_mm": [
+     0.0,
+     0.0,
+     -1.0005
+    ],
+    "material": "-",
+    "parameters": {
+     "layoutrays": "20",
+     "analysisrays": "100000",
+     "powerwatts": "1",
+     "wavenumber": "1",
+     "color": "0",
+     "xhalfwidth": "0.05",
+     "yhalfwidth": "0.05",
+     "zhalfwidth": "0.0005",
+     "par9unused": "",
+     "par10unused": "",
+     "par11unused": "",
+     "par12unused": "",
+     "par13unused": "",
+     "par14unused": "",
+     "par15unused": "",
+     "par16unused": "",
+     "par17unused": "",
+     "par18unused": "",
+     "par19unused": "",
+     "par20unused": "",
+     "par21unused": "",
+     "par22unused": "",
+     "par23unused": "",
+     "par24unused": "",
+     "par25unused": "",
+     "par26unused": "",
+     "par27unused": "",
+     "par28unused": "",
+     "par29unused": "",
+     "par30unused": "",
+     "par31unused": "",
+     "par32unused": "",
+     "par33unused": "",
+     "par34unused": "",
+     "par35unused": "",
+     "par36unused": "",
+     "par37unused": "",
+     "par38unused": "",
+     "par39unused": "",
+     "par40unused": ""
+    }
+   }
+  ]
+ },
+ "notes": [
+  "source slab top face at the stated depth, as RayCrafter's emitter depth_um (so the centre is 0.5 um deeper)",
+  "rows with hit_object = detector are at z = detector_z_mm, in the water; rows with hit_object = coverslip entered the coverslip through its bottom face (z = 0)",
+  "fresnel mode includes the reflections at the coverslip/water face and repeated reflections inside the coverslip (about 0.4 % each), which RayCrafter's single Fresnel at the tissue top does not model: a Zemax-side difference to state, not copy",
+  "in fresnel mode each Zemax ray has a definite random polarisation; RayCrafter uses the s/p mean (equal in expectation)",
+  "tissue sides and bottom are absorbing (matched exits), as in RayCrafter"
+ ]
+}

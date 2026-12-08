@@ -1,0 +1,57 @@
+2026-12-07 15:45:19,606 == application: licence edition, versions, CPUs
+2026-12-07 15:45:19,613 ok     application (0.0 s)
+2026-12-07 15:45:19,613 == enums: members of the enumerations the scripts use
+2026-12-07 15:45:19,613 ok     enums (0.0 s)
+2026-12-07 15:45:19,613 == batch_trace: sequential batch ray trace CreateDirectUnpol (for Z2)
+2026-12-07 15:45:19,756 ok     batch_trace (0.2 s)
+2026-12-07 15:45:19,756 == nsc_objects: NSC object types and the scene's parameter headers
+2026-12-07 15:45:19,959 ok     nsc_objects (0.2 s)
+2026-12-07 15:45:19,959 == volume_physics: bulk scatter models; Henyey-Greenstein DLL and its parameters
+2026-12-07 15:45:20,828 ok     volume_physics (0.9 s)
+2026-12-07 15:45:20,831 == sources: source sampling (Sobol?) and bulk-scatter modes
+2026-12-07 15:45:21,078 ok     sources (0.2 s)
+2026-12-07 15:45:21,078 == materials: model glass and reading an NSC index
+2026-12-07 15:45:21,542 ok     materials (0.5 s)
+2026-12-07 15:45:21,542 == system_settings: NSC segment and ray-power limits
+2026-12-07 15:45:23,012 ok     system_settings (1.5 s)
+2026-12-07 15:45:23,012 == index_by_snell: indices at 520 nm by Snell's law, against NCE.GetIndex
+2026-12-07 15:45:32,714 ok     index_by_snell (9.7 s)
+2026-12-07 15:45:32,714 == tissue_faces: the tissue cube's faces and which is the top (the rest are made absorbing)
+2026-12-07 15:45:45,000 ok     tissue_faces (12.3 s)
+2026-12-07 15:45:45,000 == nsc_trace: NSC ray-trace tool, ZRD formats and sizes
+2026-12-07 15:48:01,061 ok     nsc_trace (136.1 s)
+2026-12-07 15:48:01,061 == zrd_reader: Tools.OpenRayDatabaseReader: readers, filter, meaning of a hit
+2026-12-07 15:51:07,192 ok     zrd_reader (186.1 s)
+2026-12-07 15:51:07,192 == truncation: rays cut off by the 4000-intersection cap, deepest source at the shortest l_s
+2026-12-07 15:53:01,503 ok     truncation (114.3 s)
+2026-12-07 15:53:01,503 == scene_trial: Z1's scene at 2000 rays, both modes, interface energy
+2026-12-07 15:54:10,076 ok     scene_trial (68.6 s)
+2026-12-07 15:54:10,146 
+2026-12-07 15:54:10,146 Z0 summary
+2026-12-07 15:54:10,146   licence_edition                      PremiumEdition
+2026-12-07 15:54:10,146   nsc_available                        True
+2026-12-07 15:54:10,146   henyey_greenstein_dlls               ['Henyey-Greenstein-bulk.DLL']
+2026-12-07 15:54:10,146   hg_parameter_names_by_base           {'0': ['Transmission', 'g'], '1': ['g', '']}
+2026-12-07 15:54:10,146   hg_parameter_base_used               0
+2026-12-07 15:54:10,146   hg_set_and_read_back                 True
+2026-12-07 15:54:10,146   sobol_accepted_on_volume_source      True
+2026-12-07 15:54:10,146   batch_ray_trace_direct_unpol_ok      True
+2026-12-07 15:54:10,146   zrd_reader_opened                    True
+2026-12-07 15:54:10,146   zrd_readers_agree                    True
+2026-12-07 15:54:10,146   zrd_reader_auto_used                 properties
+2026-12-07 15:54:10,146   zrd_reader_used_by_snell_probe       properties
+2026-12-07 15:54:10,146   model_glass_index_read_back          1.3350000929226797
+2026-12-07 15:54:10,146   get_index_works                      True
+2026-12-07 15:54:10,146   n_bk7_by_snell                       1.5201596882462756
+2026-12-07 15:54:10,146   model_glass_by_snell                 {'target_1.335': {'nd': 1.3328152397773296, 'index': 1.3349857517097596, 'steps': [{'nd': 1.335, 'index': 1.3371847602226703}, {'nd': 1.3328152397773296, 'index': 1.3349857517097596}]}, 'target_1.33588': {'nd': 1.3336895007057, 'index': 1.3358657142814148, 'steps': [{'nd': 1.33588, 'index': 1.3380704992943}, {'nd': 1.3336895007057, 'index': 1.3358657142814148}]}}
+2026-12-07 15:54:10,146   trace_cap                            4000
+2026-12-07 15:54:10,146   truncated_fraction_deepest_shortest  {'fresnel': 0.0, 'no_fresnel': 0.0}
+2026-12-07 15:54:10,146   truncation_estimate                  0.08786722827693831
+2026-12-07 15:54:10,146   tissue_top_face                      None
+2026-12-07 15:54:10,146   tissue_faces_error                   RuntimeError: exactly one face should remove the flux, not []: {'baseline_flux_w': 0.5160000000000003, 'flux_w_with_face_absorbing': {0: 0.4945000000000004, 1: 0.4945000000000004, 2: 0.5160000000000003}, 'face_state': {0: [{'face': 0, 'asked': 'Absorbing', 'before': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'Absorbing', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'Absorbing', 'object_refetched': 'Absorbing'}, 'notes': []}, {'face': 1, 'asked': 'left as it is', 'before': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 2, 'asked': 'left as it is', 'before': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}], 1: [{'face': 0, 'asked': 'left as it is', 'before': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 1, 'asked': 'Absorbing', 'before': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'Absorbing', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'Absorbing', 'object_refetched': 'Absorbing'}, 'notes': []}, {'face': 2, 'asked': 'left as it is', 'before': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}], 2: [{'face': 0, 'asked': 'left as it is', 'before': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 0, 'FaceName': '0, Side Faces', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 1, 'asked': 'left as it is', 'before': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 1, 'FaceName': '1, Front Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'ObjectDefault', 'object_refetched': 'ObjectDefault'}, 'notes': []}, {'face': 2, 'asked': 'Absorbing', 'before': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'ObjectDefault', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'after': {'FaceNumber': 2, 'FaceName': '2, Back Face', 'FaceIs': 'Absorbing', 'IsCustom': True, 'IsProfile': False, 'IsReadOnly': False, 'IsValid': True}, 'reads': {'fresh': 'Absorbing', 'object_refetched': 'Absorbing'}, 'notes': []}]}}
+2026-12-07 15:54:10,146   scene_trial_built                    True
+2026-12-07 15:54:10,146   mode_mapping_confirmed               {'fresnel': False, 'no_fresnel': True}
+2026-12-07 15:54:10,146   detector_hits_downward               {'fresnel': 0, 'no_fresnel': 0}
+2026-12-07 15:54:10,146   rays_with_multiple_detector_hits     {'fresnel': 1652, 'no_fresnel': 0}
+2026-12-07 15:54:10,146   failed_probes                        []
+2026-12-07 15:54:10,146   FAILED: tissue_faces: the top face was not found (see search_error)
