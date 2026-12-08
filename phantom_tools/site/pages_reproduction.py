@@ -167,7 +167,7 @@ def reproduction_page(context: SiteContext) -> Page:
                 f"</code>, {photons_per_depth(in_focus)} photons a depth in "
                 f"{in_focus['replicates']} replicates, depths every 25 um) against the paper's "
                 f"values, all {DIGITISED} by eye (±1–2 points). Nothing is tuned. The "
-                "tolerances are proposed, awaiting Rob's review (decision log, below).</p>"
+                "tolerances were reviewed and accepted by Rob (decision log, below).</p>"
                 + tally(
                     [
                         (str(total - failing), "passing", "ok"),

@@ -63,7 +63,7 @@ depth. The paper does not say how its model was focused. The first version used 
 the coverslip and called it "in focus" (review of PR #47, H1). The paper's model may have had that
 offset too, so it is shown, not adopted. Decided by Rob, 2026-12-07.
 
-## 2026-12-07: WP5 acceptance tolerances and trend checks (proposed, awaiting Rob)
+## 2026-12-07: WP5 acceptance tolerances and trend checks (decided, Rob, 2026-12-08)
 **Decision:** `reproduction/acceptance.py` uses these tolerances and rules:
 - **Plan §WP5:** ±3 points for Figs 5a, 5b and 6b, and ±6 for Fig. 6c.
 - **Fig. 6c ordering:** pairs the paper puts within 4 points of each other count as tied and are not
@@ -78,7 +78,9 @@ offset too, so it is shown, not adopted. Decided by Rob, 2026-12-07.
     figure's point tolerance);
   - Lens 2 only keeps 0.35–0.65 of its 0 um value at 1000 um ("roughly halves"; the paper has 0.42).
 **Why:** The plan gives the trends without numbers. Each tolerance is about the paper's own spread
-plus the digitising uncertainty (review of PR #47, H2, M4). Rob will review these later.
+plus the digitising uncertainty (review of PR #47, H2, M4). Rob reviewed and accepted them on
+2026-12-08: most fails are far outside any reasonable tolerance, and widening them would only hide the
+explained objective-surface loss (#45).
 
 ## 2026-12-07: WP5 Optimised fall check compared with the digitised fall (decided, Rob)
 **Decision:** The check passes if the Optimised path's relative fall in photocathode / OBA over
