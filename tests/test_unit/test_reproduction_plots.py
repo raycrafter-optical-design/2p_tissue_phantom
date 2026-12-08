@@ -109,3 +109,11 @@ def test_every_figure_draws_from_synthetic_results(tmp_path):
         "synthetic_fig_7b_simulated.png",
     ]  # fmt: skip
     assert all(path.stat().st_size > 10_000 for path in paths)
+
+
+def test_fig_7b_differences_one_per_digitised_point():
+    """The 7b caption's numbers: one difference per digitised point, from the curves."""
+    digitised = load_digitised()
+    differences = plots.fig_7b_differences(synthetic_results(), digitised)
+    assert len(differences) == len(plots.fig_7b_entry(digitised)["points"])
+    assert all(np.isfinite(differences))

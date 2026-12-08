@@ -163,7 +163,10 @@ def improvement_percent(
 # ---------------------------------------------------------------- drawing blocks
 
 
-def _grid(rows: int, columns: int, width: float = 10.0, panel_height: float = 2.4):
+def _grid(
+    rows: int, columns: int, width: float = 10.0, panel_height: float = 2.4,
+    residual_ratio: float = 1.2,
+):  # fmt: skip
     """A figure of rows × columns panels, each a main axis over a residual strip. Main axes
     share y with each other, residual strips with each other."""
     figure = plt.figure(figsize=(width, rows * (panel_height + 1.0) + 1.6), layout="constrained")
@@ -171,7 +174,9 @@ def _grid(rows: int, columns: int, width: float = 10.0, panel_height: float = 2.
     panels = []
     for row in range(rows):
         for column in range(columns):
-            inner = outer[row, column].subgridspec(2, 1, height_ratios=(3, 1.2), hspace=0.0)
+            inner = outer[row, column].subgridspec(
+                2, 1, height_ratios=(3, residual_ratio), hspace=0.0
+            )
             main = figure.add_subplot(inner[0], sharey=panels[0][0] if panels else None)
             residual = figure.add_subplot(
                 inner[1], sharex=main, sharey=panels[0][1] if panels else None
@@ -220,7 +225,7 @@ def _tolerance_boxes(axes, points, tolerance, x_span):
         )  # fmt: skip
 
 
-def _residuals(axes, compared, tolerance, x_per_unit=1.0):
+def _residuals(axes, compared, tolerance, x_per_unit=1.0, marker_size=6.0):
     """Ours − paper at each compared point, ±tolerance shaded; the worst over an x range is
     drawn across it. ``x_per_unit``: um of the compared depths per plotted x unit."""
     if tolerance is not None:
@@ -239,11 +244,14 @@ def _residuals(axes, compared, tolerance, x_per_unit=1.0):
             axes.hlines(difference, low, high, color=colour, linewidth=1.5)
         axes.errorbar(
             (low + high) / 2, difference, yerr=point["standard_error_points"], color=colour,
-            marker=marker, markersize=6, linestyle="none", zorder=4,
+            marker=marker, markersize=marker_size, linestyle="none", zorder=4,
         )  # fmt: skip
 
 
-def _panel(main, residual, depths, values, errors, points, tolerance, x_limits, x_per_unit=1.0):
+def _panel(
+    main, residual, depths, values, errors, points, tolerance, x_limits, x_per_unit=1.0,
+    marker_size=6.0,
+):  # fmt: skip
     """One curve against its digitised points (in plotted x units: depths / ``x_per_unit``)
     and the residual strip; return the compared points of ``acceptance.compare_curve``."""
     if tolerance is not None:
@@ -253,7 +261,7 @@ def _panel(main, residual, depths, values, errors, points, tolerance, x_limits, 
     compared = acceptance.compare_curve(
         depths, values, errors, points, tolerance or 0.0, x_scale=x_per_unit
     )["points"]
-    _residuals(residual, compared, tolerance, x_per_unit)
+    _residuals(residual, compared, tolerance, x_per_unit, marker_size)
     main.set_xlim(*x_limits)
     return compared
 
@@ -379,6 +387,12 @@ def fig_5a(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                 trend = f"Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s {nominal} um"
                 _, calibrated, _ = acceptance.curve(run, acceptance.EXTRA_OBA_KEY, "emitted")
                 _calibrated(main, depths / l_s, calibrated)
+                label_at = 6.0  # depth / l_s, clear of the digitised points at 0, 2-3 and 10
+                main.annotate(
+                    "× T: calibrated,\nnot independent", fontsize=7, color=OURS, va="top",
+                    xy=(label_at, np.interp(label_at * l_s, depths, calibrated)), ha="center",
+                    xytext=(0, -5), textcoords="offset points",
+                )  # fmt: skip
             _heading(
                 main, f"{place}, l_s {l_s:g} um (paper's {nominal})",
                 [_badge("", point_row), _badge("trend: ", row_named(rows, trend))],
@@ -477,7 +491,8 @@ def fig_6c(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
         "Lens 2 only": ("halves: ", "Fig. 6c Lens 2 only roughly halves over 0-1000 um"),
     }  # fmt: skip
     all_main, all_residual = panels[5]
-    for colour, (main, residual), entry in zip(COLOURS, panels, _figure(digitised, "6c")):
+    # The all-five panel skips slot 1 (blue), which means "ours" in every other panel
+    for colour, (main, residual), entry in zip(COLOURS[1:], panels, _figure(digitised, "6c")):
         name = entry["configuration"]
         design = acceptance.design_for_curve(results, name)
         run = acceptance.find_run(results, design, entry["l_s_um"])
@@ -568,31 +583,53 @@ def fig_6c_sensitivity(
     return path
 
 
+def fig_7b_entry(digitised: dict) -> dict:
+    """The paper's simulated Fig. 7b curve (digitised)."""
+    return next(e for e in _figure(digitised, "7b") if e.get("data_source") == "simulated")
+
+
+def fig_7b_curve(results: dict, optimised: str, alone: str):
+    """(depths um, improvement %, standard error %) of ``optimised`` over ``alone`` (Fig. 7b),
+    from their detector / OBA curves at l_s 97.9 um."""
+    depths, top, top_error = acceptance.curve(
+        acceptance.find_run(results, optimised, 100), "Detector", "oba"
+    )
+    _, bottom, bottom_error = acceptance.curve(
+        acceptance.find_run(results, alone, 100), "Detector", "oba"
+    )
+    return (depths, *improvement_percent(top, top_error, bottom, bottom_error))
+
+
+def fig_7b_differences(results: dict, digitised: dict) -> list[float]:
+    """Ours − paper (points) at each digitised Fig. 7b point (simulated curve)."""
+    depths, values, errors = fig_7b_curve(results, acceptance.PRIMARY_DESIGN, "1 Lens 2 only")
+    compared = acceptance.compare_curve(
+        depths, values, errors, fig_7b_entry(digitised)["points"], 0.0
+    )
+    return [point["difference_points"] for point in compared["points"]]
+
+
 def fig_7b(results: dict, digitised: dict, rows: list[dict], extras: list[dict], path: Path):
     """Fig. 7b (simulated): (Optimised − Lens 2 only) / Lens 2 only. Not a WP5 check, so the
     residual strip shows the digitising uncertainty instead of a tolerance."""
-    figure, panels = _grid(1, 1, width=7.5, panel_height=3.0)
+    figure, panels = _grid(1, 1, width=7.5, panel_height=3.0, residual_ratio=2.0)
     main, residual = panels[0]
-    entry = next(e for e in _figure(digitised, "7b") if e.get("data_source") == "simulated")
-
-    def improvement(optimised: str, alone: str):
-        depths, top, top_error = acceptance.curve(
-            acceptance.find_run(results, optimised, 100), "Detector", "oba"
-        )
-        _, bottom, bottom_error = acceptance.curve(
-            acceptance.find_run(results, alone, 100), "Detector", "oba"
-        )
-        return (depths, *improvement_percent(top, top_error, bottom, bottom_error))
-
+    entry = fig_7b_entry(digitised)
     uncertainty = entry["uncertainty_points"]
     residual.axhspan(-uncertainty, uncertainty, color="#e7e7e7", linewidth=0)
-    depths, values, errors = improvement(acceptance.PRIMARY_DESIGN, "1 Lens 2 only")
+    depths, values, errors = fig_7b_curve(results, acceptance.PRIMARY_DESIGN, "1 Lens 2 only")
     compared = _panel(
-        main, residual, depths, values, errors, entry["points"], None, PAPER_DEPTH_LIMITS_UM
-    )
-    depths, values, _ = improvement(
-        "8 Optimised, bare Ø5 cathode (sensitivity)", "9 Lens 2 only, bare Ø5 cathode (sensitivity)"
-    )
+        main, residual, depths, values, errors, entry["points"], None, PAPER_DEPTH_LIMITS_UM,
+        marker_size=3.5,
+    )  # fmt: skip
+    for point in compared:  # the digitising uncertainty on each residual, visible at any scale
+        middle = sum(point["depth_um"]) / 2
+        residual.errorbar(middle, point["difference_points"], yerr=uncertainty, color=NEUTRAL,
+                          capsize=5, linewidth=1.4, linestyle="none", zorder=3)  # fmt: skip
+    depths, values, _ = fig_7b_curve(
+        results, "8 Optimised, bare Ø5 cathode (sensitivity)",
+        "9 Lens 2 only, bare Ø5 cathode (sensitivity)",
+    )  # fmt: skip
     main.plot(depths, values, color=NEUTRAL, linewidth=1.3, linestyle=":")
     _heading(main, "Simulated", [("no WP5 check (not in the plan's checks)", NEUTRAL)], 1)
     _axis_labels(panels, 1, 1, "depth (um)", "% improvement")
@@ -600,12 +637,18 @@ def fig_7b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
         figure, tolerance=False, extra_handles=[
             Line2D([], [], color=NEUTRAL, linewidth=1.3, linestyle=":",
                    label="ours, bare Ø5 cathode (sensitivity)"),
-            Patch(color="#e7e7e7", label=f"±{uncertainty:g} points, digitising uncertainty"),
+            Line2D([], [], color=NEUTRAL, marker="o", linestyle="none",
+                   label=f"ours − paper, bar ±{uncertainty:g} points (digitising uncertainty)"),
         ], columns=2,
     )  # fmt: skip
     _title(figure, "Fig. 7b (simulated): Optimised over Lens 2 only", results)
+    # Its own scale, from 0 to the residuals (not symmetric), so that the ±2 bars can be seen
     differences = [point["difference_points"] for point in compared]
-    return _save(figure, path, [residual], differences, uncertainty)
+    margin = 2 * uncertainty + 1
+    residual.set_ylim(min(min(differences), 0) - margin, max(max(differences), 0) + margin)
+    figure.savefig(path, dpi=DPI)
+    plt.close(figure)
+    return path
 
 
 def overview(results: dict, rows: list[dict], path: Path) -> Path:

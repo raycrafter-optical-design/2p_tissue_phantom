@@ -53,8 +53,7 @@ FIGURES = (
     ),
     (
         "7b_simulated",
-        "Fig. 7b (simulated): improvement of the Optimised path over Lens 2 only. Not a WP5 check; "
-        "it follows from Fig. 6c, where our Lens 2 only is too high.",
+        "Fig. 7b (simulated): improvement of the Optimised path over Lens 2 only. Not a WP5 check.",
     ),
 )
 
@@ -208,6 +207,11 @@ def reproduction_page(context: SiteContext) -> Page:
         + cite(entries, "WP5 objective transmission"),
         kind="warn",
     )
+    below = sorted(-difference for difference in plots.fig_7b_differences(in_focus, digitised))
+    extra_captions = {
+        "7b_simulated": f" Ours is {below[0]:.0f}–{below[-1]:.0f} points below the paper's, "
+        "because our Fig. 6c Lens 2 only reads too high."
+    }
     overview_figure = figure(
         context.copy_figure(OVERVIEW.format(mode="full")),
         "Every WP5 check: its worst difference from the paper's "
@@ -232,7 +236,8 @@ def reproduction_page(context: SiteContext) -> Page:
         + "".join(
             figure(
                 context.copy_figure(PLOTS.format(mode="full", figure=name)),
-                f"{escape(caption)} Paper points are {DIGITISED} (±1–2 points).",
+                f"{escape(caption)}{escape(extra_captions.get(name, ''))} Paper points are "
+                f"{DIGITISED} (±1–2 points).",
                 caption,
                 full_height=True,
             )
