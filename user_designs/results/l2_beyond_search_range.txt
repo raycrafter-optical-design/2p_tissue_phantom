@@ -1,0 +1,17 @@
+# L2 beyond the follow-up search range (paraxial S1 base, l_s 97.9 um, 2 mm disc; score = delivered/emitted averaged over 0 and 1000 um, %)
+# Columns: follow-up, L2 part, L2 front z (mm), best score (%), detector z (mm). Made by a one-off probe with follow_ups._best_detector (2026-12-08).
+F2 ACL50832U-A 314 4.61 357.5
+F2 ACL50832U-A 330 4.88 373.5
+F2 ACL50832U-A 350 5.2 394.0
+F2 ACL50832U-A 380 5.67 424.0
+F2 ACL50832U-A 420 6.11 464.0
+F3 ACL2520U-A 314 5.36 339.5
+F3 ACL2520U-A 330 4.9 355.5
+F3 ACL2520U-A 350 4.11 375.0
+F3 ACL2520U-A 380 3.14 405.0
+F3 ACL2520U-A 420 2.16 445.0
+F4 ACL3026U-A 314 2.85 348.2
+F4 ACL3026U-A 330 2.86 364.2
+F4 ACL3026U-A 350 2.85 384.7
+F4 ACL3026U-A 380 2.82 414.7
+F4 ACL3026U-A 420 2.52 454.7

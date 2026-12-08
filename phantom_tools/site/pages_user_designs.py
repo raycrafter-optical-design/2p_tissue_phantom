@@ -19,6 +19,7 @@ page says the results are pending. The file's form::
           "delivered_over_emitted": [0.12, ...],
           "delivered_over_oba": [0.61, ...],
           "standard_error_over_emitted": [0.001, ...],      (optional)
+          "fall_se": 0.008,                               (optional, SE of the relative fall)
           "losses_at_deepest": {"cube entrance port": 0.05, ...},   (optional, share of emitted)
           "note": "one or two sentences"                  (optional)
         }
@@ -80,6 +81,16 @@ def relative_fall(design: dict) -> float:
     return (first - last) / first if first else 0.0
 
 
+def follow_up_verdict(design: dict) -> str:
+    """ "yes" if the relative fall is above the plan's threshold, "no" if below, "borderline"
+    if it is within one standard error (``fall_se``, when given) of it."""
+    fall = relative_fall(design)
+    error = design.get("fall_se")
+    if error is not None and abs(fall - FOLLOW_UP_RELATIVE_FALL) <= error:
+        return "borderline"
+    return "yes" if fall > FOLLOW_UP_RELATIVE_FALL else "no"
+
+
 def summary_rows(results: dict) -> list[list]:
     """One row per design: delivered at the shallowest and deepest depth and the relative fall
     (flagged if above the plan's follow-up threshold)."""
@@ -87,15 +98,18 @@ def summary_rows(results: dict) -> list[list]:
     for design in results["designs"]:
         order = sorted(range(len(design["depths_um"])), key=lambda i: design["depths_um"][i])
         fall = relative_fall(design)
-        flagged = fall > FOLLOW_UP_RELATIVE_FALL
+        verdict = follow_up_verdict(design)
+        error = design.get("fall_se")
+        fall_text = f"{100 * fall:.1f} %" + ("" if error is None else f" ± {100 * error:.1f}")
+        style = {"yes": "cell-bad", "borderline": "cell-warn", "no": "cell-ok"}[verdict]
         rows.append(
             [
                 escape(design["name"]),
                 escape(design.get("objective", "")),
                 points(design["delivered_over_emitted"][order[0]]),
                 points(design["delivered_over_emitted"][order[-1]]),
-                (f"{100 * fall:.1f} %", "cell-bad" if flagged else "cell-ok"),
-                "<strong>yes</strong>" if flagged else "no",
+                (fall_text, style),
+                {"yes": "<strong>yes</strong>", "borderline": "borderline", "no": "no"}[verdict],
             ]
         )
     return rows
@@ -148,18 +162,22 @@ def user_designs_page(context: SiteContext) -> Page:
             + caveats,
         )
     else:
-        flagged = sum(relative_fall(d) > FOLLOW_UP_RELATIVE_FALL for d in results["designs"])
+        verdicts = [follow_up_verdict(d) for d in results["designs"]]
+        flagged, borderline = verdicts.count("yes"), verdicts.count("borderline")
+        radii = sorted({d.get("emitter_radius_mm") for d in results["designs"]}, key=str)
+        per_radius = len(results["designs"]) // max(len(radii), 1)
         assumptions = "".join(f"<li>{escape(a)}</li>" for a in results.get("assumptions", []))
         body = "\n".join(
             [
                 section(
                     "summary",
                     "Summary",
-                    f"<p>{len(results['designs'])} designs, phantom "
-                    f"{escape(results.get('phantom', ''))}. {flagged} lose more than "
+                    f"<p>{per_radius} design and detector rows × {len(radii)} emitter sizes, "
+                    f"phantom {escape(results.get('phantom', ''))}. {flagged} rows lose more than "
                     f"{100 * FOLLOW_UP_RELATIVE_FALL:.0f} % (relative) of their delivered light from "
                     "the shallowest to the deepest depth, the plan's trigger for design "
-                    "follow-ups.</p>"
+                    f"follow-ups; {borderline} more are borderline (within one standard error "
+                    "of it).</p>"
                     + table(
                         [
                             "Design",
