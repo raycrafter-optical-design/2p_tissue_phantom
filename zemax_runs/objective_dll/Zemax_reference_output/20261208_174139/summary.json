@@ -1,0 +1,154 @@
+{
+ "notes": [
+  "Image space is telecentric: the stop is at the DLL surface's front focal plane (f before it).",
+  "In sample_air the image space has index 1, so Zemax's ISNA reads about NA / n, not the NA.",
+  "The on-axis h = f n sin(theta) check holds by geometry for any ray reaching the focus of a surface of radius n f: it checks the set-up, not the DLL. The near-axis coma and the parameter response are what test the DLL.",
+  "The OPD Zemax reports equals the DLL surface's sag / lambda (n f (1 - cos theta) at the pupil edge, ~1700 waves RMS on the axis) in both media in run 20261208_150126: the DLL appears to add no path term, so Zemax's wavefront, Zernike, PSF and Strehl exports are not the objective's wavefront. The geometric rays are what the DLL gives."
+ ],
+ "systems": {
+  "olympus_xlumplfln20xw/sample_air": {
+   "consistency_ok": true,
+   "near_axis_coma_ok": true,
+   "near_axis_osc": 2.005081338504709e-13,
+   "reads_n": true,
+   "reads_f": true,
+   "focus_at_n_f": true,
+   "real_marginal_crossing_mm": 1.786069490353859e-15,
+   "edge_ray_na": 0.9400000000000001,
+   "effective_focal_length_mm": 9.005,
+   "rms_wavefront_waves_by_field": [
+    1707.6804820665216,
+    1708.751997865893,
+    1712.0305163504454,
+    1717.718503937164,
+    1726.1925521323437
+   ]
+  },
+  "olympus_xlumplfln20xw/immersion": {
+   "consistency_ok": true,
+   "near_axis_coma_ok": true,
+   "near_axis_osc": 2.005081338504709e-13,
+   "reads_n": true,
+   "reads_f": true,
+   "focus_at_n_f": true,
+   "real_marginal_crossing_mm": 1.786069490353859e-15,
+   "edge_ray_na": 0.9400000000000001,
+   "effective_focal_length_mm": 9.005000000000003,
+   "rms_wavefront_waves_by_field": [
+    1707.6804820665213,
+    1708.7980444316322,
+    1712.216216553661,
+    1718.1421740812407,
+    1726.9609593609653
+   ]
+  },
+  "nikon_cfi75_lwd16xw/sample_air": {
+   "consistency_ok": true,
+   "near_axis_coma_ok": true,
+   "near_axis_osc": 6.178359008119971e-14,
+   "reads_n": true,
+   "reads_f": true,
+   "focus_at_n_f": true,
+   "real_marginal_crossing_mm": -4.7354341794235436e-15,
+   "edge_ray_na": 0.8,
+   "effective_focal_length_mm": 12.499999999999998,
+   "rms_wavefront_waves_by_field": [
+    1634.7430559732684,
+    1635.0352224168364,
+    1635.9191175785913,
+    1637.4173334678428,
+    1639.5689187533542
+   ]
+  },
+  "nikon_cfi75_lwd16xw/immersion": {
+   "consistency_ok": true,
+   "near_axis_coma_ok": true,
+   "near_axis_osc": 6.178359008119971e-14,
+   "reads_n": true,
+   "reads_f": true,
+   "focus_at_n_f": true,
+   "real_marginal_crossing_mm": -4.7354341794235436e-15,
+   "edge_ray_na": 0.8,
+   "effective_focal_length_mm": 12.499999999999996,
+   "rms_wavefront_waves_by_field": [
+    1634.7430559732684,
+    1635.0614990997112,
+    1636.0245972479345,
+    1637.6560772751097,
+    1639.9969341715814
+   ]
+  },
+  "olympus_lumplfln40xw/sample_air": {
+   "consistency_ok": true,
+   "near_axis_coma_ok": true,
+   "near_axis_osc": -4.4893899585893586e-14,
+   "reads_n": true,
+   "reads_f": true,
+   "focus_at_n_f": true,
+   "real_marginal_crossing_mm": -5.919153929804789e-16,
+   "edge_ray_na": 0.7999999999999999,
+   "effective_focal_length_mm": 4.5,
+   "rms_wavefront_waves_by_field": [
+    588.518447111025,
+    588.7041103504286,
+    589.2694261512587,
+    590.2401873691211,
+    591.6622689512236
+   ]
+  },
+  "olympus_lumplfln40xw/immersion": {
+   "consistency_ok": true,
+   "near_axis_coma_ok": true,
+   "near_axis_osc": -4.4893899585893586e-14,
+   "reads_n": true,
+   "reads_f": true,
+   "focus_at_n_f": true,
+   "real_marginal_crossing_mm": -5.919153929804789e-16,
+   "edge_ray_na": 0.7999999999999999,
+   "effective_focal_length_mm": 4.500000000000001,
+   "rms_wavefront_waves_by_field": [
+    588.518447111025,
+    588.720794686983,
+    589.3365826853346,
+    590.3928936617325,
+    591.9378644697471
+   ]
+  },
+  "olympus_xlumplfln20xw_datasheet_na1/sample_air": {
+   "consistency_ok": true,
+   "near_axis_coma_ok": true,
+   "near_axis_osc": -1.124322294614461e-13,
+   "reads_n": true,
+   "reads_f": true,
+   "focus_at_n_f": true,
+   "real_marginal_crossing_mm": 0.0,
+   "edge_ray_na": 1.0,
+   "effective_focal_length_mm": 9.0,
+   "rms_wavefront_waves_by_field": [
+    1982.934708254314,
+    1984.6212078820674,
+    1989.8039507778697,
+    1998.8800184987529,
+    2012.6168951917057
+   ]
+  },
+  "olympus_xlumplfln20xw_datasheet_na1/immersion": {
+   "consistency_ok": true,
+   "near_axis_coma_ok": true,
+   "near_axis_osc": -1.124322294614461e-13,
+   "reads_n": true,
+   "reads_f": true,
+   "focus_at_n_f": true,
+   "real_marginal_crossing_mm": 0.0,
+   "edge_ray_na": 1.0,
+   "effective_focal_length_mm": 9.000000000000002,
+   "rms_wavefront_waves_by_field": [
+    1982.9347082543143,
+    1984.6733482643708,
+    1990.0144841535257,
+    1999.3613814450891,
+    2013.4928199502033
+   ]
+  }
+ }
+}

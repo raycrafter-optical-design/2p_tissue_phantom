@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-08",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "script": "objective_dll_reference.py",
+  "issue": 5,
+  "wavelength_um": 0.5875618,
+  "pupil_heights": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   0.95,
+   1.0
+  ],
+  "field_fractions": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "options": {
+   "check": false,
+   "list": false,
+   "objectives": null,
+   "media": null,
+   "dll": null
+  },
+  "dll": {
+   "name": "ImmersionObjective.dll",
+   "type_name": "User Defined",
+   "file_name": "ImmersionObjective.dll",
+   "parameter_headers": {
+    "1": "Objective lens focal length",
+    "2": "Immersion medium refractive index",
+    "3": "Par 3(unused)",
+    "4": "Par 4(unused)",
+    "5": "Par 5(unused)",
+    "6": "Par 6(unused)",
+    "7": "Par 7(unused)",
+    "8": "Par 8(unused)"
+   },
+   "parameter_columns": {
+    "focal_length": 1,
+    "index": 2
+   },
+   "parameter_columns_found": "by name",
+   "available_matching": [
+    "ImmersionObjective.dll"
+   ]
+  }
+ },
+ "failed_steps": [],
+ "warnings": [
+  "olympus_xlumplfln20xw/sample_air: on-axis RMS wavefront 1.71e+03 waves at the n f plane; an aplanatic surface focused there should be near 0, so the wave-optics exports are suspect",
+  "olympus_xlumplfln20xw/immersion: on-axis RMS wavefront 1.71e+03 waves at the n f plane; an aplanatic surface focused there should be near 0, so the wave-optics exports are suspect",
+  "nikon_cfi75_lwd16xw/sample_air: on-axis RMS wavefront 1.63e+03 waves at the n f plane; an aplanatic surface focused there should be near 0, so the wave-optics exports are suspect",
+  "nikon_cfi75_lwd16xw/immersion: on-axis RMS wavefront 1.63e+03 waves at the n f plane; an aplanatic surface focused there should be near 0, so the wave-optics exports are suspect",
+  "olympus_lumplfln40xw/sample_air: on-axis RMS wavefront 589 waves at the n f plane; an aplanatic surface focused there should be near 0, so the wave-optics exports are suspect",
+  "olympus_lumplfln40xw/immersion: on-axis RMS wavefront 589 waves at the n f plane; an aplanatic surface focused there should be near 0, so the wave-optics exports are suspect",
+  "olympus_xlumplfln20xw_datasheet_na1/sample_air: on-axis RMS wavefront 1.98e+03 waves at the n f plane; an aplanatic surface focused there should be near 0, so the wave-optics exports are suspect",
+  "olympus_xlumplfln20xw_datasheet_na1/immersion: on-axis RMS wavefront 1.98e+03 waves at the n f plane; an aplanatic surface focused there should be near 0, so the wave-optics exports are suspect"
+ ]
+}
