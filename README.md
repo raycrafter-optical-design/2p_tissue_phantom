@@ -34,12 +34,25 @@ all of the ballistic light can lose much of the scattered light.
 | `RUN_ZEMAX_SCATTERING.md` | Exact commands for running the Zemax scripts |
 | `zemax_runs/` | Zemax output: `z0_capability_check/`, `z1_sample_only/` and `objective_dll/` hold an append-only `Zemax_reference_output/` (ZRD files are not kept; Z1's `rays.csv.gz` files are too large for GitHub and are kept in Rob's Dropbox copy only, so `compare-sample` can only be re-run there); `z1_sample_only/comparison/<set>/` holds the comparison reports (JSON, Markdown, plots); `z2_sequential/inputs/<design>/` holds Z2's rays, `.zmx`, RayCrafter's fates and manifest, and `z2_sequential/` Zemax's output and comparison as for Z1; `z3_end_to_end/` holds Z3's inputs (`geometry.json`, `raycrafter_no_fresnel.json`), its append-only `Zemax_reference_output/` (the `.npz` ray files stay in Dropbox only) and `comparison/<set>/` |
 | `reproduction/` | WP5 reproduction of the paper in RayCrafter (#28, #29): `zinter_levene_design.py` builds `zinter_levene_2011.raycrafter` (named designs; Lens 1 user part in `parts/`), `reproduce_zinter_levene.py` runs it and writes `results/` (JSON), `plots/` and the acceptance tables in `reproduction/README.md`; `acceptance.py` (the WP5 checks), `objective_transmission.py` (estimated surface transmission, #45), `plots.py` |
+| `phantom_tools/site/` | The website builder (#39): `build_site.py` writes every page into `docs/` from the committed outputs; `frame.py` (page frame, HTML helpers), `style.css` (the evaluation pages' look, copied), `decision_log.py` (reads `log.md`), `pages_overview.py` (landing, model, assumptions), `pages_reproduction.py`, `pages_sample.py` (Z0, Z1), `pages_paths.py` (Z2, Z3, objective DLL, patent objectives), `pages_user_designs.py` (WP7, from `user_designs/results.json` once it exists), `evaluation_snapshot.py` (writes `data/evaluation_objectives.json` from a local `evaluation` checkout), `link_check.py` |
+| `docs/` | The generated website (GitHub Pages from `main` `/docs`). Do not edit by hand: rebuild (see "Website") |
 | `tests/test_unit/` | Fast tests on small synthetic data |
 | `log.md` | Decisions and why |
 | `CLAUDE.md` | Rules for coding agents and humans |
 
-Work is tracked as GitHub issues grouped into milestones (one per work package). A website with
-the models and their validations will be published from this repository.
+Work is tracked as GitHub issues grouped into milestones (one per work package).
+
+## Website
+
+The pages (model, paper reproduction, every Zemax run, user designs, assumptions and decision
+log) are built locally and committed in `docs/`; GitHub Pages serves `main`'s `/docs` folder.
+
+```
+env -u VIRTUAL_ENV uv run --extra dev python -m phantom_tools.site.build_site
+env -u VIRTUAL_ENV uv run python -m phantom_tools.site.link_check docs
+# optional, refreshes the patent objectives' status from a local evaluation checkout:
+env -u VIRTUAL_ENV uv run python -m phantom_tools.site.evaluation_snapshot ../evaluation
+```
 
 ## Set-up
 
