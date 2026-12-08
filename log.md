@@ -357,3 +357,47 @@ WD behind coverslip" focus, the `fresnel` mode, MgF2 coatings and glass absorpti
 its places), any recess beyond WP5's geometric one. The paper's values are reported only.
 **Why:** Rob must be able to run Z3 by 10 December with time for one fix and a rerun; these are what the
 plan names as the minimum or what can be done afterwards from the saved rays.
+
+## 2026-12-08: Virtual objective in Zemax: the MRC-LMB DLL, as its author set it up (#5)
+**Decision:** (1) The DLL is `ImmersionObjective.dll` (David Nguyen, MRC-LMB, Zemax Community thread
+319, 2020), Hwang and Lee's model (Opt. Express 16, 21170, 2008). Its parameters, read from the DLL's
+own strings and its sample file, are Par 1 "Objective lens focal length" and Par 2 "Immersion medium
+refractive index" (the thread's text lists them the other way); the script maps them by name and
+falls back to that order with a warning. (2) The system copies the sample file: stop f in front of
+the DLL surface, surface radius n f, image n f behind it, object at infinity. (3) Two image-space
+media are run: none (`sample_air`, as the sample file) and a model glass of the immersion index
+(`immersion`), because it is not known whether the DLL uses OpticStudio's index after the surface;
+the ray directions and OPD of the two show it. (4) Values: f, NA and n_d from each objective's
+stated-values JSON (the same as RayCrafter's catalogue: 9.005/0.94/1.333, 12.5/0.8/1.33306,
+4.5/0.8/1.33304); the Olympus 20x is also run with its datasheet f 9 mm, NA 1.0. Back aperture
+2 f NA. Field radius from each `apertures.json` (0.66, 0.69, 0.33 mm), sampled at angles
+atan(r f^-1 x {0, 0.25, 0.5, 0.75, 1}). (5) Wavelength 587.56 nm, the d line of the n_d values
+(the sample file's too). (6) Checks: see the review entry below (the on-axis sine check alone is
+not a validation). Off-axis aberrations are recorded, not judged (#7).
+(7) Licence: none is given in the thread; the DLL is not committed and each user downloads it. Our
+outputs are published with the thread and the paper cited.
+**Why:** the brief asked for the datasheet values checked against the repository's and those used
+where they differ; only the 20x differs (datasheet NA 1.0 against the patent's 0.94), so both are
+run, the patent's as primary. The author wrote that he could not reproduce Hwang and Lee's results
+and did not use the DLL in the end, hence the sine-condition check before anything is exported.
+The DLL was inspected (strings) but not run on the Mac.
+
+## 2026-12-08: Review of PR #60: what the DLL checks can show (#5)
+**Decision:** (1) The on-axis check h = f n sin(theta) stays, but as a **consistency check of the
+set-up, not a validation**: with a collimated beam and a surface of radius n f centred on the focus,
+any ray that reaches the focus has sin(theta) = h / (n f) by geometry, so it cannot see a swapped or
+ignored parameter. (2) What can tell: **near-axis coma**, the tangential OSC = (mean of the +1 and -1
+marginal rays' heights - chief height) / chief height at 0.5, 1 and 2 % of the rated field; pass
+|OSC| <= 1e-3 at 1 % (aplanatic: OSC goes to 0 with the field, about doubling when the field
+doubles; coma linear in field: constant). Zemax's OSCD is recorded with both argument layouts
+(not checked against the manual). (3) **Parameter response:** Par n and then Par f scaled by 1.05,
+radius kept; a parameter counts as read if a direction cosine or OPD changes by more than 1e-9. Not
+reading one is a warning, reported in the summary. (4) **Focus:** real and paraxial marginal axis
+crossings recorded; real rays more than 0.1 um (about a tenth of lambda / NA^2) from the n f plane
+trigger the wave-optics analyses again at Quick Focus (RMS wavefront), in `at_best_focus_not_n_f/`.
+(5) A system whose rays all fail is recorded as that system's failure; only a missing DLL at the
+start stops the run. `--check` traces one ray through the DLL. (6) Any failure sends the whole run to
+`failed_runs/`, never `Zemax_reference_output/`. (7) Grids written for wavefront maps and PSFs; DLL
+names matched without folder, case or `.dll`; INDX wrapped in `attempt`; the summary notes that
+image space is telecentric and that ISNA in `sample_air` reads about NA / n.
+**Why:** the review's findings (coordinator, 2026-12-08).
