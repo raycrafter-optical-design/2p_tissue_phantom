@@ -112,9 +112,9 @@ class Run:
         """Run ``function``; on failure log the traceback, note ``step`` and return None."""
         try:
             return function()
-        except Exception:  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
-            LOG.error("FAILED %s", step)
-            LOG.debug("%s", traceback.format_exc())  # run.log only
+        except Exception as error:  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
+            LOG.error("FAILED %s: %s: %s", step, type(error).__name__, error)
+            LOG.debug("%s", traceback.format_exc())  # the file logs only
             self.failed.append(step)
             return None
 

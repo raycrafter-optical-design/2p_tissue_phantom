@@ -1,4 +1,4 @@
-# Running Zemax for the scattering validation (Z0 and Z1)
+# Running Zemax for the scattering validation (Z0, Z1 and Z2)
 
 Two scripts in `phantom_tools\zemax\`, both uv single-file scripts on ZOSPy (OpticStudio 2024 R1.03,
 ZOSPy 2.2.0), modelled on evaluation's `make_zemax_reference.py`. **Z0 has passed** (Rob's fifth run,
@@ -210,6 +210,63 @@ more than 0.1 % of the power leaves into air.
 Zemax-side differences, for Rob to decide on (not copied): each Zemax ray carries a definite random
 polarisation where RayCrafter uses the s/p mean (equal in expectation). RayCrafter's Stage A now traces the
 coverslip/water face and the repeated reflections inside the coverslip too (raycrafter#317, #32).
+
+## 3. Z2: RayCrafter's scattered rays through the sequential designs (issue #33), about 10 to 15 minutes
+
+Every ray RayCrafter's Stage A let out of the tissue is traced one by one through three designs in
+sequential mode (batch ray trace `CreateDirectUnpol`, real x, y, z, L, M, N from the object surface,
+which is on the source plane), and its fate is compared with RayCrafter's. The rays and `.zmx` files
+are already in `zemax_runs\z2_sequential\inputs\` (made on the Mac); nothing else is needed.
+
+```
+& "$R\run_zemax.ps1" z2 --list                  # 1. the three designs and their ray counts (no Zemax)
+& "$R\run_zemax.ps1" z2 --check                 # 2. connects, loads the Optimised design, checks a ray starts on surface 0
+& "$R\run_zemax.ps1" z2 --quick                 # 3. 2000 rays a design, also traced to every surface: a few minutes
+& "$R\run_zemax.ps1" z2 --quick --glass model   # 4. the same with every glass a model glass of RayCrafter's index
+& "$R\run_zemax.ps1" z2                         # 5. every ray (47 759, 47 759, 35 343), a few minutes
+& "$R\run_zemax.ps1" z2 --glass model           # 6. the same, model glass
+```
+
+**Run all six in the same session, whatever the earlier ones show** (only stop if step 2 fails): the
+two glass settings go to separate sets (`quick` and `quick_model_glass`, `full` and
+`full_model_glass`), so nothing is overwritten, and with both the comparison can tell a glass-data
+difference from a tracing one after the licence has ended. `--check` writes its log, with any
+traceback, to `zemax_runs\z2_sequential\sessions\check_<time>.log`.
+
+Each prints, per design, a line `N rays: C clear, V vignetted, M missed a surface, T TIR` and a line
+`first stopping surface as RayCrafter's: P% (D rays differ)` (Zemax's first stopping surface against
+RayCrafter's first lost surface, ray by ray; near 100 % is right, a few tenths of a percent at aperture
+edges is expected). RayCrafter
+has **clear** (reaching the image surface) **459, 367, 258** for `--quick` and **11 176, 8 800, 4 574**
+for the full run (zinter_optimised, zinter_lens2_only, paraxial_design1); a few rays either way at
+clear-aperture edges are expected, hundreds are not. Output, per design:
+`zemax_runs\z2_sequential\Zemax_reference_output\<quick|full>\<design>\` with `traced_rays.csv.gz`
+(every ray's raw result), for the quick sets `per_surface.npz` (every ray at every surface: position,
+direction and codes), `system.json` (each surface as Zemax read it, with its index beside
+RayCrafter's), `run.json` and `run.log`; the session's log in `zemax_runs\z2_sequential\sessions\`.
+A failed design is kept in `failed_runs\` and does not stop the others (if copying into Dropbox
+fails, the log says which temporary folder still holds the output); a done design is skipped, so
+after a fix the same command runs only what is missing (`--overwrite` redoes, moving the old output to
+`superseded\`). **Send back the printout and wait for Dropbox**; the agent then runs
+`uv run compare-sequential quick quick_model_glass full full_model_glass` on the Mac.
+
+**What counts as a pass** (per design): the place each ray ends (stopped in front of the objective, at
+its front surface, inside it, at each element behind it, the image plane, beside the detector, or on
+it) agrees for at least **99.5 %** of the rays, and the share on the detector differs by at most
+**0.5 points**. RayCrafter's detector shares: 0.2008, 0.1808 and 0.1227 (full; quick 0.1950, 0.1825,
+0.1225).
+
+If something goes wrong:
+
+- **"start-surface check"** fails: Zemax does not start the rays on surface 0 as assumed. Send the
+  printout; nothing else can be trusted until it passes.
+- **"Zemax had no index for the glass of surfaces ..."** (a warning, not a failure): an old Ohara
+  name (SSL2, FPL53, BPM4, PBM2Y) is missing from Zemax's catalogue, and a model glass with
+  RayCrafter's index at the wavelength stands in. Steps 4 and 6 use such model glasses everywhere.
+- **"indices differ from RayCrafter's"** (a warning): `system.json` lists each surface's two indices.
+- Anything else `FAILED`: send that design's `run.log` from `failed_runs\`.
+
+The Cousa designs are not in Z2 yet (see `log.md`, 2026-12-08).
 
 ## If something fails
 
