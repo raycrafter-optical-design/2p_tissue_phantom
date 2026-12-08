@@ -23,10 +23,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from user_designs.score_designs import results_path  # noqa: E402
+from user_designs.score_designs import (  # noqa: E402
+    BARE,
+    H7422,
+    PDA45,
+    VARIANTS,
+    results_path,
+)
 
 REPORT_DIRECTORY = Path(__file__).resolve().parent / "report"
 MAIN_SCATTERING_LENGTH_UM = 97.90  # Z3 validated this one
+FOLLOW_UP_FALL_PERCENT = 10.0  # plan WP7: a larger relative fall 0 -> 1000 um triggers follow-ups
 DETECTOR = "detector"
 OBA = "objective back aperture (OBA)"
 # The dataviz reference palette, in fixed order (validated: scripts/validate_palette.js)
@@ -34,7 +41,8 @@ PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
 GRID = {"color": "#e5e5e5", "linewidth": 0.6}
-BARE, BORE = "bare detector", "H7422 bore"
+BORE = H7422
+FIGURE_VARIANTS = (BARE, PDA45, BORE)  # the 3.0 mm square with no opening: tables only
 PORT_LABELS = {22.9: "DFM1", 29.2: "DFM32R1/M", 48.3: "DFM2/M"}
 
 
@@ -83,6 +91,18 @@ def relative_change(first: tuple, last: tuple) -> tuple:
     return 100 * (ratio - 1), 100 * ratio * math.hypot(sa / a, sb / b)
 
 
+def trigger(change: tuple) -> str:
+    """The plan's follow-up trigger (a fall of more than FOLLOW_UP_FALL_PERCENT, relative):
+    "yes", "no", or "borderline" when the fall is within one standard error of it."""
+    value, error = change
+    if math.isnan(value):
+        return "n/a"
+    fall = -value
+    if abs(fall - FOLLOW_UP_FALL_PERCENT) <= error:
+        return "borderline"
+    return "yes" if fall > FOLLOW_UP_FALL_PERCENT else "no"
+
+
 def _cell(value: tuple, digits: int = 2) -> str:
     share, error = value
     if math.isnan(share):
@@ -104,12 +124,12 @@ def main_table(results: dict, radius_um: float) -> str:
     clear = runs_for(results, math.inf, radius_um)
     rows = [
         "| Design | Detector | No scattering, 0 um | 0 um | 1000 um | Change 0→1000 (rel.) "
-        "| Delivered/OBA 0 um | Delivered/OBA 1000 um |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Fall > 10 %? | Delivered/OBA 0 um | Delivered/OBA 1000 um |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for name in design_order(results):
         record = scattering[name]
-        for variant in (BARE, BORE):
+        for variant in VARIANTS:
             if variant not in record:
                 continue
             first, last = delivered(record, variant, 0), delivered(record, variant, -1)
@@ -117,7 +137,8 @@ def main_table(results: dict, radius_um: float) -> str:
             reference = delivered(clear.get(name, {}), variant, 0)
             rows.append(
                 f"| {name} | {variant} | {_cell(reference)} | {_cell(first)} | {_cell(last)} "
-                f"| {_cell(change, 1)} % | {_cell(delivered(record, variant, 0, 'oba'), 1)} "
+                f"| {_cell(change, 1)} % | {trigger(change)} "
+                f"| {_cell(delivered(record, variant, 0, 'oba'), 1)} "
                 f"| {_cell(delivered(record, variant, -1, 'oba'), 1)} |"
             )
     return "\n".join(rows)
@@ -156,13 +177,35 @@ def scattering_length_table(results: dict, radius_um: float) -> str:
     rows = [f"| Design | Detector | {header} |", "|---|---|" + "---|" * len(lengths)]
     by_length = {length: runs_for(results, length, radius_um) for length in lengths}
     for name in design_order(results):
-        for variant in (BARE, BORE):
+        for variant in VARIANTS:
             if variant not in by_length[lengths[0]][name]:
                 continue
             cells = " | ".join(
                 _cell(delivered(by_length[length][name], variant, -1)) for length in lengths
             )
             rows.append(f"| {name} | {variant} | {cells} |")
+    return "\n".join(rows)
+
+
+def clearance_table(results: dict) -> str:
+    """Free space from the last lens's back vertex to each detector's front."""
+    rows = [
+        "| Design | Last lens | Lens to detector | PDA45 SM1 boss (Ø26.3) clearance "
+        "| PDA45 housing face clearance | H7422 module front clearance |",
+        "|---|---|---|---|---|---|",
+    ]
+    seen = set()
+    for run in results["runs"]:
+        for name, record in run["designs"].items():
+            if name in seen or "clearances" not in record:
+                continue
+            seen.add(name)
+            c = record["clearances"]
+            rows.append(
+                f"| {name} | {c['last_lens']} | {c['lens_to_detector_mm']:.2f} "
+                f"| {c['pda45_boss_clearance_mm']:.2f} | {c['pda45_face_clearance_mm']:.2f} "
+                f"| {c['h7422_front_clearance_mm']:.2f} |"
+            )
     return "\n".join(rows)
 
 
@@ -238,12 +281,15 @@ def depth_figure(results: dict, of: str, path: Path, names_by_panel: dict) -> No
     per group of designs; Ø12 back-aperture variants dashed in their Ø20 design's colour."""
     scattering = runs_for(results, MAIN_SCATTERING_LENGTH_UM, results["emitter_radii_um"][0])
     columns = list(names_by_panel)
-    figure, grid = plt.subplots(2, len(columns), figsize=(5.2 * len(columns), 7.5), squeeze=False)
+    rows = len(FIGURE_VARIANTS)
+    figure, grid = plt.subplots(
+        rows, len(columns), figsize=(5.2 * len(columns), 3.75 * rows), squeeze=False
+    )
     ylabel = (
         "On detector (% of light emitted)" if of == "emitted" else "On detector (% of OBA light)"
     )
     for column, panel in enumerate(columns):
-        for row, variant in enumerate((BARE, BORE)):
+        for row, variant in enumerate(FIGURE_VARIANTS):
             axes = grid[row][column]
             for slot, (name, linestyle) in enumerate(names_by_panel[panel]):
                 colour = PALETTE[
@@ -324,8 +370,17 @@ SITE_ASSUMPTIONS = [
     "refocused on it at each depth.",
     "0.17 mm N-BK7 coverslip on the tissue, air to the objective (both objectives are air "
     "objectives).",
-    "Detector: Rob's 3.5 x 3.5 mm detector, bare or behind the H7422 window and Ø7.2 bore "
-    "(22 degrees half-angle at the cathode centre).",
+    "Detector: 'bare detector' is Rob's 3.5 x 3.5 mm square as designed (the reference). 'PDA45' "
+    "is the Thorlabs PDA45 SiPM he means (STEP TTN305143-E0W): a 3.0 x 3.0 mm active area (not "
+    "3.5) with its tightest opening Ø9.9 mm 2.1 mm in front of it, no window (none found). "
+    "'3.0 mm square, no opening' is the same without the opening. 'H7422 bore' is "
+    "the H7422's Ø5 round photocathode behind its window and Ø7.2 bore (22 degrees half-angle at "
+    "the cathode centre), as validated in Z3.",
+    "Ø12 back aperture: NA 0.3 by the sine condition, NA 0.287 under the paraxial tangent "
+    "mapping. With the H7422, S1 and S2 at Ø12 give the same numbers: everything the bore "
+    "accepts also passes the DFM32R1/M's Ø29.2 port.",
+    "fall_se: standard error of the relative fall, the two depths taken as independent; a fall "
+    "within one SE of 10 % is borderline for the plan's follow-up trigger.",
     "Shares are fractions (0 to 1), geometric: no glass, coating or Fresnel loss in the optics.",
     "The paraxial objective maps angle by its tangent, so its Ø20 back aperture takes NA about "
     "0.45; the Cousa surrogate is unreliable outside its fit (see the Cousa note).",
@@ -350,7 +405,7 @@ def site_results(results: dict, source: str, date: str) -> dict:
         scattering = runs_for(results, MAIN_SCATTERING_LENGTH_UM, radius)
         for name in design_order(results):
             record = scattering[name]
-            for variant in (BARE, BORE):
+            for variant in VARIANTS:
                 if variant not in record:
                     continue
                 depths = record[variant]
@@ -370,6 +425,10 @@ def site_results(results: dict, source: str, date: str) -> dict:
                     "standard_error_over_emitted": [
                         place(each, DETECTOR)["standard_error_of_emitted"] for each in depths
                     ],
+                    "fall_se": relative_change(
+                        delivered(record, variant, 0), delivered(record, variant, -1)
+                    )[1]
+                    / 100.0,
                     "losses_at_deepest": {
                         place_name.split(" (element")[0]: share * oba_share
                         for place_name, share in deepest["losses"].items()
@@ -377,8 +436,10 @@ def site_results(results: dict, source: str, date: str) -> dict:
                 }
                 if name.startswith("C") or "Cousa" in name:
                     entry["note"] = (
-                        f"{100 * deepest['outside_fit']:.0f}% as much light as leaves the Cousa "
-                        "falls outside its surrogate's fit and is counted as lost."
+                        "Light equal to "
+                        f"{100 * deepest['outside_fit']:.0f}% of what leaves the Cousa falls "
+                        "outside its surrogate's fit and is counted as lost: these numbers are a "
+                        "lower bound."
                     )
                 entries.append(entry)
     return {
@@ -410,8 +471,12 @@ def write_report(quick: bool) -> Path:
         main_table(results, small),
         f"## Where the light is lost (bare detector, {large:g} um disc)",
         losses_table(results, large, BARE),
+        f"## Where the light is lost (PDA45, {large:g} um disc)",
+        losses_table(results, large, PDA45),
         f"## Where the light is lost (H7422 bore, {large:g} um disc)",
         losses_table(results, large, BORE),
+        "## Room for the detector behind the last lens (mm; negative: they collide)",
+        clearance_table(results),
         f"## Other scattering lengths: on detector at 1000 um, % of emitted ({large:g} um disc)",
         scattering_length_table(results, large),
         f"## Cube entrance (Fig. 5b style), % of OBA light inside each port ({large:g} um disc)",

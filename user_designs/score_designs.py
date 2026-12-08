@@ -28,15 +28,18 @@ import re
 import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, replace
+from functools import cache
 from pathlib import Path
 
 import numpy as np
 from optiland.rays import RealRays
+from raycrafter import Bench
 from raycrafter.core import collection
 from raycrafter.core import scattered_collection as scattered
+from raycrafter.core.detector import changed_detector
 from raycrafter.core.optic_builder import build_optic
 from raycrafter.core.ray_launch import local_z
-from raycrafter.core.state import OpticalState
+from raycrafter.core.state import OpticalState, PlacedAperture, PlacedLens
 from raycrafter.core.tissue_scattering import NON_SCATTERING, Emitter, TissuePhantom
 
 from reproduction.reproduce_zinter_levene import phantoms
@@ -65,7 +68,25 @@ CUMULATIVE_DESIGNS = (
     "F3 DFM2/M, AC508-075 L1 (paraxial)",
 )
 CUBE_PORTS_MM = {"DFM1": 22.9, "DFM32R1/M": 29.2, "DFM2/M": 48.3}
-VARIANTS = ("H7422 bore", "bare detector")
+# The detector variants. "bare detector" is Rob's 3.5 x 3.5 mm square as designed (the reference).
+# "PDA45" is the Thorlabs PDA45 SiPM he means, from its STEP file (TTN305143-E0W): a 3.0 x 3.0 mm
+# active area, its tightest opening Ø9.9 mm 2.1 mm in front of it; no window was found, none is
+# assumed. "3.0 mm square, no opening" checks how much the opening costs. The H7422 has its Ø5
+# cathode behind its window and Ø7.2 bore.
+H7422, BARE, PDA45, PDA45_OPEN = (
+    "H7422 bore",
+    "bare detector",
+    "PDA45",
+    "3.0 mm square, no opening",
+)
+VARIANTS = (H7422, BARE, PDA45, PDA45_OPEN)
+PDA45_ACTIVE_MM = 3.0
+PDA45_OPENING_MM = 9.9  # the tightest bore of the SM1 boss (STEP)
+PDA45_OPENING_TO_ACTIVE_MM = 2.1
+PDA45_BOSS_FRONT_MM = 3.3  # the SM1 boss's front (Ø26.3) in front of the active surface
+PDA45_FACE_MM = 1.14  # the housing face (52.9 x 59.2 mm) in front of the active surface
+PDA45_OPENING_LABEL = "PDA45 opening (Ø9.9, STEP)"
+H7422_FRONT_TO_CATHODE_MM = 16.3
 # The cube port, opened to find where the rays cross its plane (an open aperture has no surface)
 OPENED_PORT_MM = 1000.0
 
@@ -75,11 +96,61 @@ def emitter(radius_um: float) -> Emitter:
     return Emitter("disc", radius_um=radius_um, thickness_um=EMITTER_THICKNESS_UM)
 
 
+@cache
+def _aperture_template() -> PlacedAperture:
+    bench = Bench(empty=True)
+    bench.add_aperture(front_z_mm=50.0, diameter_mm=PDA45_OPENING_MM)
+    return bench.state().elements[0]
+
+
+def bare(state: OpticalState) -> OpticalState:
+    """Rob's design as drawn: no H7422 recess, his 3.5 x 3.5 mm square detector."""
+    return designs.without_h7422(state) if designs.has_h7422(state) else designs.rob_detector(state)
+
+
+def pda45(state: OpticalState, opening: bool) -> OpticalState:
+    """The PDA45: its 3.0 x 3.0 mm active area on the image plane, with (or without) its Ø9.9
+    opening PDA45_OPENING_TO_ACTIVE_MM in front of it."""
+    drawn = bare(state)
+    drawn = replace(
+        drawn,
+        detector=changed_detector(
+            drawn.detector, "rectangle", width_mm=PDA45_ACTIVE_MM, height_mm=PDA45_ACTIVE_MM
+        ),
+    )
+    if not opening:
+        return drawn
+    face_z = drawn.image_z - PDA45_OPENING_TO_ACTIVE_MM
+    if drawn.elements[-1].back_z >= face_z:
+        raise ValueError("the last element is inside the PDA45 housing")
+    stop = replace(
+        _aperture_template(), z=face_z, diameter_mm=PDA45_OPENING_MM, label=PDA45_OPENING_LABEL
+    )
+    return replace(drawn, elements=[*drawn.elements, stop])
+
+
 def variant_state(state: OpticalState, variant: str) -> OpticalState:
-    """The design as built ("H7422 bore") or with the bare detector."""
-    if variant == "H7422 bore" or not designs.has_h7422(state):
+    """The design with one detector variant (see VARIANTS)."""
+    if variant == H7422:
         return state
-    return designs.without_h7422(state)
+    if variant == BARE:
+        return bare(state)
+    return pda45(state, opening=variant == PDA45)
+
+
+def clearances(state: OpticalState) -> dict:
+    """Free space from the last lens's back vertex to each detector's front (mm; negative: they
+    collide): the PDA45's SM1 boss front and housing face, and the H7422 module's front face."""
+    drawn = bare(state)
+    lenses = [e for e in drawn.elements if isinstance(e, PlacedLens) and e.window is None]
+    gap = drawn.image_z - lenses[-1].back_z
+    return {
+        "last_lens": lenses[-1].label or lenses[-1].part_number,
+        "lens_to_detector_mm": gap,
+        "pda45_boss_clearance_mm": gap - PDA45_BOSS_FRONT_MM,
+        "pda45_face_clearance_mm": gap - PDA45_FACE_MM,
+        "h7422_front_clearance_mm": gap - H7422_FRONT_TO_CATHODE_MM,
+    }
 
 
 def depth_record(depth: scattered.DepthCollection) -> dict:
@@ -102,7 +173,7 @@ def run_design(
     photons: int,
 ) -> dict:
     """Every depth and both detector variants of one design (refocused at each depth)."""
-    variants = VARIANTS if designs.has_h7422(state) else VARIANTS[1:]
+    variants = [v for v in VARIANTS if v != H7422 or designs.has_h7422(state)]
     record: dict = {variant: [] for variant in variants}
     notes: list[str] = []
     for depth_um in depths_um:
@@ -196,6 +267,7 @@ def _task(
     }
     for name, state in states.items():
         output["designs"][name] = run_design(state, phantom, radius_um, depths, photons)
+        output["designs"][name]["clearances"] = clearances(state)
         wanted = name in CUMULATIVE_DESIGNS and abs(phantom.scattering_length_um - 97.90) < 0.01
         if wanted:
             plane = designs.cube_entrance(name)

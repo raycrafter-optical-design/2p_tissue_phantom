@@ -15,11 +15,13 @@ What each scattering design adds to its original (the choices are logged in ``lo
   leaves the back aperture collimated (WP5's ``oba_vergence_per_m``). The objective and everything
   behind it move together; the runs refocus it on the emitter at each depth (``focused_on``);
 - the Cousa marked as the back aperture (the objective), as issue #25 found it must be;
-- the Hamamatsu H7422 recess in front of Rob's 3.5 x 3.5 mm detector (Rob, 2026-12-08: the bore
-  geometry, 22 degrees half-angle at the cathode centre, as WP5 and Z3): the fused-silica window and
-  the two Ø7.2 bore stops at WP5's distances from the photocathode, the detector being the cathode;
-- for the paraxial objective, a Ø20 (as supplied) and a Ø12 (NA 0.3 by the sine condition)
-  back-aperture variant (plan WP4.3).
+- the Hamamatsu H7422 (Rob, 2026-12-08: the bore geometry, 22 degrees half-angle at the cathode
+  centre, as WP5 and Z3): the fused-silica window and the two Ø7.2 bore stops at WP5's distances
+  from the photocathode, and the H7422's Ø5 round photocathode as the detector (``h7422_cathode``).
+  Rob's bare 3.5 x 3.5 mm detector is the comparison (``without_h7422``);
+- for the paraxial objective, a Ø20 (as supplied) and a Ø12 back-aperture variant (plan WP4.3):
+  Ø12 is NA 0.3 by the sine condition, NA 0.287 under the paraxial lens's tangent mapping, and
+  Ø20 is NA 0.447 under it.
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from raycrafter import Bench
+from raycrafter.core.detector import changed_detector
 from raycrafter.core.named_designs import NamedDesign, kept_copy
 from raycrafter.core.project_file import read_project, save_project
 from raycrafter.core.state import OpticalState
@@ -123,6 +126,11 @@ COUSA_DESIGNS = (
 
 DESIGNS = PARAXIAL_DESIGNS + COUSA_DESIGNS
 H7422_LABELS = (wp5.WINDOW_LABEL, wp5.BORE_FRONT_LABEL, wp5.BORE_BACK_LABEL)
+H7422_CATHODE_MM = 5.0  # the H7422-40's photocathode, round (WP5, Z3)
+ROB_DETECTOR_MM = 3.5  # Rob's square detector (task.md)
+# NA of each back aperture under the paraxial objective's tangent mapping
+# (Ø12 would be NA 0.3 by the sine condition).
+BACK_APERTURE_NA = {20.0: "0.447", 12.0: "0.287"}
 
 
 def original_path(project: str, folder: Path = CHALLENGE_FOLDER) -> Path:
@@ -202,13 +210,32 @@ def focused_on(state: OpticalState, depth_um: float, tissue_index: float) -> Opt
     return objective_moved(state, refocus_mm(depth_um, tissue_index))
 
 
+def h7422_cathode(state: OpticalState) -> OpticalState:
+    """The design with the H7422's Ø5 round photocathode as its detector (as WP5 and Z3)."""
+    return replace(
+        state,
+        detector=changed_detector(state.detector, "round", diameter_mm=H7422_CATHODE_MM),
+    )
+
+
+def rob_detector(state: OpticalState) -> OpticalState:
+    """The design with Rob's bare 3.5 x 3.5 mm square detector."""
+    return replace(
+        state,
+        detector=changed_detector(
+            state.detector, "rectangle", width_mm=ROB_DETECTOR_MM, height_mm=ROB_DETECTOR_MM
+        ),
+    )
+
+
 def without_h7422(state: OpticalState) -> OpticalState:
-    """The design with the H7422 window and bore stops taken out: the bare 3.5 x 3.5 mm detector
-    of Rob's original designs (a comparison)."""
+    """The design with the H7422 window and bore stops taken out and Rob's bare 3.5 x 3.5 mm
+    detector in place of the Ø5 cathode: Rob's design as he drew it (a comparison; with L2 11 mm
+    from the detector an H7422 module could not be fitted)."""
     elements = [element for element in state.elements if element.label not in H7422_LABELS]
     if len(elements) != len(state.elements) - len(H7422_LABELS):
         raise ValueError("the design does not hold the H7422 recess")
-    return replace(state, elements=elements)
+    return rob_detector(replace(state, elements=elements))
 
 
 # ---------------------------------------------------------------- building
@@ -278,7 +305,7 @@ def built_state(bench: Bench, design: ScatteringDesign) -> OpticalState:
     state = bench.state()
     if state.detector is None:
         raise RuntimeError(f"{design.name}: no detector")
-    return objective_moved(state, in_focus_shift_mm(state))
+    return h7422_cathode(objective_moved(state, in_focus_shift_mm(state)))
 
 
 def design_note(design: ScatteringDesign, state: OpticalState) -> str:
@@ -286,7 +313,8 @@ def design_note(design: ScatteringDesign, state: OpticalState) -> str:
     coverslip = element_index(state, COVERSLIP_LABEL)
     air_mm = state.elements[coverslip + 1].z - state.elements[coverslip].back_z
     back = (
-        f" Back aperture Ø{design.back_aperture_mm:g} (NA 0.3 by the sine condition)."
+        f" Back aperture Ø{design.back_aperture_mm:g}"
+        f" (NA {BACK_APERTURE_NA[design.back_aperture_mm]} under the paraxial lens's tangent mapping)."
         if design.back_aperture_mm is not None
         else ""
     )
@@ -294,7 +322,8 @@ def design_note(design: ScatteringDesign, state: OpticalState) -> str:
         f"WP7 scattering version of '{design.original}': 0.17 mm N-BK7 coverslip on the tissue "
         f"(source medium: tissue, n 1.335 at 520 nm), objective in focus on the tissue top at "
         f"520 nm ({air_mm:.3f} mm of air from coverslip to objective), H7422 window and Ø7.2 bore "
-        f"stops in front of the 3.5 x 3.5 mm detector (22 degrees at the cathode centre).{back} "
+        f"stops in front of the H7422's Ø5 round photocathode, which is the detector (22 degrees "
+        f"half-angle at the cathode centre; Rob's bare 3.5 x 3.5 mm detector is the comparison).{back} "
         f"{design.note}"
     ).strip()
 
@@ -305,6 +334,7 @@ def write_project(
     folder: Path = CHALLENGE_FOLDER,
     replace_copy: bool = False,
     with_follow_ups: bool = True,
+    earlier_searches: dict | None = None,
 ) -> tuple[Path, dict]:
     """Copy the original once and add the scattering designs (and the follow-ups of
     ``follow_ups``) to the copy; return the copy and the follow-ups' search records."""
@@ -323,9 +353,22 @@ def write_project(
         named.append(NamedDesign(design.name, design_note(design, state), kept_copy(state)))
     searches = {}
     if with_follow_ups:
+        earlier = earlier_searches or {}
         wanted = [each for each in follow_ups.FOLLOW_UPS if each.project == project]
-        with ProcessPoolExecutor(max_workers=len(wanted)) as pool:
-            built = list(pool.map(follow_ups.built_follow_up, wanted, [states] * len(wanted)))
+        searched = [each for each in wanted if each.name not in earlier]
+        with ProcessPoolExecutor(max_workers=max(len(searched), 1)) as pool:
+            new = dict(
+                zip(
+                    [each.name for each in searched],
+                    pool.map(follow_ups.built_follow_up, searched, [states] * len(searched)),
+                )
+            )
+        built = [
+            new[each.name]
+            if each.name in new
+            else follow_ups.built_from_record(each, states, earlier[each.name])
+            for each in wanted
+        ]
         for follow_up, (state, search) in zip(wanted, built):
             searches[follow_up.name] = search
             note = follow_ups.design_note(follow_up, search)
@@ -359,10 +402,22 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--replace", action="store_true", help="rebuild an existing copy")
     parser.add_argument("--folder", type=Path, default=CHALLENGE_FOLDER, help="where the files are")
+    parser.add_argument(
+        "--search",
+        default="all",
+        help="semicolon-separated follow-ups to search again ('all'); the others reuse SEARCH_FILE",
+    )
     options = parser.parse_args(argv)
+    earlier = {}
+    if options.search != "all":
+        recorded = json.loads(SEARCH_FILE.read_text(encoding="utf-8"))
+        again = set(options.search.split(";"))
+        earlier = {name: record for name, record in recorded.items() if name not in again}
     searches = {}
     for project, designs in (("paraxial", PARAXIAL_DESIGNS), ("cousa", COUSA_DESIGNS)):
-        path, found = write_project(project, designs, options.folder, options.replace)
+        path, found = write_project(
+            project, designs, options.folder, options.replace, earlier_searches=earlier
+        )
         searches.update(found)
         print(path)
     SEARCH_FILE.parent.mkdir(exist_ok=True)

@@ -85,3 +85,24 @@ def test_relative_change_and_its_error():
     assert change == pytest.approx(-10.0)
     assert error == pytest.approx(0.9 * math.hypot(0.01, 0.01) * 100)
     assert math.isnan(report.relative_change((0.0, 0.0), (1.0, 0.1))[0])
+
+
+def test_detector_variants_and_clearances():
+    from user_designs import score_designs
+
+    state = designs.h7422_cathode(small_design().state())
+    assert state.detector.shape.value == "round" and state.detector.diameter_mm == 5.0
+    bare = score_designs.variant_state(state, score_designs.BARE)
+    assert not designs.has_h7422(bare)
+    assert (bare.detector.width_mm, bare.detector.height_mm) == (3.5, 3.5)
+    pda45 = score_designs.variant_state(state, score_designs.PDA45)
+    opening = pda45.elements[-1]
+    assert opening.diameter_mm == 9.9
+    assert pda45.image_z - opening.z == pytest.approx(2.1)
+    assert pda45.detector.width_mm == 3.0
+    open_square = score_designs.variant_state(state, score_designs.PDA45_OPEN)
+    assert len(open_square.elements) == len(bare.elements)
+    room = score_designs.clearances(state)
+    assert room["lens_to_detector_mm"] == pytest.approx(11.0)
+    assert room["pda45_boss_clearance_mm"] == pytest.approx(11.0 - 3.3)
+    assert room["h7422_front_clearance_mm"] == pytest.approx(11.0 - 16.3)

@@ -52,7 +52,6 @@ DETECTOR_RANGE_MM = 40.0  # the detector is searched up to this far behind L2's 
 L2_RANGE_MM = 50.0  # L2 is searched up to this far behind its first possible place
 LARGE_CONDENSERS = ("ACL50832U-A", "ACL5040U-A", "ACL4532U-A")
 H7422_CANDIDATES = ("ACL2520U-A", "ACL25416U-A", "ACL3026U-A", "LA1805-A", "ACL50832U-A")
-RECESS_LABELS = designs.H7422_LABELS
 
 
 @dataclass(frozen=True)
@@ -105,16 +104,12 @@ def l2_index(state: OpticalState) -> int:
     return lenses[-1]
 
 
-def _without_recess(state: OpticalState) -> OpticalState:
-    return replace(state, elements=[e for e in state.elements if e.label not in RECESS_LABELS])
-
-
 def back_end(
     base: OpticalState, part_number: str, l2_front_mm: float, detector_mm: float, h7422: bool
 ) -> OpticalState:
     """``base`` with L2 replaced by ``part_number`` at ``l2_front_mm`` and the detector (the
     image plane) at ``detector_mm``; the H7422 recess kept in place in front of it, or removed."""
-    state = _without_recess(base)
+    state = designs.without_h7422(base) if designs.has_h7422(base) else base
     index = l2_index(state)
     new = replace(lens_template(part_number), z=l2_front_mm, label=f"L2 {part_number}")
     elements = list(state.elements)
@@ -124,6 +119,7 @@ def back_end(
         shift = detector_mm - base.image_z
         recess = [replace(e, z=e.z + shift) for e in base.elements[recess_state : recess_state + 3]]
         elements = elements[: index + 1] + recess + elements[index + 1 :]
+        return designs.h7422_cathode(replace(state, elements=elements, image_z=detector_mm))
     return replace(state, elements=elements, image_z=detector_mm)
 
 
@@ -198,7 +194,9 @@ def _best_detector(base, part, l2_front, h7422) -> tuple[float, float]:
 
 def best_back_end(follow_up: FollowUp, base: OpticalState) -> dict:
     """The best L2 (of the candidates), L2 position and detector position, and the search."""
-    original_l2 = base.elements[l2_index(_without_recess(base))]
+    original_l2 = base.elements[
+        l2_index(designs.without_h7422(base) if designs.has_h7422(base) else base)
+    ]
     tried = []
     best: dict = {"score": -1.0}
     for part in follow_up.l2_candidates:
@@ -231,6 +229,19 @@ def best_back_end(follow_up: FollowUp, base: OpticalState) -> dict:
     return {**best, "tried": tried}
 
 
+def built_from_record(
+    follow_up: FollowUp, states: dict[str, OpticalState], search: dict
+) -> tuple[OpticalState, dict]:
+    """The follow-up design from an earlier search's record (no new search)."""
+    base = states[follow_up.base]
+    if follow_up.l1:
+        base = with_l1(base, follow_up.l1)
+    state = back_end(
+        base, search["part"], search["l2_front_mm"], search["detector_mm"], follow_up.h7422
+    )
+    return state, search
+
+
 def built_follow_up(
     follow_up: FollowUp, states: dict[str, OpticalState]
 ) -> tuple[OpticalState, dict]:
@@ -253,7 +264,7 @@ def design_note(follow_up: FollowUp, search: dict) -> str:
         for each in search["tried"]
     )
     detector = (
-        "the H7422 recess in front of the detector, its front face clear of L2"
+        "the H7422 recess and its Ø5 photocathode as the detector, the module's front face clear of L2"
         if (follow_up.h7422)
         else "bare 3.5 x 3.5 mm detector (no H7422 recess)"
     )

@@ -19,7 +19,12 @@ from phantom_tools.site.frame import callout, inline_markdown
 from phantom_tools.site.link_check import broken_links
 from phantom_tools.site.pages_paths import dll_system_passes, z2_disagreements, z3_worst
 from phantom_tools.site.pages_sample import worst_ratio, z1_grid_rows
-from phantom_tools.site.pages_user_designs import load_results, relative_fall, summary_rows
+from phantom_tools.site.pages_user_designs import (
+    follow_up_verdict,
+    load_results,
+    relative_fall,
+    summary_rows,
+)
 
 LOG = """# Decision log
 
@@ -226,6 +231,10 @@ def test_user_designs_results_pending_valid_and_invalid(tmp_path):
     rows = summary_rows(results)
     assert rows[0][4][1] == "cell-bad" and "yes" in rows[0][5]
     assert rows[1][4][1] == "cell-ok" and rows[1][5] == "no"
+    borderline = {**design, "name": "D4", "delivered_over_emitted": [0.0899, 0.10], "fall_se": 0.01}
+    assert follow_up_verdict(borderline) == "borderline"
+    assert follow_up_verdict({**borderline, "fall_se": 0.001}) == "yes"
+    assert summary_rows({"designs": [borderline]})[0][5] == "borderline"
     path.write_text(json.dumps({"designs": [{**design, "delivered_over_oba": [0.5]}]}))
     with pytest.raises(ValueError, match="wrong length"):
         load_results(path)

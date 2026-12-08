@@ -506,3 +506,19 @@ optimum was at the edge of its range; a probe beyond it (`results/l2_beyond_sear
 S1's level only with L2 about 160 mm behind the cube, so the range was not widened.
 **Why:** as the plan's WP7; the >10 % deep-delivery fall is met by the smaller cubes, the Cousa and
 most H7422 cases, which triggered the follow-ups.
+
+## 2026-12-08: WP7 review fixes, Ø5 H7422 cathode and the PDA45 (#35, #36, PR #69)
+**Decision:** (1) The H7422 variants now end on the module's Ø5 round photocathode, not Rob's
+3.5 mm square, and F4's search was rerun with it (best: LA1805-A for both objectives). The whole
+of `wp7_full.json` was rescored. (2) Rob's detector is a Thorlabs PDA45 (3.0 x 3.0 mm, not the 3.5 mm
+of task.md; flagged). From the STEP model (TTN305143-E0W) it is a Ø9.9 opening 2.1 mm in front of
+the 3.0 mm square; no window was found, so none is modelled. The opening never stopped a ray: in
+all 646 runs the PDA45 equals a bare 3.0 mm square exactly. The 3.5 mm bare square stays as Rob's
+as-designed reference. (3) Clearances from the last lens: every design leaves room for the PDA45's
+Ø26.3 SM1 boss (3.3 mm in front of the sensor; smallest margin 6.8 mm, C4) and its 52.9 x 59.2 mm
+face (1.14 mm in front); the H7422 front (16.3 mm before the cathode) collides in all of Rob's
+layouts (-5.2 mm paraxial, -4.5 mm Cousa), and fits only F2 and F4. (4) A fall within 1 SE of 10 % is
+"borderline" (`fall_se` in results.json; the site shows it). (5) F4 is recommended per emitter:
+with an H7422 it gains 65-71 % over S1 + recess for the 2 mm disc, but only 4-14 % for the 0.25 mm
+disc; for the Cousa and the 0.25 mm disc it is 3 % worse at 0 um and 6 % better at 1000 um.
+**Why:** PR #69 review (must-fix 1-2, should-fix 3-5) and Rob's PDA45 geometry.
