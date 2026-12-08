@@ -41,14 +41,35 @@ MANIFEST = {
 }
 
 
-def test_first_stopping_surface_known_codes():
-    error = np.array([0, 5, -4, 0, 6, -3])
-    vignette = np.array([0, 3, 0, 7, 0, 3])
-    surface, tir = compare.first_stopping_surface(error, vignette)
-    assert surface.tolist() == [compare.NOT_STOPPED, 3, 4, 7, 6, 3]
-    # TIR only where the reflection is what stopped the ray first (an aperture on the same
-    # surface is met before the refraction)
-    assert tir.tolist() == [False, False, True, False, False, False]
+def test_first_stopping_surface_reads_error_code_as_a_kind_not_a_surface():
+    # Zemax's batch trace: error code 2 = missed a surface, 3 = TIR, wherever that was; the
+    # vignetting code is a surface, and Zemax traces on past it (an error may follow it).
+    # Before 2026-12-08 the codes 2 and 3 were read as surfaces 2 and 3.
+    error = np.array([0, 2, 3, 0, 2, 3, 2])
+    vignette = np.array([0, 5, 7, 4, 0, 0, 0])
+    error_surface = np.array([-1, 6, 8, -1, 6, 2, compare.UNKNOWN_SURFACE])
+    surface, tir = compare.first_stopping_surface(error, vignette, error_surface)
+    assert surface.tolist() == [compare.NOT_STOPPED, 5, 7, 4, 6, 2, compare.UNKNOWN_SURFACE]
+    assert tir.tolist() == [False, False, False, False, False, True, False]
+    # Without a per-surface trace an unvignetted ray with an error has no known surface, and a
+    # vignetted one is placed by its vignetting code alone
+    surface, _ = compare.first_stopping_surface(error, vignette)
+    assert surface.tolist() == [compare.NOT_STOPPED, 5, 7, 4] + [compare.UNKNOWN_SURFACE] * 3
+
+
+def test_error_surfaces_from_per_surface(tmp_path):
+    path = tmp_path / layout.PER_SURFACE_NAME
+    # rays 10 and 11 traced to surfaces 1 to 4; ray 11 misses surface 3 (code 2 from there on)
+    np.savez(
+        path,
+        ray_id=np.array([10, 11]),
+        surface=np.array([1, 2, 3, 4]),
+        error_code=np.array([[0, 0], [0, 0], [0, 2], [0, 2]]),
+    )
+    found = compare.error_surfaces(path, np.array([11, 10, 12]), np.array([2, 0, 3]))
+    assert found.tolist() == [3, compare.NOT_STOPPED, compare.UNKNOWN_SURFACE]
+    missing = compare.error_surfaces(tmp_path / "none.npz", np.array([1, 2]), np.array([0, 2]))
+    assert missing.tolist() == [compare.NOT_STOPPED, compare.UNKNOWN_SURFACE]
 
 
 def test_surface_places_cover_every_place():
@@ -130,6 +151,37 @@ def test_compare_design_agreement_threshold(tmp_path, wrong, verdict):
     assert result["detector_relative_difference"] == pytest.approx(-wrong / 400)
 
 
+def test_compare_design_places_errors_by_per_surface_trace(tmp_path):
+    # Three rays RayCrafter loses at the lens (5): Zemax vignettes the first at 5; the second
+    # misses surface 5 (code 2, as Zemax gives it) and the third totally reflects there (code 3).
+    # Read as surfaces, 2 and 3 would be the window rim and the objective's front.
+    places = [layout.element_place(2, "Lens")] * 3
+    output = write_design(tmp_path, places, [5, 5, 5], [0.0] * 3)
+    replies = [
+        (True, 1, 0, 5) + (0.0,) * 10,
+        (True, 2, 2, 0) + (0.0,) * 10,
+        (True, 3, 3, 0) + (0.0,) * 10,
+    ]
+    trace.write_traced(output / layout.TRACED_NAME, np.arange(3), replies)
+    inputs = layout.inputs_folder("toy", tmp_path)
+    result = compare.compare_design(inputs, output)
+    assert result["rays_error_surface_unknown"] == 2
+    assert result["disagreements"] == [
+        {"raycrafter": places[0], "zemax": layout.ERROR_SURFACE_UNKNOWN, "rays": 2}
+    ]
+    errors = np.zeros((8, 3), int)
+    errors[4:, 1] = 2  # surfaces 1 to 8: from surface 5 on
+    errors[4:, 2] = 3
+    np.savez(
+        output / layout.PER_SURFACE_NAME,
+        ray_id=np.arange(3),
+        surface=np.arange(1, 9),
+        error_code=errors,
+    )
+    result = compare.compare_design(inputs, output)
+    assert result["agreement"] == 1.0 and result["rays_error_surface_unknown"] == 0
+
+
 def test_compare_design_detector_share_alone_fails(tmp_path):
     # Every place a ray is lost at agrees with the lens, but 6 detector rays land beside it:
     # agreement 99.4 % fails, and the detector share is 0.6 points lower
@@ -205,8 +257,8 @@ def test_csv_text_and_summary():
     ]
     replies = [
         (True, 1, 0, 0) + (0.0,) * 10,
-        (True, 2, 5, 0) + (0.0,) * 10,
-        (True, 3, -4, 2) + (0.0,) * 10,
+        (True, 2, 2, 0) + (0.0,) * 10,  # missed a surface
+        (True, 3, 3, 2) + (0.0,) * 10,  # total internal reflection after vignetting at 2
     ]
     summary = trace.summary_of(replies)
     assert (summary["clear"], summary["error_missed"], summary["error_tir"]) == (1, 1, 1)
@@ -371,6 +423,18 @@ def test_trace_every_surface_saves_each_surface(tmp_path):
     trace.trace_every_surface(run, rays, image=4, start=0)
     with np.load(tmp_path / trace.PER_SURFACE_NAME) as data:
         assert data["surface"].tolist() == [1, 2, 3, 4] and data["x"].shape == (4, 3)
+
+
+def test_rays_to_trace_each_surface_are_the_unplaced_ones():
+    rays = {"ray_id": np.array([5, 6, 7, 8]), "x": np.array([0.5, 0.6, 0.7, 0.8])}
+    replies = [
+        (True, 1, 0, 0) + (0.0,) * 10,  # clear
+        (True, 2, 2, 3) + (0.0,) * 10,  # vignetted at 3, then missed a surface: placed
+        (True, 3, 3, 0) + (0.0,) * 10,  # TIR, surface not given
+        (True, 4, 2, 0) + (0.0,) * 10,  # missed a surface, surface not given
+    ]
+    assert trace.rays_to_trace_each_surface(rays, replies, quick=False)["ray_id"].tolist() == [7, 8]
+    assert trace.rays_to_trace_each_surface(rays, replies, quick=True) is rays
 
 
 def test_object_surface_index_falls_back_with_a_warning():

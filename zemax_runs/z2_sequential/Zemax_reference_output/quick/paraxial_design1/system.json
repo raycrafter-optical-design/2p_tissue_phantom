@@ -1,0 +1,213 @@
+{
+ "ray_aiming": {
+  "before": "Off",
+  "after": "Off"
+ },
+ "glasses_replaced": [],
+ "surfaces": [
+  {
+   "surface": 0,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 20.0,
+   "material": "",
+   "semi_diameter_mm": 2.0,
+   "aperture_type": "None",
+   "index": 1.0,
+   "index_assumed_from_raycrafter": true,
+   "raycrafter_index": 1.0,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 1,
+   "type": "Paraxial",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 20.0,
+   "material": "",
+   "semi_diameter_mm": 12.5,
+   "aperture_type": "CircularAperture",
+   "index": 1.0,
+   "raycrafter_index": 1.0,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 2,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 100.0,
+   "material": "",
+   "semi_diameter_mm": 10.0,
+   "aperture_type": "CircularAperture",
+   "index": 1.0,
+   "raycrafter_index": 1.0,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 3,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 2.0,
+   "material": "",
+   "semi_diameter_mm": 26.0,
+   "aperture_type": "CircularAperture",
+   "index": 1.0,
+   "raycrafter_index": 1.0,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 4,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": 71.12,
+   "thickness_mm": 16.0,
+   "material": "N-BAF10",
+   "semi_diameter_mm": 25.4,
+   "aperture_type": "CircularAperture",
+   "index": 1.672617270975664,
+   "raycrafter_index": 1.672617270975664,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 5,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": -44.17000000000005,
+   "thickness_mm": 4.0,
+   "material": "SF10",
+   "semi_diameter_mm": 25.4,
+   "aperture_type": "CircularAperture",
+   "index": 1.732868647427305,
+   "raycrafter_index": 1.732868647427305,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 6,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": -363.09999999999536,
+   "thickness_mm": 3.0,
+   "material": "",
+   "semi_diameter_mm": 25.4,
+   "aperture_type": "CircularAperture",
+   "index": 1.0,
+   "raycrafter_index": 1.0,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 7,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 88.9,
+   "material": "",
+   "semi_diameter_mm": 24.15,
+   "aperture_type": "CircularAperture",
+   "index": 1.0,
+   "raycrafter_index": 1.0,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 8,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 4.099999999999994,
+   "material": "",
+   "semi_diameter_mm": 24.15,
+   "aperture_type": "CircularAperture",
+   "index": 1.0,
+   "raycrafter_index": 1.0,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 9,
+   "type": "Even Asphere",
+   "comment": "",
+   "radius_mm": 10.462,
+   "thickness_mm": 12.0,
+   "material": "B270",
+   "semi_diameter_mm": 12.5,
+   "aperture_type": "CircularAperture",
+   "index": 1.5247110926541976,
+   "raycrafter_index": 1.5247110926541976,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 10,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 11.100000000000023,
+   "material": "",
+   "semi_diameter_mm": 12.5,
+   "aperture_type": "CircularAperture",
+   "index": 1.0,
+   "raycrafter_index": 1.0,
+   "index_difference": 0.0
+  },
+  {
+   "surface": 11,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "material": "",
+   "semi_diameter_mm": 1.2256556852799179,
+   "aperture_type": "None",
+   "index": 1.0,
+   "raycrafter_index": 1.0,
+   "index_difference": 0.0
+  }
+ ],
+ "checks": {
+  "wavelength_um": 0.555,
+  "index_differs_at": []
+ },
+ "start_surface_check": {
+  "object_gap_mm": 20.0,
+  "rays": [
+   {
+    "ok": true,
+    "ray_number": 1,
+    "error_code": 0,
+    "vignette_code": 0,
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "L": 0.0,
+    "M": 0.0,
+    "N": 1.0,
+    "normal_l": 0.0,
+    "normal_m": 0.0,
+    "normal_n": -1.0,
+    "intensity": 1.0,
+    "expected_x": 0.0,
+    "expected_y": 0.0,
+    "miss_mm": 0.0
+   },
+   {
+    "ok": true,
+    "ray_number": 2,
+    "error_code": 0,
+    "vignette_code": 0,
+    "x": 6.5326752090267695,
+    "y": 4.23845013935118,
+    "z": 0.0,
+    "L": -0.004999921876831067,
+    "M": 0.0024999609384155057,
+    "N": 0.9999843753662014,
+    "normal_l": 0.0,
+    "normal_m": 0.0,
+    "normal_n": -1.0,
+    "intensity": 1.0,
+    "expected_x": 6.532675209026769,
+    "expected_y": 4.23845013935118,
+    "miss_mm": 8.881784197001252e-16
+   }
+  ]
+ }
+}

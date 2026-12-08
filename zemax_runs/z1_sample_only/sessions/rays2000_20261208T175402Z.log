@@ -1,0 +1,13 @@
+2026-12-08 17:54:02,055 {'zospy': '2.2.0', 'opticstudio': '24.1.3'}; set 'rays2000', 1 runs
+2026-12-08 17:54:02,055 == checking how the indices can be read back
+2026-12-08 17:54:04,004    GetIndex works (N-BK7: GetIndex 1.5201596882462758, Snell 1.520160)
+2026-12-08 17:54:13,225 == finding the tissue's top face
+2026-12-08 17:54:27,495    the top face is 2
+2026-12-08 17:54:27,495 == fresnel/ls_048.95um/depth_0000um: 2000 rays
+2026-12-08 17:54:43,014    ZRD read with the block reader in 12.5 s
+2026-12-08 17:56:31,082    readers: block 12.5 s, properties 108.0 s (8.6x); agree: True
+2026-12-08 17:56:32,308 WARNING 1 rays had errors; their power is 2.19e-07 of the emitted
+2026-12-08 17:56:32,318    escape fraction 0.90185, 2000 rays read, 125 s
+2026-12-08 17:56:32,406 Runs: 1. Failed: 0.
+2026-12-08 17:56:32,406 Segments per ray (last run of each mode): {'fresnel': 2896.875}
+2026-12-08 17:56:32,406 Projected full grid (42 runs of 500000 rays): about 15.3 hours; ZRD up to 128.8 GB each, 1954 GB in all. rough: scaled from the quick runs by ray count and 1/l_s; the deepest points may take longer. The ZRDs are deleted after reading unless --zrd-dir is given, so the disk figure is what must be free at once (the largest), or in total with --zrd-dir.

@@ -1,0 +1,4 @@
+2026-12-08 18:02:05,998 == zinter_lens2_only
+2026-12-08 18:02:06,293    tracing 47759 rays from surface 0 to 37
+2026-12-08 18:02:09,147    first stopping surface as RayCrafter's: 36.5083% (30323 rays differ) {'RayCrafter 3 / Zemax 2': 24124, 'RayCrafter 31 / Zemax 2': 2166, 'RayCrafter 19 / Zemax 2': 506, 'RayCrafter 17 / Zemax 3': 462, 'RayCrafter 23 / Zemax 2': 426}
+2026-12-08 18:02:09,147    47759 rays: 8800 clear, 36274 vignetted, 30723 missed a surface, 0 TIR (3.1 s)

@@ -1,0 +1,5 @@
+2026-12-08 17:54:27,495 == fresnel/ls_048.95um/depth_0000um: 2000 rays
+2026-12-08 17:54:43,014    ZRD read with the block reader in 12.5 s
+2026-12-08 17:56:31,082    readers: block 12.5 s, properties 108.0 s (8.6x); agree: True
+2026-12-08 17:56:32,308 WARNING 1 rays had errors; their power is 2.19e-07 of the emitted
+2026-12-08 17:56:32,318    escape fraction 0.90185, 2000 rays read, 125 s

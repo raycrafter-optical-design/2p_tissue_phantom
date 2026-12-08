@@ -8,9 +8,17 @@ reads, for each design, the inputs (``zemax_runs/z2_sequential/inputs/<design>/`
 raw output (``.../Zemax_reference_output/<set>/<design>/traced_rays.csv.gz``), never Zemax itself,
 and writes ``zemax_runs/z2_sequential/comparison/<set>/comparison.json`` and ``README.md``.
 
-**Zemax's place of a ray.** The first surface that stopped it is the smaller of its error code's
-surface (positive: it missed the surface; negative: total internal reflection there) and its
-vignetting code (the first surface whose aperture stopped it). That surface is turned into a
+**Zemax's place of a ray.** The batch trace's vignetting code is the first surface whose aperture
+stopped the ray; Zemax traces on past it, so a vignetted ray may also get an error further on.
+The error code is the *kind* of error, not a surface: 2, the ray missed a surface; 3, total
+internal reflection (Z2's quick sets, traced to every surface, show this: 2 and 3 are the only
+codes, they appear at whichever surface the ray fails, and 3 only where the index falls, with the
+direction unchanged). So the first surface that stopped a ray is its vignetting code if it has
+one (no ray in the quick sets has an error before its vignetting surface), else, for a ray with
+an error, the first surface with an error in ``per_surface.npz``. A ray with an error, no
+vignetting and no per-surface trace is ``ERROR_SURFACE_UNKNOWN``, a disagreement. (Up to
+2026-12-08 the error code was read as a surface number: 2 and 3 became the coverslip and the
+objective's front, and most rays lost inside the objective were put there.) That surface is turned into a
 ``z2_layout`` place by where it is: in front of the objective's front surface (TIR or window
 rim), the front surface itself, inside the objective, an element behind it, or the image
 surface. A ray that reaches the image unstopped is on the detector or beside it by RayCrafter's
@@ -52,6 +60,9 @@ VERDICT_ORDER = ("PASS", "REPORTED", "INCOMPLETE", "FAIL", "ERROR")  # worst las
 EXIT_STATUS = {"PASS": 0, "REPORTED": 0, "FAIL": 1, "ERROR": 2, "INCOMPLETE": 3}
 SHOWN_DISAGREEMENTS = 20
 NOT_STOPPED = -1
+UNKNOWN_SURFACE = -3  # stopped by an error at a surface the output does not give
+MISSED_SURFACE_CODE = 2  # the batch trace's error codes (see the module's description)
+TIR_CODE = 3
 
 
 # --------------------------------------------------------------------------------------------
@@ -60,18 +71,48 @@ NOT_STOPPED = -1
 
 
 def first_stopping_surface(
-    error_code: np.ndarray, vignette_code: np.ndarray
+    error_code: np.ndarray, vignette_code: np.ndarray, error_surface: np.ndarray | None = None
 ) -> tuple[np.ndarray, np.ndarray]:
-    """The first surface that stopped each ray (NOT_STOPPED if none), and whether that was a
-    total internal reflection (a negative error code at that surface)."""
+    """The first surface that stopped each ray (NOT_STOPPED if none, UNKNOWN_SURFACE if an
+    error stopped it at a surface not known), and whether that was a total internal reflection.
+
+    ``error_code`` and ``vignette_code`` are the batch trace's to the image surface;
+    ``error_surface`` is the first surface with an error (NOT_STOPPED if none,
+    UNKNOWN_SURFACE if not traced surface by surface: ``error_surfaces``)."""
     error_code = np.asarray(error_code, dtype=int)
     vignette_code = np.asarray(vignette_code, dtype=int)
+    if error_surface is None:
+        error_surface = np.where(error_code != 0, UNKNOWN_SURFACE, NOT_STOPPED)
+    error_surface = np.asarray(error_surface, dtype=int)
     big = np.iinfo(int).max
-    at_error = np.where(error_code != 0, np.abs(error_code), big)
+    at_error = np.where(error_surface > 0, error_surface, big)
     at_vignette = np.where(vignette_code > 0, vignette_code, big)
     surface = np.minimum(at_error, at_vignette)
-    tir = (error_code < 0) & (at_error == surface) & (at_error < at_vignette)
-    return np.where(surface == big, NOT_STOPPED, surface), tir
+    by_error = (error_code != 0) & (at_error < at_vignette)
+    tir = by_error & (error_code == TIR_CODE)
+    surface = np.where(surface == big, NOT_STOPPED, surface)
+    unknown = (error_code != 0) & (vignette_code <= 0) & (error_surface == UNKNOWN_SURFACE)
+    return np.where(unknown, UNKNOWN_SURFACE, surface), tir & ~unknown
+
+
+def error_surfaces(per_surface: Path, ray_ids: np.ndarray, error_code: np.ndarray) -> np.ndarray:
+    """For each ray, the first surface at which ``per_surface.npz`` has an error (NOT_STOPPED if
+    none; UNKNOWN_SURFACE for a ray with an error that is not in the file or no file)."""
+    error_code = np.asarray(error_code, dtype=int)
+    found = np.where(error_code != 0, UNKNOWN_SURFACE, NOT_STOPPED)
+    if not per_surface.is_file():
+        return found
+    with np.load(per_surface, allow_pickle=False) as data:
+        traced_ids = np.asarray(data["ray_id"])
+        surfaces = np.asarray(data["surface"])
+        errors = np.asarray(data["error_code"])  # surfaces x rays
+    has_error = (errors != 0).any(axis=0)
+    first = np.where(has_error, surfaces[np.argmax(errors != 0, axis=0)], NOT_STOPPED)
+    column = {int(ray): number for number, ray in enumerate(traced_ids)}
+    for row, ray in enumerate(np.asarray(ray_ids).tolist()):
+        if ray in column:
+            found[row] = first[column[ray]]
+    return found
 
 
 def on_image_places(
@@ -109,7 +150,8 @@ def surface_places(
     image = manifest["image_surface"]
     rows = manifest["surfaces"]
     places = np.full(surface.shape, "", dtype=object)
-    stopped = surface != NOT_STOPPED
+    places[surface == UNKNOWN_SURFACE] = layout.ERROR_SURFACE_UNKNOWN
+    stopped = surface > 0
     places[stopped & (surface < front) & tir] = layout.TIR_IN_FRONT
     places[stopped & (surface < front) & ~tir] = layout.WINDOW_RIM
     places[stopped & (surface == front)] = layout.OBJECTIVE_FRONT
@@ -118,9 +160,10 @@ def surface_places(
     for number in np.unique(surface[stopped & (surface > last) & (surface < image)]):
         row = rows[int(number)]
         places[surface == number] = layout.element_place(row["element_index"], row["element_name"])
-    if (~stopped).any():
-        places[~stopped] = on_image_places(
-            np.asarray(image_x)[~stopped], np.asarray(image_y)[~stopped], manifest
+    reached = surface == NOT_STOPPED
+    if reached.any():
+        places[reached] = on_image_places(
+            np.asarray(image_x)[reached], np.asarray(image_y)[reached], manifest
         )
     return places.astype(str)
 
@@ -208,7 +251,11 @@ def compare_design(inputs: Path, output: Path, expected_rays: int | None = None)
         return {**report, "verdict": "ERROR", "reasons": problems}
 
     ids = traced["ray_id"]
-    surface, tir = first_stopping_surface(traced["error_code"], traced["vignette_code"])
+    error_surface = error_surfaces(output / layout.PER_SURFACE_NAME, ids, traced["error_code"])
+    surface, tir = first_stopping_surface(
+        traced["error_code"], traced["vignette_code"], error_surface
+    )
+    unknown = int((surface == UNKNOWN_SURFACE).sum())
     zemax = surface_places(surface, tir, traced["x"], traced["y"], manifest)
     raycrafter = np.asarray(fates["place"])[ids].astype(str)
     rays = ids.size
@@ -270,6 +317,7 @@ def compare_design(inputs: Path, output: Path, expected_rays: int | None = None)
         "detector_fraction_zemax": detector_zemax,
         "detector_difference_points": 100.0 * difference,
         "detector_difference_max_points": 100.0 * DETECTOR_DIFFERENCE_MAX,
+        "rays_error_surface_unknown": unknown,
         "rays_past_front_in_either": int(past_front.sum()),
         "agreement_past_front": agreement_past_front,
         "detector_relative_difference": relative_difference,
@@ -369,7 +417,9 @@ def markdown(report: dict[str, Any]) -> str:
         replaced = [item["surface"] for item in zemax.get("glasses_replaced", [])]
         largest = zemax.get("index_max_difference")
         lines.append(
-            f"- {each['design']}: agreement among the {each['rays_past_front_in_either']} rays past "
+            f"- {each['design']}: {each['rays_error_surface_unknown']} rays stopped by an error "
+            f"at a surface Zemax's output does not give (no per-surface trace); agreement "
+            f"among the {each['rays_past_front_in_either']} rays past "
             f"the objective's front in either tracer {each['agreement_past_front']:.4%}; detector "
             f"relative difference {each['detector_relative_difference']:+.2%}; first lost surface "
             f"agreement {each['diagnostics']['first_lost_surface_agreement']:.4%}; largest index "

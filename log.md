@@ -435,3 +435,18 @@ folder as raw data but are not compared against or quoted.
 **Why:** the OPD Zemax reports for this DLL is the surface's sag / lambda (the DLL adds no path
 term), so it is not the objective's wavefront. Subtracting the sag would give a wavefront we had
 derived ourselves, not an independent Zemax reference.
+
+## 2026-12-08: Z2 first runs: Zemax's error code is a kind, not a surface
+**Decision:** (1) A ray's stopping surface is its vignetting code, else the first surface with an
+error in `per_surface.npz`; a ray with an error and neither gets its own place ("stopped by a ray
+error at a surface Zemax's output does not give"), counted as a disagreement. (2) Runs trace every
+ray stopped by an error and not vignetted to each surface, and the Windows-side agreement line uses it; the run summary counts missed surfaces (code 2) and TIR (code 3).
+(3) Pass criteria unchanged (99.5 % same place, 0.5 points on the detector). (4) Rerun with
+`--rays 50000` (both glass settings) as new sets.
+**Why:** `first_stopping_surface` took min(|error code|, vignette code), so codes 2 and 3 read as
+surfaces 2 (coverslip rim) and 3 (objective front). In the 6 quick runs (2 glass settings x 3 designs) the codes are only 2 and 3,
+code 3 only where the index falls, and the vignetting code equals RayCrafter's first-lost surface.
+With the codes read correctly the quick sets agree 100 % and the full sets 98.3 to 98.9 % (94.4 %
+for Lens 2 only); every remaining disagreement is a ray lost in both tools whose Zemax surface the
+first full runs did not record (519, 2685 and 600 rays). Detector share agrees to 0.000 points in
+every set.

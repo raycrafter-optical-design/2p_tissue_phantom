@@ -241,14 +241,29 @@ has **clear** (reaching the image surface) **459, 367, 258** for `--quick` and *
 for the full run (zinter_optimised, zinter_lens2_only, paraxial_design1); a few rays either way at
 clear-aperture edges are expected, hundreds are not. Output, per design:
 `zemax_runs\z2_sequential\Zemax_reference_output\<quick|full>\<design>\` with `traced_rays.csv.gz`
-(every ray's raw result), for the quick sets `per_surface.npz` (every ray at every surface: position,
-direction and codes), `system.json` (each surface as Zemax read it, with its index beside
+(every ray's raw result), `per_surface.npz` (every ray at every surface for the quick sets; otherwise the
+rays stopped by an error and not vignetted: position, direction and codes), `system.json` (each surface as Zemax read it, with its index beside
 RayCrafter's), `run.json` and `run.log`; the session's log in `zemax_runs\z2_sequential\sessions\`.
 A failed design is kept in `failed_runs\` and does not stop the others (if copying into Dropbox
 fails, the log says which temporary folder still holds the output); a done design is skipped, so
 after a fix the same command runs only what is missing (`--overwrite` redoes, moving the old output to
 `superseded\`). **Send back the printout and wait for Dropbox**; the agent then runs
 `uv run compare-sequential quick quick_model_glass full full_model_glass` on the Mac.
+
+**Rerun after 2026-12-08 (a minute or two each).** The first full sets did not trace every lost ray
+surface by surface, so for a few hundred rays per design the surface where Zemax stopped them is
+unknown. Zemax's error code says what went wrong (2: the ray missed a surface, 3: total internal
+reflection), not where; the place comes from the vignetting code or the per-surface trace. Runs now
+trace every ray stopped by an error (and not vignetted) to each surface, and the "first stopping
+surface as RayCrafter's" line printed on Windows uses that trace, so it should read near 100 %. Run
+
+```
+& "$R\run_zemax.ps1" z2 --rays 50000
+& "$R\run_zemax.ps1" z2 --rays 50000 --glass model
+```
+
+which write new sets `rays50000` and `rays50000_model_glass` (every ray of each design), then
+`uv run compare-sequential rays50000 rays50000_model_glass` on the Mac.
 
 **What counts as a pass** (per design): the place each ray ends (stopped in front of the objective, at
 its front surface, inside it, at each element behind it, the image plane, beside the detector, or on

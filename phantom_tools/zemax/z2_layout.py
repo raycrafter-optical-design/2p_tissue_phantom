@@ -20,7 +20,10 @@ sequential mode and compares each ray's fate with RayCrafter's. Three scripts sh
 - ``IMAGE_PLANE``: missed the image surface or landed outside its clear opening (RayCrafter
   calls these two ``MISSED_IMAGE`` and ``OUTSIDE_IMAGE_OPENING``; Zemax tells them apart only by
   error against vignetting, so they are one place here);
-- ``BESIDE_DETECTOR`` and ``DETECTOR``: on the image plane, beside or on the detector.
+- ``BESIDE_DETECTOR`` and ``DETECTOR``: on the image plane, beside or on the detector;
+- ``ERROR_SURFACE_UNKNOWN`` (Zemax only): stopped by a ray error (a missed surface or total
+  internal reflection) at a surface Zemax's output does not give: the batch trace's error code is
+  the kind of error, not the surface, and only ``per_surface.npz`` locates it.
 """
 
 from __future__ import annotations
@@ -43,6 +46,7 @@ MANIFEST_NAME = "manifest.json"
 # The output of one design in Zemax
 TRACED_NAME = "traced_rays.csv.gz"
 SYSTEM_NAME = "system.json"
+PER_SURFACE_NAME = "per_surface.npz"  # every ray (or some) traced to each surface in turn
 
 QUICK_RAY_COUNT = 2000  # rays of each design in ``--quick`` (``selected_rays``)
 
@@ -53,6 +57,7 @@ INSIDE_OBJECTIVE = "inside the objective (past its front, lost before the OBA)"
 IMAGE_PLANE = "image plane (missed, or outside its opening)"
 BESIDE_DETECTOR = "beside the detector"
 DETECTOR = "detector"
+ERROR_SURFACE_UNKNOWN = "stopped by a ray error at a surface Zemax's output does not give"
 
 
 def element_place(index: int, name: str) -> str:

@@ -1,0 +1,3 @@
+2026-12-08 18:01:08,367 Connected: {'zospy': '2.2.0', 'opticstudio': '24.1.3'}. Licence: PremiumEdition.
+2026-12-08 18:01:08,813 zinter_optimised: 40 surfaces, ray aiming {'before': 'Off', 'after': 'Off'}, start-surface check ok, warnings none. Nothing but the log was written.
+2026-12-08 18:01:08,813 The check's log (with any traceback) is <home> Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom\zemax_runs\z2_sequential\sessions\check_20261208T180108Z.log
