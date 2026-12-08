@@ -469,3 +469,40 @@ traced surface by surface) are the Z2 reference. Both PASS: place agreement 100 
 only) and 99.9943 % (Paraxial design 1: 2 of 35343 rays, objective front in RayCrafter against L1 in
 Zemax), detector share identical (Δ 0.000 points) in every design, with catalogue and model glass.
 **Why:** the first full sets lacked the per-surface trace for rays stopped by an error (log entry above).
+
+## 2026-12-08: WP7 user designs under scattering: set-up (#35, #36; agent's choices, logged as Rob asked)
+**Decision (Rob, 2026-12-08):** 520 nm phantom presets (fields stay at 555 nm); paraxial back aperture
+Ø20 default, Ø12 compared; H7422 acceptance as WP5's bore geometry (22 degrees half-angle at the
+cathode centre); 0.17 mm N-BK7 coverslip and the objective's immersion (air for both objectives).
+**Agent's choices:** (1) The originals are copied once to `*_scattering.raycrafter`; the copy keeps
+them unchanged and adds new named designs (S1-S3 paraxial in both back apertures, C1-C4 Cousa,
+F1-F4 follow-ups), built by `user_designs/designs.py`. (2) Coverslip Ø25 on the tissue (source
+plane 5 um in front, source medium the tissue model glass of WP5); objective in focus on the tissue
+top at 520 nm by WP5's collimation test, then refocused on the emitter at each depth by
+depth x n_air / n_tissue. Air gaps: 19.893 mm (paraxial), 20.692 mm (Cousa; the vendor's 20.006
+focuses below the tissue top). (3) The H7422 window and bore are put at WP5's distances in front of
+Rob's 3.5 x 3.5 mm detector, which stays the detector; the module's front face (16.3 mm in front of
+the cathode) would overlap Rob's L2 (11 mm), so the bore numbers say what the acceptance costs,
+not a buildable layout; the bare detector (Rob's ballistic criterion) is reported beside it.
+(4) The Cousa is marked as the back aperture (#25). (5) Main phantom l_s 97.9 um (the one Z3
+validated); 48.95 and 73.43 reported as sensitivity. Emitters: 1 um discs of radius 2 mm and
+0.25 mm. 2^20 photons a depth in 8 replicates (SE from their spread). (6) Follow-ups: positions
+found by a grid search maximising delivered/emitted averaged over 0 and 1000 um (l_s 97.9, 2 mm
+disc, 2^18 photons, the same seeds as the scoring); the shorter L1-to-cube gap is not tried, as
+Rob's gaps are already 2 and 3 mm. The search's own photons are the scoring's first seeds, so a
+follow-up's score is slightly optimistic (selection bias, well under a point).
+**Why:** Rob's decisions above; the rest are routine modelling choices to be stated on the
+write-up (Rob: log, don't ask).
+
+## 2026-12-08: WP7 results and follow-ups (#35, #36)
+**Decision:** `user_designs/results/wp7_full.json` (2^20 photons a depth, 8 replicates) is the WP7
+result; the tables (`user_designs/report/wp7_tables.md`) and `working.md`'s "Scattering" section come
+from it. With a bare detector S1 (DFM2/M) delivers 6.31 -> 5.84 % of emitted (0 -> 1000 um, 2 mm disc);
+the smaller cubes lose 29 % (DFM32R1/M) and 45 % (DFM1) of the OBA light at their entrance port. With
+the H7422 recess Rob's layouts deliver 25-40 % of the OBA light (L2 11 mm from the cathode). Follow-ups:
+F1 (detector re-placed) gains nothing, F2 (Ø2" condenser) and F3 (AC508-075 L1) lose; F4 (L2 clear of
+the H7422 module) gains 23 % (paraxial) and 11 % (Cousa) over the designs with the recess. F2's search
+optimum was at the edge of its range; a probe beyond it (`results/l2_beyond_search_range.txt`) reaches
+S1's level only with L2 about 160 mm behind the cube, so the range was not widened.
+**Why:** as the plan's WP7; the >10 % deep-delivery fall is met by the smaller cubes, the Cousa and
+most H7422 cases, which triggered the follow-ups.
