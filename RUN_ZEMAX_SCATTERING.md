@@ -359,30 +359,51 @@ there by hand. Then close OpticStudio.
 Step 2 should end with `DLL ImmersionObjective.dll loaded` and the parameter headers
 `{1: 'Objective lens focal length', 2: 'Immersion medium refractive index', ...}` ("by name"). If it
 says `DLL NOT FOUND OR NOT LOADED`, it says what to check (the folder, the file, Windows blocking it);
-send that output.
+send that output. It then traces one on-axis ray through the DLL and prints where it lands; a
+`DLL LOADED BUT A RAY FAILS` line means the DLL is listed but does not run (Visual C++ runtime, or
+Windows blocking the file).
 
 Step 3 builds, for each of four objectives (the three patent objectives with the values the repository
 and RayCrafter's catalogue use, and the Olympus 20x with its datasheet NA 1.0), and for two image-space
 media (`sample_air`: no material after the DLL surface, as in the author's sample file; `immersion`: a
 model glass of the immersion index), a system: the back aperture (2 f NA across) f in front of the DLL
-surface (radius n f), the focus n f behind it. It checks the sine condition with single real rays on
-the axis, then exports the reference set. **What counts as a pass:** the summary at the end lists all
-eight systems with `sine_condition_ok: True` (|h - f n sin(theta)| / h at most 1e-6 at every pupil
-height, every on-axis ray through the focus within 1e-6 mm) and no `FAILED` lines. The RMS wavefront
-by field is printed too: near 0 on axis is expected; off axis is what #7 compares, not a pass
-criterion. Send the printout back and wait for Dropbox. Everything is in
+surface (radius n f), the focus n f behind it. Then, with single real rays:
+
+- **Consistency (not validation):** on-axis rays at 12 pupil heights have h = f n sin(theta) to 1e-6
+  and pass through the focus. With a surface of radius n f centred on the focus this holds for *any*
+  ray that reaches the focus, so it only shows the set-up is as intended.
+- **Near-axis coma (the test of aplanatism):** the tangential offense against the sine condition,
+  OSC = (mean height of the two marginal rays - chief height) / chief height, at 0.5, 1 and 2 % of
+  the rated field. Pass: |OSC| <= 1e-3 at 1 %. Zemax's own OSCD is recorded beside it.
+- **Parameter response:** the rays are traced again with Par n, then Par f, scaled by 1.05 and the
+  radius kept. `reads_n` / `reads_f` say whether the ray directions or OPD changed, that is, whether
+  the DLL reads each parameter. `False` is a warning, not a failure, and matters for #7.
+- **Focus:** where the real rays and the paraxial marginal ray cross the axis. If the real rays miss
+  the image plane by more than 0.1 um, the wave-optics analyses are also run at Zemax's best focus
+  (Quick Focus, RMS wavefront), in `at_best_focus_not_n_f\`, labelled as such.
+
+Then it exports the reference set. **What counts as a pass:** the summary at the end lists all eight
+systems with `consistency_ok: True` and `near_axis_coma_ok: True`, and there are no `FAILED` lines.
+Report `reads_n`, `reads_f` and `focus_at_n_f` too. Notes printed with the summary: the image space is
+telecentric, and in `sample_air` Zemax's ISNA reads about NA / n (its image space has index 1). The
+RMS wavefront by field is reference data for #7, not a pass criterion. A run with anything failed goes
+to `zemax_runs\objective_dll\failed_runs\<date_time>\`, never to the append-only reference output.
+Send the printout back and wait for Dropbox. A good run is in
 
 ```
 zemax_runs\objective_dll\Zemax_reference_output\<date_time>\   summary.json  run.json  run.log
-    <objective>\<medium>\   summary.json  sine_condition*.csv  single_rays_*.csv  footprint_*.csv
+    <objective>\<medium>\   summary.json  sine_condition*.csv  near_axis_coma*.csv  axis_crossings.csv
+                            parameter_probe_rays.csv  single_rays_*.csv  footprint_*.csv
                             prescription.txt  rms_spot_vs_field.txt  rms_wavefront_vs_field.txt
                             strehl_vs_field.txt (+ _curves.csv)  system.zmx
                             field_<n>\  spot  opd_fan  wavefront_map  zernike_standard  huygens_psf
+                                        (maps and PSFs also as _grid.csv)
+                            at_best_focus_not_n_f\   only if the focus is off
 ```
 
 `--objectives nikon_cfi75_lwd16xw` and `--media sample_air` run a part; `--dll NAME` takes a DLL of
-another name. If the DLL cannot be found or every ray fails at its surface, the run stops at once and
-its output goes to `zemax_runs\objective_dll\failed_runs\`.
+another name (path, case and `.dll` do not matter). If the DLL cannot be found or loaded at the start,
+the run stops at once. A system whose rays all fail is recorded as failed and the others still run.
 
 **Licence.** The thread gives no licence for the DLL or its sample file, so the DLL is **not** put in
 this repository; each user downloads it. The numbers it produces in our runs are ours to publish, with

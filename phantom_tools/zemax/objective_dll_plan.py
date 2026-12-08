@@ -21,13 +21,24 @@ the DLL and from the sample file in the thread's archive, are
 before it, so the model is telecentric in the sample), gives the surface a radius of ``n f`` and puts
 the image ``n f`` after it, in no material (air). That set-up is copied here.
 
-The sine condition
-------------------
-For an objective that obeys it, a ray that leaves the focus at angle ``theta`` in the immersion
-medium crosses the back aperture at height ``h = f n sin(theta)`` (``n sin(theta)`` is the ray's
-NA; issue #1 writes it ``h = f sin(theta)`` with ``theta`` in air). The run traces single real rays
-from the axis of the back aperture at several heights to the image and compares ``h`` with
-``f n sin(theta)``, ``theta`` taken from the ray's direction in image space.
+What the checks can and cannot show
+-----------------------------------
+For an objective that obeys the sine condition, a ray that leaves the focus at angle ``theta`` in
+the immersion medium crosses the back aperture at height ``h = f n sin(theta)`` (``n sin(theta)``
+is the ray's NA; issue #1 writes it ``h = f sin(theta)`` with ``theta`` in air).
+
+* **On-axis ``h`` against ``f n sin(theta)`` is a consistency check, not a validation.** With a
+  collimated on-axis beam and a surface of radius ``n f`` centred on the focus, any ray that reaches
+  the focus has ``sin(theta) = h / (n f)`` by geometry, whatever the DLL does with its parameters.
+  It shows that the rays reach the focus and the set-up is the intended one, nothing more.
+* **Near-axis coma** (``near_axis_coma``) is what can tell: an aplanatic system has no coma linear
+  in field, so the tangential offense against the sine condition ``OSC = (y(+1) + y(-1)) / 2 / y(0)
+  - 1`` of a very small field must be near zero. Zemax's own ``OSCD`` operand is recorded beside it.
+* **Parameter response** (``parameter_response``): the rays are traced again with Par n changed,
+  and then with Par f changed, the surface radius fixed. If the ray directions and the OPD do not
+  change, the DLL does not read that parameter.
+* **Focus** (``axis_crossings``): where the real rays (and the paraxial marginal ray) cross the axis,
+  relative to the image plane at ``n f``.
 """
 
 from __future__ import annotations
@@ -43,8 +54,13 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 OBJECTIVES_FOLDER = REPOSITORY_ROOT / "objectives"
 RUN_FOLDER = REPOSITORY_ROOT / "zemax_runs" / "objective_dll"
 OUTPUT_FOLDER = "Zemax_reference_output"  # append-only (reference_guard.py)
+FAILED_FOLDER = "failed_runs"  # a run with any failed system or check goes here instead
 
 DLL_NAME = "ImmersionObjective.dll"
+DLL_RUN_HINT = (
+    "The DLL is listed but does not trace: check that the Microsoft Visual C++ redistributable "
+    "(x64) is installed and that Windows has not blocked the file (Properties > Unblock)."
+)
 DLL_NAME_WORDS = ("immersion",)  # a DLL whose name has these words is taken if the name differs
 # Words in the DLL's own parameter names (read from the DLL file), lower case.
 FOCAL_LENGTH_WORDS = ("focal",)
@@ -63,11 +79,25 @@ FAN_PUPIL = tuple((0.0, p) for p in (-1.0, -0.7, -0.5, 0.0, 0.5, 0.7, 1.0)) + tu
 )
 FOOTPRINT_RINGS = 8  # hexapolar rings of the footprint at the stop and at the DLL surface
 
-# |h - f n sin(theta)| / h on the axis must be below this: the model is exact by construction, so
-# anything bigger is a set-up or DLL error, not an approximation.
+# |h - f n sin(theta)| / h on the axis must be below this. By geometry this holds for any ray that
+# reaches the focus (see the module docstring): a consistency check of the set-up, not validation.
 SINE_RELATIVE_TOLERANCE = 1e-6
-# An on-axis ray must cross the axis at the image within this (mm): the focus is stigmatic.
+# An on-axis ray must cross the image plane within this of the axis (mm).
 FOCUS_TOLERANCE_MM = 1e-6
+# A real on-axis ray crossing the axis farther than this from the image plane (mm, along z) means
+# the focus is not at n f: the wave-optics analyses are then also run at Zemax's best focus. 0.1 um
+# is about a tenth of the depth of focus lambda / NA^2 at NA 0.8 to 1.0.
+FOCUS_SHIFT_TOLERANCE_MM = 1e-4
+# Near-axis coma: fields as fractions of the rated field, and the criterion. An aplanatic system's
+# tangential OSC goes to zero with the field; coma linear in field gives a constant OSC. Pass if
+# |OSC| <= COMA_OSC_TOLERANCE at COMA_CRITERION_FIELD (1 % of the rated field radius).
+NEAR_AXIS_FIELDS = (0.005, 0.01, 0.02)
+COMA_CRITERION_FIELD = 0.01
+COMA_OSC_TOLERANCE = 1e-3
+# Parameter response: each parameter is scaled by this, the surface radius kept; a parameter is
+# read if any ray's direction cosine or OPD (waves) changes by more than PARAMETER_RESPONSE_MIN.
+PARAMETER_PROBE_SCALE = 1.05
+PARAMETER_RESPONSE_MIN = 1e-9
 
 # The image-space medium after the DLL surface. "sample_air" copies the author's sample file (no
 # material); "immersion" puts a model glass of the immersion index there, as the sample would be.
@@ -241,19 +271,31 @@ def select_media(names: str | None) -> list[str]:
 # --------------------------------------------------------------------------------------------
 
 
+def normalise_dll_name(name: str) -> str:
+    """A DLL name for comparison: no folder, lower case, ending in ``.dll``."""
+    base = str(name).replace("\\", "/").rsplit("/", 1)[-1].strip().lower()
+    return base if base.endswith(".dll") else f"{base}.dll"
+
+
+def same_dll(first: str, second: str) -> bool:
+    """Whether two DLL names are the same file (``normalise_dll_name``)."""
+    return normalise_dll_name(first) == normalise_dll_name(second)
+
+
 def choose_dll(available: Iterable[str], wanted: str | None = None) -> str | None:
     """The DLL to use from OpticStudio's list of user-defined-surface DLLs, or None.
 
-    ``wanted`` (the ``--dll`` option) must be in the list. Otherwise ``ImmersionObjective.dll``
-    (case ignored), else the only name with "immersion" in it. Two such names and no exact match
-    is ambiguous: None, so that the run stops and asks for ``--dll``.
+    Names are compared loosely (``normalise_dll_name``: no folder, case ignored, ``.dll``
+    optional). ``wanted`` (the ``--dll`` option) must be in the list. Otherwise
+    ``ImmersionObjective.dll``, else the only name with "immersion" in it. Two such names and no
+    exact match is ambiguous: None, so that the run stops and asks for ``--dll``.
     """
     names = [str(name) for name in available]
-    lowered = {name.lower(): name for name in names}
+    by_key = {normalise_dll_name(name): name for name in names}
     if wanted:
-        return lowered.get(wanted.lower())
-    if DLL_NAME.lower() in lowered:
-        return lowered[DLL_NAME.lower()]
+        return by_key.get(normalise_dll_name(wanted))
+    if normalise_dll_name(DLL_NAME) in by_key:
+        return by_key[normalise_dll_name(DLL_NAME)]
     candidates = [name for name in names if all(w in name.lower() for w in DLL_NAME_WORDS)]
     return candidates[0] if len(candidates) == 1 else None
 
@@ -387,6 +429,153 @@ def sine_condition_verdict(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "edge_ray_na": edge[0]["ray_na"] if edge else None,
         "tolerance_relative": SINE_RELATIVE_TOLERANCE,
         "tolerance_focus_mm": FOCUS_TOLERANCE_MM,
+        "meaning": "consistency of the set-up only: holds by geometry for any ray reaching the "
+        "focus of a surface of radius n f (see the module docstring)",
+    }
+
+
+def all_rays_failed(rays: list[dict[str, Any]]) -> bool:
+    """Whether every ray has a non-zero error code (the DLL is listed but does not trace)."""
+    return bool(rays) and all(int(ray.get("ErrorCode", 0) or 0) for ray in rays)
+
+
+# --------------------------------------------------------------------------------------------
+# The checks that can tell: focus, near-axis coma, parameter response
+# --------------------------------------------------------------------------------------------
+
+
+def axis_crossing_mm(y_mm: float, m: float, n: float) -> float | None:
+    """Where a ray in the meridional plane crosses the axis, along z from the image plane (mm).
+
+    ``y_mm`` is its height at the image plane and ``(m, n)`` its direction cosines there. Positive
+    is beyond the image plane. None for a ray parallel to the axis.
+    """
+    if not m:
+        return None
+    return -y_mm * n / m
+
+
+def axis_crossings(rays: list[dict[str, Any]], kind: str) -> list[dict[str, Any]]:
+    """Per on-axis ray (``py``, ``Y``, ``M``, ``N`` at the image): its axis crossing."""
+    rows = []
+    for ray in rays:
+        failed = int(ray.get("ErrorCode", 0) or 0)
+        crossing = (
+            None if failed else axis_crossing_mm(float(ray["Y"]), float(ray["M"]), float(ray["N"]))
+        )
+        rows.append({"kind": kind, "py": float(ray["py"]), "crossing_from_image_mm": crossing})
+    return rows
+
+
+def focus_verdict(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Whether the real on-axis rays focus at the image plane, and the marginal ray's crossing."""
+    real = [r for r in rows if r["kind"] == "real" and r["crossing_from_image_mm"] is not None]
+    worst = max((abs(r["crossing_from_image_mm"]) for r in real), default=None)
+    marginal = [r for r in real if r["py"] == max((x["py"] for x in real), default=None)]
+    paraxial = [r for r in rows if r["kind"] == "paraxial"]
+    return {
+        "at_image_plane": worst is not None and worst <= FOCUS_SHIFT_TOLERANCE_MM,
+        "max_real_crossing_from_image_mm": worst,
+        "real_marginal_crossing_from_image_mm": (
+            marginal[0]["crossing_from_image_mm"] if marginal else None
+        ),
+        "paraxial_marginal_crossing_from_image_mm": (
+            paraxial[-1]["crossing_from_image_mm"] if paraxial else None
+        ),
+        "tolerance_mm": FOCUS_SHIFT_TOLERANCE_MM,
+    }
+
+
+def near_axis_coma(rays: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Tangential offense against the sine condition at each near-axis field.
+
+    Parameters
+    ----------
+    rays : list of dict
+        Rays at the image with ``hy`` (normalised field), ``py`` (-1, 0 or 1, ``px`` = 0), ``Y``
+        and ``ErrorCode``.
+
+    Returns
+    -------
+    list of dict
+        Per field: the chief ray's height, the mean height of the two marginal rays, the tangential
+        coma ``mean - chief`` (mm) and ``OSC = coma / chief``. Taking the mean of the +1 and -1 rays
+        removes defocus and spherical aberration to first order.
+    """
+    by_field: dict[float, dict[float, dict[str, Any]]] = {}
+    for ray in rays:
+        by_field.setdefault(float(ray["hy"]), {})[float(ray["py"])] = ray
+    rows = []
+    for hy, fan in sorted(by_field.items()):
+        needed = [fan.get(p) for p in (-1.0, 0.0, 1.0)]
+        if any(r is None or int(r.get("ErrorCode", 0) or 0) for r in needed):
+            rows.append({"hy": hy, "error": "a ray is missing or failed", "osc": None})
+            continue
+        chief = float(fan[0.0]["Y"])
+        mean = (float(fan[1.0]["Y"]) + float(fan[-1.0]["Y"])) / 2.0
+        coma = mean - chief
+        rows.append(
+            {
+                "hy": hy,
+                "chief_y_mm": chief,
+                "marginal_mean_y_mm": mean,
+                "tangential_coma_mm": coma,
+                "osc": coma / chief if chief else None,
+            }
+        )
+    return rows
+
+
+def coma_verdict(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Pass if ``|OSC| <= COMA_OSC_TOLERANCE`` at ``COMA_CRITERION_FIELD``.
+
+    ``osc_ratio_double_field`` (OSC at twice the field over OSC at the field) is about 1 for coma
+    linear in field and about 2 for the next order, which an aplanatic system has.
+    """
+    by_hy = {row["hy"]: row for row in rows}
+    at = by_hy.get(COMA_CRITERION_FIELD, {})
+    osc = at.get("osc")
+    double = by_hy.get(2 * COMA_CRITERION_FIELD, {}).get("osc")
+    ok = osc is not None and abs(osc) <= COMA_OSC_TOLERANCE
+    return {
+        "ok": ok,
+        "osc_at_criterion_field": osc,
+        "criterion_field": COMA_CRITERION_FIELD,
+        "tolerance": COMA_OSC_TOLERANCE,
+        "osc_ratio_double_field": double / osc if osc and double is not None else None,
+        "problems": [] if ok else [f"near-axis OSC {osc} at hy {COMA_CRITERION_FIELD}"],
+    }
+
+
+RESPONSE_COLUMNS = ("L", "M", "N", "opd")
+
+
+def parameter_response(base: list[dict[str, Any]], changed: list[dict[str, Any]]) -> dict[str, Any]:
+    """How much the rays changed when one DLL parameter was changed (the same rays, in order).
+
+    ``reads_parameter`` is True if any direction cosine or OPD changed by more than
+    ``PARAMETER_RESPONSE_MIN``; failed rays are counted separately.
+    """
+    largest: dict[str, float] = {}
+    for column in RESPONSE_COLUMNS:
+        differences = [
+            abs(float(after[column]) - float(before[column]))
+            for before, after in zip(base, changed)
+            if not before.get("ErrorCode")
+            and not after.get("ErrorCode")
+            and before.get(column) is not None
+            and after.get(column) is not None
+        ]
+        largest[column] = max(differences, default=0.0)
+    newly_failed = sum(
+        1
+        for before, after in zip(base, changed)
+        if after.get("ErrorCode") and not before.get("ErrorCode")
+    )
+    return {
+        "max_change": largest,
+        "rays_failing_after_change": newly_failed,
+        "reads_parameter": max(largest.values()) > PARAMETER_RESPONSE_MIN or newly_failed > 0,
     }
 
 
@@ -421,8 +610,13 @@ def plan_text(specs: list[ObjectiveSpec], media: list[str]) -> str:
     lines = [
         f"DLL: {DLL_NAME} (user-defined surface; Par 1 = f, Par 2 = n, checked by name)",
         f"Wavelength {WAVELENGTH_UM} um; image-space media: {', '.join(media)}",
-        f"Sine-condition rays at py = {list(PUPIL_HEIGHTS)} "
-        f"(pass: |h - f n sin(theta)| / h <= {SINE_RELATIVE_TOLERANCE:g})",
+        f"Consistency (not validation): on-axis rays at py = {list(PUPIL_HEIGHTS)}, "
+        f"|h - f n sin(theta)| / h <= {SINE_RELATIVE_TOLERANCE:g}",
+        f"Near-axis coma: tangential OSC at hy = {list(NEAR_AXIS_FIELDS)} of the rated field; "
+        f"pass |OSC| <= {COMA_OSC_TOLERANCE:g} at hy = {COMA_CRITERION_FIELD}; Zemax OSCD recorded",
+        f"Parameter response: Par n and Par f each scaled by {PARAMETER_PROBE_SCALE}, radius fixed",
+        f"Focus: real and paraxial axis crossings; best focus also if off by > "
+        f"{FOCUS_SHIFT_TOLERANCE_MM:g} mm",
         "",
     ]
     for spec in specs:
@@ -439,9 +633,9 @@ def plan_text(specs: list[ObjectiveSpec], media: list[str]) -> str:
         )
     lines.append("")
     lines.append(
-        "Each objective and medium: prescription, system numbers, sine-condition rays, ray fans "
+        "Each objective and medium: prescription, system numbers, the checks above, ray fans "
         "at every field, footprints at the stop and the DLL surface, spot, wavefront map, "
         "Zernike, OPD fan and Huygens PSF at every field, RMS spot / RMS wavefront / Strehl "
-        "against field, system.zmx."
+        "against field (maps and PSFs also as grids), system.zmx."
     )
     return "\n".join(lines)

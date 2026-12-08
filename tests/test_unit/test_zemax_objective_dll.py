@@ -1,6 +1,7 @@
 """The virtual-objective DLL run (issue #5): its plan and checks, on synthetic rays (no Zemax)."""
 
 import math
+from pathlib import Path
 
 import pytest
 
@@ -171,31 +172,107 @@ def fake_zemax(dlls=("ImmersionObjective.dll",)):
     surface.GetSurfaceCell.side_effect = cell
     oss.MFE.GetOperandValue.return_value = 1.0
     oss.LDE.NumberOfSurfaces = 4
+    oss.save_as.side_effect = lambda path: Path(path).write_text("system")
     return zos, oss
+
+
+def fake_trace_for(spec, fail_all=False):
+    """A ``trace`` of an exact aplanatic lens with no field aberrations (chief height y = K hy)."""
+
+    def fake_trace(run, hx, hy, px, py, surface, rays_type="Real"):
+        rays = aplanatic_rays(spec, [abs(p) for p in py])
+        for ray, x, y, field_x, field_y in zip(rays, px, py, hx, hy):
+            ray.update(hx=field_x, hy=field_y, px=x, py=y, X=0.0, Z=0.0, opd=0.0, vignetteCode=0)
+            ray["Y"] = 0.3 * field_y  # every ray of a field meets the chief ray: no coma
+            if surface != "Image":
+                ray["Y"] = y * spec.back_aperture_diameter_mm / 2
+            if fail_all:
+                ray["ErrorCode"] = 5
+        return rays
+
+    return fake_trace
 
 
 def test_one_system_runs_end_to_end_on_a_fake_zemax(tmp_path, monkeypatch):
     zos, oss = fake_zemax()
     spec = plan.load_objective("olympus_lumplfln40xw")
-
-    def fake_trace(run, hx, hy, px, py, surface):
-        rays = aplanatic_rays(spec, py)
-        for ray, x, y, field_x, field_y in zip(rays, px, py, hx, hy):
-            ray.update(hx=field_x, hy=field_y, px=x, X=0.0, Z=0.0, opd=0.0, vignetteCode=0)
-            if surface != "Image":
-                ray["Y"] = y * spec.back_aperture_diameter_mm / 2
-        return rays
-
-    monkeypatch.setattr(script, "trace", fake_trace)
+    monkeypatch.setattr(script, "trace", fake_trace_for(spec))
     monkeypatch.setattr(script, "run_analysis", lambda run, relative, name, values: None)
     run = script.Run(zos, oss, tmp_path, {})
     summary = script.one_system(run, spec, "sample_air", "ImmersionObjective.dll", tmp_path)
     assert summary["sine_condition"]["ok"], summary["sine_condition"]
+    assert summary["near_axis_coma"]["ok"], summary["near_axis_coma"]
+    assert summary["focus"]["at_image_plane"] and "best_focus" not in summary
+    # the fake's rays do not change with the parameters: flagged, as a warning only
+    assert summary["parameter_response"]["index"]["reads_parameter"] is False
+    assert any("Par index" in warning for warning in run.warnings)
     assert summary["readback"]["dll"]["parameter_columns_found"] == "by name"
-    assert (tmp_path / "olympus_lumplfln40xw/sample_air/sine_condition.csv").is_file()
-    assert (tmp_path / "olympus_lumplfln40xw/sample_air/footprint_stop.csv").is_file()
-    assert (tmp_path / "olympus_lumplfln40xw/sample_air/summary.json").is_file()
-    assert [step for step in run.failed if "system.zmx" not in step] == []
+    folder = tmp_path / "olympus_lumplfln40xw/sample_air"
+    for name in (
+        "sine_condition.csv",
+        "footprint_stop.csv",
+        "summary.json",
+        "system.zmx",
+        "near_axis_coma.csv",
+        "axis_crossings.csv",
+        "parameter_probe_rays.csv",
+    ):
+        assert (folder / name).is_file(), name
+    assert run.failed == []
+
+
+def test_a_system_whose_rays_all_fail_does_not_stop_the_run(tmp_path, monkeypatch):
+    zos, oss = fake_zemax()
+    specs = plan.select_objectives("olympus_lumplfln40xw,nikon_cfi75_lwd16xw")
+    good = fake_trace_for(specs[1])
+    bad = fake_trace_for(specs[0], fail_all=True)
+    calls = {"system": 0}
+    original_build = script.build_system
+
+    def build(run, spec, medium, dll_name):
+        calls["spec"] = spec.key
+        return original_build(run, spec, medium, dll_name)
+
+    def trace(run, *arguments, **keywords):
+        return (bad if calls.get("spec") == specs[0].key else good)(run, *arguments, **keywords)
+
+    monkeypatch.setattr(script, "build_system", build)
+    monkeypatch.setattr(script, "trace", trace)
+    monkeypatch.setattr(script, "run_analysis", lambda run, relative, name, values: None)
+    run = script.Run(zos, oss, tmp_path, {})
+    options = script.build_parser().parse_args(
+        ["--objectives", "olympus_lumplfln40xw,nikon_cfi75_lwd16xw", "--media", "sample_air"]
+    )
+    summary = script.run_all(run, options)
+    assert list(summary) == ["nikon_cfi75_lwd16xw/sample_air"]
+    assert any("olympus_lumplfln40xw/sample_air: SystemFailed" in step for step in run.failed)
+
+
+def test_a_failed_run_goes_to_failed_runs_not_the_reference_output(tmp_path, monkeypatch):
+    zos, oss = fake_zemax()
+    spec = plan.load_objective("olympus_lumplfln40xw")
+    monkeypatch.setattr(script, "connect", lambda: (zos, oss))
+    monkeypatch.setattr(script, "software_versions", lambda zos: {"zospy": "fake"})
+    monkeypatch.setattr(plan, "RUN_FOLDER", tmp_path)
+    monkeypatch.setattr(script, "run_analysis", lambda run, relative, name, values: None)
+    monkeypatch.setattr(script, "trace", fake_trace_for(spec))
+    arguments = ["--objectives", "olympus_lumplfln40xw", "--media", "sample_air"]
+    assert script.main(arguments) == 0
+    assert [p.name for p in tmp_path.iterdir()] == [plan.OUTPUT_FOLDER]
+    monkeypatch.setattr(script, "trace", fake_trace_for(spec, fail_all=True))
+    assert script.main(arguments) == 1
+    assert (tmp_path / plan.FAILED_FOLDER).is_dir()
+
+
+def test_check_traces_one_ray_through_the_dll(monkeypatch, caplog):
+    zos, oss = fake_zemax()
+    spec = plan.all_objectives()[0]
+    monkeypatch.setattr(script, "connect", lambda: (zos, oss))
+    monkeypatch.setattr(script, "software_versions", lambda zos: {"zospy": "fake"})
+    monkeypatch.setattr(script, "trace", fake_trace_for(spec))
+    assert script.main(["--check"]) == 0
+    monkeypatch.setattr(script, "trace", fake_trace_for(spec, fail_all=True))
+    assert script.main(["--check"]) == 1
 
 
 def test_a_missing_dll_stops_with_what_to_check(tmp_path):
@@ -204,3 +281,57 @@ def test_a_missing_dll_stops_with_what_to_check(tmp_path):
     run = script.Run(zos, oss, tmp_path, {})
     with pytest.raises(script.DllNotLoaded, match="ImmersionObjective.dll"):
         script.find_dll(run, None)
+
+
+def test_dll_names_match_loosely():
+    assert (
+        plan.choose_dll(["IMMERSIONOBJECTIVE.DLL"], "immersionobjective")
+        == "IMMERSIONOBJECTIVE.DLL"
+    )
+    assert plan.choose_dll(
+        ["ImmersionObjective.dll"], "C:\\Zemax\\DLL\\Surfaces\\ImmersionObjective.dll"
+    )
+    assert plan.same_dll("Surfaces/ImmersionObjective.dll", "immersionobjective")
+    assert not plan.same_dll("ImmersionObjective.dll", "Immersion.dll")
+
+
+def test_axis_crossings_and_focus_verdict():
+    # a ray at y = 1 um above the axis at the image, going down at M = -0.5: crosses 1.732 um on
+    assert plan.axis_crossing_mm(0.001, -0.5, math.sqrt(0.75)) == pytest.approx(
+        0.001 * math.sqrt(3)
+    )
+    assert plan.axis_crossing_mm(0.0, 0.0, 1.0) is None
+    rays = [{"py": 1.0, "Y": 0.001, "M": -0.5, "N": math.sqrt(0.75)}]
+    verdict = plan.focus_verdict(plan.axis_crossings(rays, "real"))
+    assert not verdict["at_image_plane"]
+    assert verdict["real_marginal_crossing_from_image_mm"] == pytest.approx(0.001 * math.sqrt(3))
+    in_focus = [{"py": 1.0, "Y": 0.0, "M": -0.5, "N": math.sqrt(0.75)}]
+    assert plan.focus_verdict(plan.axis_crossings(in_focus, "real"))["at_image_plane"]
+
+
+def near_axis_rays(coma_per_field):
+    """Fans at the near-axis fields whose tangential coma is ``coma_per_field(hy)`` (mm)."""
+    rays = []
+    for hy in plan.NEAR_AXIS_FIELDS:
+        chief = 0.5 * hy
+        for py in (-1.0, 0.0, 1.0):
+            y = chief if py == 0 else chief + coma_per_field(hy) + 0.01 * py  # 0.01: defocus
+            rays.append({"hy": hy, "py": py, "Y": y, "ErrorCode": 0})
+    return rays
+
+
+def test_near_axis_coma_tells_aplanatic_from_linear_coma():
+    aplanatic = plan.coma_verdict(plan.near_axis_coma(near_axis_rays(lambda hy: 1e-3 * hy**2)))
+    assert aplanatic["ok"] and aplanatic["osc_ratio_double_field"] == pytest.approx(2.0)
+    linear = plan.coma_verdict(plan.near_axis_coma(near_axis_rays(lambda hy: 0.01 * 0.5 * hy)))
+    assert not linear["ok"] and linear["osc_at_criterion_field"] == pytest.approx(0.01)
+    assert linear["osc_ratio_double_field"] == pytest.approx(1.0)
+
+
+def test_parameter_response():
+    base = [{"L": 0.0, "M": -0.5, "N": 0.866, "opd": 0.0, "ErrorCode": 0}]
+    assert not plan.parameter_response(base, [dict(base[0])])["reads_parameter"]
+    moved = [{**base[0], "M": -0.49}]
+    found = plan.parameter_response(base, moved)
+    assert found["reads_parameter"] and found["max_change"]["M"] == pytest.approx(0.01)
+    assert plan.parameter_response(base, [{**base[0], "ErrorCode": 3}])["reads_parameter"]
