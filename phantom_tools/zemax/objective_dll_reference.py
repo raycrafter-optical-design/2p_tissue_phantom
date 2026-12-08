@@ -634,6 +634,9 @@ def window_analyses(
 SYSTEM_NOTES = [
     "Image space is telecentric: the stop is at the DLL surface's front focal plane (f before it).",
     "In sample_air the image space has index 1, so Zemax's ISNA reads about NA / n, not the NA.",
+    "The on-axis h = f n sin(theta) check holds by geometry for any ray reaching the focus of a "
+    "surface of radius n f: it checks the set-up, not the DLL. The near-axis coma and the "
+    "parameter response are what test the DLL.",
     "The OPD Zemax reports equals the DLL surface's sag / lambda (n f (1 - cos theta) at the pupil "
     "edge, ~1700 waves RMS on the axis) in both media in run 20261208_150126: the DLL appears to "
     "add no path term, so Zemax's wavefront, Zernike, PSF and Strehl exports are not the "

@@ -395,7 +395,8 @@ Then it exports the reference set. **What counts as a pass:** the summary at the
 systems with `consistency_ok: True` and `near_axis_coma_ok: True`, and there are no `FAILED` lines.
 Report `reads_n`, `reads_f` and `focus_at_n_f` too. Notes printed with the summary: the image space is
 telecentric, and in `sample_air` Zemax's ISNA reads about NA / n (its image space has index 1). The
-RMS wavefront by field is reference data for #7, not a pass criterion. A run with anything failed goes
+RMS wavefront by field is raw Zemax output, not the objective's wavefront (see above), and not a
+pass criterion. A run with anything failed goes
 to `zemax_runs\objective_dll\failed_runs\<date_time>\`, never to the append-only reference output.
 Send the printout back and wait for Dropbox. A good run is in
 
