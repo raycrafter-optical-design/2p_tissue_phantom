@@ -217,6 +217,11 @@ def compare_design(inputs: Path, output: Path, expected_rays: int | None = None)
     detector_raycrafter = float((raycrafter == layout.DETECTOR).mean())
     detector_zemax = float((zemax == layout.DETECTOR).mean())
     difference = detector_zemax - detector_raycrafter
+    # Reported only: agreement among the rays past the objective's front surface in either tracer
+    in_front = (layout.TIR_IN_FRONT, layout.WINDOW_RIM, layout.OBJECTIVE_FRONT)
+    past_front = ~np.isin(raycrafter, in_front) | ~np.isin(zemax, in_front)
+    agreement_past_front = float(agree[past_front].mean()) if past_front.any() else float("nan")
+    relative_difference = difference / detector_raycrafter if detector_raycrafter else float("nan")
     verdict = design_verdict(manifest["real_lenses"], agreement, difference)
 
     pairs = Counter(zip(raycrafter[~agree].tolist(), zemax[~agree].tolist()))
@@ -265,6 +270,9 @@ def compare_design(inputs: Path, output: Path, expected_rays: int | None = None)
         "detector_fraction_zemax": detector_zemax,
         "detector_difference_points": 100.0 * difference,
         "detector_difference_max_points": 100.0 * DETECTOR_DIFFERENCE_MAX,
+        "rays_past_front_in_either": int(past_front.sum()),
+        "agreement_past_front": agreement_past_front,
+        "detector_relative_difference": relative_difference,
         "verdict": verdict,
         "reasons": reasons,
         "places": places,
@@ -307,8 +315,12 @@ def compare_set(run_set: str, root: Path = layout.Z2_FOLDER) -> dict[str, Any]:
     designs = []
     for key in layout.DESIGN_KEYS:
         output = layout.output_folder(key, run_set, root)
-        if not (output / layout.TRACED_NAME).is_file():
-            designs.append({"design": key, "verdict": "INCOMPLETE", "reasons": ["no output"]})
+        if not layout.is_done(key, run_set, root):
+            failed = sorted((root / "failed_runs" / run_set).glob(f"*/{key}"))
+            reason = (
+                f"failed in Zemax: see {failed[-1].relative_to(root)}" if failed else "no output"
+            )
+            designs.append({"design": key, "verdict": "INCOMPLETE", "reasons": [reason]})
             continue
         try:
             notes = zemax_notes(output)
@@ -348,6 +360,21 @@ def markdown(report: dict[str, Any]) -> str:
             f"| {each['design']} | **{each['verdict']}** | {each['rays_compared']} | "
             f"{each['agreement']:.4%} | {each['detector_fraction_raycrafter']:.4f} | "
             f"{each['detector_fraction_zemax']:.4f} | {each['detector_difference_points']:+.3f} |"
+        )
+    lines += ["", "Reported only (not in the verdict):", ""]
+    for each in report["designs"]:
+        if "agreement" not in each:
+            continue
+        zemax = each.get("zemax", {})
+        replaced = [item["surface"] for item in zemax.get("glasses_replaced", [])]
+        largest = zemax.get("index_max_difference")
+        lines.append(
+            f"- {each['design']}: agreement among the {each['rays_past_front_in_either']} rays past "
+            f"the objective's front in either tracer {each['agreement_past_front']:.4%}; detector "
+            f"relative difference {each['detector_relative_difference']:+.2%}; first lost surface "
+            f"agreement {each['diagnostics']['first_lost_surface_agreement']:.4%}; largest index "
+            f"difference {'n/a' if largest is None else f'{largest:.2e}'}; model glass on surfaces "
+            f"{replaced or 'none'}; Zemax warnings: {'; '.join(zemax.get('warnings', [])) or 'none'}"
         )
     for each in report["designs"]:
         if not each.get("disagreements"):

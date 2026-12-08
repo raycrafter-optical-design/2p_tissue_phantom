@@ -126,6 +126,8 @@ def test_compare_design_agreement_threshold(tmp_path, wrong, verdict):
         {"raycrafter": layout.DETECTOR, "zemax": layout.element_place(2, "Lens"), "rays": wrong}
     ]
     assert result["diagnostics"]["raycrafter_places_against_its_surface_trace"] < 1.0
+    assert result["agreement_past_front"] == pytest.approx(1 - wrong / 400)  # 600 stop at the front
+    assert result["detector_relative_difference"] == pytest.approx(-wrong / 400)
 
 
 def test_compare_design_detector_share_alone_fails(tmp_path):
@@ -312,3 +314,104 @@ def test_selected_rays_spread_through_the_file():
     assert layout.selected_rays(10, None).tolist() == list(range(10))
     assert layout.selected_rays(10, 20).tolist() == list(range(10))
     assert layout.selected_rays(101, 5).tolist() == [0, 25, 50, 75, 100]
+
+
+# ------------------------------------------------------------------ review of PR #58
+
+
+def test_a_result_not_read_or_a_batch_not_completed_is_fatal():
+    run, batch = fake_run(1.0)
+    rays = {
+        name: np.full(2, value)
+        for name, value in dict(x=0.0, y=0.0, z=0.0, L=0.0, M=0.0, N=1.0).items()
+    }
+    batch.ReadNextResult = lambda: (False, 1, 0, 0) + (0.0,) * 10
+    with pytest.raises(RuntimeError, match="no result"):
+        trace.trace_direct(run, rays, to_surface=1)
+    run, batch = fake_run(1.0)
+    batch.RunAndWaitForCompletion = lambda: False
+    with pytest.raises(RuntimeError, match="did not complete"):
+        trace.trace_direct(run, rays, to_surface=1)
+
+
+def test_attempt_reports_the_exception(caplog):
+    from phantom_tools.zemax.zemax_session import Run
+
+    run = Run(None, None, Path("."), {})
+
+    def broken():
+        raise ValueError("glass SSL2 unknown")
+
+    with caplog.at_level("ERROR", logger="phantom_zemax"):
+        assert run.attempt("load", broken) is None
+    assert "glass SSL2 unknown" in caplog.text and run.failed == ["load"]
+
+
+def test_surface_agreement_on_the_committed_inputs():
+    key = layout.DESIGN_KEYS[0]
+    _, rays = trace.load_inputs(key)
+    with np.load(layout.inputs_folder(key) / layout.RAYCRAFTER_NAME) as data:
+        first_lost = data["first_lost_surface"][rays["ray_id"]]
+    replies = [(True, n + 1, 0, max(int(s), 0)) + (0.0,) * 10 for n, s in enumerate(first_lost)]
+    assert trace.surface_agreement(key, rays["ray_id"], replies)["fraction"] == 1.0
+    replies[0] = (True, 1, 0, 2) + (0.0,) * 10  # ray 0 stopped at surface 2 instead
+    found = trace.surface_agreement(key, rays["ray_id"], replies)
+    assert found["differing"] == 1
+
+
+def test_trace_every_surface_saves_each_surface(tmp_path):
+    from phantom_tools.zemax.zemax_session import Run
+
+    fake, _ = fake_run(1.0)
+    run = Run(fake.zos, fake.oss, tmp_path, {})
+    rays = {
+        name: np.full(3, value)
+        for name, value in dict(ray_id=0, x=0.0, y=0.0, z=0.0, L=0.0, M=0.0, N=1.0).items()
+    }
+    trace.trace_every_surface(run, rays, image=4, start=0)
+    with np.load(tmp_path / trace.PER_SURFACE_NAME) as data:
+        assert data["surface"].tolist() == [1, 2, 3, 4] and data["x"].shape == (4, 3)
+
+
+def test_object_surface_index_falls_back_with_a_warning():
+    from phantom_tools.zemax.zemax_session import Run
+
+    wavelength = SimpleNamespace(Wavelength=0.52)
+    oss = SimpleNamespace(
+        SystemData=SimpleNamespace(Wavelengths=SimpleNamespace(GetWavelength=lambda n: wavelength))
+    )
+    run = Run(None, oss, Path("."), {})
+    manifest = {
+        "wavelength_um": 0.52,
+        "surfaces": [
+            {"index_after": 1.335, "model_glass_fallback": {"nd": 1.33, "vd": 64.0, "dpgf": 0.0}},
+            {"index_after": 1.0, "model_glass_fallback": None},
+        ],
+    }
+    rows = [
+        {"surface": 0, "index": "unreadable: no", "material": "MODEL"},
+        {"surface": 1, "index": 1.0},
+    ]
+    trace.check_system(run, manifest, rows)
+    assert not run.failed and rows[0]["index"] == 1.335 and run.warnings
+
+
+def test_run_json_is_copied_last(tmp_path, monkeypatch):
+    for name in ("run.json", "a.csv.gz", "system.json"):
+        (tmp_path / name).write_text(name)
+    copied = []
+    monkeypatch.setattr(
+        trace.shutil, "copyfile", lambda source, target: copied.append(Path(source).name)
+    )
+    trace.copy_output(tmp_path, tmp_path / "out", {"run.json", "a.csv.gz", "system.json"})
+    assert copied[-1] == "run.json"
+
+
+def test_failed_design_points_at_failed_runs(tmp_path):
+    (tmp_path / "failed_runs" / "quick" / "20261209T100000Z" / "zinter_optimised").mkdir(
+        parents=True
+    )
+    report = compare.compare_set("quick", tmp_path)
+    reasons = {each["design"]: each["reasons"][0] for each in report["designs"]}
+    assert reasons["zinter_optimised"].startswith("failed in Zemax: see failed_runs")
+    assert reasons["paraxial_design1"] == "no output"

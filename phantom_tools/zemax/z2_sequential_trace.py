@@ -55,6 +55,7 @@ import shutil
 import sys
 import tempfile
 import time
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -64,6 +65,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from phantom_tools.zemax import z2_layout as layout  # noqa: E402
+from phantom_tools.zemax.compare_sequential import first_stopping_surface  # noqa: E402
 from phantom_tools.zemax.zemax_session import (  # noqa: E402
     LOG,
     Run,
@@ -75,6 +77,7 @@ from phantom_tools.zemax.zemax_session import (  # noqa: E402
     start_logging,
 )
 
+PER_SURFACE_NAME = "per_surface.npz"  # --quick: every ray at every surface
 CHUNK_RAYS = 10_000  # rays per batch ray trace
 WAVE_NUMBER = 1  # the .zmx has one wavelength
 START_CHECK_TOLERANCE_MM = 1e-6
@@ -250,7 +253,7 @@ def set_glasses(run: Run, manifest: dict[str, Any], mode: str) -> list[dict[str,
         glass = ours.get("model_glass_fallback")
         if glass is None:
             continue
-        if mode == "model" or index_lacking(row):
+        if mode == "model" or (row["surface"] != 0 and index_lacking(row)):
             apply_model_glass(run, row["surface"], glass)
             changed.append(
                 {"surface": row["surface"], "material_in_file": row["material"], **glass}
@@ -276,6 +279,14 @@ def check_system(run: Run, manifest: dict[str, Any], rows: list[dict[str, Any]])
         run.fatal(f"wavelength {wavelength} um, the manifest {manifest['wavelength_um']} um")
     differences = []
     for row, ours in zip(rows, manifest["surfaces"]):
+        if row["surface"] == 0 and index_lacking(row):
+            # INDX may not report the object space; the object glass is then taken as written
+            run.warn(
+                f"INDX gave {row['index']!r} for the object surface: RayCrafter's index "
+                f"{ours['index_after']} is assumed for it"
+            )
+            row["index_assumed_from_raycrafter"] = True
+            row["index"] = ours["index_after"]
         if ours.get("model_glass_fallback") is not None and index_lacking(row):
             run.fatal(f"surface {row['surface']}: no index for {row['material']!r}")
             continue
@@ -329,13 +340,20 @@ def trace_direct(
                 )
                 if added is False:
                     raise RuntimeError(f"AddRay refused ray {number}")
-            tool.RunAndWaitForCompletion()
+            if tool.RunAndWaitForCompletion() is False:
+                raise RuntimeError(f"rays {first} to {last}: the batch ray trace did not complete")
             batch.StartReadingResults()
             chunk = []
             for _ in range(first, last):
                 reply = tuple(batch.ReadNextResult())
                 if len(reply) != len(RESULT_COLUMNS):
                     raise RuntimeError(f"ReadNextResult gave {len(reply)} values: {reply}")
+                # ``ok`` is ReadNextResult's own return: a result was read (Z0's probe: True, with
+                # the error and vignetting codes given separately), not "traced without error"
+                if not reply[0]:
+                    raise RuntimeError(
+                        f"ReadNextResult read no result for ray {first + len(chunk)}"
+                    )
                 chunk.append(reply)
             # Zemax numbers the rays of each batch in the order they were added
             numbers = np.array([reply[1] for reply in chunk])
@@ -447,6 +465,23 @@ def trace_design(run: Run, key: str, limit: int | None, work: Path) -> dict[str,
     summary = {**summary_of(replies), "trace_seconds": round(trace_seconds, 2)}
     if summary["rays"] != len(rays["x"]):
         run.fatal(f"read {summary['rays']} results for {len(rays['x'])} rays")
+    try:
+        summary["surface_agreement"] = surface_agreement(key, rays["ray_id"], replies)
+        agreement = summary["surface_agreement"]
+        LOG.info(
+            "   first stopping surface as RayCrafter's: %.4f%% (%d rays differ) %s",
+            100 * agreement["fraction"],
+            agreement["differing"],
+            agreement["most_common"] or "",
+        )
+    except Exception as error:  # noqa: BLE001  (a check only; the comparison does it again)
+        run.warn(f"the surface check could not be made: {error}")
+    if limit is not None and limit <= layout.QUICK_RAY_COUNT:
+        LOG.info("   tracing the same rays to each of surfaces 1 to %d", image)
+        try:
+            trace_every_surface(run, rays, image, manifest["start_surface"])
+        except Exception as error:  # noqa: BLE001  (extra data; the main result is kept)
+            run.warn(f"the per-surface trace failed: {type(error).__name__}: {error}")
     LOG.info(
         "   %d rays: %d clear, %d vignetted, %d missed a surface, %d TIR (%.1f s)",
         summary["rays"],
@@ -459,9 +494,51 @@ def trace_design(run: Run, key: str, limit: int | None, work: Path) -> dict[str,
     return {"manifest_sha256": manifest["sha256"], **summary}
 
 
+def surface_agreement(key: str, ray_ids: np.ndarray, replies: list[tuple]) -> dict[str, Any]:
+    """How often Zemax's first stopping surface is RayCrafter's ``first_lost_surface``
+    (``raycrafter_fates.npz``), with the most common differences: a first look on the Zemax PC."""
+    with np.load(layout.inputs_folder(key) / layout.RAYCRAFTER_NAME, allow_pickle=False) as data:
+        ours = np.asarray(data["first_lost_surface"])[ray_ids]
+    codes = np.array([reply[2:4] for reply in replies], dtype=int).reshape(-1, 2)
+    theirs, _ = first_stopping_surface(codes[:, 0], codes[:, 1])
+    differ = ours != theirs
+    pairs: dict[str, int] = {}
+    for raycrafter, zemax in zip(ours[differ].tolist(), theirs[differ].tolist()):
+        name = f"RayCrafter {raycrafter} / Zemax {zemax}"
+        pairs[name] = pairs.get(name, 0) + 1
+    common = sorted(pairs.items(), key=lambda item: -item[1])[:5]
+    return {
+        "fraction": float(1.0 - differ.mean()) if differ.size else float("nan"),
+        "differing": int(differ.sum()),
+        "most_common": dict(common),
+    }
+
+
+def trace_every_surface(run: Run, rays: dict[str, np.ndarray], image: int, start: int) -> None:
+    """Trace the rays to each surface in turn and keep x, y, z, L, M, N and the codes there
+    (``per_surface.npz``, arrays of surfaces x rays; surface 0 is the start), so that a
+    disagreement can be followed surface by surface after the licence ends."""
+    surfaces = list(range(start + 1, image + 1))
+    columns = {name: [] for name in ("error_code", "vignette_code", "x", "y", "z", "L", "M", "N")}
+    for surface in surfaces:
+        replies = trace_direct(run, rays, to_surface=surface, start_surface=start)
+        rows = {
+            name: [dict(zip(RESULT_COLUMNS, reply))[name] for reply in replies] for name in columns
+        }
+        for name in columns:
+            columns[name].append(rows[name])
+    np.savez_compressed(
+        run.path(PER_SURFACE_NAME),
+        ray_id=rays["ray_id"],
+        surface=np.array(surfaces),
+        **{name: np.array(values) for name, values in columns.items()},
+    )
+
+
 def copy_output(source: Path, destination: Path, names: set[str], attempts: int = 20) -> None:
-    """Copy the files named into the repository, waiting for any that Dropbox holds open."""
-    for name in sorted(names):
+    """Copy the files named into the repository, waiting for any that Dropbox holds open.
+    ``run.json`` goes last: a folder without it is not done (``z2_layout.is_done``)."""
+    for name in sorted(names, key=lambda name: (name == "run.json", name)):
         path = source / name
         if not path.is_file():
             continue
@@ -491,40 +568,48 @@ def run_design(
         shutil.move(str(destination), str(aside))
         LOG.info("%s: the earlier run is now in %s", key, scrub(str(aside)))
     settings = {"design": key, "set": run_set, "ray_limit": limit, "glass": options.glass}
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
-        work = Path(temporary)
-        output = work / "output"
-        output.mkdir()
-        handler = add_file_log(output / "run.log")
-        run = Run(zos, oss, output, settings)
-        started = time.monotonic()
-        LOG.info("== %s", key)
-        try:
-            summary = run.attempt(
-                "load, check and trace", lambda: trace_design(run, key, limit, work)
-            )
-            run.write_json(
-                "run.json",
-                {
-                    "date": datetime.date.today().isoformat(),
-                    "seconds": round(time.monotonic() - started, 1),
-                    "versions": software_versions(zos),
-                    "settings": settings,
-                    "summary": summary,
-                    "failed_steps": run.failed,
-                    "warnings": run.warnings,
-                    "complete": not run.failed,
-                    "written": run.written,
-                },
-            )
-        finally:
-            LOG.removeHandler(handler)
-            handler.close()
-        target = destination if not run.failed else layout.failed_folder(key, run_set, stamp)
+    # Not a TemporaryDirectory: if copying into Dropbox fails, the output is kept and named
+    work = Path(tempfile.mkdtemp(prefix=f"z2_{key}_"))
+    output = work / "output"
+    output.mkdir()
+    handler = add_file_log(output / "run.log")
+    run = Run(zos, oss, output, settings)
+    started = time.monotonic()
+    LOG.info("== %s", key)
+    try:
+        summary = run.attempt("load, check and trace", lambda: trace_design(run, key, limit, work))
+        run.write_json(
+            "run.json",
+            {
+                "date": datetime.date.today().isoformat(),
+                "seconds": round(time.monotonic() - started, 1),
+                "versions": software_versions(zos),
+                "settings": settings,
+                "summary": summary,
+                "failed_steps": run.failed,
+                "warnings": run.warnings,
+                "complete": not run.failed,
+                "written": run.written,
+            },
+        )
+    finally:
+        LOG.removeHandler(handler)
+        handler.close()
+    target = destination if not run.failed else layout.failed_folder(key, run_set, stamp)
+    try:
         copy_output(output, target, set(run.written) | {"run.log"})
-        if run.failed:
-            LOG.error("   FAILED: %s (kept in %s)", run.failed, scrub(str(target)))
-            return None
+    except Exception as error:  # noqa: BLE001  (a Dropbox lock must not lose the data)
+        LOG.error(
+            "   FAILED to copy the output to %s: %s. It is kept in %s",
+            scrub(str(target)),
+            error,
+            work / "output",
+        )
+        return None
+    shutil.rmtree(work, ignore_errors=True)
+    if run.failed:
+        LOG.error("   FAILED: %s (kept in %s)", run.failed, scrub(str(target)))
+        return None
     return summary
 
 
@@ -533,6 +618,11 @@ def check_only(options: argparse.Namespace) -> int:
     keys, _, _ = plan(options)
     zos, oss = connect()
     status = 0
+    sessions = layout.sessions_folder()
+    sessions.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    log_path = sessions / f"check_{stamp}.log"
+    handler = add_file_log(log_path)
     try:
         LOG.info(
             "Connected: %s. Licence: %s.", software_versions(zos), zos.Application.LicenseStatus
@@ -549,13 +639,16 @@ def check_only(options: argparse.Namespace) -> int:
         else:
             LOG.info(
                 "%s: %d surfaces, ray aiming %s, start-surface check ok, warnings %s. "
-                "Nothing was written.",
+                "Nothing but the log was written.",
                 keys[0],
                 len(system["surfaces"]),
                 system["ray_aiming"],
                 run.warnings or "none",
             )
     finally:
+        LOG.info("The check's log (with any traceback) is %s", scrub(str(log_path)))
+        LOG.removeHandler(handler)
+        handler.close()
         zos.disconnect()
     return status
 
@@ -585,7 +678,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         LOG.info("%s; set '%s', %d designs", software_versions(zos), run_set, len(todo))
         for key in keys:
-            summary = run_design(zos, oss, options, key, run_set, limit, stamp)
+            try:
+                summary = run_design(zos, oss, options, key, run_set, limit, stamp)
+            except Exception as error:  # noqa: BLE001  (one design must not end the session)
+                LOG.error("FAILED %s: %s: %s", key, type(error).__name__, error)
+                LOG.debug("%s", traceback.format_exc())
+                summary = None
             session["designs"][key] = summary
             if summary is None:
                 failures.append(key)

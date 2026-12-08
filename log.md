@@ -304,3 +304,9 @@ takes 2000 rays spread through each file (Stage A writes the early, mostly unsca
 **Verdict:** as the issue: place agreement >= 99.5 % and detector share within 0.5 points (of the rays
 traced) for real-lens designs. The rays are the same on both sides, so there is no sampling error: any
 difference is a ray the two tracers send to different places.
+**Review of PR #58 (same day):** `ok` in a batch trace result is `ReadNextResult`'s own return value, "a
+result was read": Z0's probe had it True, with the error and vignetting codes given separately. A
+False, or a batch run that does not complete, now fails the design. The fate is in the codes. The
+quick sets also trace each ray to every surface (`per_surface.npz`). If INDX cannot report the object
+space, RayCrafter's index is assumed for it, with a warning. Rob runs both glass settings in one
+session.
