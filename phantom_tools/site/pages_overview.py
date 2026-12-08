@@ -155,6 +155,33 @@ def landing_page(context: SiteContext) -> Page:
     body = "\n".join(
         [
             section(
+                "where-we-are",
+                "Where we are, in plain terms",
+                "<ul>"
+                "<li><strong>What you can use it for now:</strong> comparing collection paths "
+                "with the scattered light from up to 1 mm deep, as on "
+                '<a href="user_designs.html">User designs</a>. Trust the differences between '
+                "designs more than the absolute percentages, which are probably a few points "
+                "high.</li>"
+                "<li><strong>The source is right.</strong> The light leaving the tissue, where "
+                "it leaves and in which direction, agrees with Zemax at every test point (Z1) "
+                "and with the paper's light reaching the objective's front, within about 2.5 "
+                "points. This is the part we are most sure of.</li>"
+                "<li><strong>Through the objective: right shape, too high.</strong> The light "
+                "leaving the back of the paper's objective is 5–7 points above the paper at "
+                "every depth, with the right shape. The likely reason is that our objective "
+                "loses no light at its glass surfaces (coatings, absorption); "
+                f"{issue_link(73)} will test this with independent transmission data.</li>"
+                "<li><strong>The paper's collection layouts: partly.</strong> Two of the five "
+                "layouts in Fig. 6c are far too high near the surface. Zemax agrees with us on "
+                "the same layouts, so the likely cause is our reading of the paper's geometry, "
+                "not the physics.</li>"
+                "<li><strong>Not yet tested:</strong> whether this beats a simple model of the "
+                "scattered light, such as a uniform glow from the tissue surface "
+                f"({issue_link(74)}).</li>"
+                "</ul>",
+            ),
+            section(
                 "about",
                 "What this is",
                 "<p>In deep two-photon imaging most of the collected fluorescence has been "
@@ -168,6 +195,20 @@ def landing_page(context: SiteContext) -> Page:
                 "scattering; those that leave through the top are traced through the coverslip, "
                 'immersion, objective and collection path (<a href="model.html">the model</a>). '
                 "It is checked against the paper and against Zemax OpticStudio.</p>",
+            ),
+            section(
+                "zemax-checks",
+                "How we checked it against Zemax (Z0–Z3)",
+                "<p>Zemax OpticStudio is the standard commercial optics program, and the paper "
+                "itself used it. Each check runs the same set-up in both programs. "
+                '<a href="z0.html">Z0</a> asks whether Zemax can model a scattering phantom at '
+                'all. <a href="z1.html">Z1</a> compares the tissue alone: the light that leaves '
+                'it, which is the source for everything else. <a href="z2.html">Z2</a> sends '
+                "the same scattered rays through the lenses in both programs and checks that "
+                'each ray ends in the same place. <a href="z3.html">Z3</a> runs the whole '
+                "experiment, tissue to detector, in both. All four pass: RayCrafter computes "
+                "what Zemax computes. They do not show that our set-up matches the paper's; "
+                'that is the <a href="reproduction.html">paper reproduction</a>.</p>',
             ),
             section(
                 "at-a-glance",
