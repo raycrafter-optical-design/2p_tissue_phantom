@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-08",
+ "seconds": 72.5,
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "script": "z3_end_to_end.py",
+  "point": {
+   "configuration": "lens_2_only",
+   "design": "1 Lens 2 only",
+   "depth_um": 400,
+   "scattering_length_um": 97.9
+  },
+  "rays": null,
+  "mode": "no_fresnel",
+  "nsc_requested": {
+   "SplitNSCRays": false,
+   "UsePolarization": false,
+   "ScatterNSCRays": true
+  },
+  "raycrafter_equivalent": "fresnel=False in the sample; geometric objective and path",
+  "quick": false,
+  "configs": null,
+  "depths": null,
+  "seed": 1,
+  "cores": null,
+  "sampling": "Sobol",
+  "max_segments": 100000,
+  "zrd_format": "CompressedFullData",
+  "zrd_filter": "auto",
+  "zrd_reader": "auto",
+  "zrd_dir": null,
+  "no_segments": false,
+  "water_top": "absorbing",
+  "tissue_top_face": 2,
+  "hg_dll": null,
+  "hg_parameters": null,
+  "hg_parameter_base": null,
+  "accept_unverified": false,
+  "overwrite": false,
+  "geometry": "<home> Campbell\\UCL Dropbox\\Rob Campbell\\work\\Projects\\2026_RayCrafter\\2p_tissue_phantom\\zemax_runs\\z3_end_to_end\\geometry.json",
+  "water_index": 1.335883699865966,
+  "index_overrides": {
+   "model:1.335": {
+    "nd": 1.3328152397773296,
+    "index": 1.3349857517097596,
+    "steps": [
+     {
+      "nd": 1.335,
+      "index": 1.3371847602226703
+     },
+     {
+      "nd": 1.3328152397773296,
+      "index": 1.3349857517097596
+     }
+    ]
+   },
+   "model:1.335883699865966": {
+    "nd": 1.3336931764423487,
+    "index": 1.335869413990015,
+    "steps": [
+     {
+      "nd": 1.335883699865966,
+      "index": 1.3380742232895833
+     },
+     {
+      "nd": 1.3336931764423487,
+      "index": 1.335869413990015
+     }
+    ]
+   }
+  },
+  "nsc_trace_settings_read_back": {
+   "SplitNSCRays": false,
+   "ScatterNSCRays": true,
+   "UsePolarization": false,
+   "IgnoreErrors": true,
+   "SaveRays": true,
+   "SaveRaysFile": "z3_lens_2_only_d0400.ZRD",
+   "ZRDFormat": "CompressedFullData",
+   "Filter": "H5|H6",
+   "NumberOfCores": 32,
+   "RayMultiplier": 1.0,
+   "DeadRayThreshold": 0.0
+  },
+  "zrd_filter_used": "H5|H6"
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "complete": true,
+ "written": [
+  "scene.zmx",
+  "rays.npz",
+  "segments.npz",
+  "meta.json"
+ ]
+}

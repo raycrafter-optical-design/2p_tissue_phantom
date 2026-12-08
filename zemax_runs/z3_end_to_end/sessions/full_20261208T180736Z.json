@@ -1,0 +1,271 @@
+{
+ "options": {
+  "check": false,
+  "list": false,
+  "quick": false,
+  "configs": null,
+  "depths": null,
+  "rays": null,
+  "seed": 1,
+  "cores": null,
+  "sampling": "Sobol",
+  "max_segments": 100000,
+  "zrd_format": "CompressedFullData",
+  "zrd_filter": "auto",
+  "zrd_reader": "auto",
+  "zrd_dir": null,
+  "no_segments": false,
+  "water_top": "absorbing",
+  "tissue_top_face": 2,
+  "hg_dll": null,
+  "hg_parameters": null,
+  "hg_parameter_base": null,
+  "accept_unverified": false,
+  "overwrite": false,
+  "geometry": "<home> Campbell\\UCL Dropbox\\Rob Campbell\\work\\Projects\\2026_RayCrafter\\2p_tissue_phantom\\zemax_runs\\z3_end_to_end\\geometry.json",
+  "index_overrides": {}
+ },
+ "index_overrides": {
+  "model:1.335": {
+   "nd": 1.3328152397773296,
+   "index": 1.3349857517097596,
+   "steps": [
+    {
+     "nd": 1.335,
+     "index": 1.3371847602226703
+    },
+    {
+     "nd": 1.3328152397773296,
+     "index": 1.3349857517097596
+    }
+   ]
+  },
+  "model:1.335883699865966": {
+   "nd": 1.3336931764423487,
+   "index": 1.335869413990015,
+   "steps": [
+    {
+     "nd": 1.335883699865966,
+     "index": 1.3380742232895833
+    },
+    {
+     "nd": 1.3336931764423487,
+     "index": 1.335869413990015
+    }
+   ]
+  }
+ },
+ "measurements": [
+  {
+   "configuration": "optimised",
+   "depth_um": 0,
+   "rays": 500000,
+   "seconds": 42.2,
+   "places": {
+    "OFA": 0.2324859994130293,
+    "OBA": 0.18324399953735337,
+    "Dichroic": 0.18293399953813608,
+    "Lens 1": 0.1817319995411708,
+    "Lens 2": 0.1817319995411708,
+    "H7422 window": 0.1817319995411708,
+    "Bore stop (window end)": 0.1817319995411708,
+    "Bore stop (PMT end)": 0.18108799954279675,
+    "Image plane": 0.18108799954279675,
+    "Detector": 0.1069139997300681
+   }
+  },
+  {
+   "configuration": "optimised",
+   "depth_um": 200,
+   "rays": 500000,
+   "seconds": 54.6,
+   "places": {
+    "OFA": 0.28312999928516547,
+    "OBA": 0.20529599948167743,
+    "Dichroic": 0.20484799948280852,
+    "Lens 1": 0.2031519994870905,
+    "Lens 2": 0.2031519994870905,
+    "H7422 window": 0.2031519994870905,
+    "Bore stop (window end)": 0.2031519994870905,
+    "Bore stop (PMT end)": 0.20213399948966074,
+    "Image plane": 0.20213399948966074,
+    "Detector": 0.12700399967934572
+   }
+  },
+  {
+   "configuration": "optimised",
+   "depth_um": 400,
+   "rays": 500000,
+   "seconds": 65.8,
+   "places": {
+    "OFA": 0.29204399926265984,
+    "OBA": 0.18757599952641613,
+    "Dichroic": 0.1870879995276482,
+    "Lens 1": 0.1850239995328593,
+    "Lens 2": 0.1850239995328593,
+    "H7422 window": 0.1850239995328593,
+    "Bore stop (window end)": 0.1850239995328593,
+    "Bore stop (PMT end)": 0.18382799953587892,
+    "Image plane": 0.18382799953587892,
+    "Detector": 0.12033799969617576
+   }
+  },
+  {
+   "configuration": "optimised",
+   "depth_um": 600,
+   "rays": 500000,
+   "seconds": 69.9,
+   "places": {
+    "OFA": 0.2894059992693201,
+    "OBA": 0.16048199959482187,
+    "Dichroic": 0.1598599995963923,
+    "Lens 1": 0.1573879996026335,
+    "Lens 2": 0.1573879996026335,
+    "H7422 window": 0.1573879996026335,
+    "Bore stop (window end)": 0.1573879996026335,
+    "Bore stop (PMT end)": 0.15599599960614796,
+    "Image plane": 0.15599599960614796,
+    "Detector": 0.10176199974307565
+   }
+  },
+  {
+   "configuration": "optimised",
+   "depth_um": 800,
+   "rays": 500000,
+   "seconds": 67.9,
+   "places": {
+    "OFA": 0.28312199928518567,
+    "OBA": 0.13366799966252074,
+    "Dichroic": 0.13310199966394978,
+    "Lens 1": 0.1305799996703172,
+    "Lens 2": 0.1305799996703172,
+    "H7422 window": 0.1305799996703172,
+    "Bore stop (window end)": 0.1305799996703172,
+    "Bore stop (PMT end)": 0.12903199967422552,
+    "Image plane": 0.12903199967422552,
+    "Detector": 0.08191999979317188
+   }
+  },
+  {
+   "configuration": "optimised",
+   "depth_um": 1000,
+   "rays": 500000,
+   "seconds": 76.6,
+   "places": {
+    "OFA": 0.2747239993063885,
+    "OBA": 0.1089899997248267,
+    "Dichroic": 0.10830399972655869,
+    "Lens 1": 0.10576999973295642,
+    "Lens 2": 0.10576999973295642,
+    "H7422 window": 0.10576999973295642,
+    "Bore stop (window end)": 0.10576999973295642,
+    "Bore stop (PMT end)": 0.10401599973738485,
+    "Image plane": 0.10401599973738485,
+    "Detector": 0.06341999983987989
+   }
+  },
+  {
+   "configuration": "lens_2_only",
+   "depth_um": 0,
+   "rays": 500000,
+   "seconds": 41.7,
+   "places": {
+    "OFA": 0.2324859994130293,
+    "OBA": 0.18324399953735337,
+    "Dichroic": 0.18293399953813608,
+    "Lens 2": 0.16463199958434416,
+    "H7422 window": 0.16463199958434416,
+    "Bore stop (window end)": 0.16463199958434416,
+    "Bore stop (PMT end)": 0.16463199958434416,
+    "Image plane": 0.16463199958434416,
+    "Detector": 0.16369599958670733
+   }
+  },
+  {
+   "configuration": "lens_2_only",
+   "depth_um": 200,
+   "rays": 500000,
+   "seconds": 59.2,
+   "places": {
+    "OFA": 0.28312999928516547,
+    "OBA": 0.20529599948167743,
+    "Dichroic": 0.20484799948280852,
+    "Lens 2": 0.1741619995602832,
+    "H7422 window": 0.1741619995602832,
+    "Bore stop (window end)": 0.1741619995602832,
+    "Bore stop (PMT end)": 0.1741619995602832,
+    "Image plane": 0.1741619995602832,
+    "Detector": 0.1717999995662467
+   }
+  },
+  {
+   "configuration": "lens_2_only",
+   "depth_um": 400,
+   "rays": 500000,
+   "seconds": 72.7,
+   "places": {
+    "OFA": 0.29204399926265984,
+    "OBA": 0.18757599952641613,
+    "Dichroic": 0.1870879995276482,
+    "Lens 2": 0.144521999635117,
+    "H7422 window": 0.144521999635117,
+    "Bore stop (window end)": 0.144521999635117,
+    "Bore stop (PMT end)": 0.144521999635117,
+    "Image plane": 0.144521999635117,
+    "Detector": 0.14005799964638752
+   }
+  },
+  {
+   "configuration": "lens_2_only",
+   "depth_um": 600,
+   "rays": 500000,
+   "seconds": 77.2,
+   "places": {
+    "OFA": 0.2894059992693201,
+    "OBA": 0.16048199959482187,
+    "Dichroic": 0.1598599995963923,
+    "Lens 2": 0.10737199972891176,
+    "H7422 window": 0.10737199972891176,
+    "Bore stop (window end)": 0.10737199972891176,
+    "Bore stop (PMT end)": 0.10737199972891176,
+    "Image plane": 0.10737199972891176,
+    "Detector": 0.10167199974330288
+   }
+  },
+  {
+   "configuration": "lens_2_only",
+   "depth_um": 800,
+   "rays": 500000,
+   "seconds": 86.3,
+   "places": {
+    "OFA": 0.28312199928518567,
+    "OBA": 0.13366799966252074,
+    "Dichroic": 0.13310199966394978,
+    "Lens 2": 0.07546599980946667,
+    "H7422 window": 0.07546599980946667,
+    "Bore stop (window end)": 0.07546599980946667,
+    "Bore stop (PMT end)": 0.07546599980946667,
+    "Image plane": 0.07546599980946667,
+    "Detector": 0.07016799982284283
+   }
+  },
+  {
+   "configuration": "lens_2_only",
+   "depth_um": 1000,
+   "rays": 500000,
+   "seconds": 92.4,
+   "places": {
+    "OFA": 0.2747239993063885,
+    "OBA": 0.1089899997248267,
+    "Dichroic": 0.10830399972655869,
+    "Lens 2": 0.05148999987000025,
+    "H7422 window": 0.05148999987000025,
+    "Bore stop (window end)": 0.05148999987000025,
+    "Bore stop (PMT end)": 0.05148999987000025,
+    "Image plane": 0.05148999987000025,
+    "Detector": 0.0471819998808769
+   }
+  }
+ ],
+ "failed": []
+}
