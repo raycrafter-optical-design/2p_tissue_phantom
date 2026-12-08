@@ -357,3 +357,28 @@ WD behind coverslip" focus, the `fresnel` mode, MgF2 coatings and glass absorpti
 its places), any recess beyond WP5's geometric one. The paper's values are reported only.
 **Why:** Rob must be able to run Z3 by 10 December with time for one fix and a rerun; these are what the
 plan names as the minimum or what can be done afterwards from the saved rays.
+
+## 2026-12-08: Virtual objective in Zemax: the MRC-LMB DLL, as its author set it up (#5)
+**Decision:** (1) The DLL is `ImmersionObjective.dll` (David Nguyen, MRC-LMB, Zemax Community thread
+319, 2020), Hwang and Lee's model (Opt. Express 16, 21170, 2008). Its parameters, read from the DLL's
+own strings and its sample file, are Par 1 "Objective lens focal length" and Par 2 "Immersion medium
+refractive index" (the thread's text lists them the other way); the script maps them by name and
+falls back to that order with a warning. (2) The system copies the sample file: stop f in front of
+the DLL surface, surface radius n f, image n f behind it, object at infinity. (3) Two image-space
+media are run: none (`sample_air`, as the sample file) and a model glass of the immersion index
+(`immersion`), because it is not known whether the DLL uses OpticStudio's index after the surface;
+the ray directions and OPD of the two show it. (4) Values: f, NA and n_d from each objective's
+stated-values JSON (the same as RayCrafter's catalogue: 9.005/0.94/1.333, 12.5/0.8/1.33306,
+4.5/0.8/1.33304); the Olympus 20x is also run with its datasheet f 9 mm, NA 1.0. Back aperture
+2 f NA. Field radius from each `apertures.json` (0.66, 0.69, 0.33 mm), sampled at angles
+atan(r f^-1 x {0, 0.25, 0.5, 0.75, 1}). (5) Wavelength 587.56 nm, the d line of the n_d values
+(the sample file's too). (6) Pass: |h - f n sin(theta)| / h <= 1e-6 for on-axis rays at 12 pupil
+heights, and every one through the focus within 1e-6 mm; the model is exact by construction, so a
+bigger residual is a set-up or DLL error. Off-axis aberrations are recorded, not judged (#7).
+(7) Licence: none is given in the thread; the DLL is not committed and each user downloads it. Our
+outputs are published with the thread and the paper cited.
+**Why:** the brief asked for the datasheet values checked against the repository's and those used
+where they differ; only the 20x differs (datasheet NA 1.0 against the patent's 0.94), so both are
+run, the patent's as primary. The author wrote that he could not reproduce Hwang and Lee's results
+and did not use the DLL in the end, hence the sine-condition check before anything is exported.
+The DLL was inspected (strings) but not run on the Mac.

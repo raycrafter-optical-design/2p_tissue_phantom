@@ -267,7 +267,6 @@ If something goes wrong:
 - Anything else `FAILED`: send that design's `run.log` from `failed_runs\`.
 
 The Cousa designs are not in Z2 yet (see `log.md`, 2026-12-08).
-
 ## 4. Z3: the whole system end to end (issue #34)
 
 `z3_end_to_end.py` builds Zinter & Levene's whole system in non-sequential mode and traces it: Z1's
@@ -341,6 +340,55 @@ The `.npz` files stay in Dropbox (not in git): about 100 to 200 MB a run in the 
 writes `zemax_runs/z3_end_to_end/comparison/full/` (Z1's test per place: `|RayCrafter - Zemax| <=
 max(4 x combined SE, 0.5 points)`; the paper's digitised Figs 6b and 6c are reported beside, with
 no verdict).
+
+## 5. The virtual objective: the MRC-LMB DLL (issue #5), about 10 to 20 minutes
+
+**Before the first run, install the DLL** (once). It is `ImmersionObjective.dll`, a 64-bit sequential
+user-defined surface by David Nguyen (MRC-LMB), attached to
+<https://community.zemax.com/code-exchange-10/dll-user-defined-surface-immersion-objective-lens-model-319>
+as `immersionobjective.zip`. Unzip it and open `immersionobjective.zar` in OpticStudio (File > Load
+Archive): that puts the DLL in `Documents\Zemax\DLL\Surfaces\`. Or copy `ImmersionObjective.dll`
+there by hand. Then close OpticStudio.
+
+```
+& "$R\run_zemax.ps1" objective-dll --list     # 1. objectives, values, fields (no Zemax)
+& "$R\run_zemax.ps1" objective-dll --check    # 2. finds the DLL, loads it, prints its parameter names
+& "$R\run_zemax.ps1" objective-dll            # 3. the run
+```
+
+Step 2 should end with `DLL ImmersionObjective.dll loaded` and the parameter headers
+`{1: 'Objective lens focal length', 2: 'Immersion medium refractive index', ...}` ("by name"). If it
+says `DLL NOT FOUND OR NOT LOADED`, it says what to check (the folder, the file, Windows blocking it);
+send that output.
+
+Step 3 builds, for each of four objectives (the three patent objectives with the values the repository
+and RayCrafter's catalogue use, and the Olympus 20x with its datasheet NA 1.0), and for two image-space
+media (`sample_air`: no material after the DLL surface, as in the author's sample file; `immersion`: a
+model glass of the immersion index), a system: the back aperture (2 f NA across) f in front of the DLL
+surface (radius n f), the focus n f behind it. It checks the sine condition with single real rays on
+the axis, then exports the reference set. **What counts as a pass:** the summary at the end lists all
+eight systems with `sine_condition_ok: True` (|h - f n sin(theta)| / h at most 1e-6 at every pupil
+height, every on-axis ray through the focus within 1e-6 mm) and no `FAILED` lines. The RMS wavefront
+by field is printed too: near 0 on axis is expected; off axis is what #7 compares, not a pass
+criterion. Send the printout back and wait for Dropbox. Everything is in
+
+```
+zemax_runs\objective_dll\Zemax_reference_output\<date_time>\   summary.json  run.json  run.log
+    <objective>\<medium>\   summary.json  sine_condition*.csv  single_rays_*.csv  footprint_*.csv
+                            prescription.txt  rms_spot_vs_field.txt  rms_wavefront_vs_field.txt
+                            strehl_vs_field.txt (+ _curves.csv)  system.zmx
+                            field_<n>\  spot  opd_fan  wavefront_map  zernike_standard  huygens_psf
+```
+
+`--objectives nikon_cfi75_lwd16xw` and `--media sample_air` run a part; `--dll NAME` takes a DLL of
+another name. If the DLL cannot be found or every ray fails at its surface, the run stops at once and
+its output goes to `zemax_runs\objective_dll\failed_runs\`.
+
+**Licence.** The thread gives no licence for the DLL or its sample file, so the DLL is **not** put in
+this repository; each user downloads it. The numbers it produces in our runs are ours to publish, with
+the thread and Hwang and Lee (Opt. Express 16, 21170, 2008) cited. The author wrote that he could not
+reproduce Hwang and Lee's results with it and did not use it in the end, which is why the run checks
+the sine condition before anything else.
 
 ## If something fails
 

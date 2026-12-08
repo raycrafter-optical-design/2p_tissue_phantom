@@ -5,6 +5,7 @@
 #   & "<path to>\2p_tissue_phantom\run_zemax.ps1" z1 --quick --list
 #   & "<path to>\2p_tissue_phantom\run_zemax.ps1" z2 --quick
 #   & "<path to>\2p_tissue_phantom\run_zemax.ps1" z3 --quick
+#   & "<path to>\2p_tissue_phantom\run_zemax.ps1" objective-dll --check
 #
 # It changes to the repository root and runs the script with `uv run --script`, so uv installs
 # only what the script needs (ZOSPy, numpy) in its own cache outside Dropbox. Running uv on a
@@ -12,7 +13,7 @@
 # a .venv in Dropbox), which is what this wrapper prevents.
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("z0", "z1", "z2", "z3")]
+    [ValidateSet("z0", "z1", "z2", "z3", "objective-dll")]
     [string]$Step,
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$ScriptArgs
@@ -24,6 +25,7 @@ $scripts = @{
     "z1" = "phantom_tools\zemax\z1_sample_monte_carlo.py"
     "z2" = "phantom_tools\zemax\z2_sequential_trace.py"
     "z3" = "phantom_tools\zemax\z3_end_to_end.py"
+    "objective-dll" = "phantom_tools\zemax\objective_dll_reference.py"
 }
 
 Set-Location -Path $PSScriptRoot
