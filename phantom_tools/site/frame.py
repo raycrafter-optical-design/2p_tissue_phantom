@@ -46,7 +46,7 @@ FRAME = """<!doctype html>
 })();
 </script>
 </head>
-<body>
+<body class="page-@@PAGE@@">
 <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
 <main>
 @@BAR@@
@@ -101,6 +101,7 @@ def render_page(
     """A whole page: the bar, a header with a short lede (HTML), then ``body`` (HTML)."""
     return (
         FRAME.replace("@@TITLE@@", escape(title))
+        .replace("@@PAGE@@", escape(file_name.removesuffix(".html")))
         .replace("@@BAR@@", site_bar_html(file_name))
         .replace("@@EYEBROW@@", escape(eyebrow))
         .replace("@@HEADING@@", escape(heading))

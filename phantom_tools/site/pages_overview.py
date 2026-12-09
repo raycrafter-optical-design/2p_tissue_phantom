@@ -40,6 +40,7 @@ from phantom_tools.site.pages_paths import (
 )
 from phantom_tools.site.pages_reproduction import RESULTS, count_failures
 from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET, z0_runs
+from phantom_tools.site.pages_showcase import showcase_sections
 from phantom_tools.site.pages_user_designs import RESULTS_FILE, load_results
 from reproduction import acceptance
 
@@ -154,6 +155,7 @@ def landing_page(context: SiteContext) -> Page:
     """What the phantom model is and the state of every validation."""
     body = "\n".join(
         [
+            showcase_sections(context),
             section(
                 "where-we-are",
                 "Where we are, in plain terms",
@@ -174,8 +176,8 @@ def landing_page(context: SiteContext) -> Page:
                 f"{issue_link(73)} will test this with independent transmission data.</li>"
                 "<li><strong>The paper's collection layouts: partly.</strong> Two of the five "
                 "layouts in Fig. 6c are far too high near the surface. Zemax agrees with us on "
-                "the same layouts, so the likely cause is our reading of the paper's geometry, "
-                "not the physics.</li>"
+                "Lens 2 only (HC125 was not traced in Zemax), so the likely cause is our reading "
+                "of the paper's geometry, not the physics.</li>"
                 "<li><strong>Not yet tested:</strong> whether this beats a simple model of the "
                 "scattered light, such as a uniform glow from the tissue surface "
                 f"({issue_link(74)}).</li>"
@@ -223,11 +225,13 @@ def landing_page(context: SiteContext) -> Page:
     return Page(
         file_name="index.html",
         title="2p_tissue_phantom: scattering tissue phantoms for two-photon collection",
-        eyebrow="2p_tissue_phantom",
-        heading="Scattering tissue phantoms for two-photon collection paths",
+        eyebrow="RayCrafter · scattering tissue phantom",
+        heading="How much of the scattered light does your design collect?",
         lede=(
-            "A Henyey-Greenstein Monte Carlo of brain-like tissue in RayCrafter, after Zinter & "
-            "Levene (2011), validated against the paper and against Zemax."
+            "RayCrafter now follows fluorescence through scattering brain tissue and on through "
+            "your own optics, and tells you the share that reaches each aperture and the "
+            "detector, with error bars. Checked against Zemax and against Zinter &amp; Levene "
+            "(2011)."
         ),
         body=body,
     )

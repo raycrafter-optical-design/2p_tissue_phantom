@@ -278,3 +278,51 @@ def test_status_reads_robs_decisions_in_the_body_and_via_the_coordinator():
         "logged",  # "pending Rob's decision" is not a decision
     ]
     assert entries[3].display_title == "A reference run"
+
+
+# ---------------------------------------------------------------- showcase (#76)
+
+
+def test_showcase_share_parsing_and_kept_behind_objective():
+    from phantom_tools.site.pages_showcase import kept_behind_objective, parse_share
+
+    assert parse_share("15.89 ± 0.08%") == (15.89, 0.08)
+    assert parse_share("75.0%") == (75.0, None)
+    with pytest.raises(ValueError):
+        parse_share("-")
+    shot = {"panel_shares": {"Objective back": "20.0 ± 0.1%", "Detector": "15.0 ± 0.1%"}}
+    assert kept_behind_objective(shot) == pytest.approx(75.0)
+
+
+def test_showcase_histogram_helpers():
+    from phantom_tools.site.pages_showcase import (
+        density_percent_per_degree,
+        nice_ticks,
+        share_within,
+    )
+
+    histogram = {"edges_deg": [0.0, 0.5, 1.0, 2.0], "share": [0.25, 0.25, 0.5]}
+    centres, densities = density_percent_per_degree(histogram)
+    assert centres == [0.25, 0.75, 1.5]
+    assert densities == pytest.approx([50.0, 50.0, 50.0])  # same share per degree
+    assert share_within(histogram, 1.0) == pytest.approx(0.5)
+    assert share_within(histogram, 0.9) == pytest.approx(0.25)  # a bin is counted only whole
+    assert nice_ticks(74.0) == [0, 20, 40, 60, 80]
+    assert nice_ticks(2.05)[-1] >= 2.05
+
+
+def test_showcase_evidence_reads_the_committed_reports():
+    from pathlib import Path
+
+    from phantom_tools.site.context import SiteContext
+    from phantom_tools.site.pages_showcase import evidence
+
+    root = Path(__file__).resolve().parents[2]
+    numbers = evidence(SiteContext.for_repository(root, root / "docs"))
+    # Known values of the committed reports (2026-12-09); a changed report changes them
+    assert (numbers["z3_points_passing"], numbers["z3_points"]) == (12, 12)
+    assert (numbers["z1_points_passing"], numbers["z1_points"]) == (42, 42)
+    assert (numbers["paper_failing"], numbers["paper_checks"]) == (17, 30)
+    assert (numbers["paper_6c_failing"], numbers["paper_6c_layouts"]) == (4, 5)
+    assert (numbers["z2_worst_disagreeing"], numbers["z2_worst_rays"]) == (2, 35343)
+    assert numbers["design_same_objective_spread"] == pytest.approx(2.36, abs=0.01)

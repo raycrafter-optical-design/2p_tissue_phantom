@@ -37,6 +37,7 @@ SOURCE_PATHS = (
     "paper",
     "objectives",
     "user_designs",
+    "showcase",
     "log.md",
     "pyproject.toml",
 )
