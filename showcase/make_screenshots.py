@@ -37,7 +37,7 @@ def main() -> None:
     with open(output / "make_screenshots.log", "w") as log:
         try:
             shots_file = make_shots(design_path, output, scattering_lengths_um, log)
-            log.write(f"wrote {shots_file}\n")
+            log.write(f"wrote {shots_file.name}\n")
         except Exception:  # noqa: BLE001 (logged; the window cannot raise to a terminal)
             log.write(traceback.format_exc())
     os._exit(0)  # Qt's threads would otherwise keep the process alive

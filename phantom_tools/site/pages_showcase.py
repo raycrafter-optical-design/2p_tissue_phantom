@@ -63,14 +63,40 @@ def evidence(context: SiteContext) -> dict:
         for design in designs["designs"]
         if design.get("emitter_radius_mm") == USER_DESIGN_EMITTER_RADIUS_MM
     ]
-    deepest = [design["delivered_over_emitted"][-1] for design in default_rows]
+    # Best over worst delivered at the deepest depth among designs behind the same objective and
+    # detector ("objective" names both), so the spread is the collection path's alone
+    by_objective: dict[str, list[float]] = {}
+    for design in default_rows:
+        by_objective.setdefault(design.get("objective", ""), []).append(
+            design["delivered_over_emitted"][-1]
+        )
+    same_objective_spread = max(
+        (max(values) / min(values) for values in by_objective.values() if min(values) > 0),
+        default=float("nan"),
+    )
+    worst_z2 = min(z2_designs, key=lambda design: design["agreement"])
+    behind_objective = [
+        row["worst_difference_points"]
+        for row in rows
+        if row["check"].startswith("Fig. 5a OBA, l_s") or row["check"].startswith("Fig. 6b OBA")
+    ]
+    layouts_6c = [
+        row
+        for row in rows
+        if row["check"].startswith("Fig. 6c ")
+        and row["worst_difference_points"] is not None
+        and "roughly" not in row["check"]
+    ]
     return {
         "z1_points_passing": z1["points_compared"] - z1["points_failed"],
         "z1_points": z1["points_expected"],
         "z1_shares": len(z1_shares),
         "z1_worst_points": 100 * max(abs(s["difference"]) for s in z1_shares),
-        "z2_rays": sum(design["rays_compared"] for design in z2_designs),
-        "z2_lowest_agreement": min(design["agreement"] for design in z2_designs),
+        "z2_designs": len({design["design"] for design in z2_designs}),
+        "z2_glass_settings": len(z2_sets),
+        "z2_worst_rays": worst_z2["rays_compared"],
+        "z2_worst_disagreeing": round((1 - worst_z2["agreement"]) * worst_z2["rays_compared"]),
+        "z2_lowest_agreement": worst_z2["agreement"],
         "z2_verdict": "PASS" if all(z2["verdict"] == "PASS" for z2 in z2_sets) else "FAIL",
         "z3_points_passing": sum(p["status"] == "PASS" for p in z3["points"].values()),
         "z3_points": len(z3["points"]),
@@ -81,8 +107,11 @@ def evidence(context: SiteContext) -> dict:
         "paper_failing": sum(not row["passed"] for row in rows),
         "paper_ofa_passing": all(row["passed"] for row in ofa_rows),
         "paper_ofa_worst_points": max(abs(row["worst_difference_points"]) for row in ofa_rows),
+        "paper_behind_objective_points": (min(behind_objective), max(behind_objective)),
+        "paper_6c_layouts": len(layouts_6c),
+        "paper_6c_failing": sum(not row["passed"] for row in layouts_6c),
         "design_rows": len(default_rows),
-        "design_best_over_worst": max(deepest) / min(deepest) if deepest else float("nan"),
+        "design_same_objective_spread": same_objective_spread,
         "design_deepest_um": default_rows[0]["depths_um"][-1] if default_rows else None,
     }
 
@@ -112,7 +141,7 @@ def stat(value: str, label: str, link: str, kind: str = "ok") -> str:
 
 
 def hero_stats(numbers: dict) -> str:
-    """The four headline numbers under the title."""
+    """The headline numbers under the title, a failure among them."""
     return (
         '<div class="stats">'
         + stat(
@@ -129,16 +158,23 @@ def hero_stats(numbers: dict) -> str:
         )
         + stat(
             f"{100 * numbers['z2_lowest_agreement']:.2f}%",
-            f"of scattered rays end at the same aperture in Zemax as in RayCrafter "
-            f"({numbers['z2_rays']:,} traces, worst design)",
+            "of scattered rays end at the same aperture in Zemax as in RayCrafter (worst of "
+            f"{numbers['z2_designs']} designs: {numbers['z2_worst_disagreeing']} of "
+            f"{numbers['z2_worst_rays']:,} differ)",
             "z2.html",
         )
         + stat(
-            f"{numbers['design_best_over_worst']:.0f}×",
-            f"spread in light delivered across {numbers['design_rows']} user designs at "
-            f"{numbers['design_deepest_um']:g} µm deep",
+            f"{numbers['design_same_objective_spread']:.1f}×",
+            "between the best and worst user collection paths behind the same objective and "
+            f"detector, {numbers['design_deepest_um']:g} µm deep",
             "user_designs.html",
             "accent",
+        )
+        + stat(
+            f"{numbers['paper_failing']}/{numbers['paper_checks']}",
+            "checks against the paper's figures fail: the path behind the objective reads high",
+            "reproduction.html",
+            "bad",
         )
         + "</div>"
     )
@@ -183,10 +219,10 @@ WINDOW_MARKERS = (
      "photons go, from the tissue top through the objective to the detector."),
     ("2", 33, 62, "<b>Detector tab:</b> the phantom's photons on the detector (log scale), "
      "against the photocathode's circle."),
-    ("3", 60, 70, "<b>Footprint diagram:</b> the same photons at any surface, here the "
+    ("3", 52, 55, "<b>Footprint diagram:</b> the same photons at any surface, here the "
      "objective's back aperture."),
-    ("4", 80, 88, "<b>Live numbers:</b> the share reaching each place, and "
-     "<em>Light delivered</em> in the status bar."),
+    ("4", 80, 88, "<b>Live numbers:</b> the share of the emitted light reaching each place; "
+     "the detector's share also shows in the status bar, as the light delivered."),
 )  # fmt: skip
 
 
@@ -210,7 +246,8 @@ def window_figure(context: SiteContext, shots: dict, shot: dict) -> str:
         f'<figcaption><ul class="keys">{keys}</ul>'
         f"The paper's Optimised path on the Olympus 20×, l_s "
         f"{shot['scattering_length_um']:g} µm, a Ø{2 * shots['emitter']['radius_um']:g} µm "
-        f"emitter {shots['emitter']['depth_um']:g} µm deep. Native screenshot of RayCrafter "
+        f"emitter {shots['emitter']['depth_um']:g} µm deep; the design as saved, focused at the "
+        "tissue top. Native screenshot of RayCrafter "
         f"<code>{escape(shots['raycrafter_branch'])}</code> at "
         f"<code>{escape(shots['raycrafter_commit'])}</code>.</figcaption></figure>"
     )
@@ -277,13 +314,17 @@ def density_percent_per_degree(histogram: dict) -> tuple[list[float], list[float
 
 def nice_ticks(top: float, count: int = 4) -> list[float]:
     """About ``count`` round ticks from 0 to at least ``top``."""
+    if not top > 0:
+        return [0.0, 1.0]
     raw = top / count
     magnitude = 10 ** math.floor(math.log10(raw))
     step = next(m * magnitude for m in (1, 2, 2.5, 5, 10) if m * magnitude >= raw)
     return [step * i for i in range(math.ceil(top / step - 1e-9) + 1)]
 
 
-def angle_panel(runs: list[dict], key: str, x_max_deg: float, title: str, marker_deg=None) -> str:
+def angle_panel(
+    runs: list[dict], key: str, x_max_deg: float, title: str, marker_deg: float | None = None
+) -> str:
     """One SVG panel: share per degree against angle, one line per scattering length."""
     inner_width = PLOT_WIDTH - MARGIN["left"] - MARGIN["right"]
     inner_height = PLOT_HEIGHT - MARGIN["top"] - MARGIN["bottom"]
@@ -326,9 +367,9 @@ def angle_panel(runs: list[dict], key: str, x_max_deg: float, title: str, marker
         x = x_of(marker_deg)
         parts.append(
             f'<line class="accept" x1="{x:.1f}" x2="{x:.1f}" y1="{MARGIN["top"]}" '
-            f'y2="{MARGIN["top"] + inner_height}"/><text class="tick" x="{x + 6:.1f}" '
-            f'y="{MARGIN["top"] + 10}" text-anchor="start">objective accepts ≤ {marker_deg:.0f}° '
-            "(on axis)</text>"
+            f'y2="{MARGIN["top"] + inner_height}"/><text class="tick" x="{x - 6:.1f}" '
+            f'y="{MARGIN["top"] + 28}" text-anchor="end">objective ≤ {marker_deg:.0f}° (on axis)'
+            "</text>"
         )
     for run, (centres, densities), css in zip(runs, series, SERIES_CLASSES):
         points = " ".join(
@@ -388,16 +429,20 @@ def angle_section(context: SiteContext) -> str:
         numeric={0, 1, 2, 3, 4, 5},
     )  # fmt: skip
     first, last = runs[0], runs[-1]
-    within = [100 * share_within(run["leaving_tissue"], acceptance_deg) for run in runs]
+    within_first, within_last = (
+        100 * share_within(run["leaving_tissue"], acceptance_deg) for run in (first, last)
+    )
     return (
-        f"<p>Only {min(within):.0f}–{max(within):.0f} % of the light leaving the tissue is "
-        f"within the {acceptance_deg:.0f}° the objective accepts on axis. With weak scattering "
-        f"(l_s {first['scattering_length_um']:g} µm) 90 % of the "
-        "collected light leaves the objective within "
-        f"{first['leaving_objective']['angle_holding_90_percent_deg']:g}°; with strong "
-        f"scattering (l_s {last['scattering_length_um']:g} µm) it takes "
-        f"{last['leaving_objective']['angle_holding_90_percent_deg']:g}°. That wider cone is what "
-        "a collection path has to catch.</p>"
+        f"<p>Strong scattering puts more of the escaping light inside the {acceptance_deg:.0f}° "
+        f"the objective accepts on axis (l_s {last['scattering_length_um']:g} µm: "
+        f"{within_last:.0f} %; l_s {first['scattering_length_um']:g} µm: {within_first:.0f} %). "
+        "But that light comes from a wider area of the tissue, and the objective turns position "
+        "into angle: 90 % of the collected light leaves it within "
+        f"{first['leaving_objective']['angle_holding_90_percent_deg']:g}° at l_s "
+        f"{first['scattering_length_um']:g} µm and "
+        f"{last['leaving_objective']['angle_holding_90_percent_deg']:g}° at l_s "
+        f"{last['scattering_length_um']:g} µm. That wider cone is what the collection path has "
+        "to catch.</p>"
         + legend
         + panels
         + more_detail(
@@ -421,8 +466,8 @@ def evidence_cards(numbers: dict) -> str:
             "ok" if numbers["z3_points_passing"] == numbers["z3_points"] else "bad",
             "Zemax, end to end",
             f"{numbers['z3_points_passing']} of {numbers['z3_points']} pass",
-            f"{numbers['z3_shares']} shares compared, tissue to detector; the worst differs by "
-            f"{numbers['z3_worst_points']:.2f} points ({numbers['z3_worst_sigmas']:.1f} standard "
+            f"Every place of {numbers['z3_points']} runs, tissue to detector; the worst differs "
+            f"by {numbers['z3_worst_points']:.2f} points ({numbers['z3_worst_sigmas']:.1f} standard "
             "errors).",
             "z3.html",
         ),
@@ -438,14 +483,15 @@ def evidence_cards(numbers: dict) -> str:
             "ok" if numbers["z2_verdict"] == "PASS" else "bad",
             "Zemax, ray by ray",
             f"{100 * numbers['z2_lowest_agreement']:.2f}% agree",
-            f"{numbers['z2_rays']:,} traces of scattered rays through real lenses (3 designs × 2 "
-            "glass settings), worst design shown.",
+            f"Every scattered ray of {numbers['z2_designs']} designs, {numbers['z2_glass_settings']} "
+            f"glass settings; in the worst, {numbers['z2_worst_disagreeing']} of "
+            f"{numbers['z2_worst_rays']:,} rays end elsewhere.",
             "z2.html",
         ),
         (
             "ok" if numbers["paper_ofa_passing"] else "bad",
             "The paper: light reaching the objective",
-            "passes",
+            "passes" if numbers["paper_ofa_passing"] else "fails",
             f"Within {numbers['paper_ofa_worst_points']:.1f} points of Zinter &amp; Levene's "
             "Fig. 5a at every scattering length.",
             "reproduction.html",
@@ -454,8 +500,13 @@ def evidence_cards(numbers: dict) -> str:
             paper_kind,
             "The paper: the whole collection path",
             f"{numbers['paper_failing']} of {numbers['paper_checks']} checks fail",
-            "Behind the objective we are 5–7 points high; two layouts of Fig. 6c are far off. "
-            "Zemax agrees with us on them.",
+            "Behind the objective we read {:.1f}–{:.1f} points high; {} of {} Fig. 6c layouts are "
+            "outside ±6 points. Zemax agrees with us on Lens 2 only; HC125 was not traced in "
+            "Zemax.".format(
+                *numbers["paper_behind_objective_points"],
+                numbers["paper_6c_failing"],
+                numbers["paper_6c_layouts"],
+            ),
             "reproduction.html",
         ),
     )
@@ -501,28 +552,29 @@ def showcase_sections(context: SiteContext) -> str:
             '<p class="wide">In deep two-photon imaging most of the fluorescence is scattered '
             "on its way out of the tissue. It leaves the objective spread in position and angle, "
             "and a collection path that delivers every ballistic photon can still lose much of "
-            "it. An ordinary ray tracer starts its rays at a point; it cannot say how much of this "
+            "it. A sequential ray tracer starts its rays at a point; it cannot say how much of this "
             "light your design keeps.</p>" + pipeline() + "</section>",
             '<section id="in-raycrafter" class="showcase">'
             "<h2>In RayCrafter, live</h2>"
             '<p class="wide">Choose <em>Tissue phantom</em> as the light and every view follows '
             "the scattered photons.</p>" + window_figure(context, shots, strongest) + "</section>",
             '<section id="halo" class="showcase">'
-            "<h2>The more it scatters, the more the path loses</h2>"
-            '<p class="wide">The same design at three scattering lengths. The halo spills past '
-            "the photocathode, and the share of the objective's light that reaches the detector "
-            "falls (each panel scales its own axes).</p>"
+            "<h2>The more it scatters, the bigger the share the path loses</h2>"
+            '<p class="wide">The same design at three scattering lengths (each panel scales its '
+            "own axes). Strong scattering turns more downward light back up, so more reaches the "
+            "detector in all; but the halo spills past the photocathode, and the share of the "
+            "objective's light that arrives falls. The path images the back aperture onto the "
+            "photocathode, so even unscattered light fills a disc.</p>"
             + halo_strip(context, shots)
             + band_strip(context, shots)
             + "</section>",
             '<section id="angles" class="showcase">'
-            "<h2>Why: scattered light leaves at wider angles</h2>"
-            + angle_section(context)
-            + "</section>",
+            "<h2>Why: scattered light comes from a wider area, so it leaves the objective at wider "
+            "angles</h2>" + angle_section(context) + "</section>",
             '<section id="evidence" class="showcase">'
             "<h2>The evidence</h2>"
-            '<p class="wide">RayCrafter computes what Zemax OpticStudio computes, scene for '
-            "scene. Against the paper itself the light reaching the objective matches; the rest "
+            '<p class="wide">RayCrafter computes what Zemax OpticStudio computes, in every scene '
+            "compared (Z1–Z3). Against the paper itself the light reaching the objective matches; the rest "
             "of the path does not yet (red card).</p>"
             + evidence_cards(numbers)
             + limits_strip()
