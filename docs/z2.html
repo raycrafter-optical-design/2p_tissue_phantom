@@ -15,7 +15,7 @@
 })();
 </script>
 </head>
-<body>
+<body class="page-z2">
 <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
 <main>
 <nav class="sitebar" aria-label="Site"><a href="index.html">Overview</a> <a href="model.html">Phantom model</a> <a href="reproduction.html">Paper reproduction</a> <a href="z0.html">Z0</a> <a href="z1.html">Z1</a> <b aria-current="page">Z2</b> <a href="z3.html">Z3</a> <a href="objective_dll.html">Objective DLL</a> <a href="patent_objectives.html">Patent objectives</a> <a href="user_designs.html">User designs</a> <a href="assumptions.html">Assumptions and log</a><button class="theme-toggle" id="theme-toggle" type="button">Light / dark</button></nav>
@@ -38,7 +38,7 @@
 <div class="callout warn"><strong class="h">Cousa designs not run</strong><p>The Cousa designs are left out: RayCrafter cannot export a black box at the front of the bench to <code>.zmx</code>, and that could not be built before the Zemax licence ends (14 December).</p></div><p>Designs: Zinter & Levene's Optimised path and Lens 2 only, and the user's paraxial collection design 1. Earlier quick sets:</p><p>Set <code>quick</code> (2000 rays a design): <span class="chip ok">PASS</span></p><p>Set <code>quick_model_glass</code> (2000 rays a design): <span class="chip ok">PASS</span></p><details class="more"><summary>More detail</summary><p>RayCrafter's 'missed image' and 'outside image opening' are one place (Zemax tells them apart only as error against vignetting). Inputs (rays, <code>.zmx</code>, RayCrafter's per-ray fates) are in <a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/tree/main/zemax_runs/z2_sequential/inputs"><code>zemax_runs/z2_sequential/inputs</code></a>.</p></details>
 </section>
 
-<footer>Built from commit b3110254 (the last to change the pages' sources or data)
+<footer>Built from commit eeececf5 (the last to change the pages' sources or data)
 by <code>phantom_tools/site/build_site.py</code>.
 <a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom">Source on GitHub</a>.</footer>
 </main>
