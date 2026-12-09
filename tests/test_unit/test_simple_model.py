@@ -1,0 +1,105 @@
+"""Tests of the simple model of the scattered light and its comparison with the full model (#74)."""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
+from scipy.special import expn
+
+from phantom_tools.site.pages_simple_model import set_summary, summary_rows
+from simple_model import model
+from simple_model.compare import compare_set, misordered_pairs, relative_fall
+
+PHANTOM = TissuePhantom("test", 97.9, 0.9254, 1.335)
+AIR_ABOVE = ((1.335, 0.0), (1.52, 0.17), (1.0, 2.0))  # tissue, coverslip, air
+
+
+def draw(depth_um: float, photons: int = 200_000, layers=AIR_ABOVE) -> model.SimplePhotons:
+    emitter = Emitter("disc", radius_um=250.0, thickness_um=0.0, depth_um=depth_um)
+    return model.simple_photons(PHANTOM, emitter, layers, photons, seed=3)
+
+
+def test_ballistic_share_is_half_the_exponential_integral():
+    # The known value: (1/2) E2(z / l_s), the unscattered share of an isotropic source
+    for depth in (0.0, 50.0, 200.0, 1000.0):
+        assert model.ballistic_share(depth, 97.9) == pytest.approx(
+            0.5 * expn(2, depth / 97.9), rel=1e-4, abs=1e-12
+        )
+
+
+@pytest.mark.parametrize("depth", [0.0, 100.0, 300.0])
+def test_drawn_ballistic_share_matches_the_expected_value(depth):
+    drawn = draw(depth)
+    share = drawn.ballistic.sum() / drawn.escaped.emitted
+    expected = model.ballistic_share(depth, PHANTOM.scattering_length_um)
+    error = math.sqrt(expected * (1 - expected) / drawn.escaped.emitted)
+    assert abs(share - expected) < 5 * error + 1e-9
+
+
+def test_half_goes_up_and_every_photon_is_counted():
+    drawn = draw(200.0)
+    escaped = drawn.escaped
+    assert escaped.escaped_top + escaped.lost_bottom == escaped.emitted
+    assert escaped.escaped_top / escaped.emitted == pytest.approx(0.5, abs=0.005)
+    assert np.all(escaped.N > 0)
+
+
+def test_glow_fills_its_disc_and_is_lambertian_in_air():
+    depth = 400.0
+    drawn = draw(depth)
+    glow = ~drawn.ballistic
+    escaped = drawn.escaped
+    radius_mm = np.hypot(escaped.x_mm[glow], escaped.y_mm[glow])
+    assert radius_mm.max() <= (250.0 + depth) / 1000.0 + 1e-12
+    # A uniform disc: half the photons inside 1/sqrt(2) of the radius
+    assert np.mean(radius_mm < (250.0 + depth) / 1000.0 / math.sqrt(2)) == pytest.approx(
+        0.5, abs=0.01
+    )
+    # Carried into air by Snell's law, the directions are Lambertian: mean cos theta is 2/3
+    sin_air = 1.335 * np.hypot(escaped.L[glow], escaped.M[glow])
+    assert sin_air.max() <= 1.0
+    assert np.mean(np.sqrt(1 - sin_air**2)) == pytest.approx(2 / 3, abs=0.005)
+
+
+def test_glow_in_a_denser_medium_stays_inside_the_tissue_cone():
+    drawn = draw(400.0, layers=((1.34, 2.0),))
+    glow = ~drawn.ballistic
+    assert np.all(np.isfinite(drawn.escaped.N[glow]))
+
+
+def test_box_emitter_glow_starts_from_the_disc_of_equal_area():
+    box = Emitter("box", size_x_um=100.0, size_y_um=100.0, depth_um=300.0)
+    assert model.glow_radius_um(box) == pytest.approx(math.sqrt(1e4 / math.pi) + 300.0)
+
+
+def test_misordered_pairs_counts_only_pairs_both_models_tell_apart():
+    full = [(1.0, 0.01), (2.0, 0.01), (3.0, 0.01), (3.01, 0.01)]
+    simple = [(2.0, 0.01), (1.0, 0.01), (3.0, 0.01), (3.0, 0.01)]
+    separated, misordered = misordered_pairs(full, simple)
+    assert separated == 5  # the last pair is within noise in the full model
+    assert misordered == 1  # rows 0 and 1 swapped
+
+
+def test_relative_fall_and_set_summary():
+    assert relative_fall([2.0, 1.5, 1.0]) == pytest.approx(0.5)
+    simple_rows = {
+        name: [{"detector": v, "detector_se": 0.001, "detector_from_glow": v / 2} for v in values]
+        for name, values in {"a": [0.1, 0.12], "b": [0.05, 0.06]}.items()
+    }
+    full_rows = {
+        "a": {"value": [0.2, 0.1], "se": [0.001] * 2},
+        "b": {"value": [0.1, 0.08], "se": [0.001] * 2},
+    }
+    entry = compare_set(simple_rows, full_rows, [0.0, 1000.0])
+    assert entry["per_depth"][0]["ratio_median"] == pytest.approx(0.5)
+    assert entry["per_depth"][0]["pick_shortfall"] == 0.0
+    assert entry["follow_ups"] == {
+        "full_flags": 2, "simple_flags": 0, "agree": 0, "simple_rises": 2, "full_rises": 0
+    }  # fmt: skip
+    summary = set_summary(entry)
+    assert summary["same_best"] == 2
+    row = summary_rows({"sets": {"test": entry}})[0]
+    assert row[-1][1] == "cell-bad"  # the trend disagrees

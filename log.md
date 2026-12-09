@@ -541,3 +541,29 @@ collects a wide field, so scattering barely changes what it delivers and the hal
 paper's path shows the loss. A 2x-scaled window was tried and rejected (cramped layout). The
 angle histograms are not in the GUI (Rob, raycrafter 12de36a), and the site's Fig. 5b is a
 different view (share inside a circle), so they are drawn here, inline SVG from the JSON.
+
+## 2026-12-09: A simple model of the scattered light, against the full model (#74; agent's choices, logged as Rob asked)
+**Decision:** The simple model (`simple_model/model.py`): the emitter sends light evenly over 4 pi;
+the downward half is lost; an upward photon from depth z at angle theta is ballistic with
+probability exp(-z / (l_s cos theta)) and leaves where its straight path meets the top; every other
+upward photon (0.5 minus the ballistic share) leaves from a uniform disc of radius emitter radius +
+depth (a 45 degree spread; a box emitter counts as the disc of equal area), Lambertian in the medium
+in front of the objective, so all of it gets out (no Fresnel, no total internal reflection; in a
+medium denser than the tissue, only the cone the tissue can reach). Ballistic light beyond the
+critical angle is lost at the coverslip's air face. No number comes from the full model. The
+photons go through RayCrafter's own Stage B (`scattered_collection._traced_replicate` and
+`_depth_collection`, private), so the two models differ only in the light leaving the tissue.
+Scope as #74: l_s 97.9 um, 0-1000 um by 200, the WP7 rows (2 mm and 0.25 mm discs, every detector
+variant) against `wp7_full.json`, and the five Fig. 6c layouts with the paper's 100 um box emitter
+(the one the full run used) against `zinter_levene_full.json`; 2^20 photons a depth in 8
+replicates. Two rows count as told apart when they differ by more than 2 SE. The comparison also
+runs the full model's Stage A (`escaping_photons`, WP7's coverslip and air) to set the real glow's
+size and angles beside the simple one. RayCrafter stays pinned at fad9b4a (the commit both full
+runs used); the new `scattered_paths` and `phantom_footprint` on RayCrafter `dev` are not used
+here (the angle histograms are left to the showcase work).
+**Why:** the issue's suggested default, with the radius rule and the share set from l_s and depth
+alone, so the comparison stays independent. Tracing through the same Stage B, rather than
+RayCrafter's ordinary field sources, keeps the optics identical and needs no new source type.
+Result: the simple model picks the full model's best design for the 2 mm disc and the Fig. 6c
+layouts, but has more light from 1 mm than from the surface in every WP7 row (the full model less),
+misses the 0.25 mm disc's detector choice, and is 0.3-2.5x off in absolute value.

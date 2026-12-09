@@ -26,6 +26,7 @@ SITE_PAGES = (
     ("objective_dll.html", "Objective DLL"),
     ("patent_objectives.html", "Patent objectives"),
     ("user_designs.html", "User designs"),
+    ("simple_model.html", "Simple model"),
     ("assumptions.html", "Assumptions and log"),
 )
 
