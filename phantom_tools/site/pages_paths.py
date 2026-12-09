@@ -383,6 +383,18 @@ def dll_page(context: SiteContext) -> Page:
     body = "\n".join(
         [
             section(
+                "purpose",
+                "What this is for",
+                "<p>When no lens design is available, RayCrafter can use a perfect (ideal) "
+                "objective given only its focal length, NA and immersion; the paraxial "
+                "objective in the user designs is one. To check such designs in Zemax, Zemax "
+                "needs the same perfect objective, and it has none built in. A free plug-in "
+                "from MRC-LMB (a DLL) provides one. This page checks that the plug-in really "
+                "behaves as a perfect objective for each objective we use. It does for where "
+                "rays go, which is all the phantom work needs; its wavefront output is not "
+                "usable, so it is ignored.</p>",
+            ),
+            section(
                 "verdict",
                 "Verdict",
                 f"<p>{chip('PASS' if passing == len(reference['systems']) else 'FAIL')} "
@@ -482,6 +494,19 @@ def patent_objectives_page(context: SiteContext) -> Page:
         )
     body = "\n".join(
         [
+            section(
+                "purpose",
+                "What this is for",
+                "<p>The paper used a real objective, the Olympus 20× water-dipping lens. Its "
+                "maker does not publish the lens design, but its patent does, so we built it "
+                "from the patent. The paper reproduction therefore traces the scattered light "
+                "through the real lenses, not an idealised one. The Nikon 16× and Olympus 40× "
+                "were built the same way, for comparing designs. The lens-by-lens check against "
+                "Zemax below fails because of a RayCrafter bug in how it aims its test rays "
+                f"through these lenses ({issue_link(325, 'raycrafter')}). Light from the phantom "
+                "does not use that aiming, and Z2 and Z3, which trace it through the 20×, "
+                "pass.</p>",
+            ),
             section(
                 "status",
                 "Status against Zemax",
