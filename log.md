@@ -522,3 +522,21 @@ layouts (-5.2 mm paraxial, -4.5 mm Cousa), and fits only F2 and F4. (4) A fall w
 with an H7422 it gains 65-71 % over S1 + recess for the 2 mm disc, but only 4-14 % for the 0.25 mm
 disc; for the Cousa and the 0.25 mm disc it is 3 % worse at 0 um and 6 % better at 1000 um.
 **Why:** PR #69 review (must-fix 1-2, should-fix 3-5) and Rob's PDA45 geometry.
+
+## 2026-12-09: Landing-page showcase (#76; agent's choices, logged as Rob asked)
+**Decision:** the landing page opens with a showcase (`pages_showcase.py`): a question as the
+title, four headline numbers, the problem in three steps, RayCrafter's window with numbered
+parts, the Detector tab at l_s 1000/100/30 um, angle histograms, evidence cards (failures first)
+and a short Limits strip. The older sections follow unchanged. Screenshots and histograms use the
+paper's Optimised path (`reproduction/zinter_levene_2011.raycrafter`, focused at the tissue top
+as saved) with the l_s 100 preset, l_s changed, and a 25 um disc emitter 300 um deep; they come
+from RayCrafter `dev` (b04551ed), run read only by `showcase/*.py` and committed with their JSON.
+The headline per l_s is detector / objective back aperture (98, 86, 73 %), not detector /
+emitted, which rises with scattering here because more of the downward light is turned back up.
+The "7x" is best over worst delivered at 1000 um among the 63 user-design rows with the default
+2 mm emitter.
+**Why:** Rob asked for a selling summary for a demo. The 4f relay example was tried first: it
+collects a wide field, so scattering barely changes what it delivers and the halo is weak; the
+paper's path shows the loss. A 2x-scaled window was tried and rejected (cramped layout). The
+angle histograms are not in the GUI (Rob, raycrafter 12de36a), and the site's Fig. 5b is a
+different view (share inside a circle), so they are drawn here, inline SVG from the JSON.
