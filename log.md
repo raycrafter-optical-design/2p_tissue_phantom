@@ -559,7 +559,8 @@ variant) against `wp7_full.json`, and the five Fig. 6c layouts with the paper's 
 replicates. Two rows count as told apart when they differ by more than 2 SE of the difference
 (about 95 % two-sided: a pair of rows that differ only by sampling noise is rarely counted as
 misordered, while real design differences of a few per cent, several SE at these photon counts, are
-kept); a best pick within 2 SE of the full model's best counts as as good (ties included). The
+kept); a best pick within 2 SE of the full model's best counts as as good, and rows the simple model cannot
+tell apart from its own best (2 SE) count as a tie, scored by the one the full model rates lowest. The
 full model's SEs come from its own runs (WP7 8 x 2^20 photons, Fig. 6c 4 x 500k). The comparison also
 runs the full model's Stage A (`escaping_photons`, WP7's coverslip and air) to set the real glow's
 size and angles beside the simple one. RayCrafter stays pinned at fad9b4a (the commit both full

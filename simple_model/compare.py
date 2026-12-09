@@ -97,6 +97,22 @@ def misordered_pairs(full: list[tuple], simple: list[tuple]) -> tuple[int, int]:
     return separated, misordered
 
 
+def simple_pick(rows: dict, names: list[str], index: int) -> tuple[str, list[str]]:
+    """The simple model's best row, and every row it cannot tell from its best (within
+    SEPARATION_SE standard errors of the difference, by its own errors; ties included). Of
+    those, the pick is the one the full model rates lowest, so a tie is never broken in the
+    simple model's favour by row order."""
+    simple = {name: rows[name]["simple"][index] for name in names}
+    top = max(simple, key=simple.get)
+    tied = [
+        name
+        for name in names
+        if simple[top] - simple[name]
+        <= SEPARATION_SE * math.hypot(rows[top]["simple_se"][index], rows[name]["simple_se"][index])
+    ]
+    return min(tied, key=lambda name: rows[name]["full"][index]), tied
+
+
 def pick_within_noise(rows: dict, full_best: str, simple_best: str, index: int) -> bool:
     """Whether the full model cannot tell the simple model's pick from its own best (they differ
     by at most SEPARATION_SE standard errors of the difference). This also covers ties, which
@@ -137,7 +153,7 @@ def compare_set(simple_rows: dict, full_rows: dict, depths_um: list[float]) -> d
         full_values = [rows[name]["full"][index] for name in names]
         simple_values = [rows[name]["simple"][index] for name in names]
         full_best = names[int(np.argmax(full_values))]
-        simple_best = names[int(np.argmax(simple_values))]
+        simple_best, simple_ties = simple_pick(rows, names, index)
         ratios = [rows[name]["ratio"][index] for name in names]
         separated, misordered = misordered_pairs(
             [(rows[n]["full"][index], rows[n]["full_se"][index]) for n in names],
@@ -153,6 +169,8 @@ def compare_set(simple_rows: dict, full_rows: dict, depths_um: list[float]) -> d
                 "pick_shortfall": 1.0 - rows[simple_best]["full"][index] / max(full_values),
                 # The simple model's pick is as good as the full model's best, within noise
                 "pick_within_noise": pick_within_noise(rows, full_best, simple_best, index),
+                # Rows the simple model cannot tell from its best (``simple_pick``)
+                "simple_ties": simple_ties,
                 "ratio_median": float(np.median(ratios)),
                 "ratio_min": float(np.min(ratios)),
                 "ratio_max": float(np.max(ratios)),

@@ -73,21 +73,40 @@ def best_changes(per_depth: list[dict], key: str) -> list[tuple[float, str]]:
 
 
 def switch_text(per_depth: list[dict]) -> str:
-    """How the best row changes with depth in both models, if it changes the same way."""
-    full, simple = best_changes(per_depth, "full_best"), best_changes(per_depth, "simple_best")
+    """How the best row changes with depth in both models. A depth where the simple model ties
+    the full model's best with another row is named as a tie."""
+    full = best_changes(per_depth, "full_best")
     if len(full) < 2:
         return ""
-    if full != simple:
+    simple_view = [
+        dict(each, simple_best=each["full_best"])
+        if each["full_best"] in each.get("simple_ties", [])
+        else each
+        for each in per_depth
+    ]
+    if best_changes(simple_view, "simple_best") != full:
         return " The two models' best changes with depth differently."
     steps = ", then ".join(
         f"to {escape(name.split(' ', 1)[1])} at {depth:g} µm" for depth, name in full[1:]
     )
-    return f" In both, the best changes from {escape(full[0][1].split(' ', 1)[1])} {steps}."
+    text = f" In both, the best changes from {escape(full[0][1].split(' ', 1)[1])} {steps}"
+    ties = [each for each in per_depth if len(each.get("simple_ties", [])) > 1]
+    if ties:
+        text += (
+            " (the simple model ties "
+            + "; ".join(
+                f"{' and '.join(escape(n.split(' ', 1)[1]) for n in each['simple_ties'])} at "
+                f"{each['depth_um']:g} µm"
+                for each in ties
+            )
+            + ")"
+        )
+    return text + "."
 
 
 def _percent(fraction: float) -> str:
     """A share as a percentage, "< 0.1 %" for a small one."""
-    return "&lt; 0.1 %" if 100 * fraction < 0.1 else f"{100 * fraction:.1f} %"
+    return "less than 0.1 %" if 100 * fraction < 0.1 else f"{100 * fraction:.1f} %"
 
 
 def _ratio(value: float) -> str:
@@ -252,8 +271,8 @@ def simple_model_page(context: SiteContext) -> Page:
         + callout(
             "Agrees: which wide-field design or Fig. 6c layout is best",
             f"<p>For the 2 mm emitter the ranks correlate at {large['spearman_low']:.2f}–"
-            f"{large['spearman_high']:.2f}, and the simple model's best pick delivers within "
-            f"{_percent(large['worst_shortfall'])} of the full model's best at every depth. For "
+            f"{large['spearman_high']:.2f}, and the simple model's best pick falls short of the "
+            f"full model's best by {_percent(large['worst_shortfall'])} at most. For "
             f"the paper's layouts its pick is as good at {layouts['same_best']} of "
             f"{layouts['depths']} depths, though lower places swap (rank correlation down to "
             f"{layouts['spearman_low']:.2f})." + switch_text(sets[FIG_6C]["per_depth"]) + "</p>",

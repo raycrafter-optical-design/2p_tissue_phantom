@@ -11,7 +11,13 @@ from scipy.special import expn
 
 from phantom_tools.site.pages_simple_model import set_summary, summary_rows
 from simple_model import model
-from simple_model.compare import compare_set, misordered_pairs, pick_within_noise, relative_fall
+from simple_model.compare import (
+    compare_set,
+    misordered_pairs,
+    pick_within_noise,
+    relative_fall,
+    simple_pick,
+)
 
 PHANTOM = TissuePhantom("test", 97.9, 0.9254, 1.335)
 AIR_ABOVE = ((1.335, 0.0), (1.52, 0.17), (1.0, 2.0))  # tissue, coverslip, air
@@ -91,6 +97,17 @@ def test_a_tie_or_a_pick_within_noise_counts_as_as_good():
     assert pick_within_noise(rows, "a", "a", 0)
     assert pick_within_noise(rows, "a", "b", 0)
     assert not pick_within_noise(rows, "a", "c", 0)
+
+
+def test_a_tie_in_the_simple_model_is_scored_by_its_worst_row():
+    rows = {
+        "a": {"full": [1.00], "simple": [0.5], "simple_se": [0.001]},
+        "b": {"full": [0.80], "simple": [0.5], "simple_se": [0.001]},
+        "c": {"full": [0.90], "simple": [0.4], "simple_se": [0.001]},
+    }
+    pick, tied = simple_pick(rows, ["a", "b", "c"], 0)
+    assert tied == ["a", "b"]
+    assert pick == "b"
 
 
 def test_misordered_pairs_counts_only_pairs_both_models_tell_apart():
