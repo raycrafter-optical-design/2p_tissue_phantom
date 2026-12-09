@@ -556,7 +556,11 @@ photons go through RayCrafter's own Stage B (`scattered_collection._traced_repli
 Scope as #74: l_s 97.9 um, 0-1000 um by 200, the WP7 rows (2 mm and 0.25 mm discs, every detector
 variant) against `wp7_full.json`, and the five Fig. 6c layouts with the paper's 100 um box emitter
 (the one the full run used) against `zinter_levene_full.json`; 2^20 photons a depth in 8
-replicates. Two rows count as told apart when they differ by more than 2 SE. The comparison also
+replicates. Two rows count as told apart when they differ by more than 2 SE of the difference
+(about 95 % two-sided: a pair of rows that differ only by sampling noise is rarely counted as
+misordered, while real design differences of a few per cent, several SE at these photon counts, are
+kept); a best pick within 2 SE of the full model's best counts as as good (ties included). The
+full model's SEs come from its own runs (WP7 8 x 2^20 photons, Fig. 6c 4 x 500k). The comparison also
 runs the full model's Stage A (`escaping_photons`, WP7's coverslip and air) to set the real glow's
 size and angles beside the simple one. RayCrafter stays pinned at fad9b4a (the commit both full
 runs used); the new `scattered_paths` and `phantom_footprint` on RayCrafter `dev` are not used

@@ -97,6 +97,16 @@ def misordered_pairs(full: list[tuple], simple: list[tuple]) -> tuple[int, int]:
     return separated, misordered
 
 
+def pick_within_noise(rows: dict, full_best: str, simple_best: str, index: int) -> bool:
+    """Whether the full model cannot tell the simple model's pick from its own best (they differ
+    by at most SEPARATION_SE standard errors of the difference). This also covers ties, which
+    ``argmax`` breaks by row order."""
+    best, pick = rows[full_best], rows[simple_best]
+    difference = best["full"][index] - pick["full"][index]
+    error = math.hypot(best["full_se"][index], pick["full_se"][index])
+    return bool(difference <= SEPARATION_SE * error)
+
+
 def relative_fall(values: list[float]) -> float:
     """The relative fall from the first depth to the last."""
     return (values[0] - values[-1]) / values[0] if values[0] else math.nan
@@ -105,7 +115,8 @@ def relative_fall(values: list[float]) -> float:
 def compare_set(simple_rows: dict, full_rows: dict, depths_um: list[float]) -> dict:
     """Every row and every depth of one set, and its summary per depth."""
     names = [name for name in simple_rows if name in full_rows]
-    missing = sorted(set(simple_rows) - set(full_rows))  # the full model has extra sensitivity rows
+    # Simple rows with no full-model row (the full Fig. 6c run also has sensitivity rows, unused)
+    missing = sorted(set(simple_rows) - set(full_rows))
     rows = {}
     for name in names:
         simple = simple_rows[name]
@@ -140,6 +151,8 @@ def compare_set(simple_rows: dict, full_rows: dict, depths_um: list[float]) -> d
                 "simple_best": simple_best,
                 # What picking the simple model's best costs, by the full model
                 "pick_shortfall": 1.0 - rows[simple_best]["full"][index] / max(full_values),
+                # The simple model's pick is as good as the full model's best, within noise
+                "pick_within_noise": pick_within_noise(rows, full_best, simple_best, index),
                 "ratio_median": float(np.median(ratios)),
                 "ratio_min": float(np.min(ratios)),
                 "ratio_max": float(np.max(ratios)),
@@ -189,6 +202,12 @@ def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
         "quantity": "light on the detector per light emitted (4 pi)",
         "photons_per_depth": simple["photons_per_depth"],
         "replicates": simple["replicates"],
+        "full_sampling": {
+            "WP7": f"{wp7_full['photons_per_depth']:,} photons a depth in "
+            f"{wp7_full['replicates']} replicates",
+            FIG_6C: f"{fig_6c_full['photons_requested_per_depth']:,} photons a depth in "
+            f"{fig_6c_full['replicates']} replicates",
+        },
         "separation_se": SEPARATION_SE,
         "follow_up_fall": FOLLOW_UP_FALL,
         "depths_um": depths,

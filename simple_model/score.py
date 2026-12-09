@@ -162,8 +162,11 @@ def glow_check(radius_um: float, photons: int) -> list[dict]:
                 "simple_glow_radius_um": model.glow_radius_um(emitter),
                 "simple_mean_cos_in_air": 2.0 / 3.0,
                 "full_escaped_scattered": float(scattered_light.sum() / escaped.emitted),
+                # At the emitter's middle depth (it is 1 um thick)
                 "simple_glow_share": 0.5
-                - model.ballistic_share(depth_um, the_phantom.scattering_length_um),
+                - model.ballistic_share(
+                    depth_um + emitter.thickness_um / 2, the_phantom.scattering_length_um
+                ),
             }
         )
     return records

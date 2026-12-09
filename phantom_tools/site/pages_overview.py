@@ -41,7 +41,7 @@ from phantom_tools.site.pages_paths import (
 from phantom_tools.site.pages_reproduction import RESULTS, count_failures
 from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET, z0_runs
 from phantom_tools.site.pages_showcase import showcase_sections
-from phantom_tools.site.pages_simple_model import COMPARISON_FILE, WP7_LARGE
+from phantom_tools.site.pages_simple_model import COMPARISON_FILE, WP7_LARGE, overview_sentence
 from phantom_tools.site.pages_user_designs import RESULTS_FILE, load_results
 from reproduction import acceptance
 
@@ -150,15 +150,19 @@ def glance_rows(context: SiteContext) -> list[list[str]]:
         ]
     )
     comparison = context.read_json(COMPARISON_FILE)
-    spearman = [d["spearman"] for e in comparison["sets"].values() for d in e["per_depth"]]
+    ranges = "; ".join(
+        f"{escape(name)} {min(d['spearman'] for d in entry['per_depth']):.2f}–"
+        f"{max(d['spearman'] for d in entry['per_depth']):.2f}"
+        for name, entry in comparison["sets"].items()
+    )
     large = comparison["sets"][WP7_LARGE]
     rows.append(
         [
             '<a href="simple_model.html">Simple model (#74)</a>',
             chip("done"),
-            escape(
-                f"Rank correlation with the full model {min(spearman):.2f}–{max(spearman):.2f}; "
-                f"it delivers more from 1000 um than from the surface in "
+            f"Rank correlation with the full model: {ranges}. "
+            + escape(
+                f"The simple model delivers more from 1000 um than from the surface in "
                 f"{large['follow_ups']['simple_rises']} of {large['rows_compared']} WP7 rows, the "
                 f"full model in {large['follow_ups']['full_rises']}."
             ),
@@ -194,12 +198,9 @@ def landing_page(context: SiteContext) -> Page:
                 "layouts in Fig. 6c are far too high near the surface. Zemax agrees with us on "
                 "Lens 2 only (HC125 was not traced in Zemax), so the likely cause is our reading "
                 "of the paper's geometry, not the physics.</li>"
-                "<li><strong>Against a simple model:</strong> the ballistic light plus a "
-                "uniform glow from the tissue surface picks the same best design for a 2 mm "
-                "field and for the paper's layouts, but has more light from 1 mm deep than from "
-                "the surface (the full model has less) and, for a 0.25 mm emitter, favours the "
-                "wrong detector, so it cannot replace the full model "
-                f'(<a href="simple_model.html">Simple model</a>, {issue_link(74)}).</li>'
+                "<li><strong>Against a simple model:</strong> "
+                + overview_sentence(context.read_json(COMPARISON_FILE))
+                + f' (<a href="simple_model.html">Simple model</a>, {issue_link(74)}).</li>'
                 "</ul>",
             ),
             section(

@@ -31,7 +31,7 @@ def set_summary(entry: dict) -> dict:
         "rows": entry["rows_compared"],
         "spearman_low": min(d["spearman"] for d in per_depth),
         "spearman_high": max(d["spearman"] for d in per_depth),
-        "same_best": sum(d["full_best"] == d["simple_best"] for d in per_depth),
+        "same_best": sum(d["pick_within_noise"] for d in per_depth),
         "depths": len(per_depth),
         "worst_shortfall": max(d["pick_shortfall"] for d in per_depth),
         "misordered": sum(d["pairs_misordered"] for d in per_depth),
@@ -45,6 +45,49 @@ def set_summary(entry: dict) -> dict:
         "full_flags": entry["follow_ups"]["full_flags"],
         "simple_flags": entry["follow_ups"]["simple_flags"],
     }
+
+
+def overview_sentence(comparison: dict) -> str:
+    """The overview's one-sentence verdict (HTML), from the comparison."""
+    sets = comparison["sets"]
+    large, small, layouts = (set_summary(sets[name]) for name in (WP7_LARGE, WP7_SMALL, FIG_6C))
+    return (
+        "the ballistic light plus a uniform glow from the tissue surface picks a design as good "
+        f"as the full model's best at {large['same_best']} of {large['depths']} depths for a "
+        f"2 mm field and {layouts['same_best']} of {layouts['depths']} for the paper's layouts, "
+        f"but for the WP7 designs has more light from 1 mm deep than from the surface in "
+        f"{large['simple_rises']} of {large['rows']} rows (the full model in "
+        f"{large['full_rises']}) and, for a 0.25 mm emitter, picks a detector that delivers up to "
+        f"{100 * small['worst_shortfall']:.0f} % less, so it cannot replace the full model"
+    )
+
+
+def best_changes(per_depth: list[dict], key: str) -> list[tuple[float, str]]:
+    """(depth, best row) where the best row by ``key`` ("full_best" or "simple_best") changes,
+    the shallowest depth first."""
+    changes = []
+    for each in per_depth:
+        if not changes or changes[-1][1] != each[key]:
+            changes.append((each["depth_um"], each[key]))
+    return changes
+
+
+def switch_text(per_depth: list[dict]) -> str:
+    """How the best row changes with depth in both models, if it changes the same way."""
+    full, simple = best_changes(per_depth, "full_best"), best_changes(per_depth, "simple_best")
+    if len(full) < 2:
+        return ""
+    if full != simple:
+        return " The two models' best changes with depth differently."
+    steps = ", then ".join(
+        f"to {escape(name.split(' ', 1)[1])} at {depth:g} µm" for depth, name in full[1:]
+    )
+    return f" In both, the best changes from {escape(full[0][1].split(' ', 1)[1])} {steps}."
+
+
+def _percent(fraction: float) -> str:
+    """A share as a percentage, "< 0.1 %" for a small one."""
+    return "&lt; 0.1 %" if 100 * fraction < 0.1 else f"{100 * fraction:.1f} %"
 
 
 def _ratio(value: float) -> str:
@@ -120,6 +163,7 @@ def simple_model_page(context: SiteContext) -> Page:
     # The glow check at the second depth (the first with a real glow), small emitter
     glow = comparison["glow_check"]["0.25 mm"][1]
     surface = comparison["glow_check"]["2 mm"][0]
+    deepest_small = sets[WP7_SMALL]["per_depth"][-1]
     glow_rows = [
         [
             escape(size),
@@ -152,10 +196,16 @@ def simple_model_page(context: SiteContext) -> Page:
             "scatters and leaves later.</li>"
             "<li>Fig. 6c uses the paper's 100 × 100 µm box emitter, as the full model's run "
             "did; the glow starts from the disc of the same area.</li>"
-            f"<li>{comparison['photons_per_depth']:,} photons a depth in "
-            f"{comparison['replicates']} replicates; quantity: {escape(comparison['quantity'])}. "
-            f"Phantom l<sub>s</sub> 97.9 µm, g 0.9254. Two rows count as told apart when they "
-            f"differ by more than {comparison['separation_se']:g} standard errors.</li>"
+            f"<li>Simple model: {comparison['photons_per_depth']:,} photons a depth in "
+            f"{comparison['replicates']} replicates. Full model: "
+            f"{escape(comparison['full_sampling']['WP7'])} (WP7), "
+            f"{escape(comparison['full_sampling'][FIG_6C])} (Fig. 6c). Quantity: "
+            f"{escape(comparison['quantity'])}; phantom l<sub>s</sub> 97.9 µm, g 0.9254. Two "
+            f"rows count as told apart when they differ by more than "
+            f"{comparison['separation_se']:g} standard errors of the difference.</li>"
+            "<li>Some WP7 rows carry the same light in both models (the PDA45 and the bare "
+            "3.0 mm square always, several Ø12 back-aperture rows too), so they count more than "
+            "once in the rank correlation and the pair counts.</li>"
             f"<li>RayCrafter: simple model at {escape(pins['simple'][:8])}, full model (WP7 and "
             f"Fig. 6c) at {escape(pins['WP7 full'][:8])} and {escape(pins['Fig. 6c full'][:8])}. "
             "Choices are in the decision log (2026-12-09).</li>"
@@ -191,8 +241,8 @@ def simple_model_page(context: SiteContext) -> Page:
                 "Set",
                 "Rows",
                 "Rank correlation (by depth)",
-                "Same best design",
-                "Pairs misordered",
+                "Best pick as good as the full model's (within 2 SE)",
+                "Pairs misordered (summed over depths)",
                 "Simple / full (0 / 1000 um, median)",
                 "Rows with less light at 1000 um than at 0",
             ],
@@ -202,12 +252,11 @@ def simple_model_page(context: SiteContext) -> Page:
         + callout(
             "Agrees: which wide-field design or Fig. 6c layout is best",
             f"<p>For the 2 mm emitter the ranks correlate at {large['spearman_low']:.2f}–"
-            f"{large['spearman_high']:.2f}; where the two pick different best rows, the simple "
-            f"model's pick delivers within {100 * large['worst_shortfall']:.1f} % of the full "
-            f"model's best. For the paper's layouts it picks the full model's best at "
-            f"{layouts['same_best']} of {layouts['depths']} depths, including the switch from Lens "
-            f"2 only to the Optimised layout with depth, though lower places swap (rank "
-            f"correlation down to {layouts['spearman_low']:.2f}).</p>",
+            f"{large['spearman_high']:.2f}, and the simple model's best pick delivers within "
+            f"{_percent(large['worst_shortfall'])} of the full model's best at every depth. For "
+            f"the paper's layouts its pick is as good at {layouts['same_best']} of "
+            f"{layouts['depths']} depths, though lower places swap (rank correlation down to "
+            f"{layouts['spearman_low']:.2f})." + switch_text(sets[FIG_6C]["per_depth"]) + "</p>",
             kind="ok",
         )
         + callout(
@@ -217,7 +266,8 @@ def simple_model_page(context: SiteContext) -> Page:
             f"the full model delivers less in {large['rows'] - large['full_rises']}. So it flags "
             f"{large['simple_flags']} rows for the plan's follow-up trigger (a fall over 10 %), "
             f"against the full model's {large['full_flags']}. The cause: at the surface the "
-            "simple model has no scattered light, while in the full model "
+            f"simple model has almost no scattered light ({_percent(surface['simple_glow_share'])} "
+            "of the light emitted), while in the full model "
             f"{points(surface['full_escaped_scattered'], digits=0)} % of the light emitted "
             "leaves scattered (light sent down, or trapped at the coverslip's air face, comes "
             "back up).</p>",
@@ -226,11 +276,13 @@ def simple_model_page(context: SiteContext) -> Page:
             "Misleads: small emitters and the detector choice",
             f"<p>For the 0.25 mm emitter the ranks correlate at only "
             f"{small['spearman_low']:.2f}–{small['spearman_high']:.2f}, and the simple model's "
-            f"best row is up to {100 * small['worst_shortfall']:.0f} % short of the full model's. "
-            f"Its glow is too small: at {glow['depth_um']:g} µm the full model's scattered light "
-            f"has a median radius of {glow['full_median_radius_um'] / 1000:.1f} mm, against the "
-            f"simple model's {glow['simple_glow_radius_um'] / 1000:.2f} mm disc. So the small "
-            "H7422 cathode looks better than it is.</p>",
+            f"pick ({escape(deepest_small['simple_best'])} at {deepest_small['depth_um']:g} µm) "
+            f"delivers up to {100 * small['worst_shortfall']:.0f} % less than the full model's "
+            f"({escape(deepest_small['full_best'])}). Its scattered light is missing at the "
+            f"surface and too narrow below it: at {glow['depth_um']:g} µm the full model's has a "
+            f"median radius of {glow['full_median_radius_um'] / 1000:.1f} mm, the simple glow "
+            f"{glow['simple_glow_radius_um'] / 1000:.2f} mm. So a detector that accepts only a "
+            "small patch, such as the H7422 behind its Ø7.2 bore, looks better than it is.</p>",
         )
         + callout(
             "Misleads: absolute values",

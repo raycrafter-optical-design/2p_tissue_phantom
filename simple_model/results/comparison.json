@@ -13,6 +13,10 @@
  "quantity": "light on the detector per light emitted (4 pi)",
  "photons_per_depth": 1048576,
  "replicates": 8,
+ "full_sampling": {
+  "WP7": "1,048,576 photons a depth in 8 replicates",
+  "Fig. 6c layouts": "500,000 photons a depth in 4 replicates"
+ },
  "separation_se": 2.0,
  "follow_up_fall": 0.1,
  "depths_um": [
@@ -34,6 +38,7 @@
      "full_best": "F1 Cousa DFM2/M, detector placed (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (bare detector)",
      "pick_shortfall": 0.00041098881339818316,
+     "pick_within_noise": true,
      "ratio_median": 0.5188392522586286,
      "ratio_min": 0.3456183032248046,
      "ratio_max": 0.5697864077669903,
@@ -46,6 +51,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (bare detector)",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 1.4581133103941675,
      "ratio_min": 1.0649888339648208,
      "ratio_max": 1.558669806444202,
@@ -58,6 +64,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (bare detector)",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 1.3623429416112343,
      "ratio_min": 1.0386137126258326,
      "ratio_max": 1.523838199870748,
@@ -70,6 +77,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (bare detector)",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 1.2236266501490458,
      "ratio_min": 0.9796778969090665,
      "ratio_max": 1.4537741369221766,
@@ -82,6 +90,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (bare detector)",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 1.1260079807132763,
      "ratio_min": 0.9023667224480039,
      "ratio_max": 1.378607384053168,
@@ -94,6 +103,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (bare detector)",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 1.1018879056047197,
      "ratio_min": 0.8421704146894987,
      "ratio_max": 1.2830094764047095,
@@ -3397,6 +3407,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (H7422 bore)",
      "pick_shortfall": 0.24841400304414007,
+     "pick_within_noise": false,
      "ratio_median": 0.4661983870368306,
      "ratio_min": 0.31750222109404747,
      "ratio_max": 0.7162294732352313,
@@ -3409,6 +3420,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (H7422 bore)",
      "pick_shortfall": 0.23100462496087915,
+     "pick_within_noise": false,
      "ratio_median": 1.4342030830151322,
      "ratio_min": 0.9837034472525842,
      "ratio_max": 2.095708197046288,
@@ -3421,6 +3433,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (H7422 bore)",
      "pick_shortfall": 0.23725068192019516,
+     "pick_within_noise": false,
      "ratio_median": 1.416843398516915,
      "ratio_min": 0.9620502710694924,
      "ratio_max": 2.0712439354171637,
@@ -3433,6 +3446,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (H7422 bore)",
      "pick_shortfall": 0.2585431707460234,
+     "pick_within_noise": false,
      "ratio_median": 1.4709576138147566,
      "ratio_min": 0.9534645806821868,
      "ratio_max": 2.1126368677062275,
@@ -3445,6 +3459,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (H7422 bore)",
      "pick_shortfall": 0.2848121327384,
+     "pick_within_noise": false,
      "ratio_median": 1.540923343064115,
      "ratio_min": 0.9761046451745803,
      "ratio_max": 2.266770266770267,
@@ -3457,6 +3472,7 @@
      "full_best": "C1 Cousa, DFM2/M (bare detector)",
      "simple_best": "C1 Cousa, DFM2/M (H7422 bore)",
      "pick_shortfall": 0.3226463235483622,
+     "pick_within_noise": false,
      "ratio_median": 1.6377552011499834,
      "ratio_min": 0.9999193136279283,
      "ratio_max": 2.514323847657181,
@@ -6760,6 +6776,7 @@
      "full_best": "1 Lens 2 only",
      "simple_best": "1 Lens 2 only",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 0.925464941665704,
      "ratio_min": 0.8046757425314397,
      "ratio_max": 0.9489221840577994,
@@ -6772,6 +6789,7 @@
      "full_best": "1 Lens 2 only",
      "simple_best": "1 Lens 2 only",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 1.0053484431264563,
      "ratio_min": 0.681386213887481,
      "ratio_max": 1.8957368483553023,
@@ -6784,6 +6802,7 @@
      "full_best": "1 Lens 2 only",
      "simple_best": "1 Lens 2 only",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 0.7322896900695762,
      "ratio_min": 0.3967081987386556,
      "ratio_max": 1.7170915604432224,
@@ -6796,6 +6815,7 @@
      "full_best": "0 Optimised (paper)",
      "simple_best": "0 Optimised (paper)",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 0.6432003026290902,
      "ratio_min": 0.3671407185628742,
      "ratio_max": 1.4189247005134056,
@@ -6808,6 +6828,7 @@
      "full_best": "0 Optimised (paper)",
      "simple_best": "0 Optimised (paper)",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 0.645734695572722,
      "ratio_min": 0.4244951712028095,
      "ratio_max": 1.1885377765010054,
@@ -6820,6 +6841,7 @@
      "full_best": "0 Optimised (paper)",
      "simple_best": "0 Optimised (paper)",
      "pick_shortfall": 0.0,
+     "pick_within_noise": true,
      "ratio_median": 0.6745319106100262,
      "ratio_min": 0.5137299771167048,
      "ratio_max": 1.049427642736009,
@@ -7108,7 +7130,7 @@
     "simple_glow_radius_um": 2000.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.37575531005859375,
-    "simple_glow_share": 0.0
+    "simple_glow_share": 0.014561873134632086
    },
    {
     "depth_um": 200.0,
@@ -7118,7 +7140,7 @@
     "simple_glow_radius_um": 2200.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.5164413452148438,
-    "simple_glow_share": 0.4822513282575047
+    "simple_glow_share": 0.4823686088401129
    },
    {
     "depth_um": 400.0,
@@ -7128,7 +7150,7 @@
     "simple_glow_radius_um": 2400.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.514984130859375,
-    "simple_glow_share": 0.4985548887140455
+    "simple_glow_share": 0.498563561587762
    },
    {
     "depth_um": 600.0,
@@ -7138,7 +7160,7 @@
     "simple_glow_radius_um": 2600.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.495208740234375,
-    "simple_glow_share": 0.4998624147244895
+    "simple_glow_share": 0.4998632058417434
    },
    {
     "depth_um": 800.0,
@@ -7148,7 +7170,7 @@
     "simple_glow_radius_um": 2800.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.47205352783203125,
-    "simple_glow_share": 0.4999858731818643
+    "simple_glow_share": 0.499985952428954
    },
    {
     "depth_um": 1000.0,
@@ -7158,7 +7180,7 @@
     "simple_glow_radius_um": 3000.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.44625091552734375,
-    "simple_glow_share": 0.49999848237491434
+    "simple_glow_share": 0.49999849075152475
    }
   ],
   "0.25 mm": [
@@ -7170,7 +7192,7 @@
     "simple_glow_radius_um": 250.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.38777923583984375,
-    "simple_glow_share": 0.0
+    "simple_glow_share": 0.014561873134632086
    },
    {
     "depth_um": 200.0,
@@ -7180,7 +7202,7 @@
     "simple_glow_radius_um": 450.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.5306320190429688,
-    "simple_glow_share": 0.4822513282575047
+    "simple_glow_share": 0.4823686088401129
    },
    {
     "depth_um": 400.0,
@@ -7190,7 +7212,7 @@
     "simple_glow_radius_um": 650.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.530731201171875,
-    "simple_glow_share": 0.4985548887140455
+    "simple_glow_share": 0.498563561587762
    },
    {
     "depth_um": 600.0,
@@ -7200,7 +7222,7 @@
     "simple_glow_radius_um": 850.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.5082931518554688,
-    "simple_glow_share": 0.4998624147244895
+    "simple_glow_share": 0.4998632058417434
    },
    {
     "depth_um": 800.0,
@@ -7210,7 +7232,7 @@
     "simple_glow_radius_um": 1050.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.486663818359375,
-    "simple_glow_share": 0.4999858731818643
+    "simple_glow_share": 0.499985952428954
    },
    {
     "depth_um": 1000.0,
@@ -7220,7 +7242,7 @@
     "simple_glow_radius_um": 1250.0,
     "simple_mean_cos_in_air": 0.6666666666666666,
     "full_escaped_scattered": 0.45964813232421875,
-    "simple_glow_share": 0.49999848237491434
+    "simple_glow_share": 0.49999849075152475
    }
   ]
  }

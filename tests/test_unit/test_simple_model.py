@@ -11,7 +11,7 @@ from scipy.special import expn
 
 from phantom_tools.site.pages_simple_model import set_summary, summary_rows
 from simple_model import model
-from simple_model.compare import compare_set, misordered_pairs, relative_fall
+from simple_model.compare import compare_set, misordered_pairs, pick_within_noise, relative_fall
 
 PHANTOM = TissuePhantom("test", 97.9, 0.9254, 1.335)
 AIR_ABOVE = ((1.335, 0.0), (1.52, 0.17), (1.0, 2.0))  # tissue, coverslip, air
@@ -67,12 +67,30 @@ def test_glow_fills_its_disc_and_is_lambertian_in_air():
 def test_glow_in_a_denser_medium_stays_inside_the_tissue_cone():
     drawn = draw(400.0, layers=((1.34, 2.0),))
     glow = ~drawn.ballistic
-    assert np.all(np.isfinite(drawn.escaped.N[glow]))
+    escaped = drawn.escaped
+    assert np.all(np.isfinite(escaped.N[glow]))
+    # In the water the glow fills the cone up to sin theta = 1.335 / 1.34, cosine-weighted:
+    # sin^2 theta in the water is uniform up to that edge
+    sin_water = 1.335 / 1.34 * np.hypot(escaped.L[glow], escaped.M[glow])
+    edge = 1.335 / 1.34
+    assert sin_water.max() <= edge + 1e-12
+    assert np.mean(sin_water**2) == pytest.approx(edge**2 / 2, rel=0.01)
 
 
 def test_box_emitter_glow_starts_from_the_disc_of_equal_area():
     box = Emitter("box", size_x_um=100.0, size_y_um=100.0, depth_um=300.0)
     assert model.glow_radius_um(box) == pytest.approx(math.sqrt(1e4 / math.pi) + 300.0)
+
+
+def test_a_tie_or_a_pick_within_noise_counts_as_as_good():
+    rows = {
+        "a": {"full": [1.00], "full_se": [0.01]},
+        "b": {"full": [0.99], "full_se": [0.01]},
+        "c": {"full": [0.90], "full_se": [0.01]},
+    }
+    assert pick_within_noise(rows, "a", "a", 0)
+    assert pick_within_noise(rows, "a", "b", 0)
+    assert not pick_within_noise(rows, "a", "c", 0)
 
 
 def test_misordered_pairs_counts_only_pairs_both_models_tell_apart():
