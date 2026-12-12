@@ -1,6 +1,6 @@
 {
   "format": "raycrafter-part",
-  "format_version": 12,
+  "format_version": 13,
   "written_by": "reproduction/zinter_levene_design.py",
   "name": "Zinter Levene Lens 1 (OptoSigma 011-2570-A55, derived)",
   "lenses": [
