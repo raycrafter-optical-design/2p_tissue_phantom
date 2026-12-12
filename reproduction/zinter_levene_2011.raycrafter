@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
-  "format_version": 30,
-  "written_by": "RayCrafter 0.0.11.dev141+gfad9b4a11",
+  "format_version": 35,
+  "written_by": "RayCrafter 0.0.16.dev4+g32f8d0bc4",
   "elements": [
     {
       "type": "window",
@@ -587,7 +587,8 @@
     "shape": "round",
     "diameter_mm": 5.0,
     "width_mm": 10.0,
-    "height_mm": 10.0
+    "height_mm": 10.0,
+    "acceptance_na": null
   },
   "fields_fill_stop": false,
   "stop_fill_fraction": 1.0,
@@ -629,6 +630,11 @@
     "source_tilt_deg": 0.08333333333333333,
     "source_gap_mm": 0.5
   },
+  "tissue_phantom": null,
+  "emitter": null,
+  "source_medium_before_phantom": null,
+  "source_gap_tissue": null,
+  "light_guide": null,
   "imported_from": null,
   "named_designs": [
     {
@@ -1220,7 +1226,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -1261,7 +1268,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -1816,7 +1828,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -1857,7 +1870,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -2339,7 +2357,8 @@
           "shape": "round",
           "diameter_mm": 21.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -2380,7 +2399,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -2935,7 +2959,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -2976,7 +3001,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -3494,7 +3524,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -3535,7 +3566,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -4090,7 +4126,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -4131,7 +4168,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -4686,7 +4728,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -4727,7 +4770,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -5245,7 +5293,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -5286,7 +5335,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -5842,7 +5896,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -5883,7 +5938,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -6402,7 +6462,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -6443,7 +6504,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -6962,7 +7028,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -7003,7 +7070,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -7485,7 +7557,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -7526,7 +7599,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     },
     {
@@ -8081,7 +8159,8 @@
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 10.0,
-          "height_mm": 10.0
+          "height_mm": 10.0,
+          "acceptance_na": null
         },
         "fields_fill_stop": false,
         "stop_fill_fraction": 1.0,
@@ -8122,7 +8201,12 @@
           "source_decentre_mm": 0.1,
           "source_tilt_deg": 0.08333333333333333,
           "source_gap_mm": 0.5
-        }
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null
       }
     }
   ]
