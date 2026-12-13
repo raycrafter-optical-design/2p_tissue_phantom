@@ -588,8 +588,8 @@ the simple model's pick at 1000 um (it changes with depth).
 ## 2026-12-13: Another emission wavelength is a scaling in RayCrafter; the site stays at 520 nm (#37)
 **Decision:** RayCrafter's `set_tissue_phantom(preset, wavelength_nm=...)` scales a preset's 520 nm
 scattering with the brain power law of Jacques (2013, Phys. Med. Biol. 58:R37, Table 2:
-mu_s' proportional to lambda^-1.611, 400-1300 nm; g, index and absorption held). Every result and
-page here keeps the paper's 520 nm values, so the RayCrafter pin is unchanged. The 520 nm warning
+mu_s' proportional to lambda^-1.611, in the 400-1300 nm the review recommends for it; g, index and absorption held). Every result and
+page here keeps Zinter & Levene's 520 nm values, so the RayCrafter pin is unchanged. The 520 nm warning
 on the overview page now says the scaling exists but is not used here.
 **Why:** Rob (2026-12-08, #37): 520 nm for now, a way to set other wavelengths later. The exponent
-is uncertain (SD 1.063 over 8 brain values), so scaled values are an estimate, not a measurement.
+is uncertain (SD 1.063 about the mean of n = 8 cited values), so scaled values are an estimate, not a measurement.
