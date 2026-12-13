@@ -651,12 +651,14 @@ OBA-offset checks (Fig. 5a OBA × 3, Fig. 6b OBA, Dichroic, Lens 1, Lens 2, Dete
 place times T, at T and at T minus / plus its uncertainty. A row passes only if it passes at all
 three; its worst difference is the largest of the three, and its detail says if the outcome
 depends on T. The rows are extras with their own PASS/FAIL; the uncorrected rows and the checks in
-`acceptance.py` are unchanged and remain the verdict. Not tuned: the value is not fitted to the
-paper or to this reproduction.
+`acceptance.py` are unchanged and remain the verdict. The value is not fitted to the
+paper or to this reproduction (it was read after the 5-7 point excess was known, by a mechanical
+pixel reading of the line's centre).
 **Why:** The issue asks for a transmission that does not come from the paper's own numbers (the
 MgF₂ estimate was calibrated to them, #45). Treating a pass that depends on where T lies in its
 uncertainty as FAIL keeps the extra row from flattering the model. Caveats: the manufacturer does
 not say how the curve was measured (typical or per unit, light geometry), and the 2 mm water gap
 and the paper's model differ from the real objective. Result: all eight pass, at every end of the
-uncertainty, worst differences 0.9-2.4 points against the ±3 tolerance. The change alters how an
+reading uncertainty (not a per-unit spread, which is unknown: about ±3 points on T would flip
+Lens 2), worst differences 0.9-2.4 points against the ±3 tolerance. The change alters how an
 extra row is reached, so it waits for Rob's decision before merging.

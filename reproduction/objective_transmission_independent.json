@@ -13,5 +13,5 @@
   "transmittance_percent": 78.9,
   "uncertainty_percent": 1.0,
   "how_read": "Digitised from the plotted curve (no table is published): pixel centre of the red line at 520 nm, with the axes calibrated on the 300 and 1000 nm and the 0 and 100 % gridlines of the 1242 x 821 px image. Neighbouring wavelengths read the same way: 500 nm 77.9 %, 510 nm 78.4 %, 530 nm 79.3 %, 540 nm 79.5 %; the curve peaks near 80 % at about 550 nm. The reading is good to about 0.5 points (line width 1.1 points, 1 px = 0.16 points); the uncertainty is set to +-1.0 point to include that and the rounding.",
-  "caveats": "The manufacturer does not say how the curve was measured (typical or per unit, which light geometry, whether it includes the front-lens and cemented surfaces for a collimated beam). It is the real objective's figure, not the paper's Zemax model's. It is not fitted to Zinter & Levene or to this reproduction."
+  "caveats": "The uncertainty covers the reading of the graph only, not unit-to-unit spread, which the manufacturer does not give. The manufacturer does not say how the curve was measured (typical or per unit, which light geometry, whether it includes the front-lens and cemented surfaces for a collimated beam). It is the real objective's figure, not the paper's Zemax model's. It is not fitted to Zinter & Levene or to this reproduction."
 }

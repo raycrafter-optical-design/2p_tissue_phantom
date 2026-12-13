@@ -313,8 +313,9 @@ def reproduction_page(context: SiteContext) -> Page:
                     "<p>The eight OBA-offset checks with each place times the manufacturer's "
                     f"transmission of the objective at 520 nm ({independent['transmittance_percent']:g}"
                     f" ± {independent['uncertainty_percent']:g} %, read from Evident's published "
-                    "curve for the XLUMPLFLN20XW). A row passes only if it passes across the "
-                    "uncertainty. Extra rows, not verdicts: the checks above stand "
+                    "curve for the XLUMPLFLN20XW; the uncertainty is the reading of the graph, not "
+                    "unit-to-unit spread). A row passes only if it passes across it. Extra rows, not "
+                    "verdicts: the checks above stand "
                     f"({issue_link(73)}).</p>"
                     + acceptance_table(acceptance.independent_rows(in_focus, digitised))
                     + more_detail(

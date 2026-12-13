@@ -243,6 +243,9 @@ def test_curve_times_the_independent_transmission(synthetic_transmission):
     )
     assert scaled == pytest.approx(0.5 * plain)
     assert scaled_error == pytest.approx(0.5 * plain_error)
+    for end, factor in (("low", 0.48), ("high", 0.52)):
+        suffix = acceptance.INDEPENDENT_END_SUFFIXES[end]
+        assert acceptance.curve(run, "OBA" + suffix, "emitted")[1] == pytest.approx(factor * plain)
 
 
 def test_independent_rows_are_the_eight_extra_checks(synthetic_transmission):
@@ -254,7 +257,10 @@ def test_independent_rows_are_the_eight_extra_checks(synthetic_transmission):
     # The synthetic OBA sits on the paper's values, so halving it misses by half of them
     assert not oba["passed"]
     assert "fails across the uncertainty" in oba["detail"]
-    assert oba["worst_difference_points"] == pytest.approx(-7.7, abs=0.5)  # at T 52 %
+    # worst at the low end, T 48 %: the OBA's difference is -0.52 x the paper's (14-15 %) there
+    assert oba["worst_difference_points"] == pytest.approx(-7.7, abs=0.5)
+    low, reading, high = (float(x) for x in oba["detail"].split(": ")[-1].split(" / "))
+    assert low < reading < high < 0
 
 
 def test_independent_row_that_depends_on_the_uncertainty_fails(monkeypatch):
