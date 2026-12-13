@@ -492,3 +492,46 @@ def test_defocus_object_rays_not_from_the_focal_plane_are_handled():
     along = objective.trace([[0, 0, 0] + direction * 0.7], [direction])  # same line, later start
     np.testing.assert_allclose(along.positions_mm, near.positions_mm, atol=1e-12)
     assert along.optical_path_mm[0] == pytest.approx(near.optical_path_mm[0] - 0.7, abs=1e-12)
+
+
+def test_wavefront_tilt_is_the_tan_against_sin_difference():
+    """Both paths leave only a tilt in the wavefront that is linear in the pupil coordinate:
+    n (1 / sqrt(1 + (Y/f)^2) - 1) Y in OPD per unit direction cosine. It pins the tilt of the
+    output beam (a beam tilted by 2 Y / f would give a tilt of a different size)."""
+    focal_length, field = 9.0, 0.5
+    disc = hexapolar_disc(14)
+    for path in ("sphere", "plane"):
+        objective = AplanaticObjective(focal_length, 0.8, 1.333, field_path=path)
+        starts, directions = rays_aimed_at_pupil(objective, (0.0, field), disc)
+        opd = objective.opd_mm(objective.trace(starts, directions), reference_index=0)
+        tilt_waves = zernike_fit(disc, opd)[(1, 1, "s")]
+        per_cosine = 1.333 * (1 / np.sqrt(1 + (field / focal_length) ** 2) - 1) * field
+        expected = per_cosine * objective.sin_theta_max * 0.99 / WAVELENGTH_MM
+        assert tilt_waves == pytest.approx(expected, rel=2e-3)
+
+
+def test_plane_path_removes_the_field_aberration_and_agrees_with_the_sphere_on_axis():
+    """With field_path="plane" the wavefront of a field point is a plane (tilt and piston only);
+    with the sphere path it has the aberration of the module docstring. On axis the two agree."""
+    disc = hexapolar_disc(14)
+    sphere = AplanaticObjective(9.0, 0.8, 1.0)
+    plane = AplanaticObjective(9.0, 0.8, 1.0, field_path="plane")
+
+    def residual_rms_waves(objective, field):
+        starts, directions = rays_aimed_at_pupil(objective, (0.0, field), disc)
+        opd = objective.opd_mm(objective.trace(starts, directions), reference_index=0)
+        design = np.column_stack([np.ones(len(disc)), disc])
+        residual = opd - design @ np.linalg.lstsq(design, opd, rcond=None)[0]
+        return residual.std() / WAVELENGTH_MM
+
+    assert residual_rms_waves(sphere, 0.66) > 5.0
+    assert residual_rms_waves(plane, 0.66) < 1e-6
+    assert residual_rms_waves(plane, 0.0) < 1e-9
+    starts, directions = rays_aimed_at_pupil(sphere, (0.0, 0.0), disc)
+    np.testing.assert_allclose(
+        plane.trace(starts, directions).optical_path_mm,
+        sphere.trace(starts, directions).optical_path_mm,
+        atol=1e-12,
+    )
+    with pytest.raises(ValueError):
+        AplanaticObjective(9.0, 0.5, 1.0, magnification=5.0, field_path="plane")

@@ -38,6 +38,7 @@ function as `trace_rays`. Details of the API are in the docstrings.
 | `working_distance_mm` | object plane to front of the objective; checked, and the default place of a front aperture | none |
 | `magnification` M | finite conjugate (image height / object height); `None` is infinite | `None` |
 | `field_limit` | `FrontAperture` or `FieldFalloff` (below) | `None` (off) |
+| `field_path` | `"sphere"`: the two-sphere path above; `"plane"` (infinite conjugate): the Debye path n(rho - s.u), a flat wavefront at every field (no second-order aberration, rays normal to the wavefront) | `"sphere"` |
 
 ## The equations
 
@@ -121,7 +122,7 @@ geometry, recovery of a known aperture, and the finding above.
   valley / rms (piston and tilt removed) at 520 nm: Olympus 20x (f 9.005, NA 0.94, water): 6.2 / 1.5
   waves at 0.33 mm and 26 / 6.0 at 0.66 mm; f 9 mm, NA 0.8, air: 7.8 / 1.9 and 33 / 7.7. A real plan
   objective has well under 0.1 waves there. Off-axis wavefront figures from this model must say so;
-  whether to add a flat-field term is a decision for #7.
+  `field_path="plane"` removes it (review of PR #85); which to use is a decision for #7 (the DLL has the sphere path).
 * The wavefront keeps a small tilt, equal to the difference between the tangent and sine image
   mappings (distortion, third order in the field); a reference at the chief ray removes it from OPD.
 * At second order the rays are not exactly normal to the wavefront their paths make (Malus's law,
@@ -134,7 +135,7 @@ geometry, recovery of a known aperture, and the finding above.
 The comparisons (DLL, patents, ideal lens, defocus sweep; none is done here) and the summary pages,
 using `trace_rays(objective, positions, directions)` and `AplanaticObjective.opd_mm`. For the DLL,
 note its set-up: stop `f` in front of a sphere of radius n f, as the default here (the back focal
-plane). Then, if wanted: a flat-field option and the move to RayCrafter (#9). Not done: the spec file could not be checked.
+plane). Then the move to RayCrafter (#9). Also for #7: the tests check the model against its own derivation and Optiland's ideal lens, not against an independent aplanat; sources far off the focal plane are only paraxially right (a ray's field point is where its line crosses z = 0, which also feeds `FieldFalloff`); the finite conjugate's NA/back-aperture sets differ by 0.1 to 1 % (sag of the image sphere); `make_optic` is a ray container, not a system with a stop for Optiland's aiming. Not done: the spec file could not be checked.
 
 Files: `aplanatic.py` (the objective, the mapping, `trace_rays`, OPD, `acceptance_share`),
 `field_limit.py`, `optiland_model.py`.

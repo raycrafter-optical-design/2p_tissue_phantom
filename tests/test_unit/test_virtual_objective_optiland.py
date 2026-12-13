@@ -23,6 +23,7 @@ from virtual_objective.optiland_model import AplanaticInteractionModel, make_opt
             field_limit=FieldFalloff((0, 0.5, 1.0, 2.0), (1, 0.8, 0.4, 0.05)),
         ),
         AplanaticObjective(9.0, 0.5, 1.0, magnification=10.0),
+        AplanaticObjective(9.0, 0.9, 1.333, field_path="plane"),
         AplanaticObjective(9.0, 0.95, 1.333, pupil_distance_mm=15.0),
     ],
 )

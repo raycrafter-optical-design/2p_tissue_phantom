@@ -128,12 +128,26 @@ principal plane; and it passes the optional field limit (``field_limit.py``, off
 By default the back aperture is at the back focal plane (``pupil_distance_mm = f``, where the
 objective's stop sits and where the Zemax DLL's sample file puts it), and 2 f NA across; there
 it cuts exactly the NA cone of every field point, so the NA clip and the back aperture are
-the same set and the pure model accepts the whole NA cone from every object point. Move the
+the same set and the pure model accepts the whole NA cone from every object point (exactly
+so for the infinite conjugate; for a finite one the sag of the image sphere cuts a little:
+0.1 to 1 % of the cone at fields of 0.3 to 1 mm for M = 10). Move the
 aperture and the beam of a field point, tilted, slides across it, and vignettes.
 
 The working distance is the distance from the object plane to the front of the objective. The
 model has no lenses, so it does not change any path. It is checked against the geometry (the
 front must lie before the principal sphere) and is the default position of a front aperture.
+
+Validity: sources near the focal plane. A ray's field point is where its line crosses z = 0, so
+for an emitter well off that plane every direction gets a different "field point"; paraxially
+this is the lens law, beyond it a convention. A ``FieldFalloff`` is applied to that crossing
+point, not to the emitter's own height.
+
+``field_path="plane"``. The sphere path leaves an OPD of (Y.u)^2 / (2 f) (6 waves rms at the
+Olympus 20x's field edge) and the rays are then not normal to the wavefront (Malus). The option
+``field_path="plane"`` replaces it by the path n (rho - s.u) to the plane through F + rho u normal
+to u: on axis the same (n rho), off axis exactly the Debye sine-condition phase n Y.u, which the
+beam tilt cancels, leaving only a tilt (tan against sin) and piston. Which is wanted is for #7
+(the DLL has the sphere path).
 
 What the model is not (for #7)
 ------------------------------
@@ -195,6 +209,13 @@ class AplanaticObjective:
         infinite conjugate: the output is collimated.
     field_limit : FrontAperture or FieldFalloff, optional
         A limit on the field the objective accepts (default ``None``: off).
+    field_path : {"sphere", "plane"}
+        "sphere" (default) is the two-reference-sphere path of the module docstring, with its
+        second-order field aberration (Y.u)^2 / (2 f). "plane" (infinite conjugate only) takes
+        the path to the plane normal to the ray through F + n f u instead, n (rho - s.u) for a
+        ray starting at s: exactly the Debye / sine-condition phase, so the wavefront of
+        every field point is a plane (tilt and piston only) and rays and path agree
+        (Malus). Use it when the field aberration of the sphere path must not enter.
     """
 
     focal_length_mm: float
@@ -205,12 +226,17 @@ class AplanaticObjective:
     pupil_distance_mm: float | None = None
     magnification: float | None = None
     field_limit: FieldLimitType | None = None
+    field_path: str = "sphere"
 
     def __post_init__(self) -> None:
         if not self.focal_length_mm > 0:
             raise ValueError("focal_length_mm must be positive")
         if not 0 < self.numerical_aperture < self.object_index:
             raise ValueError("numerical_aperture must be between 0 and object_index")
+        if self.field_path not in ("sphere", "plane"):
+            raise ValueError("field_path must be 'sphere' or 'plane'")
+        if self.field_path == "plane" and self.magnification is not None:
+            raise ValueError("field_path='plane' is for the infinite conjugate only")
         if self.magnification is not None and not self.magnification > 0:
             raise ValueError("magnification must be positive (or None for an infinite conjugate)")
         if self.pupil_diameter_mm is not None and not self.pupil_diameter_mm > 0:
@@ -307,6 +333,7 @@ class AplanaticObjective:
             "pupil_distance_mm": self.pupil_distance_mm,
             "magnification": self.magnification,
             "field_limit": None if self.field_limit is None else self.field_limit.to_dict(),
+            "field_path": self.field_path,
         }
 
     @classmethod
@@ -409,6 +436,17 @@ class AplanaticObjective:
             )
         return exit_positions, exit_directions, at_pupil, inside_na, inside_pupil, inside_field
 
+    def plane_path_correction_mm(
+        self, hit_points_mm: np.ndarray, directions: np.ndarray
+    ) -> np.ndarray:
+        """What ``field_path="plane"`` adds to the path to the object sphere (zero for "sphere"):
+        n (rho - P.u) for a ray meeting the sphere at P with unit direction u."""
+        if self.field_path != "plane":
+            return np.zeros(len(directions))
+        return self.object_index * (
+            self.object_sphere_radius_mm - np.sum(hit_points_mm * directions, axis=1)
+        )
+
     def trace(self, positions_mm: np.ndarray, directions: np.ndarray) -> TracedRays:
         """Trace rays through the objective, from object space to the objective's output.
 
@@ -439,10 +477,13 @@ class AplanaticObjective:
         exit_positions, exit_directions, at_pupil, inside_na, inside_pupil, inside_field = (
             self.limits(hit_points, unit, reached)
         )
+        optical_path = self.object_index * distance
+        if self.field_path == "plane":
+            optical_path = optical_path + self.plane_path_correction_mm(hit_points, unit)
         return TracedRays(
             positions_mm=exit_positions,
             directions=exit_directions,
-            optical_path_mm=self.object_index * distance,
+            optical_path_mm=optical_path,
             pupil_positions_mm=at_pupil,
             reached=reached,
             inside_numerical_aperture=inside_na,

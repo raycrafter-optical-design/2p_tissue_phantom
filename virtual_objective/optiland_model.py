@@ -85,6 +85,10 @@ class AplanaticInteractionModel(BaseInteractionModel):
         )
         incoming = np.stack([be.to_numpy(c) for c in (rays.L, rays.M, rays.N)], axis=1)
         reached = np.all(np.isfinite(hit), axis=1) & (incoming[:, 2] > 0)
+        # What the path to the sphere lacks for field_path="plane" (zero for "sphere").
+        rays.opd = rays.opd + be.array(
+            self.objective.plane_path_correction_mm(np.where(reached[:, None], hit, 0.0), incoming)
+        )
         exit_positions, exit_directions, _, inside_na, inside_pupil, inside_field = (
             self.objective.limits(hit, incoming, reached)
         )

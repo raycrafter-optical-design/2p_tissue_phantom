@@ -56,7 +56,6 @@ def test_chord_cutoff_integral_against_the_grid():
     grid = np.array([np.sum(weights * (directions[:, 0] <= c)) for c in cutoffs])
     np.testing.assert_allclose(analytic, grid, atol=2e-3)
     assert analytic[0] == pytest.approx(0.0, abs=1e-12) and analytic[-1] == pytest.approx(1.0)
-    np.testing.assert_allclose(analytic + analytic[::-1][[0, 1, 2, 3, 4, 5]] * 0, analytic)
     assert _cone_fraction_below(np.array([0.3]), sin_max)[0] == pytest.approx(
         1 - _cone_fraction_below(np.array([-0.3]), sin_max)[0], abs=1e-12
     )
@@ -201,12 +200,34 @@ def test_front_aperture_at_the_working_distance_cannot_follow_the_olympus_list()
     0.94 mm and follows it to 0.02. So the tabulated fall-off is the faithful form, and the front
     aperture is an effective one (calibrated, not independent)."""
     heights, shares = read_collected_share(OLYMPUS_RESULTS, OLYMPUS_VARIANT)
-    at_working_distance, rms_stated = calibrate_front_aperture(
-        heights, shares, numerical_aperture=0.94, object_index=1.333, distance_mm=2.05
-    )
+    with pytest.warns(UserWarning, match="follows the list poorly"):
+        at_working_distance, rms_stated = calibrate_front_aperture(
+            heights, shares, numerical_aperture=0.94, object_index=1.333, distance_mm=2.05
+        )
     effective, rms_free = calibrate_front_aperture(
         heights, shares, numerical_aperture=0.94, object_index=1.333, distance_range_mm=(0.2, 2.05)
     )
     assert rms_stated > 0.2
     assert rms_free < 0.03
     assert effective.distance_mm < 2.05
+
+
+def test_front_aperture_search_stays_in_its_range_and_warns_on_a_poor_fit():
+    heights, shares = read_collected_share(OLYMPUS_RESULTS, OLYMPUS_VARIANT)
+    with pytest.warns(UserWarning):
+        aperture, rms = calibrate_front_aperture(
+            heights,
+            shares,
+            numerical_aperture=0.94,
+            object_index=1.333,
+            distance_range_mm=(0.05, 0.2),
+        )
+    assert 0.05 <= aperture.distance_mm <= 0.2
+    assert rms > 0.1  # the range cannot hold a good fit, and the residual says so
+
+
+def test_a_height_of_rounding_noise_counts_as_on_axis():
+    falloff = FieldFalloff((0.0, 1.0), (1.0, 0.2))
+    sin_max = 0.7
+    edge = np.array([[sin_max * 0.999999, 0.0, np.sqrt(1 - (sin_max * 0.999999) ** 2)]])
+    assert falloff.accepts(np.array([[1e-16, 0.0]]), edge, sin_max)[0]

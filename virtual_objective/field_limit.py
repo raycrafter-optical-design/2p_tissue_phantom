@@ -48,6 +48,7 @@ This is a prototype (issue #6). It moves to RayCrafter after validation (#7).
 from __future__ import annotations
 
 import json
+import warnings
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -173,7 +174,7 @@ class FieldFalloff:
     ) -> np.ndarray:
         """Whether each ray lies on the accepted side of the chord that cuts its cone."""
         height = np.hypot(focal_plane_xy_mm[:, 0], focal_plane_xy_mm[:, 1])
-        on_axis = height == 0.0
+        on_axis = height < 1e-12  # rounding of a line's crossing point
         safe_height = np.where(on_axis, 1.0, height)
         radial = (
             directions[:, 0] * focal_plane_xy_mm[:, 0] + directions[:, 1] * focal_plane_xy_mm[:, 1]
@@ -331,8 +332,8 @@ def calibrate_front_aperture(
     -------
     (FrontAperture, float)
         The fitted aperture and the rms of (model share - listed share). Two numbers cannot
-        follow any curve: check the residual. For the Olympus 20x list a front aperture at the
-        working distance has an rms of 0.2; the best position is much nearer the focus.
+        follow any curve: check the residual (a warning is raised above 0.1). For the Olympus 20x list a front
+        aperture at the working distance has an rms of 0.2; the best position is much nearer the focus.
     """
     if (distance_mm is None) == (distance_range_mm is None):
         raise ValueError("give exactly one of distance_mm and distance_range_mm")
@@ -363,9 +364,14 @@ def calibrate_front_aperture(
     scan = [(residual_rms(d, w, 40, 90), d, w) for d in distances for w in widenings]
     _, best_distance, best_widening = min(scan)
 
+    def clipped(parameters: np.ndarray) -> tuple[float, float]:
+        distance = distance_mm
+        if distance is None:
+            distance = float(np.clip(parameters[0], *distance_range_mm))
+        return distance, max(float(parameters[1]), 0.0)
+
     def refine(parameters: np.ndarray) -> float:
-        distance = parameters[0] if distance_mm is None else distance_mm
-        return residual_rms(distance, max(parameters[1], 0.0), 100, 240)
+        return residual_rms(*clipped(parameters), 100, 240)
 
     fit = minimize(
         refine,
@@ -373,12 +379,16 @@ def calibrate_front_aperture(
         method="Nelder-Mead",
         options={"xatol": 1e-4, "fatol": 1e-7},
     )
-    distance = float(fit.x[0]) if distance_mm is None else float(distance_mm)
-    if distance_mm is None:
-        distance = float(np.clip(distance, *distance_range_mm))
-    widening = max(float(fit.x[1]), 0.0)
+    distance, widening = clipped(fit.x)
     aperture = FrontAperture(float(2.0 * distance * tangent_max * (1.0 + widening)), distance)
-    return aperture, float(residual_rms(distance, widening, 100, 240))
+    residual = float(residual_rms(distance, widening, 100, 240))
+    if residual > 0.1:
+        warnings.warn(
+            f"the front aperture follows the list poorly (rms {residual:.2f}); a table "
+            "(FieldFalloff) is the faithful form",
+            stacklevel=2,
+        )
+    return aperture, residual
 
 
 def read_collected_share(
@@ -414,4 +424,6 @@ def read_collected_share(
     pairs = sorted((float(height), float(share)) for height, share in table[variant].items())
     heights = np.array([height for height, _ in pairs])
     collected = np.array([share for _, share in pairs])
+    if heights[0] != 0.0:
+        raise ValueError("the list has no entry at height 0 to normalise by")
     return heights, collected / collected[0]
