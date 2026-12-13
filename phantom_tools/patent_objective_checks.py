@@ -41,6 +41,8 @@ RESULTS_FILE_NAME = "forward_checks_results.json"
 PAPER_WAVELENGTH_NM = 520.0
 D_LINE_NM = 587.56
 FIRST_VERTEX_Z_MM = 100.0
+COVER_GLASS_DIAMETER_MM = 25.0  # a coverslip's size; far wider than any beam
+COVER_GLASS_SOURCE_GAP_MM = 1e-6
 # Pupil sampling for the wavefront: rings of equal area in the pupil, which on axis is
 # equal steps of sin(theta)^2 for an objective that obeys the sine condition.
 WAVEFRONT_RINGS = 60
@@ -71,6 +73,8 @@ def design_with_part(
     object point of the patent's NA, and the last element (the aperture at the rear vertex) is
     marked as the back aperture in the part itself (RayCrafter stores that since #308). With
     ``raycrafter_water`` the medium is RayCrafter's own water instead of the patent's model liquid.
+    A dry objective's object is in air; if it has a cover glass that is a window, with the source
+    on its front face (working distance = the air gap to the first vertex).
     """
     stated = patent.stated_design(objective)
     model = OpticalModel(empty=True)
@@ -79,13 +83,39 @@ def design_with_part(
     tools.insert_user_part(user_part.user_part_name(objective), FIRST_VERTEX_Z_MM)
     if raycrafter_water:
         tools.set_source_medium("water")
-    else:
+    elif stated["immersion_n_d"] != 1.0:
         tools.set_source_medium(
             refractive_index=stated["immersion_n_d"], abbe_number=stated["immersion_abbe_v_d"]
         )
     model.set_source_gap_locked(False)
-    model.set_source_z(FIRST_VERTEX_Z_MM - stated["working_distance_mm"])
+    cover = patent.cover_glass(stated)
+    if cover:
+        # A dry objective's cover glass is a window (a custom glass with the patent's n_d and
+        # v_d), the working distance in front of the first vertex, with the source on its front
+        # face: the object is at the glass's back face, in air. The source goes first, so that
+        # the window fits between it and the part.
+        window_front_mm = FIRST_VERTEX_Z_MM - stated["working_distance_mm"] - cover["thickness_mm"]
+        model.set_source_z(window_front_mm - COVER_GLASS_SOURCE_GAP_MM)
+        window = tools.add_window(
+            front_z_mm=window_front_mm,
+            diameter_mm=COVER_GLASS_DIAMETER_MM,
+            thickness_mm=cover["thickness_mm"],
+            refractive_index=cover["n_d"],
+            abbe_number=cover["abbe_v_d"],
+        )
+        placed_front_mm = model.state.elements[window["new_element_index"]].z
+        if abs(placed_front_mm - window_front_mm) > 1e-9:
+            raise ValueError(
+                f"The cover glass was placed at z = {placed_front_mm}, not where asked"
+            )
+        # RayCrafter's collection wants the object strictly in front of the first element:
+        # a gap of a nanometre is as good as none.
+        source_z_mm = window_front_mm - COVER_GLASS_SOURCE_GAP_MM
+    else:
+        source_z_mm = FIRST_VERTEX_Z_MM - stated["working_distance_mm"]
+        model.set_source_z(source_z_mm)
     model.set_finite_object(True)
+    model.set_source_z(source_z_mm)  # a finite object puts the source back at its default gap
     tools.set_field(
         0,
         height_y_mm=object_height_mm,
@@ -246,13 +276,13 @@ def pupils(objective: Objective) -> dict:
     exit_pupil_mm = -height_out / angle_out
     # The chief ray from an object point at height y goes through the middle of the stop with
     # slope u in the water: T00 (y + WD u) + T01 n u = 0.
-    working_distance = stated["working_distance_mm"]
+    working_distance = patent.effective_working_distance_mm(stated)
     chief_slope_per_mm = -to_stop[0, 0] / (to_stop[0, 0] * working_distance + to_stop[0, 1] * water)
     field_edge_mm = forward.load_aperture_settings(objective)["field_radius_mm"]
     return {
         "entrance pupil, from the first vertex (mm)": float(entrance_pupil_mm),
         "exit pupil, from the rear vertex (mm; negative = inside)": float(exit_pupil_mm),
-        "chief ray angle in water at the field edge (deg)": float(
+        f"chief ray angle in {patent.front_medium_name(stated)} at the field edge (deg)": float(
             math.degrees(math.atan(chief_slope_per_mm * field_edge_mm))
         ),
         **back_focal_point(objective),
@@ -266,12 +296,12 @@ def pupils_stop_at_rear_vertex(objective: Objective) -> dict:
     surfaces = patent.load_patent_table(objective)
     water = stated["immersion_n_d"]
     whole = patent.paraxial_system_matrix(surfaces, water)
-    working_distance = stated["working_distance_mm"]
+    working_distance = patent.effective_working_distance_mm(stated)
     chief_slope_per_mm = -whole[0, 0] / (whole[0, 0] * working_distance + whole[0, 1] * water)
     field_edge_mm = forward.load_aperture_settings(objective)["field_radius_mm"]
     return {
         "entrance pupil, from the first vertex (mm)": float(water * whole[0, 1] / whole[0, 0]),
-        "chief ray angle in water at the field edge (deg)": float(
+        f"chief ray angle in {patent.front_medium_name(stated)} at the field edge (deg)": float(
             math.degrees(math.atan(chief_slope_per_mm * field_edge_mm))
         ),
     }
@@ -397,13 +427,14 @@ def run_checks(objective: Objective) -> dict:
             "best-focus shift of the object (um)": shift_mm * 1000.0,
             "rms at best focus (waves)": best_rms,
         }
-    water_state = design_with_part(objective, PAPER_WAVELENGTH_NM, raycrafter_water=True)
-    shift_mm, best_rms = best_focus_wavefront(objective, water_state)
-    results["raycrafter_water"] = {
-        "collected share of all light": collected_share_of_all(water_state),
-        "best-focus shift of the object (um)": shift_mm * 1000.0,
-        "rms at best focus (waves)": best_rms,
-    }
+    if water_index != 1.0:  # RayCrafter's own Water instead of the patent's liquid
+        water_state = design_with_part(objective, PAPER_WAVELENGTH_NM, raycrafter_water=True)
+        shift_mm, best_rms = best_focus_wavefront(objective, water_state)
+        results["raycrafter_water"] = {
+            "collected share of all light": collected_share_of_all(water_state),
+            "best-focus shift of the object (um)": shift_mm * 1000.0,
+            "rms at best focus (waves)": best_rms,
+        }
 
     part = user_part.make_user_part(objective)
     results["back_aperture"] = {
@@ -514,7 +545,10 @@ def report(objective: Objective, results: dict) -> str:
         for name, value in results["efl_mm"].items():
             print(f"  {name:34s} {value:.4f} mm")
 
-        print("\nNA in water at the WD (on-axis emitter, share of all light collected)")
+        print(
+            f"\nNA in {patent.front_medium_name(stated)} at the WD "
+            "(on-axis emitter, share of all light collected)"
+        )
         for name, values in results["numerical_aperture"].items():
             print(
                 f"  {name:36s} share {values['collected share of all light']:.5f}"
@@ -526,9 +560,10 @@ def report(objective: Objective, results: dict) -> str:
             print(f"  {label}")
             for name, value in values.items():
                 print(f"    {name:38s} {value:.4f}")
-        print("  With RayCrafter's own WATER instead of the patent's liquid")
-        for name, value in results["raycrafter_water"].items():
-            print(f"    {name:38s} {value:.4f}")
+        if "raycrafter_water" in results:
+            print("  With RayCrafter's own WATER instead of the patent's liquid")
+            for name, value in results["raycrafter_water"].items():
+                print(f"    {name:38s} {value:.4f}")
 
         print("\nBack aperture helpers of collection.py")
         for name, value in results["back_aperture"].items():

@@ -1,4 +1,4 @@
-"""A patent objective as .zmx files and a RayCrafter user part (issue #21; generalised in #53).
+"""A patent objective as .zmx files and a RayCrafter user part (issue #21; generalised in #53, #2).
 
 The prescription and apertures are built in Optiland by ``patent_objective_forward``. This module
 
@@ -58,6 +58,10 @@ def _optiland_zmx_text(objective: Objective, glasses: str, variant: str | None =
     patent gives (n_d 1.333 for the water), and Zemax would read the 520 nm index as n_d. Each
     such line is replaced by ``GLAS ___BLANK 1 0 n_d v_d``, Zemax's own form of a model glass,
     with the patent's printed values.
+
+    A dry objective's file has its object in air at the working distance and **no cover glass**
+    (the cover glass is a plate the user adds in front, as RayCrafter's Window): the objective
+    part is the lenses only, as for the water objectives.
     """
     gauss_stop = forward.variant_settings(objective, variant)["gauss_stop"]
     optic = forward.build_forward_objective(
@@ -66,6 +70,7 @@ def _optiland_zmx_text(objective: Objective, glasses: str, variant: str | None =
         semi_diameters_mm=forward.semi_diameters_for_variant(objective, variant),
         field_heights_mm=field_heights_mm(objective),
         gauss_stop=gauss_stop,
+        with_cover_glass=False,
     )
     with tempfile.TemporaryDirectory() as folder:
         scratch = Path(folder) / "raw.zmx"
@@ -75,11 +80,18 @@ def _optiland_zmx_text(objective: Objective, glasses: str, variant: str | None =
         text = scratch.read_text(encoding="utf-8")
 
     stated = patent.stated_design(objective)
-    model_glasses = [(stated["immersion_n_d"], stated["immersion_abbe_v_d"])]
+    # The object's medium comes first (nothing for a dry objective: it is air).
+    model_glasses = (
+        []
+        if stated["immersion_n_d"] == 1.0
+        else [(stated["immersion_n_d"], stated["immersion_abbe_v_d"])]
+    )
     if glasses == "model":
         model_glasses += [
             row.material
-            for row in forward.forward_rows(objective, gauss_stop=gauss_stop)
+            for row in forward.forward_rows(
+                objective, gauss_stop=gauss_stop, with_cover_glass=False
+            )
             if row.material
         ]
     lines = text.split("\n")

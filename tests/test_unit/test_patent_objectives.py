@@ -1,4 +1,4 @@
-"""The generic patent-objective pipeline, run on the Nikon 16x and Olympus 40x data folders.
+"""The generic patent-objective pipeline, run on the Nikon 16x, Olympus 40x and (dry) Olympus 10x data folders.
 
 Each objective is transcribed from its patent. The tests check the transcriptions against the
 values the patents print, the closure of the optics, and that the committed derived files (apertures,
@@ -11,6 +11,7 @@ import math
 
 import pytest
 from raycrafter.core import user_parts
+from scipy.optimize import minimize_scalar
 
 from phantom_tools import (
     olympus_patent,
@@ -21,11 +22,12 @@ from phantom_tools import (
     patent_objective_user_part,
 )
 
-FOLDERS = ("nikon_cfi75_lwd16xw", "olympus_lumplfln40xw")
+FOLDERS = ("nikon_cfi75_lwd16xw", "olympus_lumplfln40xw", "olympus_uplsapo10x")
 EXPECTED = {
     # folder: (rows per design, focal length mm, NA, WD mm, back aperture mm, lens count)
     "nikon_cfi75_lwd16xw": ({1: 26, 2: 25, 3: 28}, 12.5, 0.8, 3.0, 20.0, 9),
     "olympus_lumplfln40xw": ({1: 19, 2: 19}, 4.5, 0.8, 3.3, 7.2, 6),
+    "olympus_uplsapo10x": ({4: 15, 5: 15}, 18.0, 0.4, 3.8, 14.4, 6),
 }
 
 
@@ -57,6 +59,8 @@ def test_transcriptions_load_object_side_first(folder_and_design):
         ("nikon_cfi75_lwd16xw", 3): float("inf"),
         ("olympus_lumplfln40xw", 1): -50.0,
         ("olympus_lumplfln40xw", 2): 80.0,
+        ("olympus_uplsapo10x", 4): -10.0179,
+        ("olympus_uplsapo10x", 5): -5.9965,
     }
     assert surfaces[0]["radius_mm"] == first_radius[(objective.directory.name, design)]
     assert surfaces[-1]["spacing_mm"] is None
@@ -80,7 +84,7 @@ def test_focal_length_and_working_distance_close(folder_and_design):
     assert patent_objective.paraxial_focal_length_mm(surfaces, n) == pytest.approx(
         stated["focal_length_mm"], rel=5e-4
     )
-    assert patent_objective.paraxial_working_distance_mm(surfaces, n) == pytest.approx(
+    assert patent_objective.stated_working_distance_paraxial_mm(surfaces, stated) == pytest.approx(
         stated["working_distance_mm"], rel=5e-4
     )
 
@@ -119,7 +123,11 @@ def test_nikon_example_2_group_condition_is_flagged_not_corrected():
 def test_imaging_lens_matches_the_printed_tube_lens(objective):
     """Olympus 40x: f = 180 mm exactly; Nikon: f = 194.2 mm, magnification 15.54x not 16x."""
     check = patent_objective.imaging_lens_check(objective)
-    expected_f = {"nikon_cfi75_lwd16xw": 194.2, "olympus_lumplfln40xw": 180.0}
+    expected_f = {
+        "nikon_cfi75_lwd16xw": 194.2,
+        "olympus_lumplfln40xw": 180.0,
+        "olympus_uplsapo10x": 180.0,
+    }
 
     assert check["focal_length_mm"] == pytest.approx(expected_f[objective.directory.name], abs=0.1)
 
@@ -144,7 +152,8 @@ def test_default_design_is_diffraction_limited_on_axis_at_d_and_520nm(objective,
 
 
 def test_back_aperture_is_two_f_na(objective):
-    """Stated in the README: the back aperture is 2 F NA (Nikon 20.0 mm, Olympus 40x 7.2 mm)."""
+    """Stated in the README: the back aperture is 2 F NA (Nikon 20.0 mm, Olympus 40x 7.2 mm,
+    Olympus 10x 14.4 mm)."""
     stated = patent_objective.stated_design(objective)
     expected = EXPECTED[objective.directory.name][4]
 
@@ -233,10 +242,11 @@ def test_olympus_air_gap_stop_is_the_on_axis_marginal_ray_there():
     assert stop["stop"] < patent_objective_forward.semi_diameters_for_variant(objective)["5"]
 
 
-def test_on_axis_collection_is_the_na_08_cone(objective):
+def test_on_axis_collection_is_the_stated_na_cone(objective):
     stated = patent_objective.stated_design(objective)
     semi_diameters = patent_objective_forward.semi_diameters_for_variant(objective)
-    ideal = (1 - math.sqrt(1 - (0.8 / stated["immersion_n_d"]) ** 2)) / 2
+    na = stated["numerical_aperture"]
+    ideal = (1 - math.sqrt(1 - (na / stated["immersion_n_d"]) ** 2)) / 2
 
     share = patent_objective_forward.collected_share_by_field(objective, semi_diameters, [0.0])
 
@@ -282,7 +292,10 @@ def test_zmx_files_have_the_expected_glasses(objective):
     model_names = glass_names(model)
 
     assert model_names == {"___BLANK"}
-    assert "___BLANK" in names  # the water
+    if patent_objective.stated_design(objective)["immersion_n_d"] != 1.0:
+        assert "___BLANK" in names  # the water
+    else:
+        assert "___BLANK" not in names  # a dry objective has no model glass in its catalogue file
     assert len(names - {"___BLANK"}) >= 5
     notes = patent_objective_user_part.import_zmx(catalogue).notes
     assert not [n for n in notes if "not found" in n or "unknown" in n.lower()]
@@ -355,8 +368,9 @@ def test_committed_results_are_consistent_with_the_closure_check(objective):
     assert results["efl_mm"]["model-glass .zmx, d line"] == pytest.approx(
         stated["focal_length_mm"], rel=5e-4
     )
+    na = stated["numerical_aperture"]
     assert (
-        results["wavefront_520nm"]["NA 0.8 (patent) pupil"]["rms at best focus (waves)"]
+        results["wavefront_520nm"][f"NA {na:g} (patent) pupil"]["rms at best focus (waves)"]
         < patent_objective.DIFFRACTION_LIMIT_RMS_WAVES
     )
 
@@ -400,3 +414,132 @@ def test_the_20x_conditions_list_agrees_with_its_legacy_keys():
         assert by_id["6"]["stated"] == stated["condition_6_rn_over_rp"]
         assert by_id["7"]["stated"] == stated["condition_7_f_over_f_g2a"]
         assert by_id["8"]["stated"] == stated["condition_8_f_over_f_g2c"]
+
+
+# ---------------------------------------------------------------------------------------------
+# The dry Olympus 10x (US 7,158,310) and its cover glass
+
+
+@pytest.fixture(scope="module")
+def dry_objective():
+    return patent_objective.load_objective("olympus_uplsapo10x")
+
+
+def test_dry_objective_is_in_air_with_the_patents_cover_glass(dry_objective):
+    stated = patent_objective.stated_design(dry_objective)
+
+    assert stated["immersion_n_d"] == 1.0
+    assert patent_objective.immersion_material(stated) == "air"
+    assert patent_objective.cover_glass(stated) == {
+        "thickness_mm": 0.17,
+        "n_d": 1.521,
+        "abbe_v_d": 56.02,
+    }
+    assert patent_objective.front_medium_name(stated) == "air"
+    # A water objective has no cover glass.
+    water = patent_objective.stated_design(patent_objective.load_objective("olympus_lumplfln40xw"))
+    assert patent_objective.cover_glass(water) is None
+    assert patent_objective.front_medium_name(water) == "water"
+
+
+def test_stated_wd_is_the_air_gap_in_front_of_the_cover_glass_not_to_the_object(dry_objective):
+    """Embodiment 4's paraxial object distance in air is 3.9117 mm. The stated WD of 3.8 mm is
+    that less the glass's thickness / n (0.1119 mm): the object is at the glass's back face."""
+    stated = patent_objective.stated_design(dry_objective)
+    surfaces = patent_objective.load_patent_table(dry_objective)
+
+    in_air = patent_objective.paraxial_working_distance_mm(surfaces, 1.0)
+    stated_convention = patent_objective.stated_working_distance_paraxial_mm(surfaces, stated)
+
+    assert in_air == pytest.approx(3.9117, abs=1e-4)
+    assert in_air - stated_convention == pytest.approx(0.17 / 1.521, abs=1e-9)
+    assert stated_convention == pytest.approx(3.8, abs=1e-3)
+    assert patent_objective.effective_working_distance_mm(stated) == pytest.approx(in_air, abs=1e-3)
+
+
+def test_the_cover_glass_is_what_makes_the_design_tight(dry_objective):
+    """With the glass the on-axis RMS wavefront error at best focus is 0.003 waves at 520 nm;
+    leave it out of the same prescription and the best RMS is ten times worse (and the focus is
+    0.11 mm further out)."""
+    with_glass = patent_objective.best_focus(dry_objective, 4, 0.52, "model")
+
+    stated = patent_objective.stated_design(dry_objective)
+    without_glass = {key: value for key, value in stated.items() if key != "cover_glass"}
+    original = patent_objective.stated_design
+    patent_objective.stated_design = lambda objective, design=None: without_glass
+    try:
+        # best_focus searches only 0.05 mm either side of the stated WD: widen it.
+        def rms_at(working_distance_mm):
+            optic = patent_objective.build_reversed_objective(
+                dry_objective, 4, "model", (0.52,), working_distance_mm=working_distance_mm
+            )
+            return patent_objective.on_axis_rms_wavefront_error_waves(optic, 0.52)
+
+        found = minimize_scalar(
+            rms_at, bounds=(3.7, 4.0), method="bounded", options={"xatol": 1e-5}
+        )
+        bare = (float(found.x), float(found.fun))
+    finally:
+        patent_objective.stated_design = original
+
+    assert with_glass[0] == pytest.approx(3.8, abs=2e-3)
+    assert with_glass[1] < 0.005
+    assert bare[0] == pytest.approx(3.909, abs=3e-3)
+    assert bare[1] > 5 * with_glass[1]
+
+
+def test_forward_model_has_the_cover_glass_as_two_plane_rows_and_the_file_does_not(dry_objective):
+    with_glass = patent_objective_forward.forward_rows(dry_objective)
+    bare = patent_objective_forward.forward_rows(dry_objective, with_cover_glass=False)
+
+    assert [row.label for row in with_glass[:3]] == ["cover_back", "cover_front", "1"]
+    assert with_glass[0].thickness_mm == 0.17 and with_glass[0].material == (1.521, 56.02)
+    assert with_glass[1].material is None
+    assert [row.label for row in bare][:1] == ["1"]
+    optic = patent_objective_forward.build_forward_objective(dry_objective)
+    thicknesses = [float(surface.thickness) for surface in optic.surfaces.surfaces[:4]]
+    assert thicknesses[:3] == pytest.approx([0.0, 0.17, 3.8])  # object touches the glass
+    assert float(
+        patent_objective_forward.build_forward_objective(dry_objective, with_cover_glass=False)
+        .surfaces.surfaces[0]
+        .thickness
+    ) == pytest.approx(3.8)
+
+
+def test_the_cover_glass_has_no_aperture_row_of_ours(dry_objective):
+    derived = patent_objective_forward.load_derived_semi_diameters(dry_objective)
+
+    assert set(derived) == {str(number) for number in range(1, 16)}
+
+
+def test_dry_zmx_has_its_object_in_air_at_the_stated_wd_and_no_cover_glass(dry_objective):
+    for role in ("catalogue", "model_glass"):
+        lines = (dry_objective.directory / dry_objective.spec["zmx"][role]["file"]).read_text()
+        surface_zero = lines.split("SURF 1\n")[0].split("SURF 0\n")[1]
+
+        assert "GLAS" not in surface_zero  # air
+        assert "DISZ 3.79999999999999" in surface_zero or "DISZ 3.8" in surface_zero
+
+
+def test_the_part_in_a_design_has_the_cover_glass_as_a_window_in_front(dry_objective):
+    state = patent_objective_checks.design_with_part(dry_objective)
+    window = state.elements[0]
+
+    assert window.window is not None
+    assert window.window.thickness_mm == 0.17
+    assert window.window.material == "MODEL nd=1.521 Vd=56.02"
+    assert state.elements[1].z - window.back_z == pytest.approx(3.8)
+    assert state.source_z == pytest.approx(window.z, abs=1e-5)  # on the glass's front face
+    assert state.source_z <= window.z  # RayCrafter's collection needs it in front
+
+
+def test_new_condition_kinds_abbe_and_absolute_group_ratio(dry_objective):
+    stated = patent_objective.stated_design(dry_objective)
+    surfaces = patent_objective.load_patent_table(dry_objective)
+
+    by_id = {c["id"]: c for c in stated["conditions"]}
+
+    assert patent_objective.condition_value(by_id["2"], surfaces, stated) == 81.54
+    assert patent_objective.condition_value(by_id["5"], surfaces, stated) == pytest.approx(
+        2.14, abs=0.005
+    )  # the printed f(L2) = -38.52 over f = 18, as an absolute value

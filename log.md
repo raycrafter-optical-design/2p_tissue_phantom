@@ -593,3 +593,21 @@ page here keeps Zinter & Levene's 520 nm values, so the RayCrafter pin is unchan
 on the overview page now says the scaling exists but is not used here.
 **Why:** Rob (2026-12-08, #37): 520 nm for now, a way to set other wavelengths later. The exponent
 is uncertain (SD 1.063 about the mean of n = 8 cited values), so scaled values are an estimate, not a measurement.
+
+## 2026-12-13: A dry reference objective, Olympus UPLSAPO10X from US 7,158,310 (#2; agent's choices, Rob asleep)
+**Decision:** Embodiment 4 of US 7,158,310 B2 (Olympus, infinity corrected, F 18 mm with the 180 mm
+imaging lens, NA 0.4, WD 3.8 mm, 10x, cover glass 0.17 mm) is `objectives/olympus_uplsapo10x/`, with
+Embodiment 5 as the alternative. The product match (UPLSAPO10X) is **inferred**. Rejected: US 7,982,961 and
+US 2010/0177404 (dry 20x but NA 0.8 to 0.95, WD not printed), US 11,199,687 (NA 0.8 to 0.9), US 5,729,391
+(NA 0.75, 1997), US 9,341,832 (50x to 150x); see the README. Conventions: the WD is the air gap from the cover
+glass's front face to the first vertex (closure: 3.9117 - 0.17/1.521 = 3.7998); the object (air) is
+on the cover glass's back face; the forward `.zmx` has no cover glass (object in air at 3.8 mm);
+RayCrafter checks add a 0.17 mm window of model glass (n_d 1.521, V_d 56.02). The pipeline gained
+dry and cover-glass support (`phantom_tools/patent_objective*.py`), tested. Apertures derived as for
+the water objectives (back aperture O14.4 mm). Collection checks launch at NA 0.6 (0.95 gave a 1.1 %
+mismatch, 0.5 % at 0.6). The Zemax wavelength is 520 nm. K-GFK70 and N-KZFS2 names are unchecked in
+Zemax (a model-glass file is kept). Licence: patent expired per Google Patents; **Rob has not
+confirmed publication**.
+**Why:** #2 asks for a dry reference beside the three water objectives, ready for the 14 Dec Zemax
+session. The Pacific Optica Cousa (black box, no prescription) is the second dry reference and is
+handled in the evaluation repository.

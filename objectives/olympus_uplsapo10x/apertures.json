@@ -1,0 +1,60 @@
+{
+  "_comment": "Inputs to the aperture derivation (phantom_tools/patent_objective_forward.py). The patent gives no apertures: every number here is an assumption of ours, with its reason in the README ('Apertures: every choice and its reason'). Edit a value, run `uv run python -m phantom_tools.patent_objective_forward olympus_uplsapo10x --derive` to rewrite apertures_embodiment4.csv, then re-run `phantom_tools.patent_objective_user_part olympus_uplsapo10x --write` and `phantom_tools.patent_objective_checks olympus_uplsapo10x`. The default variant is Rob's to confirm.",
+  "embodiment": 4,
+  "field_radius_mm": 1.325,
+  "field_radii_mm": [
+    0.0,
+    0.66,
+    1.0,
+    1.325
+  ],
+  "derivation_numerical_aperture": 0.405,
+  "launch_numerical_aperture": 0.6,
+  "mechanical_margin_mm": 0.2,
+  "rounding_mm": 0.05,
+  "min_edge_thickness_mm": 0.1,
+  "min_edge_gap_mm": 0.05,
+  "zmx_field_heights_mm": [
+    0.0,
+    0.6625,
+    1.325
+  ],
+  "collection_radii_mm": [
+    0.0,
+    0.25,
+    0.66,
+    1.0,
+    1.325,
+    2.0
+  ],
+  "cross_check_radii_mm": [
+    0.0,
+    0.66,
+    1.325
+  ],
+  "default_variant": "oba_14_4",
+  "variants": {
+    "oba_14_4": {
+      "label": "Default: back aperture O14.4 mm (2 F NA) at the rear vertex is the stop",
+      "gauss_stop": false,
+      "oba_diameter_mm": 14.4
+    },
+    "wide_cone": {
+      "label": "Sensitivity: lens apertures sized for every ray that passes the back aperture (NA 0.6 cone)",
+      "gauss_stop": false,
+      "oba_diameter_mm": 14.4,
+      "derivation_numerical_aperture": 0.6
+    },
+    "oba_13_0": {
+      "label": "Sensitivity: back aperture O13.0 mm",
+      "gauss_stop": false,
+      "oba_diameter_mm": 13.0
+    },
+    "oba_16_0": {
+      "label": "Sensitivity: back aperture O16.0 mm",
+      "gauss_stop": false,
+      "oba_diameter_mm": 16.0
+    }
+  },
+  "overrides_semi_diameter_mm": {}
+}

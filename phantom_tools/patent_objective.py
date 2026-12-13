@@ -1,9 +1,17 @@
-"""A water-immersion objective transcribed from a patent: load, build and check it closes.
+"""A microscope objective transcribed from a patent: load, build and check it closes.
 
 One pipeline serves every patent objective in ``objectives/``. Each objective's folder holds an
 ``objective.json`` that names its files and its patent's designs (the Olympus 20x from
-US 6,501,603, the Nikon 16x from JP 2005-189732, the Olympus 40x from JP H08-292374). Every
-function here takes the loaded :class:`Objective` as its first argument.
+US 6,501,603, the Nikon 16x from JP 2005-189732, the Olympus 40x from JP H08-292374, the dry
+Olympus 10x from US 7,158,310). Every function here takes the loaded :class:`Objective` as its
+first argument.
+
+The three water objectives dip into their liquid: the medium in front of the first lens surface
+is ``immersion_n_d`` (water) and the object sits in it. A dry objective has ``immersion_n_d`` 1.0
+(air), and may be corrected for a cover glass: a ``cover_glass`` entry in the stated values gives
+its thickness and index, and the stated working distance is then the air gap from the cover
+glass's front face to the first lens vertex, with the object (in air) at the cover glass's back
+face (the patent's own convention).
 
 A patent prints each design as a table of surfaces in order from the object side: radius R,
 on-axis spacing D to the next surface, and the d-line index n_d and Abbe number v_d of the glass
@@ -225,6 +233,42 @@ def paraxial_focal_length_mm(surfaces: list[dict], immersion_index: float = 1.33
     return float(-1.0 / paraxial_system_matrix(surfaces, immersion_index)[1, 0])
 
 
+def cover_glass(stated: dict) -> dict | None:
+    """The cover glass a dry objective is corrected for (``thickness_mm``, ``n_d``,
+    ``abbe_v_d``), or None if the design has none (every immersion design)."""
+    return stated.get("cover_glass")
+
+
+def front_medium_name(stated: dict) -> str:
+    """ "water" or "air": the medium in front of the first lens surface."""
+    return "air" if stated["immersion_n_d"] == 1.0 else "water"
+
+
+def effective_working_distance_mm(stated: dict) -> float:
+    """The working distance in the medium in front of the first lens, as paraxial optics sees
+    it: the stated one, plus the cover glass's thickness / n for a dry objective with one."""
+    return stated["working_distance_mm"] + cover_glass_reduced_thickness_mm(stated)
+
+
+def cover_glass_reduced_thickness_mm(stated: dict) -> float:
+    """Thickness / n of the cover glass (0 if none): how much nearer, in air, it makes the
+    object look paraxially."""
+    glass = cover_glass(stated)
+    return glass["thickness_mm"] / glass["n_d"] if glass else 0.0
+
+
+def stated_working_distance_paraxial_mm(surfaces: list[dict], stated: dict) -> float:
+    """The working distance as the patent states it, from the paraxial matrix.
+
+    For an immersion objective that is ``paraxial_working_distance_mm``. With a cover glass the
+    stated WD is the air gap in front of the first vertex, so the cover glass's thickness / n
+    (it moves the focus paraxially, as that much air) is taken off.
+    """
+    return paraxial_working_distance_mm(
+        surfaces, stated["immersion_n_d"]
+    ) - cover_glass_reduced_thickness_mm(stated)
+
+
 def paraxial_working_distance_mm(surfaces: list[dict], immersion_index: float = 1.333) -> float:
     """Object distance in water in front of surface 1 that is imaged to infinity (paraxially).
 
@@ -279,7 +323,8 @@ def condition_value(condition: dict, surfaces: list[dict], stated: dict) -> floa
     - ``group_f_over_f`` (``surfaces`` [first, last]): focal length of that group / F;
     - ``index`` (``surface``): n_d of the glass after it;
     - ``index_difference`` (``surfaces`` [a, b]): n_d(b) - n_d(a);
-    - ``abbe_difference`` (``surfaces`` [a, b]): v_d(a) - v_d(b).
+    - ``abbe_difference`` (``surfaces`` [a, b]): v_d(a) - v_d(b);  ``abbe`` (``surface``): v_d;
+    - ``abs_group_f_over_f`` (``surfaces`` [first, last]): |focal length of that group / F|.
 
     Groups are taken in air except at the first surface, which has the immersion in front. F and
     WD are the printed ones.
@@ -300,14 +345,17 @@ def condition_value(condition: dict, surfaces: list[dict], stated: dict) -> floa
         return abs(surfaces[condition["surface"] - 1]["radius_mm"])
     if kind == "abs_radius_over_f":
         return abs(surfaces[condition["surface"] - 1]["radius_mm"]) / focal_length_mm
-    if kind in ("f_over_group_f", "group_f_over_f"):
+    if kind in ("f_over_group_f", "group_f_over_f", "abs_group_f_over_f"):
         group_f = paraxial_focal_length_mm(
             _surface_range(surfaces, first_two),
             _index_before(surfaces, first_two[0], stated["immersion_n_d"]),
         )
-        return float(
-            focal_length_mm / group_f if kind == "f_over_group_f" else group_f / focal_length_mm
-        )
+        if kind == "f_over_group_f":
+            return float(focal_length_mm / group_f)
+        ratio = float(group_f / focal_length_mm)
+        return abs(ratio) if kind == "abs_group_f_over_f" else ratio
+    if kind == "abbe":
+        return surfaces[condition["surface"] - 1]["abbe_v_d"]
     if kind == "index":
         return surfaces[condition["surface"] - 1]["n_d"]
     if kind == "index_difference":
@@ -372,9 +420,18 @@ def make_material(n_d: float, abbe_v_d: float, glasses: str, substitutions: dict
     return Material(glass_name, reference=catalogue.upper())
 
 
-def immersion_material(stated: dict) -> AbbeMaterial:
-    """The patent's immersion liquid (water) as a model glass."""
+def immersion_material(stated: dict) -> AbbeMaterial | str:
+    """The patent's immersion liquid (water) as a model glass; "air" for a dry objective."""
+    if stated["immersion_n_d"] == 1.0:
+        return "air"
     return AbbeMaterial(stated["immersion_n_d"], stated["immersion_abbe_v_d"], model="buchdahl")
+
+
+def cover_glass_material(stated: dict) -> AbbeMaterial:
+    """The cover glass as a model glass from its printed n_d and v_d (always a model glass, as
+    the water is: the patent gives a plate, not a glass name)."""
+    glass = cover_glass(stated)
+    return AbbeMaterial(glass["n_d"], glass["abbe_v_d"], model="buchdahl")
 
 
 def build_reversed_objective(
@@ -384,7 +441,8 @@ def build_reversed_objective(
     wavelengths_um: tuple = (D_LINE_UM,),
     working_distance_mm: float | None = None,
 ) -> Optic:
-    """Build the objective reversed: collimated light in at the rear, focus in water.
+    """Build the objective reversed: collimated light in at the rear, focus in water (or, for a
+    dry objective, in air at the back face of its cover glass, the glass being in the model).
 
     The stop is the rear lens surface with an entrance pupil diameter of 2 * F * NA (the back
     aperture an aplanatic objective of the stated focal length and NA needs). Semi-diameters are
@@ -401,7 +459,8 @@ def build_reversed_objective(
     wavelengths_um : tuple of float
         Wavelengths in micrometres; the first is primary.
     working_distance_mm : float, optional
-        Last lens surface to image plane, in water. Defaults to the patent's WD.
+        Last lens surface to image plane, in water (to the cover glass's front face for a dry
+        objective). Defaults to the patent's WD.
 
     Returns
     -------
@@ -441,8 +500,19 @@ def build_reversed_objective(
             is_stop=(position == 0),
         )
 
-    # Image surface in water too, so ray directions there are read in water.
-    optic.surfaces.add(index=len(reversed_surfaces) + 1, material=water)
+    # Image surface in the object medium too, so ray directions there are read in it.
+    cover = cover_glass(stated)
+    image_index = len(reversed_surfaces) + 1
+    if cover:
+        # The cover glass: its front face, the glass, and the image (in air) on its back face.
+        optic.surfaces.add(
+            index=image_index,
+            radius=np.inf,
+            thickness=cover["thickness_mm"],
+            material=cover_glass_material(stated),
+        )
+        image_index += 1
+    optic.surfaces.add(index=image_index, material=water)
 
     back_aperture_diameter_mm = 2 * stated["focal_length_mm"] * stated["numerical_aperture"]
     optic.set_aperture("EPD", back_aperture_diameter_mm)
@@ -454,7 +524,8 @@ def build_reversed_objective(
 
 
 def marginal_ray_numerical_aperture(optic: Optic, immersion_index: float) -> float:
-    """Real n * sin(theta) of the full-aperture on-axis ray at the focus (in water)."""
+    """Real n * sin(theta) of the full-aperture on-axis ray at the focus (in the object medium:
+    pass ``stated["immersion_n_d"]``)."""
     ray = optic.trace_generic(0.0, 0.0, 0.0, 1.0, optic.primary_wavelength)
     sine_theta = math.hypot(float(ray.L[0]), float(ray.M[0]))
     return immersion_index * sine_theta
@@ -544,7 +615,7 @@ def check_embodiment(
     optic = build_reversed_objective(objective, design, glasses)
 
     paraxial_efl_mm = paraxial_focal_length_mm(surfaces, stated["immersion_n_d"])
-    # Optiland's f2 is the image-side focal length, measured here in water: n_water / power.
+    # Optiland's f2 is the image-side focal length, measured here in the object medium: n / power.
     optiland_efl_mm = float(optic.paraxial.f2()) / stated["immersion_n_d"]
 
     best_focus_by_wavelength = {
@@ -568,6 +639,7 @@ def check_embodiment(
     return {
         "embodiment": design,
         "glasses": glasses,
+        "object_medium": front_medium_name(stated),
         "stated_focal_length_mm": stated["focal_length_mm"],
         "paraxial_focal_length_mm": paraxial_efl_mm,
         "optiland_focal_length_mm": optiland_efl_mm,
@@ -591,9 +663,7 @@ def check_embodiment(
             for c in stated["conditions"]
             if "range" in c
         },
-        "paraxial_working_distance_mm": paraxial_working_distance_mm(
-            surfaces, stated["immersion_n_d"]
-        ),
+        "paraxial_working_distance_mm": stated_working_distance_paraxial_mm(surfaces, stated),
         "imaging_lens": imaging_lens_check(objective, design),
         "wavelengths": wavelength_results,
     }
@@ -610,7 +680,7 @@ def format_check(objective: Objective, result: dict) -> str:
         f"(magnification {result['magnification_with_tube_lens']:.2f}x with "
         f"f={result['tube_lens_focal_length_mm']:g} tube)",
         f"  NA: stated {result['stated_numerical_aperture']}, real marginal ray "
-        f"{result['marginal_ray_numerical_aperture']:.4f} in water for a "
+        f"{result['marginal_ray_numerical_aperture']:.4f} in {result['object_medium']} for a "
         f"{result['back_aperture_diameter_mm']:.2f} mm back aperture (2 F NA)",
         "  patent conditions, stated (computed): "
         + ", ".join(

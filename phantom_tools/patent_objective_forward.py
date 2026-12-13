@@ -25,6 +25,7 @@ first; ``design`` None means its default design.
 """
 
 import csv
+import dataclasses
 import functools
 import json
 import math
@@ -40,6 +41,12 @@ from phantom_tools.patent_objective import Objective
 
 STOP_LABEL = "stop"  # the optional Gauss stop
 OBA_LABEL = "oba"
+# A dry objective's cover glass is two plane rows after the object (in air, touching the glass's
+# back face): the back face, then the glass's thickness to the front face, then the working
+# distance of air to the first lens.
+COVER_BACK_LABEL = "cover_back"
+COVER_FRONT_LABEL = "cover_front"
+COVER_LABELS = (COVER_BACK_LABEL, COVER_FRONT_LABEL)
 # Rays per ring of the object cone, and rings. Rings are equal in solid angle and each ray sits at
 # the middle of its ring, so the acceptance converges from either side (see the unit test).
 CONE_AZIMUTHS = 72
@@ -134,19 +141,33 @@ def _derive_cached(
 
 
 def forward_rows(
-    objective: Objective, design: int | None = None, gauss_stop: bool = False
+    objective: Objective,
+    design: int | None = None,
+    gauss_stop: bool = False,
+    with_cover_glass: bool = True,
 ) -> list[Row]:
     """The prescription in the forward direction, with the OBA marker (and the Gauss stop).
 
     The patent table runs from the object side, so its radii and spacings are used as printed. The
     Gauss stop, if wanted, splits the air gap after the surface named in ``apertures.json``; the
-    OBA marker follows the last surface at zero distance.
+    OBA marker follows the last surface at zero distance. A design with a cover glass starts with
+    its two plane faces (``COVER_LABELS``; the working distance is the spacing after the second,
+    put in by ``build_forward_objective``) unless ``with_cover_glass`` is False: then the working
+    distance is the object's own spacing.
     """
     stop = load_aperture_settings(objective).get("gauss_stop")
     if gauss_stop and stop is None:
         raise ValueError("This objective has no Gauss stop in apertures.json")
     surfaces = patent.load_patent_table(objective, design)
     rows: list[Row] = []
+    cover = patent.cover_glass(patent.stated_design(objective, design))
+    if with_cover_glass and cover:
+        rows.append(
+            Row(
+                COVER_BACK_LABEL, math.inf, cover["thickness_mm"], (cover["n_d"], cover["abbe_v_d"])
+            )
+        )
+        rows.append(Row(COVER_FRONT_LABEL, math.inf, 0.0, None))  # thickness: the working distance
     for surface in surfaces:
         glass = (surface["n_d"], surface["abbe_v_d"]) if surface["n_d"] else None
         number = surface["surface"]
@@ -163,10 +184,13 @@ def forward_rows(
 
 
 def surface_labels(
-    objective: Objective, design: int | None = None, gauss_stop: bool = False
+    objective: Objective,
+    design: int | None = None,
+    gauss_stop: bool = False,
+    with_cover_glass: bool = True,
 ) -> list[str]:
     """Labels of the surfaces after the object, in order (the last is the OBA marker)."""
-    return [row.label for row in forward_rows(objective, design, gauss_stop)]
+    return [row.label for row in forward_rows(objective, design, gauss_stop, with_cover_glass)]
 
 
 def build_forward_objective(
@@ -179,8 +203,13 @@ def build_forward_objective(
     field_heights_mm: tuple = (0.0,),
     gauss_stop: bool = False,
     stop_label: str | None = None,
+    with_cover_glass: bool = True,
 ) -> Optic:
     """Build the objective sample to back aperture, the object in water at the working distance.
+
+    A dry objective with a cover glass has its object (in air) on the glass's back face and the
+    working distance is the air gap after the glass; ``with_cover_glass=False`` leaves the glass
+    out: the object is in air at the working distance (the catalogue file).
 
     The fields are object heights, as in a Zemax file of a microscope objective. The aperture stop
     is the Gauss stop if ``gauss_stop``, else the OBA marker (``stop_label`` overrides that).
@@ -203,6 +232,8 @@ def build_forward_objective(
         Object heights (y) of the fields.
     gauss_stop : bool
         Put the Gauss stop in its air gap (``gauss_stop`` in ``apertures.json``).
+    with_cover_glass : bool
+        Include the design's cover glass, if it has one.
 
     Returns
     -------
@@ -219,14 +250,22 @@ def build_forward_objective(
     stop_label = stop_label or (STOP_LABEL if gauss_stop else OBA_LABEL)
 
     optic = Optic()
-    optic.surfaces.add(index=0, radius=np.inf, thickness=working_distance_mm, material=water)
-    rows = forward_rows(objective, design, gauss_stop)
+    rows = forward_rows(objective, design, gauss_stop, with_cover_glass)
+    has_cover = rows[0].label == COVER_BACK_LABEL
+    optic.surfaces.add(
+        index=0, radius=np.inf, thickness=0.0 if has_cover else working_distance_mm, material=water
+    )
+    if has_cover:
+        rows[1] = dataclasses.replace(rows[1], thickness_mm=working_distance_mm)
     for position, row in enumerate(rows, start=1):
-        material = (
-            "air"
-            if row.material is None
-            else patent.make_material(*row.material, glasses, substitutions)
-        )
+        if row.label == COVER_BACK_LABEL:
+            material = patent.cover_glass_material(stated)  # always a model glass, as the water
+        else:
+            material = (
+                "air"
+                if row.material is None
+                else patent.make_material(*row.material, glasses, substitutions)
+            )
         settings = {}
         if row.label in semi_diameters_mm:
             settings["aperture"] = RadialAperture(r_max=semi_diameters_mm[row.label])
@@ -260,9 +299,9 @@ def launch_rays(
     azimuth_rad: np.ndarray,
     wavelength_um: float,
 ) -> RealRays:
-    """Rays from an object point ``field_radius_mm`` above the axis, in water.
+    """Rays from an object point ``field_radius_mm`` above the axis, in the object medium.
 
-    ``sine_theta`` is sin(theta) in the object space (water) and ``azimuth_rad`` the azimuth of
+    ``sine_theta`` is sin(theta) in the object space (water, or air) and ``azimuth_rad`` the azimuth of
     each ray's direction about the axis; the two arrays have the same length.
     """
     sine_theta = np.asarray(sine_theta, dtype=float)
@@ -377,7 +416,7 @@ def physical_layers(objective: Objective, design: int | None = None) -> list[dic
     pending_gap = 0.0
     previous = None
     for row in rows:
-        if row.label in (STOP_LABEL, OBA_LABEL):
+        if row.label in (STOP_LABEL, OBA_LABEL, *COVER_LABELS):
             continue
         if previous is not None:
             layers.append(
@@ -572,8 +611,9 @@ def derive_semi_diameters(
 
     margin = settings["mechanical_margin_mm"]
     rounding = settings["rounding_mm"]
-    lens_labels = labels[:-1]
-    needed = {label: float(needed_by_field[:, n].max()) for n, label in enumerate(lens_labels)}
+    # The cover glass's two plane faces have no aperture of ours: no row for them.
+    lens_labels = [label for label in labels[:-1] if label not in COVER_LABELS]
+    needed = {label: float(needed_by_field[:, labels.index(label)].max()) for label in lens_labels}
     wanted = {
         label: math.ceil((needed[label] + margin) / rounding - 1e-9) * rounding
         for label in lens_labels
@@ -588,7 +628,8 @@ def derive_semi_diameters(
 
     radius_by_label = {row.label: row.radius_mm for row in forward_rows(objective, design)}
     derived = []
-    for position, label in enumerate(lens_labels):
+    for label in lens_labels:
+        position = labels.index(label)
         derived.append(
             {
                 "surface": label,

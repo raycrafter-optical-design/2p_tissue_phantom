@@ -1,0 +1,159 @@
+{
+ "source": "US 7,158,310 B2 (Sakakura and Fujimoto, Olympus Corp., 'Objective lens system for microscope'), granted 2007-01-02, filed 2005-08-18 (application 11/206,089), priority JP 2004-247975 and JP 2004-248065 (2004-08-27). Status on Google Patents: Expired - Lifetime. Values read from the printed patent (Google Patents PDF, columns 13-14, page images) and checked against Google's text, not computed.",
+ "units": "lengths in mm; n_d and abbe_v_d at the d line. Plane = inf. Spacing is to the next surface; the n_d and abbe_v_d of a row are those of the glass after that surface (blank: air).",
+ "tube_lens_focal_length_mm": 180.0,
+ "tube_lens_note": "The patent states beta = 10x for f = 18 mm, and prints the imaging lens it uses (F = 180 mm, four elements, in us7158310_imaging_lens_as_printed.csv), to be set 50 to 170 mm from the objective (120 mm for its aberration plots).",
+ "imaging_lens_note": "The imaging lens is common to all eight embodiments (this folder transcribes embodiments 4 and 5 only).",
+ "object_side_first": true,
+ "working_distance_note": "WD is the air gap from the front face of the 0.17 mm cover glass to the first lens vertex (the patent's WD is 3.8 mm for embodiment 4 and 3.949 mm for embodiment 5; checked: it is the gap in air, with the object at the cover glass's back face, see the README). The cover glass is d = 0.17 mm, n_d = 1.521, v_d = 56.02 ('a cover glass plate used in each of the first through fifth embodiments'). It is not in the surface table.",
+ "cover_glass_note": "cover_glass under each embodiment is the patent's plate (thickness, n_d, v_d), a model glass in our models; the objective is dry (immersion_n_d 1.0 = air, immersion_abbe_v_d 0 means none).",
+ "printing_error_note": "Embodiment 4's last lens is printed 'r14 = infinity' then 'r14 = 3.0324' (n9 = 1.49700, v9 = 81.54). The second r14 is the thickness d14 (the column is the d column; embodiment 5 prints d14 = 3.2380 there). Entered as d14 = 3.0324; the prescription closes to EFL 17.9997 with it.",
+ "semi_diameters_given": false,
+ "stop_position_given": false,
+ "not_transcribed": "Embodiments 1 to 3 (4x, NA 0.16, f 45 / 18), 6 to 8 (40x, NA 0.9, f 4.5, second composition). The partial-dispersion values and conditions (3) and (4) are not checked (no partial dispersion in our tables; (4) is the stated f).",
+ "embodiments": {
+  "4": {
+   "table": "us7158310_embodiment4_as_printed.csv",
+   "magnification": -10.0,
+   "numerical_aperture": 0.4,
+   "focal_length_mm": 18.0,
+   "working_distance_mm": 3.8,
+   "immersion_n_d": 1.0,
+   "immersion_abbe_v_d": 0.0,
+   "cover_glass": {
+    "thickness_mm": 0.17,
+    "n_d": 1.521,
+    "abbe_v_d": 56.02
+   },
+   "field_number_mm": 26.5,
+   "conditions": [
+    {
+     "id": "1",
+     "label": "vd(L1p) - vd(L1n)",
+     "kind": "abbe_difference",
+     "surfaces": [
+      8,
+      9
+     ],
+     "stated": 40.92,
+     "tolerance": 0.005,
+     "range": [
+      20,
+      null
+     ]
+    },
+    {
+     "id": "2",
+     "label": "vd(L2p)",
+     "kind": "abbe",
+     "surface": 12,
+     "stated": 81.54,
+     "tolerance": 0.005,
+     "range": [
+      75,
+      null
+     ]
+    },
+    {
+     "id": "5",
+     "label": "|f(L2)/f|",
+     "kind": "abs_group_f_over_f",
+     "surfaces": [
+      11,
+      13
+     ],
+     "stated": 2.14,
+     "tolerance": 0.005,
+     "range": [
+      null,
+      4
+     ]
+    },
+    {
+     "id": "6",
+     "label": "vd(L1p)",
+     "kind": "abbe",
+     "surface": 8,
+     "stated": 94.93,
+     "tolerance": 0.005,
+     "range": [
+      75,
+      null
+     ]
+    }
+   ]
+  },
+  "5": {
+   "table": "us7158310_embodiment5_as_printed.csv",
+   "magnification": -10.0,
+   "numerical_aperture": 0.4,
+   "focal_length_mm": 18.0,
+   "working_distance_mm": 3.949,
+   "immersion_n_d": 1.0,
+   "immersion_abbe_v_d": 0.0,
+   "cover_glass": {
+    "thickness_mm": 0.17,
+    "n_d": 1.521,
+    "abbe_v_d": 56.02
+   },
+   "field_number_mm": 26.5,
+   "conditions": [
+    {
+     "id": "1",
+     "label": "vd(L1p) - vd(L1n)",
+     "kind": "abbe_difference",
+     "surfaces": [
+      8,
+      9
+     ],
+     "stated": 40.92,
+     "tolerance": 0.005,
+     "range": [
+      20,
+      null
+     ]
+    },
+    {
+     "id": "2",
+     "label": "vd(L2p)",
+     "kind": "abbe",
+     "surface": 12,
+     "stated": 94.93,
+     "tolerance": 0.005,
+     "range": [
+      75,
+      null
+     ]
+    },
+    {
+     "id": "5",
+     "label": "|f(L2)/f|",
+     "kind": "abs_group_f_over_f",
+     "surfaces": [
+      11,
+      13
+     ],
+     "stated": 1.58,
+     "tolerance": 0.005,
+     "range": [
+      null,
+      4
+     ]
+    },
+    {
+     "id": "6",
+     "label": "vd(L1p)",
+     "kind": "abbe",
+     "surface": 8,
+     "stated": 94.93,
+     "tolerance": 0.005,
+     "range": [
+      75,
+      null
+     ]
+    }
+   ]
+  }
+ },
+ "conditions_note": "Conditions as the patent prints them for these embodiments: (1) vd(L1p) - vd(L1n) > 20 (L1 the cemented component r8 to r10: the positive element at surface 8, the negative at 9); (2) vd(L2p) > 75 (L2p the positive element r12 to r13 of the cemented component L2, r11 to r13); (5) |f(L2)/f| < 4; (6) vd(L1p) > 75. Printed f(L2): -38.52 (embodiment 4), -28.379 (embodiment 5)."
+}
