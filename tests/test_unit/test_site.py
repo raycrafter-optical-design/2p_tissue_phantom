@@ -257,6 +257,21 @@ def test_site_builds_from_the_repository_with_no_broken_links(tmp_path):
     assert "digitised" in landing and "chip bad" in landing
 
 
+def test_committed_site_has_every_page_in_the_bar():
+    """The committed docs/ (what GitHub Pages serves) holds every page the bar links to.
+
+    A build that stops part way has already emptied docs/, so committing its output once dropped
+    three live pages (PR #91). This catches that before merge.
+    """
+    from phantom_tools.site.build_site import REPOSITORY_ROOT
+    from phantom_tools.site.frame import SITE_PAGES
+
+    docs = REPOSITORY_ROOT / "docs"
+    missing = [name for name, _label in SITE_PAGES if not (docs / name).is_file()]
+    assert missing == []
+    assert broken_links(docs) == []
+
+
 def test_status_reads_robs_decisions_in_the_body_and_via_the_coordinator():
     log = """## 2026-12-07: Set-up
 **Why:** Rob's decisions at the start of the project.
