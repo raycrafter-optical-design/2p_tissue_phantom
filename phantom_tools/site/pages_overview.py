@@ -295,9 +295,10 @@ def model_page(context: SiteContext) -> Page:
                 callout(
                     "Tissue properties are for 520 nm only",
                     "<p>The presets are the paper's values at 520 nm (fluorescein's emission peak; "
-                    "GFP peaks near 510 nm). RayCrafter records the wavelength but does not scale "
-                    "with it: another emission band needs l_s, g and n measured or scaled for that "
-                    f"band ({issue_link(37)}).</p>",
+                    "GFP peaks near 510 nm). RayCrafter can scale the presets to another band with a "
+                    "brain power law (an estimate, not measured; for 400-1300 nm, the range the "
+                    "review recommends), but this site "
+                    f"uses the 520 nm values ({issue_link(37)}).</p>",
                     kind="warn",
                 )
                 + callout(
