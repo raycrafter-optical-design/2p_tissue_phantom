@@ -28,7 +28,7 @@ from phantom_tools.site.frame import (
 
 RESULTS = "objective_validation/results/{name}.json"
 PLOTS = "objective_validation/plots/{name}.png"
-LOG_PAGE = "Aplanatic-objective validation page"
+LOG_PAGE = "Aplanatic-objective validation page: structure"
 LOG_PIN = "Aplanatic-objective validation: the RayCrafter pin"
 LOG_STAND_IN = "Aplanatic-objective validation: the stand-in"
 FILE_NAME = "aplanatic_objective.html"
