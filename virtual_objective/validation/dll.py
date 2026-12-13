@@ -140,6 +140,21 @@ def compare_system(key: str) -> dict:
         height = float(np.hypot(focal_x[chosen], focal_y[chosen]).mean())
         tilt = height / focal_length
         error = np.hypot(*position_error[chosen].T)
+        # Diagnosis (#7 follow-up): every ray of a field has the same direction in both, so
+        # propagating both to a common plane shifts all rays of the field by one vector. What
+        # is left after that shift is what no plane can remove.
+        difference = position_error[chosen]  # virtual minus DLL
+        mean_shift = difference.mean(axis=0)
+        residual = np.hypot(*(difference - mean_shift).T)
+        # The DLL puts a ray where it meets the sphere of radius n f about the ON-AXIS focus (at
+        # distance t along the ray); the prototype puts it n f along the ray from its OWN field
+        # point, so that term alone is (n f - t) (L, M).
+        along = np.sum(starts[chosen] * directions[chosen], axis=1)
+        distance = -along + np.sqrt(
+            along**2 - (np.sum(starts[chosen] ** 2, axis=1) - (index * focal_length) ** 2)
+        )
+        predicted = (index * focal_length - distance)[:, None] * directions[chosen][:, :2]
+        unexplained = np.hypot(*(difference - predicted).T)
         direction = np.hypot(*direction_error[chosen].T)
         entry = {
             "field_fraction": float(field_value),
@@ -156,6 +171,11 @@ def compare_system(key: str) -> dict:
             "position_error_max_mm": float(error.max()),
             "position_error_rms_mm": float(np.sqrt(np.mean(error**2))),
             "position_error_max_over_f_na": float(error.max() / marginal),
+            "position_error_after_common_shift_max_over_f_na": float(residual.max() / marginal),
+            "common_shift_over_f_na": float(np.hypot(*mean_shift) / marginal),
+            "position_error_beyond_sphere_centre_term_max_over_f_na": float(
+                unexplained.max() / marginal
+            ),
             "two_sphere_rule_error_max_mm": float(two_sphere_error[chosen].max()),
             "direction_error_max_mrad": float(1e3 * direction.max()),
             "direction_error_max_over_tan_alpha": float(direction.max() / tilt)

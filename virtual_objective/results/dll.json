@@ -6,6 +6,7 @@
    "dll_edge_ray_sine_on_axis": 0.6001230252201704,
    "fields": [
     {
+     "common_shift_over_f_na": 8.935120537247333e-19,
      "direction_error_max_mrad": 2.929642751054232e-13,
      "direction_error_max_over_tan_alpha": null,
      "edge_ray_sine_in_dll": 0.6001230252201704,
@@ -13,6 +14,8 @@
      "focal_plane_spread_rms_mm": 1.7142020457193303e-15,
      "height_mm": 1.346833254530046e-15,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 1.9803190940583856e-16,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 3.875263169974723e-16,
      "position_error_max_mm": 1.9860273225978185e-15,
      "position_error_max_over_f_na": 1.9860273225978186e-16,
      "position_error_rms_mm": 4.114919569684902e-16,
@@ -23,6 +26,7 @@
      "two_sphere_rule_error_max_mm": 5.4930801582266845e-15
     },
     {
+     "common_shift_over_f_na": 0.0037779899390755307,
      "direction_error_max_mrad": 3.086791940295751e-13,
      "direction_error_max_over_tan_alpha": 2.2389339393737832e-14,
      "edge_ray_sine_in_dll": 0.5993348967225689,
@@ -30,6 +34,8 @@
      "focal_plane_spread_rms_mm": 1.3736712348508296e-15,
      "height_mm": 0.17233603267673392,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.006642717601299609,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.004569847158429298,
      "position_error_max_mm": 0.1042070754037514,
      "position_error_max_over_f_na": 0.01042070754037514,
      "position_error_rms_mm": 0.047592956192330844,
@@ -40,6 +46,7 @@
      "two_sphere_rule_error_max_mm": 3.66205343881779e-15
     },
     {
+     "common_shift_over_f_na": 0.00751995115598406,
      "direction_error_max_mrad": 4.2685504755577326e-13,
      "direction_error_max_over_tan_alpha": 1.5477534831113393e-14,
      "edge_ray_sine_in_dll": 0.5986609121046768,
@@ -47,6 +54,8 @@
      "focal_plane_spread_rms_mm": 1.791820352697053e-15,
      "height_mm": 0.34473759243114155,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.012602345396294956,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.009097456653339213,
      "position_error_max_mm": 0.20122296552279018,
      "position_error_max_over_f_na": 0.02012229655227902,
      "position_error_rms_mm": 0.09445347748665008,
@@ -57,6 +66,7 @@
      "two_sphere_rule_error_max_mm": 4.440892098500626e-15
     },
     {
+     "common_shift_over_f_na": 0.01124916831385232,
      "direction_error_max_mrad": 2.914335439641036e-13,
      "direction_error_max_over_tan_alpha": 7.0425834559127755e-15,
      "edge_ray_sine_in_dll": 0.598098624287065,
@@ -64,6 +74,8 @@
      "focal_plane_spread_rms_mm": 1.2529262389377459e-15,
      "height_mm": 0.5172703060398655,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.017916795887399917,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.01359928724604142,
      "position_error_max_mm": 0.29165964201252237,
      "position_error_max_over_f_na": 0.029165964201252236,
      "position_error_rms_mm": 0.14101385079308734,
@@ -74,6 +86,7 @@
      "two_sphere_rule_error_max_mm": 5.4025784115714076e-15
     },
     {
+     "common_shift_over_f_na": 0.014988964318184991,
      "direction_error_max_mrad": 3.362769432143104e-13,
      "direction_error_max_over_tan_alpha": 6.091973608954895e-15,
      "edge_ray_sine_in_dll": 0.5976462975064588,
@@ -81,6 +94,8 @@
      "focal_plane_spread_rms_mm": 1.6377341316825174e-15,
      "height_mm": 0.6900000000000004,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.023108958000540185,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.01809166589908648,
      "position_error_max_mm": 0.38097922318725175,
      "position_error_max_over_f_na": 0.03809792231872518,
      "position_error_rms_mm": 0.18771207810765012,
@@ -109,6 +124,7 @@
    "dll_edge_ray_sine_on_axis": 0.6001320290463903,
    "fields": [
     {
+     "common_shift_over_f_na": 6.130033280831431e-18,
      "direction_error_max_mrad": 2.03447413267655e-13,
      "direction_error_max_over_tan_alpha": null,
      "edge_ray_sine_in_dll": 0.6001320290463903,
@@ -116,6 +132,8 @@
      "focal_plane_spread_rms_mm": 3.041127886819664e-16,
      "height_mm": 1.8171623259365148e-16,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 2.600572101333504e-16,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 4.013511271071385e-16,
      "position_error_max_mm": 9.155133597044475e-16,
      "position_error_max_over_f_na": 2.5430926658456875e-16,
      "position_error_rms_mm": 3.4943122846063824e-16,
@@ -126,6 +144,7 @@
      "two_sphere_rule_error_max_mm": 1.3732700395566711e-15
     },
     {
+     "common_shift_over_f_na": 0.005006329000367072,
      "direction_error_max_mrad": 2.342378775532798e-13,
      "direction_error_max_over_tan_alpha": 1.2798053081439755e-14,
      "edge_ray_sine_in_dll": 0.5991107126528061,
@@ -133,6 +152,8 @@
      "focal_plane_spread_rms_mm": 2.629236542065954e-16,
      "height_mm": 0.08236178130237748,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.008667781968001559,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.006056481622946639,
      "position_error_max_mm": 0.04922679948612707,
      "position_error_max_over_f_na": 0.01367411096836863,
      "position_error_rms_mm": 0.02267989603762224,
@@ -143,6 +164,7 @@
      "two_sphere_rule_error_max_mm": 1.6011864169946884e-15
     },
     {
+     "common_shift_over_f_na": 0.009962612765067623,
      "direction_error_max_mrad": 3.608224830031759e-13,
      "direction_error_max_over_tan_alpha": 9.853825590979651e-15,
      "edge_ray_sine_in_dll": 0.5982890781643048,
@@ -150,6 +172,8 @@
      "focal_plane_spread_rms_mm": 4.4133846853147056e-16,
      "height_mm": 0.16477876115451578,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.016154303271967593,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.012048044323238324,
      "position_error_max_mm": 0.09402089773332678,
      "position_error_max_over_f_na": 0.026116916037035216,
      "position_error_rms_mm": 0.04498484341128448,
@@ -160,6 +184,7 @@
      "two_sphere_rule_error_max_mm": 1.4043333874306805e-15
     },
     {
+     "common_shift_over_f_na": 0.014923341281934423,
      "direction_error_max_mrad": 3.09070109885281e-13,
      "direction_error_max_over_tan_alpha": 5.623858236530015e-15,
      "edge_ray_sine_in_dll": 0.5976622199586591,
@@ -167,6 +192,8 @@
      "focal_plane_spread_rms_mm": 3.5132314429910195e-16,
      "height_mm": 0.24730628618083972,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.022981390262742842,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.018013029097461816,
      "position_error_max_mm": 0.13645703356083816,
      "position_error_max_over_f_na": 0.037904731544677266,
      "position_error_rms_mm": 0.06728111053173946,
@@ -177,6 +204,7 @@
      "two_sphere_rule_error_max_mm": 1.831026719408895e-15
     },
     {
+     "common_shift_over_f_na": 0.019943866222903877,
      "direction_error_max_mrad": 2.94489604473991e-13,
      "direction_error_max_over_tan_alpha": 4.01576733373624e-15,
      "edge_ray_sine_in_dll": 0.5972274053282112,
@@ -184,6 +212,8 @@
      "focal_plane_spread_rms_mm": 4.1815982257717353e-16,
      "height_mm": 0.33000000000000007,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.03341708577248279,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.02398965996513118,
      "position_error_max_mm": 0.192099427183392,
      "position_error_max_over_f_na": 0.053360951995386666,
      "position_error_rms_mm": 0.08994594966024097,
@@ -212,6 +242,7 @@
    "dll_edge_ray_sine_on_axis": 0.7051762940735186,
    "fields": [
     {
+     "common_shift_over_f_na": 5.199418619328482e-19,
      "direction_error_max_mrad": 3.5562163620093026e-13,
      "direction_error_max_over_tan_alpha": null,
      "edge_ray_sine_in_dll": 0.7051762940735186,
@@ -219,6 +250,8 @@
      "focal_plane_spread_rms_mm": 1.1328615491750855e-15,
      "height_mm": 7.718309163280459e-16,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 3.514234135009854e-16,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 3.519369834603385e-16,
      "position_error_max_mm": 2.9790409838967277e-15,
      "position_error_max_over_f_na": 3.519369834603385e-16,
      "position_error_rms_mm": 1.250635607012256e-15,
@@ -229,6 +262,7 @@
      "two_sphere_rule_error_max_mm": 3.2023728339893768e-15
     },
     {
+     "common_shift_over_f_na": 0.005989430467603969,
      "direction_error_max_mrad": 4.0329631833581925e-13,
      "direction_error_max_over_tan_alpha": 2.2047098446693485e-14,
      "edge_ray_sine_in_dll": 0.7037351102408423,
@@ -236,6 +270,8 @@
      "focal_plane_spread_rms_mm": 1.1248780758052256e-15,
      "height_mm": 0.16472386855780177,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.010402280637997969,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.007490496678851154,
      "position_error_max_mm": 0.13875091699558872,
      "position_error_max_over_f_na": 0.016391711105601937,
      "position_error_rms_mm": 0.06379475100643256,
@@ -246,6 +282,7 @@
      "two_sphere_rule_error_max_mm": 3.794299872214038e-15
     },
     {
+     "common_shift_over_f_na": 0.01191476352729112,
      "direction_error_max_mrad": 4.2109292642620377e-13,
      "direction_error_max_over_tan_alpha": 1.1506143567377285e-14,
      "edge_ray_sine_in_dll": 0.702575286939263,
@@ -253,6 +290,8 @@
      "focal_plane_spread_rms_mm": 1.2532405671155056e-15,
      "height_mm": 0.32955801222740194,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.01935286625122805,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.014898196740345994,
      "position_error_max_mm": 0.2646711057862312,
      "position_error_max_over_f_na": 0.031267629778519164,
      "position_error_rms_mm": 0.12647529628348267,
@@ -263,6 +302,7 @@
      "two_sphere_rule_error_max_mm": 5.4930801582266845e-15
     },
     {
+     "common_shift_over_f_na": 0.017842106797355504,
      "direction_error_max_mrad": 6.55247598044012e-13,
      "direction_error_max_over_tan_alpha": 1.192953804513773e-14,
      "edge_ray_sine_in_dll": 0.7016892894543957,
@@ -270,6 +310,8 @@
      "focal_plane_spread_rms_mm": 1.51126609601052e-15,
      "height_mm": 0.4946130016150349,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.027465112803280907,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.022267504326485867,
      "position_error_max_mm": 0.38351202175350707,
      "position_error_max_over_f_na": 0.04530721960063641,
      "position_error_rms_mm": 0.18910791451758202,
@@ -280,6 +322,7 @@
      "two_sphere_rule_error_max_mm": 5.329070518200751e-15
     },
     {
+     "common_shift_over_f_na": 0.023838752839746118,
      "direction_error_max_mrad": 5.209338192138672e-13,
      "direction_error_max_over_tan_alpha": 7.107589457607386e-15,
      "edge_ray_sine_in_dll": 0.7010729917218758,
@@ -287,6 +330,8 @@
      "focal_plane_spread_rms_mm": 1.209717956335196e-15,
      "height_mm": 0.6600000000000001,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.040087120844321804,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.029642427219894126,
      "position_error_max_mm": 0.5411133429735298,
      "position_error_max_over_f_na": 0.06392587368406792,
      "position_error_rms_mm": 0.2527945578105002,
@@ -315,6 +360,7 @@
    "dll_edge_ray_sine_on_axis": 0.7501875468867218,
    "fields": [
     {
+     "common_shift_over_f_na": 2.350060364616091e-18,
      "direction_error_max_mrad": 2.206697025108687e-13,
      "direction_error_max_over_tan_alpha": null,
      "edge_ray_sine_in_dll": 0.7501875468867218,
@@ -322,6 +368,8 @@
      "focal_plane_spread_rms_mm": 3.915213772101131e-16,
      "height_mm": 1.9693148016480441e-16,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 2.2091088938434673e-16,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 2.2066970251086873e-16,
      "position_error_max_mm": 1.9860273225978185e-15,
      "position_error_max_over_f_na": 2.2066970251086873e-16,
      "position_error_rms_mm": 7.448365103997542e-16,
@@ -332,6 +380,7 @@
      "two_sphere_rule_error_max_mm": 1.9860273225978185e-15
     },
     {
+     "common_shift_over_f_na": 0.006438032202848541,
      "direction_error_max_mrad": 3.023764803930433e-13,
      "direction_error_max_over_tan_alpha": 1.6520941391167045e-14,
      "edge_ray_sine_in_dll": 0.7485372652767963,
@@ -339,6 +388,8 @@
      "focal_plane_spread_rms_mm": 8.929165072269474e-16,
      "height_mm": 0.16472356260475482,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.011199916004703615,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.008200810162898621,
      "position_error_max_mm": 0.1587415338679694,
      "position_error_max_over_f_na": 0.017637948207552157,
      "position_error_rms_mm": 0.07291344692557099,
@@ -349,6 +400,7 @@
      "two_sphere_rule_error_max_mm": 5.329070518200751e-15
     },
     {
+     "common_shift_over_f_na": 0.012804453377577026,
      "direction_error_max_mrad": 7.254256144705804e-13,
      "direction_error_max_over_tan_alpha": 1.9810898214342774e-14,
      "edge_ray_sine_in_dll": 0.7472135556672216,
@@ -356,6 +408,8 @@
      "focal_plane_spread_rms_mm": 8.982479009267381e-16,
      "height_mm": 0.3295575223090316,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.020796583438856424,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.016307982300817425,
      "position_error_max_mm": 0.30240933134790104,
      "position_error_max_over_f_na": 0.03360103681643345,
      "position_error_rms_mm": 0.14450921018140098,
@@ -366,6 +420,7 @@
      "two_sphere_rule_error_max_mm": 7.160723346098895e-15
     },
     {
+     "common_shift_over_f_na": 0.0191728924364941,
      "direction_error_max_mrad": 4.0766226004514256e-13,
      "direction_error_max_over_tan_alpha": 7.41784690770739e-15,
      "edge_ray_sine_in_dll": 0.7462072490952366,
@@ -373,6 +428,8 @@
      "focal_plane_spread_rms_mm": 9.06509348640205e-16,
      "height_mm": 0.4946125723616796,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.029604979083455038,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.024370488451926763,
      "position_error_max_mm": 0.4390008436795423,
      "position_error_max_over_f_na": 0.04877787151994914,
      "position_error_rms_mm": 0.21606131028384526,
@@ -383,6 +440,7 @@
      "two_sphere_rule_error_max_mm": 6.4047456679787536e-15
     },
     {
+     "common_shift_over_f_na": 0.025618443384213572,
      "direction_error_max_mrad": 4.054971351460193e-13,
      "direction_error_max_over_tan_alpha": 5.529506388354808e-15,
      "edge_ray_sine_in_dll": 0.745513392156922,
@@ -390,6 +448,8 @@
      "focal_plane_spread_rms_mm": 1.0908919070134942e-15,
      "height_mm": 0.6600000000000001,
      "implied_by_dll_rays_waves": 0.0,
+     "position_error_after_common_shift_max_over_f_na": 0.043342869168262604,
+     "position_error_beyond_sphere_centre_term_max_over_f_na": 0.03243670296113628,
      "position_error_max_mm": 0.6206518129722856,
      "position_error_max_over_f_na": 0.06896131255247617,
      "position_error_rms_mm": 0.2888900488492738,

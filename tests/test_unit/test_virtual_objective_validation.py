@@ -130,6 +130,7 @@ def test_a_mapping_error_above_the_tolerance_is_a_failure():
                 {
                     "height_mm": 0.6,
                     "position_error_max_over_f_na": error,
+                    "position_error_after_common_shift_max_over_f_na": error / 2,
                     "direction_error_max_over_tan_alpha": None,
                     "rms_wavefront_waves_plane": 0.0,
                     "rms_wavefront_waves_sphere": 3.0,
