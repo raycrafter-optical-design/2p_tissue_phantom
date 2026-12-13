@@ -286,6 +286,7 @@ def _style_key() -> list:
 
 
 def _depth_axes(axis, ylabel: str) -> None:
+    """Label an against-depth axis (µm) and start it at zero."""
     axis.set_xlabel("Emitter depth (µm)", fontsize=9, color=TEXT)
     axis.set_ylabel(ylabel, fontsize=9, color=TEXT)
     axis.set_ylim(bottom=0)
@@ -324,7 +325,7 @@ def plot_typical_design(comparison: dict, path: Path) -> None:
                   label="full model (bars: 2 SE)")  # fmt: skip
     axis.plot(depths, 100 * np.array(row["simple"]), color=PALETTE[1], linewidth=2, linestyle="--",
               marker="s", markersize=4, markerfacecolor="white", label="simple model")  # fmt: skip
-    axis.set_title("Light on the detector", fontsize=10, color=TEXT)
+    axis.set_title("WP7 design, 2 mm emitter: light on the detector", fontsize=9, color=TEXT)
     _depth_axes(axis, "Detector / emitted (%)")
     axis.legend(fontsize=8, frameon=False, loc="lower right")
     cause.plot([g["depth_um"] for g in glow], [100 * g["full_escaped_scattered"] for g in glow],
@@ -357,7 +358,11 @@ def plot_small_emitter(comparison: dict, path: Path) -> None:
         names.append(f"{name[name.index('(') + 1 : -1]} ({role})")
     _depth_axes(axis, "Light on the detector (% of emitted)")
     axis.set_ylim(top=1.35 * axis.get_ylim()[1])
-    axis.set_title(featured["small_emitter_full_best"].split(" (")[0], fontsize=10, color=TEXT)
+    axis.set_title(
+        "0.25 mm emitter, " + featured["small_emitter_full_best"].split(" (")[0],
+        fontsize=10,
+        color=TEXT,
+    )
     axis.legend(handles + _style_key(), names + ["full model (bars: 2 SE)", "simple model"],
                 fontsize=7, frameon=False, loc="upper right", ncol=2)  # fmt: skip
     figure.tight_layout()

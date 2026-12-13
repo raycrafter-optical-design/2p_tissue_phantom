@@ -3,6 +3,8 @@ scattered light, from ``simple_model/results/comparison.json`` and ``simple_mode
 
 from __future__ import annotations
 
+import math
+
 from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.frame import (
     drilldown,
@@ -103,11 +105,6 @@ def switch_text(per_depth: list[dict]) -> str:
     return text + "."
 
 
-def _percent(fraction: float) -> str:
-    """A share as a percentage, "< 0.1 %" for a small one."""
-    return "less than 0.1 %" if 100 * fraction < 0.1 else f"{100 * fraction:.1f} %"
-
-
 def _ratio(value: float) -> str:
     return f"{value:.2f}×"
 
@@ -159,10 +156,10 @@ def row_table(entry: dict, depths_um: list[float]) -> str:
     return table(
         [
             "Row",
-            f"Full % ({first} um)",
-            f"Simple % ({first} um)",
-            f"Full % ({last} um)",
-            f"Simple % ({last} um)",
+            f"Full % ({first} µm)",
+            f"Simple % ({first} µm)",
+            f"Full % ({last} µm)",
+            f"Simple % ({last} µm)",
             "Full: fall %",
             "Simple: fall %",
         ],
@@ -171,28 +168,30 @@ def row_table(entry: dict, depths_um: list[float]) -> str:
     )
 
 
-def _finding(finding_id: str, heading: str, figure_html: str) -> str:
-    """One finding: its heading (stating the finding) and its plot with caption."""
-    return section(finding_id, heading, figure_html)
+def _collapsed(section_id: str, summary: str, inner_html: str) -> str:
+    """A section that is one collapsed "More detail" (no heading of its own)."""
+    return f'<section id="{section_id}">{more_detail(inner_html, summary)}</section>'
 
 
 def _finding_agrees(context: SiteContext, comparison: dict, large: dict, layouts: dict) -> str:
     """Finding a: both models rank the designs alike (WP7, 2 mm emitter; Fig. 6c layouts)."""
+    per_depth = comparison["sets"][FIG_6C]["per_depth"]
     misses = "".join(
-        f" (at {each['depth_um']:g} µm it picks {escape(each['simple_best'].split(' ', 1)[1])} "
-        f"over {escape(each['full_best'].split(' ', 1)[1])}, "
+        f" (at {each['depth_um']:g} µm it cannot tell "
+        + " from ".join(escape(name.split(" ", 1)[1]) for name in each["simple_ties"][:2])
+        + f" and picks {escape(each['simple_best'].split(' ', 1)[1])}, "
         f"{100 * each['pick_shortfall']:.0f} % less light)"
-        for each in comparison["sets"][FIG_6C]["per_depth"]
-        if not each["pick_within_noise"]
+        for each in per_depth
+        if not each["pick_within_noise"] and len(each["simple_ties"]) > 1
     )
     caption = (
-        f"For the 2 mm emitter (WP7, {large['rows']} rows) the simple model's best pick is as "
-        f"good as the full model's at {large['same_best']} of {large['depths']} depths, and the "
-        f"ranks correlate at {large['spearman_low']:.2f}–{large['spearman_high']:.2f}. "
-        f"Shown are the paper's five Fig. 6c layouts: the simple model's pick is as good at "
-        f"{layouts['same_best']} of {layouts['depths']} depths{misses}."
+        f"The paper's five Fig. 6c layouts: the simple model's best is as good as the full "
+        f"model's at {layouts['same_best']} of {layouts['depths']} depths{misses}. For the 2 mm "
+        f"emitter of the WP7 designs (not shown; {large['rows']} rows) it is as good at "
+        f"{large['same_best']} of {large['depths']} depths, rank correlation "
+        f"{large['spearman_low']:.2f}–{large['spearman_high']:.2f}."
     )
-    return _finding(
+    return section(
         "agrees",
         "Agrees: it picks the best design",
         figure(
@@ -208,19 +207,21 @@ def _finding_depth(context: SiteContext, comparison: dict, large: dict) -> str:
     featured = comparison["featured"]
     row = comparison["sets"][WP7_LARGE]["rows"][featured["typical_design"]]
     surface = comparison["glow_check"]["2 mm"][0]
+    shallow = comparison["glow_check"]["2 mm"][1]
     caption = (
-        f"{escape(featured['typical_design'])}, the full model's best WP7 design for the 2 mm "
-        f"emitter at {featured['depth_um']:g} µm. At the surface the simple model delivers "
+        f"{escape(featured['typical_design'])} with the 2 mm emitter (the full model's best at "
+        f"{featured['depth_um']:g} µm). At the surface the simple model delivers "
         f"{100 * row['simple'][0]:.1f} % of the emitted light, the full model "
-        f"{100 * row['full'][0]:.1f} %; the simple model has more light from 1000 µm than from "
-        f"the surface in {large['simple_rises']} of {large['rows']} rows, the full model in "
-        f"{large['full_rises']} of {large['rows']}. The cause: at the surface "
-        f"{100 * surface['full_escaped_scattered']:.0f} % of the emitted light leaves scattered in "
-        f"the full model, {100 * surface['simple_glow_share']:.1f} % in the simple one."
+        f"{100 * row['full'][0]:.1f} %, because {100 * surface['full_escaped_scattered']:.0f} % of "
+        f"the emitted light leaves scattered in the full model and {100 * surface['simple_glow_share']:.1f} "
+        f"% in the simple one. From {shallow['depth_um']:g} µm the scattered shares agree but the "
+        f"simple model delivers more ({100 * row['simple'][1]:.1f} % against "
+        f"{100 * row['full'][1]:.1f} %), so it has more light from 1000 µm than from the surface "
+        f"in {large['simple_rises']} of {large['rows']} rows (the full model: {large['full_rises']})."
     )
-    return _finding(
+    return section(
         "depth",
-        "Misleads: light against depth",
+        "Misleads: it gets the light's trend with depth wrong",
         figure(
             context.copy_figure(PLOTS.format(name="typical_design")),
             caption,
@@ -233,20 +234,24 @@ def _finding_depth(context: SiteContext, comparison: dict, large: dict) -> str:
 def _finding_small(context: SiteContext, comparison: dict, small: dict) -> str:
     """Finding c: for a small emitter the simple model picks the wrong detector."""
     featured = comparison["featured"]
+    # the glow check's second depth is the first with a real glow
     glow = comparison["glow_check"]["0.25 mm"][1]
+    deepest = comparison["sets"][WP7_SMALL]["per_depth"][-1]
+    # a uniform disc's median radius is its edge radius over the square root of 2
+    simple_median_mm = glow["simple_glow_radius_um"] / 1000 / math.sqrt(2)
     caption = (
-        f"For the 0.25 mm emitter the ranks correlate at only {small['spearman_low']:.2f}–"
-        f"{small['spearman_high']:.2f}. At {featured['depth_um']:g} µm the simple model picks "
+        f"The 0.25 mm emitter: at {featured['depth_um']:g} µm the simple model picks "
         f"{escape(featured['small_emitter_simple_pick'])}, which delivers "
-        f"{100 * small['worst_shortfall']:.0f} % less than the full model's best, "
+        f"{100 * deepest['pick_shortfall']:.0f} % less than the full model's best, "
         f"{escape(featured['small_emitter_full_best'])}. Its glow is too narrow: at "
-        f"{glow['depth_um']:g} µm the full model's median radius is "
-        f"{glow['full_median_radius_um'] / 1000:.1f} mm, the simple model's "
-        f"{glow['simple_glow_radius_um'] / 1000:.2f} mm."
+        f"{glow['depth_um']:g} µm the median radius is {glow['full_median_radius_um'] / 1000:.1f} "
+        f"mm in the full model, {simple_median_mm:.2f} mm in the simple one "
+        f"({glow['simple_glow_radius_um'] / 1000:.2f} mm at its edge). The ranks correlate at "
+        f"only {small['spearman_low']:.2f}–{small['spearman_high']:.2f}."
     )
-    return _finding(
+    return section(
         "small",
-        "Misleads: small emitters and the detector",
+        "Misleads: for a small emitter it picks the wrong detector",
         figure(
             context.copy_figure(PLOTS.format(name="small_emitter")),
             caption,
@@ -264,9 +269,9 @@ def _finding_absolute(context: SiteContext, comparison: dict, summaries: list[di
         f"rows and depths the ratio runs from {_ratio(low)} to {_ratio(high)}. Use the full model "
         "for how much light a design delivers."
     )
-    return _finding(
+    return section(
         "absolute",
-        "Misleads: absolute values",
+        f"Misleads: absolute values are off by {_ratio(low)} to {_ratio(high)}",
         figure(
             context.copy_figure(PLOTS.format(name="ratio_vs_depth")),
             caption,
@@ -298,7 +303,7 @@ def simple_model_page(context: SiteContext) -> Page:
         for each in records
     ]
 
-    method = section(
+    method = _collapsed(
         "model",
         "More detail: the simple model and the checks",
         "<p>Light heading up reaches the tissue top unscattered with probability "
@@ -336,7 +341,7 @@ def simple_model_page(context: SiteContext) -> Page:
             + table(
                 [
                     "Emitter",
-                    "Depth (um)",
+                    "Depth (µm)",
                     "Full: median radius (mm)",
                     "Full: 90 % radius (mm)",
                     "Simple: glow radius (mm)",
@@ -359,7 +364,7 @@ def simple_model_page(context: SiteContext) -> Page:
             _finding_absolute(context, comparison, [large, small, layouts]),
         ]
     )
-    summary = section(
+    summary = _collapsed(
         "verdict",
         "More detail: the summary table",
         table(
@@ -375,10 +380,10 @@ def simple_model_page(context: SiteContext) -> Page:
             summary_rows(comparison),
             numeric={1, 2, 5},
         )
-        + f"<p>{switch_text(sets[FIG_6C]['per_depth']).strip()}</p>",
+        + f"<p>Fig. 6c layouts:{switch_text(sets[FIG_6C]['per_depth'])}</p>",
     )
 
-    every_row = section(
+    every_row = _collapsed(
         "rows",
         "More detail: every row",
         "".join(drilldown(row_table(entry, depths), name) for name, entry in sets.items())
