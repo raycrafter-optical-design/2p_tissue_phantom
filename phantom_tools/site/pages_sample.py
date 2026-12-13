@@ -296,8 +296,9 @@ def z1_page(context: SiteContext) -> Page:
         "edge) from failing a comparison made very precise by many rays.</p>"
         f"<p>RayCrafter: {settings['replicates']} replicates of the Zemax photon count, commit "
         f"<code>{escape(settings['raycrafter_commit'][:10])}</code>. OFA disc Ø"
-        f"{settings['ofa_diameter_mm']:g} mm at the in-focus water gap "
-        f"({settings['in_focus_water_gap_at_depth_0_mm']:.4f} mm at depth 0).</p>"
+        f"{settings['ofa_diameter_mm']:g} mm (a stand-in for the front surface's clear diameter) "
+        f"at the in-focus water gap ({settings['in_focus_water_gap_at_depth_0_mm']:.4f} mm at "
+        "depth 0).</p>"
         + cite(entries, "Z1 comparison tolerances", "Z1 scene follows", "Zemax output in git")
     )
     grid = table(

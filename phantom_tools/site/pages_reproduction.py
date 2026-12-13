@@ -326,8 +326,15 @@ def reproduction_page(context: SiteContext) -> Page:
                 "<p>Source plane at the tissue top; 0.1 mm N-BK7 coverslip; water to the Olympus "
                 "20× (patent embodiment 4, Ø17.1 mm back aperture = OBA); behind it the Ø38 "
                 "dichroic aperture, Lens 1, Lens 2 and the H7422 with its recess (Ø7.2 mm bore "
-                "behind a 1 mm window, the 22° half-angle as geometry). Details, commands and all "
-                "tables: " + source_link("reproduction/README.md") + ".</p>",
+                "behind a 1 mm window, the 22° half-angle as geometry). Assumed, not stated by the "
+                "paper: the window is fused silica, and the OFA is a Ø4.4 mm disc at the "
+                "objective's front, a stand-in for its clear diameter. The coverslip absorbs "
+                "nothing here (N-BK7 absorbs about 4e-5 per pass in Zemax, negligible against the "
+                "tolerances). Details, commands "
+                "and all tables: "
+                + source_link("reproduction/README.md")
+                + ".</p>"
+                + cite(entries, "Z1 comparison tolerances", "Z0 passed", "H7422 window glass"),
             ),
         ]
     )
