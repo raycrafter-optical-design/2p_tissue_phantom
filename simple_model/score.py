@@ -12,7 +12,7 @@ Both at l_s 97.90 um and depths 0 to 1000 um by 200. It also checks the glow's s
 against the full model's scattered light leaving the tissue (``glow_check``). Writes
 ``simple_model/results/simple_<mode>.json``.
 
-    uv run python -m simple_model.score [--quick] [--workers 6]
+    uv run python -m simple_model.score [--quick] [--workers 6] [--depths 100]
 """
 
 from __future__ import annotations
@@ -79,12 +79,13 @@ def score_states(
     focus,
     emitter: Emitter,
     photons: int,
+    depths_um: list[float],
 ) -> dict[str, list[dict]]:
     """Each row's record at each depth. ``variants_of_depth`` maps a row name to a function of
     the focused design giving that row's design; every row shares the objective trace."""
     rows: dict[str, list[dict]] = {name: [] for name in variants_of_depth}
     the_phantom = phantom()
-    for depth_um in DEPTHS_UM:
+    for depth_um in depths_um:
         focused = focus(depth_um)
         at_depth = replace(emitter, depth_um=depth_um)
         traces = model.objective_traces(focused, the_phantom, at_depth, photons, REPLICATES, SEED)
@@ -99,11 +100,13 @@ def score_states(
     return rows
 
 
-def wp7_task(project: str, radius_um: float, photons: int) -> dict:
+def wp7_task(
+    project: str, radius_um: float, photons: int, depths_um: list[float], folder: Path
+) -> dict:
     """Every design and detector variant of one WP7 project, for one emitter size."""
     tissue_index = phantom().refractive_index
     rows: dict[str, list[dict]] = {}
-    for name, state in designs.scattering_states(project).items():
+    for name, state in designs.scattering_states(project, folder).items():
         variants = [v for v in wp7.VARIANTS if v != wp7.H7422 or designs.has_h7422(state)]
         scored = score_states(
             {
@@ -113,6 +116,7 @@ def wp7_task(project: str, radius_um: float, photons: int) -> dict:
             lambda depth_um, s=state: designs.focused_on(s, depth_um, tissue_index),
             wp7.emitter(radius_um),
             photons,
+            depths_um,
         )
         rows.update({f"{name} ({variant})": record for variant, record in scored.items()})
     return {
@@ -122,7 +126,7 @@ def wp7_task(project: str, radius_um: float, photons: int) -> dict:
     }
 
 
-def fig_6c_task(photons: int) -> dict:
+def fig_6c_task(photons: int, depths_um: list[float]) -> dict:
     """The paper's five Fig. 6c layouts with its box emitter."""
     bench = Bench.from_project(wp5_design.PROJECT_FILE)
     rows: dict[str, list[dict]] = {}
@@ -134,18 +138,19 @@ def fig_6c_task(photons: int) -> dict:
             lambda depth_um, s=state: wp5.state_at(s, depth_um, "in_focus"),
             wp5.emitter(),
             photons,
+            depths_um,
         )
         rows.update(scored)
     return {"set": "Fig. 6c layouts", "radius_um": None, "rows": rows}
 
 
-def glow_check(radius_um: float, photons: int) -> list[dict]:
+def glow_check(radius_um: float, photons: int, depths_um: list[float]) -> list[dict]:
     """The full model's scattered light leaving the tissue (Stage A, ``escaping_photons``), set
     beside the simple model's glow: its median and 90 % radius on the tissue top, its mean
     cos theta in the air above (Lambertian: 2/3) and the glow radius the simple model uses."""
     the_phantom = phantom()
     records = []
-    for depth_um in DEPTHS_UM:
+    for depth_um in depths_um:
         emitter = replace(wp7.emitter(radius_um), depth_um=depth_um)
         escaped = escaping_photons(
             the_phantom, emitter, photons, layers_above=CHECK_LAYERS, seed=SEED
@@ -179,17 +184,24 @@ def _run(task: tuple) -> dict:
     return wp7_task(*arguments) if kind == "wp7" else fig_6c_task(*arguments)
 
 
-def run_all(quick: bool, workers: int) -> dict:
-    """Every set, in parallel processes."""
+def run_all(
+    quick: bool,
+    workers: int,
+    depths_um: list[float] | None = None,
+    folder: Path = designs.CHALLENGE_FOLDER,
+) -> dict:
+    """Every set, in parallel processes. ``depths_um`` runs only those depths (an extra run, with
+    the same photons, replicates and seed a depth, so a depth is the same in either run)."""
     started = time.perf_counter()
+    depths_um = DEPTHS_UM if depths_um is None else depths_um
     photons = PHOTONS_QUICK if quick else PHOTONS_FULL
     tasks = [
-        ("wp7", project, radius, photons)
+        ("wp7", project, radius, photons, depths_um, folder)
         for radius in wp7.EMITTER_RADII_UM
         for project in ("paraxial", "cousa")
-    ] + [("fig_6c", photons)]
+    ] + [("fig_6c", photons, depths_um)]
     tasks += [
-        ("check", radius, CHECK_PHOTONS if not quick else photons)
+        ("check", radius, CHECK_PHOTONS if not quick else photons, depths_um)
         for radius in wp7.EMITTER_RADII_UM
     ]
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -211,26 +223,31 @@ def run_all(quick: bool, workers: int) -> dict:
         "photons_per_depth": photons,
         "replicates": REPLICATES,
         "seed": SEED,
-        "depths_um": DEPTHS_UM,
+        "depths_um": depths_um,
         "sets": sets,
         "glow_check": checks,
         "seconds": time.perf_counter() - started,
     }
 
 
-def results_path(quick: bool) -> Path:
-    """Where a run's JSON goes."""
-    return RESULTS_DIRECTORY / f"simple_{'quick' if quick else 'full'}.json"
+def results_path(quick: bool, depths_um: list[float] | None = None) -> Path:
+    """Where a run's JSON goes (an extra-depths run has its own file, beside the full run's)."""
+    extra = "" if depths_um is None else "_extra_" + "_".join(f"{d:g}um" for d in depths_um)
+    return RESULTS_DIRECTORY / f"simple_{'quick' if quick else 'full'}{extra}.json"
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--quick", action="store_true", help=f"{PHOTONS_QUICK} photons a depth")
     parser.add_argument("--workers", type=int, default=5)
+    parser.add_argument(
+        "--depths", type=float, nargs="+", help="run only these depths (um), into a separate file"
+    )
+    parser.add_argument("--folder", type=Path, default=designs.CHALLENGE_FOLDER)
     options = parser.parse_args(argv)
-    results = run_all(options.quick, options.workers)
+    results = run_all(options.quick, options.workers, options.depths, options.folder)
     RESULTS_DIRECTORY.mkdir(exist_ok=True)
-    path = results_path(options.quick)
+    path = results_path(options.quick, options.depths)
     path.write_text(json.dumps(results, indent=1, default=str) + "\n", encoding="utf-8")
     print(f"{path} ({results['seconds']:.0f} s)")
     return 0

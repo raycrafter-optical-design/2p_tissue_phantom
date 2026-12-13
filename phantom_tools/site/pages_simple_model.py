@@ -50,17 +50,19 @@ def set_summary(entry: dict) -> dict:
 
 
 def overview_sentence(comparison: dict) -> str:
-    """The overview's one-sentence verdict (HTML), from the comparison."""
+    """The overview's one-sentence verdict (HTML), from the comparison (depths 100 to 1000 µm)."""
     sets = comparison["sets"]
     large, small, layouts = (set_summary(sets[name]) for name in (WP7_LARGE, WP7_SMALL, FIG_6C))
+    low = min(each["ratio_low"] for each in (large, small, layouts))
+    high = max(each["ratio_high"] for each in (large, small, layouts))
     return (
         "the ballistic light plus a uniform glow from the tissue surface picks a design as good "
         f"as the full model's best at {large['same_best']} of {large['depths']} depths for a "
         f"2 mm field and {layouts['same_best']} of {layouts['depths']} for the paper's layouts, "
-        f"but for the WP7 designs has more light from 1 mm deep than from the surface in "
-        f"{large['simple_rises']} of {large['rows']} rows (the full model in "
-        f"{large['full_rises']}) and, for a 0.25 mm emitter, picks a detector that delivers up to "
-        f"{100 * small['worst_shortfall']:.0f} % less, so it cannot replace the full model"
+        f"but its light levels run from {_ratio(low)} to {_ratio(high)} the full model's and, "
+        f"for a 0.25 mm emitter, it has more light from 1000 µm than from 100 µm in "
+        f"{small['simple_rises']} of {small['rows']} WP7 rows (the full model in "
+        f"{small['full_rises']}), so it cannot replace the full model"
     )
 
 
@@ -203,60 +205,27 @@ def _finding_agrees(context: SiteContext, comparison: dict, large: dict, layouts
     )
 
 
-def _finding_depth(context: SiteContext, comparison: dict, large: dict) -> str:
-    """Finding b: the simple model gets the light's trend with depth wrong."""
+def _finding_depth(context: SiteContext, comparison: dict, large: dict, small: dict) -> str:
+    """Finding b: the trend of the light with depth is right for a 2 mm emitter, wrong for 0.25 mm."""
     featured = comparison["featured"]
-    row = comparison["sets"][WP7_LARGE]["rows"][featured["typical_design"]]
-    surface = comparison["glow_check"]["2 mm"][0]
-    shallow = comparison["glow_check"]["2 mm"][1]
+    glow = comparison["glow_check"]["0.25 mm"][-1]
     caption = (
-        f"{escape(featured['typical_design'])} with the 2 mm emitter (the full model's best at "
-        f"{featured['depth_um']:g} µm). At the surface the simple model delivers "
-        f"{100 * row['simple'][0]:.1f} % of the emitted light, the full model "
-        f"{100 * row['full'][0]:.1f} %, because {100 * surface['full_escaped_scattered']:.0f} % of "
-        f"the emitted light leaves scattered in the full model and {100 * surface['simple_glow_share']:.1f} "
-        f"% in the simple one. From {shallow['depth_um']:g} µm the scattered shares agree but the "
-        f"simple model delivers more ({100 * row['simple'][1]:.1f} % against "
-        f"{100 * row['full'][1]:.1f} %), so it has more light from 1000 µm than from the surface "
-        f"in {large['simple_rises']} of {large['rows']} rows (the full model: {large['full_rises']})."
+        f"{escape(featured['typical_design'])}. With the 2 mm emitter the full model has less "
+        f"light at 1000 µm than at 100 µm in {large['rows'] - large['full_rises']} of "
+        f"{large['rows']} rows, the simple model in {large['rows'] - large['simple_rises']}. With the 0.25 mm emitter "
+        f"the simple model has more light at 1000 µm than at 100 µm in {small['simple_rises']} of "
+        f"{small['rows']} rows (the full model: {small['full_rises']}). Its glow is narrower: "
+        f"at {glow['depth_um']:g} µm the median radius is "
+        f"{glow['full_median_radius_um'] / 1000:.1f} mm in the full model, "
+        f"{glow['simple_glow_radius_um'] / 1000 / math.sqrt(2):.2f} mm in the simple one."
     )
     return section(
         "depth",
-        "Misleads: it gets the light's trend with depth wrong",
+        "Misleads: for a 0.25 mm emitter it gets the trend with depth wrong",
         figure(
             context.copy_figure(PLOTS.format(name="typical_design")),
             caption,
-            "One WP7 design: delivered light against depth, and the scattered light leaving",
-            full_height=True,
-        ),
-    )
-
-
-def _finding_small(context: SiteContext, comparison: dict, small: dict) -> str:
-    """Finding c: for a small emitter the simple model picks the wrong detector."""
-    featured = comparison["featured"]
-    # the glow check's second depth is the first with a real glow
-    glow = comparison["glow_check"]["0.25 mm"][1]
-    deepest = comparison["sets"][WP7_SMALL]["per_depth"][-1]
-    # a uniform disc's median radius is its edge radius over the square root of 2
-    simple_median_mm = glow["simple_glow_radius_um"] / 1000 / math.sqrt(2)
-    caption = (
-        f"The 0.25 mm emitter: at {featured['depth_um']:g} µm the simple model picks "
-        f"{escape(featured['small_emitter_simple_pick'])}, which delivers "
-        f"{100 * deepest['pick_shortfall']:.0f} % less than the full model's best, "
-        f"{escape(featured['small_emitter_full_best'])}. Its glow is too narrow: at "
-        f"{glow['depth_um']:g} µm the median radius is {glow['full_median_radius_um'] / 1000:.1f} "
-        f"mm in the full model, {simple_median_mm:.2f} mm in the simple one "
-        f"({glow['simple_glow_radius_um'] / 1000:.2f} mm at its edge). The ranks correlate at "
-        f"only {small['spearman_low']:.2f}–{small['spearman_high']:.2f}."
-    )
-    return section(
-        "small",
-        "Misleads: for a small emitter it picks the wrong detector",
-        figure(
-            context.copy_figure(PLOTS.format(name="small_emitter")),
-            caption,
-            "0.25 mm emitter: the full model's best row and the simple model's pick",
+            "One WP7 design: delivered light against depth, 2 mm and 0.25 mm emitters",
         ),
     )
 
@@ -267,8 +236,8 @@ def _finding_absolute(context: SiteContext, comparison: dict, summaries: list[di
     high = max(each["ratio_high"] for each in summaries)
     caption = (
         f"Simple / full for every row of the three sets, thin lines, the median bold. Over all "
-        f"rows and depths the ratio runs from {_ratio(low)} to {_ratio(high)}. Use the full model "
-        "for how much light a design delivers."
+        f"rows and depths the ratio runs from {_ratio(low)} to {_ratio(high)}. So the simple "
+        "model's numbers cannot be trusted for how much light reaches the detector."
     )
     return section(
         "absolute",
@@ -360,8 +329,7 @@ def simple_model_page(context: SiteContext) -> Page:
     findings = "".join(
         [
             _finding_agrees(context, comparison, large, layouts),
-            _finding_depth(context, comparison, large),
-            _finding_small(context, comparison, small),
+            _finding_depth(context, comparison, large, small),
             _finding_absolute(context, comparison, [large, small, layouts]),
             '<p class="note">Both models use the paper\'s 520 nm tissue values and the same '
             "geometric optics (no glass or coating loss), so the percentages are not absolute "
@@ -381,8 +349,8 @@ def simple_model_page(context: SiteContext) -> Page:
                 "Rank correlation (by depth)",
                 "Best pick as good as the full model's (within 2 SE)",
                 "Pairs misordered (summed over depths)",
-                "Simple / full (0 / 1000 µm, median)",
-                "Rows with less light at 1000 µm than at 0",
+                "Simple / full (100 / 1000 µm, median)",
+                "Rows with less light at 1000 µm than at 100 µm",
             ],
             summary_rows(comparison),
             numeric={1, 2, 5},
@@ -407,7 +375,8 @@ def simple_model_page(context: SiteContext) -> Page:
         lede=(
             "The simple model is the ballistic light plus a uniform Lambertian glow of radius "
             "emitter radius + depth. Both models go through the same RayCrafter optics, so only "
-            "the light leaving the tissue differs."
+            "the light leaving the tissue differs. Depths shown: 100–1000 µm, where the light "
+            "passes through scattering tissue."
         ),
         body="\n".join([findings, summary, method, every_row]),
     )
