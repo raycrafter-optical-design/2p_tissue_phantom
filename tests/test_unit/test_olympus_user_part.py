@@ -134,7 +134,7 @@ def test_on_axis_wavefront_is_diffraction_limited_at_best_focus(design):
     shift_mm, rms_waves = checks.best_focus_wavefront(design)
 
     assert rms_waves < checks.DIFFRACTION_LIMIT_RMS_WAVES
-    assert abs(shift_mm) < 0.002  # best focus is within 2 um of the patent's rounded WD
+    assert abs(shift_mm) < 0.002  # best focus is within 2 µm of the patent's rounded WD
 
 
 def test_a_user_part_keeps_the_back_aperture_mark(part):

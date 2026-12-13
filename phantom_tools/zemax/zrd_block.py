@@ -4,7 +4,7 @@ Why
 ---
 The ``properties`` reader of ``zrd_reading`` makes six to eight calls from Python into .NET for
 every segment (``ReadNextRaySegment``, ``HitObject``, ``SegmentParent``, ``Intensity``, flags ...),
-about 32 us per segment. Z1's fresnel point at l_s = 48.95 um, depth 0, has 279 million segments in
+about 32 us per segment. Z1's fresnel point at l_s = 48.95 µm, depth 0, has 279 million segments in
 100 000 rays: 2.5 hours of reading for a 12 s trace. The ZOS-API has no block read for a ZRD.
 
 How

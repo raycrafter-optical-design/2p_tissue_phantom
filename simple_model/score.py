@@ -3,12 +3,12 @@
 Two sets, each as the full model ran it, so the two can be compared row by row:
 
 - **WP7** (``user_designs.score_designs``): every scattering design of Rob's paraxial and Cousa
-  projects, every detector variant, emitter discs of radius 2 mm and 0.25 mm (1 um thick), the
+  projects, every detector variant, emitter discs of radius 2 mm and 0.25 mm (1 µm thick), the
   objective refocused on the emitter at each depth;
 - **Fig. 6c** (``reproduction.reproduce_zinter_levene``): the paper's five layouts, its
-  100 x 100 x 1 um box emitter, in focus on the emitter at each depth.
+  100 x 100 x 1 µm box emitter, in focus on the emitter at each depth.
 
-Both at l_s 97.90 um and depths 0 to 1000 um by 200. It also checks the glow's size and angles
+Both at l_s 97.90 µm and depths 0 to 1000 µm by 200. It also checks the glow's size and angles
 against the full model's scattered light leaving the tissue (``glow_check``). Writes
 ``simple_model/results/simple_<mode>.json``.
 
@@ -50,7 +50,7 @@ CHECK_PHOTONS = 2**17
 
 
 def phantom() -> TissuePhantom:
-    """The paper's l_s 97.90 um phantom."""
+    """The paper's l_s 97.90 µm phantom."""
     return next(
         each
         for each in wp5.phantoms()
@@ -167,7 +167,7 @@ def glow_check(radius_um: float, photons: int, depths_um: list[float]) -> list[d
                 "simple_glow_radius_um": model.glow_radius_um(emitter),
                 "simple_mean_cos_in_air": 2.0 / 3.0,
                 "full_escaped_scattered": float(scattered_light.sum() / escaped.emitted),
-                # At the emitter's middle depth (it is 1 um thick)
+                # At the emitter's middle depth (it is 1 µm thick)
                 "simple_glow_share": 0.5
                 - model.ballistic_share(
                     depth_um + emitter.thickness_um / 2, the_phantom.scattering_length_um
@@ -241,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--quick", action="store_true", help=f"{PHOTONS_QUICK} photons a depth")
     parser.add_argument("--workers", type=int, default=5)
     parser.add_argument(
-        "--depths", type=float, nargs="+", help="run only these depths (um), into a separate file"
+        "--depths", type=float, nargs="+", help="run only these depths (µm), into a separate file"
     )
     parser.add_argument("--folder", type=Path, default=designs.CHALLENGE_FOLDER)
     options = parser.parse_args(argv)

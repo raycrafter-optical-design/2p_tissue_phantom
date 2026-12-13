@@ -68,7 +68,7 @@ def glance_rows(context: SiteContext) -> list[list[str]]:
             chip("FAIL" if failing else "PASS"),
             escape(
                 f"{failing} of {total} checks fail against the paper's digitised values. Zemax "
-                "(Z3) agrees with RayCrafter on a subset (l_s 97.9 um, Optimised and Lens 2 "
+                "(Z3) agrees with RayCrafter on a subset (l_s 97.9 µm, Optimised and Lens 2 "
                 "only, no Fresnel)."
             ),
         ]
@@ -162,8 +162,8 @@ def glance_rows(context: SiteContext) -> list[list[str]]:
             chip("done"),
             f"Rank correlation with the full model: {ranges}. "
             + escape(
-                f"For a 0.25 mm emitter the simple model delivers more from 1000 um than from "
-                f"100 um in {small['follow_ups']['simple_rises']} of {small['rows_compared']} WP7 "
+                f"For a 0.25 mm emitter the simple model delivers more from 1000 µm than from "
+                f"100 µm in {small['follow_ups']['simple_rises']} of {small['rows_compared']} WP7 "
                 f"rows, the full model in {small['follow_ups']['full_rises']}."
             ),
         ]
@@ -333,19 +333,19 @@ def model_page(context: SiteContext) -> Page:
                 table(
                     [
                         "Preset",
-                        "l_s (um)",
+                        "l_s (µm)",
                         "g",
-                        "l_t = l_s/(1−g) (um)",
+                        "l_t = l_s/(1−g) (µm)",
                         "n",
-                        "Absorption length (um)",
+                        "Absorption length (µm)",
                         "Box (mm)",
                         "λ (nm)",
                     ],
                     preset_rows(),
                     numeric={1, 2, 3, 4, 7},
                 )
-                + '<p>The paper\'s "l_s = 50, 75, 100 um". Read from RayCrafter at the pinned '
-                "commit. The paper's emitter is a 100 × 100 × 1 um box; for the user's designs "
+                + '<p>The paper\'s "l_s = 50, 75, 100 µm". Read from RayCrafter at the pinned '
+                "commit. The paper's emitter is a 100 × 100 × 1 µm box; for the user's designs "
                 "it is a disc of the field radius. Paper set-up values: "
                 + source_link("paper/zinter_levene_2011_setup.json")
                 + ".</p>",

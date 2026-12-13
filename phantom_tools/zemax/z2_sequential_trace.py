@@ -283,7 +283,7 @@ def check_system(run: Run, manifest: dict[str, Any], rows: list[dict[str, Any]])
         lambda: float(run.oss.SystemData.Wavelengths.GetWavelength(WAVE_NUMBER).Wavelength)
     )
     if not isinstance(wavelength, float) or abs(wavelength - manifest["wavelength_um"]) > 1e-9:
-        run.fatal(f"wavelength {wavelength} um, the manifest {manifest['wavelength_um']} um")
+        run.fatal(f"wavelength {wavelength} µm, the manifest {manifest['wavelength_um']} µm")
     differences = []
     for row, ours in zip(rows, manifest["surfaces"]):
         if row["surface"] == 0 and index_lacking(row):

@@ -265,7 +265,7 @@ def halo_strip(context: SiteContext, shots: dict) -> str:
         cards.append(
             '<figure class="halo">'
             f'<img src="{escape(source)}" alt="Detector tab at l_s '
-            f'{shot["scattering_length_um"]:g} um" loading="lazy">'
+            f'{shot["scattering_length_um"]:g} µm" loading="lazy">'
             f'<figcaption><span class="ls">l_s {shot["scattering_length_um"]:g} µm</span>'
             f"<b>{kept_behind_objective(shot):.0f}%</b>"
             "<span>of the light out of the objective reaches the detector</span>"
@@ -281,7 +281,7 @@ def band_strip(context: SiteContext, shots: dict) -> str:
     figures = "".join(
         f'<figure class="band"><img src="'
         f'{escape(context.copy_figure(SCREENSHOTS + "/" + shot["images"]["side_view"]))}" '
-        f'alt="Side view at l_s {shot["scattering_length_um"]:g} um" loading="lazy">'
+        f'alt="Side view at l_s {shot["scattering_length_um"]:g} µm" loading="lazy">'
         f"<figcaption>l_s {shot['scattering_length_um']:g} µm</figcaption></figure>"
         for shot in ordered
     )

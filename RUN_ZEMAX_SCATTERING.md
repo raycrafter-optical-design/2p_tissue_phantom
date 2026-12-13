@@ -71,7 +71,7 @@ the mode is assumed to mean).
   take its position or InsideOf".
 - `trace_cap` is 4000: OpticStudio caps the intersections per ray at 4000 and a bulk scatter counts as
   one. `truncated_fraction_deepest_shortest` is the share of rays cut by it for the deepest source
-  (1000 um) at the shortest l_s (48.95 um), per mode; `truncation_estimate` is a rough random-walk
+  (1000 µm) at the shortest l_s (48.95 µm), per mode; `truncation_estimate` is a rough random-walk
   figure (about 9 %; the measured fraction was far lower, so the estimate is too high) to compare with.
   A fraction above a few percent would mean Z1's deep points lose their longest paths; see "The scene".
 - `tissue_top_face` is 2 (the Back Face) and `tissue_faces_error` is None; `scene_trial_left_the_scene`
@@ -104,7 +104,7 @@ interface probes; most of it is Python reading the ZRD at about 40 000 segments 
 It writes, under `zemax_runs\z1_sample_only\Zemax_reference_output\quick\`, for each mode and point
 `<mode>\ls_<l_s>um\depth_<d>um\` with `rays.csv.gz`, `meta.json`, `scene.zmx`, `run.json` and `run.log`,
 for each mode `interface_probe\<mode>.json`, and in `zemax_runs\z1_sample_only\sessions\` the session's
-log and summary. The ZRD itself goes to a temporary folder (2 to 3 GB at most for the fresnel point at 400 um)
+log and summary. The ZRD itself goes to a temporary folder (2 to 3 GB at most for the fresnel point at 400 µm)
 and is deleted after reading.
 
 At the end it lists every run that failed and every warning (both are also in each run's `run.json`;
@@ -127,7 +127,7 @@ is switched off with it. The full grid is 3 scattering lengths x 7 depths x 2 mo
 already done is skipped, so an interrupted session is simply started again with the same command.
 `--overwrite` runs points again: the old output is moved to `zemax_runs\z1_sample_only\superseded\`
 first, nothing is deleted. Each session's log and summary go to `...\sessions\`.
-Time for the full grid, from Z0's fifth run (2000 rays at l_s 97.9 um, depth 400 um): the trace takes
+Time for the full grid, from Z0's fifth run (2000 rays at l_s 97.9 µm, depth 400 µm): the trace takes
 about 2.5 s per 2000 rays and the ZRD read about 40 000 segments a second; `fresnel` gives about 550
 segments a ray, `no_fresnel` about 85 (more at shorter l_s and greater depth). At 5 x 10^5 rays one
 `fresnel` run is then an hour or several, one `no_fresnel` run 15 to 40 minutes, so the whole grid is
@@ -141,7 +141,7 @@ temporary folder is used and deleted after reading. A ZRD is never written into 
 ### Testing the fast ZRD reader (about 10 minutes, when Zemax is free)
 
 Reading the ZRD, not the trace, is what takes the time (2.5 hours for one fresnel point of
-100 000 rays at l_s 48.95 um). The `block` reader does the same reading in compiled .NET code. Run
+100 000 rays at l_s 48.95 µm). The `block` reader does the same reading in compiled .NET code. Run
 this once; it reads one small ZRD both ways, checks that the two agree and prints the speed-up:
 
 ```
@@ -178,12 +178,12 @@ assumed to mean. A mode whose verdict is not "ok" is reported as a failure at th
 ### The scene (all by script)
 
 A 10 mm cube of index 1.335 with Henyey-Greenstein bulk scatter (mean path l_s in the grid
-{48.95, 73.43, 97.90} um, g = 0.9254, no absorption) under a 0.1 mm N-BK7 coverslip (index read back
+{48.95, 73.43, 97.90} µm, g = 0.9254, no absorption) under a 0.1 mm N-BK7 coverslip (index read back
 and required to be 1.52016, RayCrafter's at 520 nm) and then water (index 1.33588 at 520 nm,
 RayCrafter's WATER; `--water-index` changes it), an **absorbing** Detector Rectangle in the water
 0.02 mm above the coverslip (a detector with no material is transparent), and an isotropic 520 nm Source Volume
 Rectangle (0.1 x 0.1 x 0.001 mm) of 5 x 10^5 rays, Sobol sampling, whose **top face is at depth d**
-(as RayCrafter's emitter `depth_um`; its centre is therefore 0.5 um deeper). The NSC limits that
+(as RayCrafter's emitter `depth_um`; its centre is therefore 0.5 µm deeper). The NSC limits that
 would cut scattered rays short are raised (maximum segments and intersections 100 000, minimum
 relative ray intensity 1e-6, absolute 0), and `SimpleRaySplitting` is switched off. OpticStudio caps the
 intersections per ray at 4000 whatever is asked (Z0 found this, and that a bulk-scatter event counts as
@@ -285,12 +285,12 @@ The Cousa designs are not in Z2 yet (see `log.md`, 2026-12-08).
 ## 4. Z3: the whole system end to end (issue #34)
 
 `z3_end_to_end.py` builds Zinter & Levene's whole system in non-sequential mode and traces it: Z1's
-sample (l_s 97.9 um only) with the water up to the objective, the Olympus 20x objective, the
+sample (l_s 97.9 µm only) with the water up to the objective, the Olympus 20x objective, the
 dichroic's clear aperture, Lens 1, Lens 2, the H7422 recess and the photocathode. Everything behind
 the water is read from `zemax_runs\z3_end_to_end\geometry.json`, which is RayCrafter's own WP5
 designs (so both programs trace the same system). The objective is refocused on the emitter at
 each depth, as in WP5. **Z3 has not been run yet.** First the short run (about 5 to 15 minutes: 2
-configurations x depths 0 and 1000 um x 50 000 rays):
+configurations x depths 0 and 1000 µm x 50 000 rays):
 
 ```
 & "$R\run_zemax.ps1" z3 --quick --list    # 1. what it will do (no Zemax)
@@ -305,10 +305,10 @@ run is good** if every point completes and each Zemax number is within about 1 p
 
 | Point | OFA | OBA | Dichroic | Lens 1 | Lens 2 | Detector |
 |---|---|---|---|---|---|---|
-| optimised, 0 um | 23.3 | 18.3 | 18.3 | 18.2 | 18.2 | 10.7 |
-| optimised, 1000 um | 27.5 | 10.9 | 10.8 | 10.6 | 10.6 | 6.3 |
-| lens_2_only, 0 um | 23.3 | 18.3 | 18.3 | — | 16.5 | 16.4 |
-| lens_2_only, 1000 um | 27.5 | 10.9 | 10.8 | — | 5.2 | 4.7 |
+| optimised, 0 µm | 23.3 | 18.3 | 18.3 | 18.2 | 18.2 | 10.7 |
+| optimised, 1000 µm | 27.5 | 10.9 | 10.8 | 10.6 | 10.6 | 6.3 |
+| lens_2_only, 0 µm | 23.3 | 18.3 | 18.3 | — | 16.5 | 16.4 |
+| lens_2_only, 1000 µm | 27.5 | 10.9 | 10.8 | — | 5.2 | 4.7 |
 
 It ends with the projected time of the full grid. **Send that line and the printout back**, wait for
 Dropbox, then run the full grid (12 runs of 5 x 10^5 rays; very roughly 1 to 3 hours, the projection
@@ -394,7 +394,7 @@ surface (radius n f), the focus n f behind it. Then, with single real rays:
   radius kept. `reads_n` / `reads_f` say whether the ray directions or OPD changed, that is, whether
   the DLL reads each parameter. `False` is a warning, not a failure, and matters for #7.
 - **Focus:** where the real rays and the paraxial marginal ray cross the axis. If the real rays miss
-  the image plane by more than 0.1 um, the wave-optics analyses are also run at Zemax's best focus
+  the image plane by more than 0.1 µm, the wave-optics analyses are also run at Zemax's best focus
   (Quick Focus, RMS wavefront), in `at_best_focus_not_n_f\`, labelled as such.
 
 What the first run (2026-12-08, `failed_runs\20261208_150126\`) showed. The DLL sends rays on at

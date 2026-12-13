@@ -91,7 +91,7 @@ def datasheet_values() -> StandIn:
 
 
 def paper_phantom() -> TissuePhantom:
-    """The paper's main phantom, l_s = 97.9 um."""
+    """The paper's main phantom, l_s = 97.9 µm."""
     return next(phantom for phantom in phantoms() if phantom.scattering_length_um > 90)
 
 
@@ -109,7 +109,7 @@ def point_emitter() -> Emitter:
 
 
 def reproduction_emitter() -> Emitter:
-    """The paper's 100 x 100 x 1 um box."""
+    """The paper's 100 x 100 x 1 µm box."""
     return paper_emitter()
 
 
@@ -118,7 +118,7 @@ def patent_back_focal_z_mm(state: OpticalState) -> float:
     optic = build_optic(objective_only(state))
     last = float(optic.surfaces.surfaces[-1].geometry.cs.z)
     # The optic's frame has its origin on the source plane's first surface; ``source_z`` is the
-    # bench z of the source plane, and the coverslip front 5 um behind it is the optic's z = 0.
+    # bench z of the source plane, and the coverslip front 5 µm behind it is the optic's z = 0.
     return last + float(optic.paraxial.F2()) + state.source_z + design.COVERSLIP_GAP_MM
 
 

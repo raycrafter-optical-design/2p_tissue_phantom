@@ -351,9 +351,9 @@ def delivered_verdicts(result: dict) -> list[Verdict]:
                     f"Light delivered to the {place_label} from the phantom: {label}",
                     abs(worst) <= DELIVERED_LIGHT_RELATIVE,
                     f"{100 * min(differences):+.0f} % to {100 * max(differences):+.0f} % of the patent "
-                    f"model's from depth 0 to 1000 um (worst {100 * worst:+.0f} %)",
+                    f"model's from depth 0 to 1000 µm (worst {100 * worst:+.0f} %)",
                     f"{_percent(DELIVERED_LIGHT_RELATIVE, 0)} of the patent model's light",
-                    "patent model (Olympus 20x), l_s 97.9 um",
+                    "patent model (Olympus 20x), l_s 97.9 µm",
                     "baseline" if not calibrated else "calibrated",
                     calibrated=calibrated,
                     contrast=contrast,
@@ -490,7 +490,7 @@ def dll_summary(verdicts: list[Verdict]) -> list[Verdict]:
 
 def through_focus_verdicts(result: dict) -> list[Verdict]:
     """Ray mapping and acceptance over the source positions of the two-photon depth range
-    (0 to 1000 um towards the objective)."""
+    (0 to 1000 µm towards the objective)."""
     tolerance = result["tolerances"]
     sources = [s for s in result["sources"] if 0.0 <= s["axial_offset_mm"] <= 1.0]
     limit = tolerance["accepted_share_absolute"]
@@ -503,7 +503,7 @@ def through_focus_verdicts(result: dict) -> list[Verdict]:
             f"{sum(m <= tolerance['pupil_mapping_relative'] for m in mapping)} of {len(mapping)} "
             f"source positions within tolerance; worst {_percent(worst)} of f NA",
             f"{_percent(tolerance['pupil_mapping_relative'], 0)} of f NA",
-            "Olympus 20x, 0 to 1000 um, three field heights",
+            "Olympus 20x, 0 to 1000 µm, three field heights",
             "baseline (Herschel)",
         )
     ]
@@ -522,7 +522,7 @@ def through_focus_verdicts(result: dict) -> list[Verdict]:
                 all(flags),
                 f"{sum(flags)} of {len(flags)} source positions within {limit} of the real share",
                 f"{limit} of the cone",
-                "Olympus 20x, 0 to 1000 um, three field heights",
+                "Olympus 20x, 0 to 1000 µm, three field heights",
                 "baseline (Herschel)" if not calibrated else "calibrated",
                 calibrated=calibrated,
             )

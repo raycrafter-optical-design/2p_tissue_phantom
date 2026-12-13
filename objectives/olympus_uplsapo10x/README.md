@@ -254,7 +254,7 @@ with the source plane on its front face, in air, make the fields object points o
 | EFL, model-glass file, d line (stated F 18; paraxial 17.9997) | 17.9997 mm |
 | EFL, part with catalogue glass, d line / 520 nm | 17.9996 / 17.9910 mm |
 | NA in air: collected share of all light, on axis | 0.04172 = NA 0.3999 (ideal NA 0.4: 0.04174) |
-| On-axis RMS wavefront at 520 nm, NA 0.4 pupil, with the cover glass as a window, at the stated WD / best focus | 0.040 / 0.0033 waves (limit 1/14 = 0.071); best focus 0.86 um from the stated WD |
+| On-axis RMS wavefront at 520 nm, NA 0.4 pupil, with the cover glass as a window, at the stated WD / best focus | 0.040 / 0.0033 waves (limit 1/14 = 0.071); best focus 0.86 µm from the stated WD |
 | Inserted part, no manual marking: objective element index / last surface | 7 / 18, all 8 elements in `objective_only` (the window and the 7 of the part) |
 | Edge thickness | positive for every glass piece and air gap (smallest 0.13 mm gap, 0.214 mm glass) |
 

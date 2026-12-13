@@ -13,8 +13,8 @@ N-BK7 coverslip and then water. Everything is in millimetres, with z up (towards
     z = -d     source slab (top face at depth d)
     z = -10    ------------------------------  tissue bottom
 
-Where a source slab of 1 um thickness sits is a convention: its **top face** is at depth ``d``, so
-the slab lies wholly inside the tissue even for ``d = 0`` (its centre is 0.5 um deeper than ``d``).
+Where a source slab of 1 µm thickness sits is a convention: its **top face** is at depth ``d``, so
+the slab lies wholly inside the tissue even for ``d = 0`` (its centre is 0.5 µm deeper than ``d``).
 
 The cube's sides and bottom, and the detector, are absorbing (RayCrafter treats the sample's sides
 and bottom as lost exits). Water is 1.33588 and N-BK7 1.52016 at 520 nm, RayCrafter's values.

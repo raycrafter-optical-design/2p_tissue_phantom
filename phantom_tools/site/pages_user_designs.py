@@ -46,7 +46,7 @@ from phantom_tools.site.frame import (
 
 RESULTS_FILE = "user_designs/results.json"
 
-# Plan WP7: a relative fall of more than this from 0 to 1000 um triggers design follow-ups.
+# Plan WP7: a relative fall of more than this from 0 to 1000 µm triggers design follow-ups.
 FOLLOW_UP_RELATIVE_FALL = 0.10
 
 REQUIRED_DESIGN_KEYS = ("name", "depths_um", "delivered_over_emitted", "delivered_over_oba")
@@ -125,7 +125,7 @@ def design_table(design: dict) -> str:
         if errors is not None:
             emitted += f" ± {points(errors[index])}"
         rows.append([escape(depth), emitted, points(design["delivered_over_oba"][index], digits=1)])
-    html = table(["Depth (um)", "Delivered / emitted %", "Delivered / OBA %"], rows, {0, 1, 2})
+    html = table(["Depth (µm)", "Delivered / emitted %", "Delivered / OBA %"], rows, {0, 1, 2})
     losses = design.get("losses_at_deepest")
     if losses:
         html += (
@@ -163,7 +163,7 @@ def user_designs_page(context: SiteContext) -> Page:
             callout(
                 "Not run yet",
                 "<p>WP7 runs the user's DFM-cube collection paths (paraxial objective and Cousa "
-                "designs) through the phantom at 0–1000 um. This page fills from "
+                "designs) through the phantom at 0–1000 µm. This page fills from "
                 f"<code>{RESULTS_FILE}</code> when the results are committed.</p>",
                 kind="info",
             )
@@ -220,7 +220,7 @@ def user_designs_page(context: SiteContext) -> Page:
         heading="The user's collection paths under scattering",
         lede=(
             "How much scattered fluorescence the DFM-cube collection designs deliver to the "
-            "detector from 0 to 1000 um deep."
+            "detector from 0 to 1000 µm deep."
         ),
         body=body,
     )

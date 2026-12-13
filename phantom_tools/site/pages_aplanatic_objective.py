@@ -380,7 +380,7 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
     paraxial_text += figure_block(
         context,
         "paraxial_phantom",
-        "<b>Light from emitters in the phantom, 0 to 1000 um, objective refocused.</b> The "
+        "<b>Light from emitters in the phantom, 0 to 1000 µm, objective refocused.</b> The "
         "share of all light emitted that (a) reaches the back aperture and (b) reaches the "
         "detector, for the patent model (grey), the aplanat and the ideal lens at the "
         "objective's aperture and at the aperture needed for the same cone. Error bars are the "
@@ -449,7 +449,7 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "through_focus",
         "<b>The Olympus 20x through focus.</b> (a) The worst pupil position error against the "
         "source's displacement towards the objective, at three object heights (shaded: the "
-        "phantom's 0 to 1000 um). (b) The light accepted relative to the real objective's "
+        "phantom's 0 to 1000 µm). (b) The light accepted relative to the real objective's "
         "on axis, in focus: the real objective (o), the FieldFalloff calibrated in focus (x) "
         "and the unlimited aplanat (dashed).",
     )

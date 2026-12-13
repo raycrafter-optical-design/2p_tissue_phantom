@@ -41,7 +41,7 @@ def _json_safe(value: Any) -> Any:
 
 def _point_label(point: dict[str, Any]) -> str:
     return (
-        f"{point['mode']}, l_s {point['scattering_length_um']:g} um, depth {point['depth_um']:g} um"
+        f"{point['mode']}, l_s {point['scattering_length_um']:g} µm, depth {point['depth_um']:g} µm"
     )
 
 
@@ -149,7 +149,7 @@ def markdown_report(report: dict[str, Any]) -> str:
         "The plan's NA 0.95 cone is `n sin(theta) <= 0.95` in the water. The error of a Zemax "
         "fraction is the spread of its per-ray power; RayCrafter's is the larger of the "
         "binomial and the replicate error. Distributions are binned "
-        f"({settings['radius_bin_um']:g} um, {settings['angle_bin_deg']:g} degree), so D is the "
+        f"({settings['radius_bin_um']:g} µm, {settings['angle_bin_deg']:g} degree), so D is the "
         "largest difference at the bin edges, short of the exact KS distance by at most the "
         "largest bin's share of either sample.",
         "",

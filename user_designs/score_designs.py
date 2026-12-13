@@ -3,10 +3,10 @@
 Runs RayCrafter's ``compute_scattered_collection`` on every scattering design of
 ``designs.scattering_states`` (the ``*_scattering.raycrafter`` copies), for:
 
-- the paper's three phantoms (l_s 48.95, 73.43, 97.90 um; g 0.9254; n 1.335; 520 nm) and a
+- the paper's three phantoms (l_s 48.95, 73.43, 97.90 µm; g 0.9254; n 1.335; 520 nm) and a
   non-scattering one at depth 0 (the ballistic reference, with the same machinery);
-- emitters: discs of radius 2 mm (the design's field) and 0.25 mm, 1 um thick;
-- depths 0 to 1000 um by 200, the objective refocused on the emitter at each depth;
+- emitters: discs of radius 2 mm (the design's field) and 0.25 mm, 1 µm thick;
+- depths 0 to 1000 µm by 200, the objective refocused on the emitter at each depth;
 - each design as built (with the H7422 bore in front of the 3.5 x 3.5 mm detector) and with the
   bare detector (``designs.without_h7422``), as in Rob's ballistic analysis.
 
@@ -93,7 +93,7 @@ OPENED_PORT_MM = 1000.0
 
 
 def emitter(radius_um: float) -> Emitter:
-    """A disc emitter of the given radius, 1 um thick, on the axis."""
+    """A disc emitter of the given radius, 1 µm thick, on the axis."""
     return Emitter("disc", radius_um=radius_um, thickness_um=EMITTER_THICKNESS_UM)
 
 
@@ -317,7 +317,7 @@ def run_all(
 ) -> dict:
     """Every task, in parallel processes.
 
-    With ``depths_um`` only those depths run, for the l_s 97.90 um phantom alone (the one the
+    With ``depths_um`` only those depths run, for the l_s 97.90 µm phantom alone (the one the
     simple-model page reads), with the same photons, replicates and seed as the full run."""
     started = time.perf_counter()
     photons = PHOTONS_QUICK if quick else PHOTONS_FULL
@@ -366,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
         "--depths",
         type=float,
         nargs="+",
-        help="run only these depths (um), l_s 97.90 um only, into a separate file",
+        help="run only these depths (µm), l_s 97.90 µm only, into a separate file",
     )
     options = parser.parse_args(argv)
     results = run_all(options.quick, options.workers, options.folder, options.depths)

@@ -4,7 +4,7 @@ Shares of all the emitted light (percent) at each place. Zemax NSC (no_fresnel) 
 
 ## optimised
 
-| Depth (um) | Place | Zemax | ± SE | RayCrafter | Difference | Tolerance | Verdict | WP5 fresnel | Paper (digitised) |
+| Depth (µm) | Place | Zemax | ± SE | RayCrafter | Difference | Tolerance | Verdict | WP5 fresnel | Paper (digitised) |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | OFA | 23.33 | 0.19 | 23.26 | -0.07 | 0.79 | PASS | 24.50 | 24.00 |
 | 0 | OBA | 18.37 | 0.17 | 18.33 | -0.04 | 0.72 | PASS | 18.83 | 14.00 |
@@ -31,7 +31,7 @@ Shares of all the emitted light (percent) at each place. Zemax NSC (no_fresnel) 
 
 ## lens_2_only
 
-| Depth (um) | Place | Zemax | ± SE | RayCrafter | Difference | Tolerance | Verdict | WP5 fresnel | Paper (digitised) |
+| Depth (µm) | Place | Zemax | ± SE | RayCrafter | Difference | Tolerance | Verdict | WP5 fresnel | Paper (digitised) |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | OFA | 23.33 | 0.19 | 23.26 | -0.07 | 0.79 | PASS | 24.50 | — |
 | 0 | OBA | 18.37 | 0.17 | 18.33 | -0.04 | 0.72 | PASS | 18.83 | — |

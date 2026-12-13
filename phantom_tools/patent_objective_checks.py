@@ -424,7 +424,7 @@ def run_checks(objective: Objective) -> dict:
         shift_mm, best_rms = best_focus_wavefront(objective, state_520, na)
         results["wavefront_520nm"][label] = {
             "rms at the patent's WD (waves)": on_axis_rms_wavefront_waves(objective, state_520, na),
-            "best-focus shift of the object (um)": shift_mm * 1000.0,
+            "best-focus shift of the object (µm)": shift_mm * 1000.0,
             "rms at best focus (waves)": best_rms,
         }
     if water_index != 1.0:  # RayCrafter's own Water instead of the patent's liquid
@@ -432,7 +432,7 @@ def run_checks(objective: Objective) -> dict:
         shift_mm, best_rms = best_focus_wavefront(objective, water_state)
         results["raycrafter_water"] = {
             "collected share of all light": collected_share_of_all(water_state),
-            "best-focus shift of the object (um)": shift_mm * 1000.0,
+            "best-focus shift of the object (µm)": shift_mm * 1000.0,
             "rms at best focus (waves)": best_rms,
         }
 

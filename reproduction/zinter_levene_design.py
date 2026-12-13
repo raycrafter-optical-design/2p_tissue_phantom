@@ -14,7 +14,7 @@ Layout along the axis (mm, light left to right), the path unfolded as in the pap
 - water to the objective's front vertex: the gap that puts the objective **in focus on the
   tissue top** (the direct light from it leaves the OBA collimated, ``in_focus_shift_mm``), about
   1.96 mm. The patent's working distance (2.05 mm, in water with no cover glass) placed behind
-  the coverslip would focus about 85 um above the tissue top: that is the variant
+  the coverslip would focus about 85 µm above the tissue top: that is the variant
   ``patent_wd_baseline_mm``, applied when the designs are run;
 - the Olympus part (PR #44: Ø17.1 back aperture at the rear vertex, the stop and the OBA);
 - behind the OBA, per configuration (``CONFIGURATIONS``): the dichroic as a clear aperture
@@ -398,7 +398,7 @@ def in_focus_shift_mm(state: OpticalState) -> float:
 def patent_wd_baseline_mm(state: OpticalState) -> float:
     """The objective move (negative: away) that puts the patent's working distance (2.05 mm of
     water) behind the coverslip, the variant "patent WD behind coverslip": its focus is then
-    about 85 um above the tissue top, as a model built from the patent WD would have it."""
+    about 85 µm above the tissue top, as a model built from the patent WD would have it."""
     return water_gap_mm(state) - patent_working_distance_mm()
 
 

@@ -7,7 +7,7 @@ patent model itself:
 
 * **A point source in clear tissue** at the focus: the collection solid angle of each model, with
   nothing scattered. Compared with the geometric value from f and NA.
-* **The paper's emitter in the paper's phantom** (100 x 100 x 1 um box, l_s = 97.9 um) at several
+* **The paper's emitter in the paper's phantom** (100 x 100 x 1 µm box, l_s = 97.9 µm) at several
   depths, the objective refocused on the emitter as the reproduction does: the share of all the
   light emitted that reaches the objective's back aperture (OBA) and the detector, ballistic and
   scattered, per model. The standard error is from the replicates' spread.
@@ -134,7 +134,7 @@ def main() -> None:
             "refractive_index": phantom.refractive_index,
             "wavelength_nm": phantom.wavelength_nm,
         },
-        "emitter": "100 x 100 x 1 um box (the paper's)",
+        "emitter": "100 x 100 x 1 µm box (the paper's)",
         "photons_per_depth": PHOTONS,
         "replicates": REPLICATES,
         "depths_um": DEPTHS_UM,

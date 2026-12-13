@@ -207,9 +207,9 @@ fields (0, 0.165, 0.33 mm), one wavelength (520 nm). The air-gap stop file has t
   and the legacy SSL2 and BSL21. **Not checked in Zemax**; use the model-glass file if a name is
   missing.
 - **Water** is the patent's liquid as `___BLANK 1 0 1.33304 55.79`. RayCrafter's own WATER moves
-  best focus 0.7 um and gives 0.005 waves RMS at best focus.
+  best focus 0.7 µm and gives 0.005 waves RMS at best focus.
 - **Working distance** is the printed 3.3 mm. At the printed WD the on-axis RMS at 520 nm is
-  0.048 waves; at best focus (0.3 um away) 0.012 waves: check quality after refocusing.
+  0.048 waves; at best focus (0.3 µm away) 0.012 waves: check quality after refocusing.
 - **No cover glass.** The output is collimated: set **Afocal image space** in Zemax for
   wavefront analysis. The image surface is a plane 1 mm behind the rear aperture.
 

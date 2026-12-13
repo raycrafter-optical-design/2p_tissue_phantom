@@ -38,8 +38,8 @@ FIGURES = (
     (
         "5b",
         "Fig. 5b: share of the OBA's light inside a circle at the dichroic plane, against θ_f, at "
-        "z 0 (top, no check) and 1000 um (bottom). Ours has no wide-angle tail, so Ø38 is high "
-        "at 1000 um.",
+        "z 0 (top, no check) and 1000 µm (bottom). Ours has no wide-angle tail, so Ø38 is high "
+        "at 1000 µm.",
     ),
     (
         "6b",
@@ -49,7 +49,7 @@ FIGURES = (
     (
         "6c",
         "Fig. 6c: photocathode / OBA, one panel per configuration, and all five together for the "
-        "ordering check. Lens 2 only and HC125 are far too high, Optimised too low at 0 um.",
+        "ordering check. Lens 2 only and HC125 are far too high, Optimised too low at 0 µm.",
     ),
     (
         "7b_simulated",
@@ -68,7 +68,7 @@ PAPER_FIGURES = (
      "Diagrams, no data."),
     ("4a–c", "Renderings of the objective, detector housing and PMT", "Drawings, no data."),
     ("5a", "OFA and OBA against depth / l_s, three l_s", "Reproduced."),
-    ("5b", "OBA light inside a circle against θ_f, z 0 and 1000 um", "Reproduced."),
+    ("5b", "OBA light inside a circle against θ_f, z 0 and 1000 µm", "Reproduced."),
     ("6a", "Schematic of the optimised collection path", "No data; its layout is our set-up."),
     ("6b", "Each aperture of the Optimised path against depth", "Reproduced."),
     ("6c", "Photocathode / OBA, five configurations", "Reproduced."),
@@ -77,9 +77,9 @@ PAPER_FIGURES = (
      "not digitised."),
     ("7b", "Improvement of Optimised over Lens 2 only: simulated and measured",
      "Simulated curve reproduced (no WP5 check). The measured curve is not digitised (the text "
-     "gives a plateau near 50 % beyond 600 um, attributed to surface background)."),
+     "gives a plateau near 50 % beyond 600 µm, attributed to surface background)."),
     ("8a–e", "In-vivo images of mouse cortex", "Micrographs, no data."),
-    ("Table 1", "Phantom scattering properties", "Used as inputs: the l_s 48.95, 73.43, 97.9 um."),
+    ("Table 1", "Phantom scattering properties", "Used as inputs: the l_s 48.95, 73.43, 97.9 µm."),
 )  # fmt: skip
 
 
@@ -125,7 +125,7 @@ def acceptance_table(rows: list[dict]) -> str:
             "Check",
             "Tolerance",
             "Worst Δ (points)",
-            "At depth (um)",
+            "At depth (µm)",
             "Model SE",
             "Detail",
         ],
@@ -184,7 +184,7 @@ def reproduction_page(context: SiteContext) -> Page:
         f"transmission (T ≈ {transmission['mgf2_single_layer']:.2f}) they are within 3 points, and "
         f"so they are times Evident's published transmission ({independent['transmittance_percent']:g} %) "
         "(extra tables, not verdicts).</li>"
-        "<li><strong>Fig. 5b shape at 1000 um:</strong> ours has no wide-angle tail; the paper's "
+        "<li><strong>Fig. 5b shape at 1000 µm:</strong> ours has no wide-angle tail; the paper's "
         "is probably non-imaged light around the front lens.</li>"
         "<li><strong>Paths behind the dichroic</strong> (Lens 2 only, HC125, Lens 1 only, and "
         "their order): the paper's model loses light there in something we do not model; Lens 2's "
@@ -194,7 +194,7 @@ def reproduction_page(context: SiteContext) -> Page:
     )
     z3_note = callout(
         "Zemax agrees with RayCrafter on a subset",
-        "<p>Z3 traces this geometry in Zemax NSC for a subset (l_s 97.9 um, Optimised and Lens 2 "
+        "<p>Z3 traces this geometry in Zemax NSC for a subset (l_s 97.9 µm, Optimised and Lens 2 "
         'only, no Fresnel) and passes at every place and depth (<a href="z3.html">Z3</a>). '
         "HC125, Lens 1 only, No lenses, the other l_s and the Fresnel mode were not traced in "
         "Zemax.</p>",
@@ -255,7 +255,7 @@ def reproduction_page(context: SiteContext) -> Page:
                 "Verdict",
                 f"<p>{chip('FAIL')} RayCrafter (commit <code>{escape(in_focus['raycrafter_pin'][:7])}"
                 f"</code>, {photons_per_depth(in_focus)} photons a depth in "
-                f"{in_focus['replicates']} replicates, depths every 25 um) against the paper's "
+                f"{in_focus['replicates']} replicates, depths every 25 µm) against the paper's "
                 f"values, all {DIGITISED} by eye (±1–2 points). Nothing is tuned. The "
                 "tolerances were reviewed and accepted by Rob (decision log, below).</p>"
                 + tally(
@@ -287,7 +287,7 @@ def reproduction_page(context: SiteContext) -> Page:
                 "Variants and extras (not verdicts)",
                 drilldown(
                     f"<p>The patent's 2.05 mm of water behind the coverslip at depth 0 (focus about "
-                    f"80 um above the emitter), which the paper's model may have had: "
+                    f"80 µm above the emitter), which the paper's model may have had: "
                     f"{failing_patent} of {len(rows_patent)} fail.</p>"
                     + figure(
                         context.copy_figure(OVERVIEW.format(mode="full_patent_wd")),

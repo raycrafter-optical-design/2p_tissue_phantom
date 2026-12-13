@@ -50,13 +50,13 @@
  "wavefront_520nm": {
   "NA 0.8 (patent) pupil": {
    "rms at the patent's WD (waves)": 0.04815318845178497,
-   "best-focus shift of the object (um)": 0.31614721508430976,
+   "best-focus shift of the object (µm)": 0.31614721508430976,
    "rms at best focus (waves)": 0.01154981451015138
   }
  },
  "raycrafter_water": {
   "collected share of all light": 0.09926644887263364,
-  "best-focus shift of the object (um)": -0.6604471298526093,
+  "best-focus shift of the object (µm)": -0.6604471298526093,
   "rms at best focus (waves)": 0.005488082688073386
  },
  "back_aperture": {

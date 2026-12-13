@@ -18,7 +18,7 @@
    ],
    "provenance": "stated",
    "units": "um",
-   "note": "approximates a 100 um field of view; real use needs about 1 mm or more, so keep configurable"
+   "note": "approximates a 100 µm field of view; real use needs about 1 mm or more, so keep configurable"
   },
   "emitter_depth_um": {
    "value": {
@@ -84,7 +84,7 @@
    "value": 100,
    "provenance": "stated",
    "units": "um",
-   "note": "simulation value; experiment used #1 (about 130-160 um). Coverslip must become optional (water-dip, no coverslip)"
+   "note": "simulation value; experiment used #1 (about 130-160 µm). Coverslip must become optional (water-dip, no coverslip)"
   },
   "above_coverslip": {
    "value": "water immersion",
@@ -414,7 +414,7 @@
  },
  "phantom_recipe": {
   "beads": {
-   "value": "polystyrene, 0.974 um diameter, n = 1.5794 at 800 nm",
+   "value": "polystyrene, 0.974 µm diameter, n = 1.5794 at 800 nm",
    "provenance": "stated"
   },
   "gel": {

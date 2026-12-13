@@ -1507,7 +1507,7 @@
   ]
  },
  "seconds": 45.66701374994591,
- "extra_run_note": "Extra run (2026-12-14, #74): the 100 um depth only, added to the full run's 0 to 1000 um by 200; same photons per depth, replicates, seed and settings, RayCrafter fad9b4a (the pin of the full run). Run from the project files as they were before the re-save at pin 43e7aa4 (downgraded copies of the challenge folder's files; the parts and Fig. 6c file from git a6a831b^), which reproduced the full run's 200 um row exactly. Existing depths are unchanged.",
+ "extra_run_note": "Extra run (2026-12-14, #74): the 100 µm depth only, added to the full run's 0 to 1000 µm by 200; same photons per depth, replicates, seed and settings, RayCrafter fad9b4a (the pin of the full run). Run from the project files as they were before the re-save at pin 43e7aa4 (downgraded copies of the challenge folder's files; the parts and Fig. 6c file from git a6a831b^), which reproduced the full run's 200 µm row exactly. Existing depths are unchanged.",
  "run_date": "2026-12-14",
  "folder": null
 }

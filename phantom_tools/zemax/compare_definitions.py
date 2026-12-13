@@ -11,7 +11,7 @@ OFA_DIAMETER_MM = 4.4  # the Olympus front surface's clear diameter (objectives/
 
 # Fixed bin edges for the two distributions (see compare_stats). Radii beyond the last edge (the
 # box's half diagonal is 7.07 mm) and angles beyond 90 degrees go in the end bins.
-RADIUS_EDGES_UM = np.linspace(0.0, 7200.0, 14401)  # 0.5 um bins
+RADIUS_EDGES_UM = np.linspace(0.0, 7200.0, 14401)  # 0.5 µm bins
 ANGLE_EDGES_DEG = np.linspace(0.0, 90.0, 9001)  # 0.01 degree bins
 EDGES = {"radius_um": RADIUS_EDGES_UM, "polar_angle_deg": ANGLE_EDGES_DEG}
 
@@ -23,7 +23,7 @@ FRACTION_METRICS = (
     ("ofa_patent_wd_fraction", "OFA, variant: patent WD behind coverslip", False),
 )
 DISTRIBUTIONS = (
-    ("radius_um", "radius at tissue top (um)"),
+    ("radius_um", "radius at tissue top (µm)"),
     ("polar_angle_deg", "polar angle in water (deg)"),
 )
 STATUS_ORDER = ("FAIL", "ERROR", "INCOMPLETE", "PASS")

@@ -143,7 +143,7 @@ def z2_page(context: SiteContext) -> Page:
             section(
                 "verdict",
                 "Verdict",
-                "<p>RayCrafter's own escaping rays (Stage A, l_s 97.9 um, 400 um deep) are traced "
+                "<p>RayCrafter's own escaping rays (Stage A, l_s 97.9 µm, 400 µm deep) are traced "
                 "through each design by RayCrafter and by Zemax's sequential batch trace, and each "
                 "ray's place (the element that stops it, or the detector) is compared. The rays are "
                 "identical on both sides, so there is no sampling error. Pass: at least 99.5 % in "
@@ -247,7 +247,7 @@ def z3_page(context: SiteContext) -> Page:
         )
     caveats = callout(
         "What Z3 does not cover",
-        "<p>Only l_s 97.9 um, the Optimised and Lens 2 only paths, and the <code>no_fresnel</code> "
+        "<p>Only l_s 97.9 µm, the Optimised and Lens 2 only paths, and the <code>no_fresnel</code> "
         "mode (RayCrafter's objective and path have no Fresnel or coating loss). No glass "
         "absorption, no MgF₂ coatings, no 'patent WD' focus. A ray totally reflected at the last "
         "face of Lens 1, Lens 2 or the window counts as reaching it (negligible here). The "
@@ -301,14 +301,14 @@ def z3_page(context: SiteContext) -> Page:
                 )
                 + "<h3>Detector / OBA (Fig. 6c), not tested</h3>"
                 + table(
-                    ["Depth (um)", "Zemax %", "RayCrafter %", "Paper % (digitised)"],
+                    ["Depth (µm)", "Zemax %", "RayCrafter %", "Paper % (digitised)"],
                     ratio_rows,
                     numeric={0, 1, 2, 3},
                 )
                 + drilldown(
                     table(
                         [
-                            "Depth (um)",
+                            "Depth (µm)",
                             "Place",
                             "Zemax % ± SE",
                             "RayCrafter %",

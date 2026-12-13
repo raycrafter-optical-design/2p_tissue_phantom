@@ -396,7 +396,7 @@ def test_the_report_goes_beside_the_reference_output_and_leads_with_failures(tmp
     assert any(name.endswith(".png") and name.startswith("no_fresnel") for name in written)
     text = (destination / "comparison.md").read_text()
     assert text.index("**VERDICT: FAIL.**") < text.index("## Fractions")
-    assert "- **FAIL** no_fresnel, l_s 97.9 um, depth 0 um: escape_fraction" in text
+    assert "- **FAIL** no_fresnel, l_s 97.9 µm, depth 0 µm: escape_fraction" in text
     assert "NOT DONE" in text  # the rest of the quick grid
     assert "decided (log.md)" in text
     assert "proposed" not in text

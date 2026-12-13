@@ -11,7 +11,7 @@ Run by a person on the Windows PC that has OpticStudio (``RUN_ZEMAX_SCATTERING.m
     uv run --script phantom_tools\\zemax\\z3_end_to_end.py --quick          # a few minutes
     uv run --script phantom_tools\\zemax\\z3_end_to_end.py                  # the grid
 
-The scene (``z3_scene.py``) is Z1's sample (l_s 97.9 um, g 0.9254, n 1.335, 0.1 mm N-BK7 coverslip,
+The scene (``z3_scene.py``) is Z1's sample (l_s 97.9 µm, g 0.9254, n 1.335, 0.1 mm N-BK7 coverslip,
 water) with, behind the water, the Olympus 20x objective, the dichroic's clear aperture, Lens 1,
 Lens 2, the H7422 recess and the photocathode, all from ``zemax_runs/z3_end_to_end/geometry.json``
 (written from RayCrafter's WP5 designs by ``z3_geometry.py``). The objective is in focus on the
@@ -102,7 +102,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--quick",
         action="store_true",
         help=f"a short first run: {layout.QUICK_RAY_COUNT} rays, depths "
-        f"{list(layout.QUICK_DEPTHS_UM)} um; ends with the projected time of the full grid",
+        f"{list(layout.QUICK_DEPTHS_UM)} µm; ends with the projected time of the full grid",
     )
     parser.add_argument(
         "--configs",
@@ -187,7 +187,7 @@ def list_plan(options: argparse.Namespace, root: Path = layout.Z3_FOLDER) -> int
     """Print what would be run and what is already done; return the number still to do."""
     points, run_set, rays = plan(options)
     print(f"Set '{run_set}': {rays} rays per run, {len(points)} runs, l_s "
-          f"{layout.SCATTERING_LENGTH_UM} um, mode {layout.MODE}, in")  # fmt: skip
+          f"{layout.SCATTERING_LENGTH_UM} µm, mode {layout.MODE}, in")  # fmt: skip
     print(f"  {layout.set_folder(run_set, root)}")
     todo = 0
     for point in points:
@@ -196,7 +196,7 @@ def list_plan(options: argparse.Namespace, root: Path = layout.Z3_FOLDER) -> int
         if done and options.overwrite:
             state = "done; will be moved to superseded/ and redone"
         todo += (not done) or options.overwrite
-        print(f"  {point.configuration:12s} depth {point.depth_um:4d} um   {state}")
+        print(f"  {point.configuration:12s} depth {point.depth_um:4d} µm   {state}")
     print(f"{todo} of {len(points)} runs to do.")
     return todo
 

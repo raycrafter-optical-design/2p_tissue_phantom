@@ -85,7 +85,7 @@ SINE_RELATIVE_TOLERANCE = 1e-6
 # An on-axis ray must cross the image plane within this of the axis (mm).
 FOCUS_TOLERANCE_MM = 1e-6
 # A real on-axis ray crossing the axis farther than this from the image plane (mm, along z) means
-# the focus is not at n f: the wave-optics analyses are then also run at Zemax's best focus. 0.1 um
+# the focus is not at n f: the wave-optics analyses are then also run at Zemax's best focus. 0.1 µm
 # is about a tenth of the depth of focus lambda / NA^2 at NA 0.8 to 1.0.
 FOCUS_SHIFT_TOLERANCE_MM = 1e-4
 # Near-axis coma: fields as fractions of the rated field, and the criterion. An aplanatic system's
@@ -624,7 +624,7 @@ def plan_text(specs: list[ObjectiveSpec], media: list[str]) -> str:
     """What the run will do (``--list``)."""
     lines = [
         f"DLL: {DLL_NAME} (user-defined surface; Par 1 = f, Par 2 = n, checked by name)",
-        f"Wavelength {WAVELENGTH_UM} um; image-space media: {', '.join(media)}",
+        f"Wavelength {WAVELENGTH_UM} µm; image-space media: {', '.join(media)}",
         f"Consistency (not validation): on-axis rays at py = {list(PUPIL_HEIGHTS)}, "
         f"|h - f n sin(theta)| / h <= {SINE_RELATIVE_TOLERANCE:g}",
         f"Near-axis coma: tangential OSC at hy = {list(NEAR_AXIS_FIELDS)} of the rated field; "

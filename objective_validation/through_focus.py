@@ -6,8 +6,8 @@ the focal plane (the Herschel condition, see the page). For a two-photon collect
 for scattered light: a photon that last scattered above or below the focal plane reaches the
 objective as a ray from a source at some axial offset from it. Here the source of Zinter &
 Levene's 20x/0.95W (US 6,501,603 Embodiment 4, the Gauss-stop variant with the stated NA 0.94) is
-displaced along the axis, from 500 um below the focal plane to 1000 um above it (towards the
-objective; an emitter 0 to 1000 um deep, refocused as in the reproduction, has its scattered light
+displaced along the axis, from 500 µm below the focal plane to 1000 µm above it (towards the
+objective; an emitter 0 to 1000 µm deep, refocused as in the reproduction, has its scattered light
 come from this range), at three heights from the axis, and the same rays are traced through the
 real and the virtual objective.
 

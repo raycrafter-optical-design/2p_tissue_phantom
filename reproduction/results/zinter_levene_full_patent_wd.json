@@ -1,7 +1,7 @@
 {
  "source": "reproduction/reproduce_zinter_levene.py",
  "mode": "full_patent_wd",
- "focus": "Variant 'patent WD behind coverslip': the patent's 2.05 mm of water behind the coverslip at depth 0 (focus about 80 um above the tissue top, which the paper's model may have had), then moved by depth x n_water / n_tissue",
+ "focus": "Variant 'patent WD behind coverslip': the patent's 2.05 mm of water behind the coverslip at depth 0 (focus about 80 µm above the tissue top, which the paper's model may have had), then moved by depth x n_water / n_tissue",
  "water_gap_in_focus_mm": 1.969386704528377,
  "patent_wd_baseline_mm": -0.08061329547162277,
  "raycrafter_version": "0.0.11.dev141+gfad9b4a11",
@@ -4814,7 +4814,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 48.95: l_s 48.95 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 48.95: l_s 48.95 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -7551,7 +7551,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 73.43: l_s 73.43 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 73.43: l_s 73.43 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -10288,7 +10288,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -12817,7 +12817,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -14514,7 +14514,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -17043,7 +17043,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -19364,7 +19364,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -21893,7 +21893,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -24422,7 +24422,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -26743,7 +26743,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -28856,7 +28856,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -30761,7 +30761,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -32666,7 +32666,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -34363,7 +34363,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
@@ -36892,7 +36892,7 @@
     }
    ],
    "notes": [
-    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 um, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 um, 1 um thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
+    "Phantom Zinter 2011 l_s 97.9: l_s 97.9 µm, g 0.9254, n 1.335, traced at 520 nm; emitter a box 100 x 100 µm, 1 µm thick, centred on the axis, emitting equally in all directions; 524288 photons at each depth",
     "Tissue top: the front of Coverslip (0.1 mm N-BK7), the coverslip (flat layers up to the objective, n x thickness: 1.5202 x 0.1 mm, then 1.3359; Fresnel reflection at each face, the light they reflect going back into the tissue)",
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"

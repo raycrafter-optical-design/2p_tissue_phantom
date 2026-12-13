@@ -7,16 +7,16 @@ The checks are those of the plan's WP5, computed from the results JSON
 - Fig. 6c: every point within +-FIG_6C_TOLERANCE points, and the five configurations in the
   paper's order at every digitised depth (pairs the paper puts within ORDER_TIE_POINTS of each
   other count as tied and are not checked: each digitised value is uncertain by about 2 points);
-- Fig. 5b at 1000 um: the share of the OBA's light inside Ø38 (theta_f 10.1 degrees) within
+- Fig. 5b at 1000 µm: the share of the OBA's light inside Ø38 (theta_f 10.1 degrees) within
   +-FIG_5A_6B_TOLERANCE points of the digitised value at 10 degrees, for each l_s;
-- the Optimised path's relative fall from 0 to 1000 um is within FALL_TOLERANCE_POINTS percentage
+- the Optimised path's relative fall from 0 to 1000 µm is within FALL_TOLERANCE_POINTS percentage
   points of the digitised curve's own fall (13.4 %) (Rob, 2026-12-07: the paper's "falling by less
   than 10 %" does not discriminate, as its own curve falls 13 %);
 - the plan's trends (``trend_rows``; tolerances logged in log.md): the OFA rises by at least
   OFA_RISE_POINTS to 2 l_s and stays within PLATEAU_RANGE_POINTS from 2 to 10 l_s; the OBA peaks at
   OBA_PEAK_RANGE_L_S and falls by at least OBA_FALL_POINTS by 10 l_s; the detector runs parallel
-  to the OBA (OBA - detector changes by at most PARALLEL_RANGE_POINTS over 0-1000 um); Lens 2 only
-  keeps HALVING_RANGE of its 0 um value at 1000 um ("roughly halves").
+  to the OBA (OBA - detector changes by at most PARALLEL_RANGE_POINTS over 0-1000 µm); Lens 2 only
+  keeps HALVING_RANGE of its 0 µm value at 1000 µm ("roughly halves").
 
 A digitised point given as a range (``x_low``/``x_high`` or ``y_low``/``y_high``) is met if every
 model value over the x range is within the tolerance of the y range. Model values between grid
@@ -77,7 +77,7 @@ def find_run(results: dict, design: str, scattering_length_um: float) -> dict:
         if run["design"] == design and math.isclose(run["l_s_um"], wanted, abs_tol=1e-6)
     ]
     if len(runs) != 1:
-        raise KeyError(f"{len(runs)} runs of {design!r} at l_s {wanted:g} um")
+        raise KeyError(f"{len(runs)} runs of {design!r} at l_s {wanted:g} µm")
     return runs[0]
 
 
@@ -250,7 +250,7 @@ def fig_5a_rows(
         )
         rows.append(
             _row(
-                f"Fig. 5a {place}, l_s {entry['l_s_um']} um",
+                f"Fig. 5a {place}, l_s {entry['l_s_um']} µm",
                 f"±{FIG_5A_6B_TOLERANCE:g} points",
                 result,
                 extra=extra,
@@ -262,7 +262,7 @@ def fig_5a_rows(
 def fig_6b_rows(
     results: dict, digitised: dict, extra: bool = False, suffix: str = TRANSMISSION_SUFFIX
 ) -> list[dict]:
-    """Fig. 6b: each place, share of all light emitted, l_s 100 um, the Optimised path; with
+    """Fig. 6b: each place, share of all light emitted, l_s 100 µm, the Optimised path; with
     ``extra`` every place behind the OFA times the objective's transmission (``suffix``: the
     MgF2 estimate by default)."""
     rows = []
@@ -340,7 +340,7 @@ def fig_6c_ordering_row(results: dict, digitised: dict) -> dict:
         if wrong:
             wrong_by_depth[depth] = wrong
     detail = (
-        "; ".join(f"{depth:g} um: {', '.join(pairs)}" for depth, pairs in wrong_by_depth.items())
+        "; ".join(f"{depth:g} µm: {', '.join(pairs)}" for depth, pairs in wrong_by_depth.items())
         or "same order at every depth"
     )
     return _row(
@@ -352,7 +352,7 @@ def fig_6c_ordering_row(results: dict, digitised: dict) -> dict:
 
 
 def optimised_fall_row(results: dict, digitised: dict) -> dict:
-    """The Optimised path's relative fall in photocathode / OBA from 0 to 1000 um."""
+    """The Optimised path's relative fall in photocathode / OBA from 0 to 1000 µm."""
     entry = next(e for e in _figure(digitised, "6c") if e["configuration"] == "Optimised")
     run = find_run(results, design_for_curve(results, "Optimised"), entry["l_s_um"])
     depths, values, errors = curve(run, "Detector", "oba")
@@ -366,7 +366,7 @@ def optimised_fall_row(results: dict, digitised: dict) -> dict:
     paper_fall = (paper[FALL_DEPTHS_UM[0]] - paper[FALL_DEPTHS_UM[1]]) / paper[FALL_DEPTHS_UM[0]]
     difference = 100 * (fall - paper_fall)
     return _row(
-        "Optimised relative fall over 0-1000 um matches the digitised fall",
+        "Optimised relative fall over 0-1000 µm matches the digitised fall",
         f"±{FALL_TOLERANCE_POINTS:g} points of the digitised fall",
         {
             "passed": abs(difference) <= FALL_TOLERANCE_POINTS,
@@ -392,12 +392,12 @@ def fig_5b_curve(results: dict, scattering_length_um: float, depth_um: float) ->
         if each["depth_um"] == depth_um and math.isclose(each["l_s_um"], wanted, abs_tol=1e-6)
     ]
     if len(curves) != 1:
-        raise KeyError(f"{len(curves)} Fig. 5b curves at l_s {wanted:g} um, {depth_um:g} um")
+        raise KeyError(f"{len(curves)} Fig. 5b curves at l_s {wanted:g} µm, {depth_um:g} µm")
     return curves[0]
 
 
 def fig_5b_rows(results: dict, digitised: dict, whole_curves: bool = False) -> list[dict]:
-    """Fig. 5b: the Ø38 point at 1000 um for each l_s (the verdict), or with ``whole_curves``
+    """Fig. 5b: the Ø38 point at 1000 µm for each l_s (the verdict), or with ``whole_curves``
     every digitised point at both depths (extra, not a verdict)."""
     rows = []
     for entry in _figure(digitised, "5b"):
@@ -412,7 +412,7 @@ def fig_5b_rows(results: dict, digitised: dict, whole_curves: bool = False) -> l
             if whole_curves:
                 theta = np.asarray(model["theta_f_deg"], dtype=float)
                 result = compare_curve(theta, values, errors, entry["points"], FIG_5A_6B_TOLERANCE)
-                check = f"Fig. 5b z {entry['z_um']:g} um, l_s {length} um, every point"
+                check = f"Fig. 5b z {entry['z_um']:g} µm, l_s {length} µm, every point"
             else:
                 point = next(p for p in entry["points"] if p.get("x") == 10)
                 at_38 = np.isclose(diameters, 38.0)
@@ -424,7 +424,7 @@ def fig_5b_rows(results: dict, digitised: dict, whole_curves: bool = False) -> l
                     FIG_5A_6B_TOLERANCE,
                 )
                 result["worst_at_depth_um"] = [entry["z_um"], entry["z_um"]]
-                check = f"Fig. 5b Ø38 at {entry['z_um']:g} um, l_s {length} um"
+                check = f"Fig. 5b Ø38 at {entry['z_um']:g} µm, l_s {length} µm"
             rows.append(_row(check, f"±{FIG_5A_6B_TOLERANCE:g} points", result, extra=whole_curves))
     return rows
 
@@ -574,7 +574,7 @@ def trend_rows(results: dict, digitised: dict) -> list[dict]:
             paper_rise, paper_spread = _ofa_rise_and_plateau(paper_x, paper_y, l_s_um)
             rows.append(
                 _trend(
-                    f"Fig. 5a OFA rises, then plateaus after 2 l_s, l_s {entry['l_s_um']} um",
+                    f"Fig. 5a OFA rises, then plateaus after 2 l_s, l_s {entry['l_s_um']} µm",
                     f"rise >= {OFA_RISE_POINTS:g}, plateau range <= {PLATEAU_RANGE_POINTS:g} points",
                     rise >= OFA_RISE_POINTS and spread <= PLATEAU_RANGE_POINTS,
                     f"model rise {rise:+.1f}, range {spread:.1f}; digitised rise "
@@ -587,7 +587,7 @@ def trend_rows(results: dict, digitised: dict) -> list[dict]:
             low, high = OBA_PEAK_RANGE_L_S
             rows.append(
                 _trend(
-                    f"Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s {entry['l_s_um']} um",
+                    f"Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s {entry['l_s_um']} µm",
                     f"peak at {low:g}-{high:g} l_s, fall to 10 l_s >= {OBA_FALL_POINTS:g} points",
                     low <= peak <= high and fall >= OBA_FALL_POINTS,
                     f"model peak at {peak:.1f} l_s, falls {fall:.1f}; digitised peak at "
@@ -624,8 +624,8 @@ def trend_rows(results: dict, digitised: dict) -> list[dict]:
     low, high = HALVING_RANGE
     rows.append(
         _trend(
-            "Fig. 6c Lens 2 only roughly halves over 0-1000 um",
-            f"1000 um / 0 um in {low:g}-{high:g}",
+            "Fig. 6c Lens 2 only roughly halves over 0-1000 µm",
+            f"1000 µm / 0 µm in {low:g}-{high:g}",
             low <= ratio <= high,
             f"model {ratio:.2f}; digitised {paper_ratio:.2f}",
         )
@@ -643,7 +643,7 @@ def _number(value) -> str:
 def markdown_table(rows: list[dict]) -> str:
     """The rows as a Markdown table."""
     lines = [
-        "| Verdict | Check | Tolerance | Worst difference (points) | at depth (um) | Model SE "
+        "| Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE "
         "(points) | Detail |",
         "|---|---|---|---|---|---|---|",
     ]

@@ -136,7 +136,7 @@ def test_a_shifted_curve_fails_and_comes_first():
     run["places"]["OBA"] = shifted
     rows = acceptance.acceptance_rows(results, load_digitised())
     failing = [row["check"] for row in rows if not row["passed"]]
-    assert "Fig. 6b OBA" in failing and "Fig. 5a OBA, l_s 100 um" in failing
+    assert "Fig. 6b OBA" in failing and "Fig. 5a OBA, l_s 100 µm" in failing
     assert all(not row["passed"] for row in rows[: len(failing)])
     oba = next(row for row in rows if row["check"] == "Fig. 6b OBA")
     assert oba["worst_difference_points"] == pytest.approx(4.0)
@@ -156,7 +156,7 @@ def test_extra_rows_scale_the_oba():
     rows = acceptance.extra_rows(synthetic_results(), load_digitised())
     oba = next(row for row in rows if row["check"] == "Fig. 6b OBA x T (MgF2)")
     assert oba["extra"] and not oba["passed"]
-    assert oba["worst_difference_points"] == pytest.approx(-7.5)  # 0.5 x 15 % at 200 um
+    assert oba["worst_difference_points"] == pytest.approx(-7.5)  # 0.5 x 15 % at 200 µm
 
 
 def test_find_run_needs_an_exact_l_s():
@@ -185,7 +185,7 @@ def test_a_flat_ofa_fails_the_rise():
     run["places"]["OFA"]["fraction_of_emitted"] = [0.26] * len(run["depths_um"])
     rows = acceptance.trend_rows(results, load_digitised())
     failed = [row["check"] for row in rows if not row["passed"]]
-    assert failed == ["Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 um"]
+    assert failed == ["Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 µm"]
 
 
 def test_the_fall_is_compared_with_the_digitised_fall():
