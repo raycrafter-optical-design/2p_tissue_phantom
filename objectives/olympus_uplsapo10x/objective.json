@@ -1,0 +1,36 @@
+{
+  "_comment": "Names this objective's files for the generic patent pipeline (phantom_tools/patent_objective*.py). Paths are relative to this folder.",
+  "name": "Olympus UPLSAPO10X (US7158310)",
+  "design_word": "Embodiment",
+  "report_title": "Olympus UPLSAPO10X (US7158310, embodiment 4)",
+  "designs": [
+    4,
+    5
+  ],
+  "default_design": 4,
+  "files": {
+    "stated_values": "us7158310_stated_values.json",
+    "corrections": "corrections.csv",
+    "glass_substitutions": "glass_substitutions.csv",
+    "imaging_lens_table": "us7158310_imaging_lens_as_printed.csv",
+    "apertures": "apertures.json",
+    "derived_apertures": "apertures_embodiment4.csv"
+  },
+  "zmx": {
+    "catalogue": {
+      "file": "olympus_uplsapo10x_us7158310_emb4.zmx",
+      "glasses": "catalogue",
+      "variant": null
+    },
+    "model_glass": {
+      "file": "olympus_uplsapo10x_us7158310_emb4_model_glass.zmx",
+      "glasses": "model",
+      "variant": null
+    }
+  },
+  "user_part": {
+    "folder": "user_part",
+    "name": "Olympus UPLSAPO10X (US7158310)",
+    "label_prefix": "Olympus 10x"
+  }
+}

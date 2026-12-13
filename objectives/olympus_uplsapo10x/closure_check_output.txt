@@ -1,0 +1,59 @@
+Embodiment 4 (model glasses)
+  focal length: stated 18.000 mm, paraxial with printed n_d 17.9997 mm, Optiland 17.9997 mm with these glasses (magnification -10.00x with f=180 tube)
+  NA: stated 0.4, real marginal ray 0.3999 in air for a 14.40 mm back aperture (2 F NA)
+  patent conditions, stated (computed): (1) 40.92 (40.9200), (2) 81.54 (81.5400), (5) 2.14 (2.1400), (6) 94.93 (94.9300)
+  conditions with a printed range, computed value and whether it is inside: (1) 40.9200 inside, (2) 81.5400 inside, (5) 2.1400 inside, (6) 94.9300 inside
+  WD: stated 3.8 mm, paraxial 3.7999 mm
+  printed imaging lens: f = 180.000 mm, giving -10.00x with this design (stated -10.0x)
+  d-line RMS WFE at the stated WD 3.8 mm: 0.004 waves
+  best focus per wavelength (on axis):
+        d: WD 3.8001 mm (shift +0.0 um), RMS 0.001 waves, Strehl 1.00, diffraction-limited
+    520nm: WD 3.7998 mm (shift -0.3 um), RMS 0.003 waves, Strehl 1.00, diffraction-limited
+        F: WD 3.8020 mm (shift +1.9 um), RMS 0.003 waves, Strehl 1.00, diffraction-limited
+        C: WD 3.8045 mm (shift +4.4 um), RMS 0.006 waves, Strehl 1.00, diffraction-limited
+        g: WD 3.8072 mm (shift +7.1 um), RMS 0.006 waves, Strehl 1.00, diffraction-limited
+
+Embodiment 4 (catalogue glasses)
+  focal length: stated 18.000 mm, paraxial with printed n_d 17.9997 mm, Optiland 17.9996 mm with these glasses (magnification -10.00x with f=180 tube)
+  NA: stated 0.4, real marginal ray 0.3999 in air for a 14.40 mm back aperture (2 F NA)
+  patent conditions, stated (computed): (1) 40.92 (40.9200), (2) 81.54 (81.5400), (5) 2.14 (2.1400), (6) 94.93 (94.9300)
+  conditions with a printed range, computed value and whether it is inside: (1) 40.9200 inside, (2) 81.5400 inside, (5) 2.1400 inside, (6) 94.9300 inside
+  WD: stated 3.8 mm, paraxial 3.7999 mm
+  printed imaging lens: f = 180.000 mm, giving -10.00x with this design (stated -10.0x)
+  d-line RMS WFE at the stated WD 3.8 mm: 0.003 waves
+  best focus per wavelength (on axis):
+        d: WD 3.8000 mm (shift +0.0 um), RMS 0.001 waves, Strehl 1.00, diffraction-limited
+    520nm: WD 3.7991 mm (shift -0.9 um), RMS 0.003 waves, Strehl 1.00, diffraction-limited
+        F: WD 3.7993 mm (shift -0.7 um), RMS 0.005 waves, Strehl 1.00, diffraction-limited
+        C: WD 3.8010 mm (shift +0.9 um), RMS 0.004 waves, Strehl 1.00, diffraction-limited
+        g: WD 3.8025 mm (shift +2.5 um), RMS 0.006 waves, Strehl 1.00, diffraction-limited
+
+Embodiment 5 (model glasses)
+  focal length: stated 18.000 mm, paraxial with printed n_d 17.9997 mm, Optiland 17.9997 mm with these glasses (magnification -10.00x with f=180 tube)
+  NA: stated 0.4, real marginal ray 0.4001 in air for a 14.40 mm back aperture (2 F NA)
+  patent conditions, stated (computed): (1) 40.92 (40.9200), (2) 94.93 (94.9300), (5) 1.58 (1.5766), (6) 94.93 (94.9300)
+  conditions with a printed range, computed value and whether it is inside: (1) 40.9200 inside, (2) 94.9300 inside, (5) 1.5766 inside, (6) 94.9300 inside
+  WD: stated 3.949 mm, paraxial 3.9486 mm
+  printed imaging lens: f = 180.000 mm, giving -10.00x with this design (stated -10.0x)
+  d-line RMS WFE at the stated WD 3.949 mm: 0.013 waves
+  best focus per wavelength (on axis):
+        d: WD 3.9487 mm (shift +0.0 um), RMS 0.007 waves, Strehl 1.00, diffraction-limited
+    520nm: WD 3.9485 mm (shift -0.2 um), RMS 0.006 waves, Strehl 1.00, diffraction-limited
+        F: WD 3.9505 mm (shift +1.7 um), RMS 0.008 waves, Strehl 1.00, diffraction-limited
+        C: WD 3.9531 mm (shift +4.4 um), RMS 0.011 waves, Strehl 1.00, diffraction-limited
+        g: WD 3.9542 mm (shift +5.5 um), RMS 0.012 waves, Strehl 0.99, diffraction-limited
+
+Embodiment 5 (catalogue glasses)
+  focal length: stated 18.000 mm, paraxial with printed n_d 17.9997 mm, Optiland 17.9996 mm with these glasses (magnification -10.00x with f=180 tube)
+  NA: stated 0.4, real marginal ray 0.4001 in air for a 14.40 mm back aperture (2 F NA)
+  patent conditions, stated (computed): (1) 40.92 (40.9200), (2) 94.93 (94.9300), (5) 1.58 (1.5766), (6) 94.93 (94.9300)
+  conditions with a printed range, computed value and whether it is inside: (1) 40.9200 inside, (2) 94.9300 inside, (5) 1.5766 inside, (6) 94.9300 inside
+  WD: stated 3.949 mm, paraxial 3.9486 mm
+  printed imaging lens: f = 180.000 mm, giving -10.00x with this design (stated -10.0x)
+  d-line RMS WFE at the stated WD 3.949 mm: 0.015 waves
+  best focus per wavelength (on axis):
+        d: WD 3.9487 mm (shift +0.0 um), RMS 0.006 waves, Strehl 1.00, diffraction-limited
+    520nm: WD 3.9477 mm (shift -0.9 um), RMS 0.005 waves, Strehl 1.00, diffraction-limited
+        F: WD 3.9479 mm (shift -0.8 um), RMS 0.006 waves, Strehl 1.00, diffraction-limited
+        C: WD 3.9495 mm (shift +0.9 um), RMS 0.008 waves, Strehl 1.00, diffraction-limited
+        g: WD 3.9509 mm (shift +2.2 um), RMS 0.011 waves, Strehl 1.00, diffraction-limited
