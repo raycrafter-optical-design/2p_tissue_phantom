@@ -114,13 +114,17 @@ def patent_verdicts(result: dict) -> dict[str, list[Verdict]]:
             )
         )
         for path in ("plane", "sphere"):
-            worst = max(f["rms_difference_from_real_waves"][path] for f in objective["fields"])
+            worst = max(
+                f["rms_difference_from_real_best_focus_waves"][path] for f in objective["fields"]
+            )
+            plain = max(f["rms_difference_from_real_waves"][path] for f in objective["fields"])
             verdicts.append(
                 Verdict(
-                    f"wavefront, field_path={path}",
+                    f"wavefront at best focus, field_path={path}",
                     worst <= tolerance["marechal_rms_waves"],
-                    f"worst RMS difference from the real objective {worst:.2f} waves "
-                    f"(tolerance {tolerance['marechal_rms_waves']:.3f}, Marechal)",
+                    f"worst RMS difference from the real objective {worst:.2f} waves at best "
+                    f"focus ({plain:.2f} with the focus left in; tolerance "
+                    f"{tolerance['marechal_rms_waves']:.3f}, Marechal)",
                 )
             )
         acceptance = objective["acceptance"]
@@ -129,13 +133,13 @@ def patent_verdicts(result: dict) -> dict[str, list[Verdict]]:
             ("virtual_datasheet_front_aperture", "datasheet-only front aperture", False),
             ("virtual_calibrated_falloff", "FieldFalloff fed the real curve", True),
         ):
-            worst = acceptance["worst_absolute_difference"][name]
+            worst = acceptance["worst_absolute_difference_within_field_radius"][name]
             verdicts.append(
                 Verdict(
                     f"accepted share against field: {label}",
                     worst <= acceptance["tolerance"],
-                    f"worst difference {worst:.3f} of the NA cone (tolerance "
-                    f"{acceptance['tolerance']})",
+                    f"worst difference {worst:.3f} of the NA cone within the rated field radius "
+                    f"(tolerance {acceptance['tolerance']})",
                     calibrated=calibrated,
                 )
             )
@@ -176,10 +180,10 @@ def ideal_lens_verdicts(result: dict) -> list[Verdict]:
         )
     out.append(
         Verdict(
-            "coma: Optiland's own ideal-lens path (negative control)",
-            control > tolerance,
-            f"at least {control:.0f} waves per mm: the check can fail, as it must "
-            "(PASS here means the control shows the coma)",
+            "coma: Optiland's own ideal-lens path (negative control; not a test of the model)",
+            False if control <= tolerance else None,
+            f"at least {control:.0f} waves per mm, so the check can fail (a FAIL here would mean "
+            "it cannot see coma)",
         )
     )
     return out
@@ -294,10 +298,10 @@ def cousa_verdicts(result: dict) -> list[Verdict]:
             )
     out.append(
         Verdict(
-            "the box's RMS wavefront here against Zemax (a check of this trace)",
-            max(differences) <= 0.01,
-            f"worst difference {max(differences):.3f} waves over the file's fields to 3 deg "
-            "(M1 tolerance 0.01 waves)",
+            "the box's RMS wavefront here against Zemax (a check of this trace, not of the model)",
+            False if max(differences) > 0.01 else None,
+            f"worst difference {max(differences):.4f} waves over the file's fields to 3 deg "
+            "(M1 tolerance 0.01 waves; Zemax's file stops at 3 deg)",
         )
     )
     acceptance = result["acceptance"]

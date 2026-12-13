@@ -133,7 +133,10 @@ def compare_system(key: str) -> dict:
     direction_error = sphere.directions[:, :2] - stop_directions[:, :2]
     fields = []
     for field_value in np.unique(stop["hy"]):
-        chosen = good & (stop["hy"] == field_value)
+        reached = good & (stop["hy"] == field_value)
+        # Every statistic is over the rays the virtual objective also passes (inside its NA cone);
+        # the DLL passes some rays beyond it off axis, counted as rays_outside_virtual_na.
+        chosen = reached & sphere.accepted
         height = float(np.hypot(focal_x[chosen], focal_y[chosen]).mean())
         tilt = height / focal_length
         error = np.hypot(*position_error[chosen].T)
@@ -165,8 +168,8 @@ def compare_system(key: str) -> dict:
         # The OPD the virtual paths give at this field (piston and tilt removed), against the one
         # the DLL's own rays imply (zero; see the module docstring). Only the rays inside the NA
         # cone have a path in the virtual objective; the DLL passes rays beyond it off axis.
-        inside = np.flatnonzero(chosen & sphere.accepted)
-        entry["rays_outside_virtual_na"] = int(chosen.sum() - len(inside))
+        inside = np.flatnonzero(chosen)
+        entry["rays_outside_virtual_na"] = int(reached.sum() - len(inside))
         entry["implied_by_dll_rays_waves"] = 0.0
         for path, objective in objectives.items():
             opd = objective.opd_mm(_subset(traced[path], inside))

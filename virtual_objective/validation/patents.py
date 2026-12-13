@@ -140,6 +140,7 @@ def field_comparison(real: RealObjective, fraction: float) -> dict:
             "real_best_focus": rms_waves_after_fit(real_opd, exit_xy, WAVELENGTH_UM, True),
         },
         "rms_difference_from_real_waves": {},
+        "rms_difference_from_real_best_focus_waves": {},
     }
     full_xy = reference.positions_mm[:, :2]
     for name, objective in virtual.items():
@@ -157,6 +158,9 @@ def field_comparison(real: RealObjective, fraction: float) -> dict:
         )
         result["rms_difference_from_real_waves"][name] = rms_waves_after_fit(
             opd - real_opd, exit_xy, WAVELENGTH_UM
+        )
+        result["rms_difference_from_real_best_focus_waves"][name] = rms_waves_after_fit(
+            opd - real_opd, exit_xy, WAVELENGTH_UM, True
         )
     return result
 
@@ -188,10 +192,17 @@ def acceptance(real: RealObjective) -> dict:
         for name, values in shares.items()
         if name != "real"
     }
+    within = np.asarray(heights) <= real.field_radius_mm + 1e-9
+    worst_within_field = {
+        name: float(np.max(np.abs(values - real_share)[within]))
+        for name, values in shares.items()
+        if name != "real"
+    }
     return {
         "heights_mm": heights,
         "shares": shares,
         "worst_absolute_difference": worst,
+        "worst_absolute_difference_within_field_radius": worst_within_field,
         "datasheet_front_aperture_diameter_mm": 2.0 * cone_radius_at_wd,
         "tolerance": tolerances.ACCEPTED_SHARE_ABSOLUTE,
     }

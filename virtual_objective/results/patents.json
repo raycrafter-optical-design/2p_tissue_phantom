@@ -50,6 +50,11 @@
      "virtual_calibrated_falloff": 0.00013584782705455822,
      "virtual_datasheet_front_aperture": 0.056320608376565384,
      "virtual_no_field_limit": 0.41438979963570133
+    },
+    "worst_absolute_difference_within_field_radius": {
+     "virtual_calibrated_falloff": 7.391839711046178e-05,
+     "virtual_datasheet_front_aperture": 0.056320608376565384,
+     "virtual_no_field_limit": 0.10200364298724962
     }
    },
    "fields": [
@@ -73,6 +78,10 @@
       "rms_error_over_f_na": 0.0014954964321084211,
       "two_sphere_rule_max_error_over_f_na": 0.0025667326246088754,
       "two_sphere_rule_rms_error_over_f_na": 0.001495496432108449
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.006887311300687162,
+      "sphere": 0.006887311300631961
      },
      "rms_difference_from_real_waves": {
       "plane": 0.009609780286336739,
@@ -110,6 +119,10 @@
       "two_sphere_rule_max_error_over_f_na": 0.012354899181494414,
       "two_sphere_rule_rms_error_over_f_na": 0.00481779618465641
      },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.051384584451792586,
+      "sphere": 0.1348465469054982
+     },
      "rms_difference_from_real_waves": {
       "plane": 0.05146757340519564,
       "sphere": 0.17288405786556962
@@ -145,6 +158,10 @@
       "rms_error_over_f_na": 0.0013039629465454305,
       "two_sphere_rule_max_error_over_f_na": 0.02025228785265377,
       "two_sphere_rule_rms_error_over_f_na": 0.008826407513198393
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.1454159226202028,
+      "sphere": 0.49965657571662625
      },
      "rms_difference_from_real_waves": {
       "plane": 0.14627254982932458,
@@ -182,6 +199,10 @@
       "two_sphere_rule_max_error_over_f_na": 0.02981733477398619,
       "two_sphere_rule_rms_error_over_f_na": 0.012614932096160807
      },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.28609192367601693,
+      "sphere": 1.111238497018774
+     },
      "rms_difference_from_real_waves": {
       "plane": 0.29319838356758127,
       "sphere": 1.404276470581594
@@ -217,6 +238,10 @@
       "rms_error_over_f_na": 0.006910547990076834,
       "two_sphere_rule_max_error_over_f_na": 0.040698526355207314,
       "two_sphere_rule_rms_error_over_f_na": 0.01616376369060283
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.45920095288652546,
+      "sphere": 1.9679905130987505
      },
      "rms_difference_from_real_waves": {
       "plane": 0.48398672825549083,
@@ -419,6 +444,11 @@
      "virtual_calibrated_falloff": 0.00038113174034948294,
      "virtual_datasheet_front_aperture": 0.6122900361167404,
      "virtual_no_field_limit": 0.7686703096539163
+    },
+    "worst_absolute_difference_within_field_radius": {
+     "virtual_calibrated_falloff": 0.00010019217363610444,
+     "virtual_datasheet_front_aperture": 0.24014552339183204,
+     "virtual_no_field_limit": 0.30464480874316935
     }
    },
    "fields": [
@@ -442,6 +472,10 @@
       "rms_error_over_f_na": 0.001160486504989197,
       "two_sphere_rule_max_error_over_f_na": 0.0022881259859336843,
       "two_sphere_rule_rms_error_over_f_na": 0.001160486504989202
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.012362189134076463,
+      "sphere": 0.012362189134283484
      },
      "rms_difference_from_real_waves": {
       "plane": 0.04332051292505426,
@@ -479,6 +513,10 @@
       "two_sphere_rule_max_error_over_f_na": 0.015192435513349298,
       "two_sphere_rule_rms_error_over_f_na": 0.0057902605441084885
      },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.01952632294925432,
+      "sphere": 0.08221962063507765
+     },
      "rms_difference_from_real_waves": {
       "plane": 0.04412763155541623,
       "sphere": 0.12679505246103404
@@ -514,6 +552,10 @@
       "rms_error_over_f_na": 0.0011141545537450342,
       "two_sphere_rule_max_error_over_f_na": 0.027184434701269272,
       "two_sphere_rule_rms_error_over_f_na": 0.010499167241195349
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.04686303144317221,
+      "sphere": 0.3065195857999685
      },
      "rms_difference_from_real_waves": {
       "plane": 0.08077232980684787,
@@ -551,6 +593,10 @@
       "two_sphere_rule_max_error_over_f_na": 0.03832202028589616,
       "two_sphere_rule_rms_error_over_f_na": 0.014901914092569909
      },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.0758954539843035,
+      "sphere": 0.6245063320713314
+     },
      "rms_difference_from_real_waves": {
       "plane": 0.15113465800905015,
       "sphere": 0.7335125995887544
@@ -586,6 +632,10 @@
       "rms_error_over_f_na": 0.00505640503877222,
       "two_sphere_rule_max_error_over_f_na": 0.04861644961179971,
       "two_sphere_rule_rms_error_over_f_na": 0.019408119461015543
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.09767342392215979,
+      "sphere": 0.9818859433576421
      },
      "rms_difference_from_real_waves": {
       "plane": 0.25601400343326575,
@@ -788,6 +838,11 @@
      "virtual_calibrated_falloff": 0.0053547523427042165,
      "virtual_datasheet_front_aperture": 0.4614449427244645,
      "virtual_no_field_limit": 0.25937081659973227
+    },
+    "worst_absolute_difference_within_field_radius": {
+     "virtual_calibrated_falloff": 0.0053547523427042165,
+     "virtual_datasheet_front_aperture": 0.4247756119220095,
+     "virtual_no_field_limit": 0.06057563587684067
     }
    },
    "fields": [
@@ -811,6 +866,10 @@
       "rms_error_over_f_na": 0.00014586028705698624,
       "two_sphere_rule_max_error_over_f_na": 0.0002845047949649973,
       "two_sphere_rule_rms_error_over_f_na": 0.00014586028705698473
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.0037059801708783694,
+      "sphere": 0.0037059801720235866
      },
      "rms_difference_from_real_waves": {
       "plane": 0.04010468529308383,
@@ -848,6 +907,10 @@
       "two_sphere_rule_max_error_over_f_na": 0.011639376408275509,
       "two_sphere_rule_rms_error_over_f_na": 0.00478834138887726
      },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.029058986757460395,
+      "sphere": 0.172451151687058
+     },
      "rms_difference_from_real_waves": {
       "plane": 0.04124801633408528,
       "sphere": 0.2320691231319498
@@ -883,6 +946,10 @@
       "rms_error_over_f_na": 0.000858916045581793,
       "two_sphere_rule_max_error_over_f_na": 0.022835028927757513,
       "two_sphere_rule_rms_error_over_f_na": 0.008948469308750531
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.0788367745592915,
+      "sphere": 0.6550855166746631
      },
      "rms_difference_from_real_waves": {
       "plane": 0.07894238544034647,
@@ -920,6 +987,10 @@
       "two_sphere_rule_max_error_over_f_na": 0.033493518054709036,
       "two_sphere_rule_rms_error_over_f_na": 0.012503855511779608
      },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.15655656060485207,
+      "sphere": 1.4354827834934023
+     },
      "rms_difference_from_real_waves": {
       "plane": 0.15930984320402838,
       "sphere": 1.6851669899998571
@@ -955,6 +1026,10 @@
       "rms_error_over_f_na": 0.005213102476335998,
       "two_sphere_rule_max_error_over_f_na": 0.04322310700844465,
       "two_sphere_rule_rms_error_over_f_na": 0.015370476967895397
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.2645985345586666,
+      "sphere": 2.4785329644629486
      },
      "rms_difference_from_real_waves": {
       "plane": 0.27361442934362445,
@@ -1157,6 +1232,11 @@
      "virtual_calibrated_falloff": 0.00019802965239190673,
      "virtual_datasheet_front_aperture": 0.5115480556454041,
      "virtual_no_field_limit": 0.9220563847429519
+    },
+    "worst_absolute_difference_within_field_radius": {
+     "virtual_calibrated_falloff": 0.00019802965239190673,
+     "virtual_datasheet_front_aperture": 0.2590225944126804,
+     "virtual_no_field_limit": 0.4089966832504147
     }
    },
    "fields": [
@@ -1180,6 +1260,10 @@
       "rms_error_over_f_na": 0.0011069075361430183,
       "two_sphere_rule_max_error_over_f_na": 0.0016006942977185696,
       "two_sphere_rule_rms_error_over_f_na": 0.0011069075361430337
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.02651572551742817,
+      "sphere": 0.026515725516837507
      },
      "rms_difference_from_real_waves": {
       "plane": 0.18207434231491032,
@@ -1217,6 +1301,10 @@
       "two_sphere_rule_max_error_over_f_na": 0.014955366704849612,
       "two_sphere_rule_rms_error_over_f_na": 0.006631055143204195
      },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.04120375202127047,
+      "sphere": 0.26502879613167574
+     },
      "rms_difference_from_real_waves": {
       "plane": 0.1530370745618968,
       "sphere": 0.2651151195975159
@@ -1252,6 +1340,10 @@
       "rms_error_over_f_na": 0.005572382580165862,
       "two_sphere_rule_max_error_over_f_na": 0.030452789047657514,
       "two_sphere_rule_rms_error_over_f_na": 0.011962385098966395
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.054624320283160596,
+      "sphere": 0.93857665088284
      },
      "rms_difference_from_real_waves": {
       "plane": 0.09775941198858629,
@@ -1289,6 +1381,10 @@
       "two_sphere_rule_max_error_over_f_na": 0.04504009554371303,
       "two_sphere_rule_rms_error_over_f_na": 0.01737694097296181
      },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.06030275647963889,
+      "sphere": 1.848684990525612
+     },
      "rms_difference_from_real_waves": {
       "plane": 0.060756147211021655,
       "sphere": 1.9350425691644548
@@ -1324,6 +1420,10 @@
       "rms_error_over_f_na": 0.020963121302881745,
       "two_sphere_rule_max_error_over_f_na": 0.06020816602455205,
       "two_sphere_rule_rms_error_over_f_na": 0.024014881797942197
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.12176543757960967,
+      "sphere": 2.697687337061723
      },
      "rms_difference_from_real_waves": {
       "plane": 0.1502373918915829,

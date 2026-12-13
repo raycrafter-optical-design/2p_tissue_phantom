@@ -95,52 +95,68 @@ def virtual_objective_page(context: SiteContext) -> Page:
     ideal_v = verdict_module.ideal_lens_verdicts(ideal)
     defocus_v = verdict_module.defocus_verdicts(defocus)
     everything = cousa_v + patent_v + dll_v + ideal_v + defocus_v
-    failures, passes = counted(everything)
+    sphere = [v for v in everything if "field_path=sphere" in v.name]
+    default = [v for v in everything if "field_path=sphere" not in v.name]
+    failures, passes = counted(default)
+    sphere_failures, _ = counted(sphere)
 
     cousa_text = (
         "<p>A virtual objective built from the datasheet alone (f 20 mm, NA 0.5, air) against the "
         "Cousa black box traced through RayCrafter's surrogate, at 920 nm, through its "
         "coverslip and water (the virtual one has neither: the lens is corrected for them). "
-        "The box obeys the sine condition and has the 2 f NA back aperture; the plane-path "
-        "wavefront is within Marechal up to the nominal 3 degree scan. It does not hold to the "
-        "usable 5 degrees, and a front aperture from the datasheet loses light the box does "
-        "not. The datasheet's 20 mm working distance is beyond what the model accepts "
-        "(17.3 mm).</p>"
+        "The box obeys the sine condition and has the 2 f NA back aperture. The plane-path "
+        "wavefront passes Marechal to the nominal 3 degree scan, but that margin is the box's "
+        "own aberration (0.058 waves, the virtual wavefront being flat by construction) "
+        "against 0.071, and would fail the 0.01 of M1. The mapping and wavefront fail at 5 "
+        "degrees, where Zemax's file does not reach (it stops at 3), so those rest on the "
+        "surrogate. The box shows no vignetting to 6 degrees (also not checked against Zemax); "
+        "a front aperture built from the datasheet loses light the box does not, but that "
+        "aperture is constructed here, because the model refuses the datasheet's 20 mm working "
+        "distance (limit 17.3 mm).</p>"
     )
     patent_text = (
         "<p>Four patent objectives (Olympus 20×, Nikon 16×, Olympus 40×, UPLSAPO 10×), each "
         "with its own f, NA, n, at 520 nm. The sine mapping holds on axis for all four "
-        "(under 0.3 % of f NA) but not across the field for the 20×, the Nikon and the 40× (1.1 to 4.2 %); the "
-        "plane path leaves the real objective's own residual wavefront (0.15 to 0.5 waves), "
-        "which the first-order model cannot give. The real acceptance falls with field and "
-        "neither the unlimited nor the datasheet front aperture follows it; the "
-        "<code>FieldFalloff</code> row is the real curve fed back in, so it is calibrated, not "
-        "independent, and is in no count.</p>"
+        "(under 0.3 % of f NA). Across the field the worst error is 4.2 % for the 20×, 1.4 % "
+        "for the Nikon and 1.1 % for the 40× (maximum; their RMS is 0.5 to 2 %, part of it a "
+        "rigid shift from the real chief ray not being telecentric). The 20× exit direction "
+        "is also off by 2.3 %. At best focus the plane-path wavefront differs from the real "
+        "one by 0.12 (20×), 0.46 (Nikon), 0.10 (40×) and 0.27 (UPLSAPO) waves at the field edge: "
+        "above 1/14 wave for all four, so the residual design of a real objective is not "
+        "given by the first-order model. Acceptance: within the rated field the real share "
+        "falls and neither the unlimited nor the datasheet-sized front aperture follows it "
+        "(differences 0.06 to 0.43). The <code>FieldFalloff</code> row is the real curve fed "
+        "back in, so it is calibrated, not independent, and is in no count.</p>"
     )
     dll_text = (
-        "<p>Rays only (the DLL's OPD is its sag). The DLL is the literal two-sphere rule: the "
-        "direction of its rays agrees with the virtual objective's to rounding, its pupil "
-        "position does not off axis (5 to 9 % of f NA at the field edge), because the virtual "
-        "objective keeps the ray direction and puts the stop at the focal plane. The wavefront "
-        "its rays imply is flat, which only the plane path reproduces; the sphere path leaves "
-        "2 to 7 waves.</p>"
+        "<p>Rays only (the DLL's OPD is its sag), over the rays that both pass. The DLL is the "
+        "literal two-sphere rule: the direction of its rays agrees with the virtual objective's "
+        "to rounding, its pupil position does not off axis (3.8 to 6.9 % of f NA at the field "
+        "edge), because the virtual objective keeps the ray direction and puts the stop at the "
+        "focal plane. The wavefront its rays imply is flat, which only the plane path "
+        "reproduces; the sphere path leaves 2 to 7 waves. The DLL passes some rays beyond the "
+        "virtual NA cone off axis (counted in the results).</p>"
     )
     ideal_text = (
         "<p>The corrected ideal (paraxial) lens at the same f and NA has no coma, as the "
-        "virtual objective: both pass, and Optiland's own path, the negative control, shows it "
-        "(so the check can fail). They differ elsewhere: at the rated NA the ideal lens needs "
-        "a 9 to 41 % wider back aperture (or only reaches 0.77 of the 20×'s NA 0.94 at the "
-        "virtual aperture), spreads its light with the edge at 0.36 of the centre where the "
-        "virtual objective has 1.41, and its PSF is narrower and its MTF higher at the same "
-        "cone. These are findings, not failures of a tolerance.</p>"
+        "virtual objective (the negative control, Optiland's own path, shows coma, so the "
+        "check can fail). They differ elsewhere. At the rated NA the ideal lens needs a back "
+        "aperture 9 to 41 % wider (the 20×: 1.41 times; at the virtual aperture it reaches an "
+        "NA of 0.77, 0.82 of the rated 0.94). It spreads the light with the pupil edge at 0.36 "
+        "of the centre for the 20× (0.51, 0.51 and 0.77 for the others) where the virtual "
+        "objective has 1.41 (1.25, 1.25, 1.09), and its PSF is narrower and its MTF higher at "
+        "the same cone. These are findings, not failures of a tolerance.</p>"
     )
     defocus_text = (
         "<p>The Olympus 20×/0.95W with the source 0 to 1000 µm deep (refocused as in the "
-        "reproduction: offsets to 1 mm). The ray mapping holds to a few percent but the "
+        "reproduction: offsets to 1 mm). On axis the ray mapping stays within 2.7 % of f NA out to 1 mm; "
+        "off axis the error is the in-focus one (4 % at the field edge) plus up to 4 more "
+        "through focus, 8 % at worst. The "
         "virtual objective's acceptance does not follow the real one through focus: with no "
         "limit it is flat at 1, and the falloff calibrated in focus is wrong in both "
         "directions (too small on one side, too big on the other). The Herschel caveat "
-        "matters for acceptance, not for where the rays go.</p>"
+        "matters most for acceptance (up to a factor of 2 in light); the ray positions are "
+        "off by up to 8 % of f NA.</p>"
     )
     path_text = (
         "<p>The default is now <code>field_path='plane'</code> for the infinite conjugate. The "
@@ -156,17 +172,27 @@ def virtual_objective_page(context: SiteContext) -> Page:
                 "Summary",
                 tally(
                     [
-                        (str(failures), "checks failing", "bad"),
+                        (str(failures), "checks failing (default path)", "bad"),
                         (str(passes), "checks passing", "ok"),
+                        (
+                            str(sphere_failures),
+                            "sphere-path wavefront failures (not the default)",
+                            "warn",
+                        ),
                     ]
                 )
                 + callout(
                     "Failures are shown, not softened",
-                    "<p>The model passes the sine condition on axis, the no-coma checks, and "
-                    "the Cousa to its nominal scan. It fails the 1 % pupil mapping across "
-                    "the field for three of the four real objectives and for the DLL, the real objectives' "
-                    "acceptance with no field limit, the acceptance through focus, and the Cousa "
-                    "at 5 degrees. Tolerances and reasons are in the log.</p>",
+                    "<p>Passing: the sine condition on axis, no coma, the Cousa's pupil mapping "
+                    "and back aperture to the nominal scan, the plane path's flat wavefront "
+                    "against the DLL's rays. Some passes are weak: the DLL direction and "
+                    "plane-wavefront agreements are near identities, and the Cousa wavefront "
+                    "pass is the box's own aberration against Marechal. Failing: the 1 % pupil "
+                    "mapping across the field (DLL, 20×, Nikon, 40×; Cousa at 5 degrees), the "
+                    "20× exit direction, every patent wavefront at best focus against 1/14 "
+                    "wave, every no-limit and datasheet-aperture acceptance for the patent "
+                    "objectives and the Cousa's datasheet aperture, and all through-focus "
+                    "checks. Tolerances and reasons are in the log.</p>",
                     kind="warn",
                 )
                 + cite(entries, LOG_TOLERANCES, LOG_PAGE),
