@@ -280,6 +280,14 @@ def test_status_reads_robs_decisions_in_the_body_and_via_the_coordinator():
     assert entries[3].display_title == "A reference run"
 
 
+def test_status_separates_robs_decisions_from_the_agents_choices():
+    log = """## 2026-12-08: Set-up (agent's choices, logged as Rob asked)
+**Decision (Rob, 2026-12-08):** 520 nm.
+**Agent's choices:** (1) a copy.
+"""
+    assert parse_log(log)[0].status == "decided (Rob), plus agent's choices"
+
+
 # ---------------------------------------------------------------- showcase (#76)
 
 

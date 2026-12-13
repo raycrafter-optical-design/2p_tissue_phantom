@@ -6,6 +6,7 @@ from __future__ import annotations
 import math
 
 from phantom_tools.site.context import Page, SiteContext
+from phantom_tools.site.decision_log import cite
 from phantom_tools.site.frame import (
     drilldown,
     escape,
@@ -362,6 +363,12 @@ def simple_model_page(context: SiteContext) -> Page:
             _finding_depth(context, comparison, large),
             _finding_small(context, comparison, small),
             _finding_absolute(context, comparison, [large, small, layouts]),
+            '<p class="note">Both models use the paper\'s 520 nm tissue values and the same '
+            "geometric optics (no glass or coating loss), so the percentages are not absolute "
+            "predictions.</p>"
+            + cite(
+                context.log_entries, "A simple model of the scattered light", "one plot per finding"
+            ),
         ]
     )
     summary = _collapsed(

@@ -58,7 +58,10 @@ class LogEntry:
         if "Rob via the coordinator" in text:
             return "decided (Rob, via the coordinator)"
         decided = r"decided, Rob|\(decided|Decision \(Rob\)|Decided by Rob|Rob accepted"
-        if re.search(decided + r"|Rob's decisions\b|Rob chose", text):
+        if re.search(decided + r"|Rob's decisions\b|Rob chose|Decision \(Rob,", text):
+            # An entry that also lists "Agent's choices" says which parts Rob did not decide.
+            if "**Agent's choices:**" in text:
+                return "decided (Rob), plus agent's choices"
             return "decided (Rob)"
         return "logged"
 

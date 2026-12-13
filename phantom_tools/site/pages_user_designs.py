@@ -33,6 +33,7 @@ import json
 from pathlib import Path
 
 from phantom_tools.site.context import Page, SiteContext
+from phantom_tools.site.decision_log import cite
 from phantom_tools.site.frame import (
     callout,
     drilldown,
@@ -145,7 +146,13 @@ def user_designs_page(context: SiteContext) -> Page:
         "<p>The phantom uses the paper's 520 nm tissue properties, while the designs' fields are "
         "at 555 nm (Rob: use 520 nm for now; GFP peaks near 510 nm). The paraxial objective has a "
         "Ø20 mm back aperture by default (Ø12 for comparison). The emitter is a disc of the "
-        f"design's field radius. Issues {issue_link(35)}, {issue_link(37)}, {issue_link(24)}.</p>",
+        f"design's field radius. Issues {issue_link(35)}, {issue_link(37)}, {issue_link(24)}.</p>"
+        + cite(
+            context.log_entries,
+            "WP7 user designs under scattering: set-up",
+            "WP7 results and follow-ups",
+            "WP7 review fixes",
+        ),
         kind="warn",
     )
     if results is None:

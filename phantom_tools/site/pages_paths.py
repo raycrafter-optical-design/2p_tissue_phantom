@@ -250,8 +250,16 @@ def z3_page(context: SiteContext) -> Page:
         "<p>Only l_s 97.9 um, the Optimised and Lens 2 only paths, and the <code>no_fresnel</code> "
         "mode (RayCrafter's objective and path have no Fresnel or coating loss). No glass "
         "absorption, no MgF₂ coatings, no 'patent WD' focus. A ray totally reflected at the last "
-        "face of Lens 1, Lens 2 or the window counts as reaching it (negligible here).</p>"
-        + cite(entries, "Z3 cuts", "Z3 end to end: how the scene"),
+        "face of Lens 1, Lens 2 or the window counts as reaching it (negligible here). The "
+        "H7422 window is assumed fused silica, the OFA is a Ø4.4 mm stand-in disc, and "
+        "OpticStudio's 4000-intersection cap per ray did not bite in Z0 for this mode.</p>"
+        + cite(
+            entries,
+            "Z3 cuts",
+            "Z3 end to end: how the scene",
+            "Z1 comparison tolerances",
+            "Z0 third run",
+        ),
         kind="warn",
     )
     sections_html = [
