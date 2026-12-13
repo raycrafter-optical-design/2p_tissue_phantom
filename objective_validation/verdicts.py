@@ -350,7 +350,7 @@ def delivered_verdicts(result: dict) -> list[Verdict]:
                 Verdict(
                     f"Light delivered to the {place_label} from the phantom: {label}",
                     abs(worst) <= DELIVERED_LIGHT_RELATIVE,
-                    f"{100 * differences[0]:+.0f} % to {100 * differences[-1]:+.0f} % of the patent "
+                    f"{100 * min(differences):+.0f} % to {100 * max(differences):+.0f} % of the patent "
                     f"model's from depth 0 to 1000 um (worst {100 * worst:+.0f} %)",
                     f"{_percent(DELIVERED_LIGHT_RELATIVE, 0)} of the patent model's light",
                     "patent model (Olympus 20x), l_s 97.9 um",
@@ -553,7 +553,7 @@ def cousa_verdicts(result: dict) -> list[Verdict]:
                 worst <= mapping_tolerance,
                 f"worst {_percent(worst, 2)} of f NA"
                 + (
-                    "; on the surrogate it exceeds the tolerance at 5 deg, to be settled by "
+                    "; on the surrogate it exceeds the tolerance at 4 and 5 deg, to be settled by "
                     "Cousa_wide_field"
                     if pending and worst > mapping_tolerance
                     else ""

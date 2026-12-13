@@ -258,7 +258,7 @@ def model_checks_figure() -> Path:
     axis.set_yticks(positions)
     axis.set_yticklabels([name for name, _, _ in checks], fontsize=8)
     axis.set_xlabel("worst result / tolerance")
-    axis.set_title("Every check is far inside its tolerance", fontsize=9)
+    axis.set_title("Every check is inside its tolerance", fontsize=9)
     panel_label(axis, "a")
     # (b) wavefront off axis: the plane path and the rejected two-sphere path
     axis = axes[0, 1]
@@ -439,7 +439,6 @@ def paraxial_figure() -> Path:
     # (d) MTF of the 20x
     axis = axes[1, 1]
     psf = objectives["olympus_xlumplfln20xw"]["psf_mtf"]
-    na = objectives["olympus_xlumplfln20xw"]["numerical_aperture"]
     for name, colour, style, label in (
         ("aplanatic", BLUE, "-", "aplanatic"),
         ("ideal_same_aperture", ORANGE, "--", "ideal lens, same back aperture"),
@@ -448,9 +447,7 @@ def paraxial_figure() -> Path:
         axis.plot(
             psf[name]["mtf_frequency"], psf[name]["mtf_profile"], style, color=colour, label=label
         )
-    axis.axvline(na, color=GREY, lw=0.8)
-    axis.text(na + 0.03, 0.9, "NA", color=GREY, fontsize=8)
-    axis.set_xlim(0, 2.9)
+        axis.set_xlim(0, 2.9)
     axis.set_xlabel("spatial frequency x wavelength (cutoff 2 NA)")
     axis.set_ylabel("MTF, on-axis isotropic emitter")
     axis.set_title("MTF in the object space (Olympus 20x)", fontsize=9)

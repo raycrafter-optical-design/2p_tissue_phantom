@@ -7,8 +7,8 @@ adjusted to make a comparison pass.
 
 # The model's own checks (``model_checks.py``): the implementation against its derivation. These
 # are identities, so the tolerance is double-precision rounding with room for the sums involved
-# (a few hundred rays, paths of tens of mm): 1e-9 mm and 1e-6 waves (1e-9 mm is 2e-6 of a wave
-# at 520 nm, so the two are the same size).
+# (a few hundred rays, paths of tens of mm): 1e-9 mm and 1e-5 waves (1e-9 mm is 2e-6 of a wave
+# at 520 nm; the waves tolerance leaves a factor 5).
 EXACT_MM = 1e-9
 EXACT_WAVES = 1e-5
 
@@ -61,5 +61,5 @@ MARECHAL_RMS_WAVES = 1.0 / 14.0
 ACCEPTED_SHARE_ABSOLUTE = 0.05
 
 # The ideal lens may not show coma; the coma coefficient must be below this many waves per mm of
-# field (the virtual objective's is about 1e-13, an ideal lens with the wrong path 368).
+# field (the virtual objective's is about 1e-13, an ideal lens with the wrong path 24 to 3000 depending on the objective).  # noqa: E501
 COMA_WAVES_PER_MM = 1e-3

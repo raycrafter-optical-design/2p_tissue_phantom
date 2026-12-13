@@ -8,6 +8,8 @@ computed in ``objective_validation/verdicts.py`` from those files and their stor
 
 from __future__ import annotations
 
+import re
+
 from objective_validation import verdicts as vd
 from objective_validation.verdicts import Verdict, failures_first
 from phantom_tools.site.context import Page, SiteContext
@@ -49,6 +51,7 @@ def verdict_rows(verdicts: list[Verdict]) -> list[list[str]]:
                 escape(v.name) + against,
                 escape(v.tolerance),
                 escape(v.detail),
+                escape(v.source),
                 chip(v.word),
             ]
         )
@@ -57,12 +60,22 @@ def verdict_rows(verdicts: list[Verdict]) -> list[list[str]]:
 
 def verdict_table(verdicts: list[Verdict]) -> str:
     """The table of checks."""
-    return table(["Check", "Tolerance and why", "Result", ""], verdict_rows(verdicts))
+    return table(
+        [
+            "Check (compared against)",
+            "Tolerance and why",
+            "Result",
+            "Where a difference comes from",
+            "Verdict",
+        ],
+        verdict_rows(verdicts),
+    )  # noqa: E501
 
 
 def figure_block(context: SiteContext, name: str, caption: str) -> str:
     """A figure from the plots folder."""
-    return figure(context.copy_figure(PLOTS.format(name=name)), caption, caption)
+    plain = re.sub(r"<[^>]+>", "", caption)
+    return figure(context.copy_figure(PLOTS.format(name=name)), caption, plain)
 
 
 def delivered_range(result: dict, kind: str, place: str) -> tuple[float, float]:
@@ -110,7 +123,7 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
     dll_v = vd.dll_summary(vd.dll_verdicts(dll))
     through_v = vd.through_focus_verdicts(through)
     cousa_v = vd.cousa_verdicts(cousa)
-    everything = model_v + patent_v + delivered_v + paraxial_v + dll_v + through_v + cousa_v
+    everything = patent_v + delivered_v + paraxial_v + dll_v + through_v + cousa_v
     failures, passes = vd.count(everything)
     pending = sum(v.word == "PENDING" for v in everything)
     differences = sum(v.word in ("DIFFERS", "SAME") for v in everything)
@@ -138,7 +151,6 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
             "ideal_same_aperture",
         )
     }
-    patents_20x = patents["objectives"]["olympus_xlumplfln20xw"]
     dll_example = dll["convention_example"]
     through_tolerance = through["tolerances"]["pupil_mapping_relative"]
 
@@ -148,8 +160,7 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "that fills the back aperture. How the ray angle in the sample "
         "(<i>&theta;</i>, in a medium of index <i>n</i>) turns into a height <i>h</i> in the "
         "back aperture is the whole question. A paraxial ideal lens of focal length "
-        "<i>f</i> gives the <b>tangent</b> law, <i>h</i> = <i>f</i> tan <i>&theta;</i> (with "
-        "<i>n f</i> in a medium). A real microscope objective is designed to obey the "
+        "<i>f</i> gives the <b>tangent</b> law, <i>h</i> = <i>n f</i> tan <i>&theta;</i>. A real microscope objective is designed to obey the "  # noqa: E501
         "<b>Abbe sine condition</b>, <i>h</i> = <i>n f</i> sin <i>&theta;</i>, because that is what "
         "keeps a small off-axis patch of the image free of coma. The sine law caps the height at "
         "<i>n f</i> sin <i>&theta;</i><sub>max</sub> = <i>f</i> NA, whatever the medium, so the back "
@@ -159,12 +170,12 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "datasheet alone: focal length (or magnification), NA, the immersion index and, "
         "optionally, a working distance, a pupil size and a field limit. It needs no lens "
         "prescription, so it can stand for an objective whose design is not public, and "
-        "it is the model to use for such an objective.</p>"
+        "the question this page answers is how far that gets you.</p>"
     ) + figure_block(
         context,
         "idea",
         f"<b>The two mappings.</b> (a) Rays leaving a point focus in water (f {datasheet['focal_length_mm']} mm, "
-        f"NA {datasheet['numerical_aperture']}) at several angles: the aplanatic objective (solid) sends "
+        "NA 0.94) at several angles: the aplanatic objective (solid) sends "
         "each to the height n f sin(theta), the ideal lens (dashed) to n f tan(theta). "
         "(b) The height at the back aperture, in units of n f, against the ray angle. The "
         "curves part company as the angle grows, so at a high NA the ideal lens needs a "
@@ -183,8 +194,8 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "The <i>plane</i> path measures to a plane wave behind the objective. The "
         "<i>sphere</i> path measures only to the reference sphere about the object point and "
         "continues from there. The sphere path leaves a term (<i>Y</i>&middot;<i>u</i>)&sup2;/(2 <i>f</i>) "
-        "that is not a property of any real objective: it would show several waves of coma-like "
-        "error at 1 mm of field. The plane path is RayCrafter's choice. Panel b of the figure "
+        "that is not a property of any real objective: it would show up to about 15 waves of "
+        "defocus-like (field-curvature) wavefront error at 1 mm of field (panel b of the figure below). The plane path is RayCrafter's choice. Panel b of the figure "  # noqa: E501
         "in the next section shows the sphere path's wavefront next to it.</p>"
         "<p><b>The field limit.</b> A datasheet gives a field of view, not how the light is cut off "
         "towards its edge. By default there is no limit (every ray inside the NA cone passes). "
@@ -203,6 +214,28 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
             "error, no cover-glass or tissue correction): it is the baseline against which "
             "a real design's residuals are measured, which is how the page uses it.</p>",
             kind="warn",
+        )
+        + more_detail(
+            "<ul>"
+            "<li><b>Aplanatic</b>: obeys the Abbe sine condition, so it is free of coma for a small field.</li>"
+            "<li><b>Chief ray, telecentric</b>: the model treats every field point as if its own central ray "
+            "left parallel to the axis tilted by tan <i>&alpha;</i> = <i>Y</i>/<i>f</i> (<i>Y</i> the "
+            "object height), with the sine law applied about that ray. This is the assumption of the model.</li>"
+            "<li><b>Pupil position error</b>: how far, at the back focal plane, a ray of the model lands from "
+            "where the real design's ray lands, as a fraction of the marginal-ray height <i>f</i> NA; the worst "
+            "over the rays of the NA cone.</li>"
+            "<li><b>Accepted share of the NA cone</b>: of the rays leaving an object point inside the NA cone, "
+            "the fraction that gets through the objective; the <b>rated field radius</b> is the datasheet's "
+            "field of view.</li>"
+            "<li><b>Herschel condition</b>: the condition for a point on the axis to stay free of spherical "
+            "aberration when the object moves along the axis; it is incompatible with the sine condition, so "
+            "an aplanat cannot be right at every focus.</li>"
+            "<li><b>Marechal, Strehl</b>: an RMS wavefront error of 1/14 wave gives a Strehl ratio of 0.8, "
+            "the usual limit of diffraction-limited imaging.</li>"
+            "<li><b>FrontAperture, FieldFalloff</b>: the two optional field limits above. "
+            "<b>Stand-in</b>: the datasheet model put in the place of the patent objective in the "
+            "phantom. <b>Black box</b>: a vendor's compiled Zemax model without the prescription.</li></ul>",
+            "Terms used on this page",
         )
         + more_detail(
             "<p>Take the object point at <b>Y</b> and a ray with unit direction <b>u</b> = (sin "
@@ -228,7 +261,15 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "marked <b>DIFFERS</b> compares two models that are meant to differ (the paraxial lens), so "
         "it is a measurement and not a pass or fail. <b>PENDING</b> rows wait for a Zemax run. "
         "Rows that use a table fed from the answer (a calibrated check) are marked INFO and "
-        "are in no count.</p>"
+        "are in no count. The eight code checks of section 4 (identities of the implementation) "
+        "are not in the table or the tally. The tally counts rows, and a row that covers four "
+        "objectives fails if any one does. A FAIL against a real design usually means the "
+        "datasheet model cannot carry that design's own residual (see the last column), not "
+        "that the model is coded wrongly. The reference in each case is a patent prescription "
+        "or a surrogate fitted to Zemax rays, not a measurement. Several passes compare the model with "
+        "itself or with the surrogate (the DLL's directions and flat wavefront, the Cousa box against "
+        "Zemax's own trace, the Cousa acceptance without a field limit, which cannot fail); the passes "
+        "against outside data are the on-axis sine condition and the Cousa mapping, wavefront and stop to 3&deg;.</p>"
         + tally(
             [
                 (str(failures), "checks failing", "bad"),
@@ -243,29 +284,30 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
     choose = callout(
         "When to use which model",
         "<ul>"
-        f"<li><b>Aplanatic (this model)</b>, when you have a datasheet and not a design. It matches the "
-        f"real objectives' pupil mapping on axis to under 0.3 % of f NA and the back aperture "
-        f"to {percent(abs(patents_20x['on_axis']['back_aperture_diameter_model_mm'] / patents_20x['on_axis']['back_aperture_diameter_sine_mm'] - 1), 1)} "  # noqa: E501
-        "(the 20&times;). Its weaknesses are in the field: without a field limit it passes "
-        "light the real objective cuts off, and through focus it is only paraxially right.</li>"
-        "<li><b>Paraxial ideal lens</b>, when the question is about the ideal lens, "
-        f"or at a low NA. Below an NA of {dry['back_aperture']['0.05']:.2f} in air "
+        "<li><b>Aplanatic (this model)</b>, when you have a datasheet and not a design, for the "
+        "<i>pupil geometry</i>: on axis it matches the real objectives' pupil mapping to under "
+        "0.3 % of f NA and, for the 20x, the back aperture to 0.13 %, and the paraxial lens does not "
+        "(section 5). It is also only a first-order model of the field: off axis, through focus and in absolute light it is weaker: without a field "  # noqa: E501
+        "limit it passes light the real objective cuts off, a datasheet front aperture does not "
+        "follow the real vignetting, and the light delivered from the phantom is 14 to 46 % above "
+        "the patent model's (section 6). Use it with a field limit measured or taken from a design.</li>"
+        "<li><b>Paraxial ideal lens</b>, at a low NA or when the ideal lens is the question. "
+        f"Below an NA of {dry['back_aperture']['0.05']:.2f} in air "
         f"({water['back_aperture']['0.05']:.2f} in water) its back aperture is within 5 % of "
-        "the aplanat's. Above that it is the wrong shape: the pupil is too wide, the light is "
-        "spread unlike a real objective, and its numbers for a high-NA objective are "
-        "an artefact of the tangent law.</li>"
-        "<li><b>Patent design or black box</b>, when the design exists: it carries the "
-        "real residuals (the wavefront, the vignetting, the distortion) that the aplanat "
-        "lacks. The comparison of section 6 says how large those are, so you can judge when "
-        "the datasheet model is not enough.</li></ul>",
+        "the aplanat's. Above that its pupil is too wide and the light is spread unlike a real "
+        "objective. At the objective's own back aperture it delivered a detector number near the "
+        "patent model's here, but by a cancellation (section 5), tested for one objective only.</li>"
+        "<li><b>Patent design or black box</b>, when the design exists: it carries the real "
+        "residuals (wavefront, vignetting, distortion) that the aplanat lacks. Section 6 says how "
+        "large those are.</li></ul>",
         kind="info",
     )
 
     # ------------------------------------------------------------------ section 4
     checks = (
         "<p>Before comparing with anything, the model is checked against what it is "
-        "defined to do. Every check is far inside its tolerance (panel a), and the tolerances "
-        "are rounding for identities. The coma test has a control: an ideal lens traced "
+        "defined to do. Every check is inside its tolerance (panel a), and the tolerances "
+        "are rounding for identities. These are code checks, not validation against anything real, so they are in no tally. The coma test measures the optical path: an ideal lens with the correct path also has none, so it does not separate the sine from the tangent law (that shows in the pupil mapping and the back aperture, section 5); it shows that the path is right, which the control, with Optiland's own path, is not. The coma test has a control: an ideal lens traced "  # noqa: E501
         "with Optiland's own optical path, which does show coma, so the test can fail.</p>"
     )
     checks += figure_block(
@@ -297,8 +339,8 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         f"the solid angle falls 5 % short at an NA of {dry['collected_solid_angle_at_same_aperture']['0.05']:.2f} "
         f"(air) and {water['collected_solid_angle_at_same_aperture']['0.05']:.2f} (water). The pupil "
         "irradiance of an isotropic emitter is tilted the other way: it rises "
-        "towards the edge for the aplanat and falls for the ideal lens, the edge being 36 % of the "
-        "centre in the 20x against 141 % (panel c). "
+        "towards the edge for the aplanat and falls for the ideal lens, the edge being 141 % of the "
+        "centre in the 20x for the aplanat against 36 % for the ideal lens (panel c). "
         f"The edge-to-centre ratio is 5 % off at an NA of {dry['pupil_edge_over_centre']['0.05']:.2f} (air) "
         f"and {water['pupil_edge_over_centre']['0.05']:.2f} (water).</p>"
     )
@@ -315,13 +357,13 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "say why that comparison is not made.",
     )
     paraxial_text += (
-        "<p><b>PSF and MTF.</b> The point-spread function depends on the pupil weighting "
-        "and the cone. At the same back aperture the two models give nearly the same PSF "
-        "(the full width at half maximum differs by about 1 % in the water case of the sweep) because the "
-        "cut-off, set by the NA, is the same; at the same cone the ideal lens appears sharper, which is "
-        "the tangent law claiming more bandwidth than 2 NA / wavelength allows. The "
-        "model that fixes the pupil height is therefore the one to use for a resolution "
-        "estimate.</p>"
+        "<p><b>PSF and MTF.</b> The point-spread function follows from the pupil weighting "
+        "and the cone. At the same back aperture the two models give MTFs of nearly the same "
+        "cutoff (panel d, solid and dashed). Widening the ideal lens until it passes the same cone "
+        "gives the dotted curve, which claims frequencies beyond the physical limit "
+        "2 NA / wavelength because the tangent law stretches the pupil. So the resolution "
+        "of an objective is not a reason to prefer the ideal lens, and the same-cone MTF "
+        "is not a meaningful comparison.</p>"
     )
     paraxial_text += (
         "<p><b>Light from the phantom.</b> The point comparison above is for a lone point. For the "
@@ -361,8 +403,10 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "(20x), 1.4 % (Nikon), 1.1 % (40x) and 0.8 % (UPLSAPO) at the rated field radius against a 1 % "
         "tolerance (panel b): three fail and the UPLSAPO passes. This is the real design's "
         "residual (its chief ray is not telecentric), not a flaw of the model's mapping. "
-        "<b>Back aperture.</b> The aplanat's 2 f NA agrees with each design's own to within 1 % "
-        "(panel d); the ideal lens needs 9 to 41 % more. <b>Wavefront.</b> At best focus the "
+        "<b>Back aperture.</b> The ideal lens needs 9 to 41 % more than the aplanat's 2 f NA "
+        "(panel d). Only the 20x has an independent figure for its own: its real marginal ray gives "
+        "a back aperture 0.13 % above 2 f NA (the other three designs' aperture is set equal to 2 f NA, "
+        "so it is not a test). <b>Wavefront.</b> At best focus the "
         "real objective's RMS wavefront is 0.10 to 0.46 waves at the field edge, above the 1/14 wave of "
         "Marechal (panel c); the aplanat's is 0 by construction. This is the real design's "
         "aberration, which a datasheet model cannot carry.</p>"
@@ -412,24 +456,26 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
     delivered_text = (
         "<p><b>Delivered light, the stand-in against the patent model.</b> The reproduction of "
         "the paper's Fig. 6 uses the Olympus patent objective. Here the patent objective of that "
-        f"model is replaced by a stand-in built from the datasheet values (f {datasheet['focal_length_mm']} mm, "
+        f"model is replaced by a stand-in built from datasheet-style values (f and working distance taken from the patent: f {datasheet['focal_length_mm']} mm, "  # noqa: E501
         f"NA {datasheet['numerical_aperture']}, water, working distance {datasheet['working_distance_mm']} mm) with everything "  # noqa: E501
         "behind the objective unchanged (the back focal plane put where the patent "
         "objective's is, the sample moved to match), and the light that gets to the "
-        "detector from the emitters at 0 to 1000 &micro;m is compared. Over the "
+        "detector from the emitters at 0 to 1000 &micro;m is compared (depth 0 is included here, so the ranges include an emitter with no tissue above it; the paraxial lens at the same cone is also clipped by the unchanged stops behind the objective). Over the "  # noqa: E501
         f"five depths the stand-in with no field limit delivers {detector['aplanatic']} of the patent model's "
         f"light to the detector ({back['aplanatic']} at the back aperture); with the "
         f"datasheet's front aperture {detector['aplanatic_datasheet_front_aperture']} "
         f"({back['aplanatic_datasheet_front_aperture']}); with a FieldFalloff built from the patent "
         f"model, {detector['aplanatic_calibrated_falloff']} ({back['aplanatic_calibrated_falloff']}), which "
-        "is calibrated on it and not an independent check. <b>The difference is mostly the "
-        "aplanatic baseline</b> (a datasheet model without the vignetting) <b>and the rest "
-        "is the real design's residual</b> that no datasheet gives. All of them fail the "
-        f"{percent(vd.DELIVERED_LIGHT_RELATIVE)} tolerance. The model is therefore good "
-        "for what it was built for (a trace of the light "
-        "into an objective, and the relative comparison of designs behind it) but "
-        "not for an absolute light budget of a high-NA objective without a measured "
-        "field limit.</p>"
+        "is calibrated on it and not an independent check. In the model's own terms, the "
+        "<b>aplanatic baseline</b> is a datasheet model with no vignetting and no aberration; the "
+        "<b>real design's residual</b> is what the patent model has beyond that (its vignetting "
+        "and distortion). The two are not separated numerically here: the FieldFalloff row removes "
+        "the vignetting and leaves "
+        f"{detector['aplanatic_calibrated_falloff']} at the detector, so the vignetting accounts for "
+        "most of the excess and what remains is of either sign. The uncalibrated variants fail "
+        f"the {percent(vd.DELIVERED_LIGHT_RELATIVE)} tolerance. The patent model's light falls "
+        "with depth faster than any uncalibrated stand-in's, and the datasheet model has no "
+        "means to reproduce that. This is one objective (the Olympus 20x) in one phantom.</p>"
     ) + figure_block(
         context,
         "delivered",
@@ -444,9 +490,10 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "is the box's 20 mm stop (2 f NA = 20 mm). To the datasheet's nominal 3&deg; scan "
         "the pupil mapping agrees to 0.51 % of f NA, the wavefront difference is the box's own "
         "aberration (0.060 waves against the 1/14 of Marechal), and the box's wavefront as "
-        "traced here agrees with Zemax's own to 0.0004 waves over Zemax's four fields. The datasheet-sized "
-        "front aperture loses light that the box does not (0.056 of the cone, over the 0.05 "
-        "tolerance), so the Cousa needs no field limit to 6&deg; on the surrogate. Beyond 3&deg; "
+        "traced here agrees with Zemax's own to 0.0004 waves over Zemax's four fields. The front aperture used "
+        "here is not from the datasheet's 20 mm working distance, which the model refuses (limit 17.3 mm): it is "
+        "a 19.98 mm stop at 17.3 mm. It loses light that the box does not (0.056 of the cone, over the 0.05 "
+        "tolerance), so on the surrogate the Cousa needs no field limit to 6&deg; (pending Zemax beyond 3&deg;). Beyond 3&deg; "  # noqa: E501
         "Zemax's file does not reach, so those numbers are marked pending (section 8).</p>"
     ) + figure_block(
         context,
@@ -469,7 +516,7 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
     # ------------------------------------------------------------------ section 7
     dll_text = (
         '<p>The MRC-LMB Zemax DLL (<a href="objective_dll.html">Objective DLL</a>) implements the aplanatic '
-        "mapping as a literal two-sphere rule. The rays are compared (its optical path is its "
+        "mapping for the ray positions as a literal two-sphere rule (not for the optical path: the wavefront its rays imply is flat, as the plane path's). The rays are compared (its optical path is its "  # noqa: E501
         "sag, not compared). The <b>directions agree</b> to rounding at every field, and the "
         "wavefront its rays imply is flat, which only the plane path reproduces. The "
         "<b>pupil positions differ</b> by 3.8 to 6.9 % of f NA at the field edge, over the 1 % "
@@ -505,9 +552,9 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
     pending_text = (
         "<p>Zemax's file for the Cousa reaches 3&deg;. The datasheet's field is wider, and on the "
         "surrogate the pupil mapping error exceeds the 1 % tolerance at 4 to 5&deg; "
-        f"(1.7 % of f NA) and the box's wavefront at 5&deg; ({cousa['fields'][-1]['rms_difference_from_box_waves']:.2f} waves) "  # noqa: E501
-        "is above Marechal. These are marked <b>pending Zemax</b>, not a verdict: the surrogate is "
-        "an extrapolation there. The evaluation <code>designs/blackbox/Cousa_wide_field</code> is "
+        f"(1.7 % of f NA) and, at 5&deg;, the box's wavefront ({cousa['fields'][-1]['rms_difference_from_box_waves']:.2f} waves) "  # noqa: E501
+        "is above Marechal (the mapping is also just over at 4&deg;: 1.02 %; the wavefront 0.09 waves). Three of the four pending rows would be FAIL on the surrogate. They are marked <b>pending Zemax</b>, not a verdict, because the surrogate is "  # noqa: E501
+        "validated only to 3&deg; and an extrapolation beyond. The wavefront here is at the box's fixed focus; at best focus the box's own aberration is 0.01 to 0.016 waves to 3&deg;, so the 0.06 of the nominal scan is mostly defocus and a stricter wavefront tolerance (the 0.01 of the original issue) would fail it. The evaluation <code>designs/blackbox/Cousa_wide_field</code> is "  # noqa: E501
         f'prepared (<a href="{EVALUATION.replace("/designs/from_raycrafter", "")}">evaluation</a> PR #186) and '
         "awaits a Zemax run by Rob; the verdict at 4 to 5&deg; is added then.</p>"
     )
