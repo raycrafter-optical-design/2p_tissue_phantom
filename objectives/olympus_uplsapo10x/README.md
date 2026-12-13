@@ -23,9 +23,8 @@ a product. Treat this as "an Olympus 10x/0.4 plan apochromat of that generation"
   JP 2004-248065 (2004-08-27), granted 2007-01-02. Google Patents status: Expired - Lifetime.
   The patent is from before 2010 (the preference in issue #2 was for later ones); its worked
   examples close to 0.002 % in F and 0.01 % in WD (below), which is the evidence that matters.
-- Read from the PDF on Google Patents (columns 13 and 14, **page images**, read digit by digit)
-  and from Google's text of the patent (which has OCR mistakes, e.g. in embodiment 4's last
-  row). The tables and the imaging lens printed there were put in `us7158310_*_as_printed.csv`.
+- Read from the PDF on Google Patents (columns 12 to 14, **page images**, read digit by digit)
+  and from Google's text of the patent (whose text differs from the page in places). The tables and the imaging lens printed there were put in `us7158310_*_as_printed.csv`.
 - **Embodiments 4 (default) and 5**, both F = 18 mm, 10x, NA 0.4, FN 26.5, are transcribed
   (the first composition: surfaces r1 to r15, nine glasses, 15 surfaces). Embodiments 1 to 3 are
   4x/0.16 (f 45 or 18), 6 to 8 are 40x/0.9 (second composition): **not transcribed**. The
