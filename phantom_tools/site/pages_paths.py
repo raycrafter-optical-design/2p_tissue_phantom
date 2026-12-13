@@ -539,6 +539,21 @@ def patent_objectives_page(context: SiteContext) -> Page:
                 + cite(entries, "Nikon 16x and Olympus 40x"),
             ),
             section(
+                "others",
+                "Other reference objectives",
+                "<p>The <b>Olympus UPLSAPO10X</b> (10×/0.4, dry, US 7,158,310 embodiment 4; "
+                "the match to the product is not confirmed) is a fourth patent objective, built "
+                "from its prescription; it is not in the evaluation snapshot above. "
+                + source_link("objectives/olympus_uplsapo10x", "objectives/olympus_uplsapo10x")
+                + "</p><p>The <b>Pacific Optica Cousa</b> (10×/0.5, air) is the black-box tier: "
+                "the vendor publishes a Zemax black box and no prescription, so RayCrafter "
+                "traces it through a surrogate fitted to the box. What exists and where is in "
+                + source_link("objectives/pacific_optica_cousa", "objectives/pacific_optica_cousa")
+                + ". It is the case a datasheet-only virtual objective is for: the "
+                '<a href="virtual_objective.html#cousa">Virtual objective</a> page compares the '
+                f"two ({issue_link(7)}).</p>",
+            ),
+            section(
                 "use",
                 "How they are used here",
                 "<p>The Olympus 20× is the objective of the paper reproduction and of Z3, which "
