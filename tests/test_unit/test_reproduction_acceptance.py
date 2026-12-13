@@ -213,3 +213,87 @@ def test_readme_tables_regenerate_from_the_committed_json():
         block = text.split(start)[1].split(end)[0]
         source = str(path.relative_to(reproduce.design.REPRODUCTION_DIRECTORY))
         assert block == reproduce.readme_block(results, source)
+
+
+# ---------------------------------------------------------------- independent transmission (#73)
+
+
+@pytest.fixture
+def synthetic_transmission(monkeypatch):
+    """A made-up transmission record: 50 +- 2 %, so a place's light is halved."""
+    monkeypatch.setattr(
+        acceptance,
+        "independent_transmission",
+        lambda: {"transmittance_percent": 50.0, "uncertainty_percent": 2.0},
+    )
+
+
+def test_independent_factor_reading_and_ends(synthetic_transmission):
+    assert acceptance.independent_transmission_factor() == pytest.approx(0.50)
+    low = acceptance.independent_transmission_factor(acceptance.INDEPENDENT_END_SUFFIXES["low"])
+    high = acceptance.independent_transmission_factor(acceptance.INDEPENDENT_END_SUFFIXES["high"])
+    assert (low, high) == (pytest.approx(0.48), pytest.approx(0.52))
+
+
+def test_curve_times_the_independent_transmission(synthetic_transmission):
+    run = acceptance.find_run(synthetic_results(), acceptance.PRIMARY_DESIGN, 100)
+    _, plain, plain_error = acceptance.curve(run, "OBA", "emitted")
+    _, scaled, scaled_error = acceptance.curve(
+        run, "OBA" + acceptance.INDEPENDENT_SUFFIX, "emitted"
+    )
+    assert scaled == pytest.approx(0.5 * plain)
+    assert scaled_error == pytest.approx(0.5 * plain_error)
+
+
+def test_independent_rows_are_the_eight_extra_checks(synthetic_transmission):
+    rows = acceptance.independent_rows(synthetic_results(), load_digitised())
+    assert len(rows) == 8
+    assert all(row["extra"] for row in rows)
+    assert all(row["check"].count(acceptance.INDEPENDENT_SUFFIX) == 1 for row in rows)
+    oba = next(row for row in rows if row["check"] == "Fig. 6b OBA x T (Evident)")
+    # The synthetic OBA sits on the paper's values, so halving it misses by half of them
+    assert not oba["passed"]
+    assert "fails across the uncertainty" in oba["detail"]
+    assert oba["worst_difference_points"] == pytest.approx(-7.7, abs=0.5)  # at T 52 %
+
+
+def test_independent_row_that_depends_on_the_uncertainty_fails(monkeypatch):
+    """Lowering T by its uncertainty moves one end past the tolerance: the row fails and says so."""
+    results = synthetic_results()
+    digitised = load_digitised()
+    run = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)
+    # Put the OBA 2.9 points above the digitised value at 100 % transmission
+    run["places"]["OBA"]["fraction_of_emitted"] = [
+        value + 0.029 for value in run["places"]["OBA"]["fraction_of_emitted"]
+    ]
+    monkeypatch.setattr(
+        acceptance,
+        "independent_transmission",
+        lambda: {"transmittance_percent": 100.0, "uncertainty_percent": 5.0},
+    )
+    row = next(
+        each
+        for each in acceptance.independent_rows(results, digitised)
+        if each["check"] == "Fig. 6b OBA x T (Evident)"
+    )
+    # reading: +2.9 passes; T 105 % raises it past 3 (the same values times 1.05); T 95 % passes
+    assert not row["passed"]
+    assert "depends on T" in row["detail"]
+
+
+def test_independent_rows_leave_the_verdict_rows_alone(synthetic_transmission):
+    results, digitised = synthetic_results(), load_digitised()
+    before = acceptance.acceptance_rows(results, digitised)
+    acceptance.independent_rows(results, digitised)
+    assert acceptance.acceptance_rows(results, digitised) == before
+    assert not any(row["extra"] for row in before)
+
+
+def test_the_committed_transmission_record_has_its_provenance():
+    record = acceptance.independent_transmission()
+    assert 0 < record["transmittance_percent"] < 100
+    assert 0 < record["uncertainty_percent"] < 5
+    assert record["wavelength_nm"] == 520.0
+    for key in ("graph_url", "graph_sha256", "page_url"):
+        assert record["source"][key]
+    assert record["how_read"] and record["caveats"]

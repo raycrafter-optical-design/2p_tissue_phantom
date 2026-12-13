@@ -26,7 +26,9 @@ depths are interpolated linearly. Disagreements are reported, failures first; no
 from __future__ import annotations
 
 import itertools
+import json
 import math
+from pathlib import Path
 
 import numpy as np
 
@@ -50,6 +52,11 @@ FIG_6C_CURVES = ("Optimised", "Lens 2 only", "HC125", "Lens 1 only", "No lenses"
 PRIMARY_DESIGN = "0 Optimised (paper)"
 TRANSMISSION_SUFFIX = " x T (MgF2)"  # a place's light times the objective's estimated transmission
 EXTRA_OBA_KEY = "OBA" + TRANSMISSION_SUFFIX
+# The manufacturer's transmission of the objective (#73): a place's light times its value at the
+# reading, or at the low / high end of its uncertainty.
+INDEPENDENT_FILE = Path(__file__).with_name("objective_transmission_independent.json")
+INDEPENDENT_SUFFIX = " x T (Evident)"
+INDEPENDENT_END_SUFFIXES = {"low": " x T (Evident low)", "high": " x T (Evident high)"}
 
 
 # ---------------------------------------------------------------- the results
@@ -82,6 +89,11 @@ def curve(run: dict, place: str, normalisation: str) -> tuple[np.ndarray, np.nda
     transmission (``run`` must hold ``objective_transmission_mgf2``).
     """
     depths = np.asarray(run["depths_um"], dtype=float)
+    for suffix in (INDEPENDENT_SUFFIX, *INDEPENDENT_END_SUFFIXES.values()):
+        if place.endswith(suffix):
+            factor = independent_transmission_factor(suffix)
+            values, errors = curve(run, place[: -len(suffix)], normalisation)[1:]
+            return depths, values * factor, errors * factor
     if place.endswith(TRANSMISSION_SUFFIX):
         factor = run["objective_transmission_mgf2"]
         values, errors = curve(run, place[: -len(TRANSMISSION_SUFFIX)], normalisation)[1:]
@@ -90,6 +102,24 @@ def curve(run: dict, place: str, normalisation: str) -> tuple[np.ndarray, np.nda
     values = 100.0 * np.asarray(entry[f"fraction_of_{normalisation}"], dtype=float)
     errors = 100.0 * np.asarray(entry[f"se_of_{normalisation}"], dtype=float)
     return depths, values, errors
+
+
+def independent_transmission() -> dict:
+    """The manufacturer's transmission record (``objective_transmission_independent.json``):
+    its source, the value at 520 nm and its uncertainty, both in percent."""
+    return json.loads(INDEPENDENT_FILE.read_text())
+
+
+def independent_transmission_factor(suffix: str = INDEPENDENT_SUFFIX) -> float:
+    """The transmission as a fraction (0-1): the reading for ``INDEPENDENT_SUFFIX``, or the
+    reading minus / plus its uncertainty for the "low" / "high" suffix."""
+    record = independent_transmission()
+    percent = record["transmittance_percent"]
+    if suffix == INDEPENDENT_END_SUFFIXES["low"]:
+        percent -= record["uncertainty_percent"]
+    elif suffix == INDEPENDENT_END_SUFFIXES["high"]:
+        percent += record["uncertainty_percent"]
+    return percent / 100.0
 
 
 # ---------------------------------------------------------------- one digitised point
@@ -229,16 +259,19 @@ def fig_5a_rows(
     return rows
 
 
-def fig_6b_rows(results: dict, digitised: dict, extra: bool = False) -> list[dict]:
+def fig_6b_rows(
+    results: dict, digitised: dict, extra: bool = False, suffix: str = TRANSMISSION_SUFFIX
+) -> list[dict]:
     """Fig. 6b: each place, share of all light emitted, l_s 100 um, the Optimised path; with
-    ``extra`` every place behind the OFA times the objective's estimated transmission."""
+    ``extra`` every place behind the OFA times the objective's transmission (``suffix``: the
+    MgF2 estimate by default)."""
     rows = []
     for entry in _figure(digitised, "6b"):
         place = entry["place"]
         if extra and place == "OFA":
             continue
         if extra:
-            place += TRANSMISSION_SUFFIX
+            place += suffix
         run = find_run(results, PRIMARY_DESIGN, entry["l_s_um"])
         depths, values, errors = curve(run, place, "emitted")
         result = compare_curve(depths, values, errors, entry["points"], FIG_5A_6B_TOLERANCE)
@@ -417,6 +450,56 @@ def extra_rows(results: dict, digitised: dict) -> list[dict]:
         + fig_6b_rows(results, digitised, extra=True)
         + fig_5b_rows(results, digitised, whole_curves=True)
     )
+
+
+def independent_rows(results: dict, digitised: dict) -> list[dict]:
+    """Extra, labelled rows: the eight OBA-offset checks (Fig. 5a OBA at each l_s; Fig. 6b OBA,
+    Dichroic, Lens 1, Lens 2, Detector) with the places times the manufacturer's transmission
+    of the objective (#73). Not the verdict: the uncorrected rows stay the main ones.
+
+    Each check is evaluated at the transmission's reading and at its low and high ends
+    (reading minus / plus its uncertainty). It passes only if it passes at all three; the row's
+    worst difference is the largest of the three, and its detail says when the outcome depends
+    on where in the uncertainty the true value lies.
+    """
+    record = independent_transmission()
+    suffixes = {
+        "low": INDEPENDENT_END_SUFFIXES["low"],
+        "nominal": INDEPENDENT_SUFFIX,
+        "high": INDEPENDENT_END_SUFFIXES["high"],
+    }
+    by_end = {
+        end: fig_5a_rows(results, digitised, "OBA" + suffix, extra=True)
+        + fig_6b_rows(results, digitised, extra=True, suffix=suffix)
+        for end, suffix in suffixes.items()
+    }
+    rows = []
+    for index, nominal_row in enumerate(by_end["nominal"]):
+        variants = {end: by_end[end][index] for end in suffixes}
+        worst = max(variants.values(), key=lambda each: abs(each["worst_difference_points"]))
+        passes = [each["passed"] for each in variants.values()]
+        if all(passes):
+            outcome = "passes across the uncertainty"
+        elif not any(passes):
+            outcome = "fails across the uncertainty"
+        else:
+            outcome = "depends on T within its uncertainty (counted as FAIL)"
+        differences = " / ".join(
+            f"{each['worst_difference_points']:+.1f}" for each in variants.values()
+        )
+        check = nominal_row["check"]  # already names the transmission (the place's suffix)
+        rows.append(
+            {
+                **worst,
+                "check": check,
+                "passed": all(passes),
+                "detail": f"{outcome}. T = {record['transmittance_percent']:g} ± "
+                f"{record['uncertainty_percent']:g} %; worst difference (points) at T low / "
+                f"reading / high: {differences}",
+                "extra": True,
+            }
+        )
+    return rows
 
 
 def sensitivity_rows(results: dict, digitised: dict) -> list[dict]:

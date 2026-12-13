@@ -48,6 +48,8 @@ PASS_MARKER = "o"
 FAIL_MARKER = "X"
 GRID = {"color": "#e7e7e7", "linewidth": 0.6}
 CALIBRATED_LABEL = "ours × T(MgF₂): calibrated, not independent (#45; in no verdict)"
+INDEPENDENT_COLOUR = COLOURS[5]
+INDEPENDENT_LABEL = "ours × T(Evident): manufacturer's curve ±1 point (#73; extra)"
 FIGURE_ORDER = ("5a", "5b", "6b", "6c")
 PAPER_DEPTH_LIMITS_UM = (-20.0, 1020.0)  # Figs 6b, 6c and 7b run 0-1000 um
 DPI = 130
@@ -198,6 +200,16 @@ def _calibrated(axes, x, values):
     axes.plot(x, values, color=OURS, linewidth=1.3, linestyle=(0, (4, 2)))
 
 
+def _independent(axes, x, run, place):
+    """Ours times the manufacturer's transmission: the reading as a dotted line, its
+    uncertainty as a band between the low and high ends."""
+    low = acceptance.curve(run, place + acceptance.INDEPENDENT_END_SUFFIXES["low"], "emitted")[1]
+    high = acceptance.curve(run, place + acceptance.INDEPENDENT_END_SUFFIXES["high"], "emitted")[1]
+    reading = acceptance.curve(run, place + acceptance.INDEPENDENT_SUFFIX, "emitted")[1]
+    axes.fill_between(x, low, high, color=INDEPENDENT_COLOUR, alpha=0.3, linewidth=0)
+    axes.plot(x, reading, color=INDEPENDENT_COLOUR, linewidth=1.3, linestyle=":")
+
+
 def _digitised(axes, points, colour=PAPER):
     """Open markers in the points' own x units; a range in x or y as a bar through the marker."""
     for point in points:
@@ -288,7 +300,9 @@ def _badge(prefix: str, row: dict, is_verdict: bool = True) -> tuple[str, str]:
     return verdict_text(row, prefix), colour
 
 
-def _legend(figure, tolerance=True, calibrated=False, extra_handles=(), columns=3):
+def _legend(
+    figure, tolerance=True, calibrated=False, extra_handles=(), columns=3, independent=False
+):
     """One legend for the figure, under it."""
     handles = [
         Line2D([], [], color=OURS, linewidth=2, label="ours (RayCrafter), ±1 SE band"),
@@ -307,6 +321,11 @@ def _legend(figure, tolerance=True, calibrated=False, extra_handles=(), columns=
         handles.append(
             Line2D([], [], color=OURS, linewidth=1.3, linestyle=(0, (4, 2)), label=CALIBRATED_LABEL)
         )
+    if independent:
+        handles.append(
+            Line2D([], [], color=INDEPENDENT_COLOUR, linewidth=1.3, linestyle=":",
+                   label=INDEPENDENT_LABEL)
+        )  # fmt: skip
     handles += list(extra_handles)
     figure.legend(
         handles=handles, loc="outside lower center", ncol=columns, fontsize=8.5, frameon=False
@@ -387,18 +406,22 @@ def fig_5a(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                 trend = f"Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s {nominal} um"
                 _, calibrated, _ = acceptance.curve(run, acceptance.EXTRA_OBA_KEY, "emitted")
                 _calibrated(main, depths / l_s, calibrated)
+                _independent(main, depths / l_s, run, place)
+                independent_row = row_named(
+                    extras, f"Fig. 5a OBA{acceptance.INDEPENDENT_SUFFIX}, l_s {nominal} um"
+                )
                 label_at = 6.0  # depth / l_s, clear of the digitised points at 0, 2-3 and 10
                 main.annotate(
                     "× T: calibrated,\nnot independent", fontsize=7, color=OURS, va="top",
                     xy=(label_at, np.interp(label_at * l_s, depths, calibrated)), ha="center",
                     xytext=(0, -5), textcoords="offset points",
                 )  # fmt: skip
-            _heading(
-                main, f"{place}, l_s {l_s:g} um (paper's {nominal})",
-                [_badge("", point_row), _badge("trend: ", row_named(rows, trend))],
-            )  # fmt: skip
+            lines = [_badge("", point_row), _badge("trend: ", row_named(rows, trend))]
+            if place != "OFA":
+                lines.append(_badge("extra × T(Evident): ", independent_row, is_verdict=False))
+            _heading(main, f"{place}, l_s {l_s:g} um (paper's {nominal})", lines, reserve=3)
     _axis_labels(panels, 3, 2, "depth / l_s", "% of all light emitted")
-    _legend(figure, calibrated=True)
+    _legend(figure, calibrated=True, independent=True)
     _title(figure, "Fig. 5a: light at the OFA (top) and the OBA (bottom)", results)
     return _save(figure, path, [residual for _, residual in panels], differences, tolerance)
 
@@ -472,9 +495,12 @@ def fig_6b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
         if place != "OFA":  # behind the objective: times its estimated transmission
             calibrated = acceptance.curve(run, place + acceptance.TRANSMISSION_SUFFIX, "emitted")
             _calibrated(main, depths, calibrated[1])
-        _heading(main, place, lines)
+            _independent(main, depths, run, place)
+            independent_row = row_named(extras, f"Fig. 6b {place}" + acceptance.INDEPENDENT_SUFFIX)
+            lines.append(_badge("extra × T(Evident): ", independent_row, is_verdict=False))
+        _heading(main, place, lines, reserve=3)
     _axis_labels(panels, 3, 2, "depth (um)", "% of all light emitted")
-    _legend(figure, calibrated=True)
+    _legend(figure, calibrated=True, independent=True)
     l_s = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)["l_s_um"]
     _title(figure, f"Fig. 6b: each place of the Optimised path, l_s {l_s:g} um", results)
     return _save(figure, path, [residual for _, residual in panels], differences, tolerance)
@@ -723,7 +749,9 @@ def draw_all(results: dict, digitised: dict, folder: Path) -> list[Path]:
     """Every figure, as ``<mode>_*.png`` in ``folder`` (the overview first); return the files."""
     mode = results["mode"]
     rows = acceptance.acceptance_rows(results, digitised)
-    extras = acceptance.extra_rows(results, digitised)
+    extras = acceptance.extra_rows(results, digitised) + acceptance.independent_rows(
+        results, digitised
+    )
     paths = [overview(results, rows, folder / f"{mode}_overview.png")]
     for name, draw in (
         ("fig_5a", fig_5a), ("fig_5b", fig_5b), ("fig_6b", fig_6b), ("fig_6c", fig_6c),

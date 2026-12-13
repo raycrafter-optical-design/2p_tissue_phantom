@@ -1,0 +1,17 @@
+{
+  "objective": "Olympus / Evident XLUMPLFLN20XW (20x, NA 1.0, FN 22, WD 2.0 mm, water immersion)",
+  "source": {
+    "publisher": "Evident (formerly Olympus Life Science), manufacturer's published curve",
+    "document": "Objective data sheet for XLUMPLFLN20XW, graph 'Transmittance' (300-1000 nm, % against nm)",
+    "graph_url": "https://lifescience.evidentscientific.com.cn/data/Image/Content/Objective-Graph/chart_XLUMPLFLN20XW.jpg",
+    "graph_sha256": "7290e70830a8e163f18f46f7a5cdb31dad2f310aa6143b84e0b17fcdb02603da",
+    "page_url": "https://lifescience.evidentscientific.com.cn/en/objectives/detail/0-DIRECTORY::DirFrontend-itemId.511706543.html",
+    "same_graph_shown_on": "https://evidentscientific.com/en/products/n2699600/n2699600 ('20X Objective NA 1.0 FN 22.0 WD 2.0 mm', image alt 'transmittance')",
+    "retrieved": "2026-12-13"
+  },
+  "wavelength_nm": 520.0,
+  "transmittance_percent": 78.9,
+  "uncertainty_percent": 1.0,
+  "how_read": "Digitised from the plotted curve (no table is published): pixel centre of the red line at 520 nm, with the axes calibrated on the 300 and 1000 nm and the 0 and 100 % gridlines of the 1242 x 821 px image. Neighbouring wavelengths read the same way: 500 nm 77.9 %, 510 nm 78.4 %, 530 nm 79.3 %, 540 nm 79.5 %; the curve peaks near 80 % at about 550 nm. The reading is good to about 0.5 points (line width 1.1 points, 1 px = 0.16 points); the uncertainty is set to +-1.0 point to include that and the rounding.",
+  "caveats": "The manufacturer does not say how the curve was measured (typical or per unit, which light geometry, whether it includes the front-lens and cemented surfaces for a collimated beam). It is the real objective's figure, not the paper's Zemax model's. It is not fitted to Zinter & Levene or to this reproduction."
+}

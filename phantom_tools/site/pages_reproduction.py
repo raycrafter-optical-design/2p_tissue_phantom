@@ -174,14 +174,16 @@ def reproduction_page(context: SiteContext) -> Page:
     failing, total = count_failures(rows)
     failing_patent, _ = count_failures(rows_patent)
     transmission = in_focus["objective_transmission"]
+    independent = acceptance.independent_transmission()
 
     causes = callout(
         f"{failing} of {total} checks fail (in focus on the emitter)",
         "<p>Grouped by cause (all kept as fails):</p><ul>"
         "<li><strong>Objective surface loss</strong> (" + issue_link(45) + "): the OBA and the "
         "places behind it are 5–7 points high. Our shares are geometric; times the estimated MgF₂ "
-        f"transmission (T ≈ {transmission['mgf2_single_layer']:.2f}) they are within 3 points "
-        "(extra table, not a verdict).</li>"
+        f"transmission (T ≈ {transmission['mgf2_single_layer']:.2f}) they are within 3 points, and "
+        f"so they are times Evident's published transmission ({independent['transmittance_percent']:g} %) "
+        "(extra tables, not verdicts).</li>"
         "<li><strong>Fig. 5b shape at 1000 um:</strong> ours has no wide-angle tail; the paper's "
         "is probably non-imaged light around the front lens.</li>"
         "<li><strong>Paths behind the dichroic</strong> (Lens 2 only, HC125, Lens 1 only, and "
@@ -306,6 +308,26 @@ def reproduction_page(context: SiteContext) -> Page:
                     + acceptance_table(acceptance.extra_rows(in_focus, digitised))
                     + cite(entries, "WP5 objective transmission"),
                     "Extra: × T (MgF₂) and every Fig. 5b point",
+                )
+                + drilldown(
+                    "<p>The eight OBA-offset checks with each place times the manufacturer's "
+                    f"transmission of the objective at 520 nm ({independent['transmittance_percent']:g}"
+                    f" ± {independent['uncertainty_percent']:g} %, read from Evident's published "
+                    "curve for the XLUMPLFLN20XW). A row passes only if it passes across the "
+                    "uncertainty. Extra rows, not verdicts: the checks above stand "
+                    f"({issue_link(73)}).</p>"
+                    + acceptance_table(acceptance.independent_rows(in_focus, digitised))
+                    + more_detail(
+                        "<p>"
+                        f'<a href="{escape(independent["source"]["graph_url"])}">Source graph</a>. '
+                        + escape(independent["how_read"])
+                        + " "
+                        + escape(independent["caveats"])
+                        + "</p>",
+                        "Source, how it was read, caveats",
+                    )
+                    + cite(entries, "manufacturer's curve"),
+                    "Extra: × T (Evident), the manufacturer's transmission (8 checks)",
                 )
                 + drilldown(
                     sensitivity_table(acceptance.sensitivity_rows(in_focus, digitised))

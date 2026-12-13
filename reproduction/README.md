@@ -44,6 +44,11 @@ Fig. 5b uses RayCrafter's `scattered_rays_at` at the dichroic's plane. The detec
   probably 1–3 % optimistic. RayCrafter cannot coat an imported lens yet (raycrafter#316); its own
   uncoated value is given beside the estimate. These curves are shown beside the geometric ones,
   never in a verdict (#45; Rob's decision).
+- "× T (Evident)" (#73) multiplies the same places by Evident's published transmission of the
+  XLUMPLFLN20XW at 520 nm (78.9 ± 1.0 %, digitised from their graph;
+  `objective_transmission_independent.json` holds the source and how it was read).
+  `acceptance.independent_rows` re-runs the eight OBA-offset checks at T and at its ends; a row
+  passes only if it passes at all three. Extra rows with their own PASS/FAIL, not the verdict.
 - Tolerances are the plan's §WP5; the trend tolerances are in `acceptance.py` and `log.md`
   (proposed, awaiting Rob). Fig. 6c ordering ignores pairs the paper puts within 4 points of each
   other. The Optimised fall over 0–1000 um must be within 5 points of the digitised fall (13.4 %),
