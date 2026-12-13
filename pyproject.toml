@@ -10,7 +10,7 @@ version = "0.1.0"
 # Move the pin to evaluate a newer commit, then re-run the analyses.
 dependencies = [
   "optiland>=0.6.3,<0.7",
-  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@43e7aa4733ab37fb5ee2ea156a4806858b58a3d5",
+  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@b8c2c28e281595c5a20b5f167ec69decac8c13e7",
   "numpy",
   "scipy",
   "matplotlib",
@@ -36,7 +36,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["phantom_tools*", "reproduction*", "user_designs*", "simple_model*", "virtual_objective*"]
+include = ["phantom_tools*", "reproduction*", "user_designs*", "simple_model*", "objective_validation*"]
 
 [tool.pytest.ini_options]
 filterwarnings = [

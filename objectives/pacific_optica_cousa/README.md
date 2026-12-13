@@ -16,7 +16,7 @@ public or measured on the box.
 | Zemax's numbers for the box (RMS wavefront, Strehl, RMS spot against field; chief ray) | `zemax_reference_values.json` here, copied from the `evaluation` repository's reference output (commit `057a246c`, `designs/blackbox/Cousa/Zemax_reference_output/own_fields/`, OpticStudio 24.1.3, 2026-12-06) |
 | The vendor's black box and the evaluation of RayCrafter's surrogate against it | `evaluation/designs/blackbox/Cousa/` (`design.json`, `zemax_analyses.md`) |
 | The RayCrafter part: a polynomial surrogate fitted to rays Zemax traced through the box | `raycrafter.lenscatalog.whitebox`, part name "Pacific Optica Cousa" (read with `whitebox.surrogate("Pacific Optica Cousa")`) |
-| Comparison with a datasheet-only virtual objective | `virtual_objective/validation/cousa.py`, result `virtual_objective/results/cousa.json`, page `docs/virtual_objective.html` |
+| Comparison with a datasheet-only virtual objective | `objective_validation/cousa.py`, result `objective_validation/results/cousa.json`, page `docs/aplanatic_objective.html` |
 
 The vendor's file is not copied here (its licence is the vendor's); fetch it from the link above.
 

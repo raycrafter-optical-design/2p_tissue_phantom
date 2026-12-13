@@ -25,7 +25,7 @@ SITE_PAGES = (
     ("z3.html", "Z3"),
     ("objective_dll.html", "Objective DLL"),
     ("patent_objectives.html", "Patent objectives"),
-    ("virtual_objective.html", "Virtual objective"),
+    ("aplanatic_objective.html", "Aplanatic objective"),
     ("user_designs.html", "User designs"),
     ("simple_model.html", "Simple model"),
     ("assumptions.html", "Assumptions and log"),
@@ -120,7 +120,9 @@ def render_page(
 def chip(verdict: str) -> str:
     """A verdict chip: PASS green, FAIL/ERROR red, anything else (pending, superseded) amber."""
     word = verdict.upper()
-    kind = {"PASS": "ok", "FAIL": "bad", "ERROR": "bad", "INCOMPLETE": "bad"}.get(word, "warn")
+    kind = {"PASS": "ok", "SAME": "ok", "FAIL": "bad", "ERROR": "bad", "INCOMPLETE": "bad"}.get(
+        word, "warn"
+    )
     return f'<span class="chip {kind}">{escape(verdict)}</span>'
 
 

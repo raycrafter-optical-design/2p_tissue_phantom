@@ -1,0 +1,479 @@
+{
+ "acceptance": {
+  "datasheet_front_aperture_diameter_mm": 19.98,
+  "datasheet_front_aperture_distance_mm": 17.303187567613083,
+  "field_deg": [
+   0.0,
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0,
+   6.0
+  ],
+  "heights_mm": [
+   0.0,
+   0.3491012985643517,
+   0.6984153898349545,
+   1.0481555856608242,
+   1.3985362388702083,
+   1.7497732705184799,
+   2.1020847053135294
+  ],
+  "principal_sphere_rim_distance_mm": 17.32050807568877,
+  "shares": {
+   "box": [
+    1.0,
+    1.0000553147439777,
+    1.0002219119264544,
+    1.0005017799416926,
+    1.0008983337333133,
+    1.001416575098628,
+    1.0020633363113653
+   ],
+   "virtual_calibrated_falloff": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "virtual_datasheet_front_aperture": [
+    1.0,
+    0.9818533626864739,
+    0.9632420141715201,
+    0.9442982289839025,
+    0.924924015339421,
+    0.9054043799862783,
+    0.8853341696889879
+   ],
+   "virtual_no_field_limit": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "tolerance": 0.05,
+  "virtual_accepts_datasheet_working_distance": false,
+  "worst_absolute_difference": {
+   "virtual_calibrated_falloff": 0.002063336311365349,
+   "virtual_datasheet_front_aperture": 0.11672916662237742,
+   "virtual_no_field_limit": 0.002063336311365349
+  }
+ },
+ "box": {
+  "coverslip_thickness_mm": 0.17,
+  "front_focal_point_z_mm": -1.5217177151038421,
+  "glass_index": 1.508680160930162,
+  "name": "Pacific Optica Cousa",
+  "stop_radius_mm": 10.0,
+  "surrogate_focal_length_mm": 20.009723011022608,
+  "water_index": 1.3266788642905678,
+  "water_thickness_mm": 0.35,
+  "wavelength_um": 0.92
+ },
+ "datasheet": {
+  "effective_focal_length_mm": 20,
+  "entrance_pupil_diameter_mm": 20,
+  "immersion": "air",
+  "numerical_aperture": 0.5,
+  "working_distance_in_air_mm": 20
+ },
+ "fields": [
+  {
+   "accepted_fraction_of_grid": 1.0,
+   "chief_ray_direction_in_air_equivalent": 0.0,
+   "field_deg": 0.0,
+   "height_mm": 0.0,
+   "largest_sine_at_focus": 0.49130311834552765,
+   "pupil_mapping": {
+    "max_error_over_f_na": 0.000868329437740549,
+    "mean_shift_mm": [
+     -1.9595950376775042e-17,
+     -2.4067682003737478e-17
+    ],
+    "rms_error_over_f_na": 0.0004953151833184712
+   },
+   "rms_difference_from_box_waves": 0.05779459544196534,
+   "rms_spot_um": {
+    "box_about_centroid": 0.6106959542746137,
+    "virtual": 0.0
+   },
+   "rms_wavefront_waves": {
+    "aplanatic": 2.765054432355942e-12,
+    "box": 0.05779459544234735,
+    "box_best_focus": 0.009535722517905026
+   }
+  },
+  {
+   "accepted_fraction_of_grid": 1.0,
+   "chief_ray_direction_in_air_equivalent": 0.0013245507705413034,
+   "field_deg": 1.0,
+   "height_mm": 0.3491012985643517,
+   "largest_sine_at_focus": 0.4916072539577901,
+   "pupil_mapping": {
+    "max_error_over_f_na": 0.0006825509373666395,
+    "mean_shift_mm": [
+     -2.4034848185768474e-13,
+     -0.0004705613827314072
+    ],
+    "rms_error_over_f_na": 0.00028567354120688775
+   },
+   "rms_difference_from_box_waves": 0.05815645200077654,
+   "rms_spot_um": {
+    "box_about_centroid": 0.615100011124194,
+    "virtual": 0.0
+   },
+   "rms_wavefront_waves": {
+    "aplanatic": 2.912874777419116e-12,
+    "box": 0.05815645200052982,
+    "box_best_focus": 0.014103085433583736
+   }
+  },
+  {
+   "accepted_fraction_of_grid": 1.0,
+   "chief_ray_direction_in_air_equivalent": 0.002284649512880411,
+   "field_deg": 1.732050807569,
+   "height_mm": 0.6047840270527378,
+   "largest_sine_at_focus": 0.49224574193762904,
+   "pupil_mapping": {
+    "max_error_over_f_na": 0.0010169755788868983,
+    "mean_shift_mm": [
+     -7.089441174030682e-13,
+     -0.001159953141057191
+    ],
+    "rms_error_over_f_na": 0.00046465438171050343
+   },
+   "rms_difference_from_box_waves": 0.058030672470123126,
+   "rms_spot_um": {
+    "box_about_centroid": 0.6033685817079341,
+    "virtual": 0.0
+   },
+   "rms_wavefront_waves": {
+    "aplanatic": 2.993815827374579e-12,
+    "box": 0.05803067246987692,
+    "box_best_focus": 0.01574329571717486
+   }
+  },
+  {
+   "accepted_fraction_of_grid": 1.0,
+   "chief_ray_direction_in_air_equivalent": 0.0032107369433450753,
+   "field_deg": 2.449489742783,
+   "height_mm": 0.8555545172487027,
+   "largest_sine_at_focus": 0.4932444017722824,
+   "pupil_mapping": {
+    "max_error_over_f_na": 0.003014318605966351,
+    "mean_shift_mm": [
+     -1.383043930152588e-12,
+     -0.0023742357162173564
+    ],
+    "rms_error_over_f_na": 0.0012632074602744999
+   },
+   "rms_difference_from_box_waves": 0.05762182590630769,
+   "rms_spot_um": {
+    "box_about_centroid": 0.5845787560505005,
+    "virtual": 0.0
+   },
+   "rms_wavefront_waves": {
+    "aplanatic": 2.942582026105788e-12,
+    "box": 0.05762182590611352,
+    "box_best_focus": 0.01121744760081244
+   }
+  },
+  {
+   "accepted_fraction_of_grid": 1.0,
+   "chief_ray_direction_in_air_equivalent": 0.00390752555726939,
+   "field_deg": 3.0,
+   "height_mm": 1.0481555856608242,
+   "largest_sine_at_focus": 0.49428071913004695,
+   "pupil_mapping": {
+    "max_error_over_f_na": 0.00508698435114769,
+    "mean_shift_mm": [
+     -2.0217460164854108e-12,
+     -0.0038097317719349598
+    ],
+    "rms_error_over_f_na": 0.002104366808010991
+   },
+   "rms_difference_from_box_waves": 0.0603521053289192,
+   "rms_spot_um": {
+    "box_about_centroid": 0.6505962287242231,
+    "virtual": 0.0
+   },
+   "rms_wavefront_waves": {
+    "aplanatic": 2.944632391340699e-12,
+    "box": 0.06035210532867126,
+    "box_best_focus": 0.012553946072313388
+   }
+  },
+  {
+   "accepted_fraction_of_grid": 1.0,
+   "chief_ray_direction_in_air_equivalent": 0.005132788090791401,
+   "field_deg": 4.0,
+   "height_mm": 1.3985362388702083,
+   "largest_sine_at_focus": 0.4968192188271009,
+   "pupil_mapping": {
+    "max_error_over_f_na": 0.010164062302396654,
+    "mean_shift_mm": [
+     -3.3737110584610136e-12,
+     -0.007902174097645511
+    ],
+    "rms_error_over_f_na": 0.004115700099322073
+   },
+   "rms_difference_from_box_waves": 0.09423387363851546,
+   "rms_spot_um": {
+    "box_about_centroid": 1.3214267306725387,
+    "virtual": 0.0
+   },
+   "rms_wavefront_waves": {
+    "aplanatic": 2.8973364158799317e-12,
+    "box": 0.09423387363831963,
+    "box_best_focus": 0.060466475471293815
+   }
+  },
+  {
+   "accepted_fraction_of_grid": 1.0,
+   "chief_ray_direction_in_air_equivalent": 0.006291671549054455,
+   "field_deg": 5.0,
+   "height_mm": 1.7497732705184799,
+   "largest_sine_at_focus": 0.5002977830421625,
+   "pupil_mapping": {
+    "max_error_over_f_na": 0.017121298751539667,
+    "mean_shift_mm": [
+     -4.819324826042135e-12,
+     -0.014457531805722037
+    ],
+    "rms_error_over_f_na": 0.0067781179882284185
+   },
+   "rms_difference_from_box_waves": 0.19118975580926714,
+   "rms_spot_um": {
+    "box_about_centroid": 2.877044025751588,
+    "virtual": 0.0
+   },
+   "rms_wavefront_waves": {
+    "aplanatic": 3.041519481956293e-12,
+    "box": 0.19118975580913533,
+    "box_best_focus": 0.1597055401938021
+   }
+  }
+ ],
+ "on_axis": {
+  "accepted": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "box_sine_over_na": [
+   -0.0,
+   0.04997573854823905,
+   0.09995167582863455,
+   0.14992797644685754,
+   0.1999047373594553,
+   0.2498819553111113,
+   0.29985949539205653,
+   0.3498370610500418,
+   0.3998141664591814,
+   0.4497901128009535,
+   0.4997639704391215,
+   0.5497345693128065,
+   0.5997005008959002,
+   0.6496601378854368,
+   0.6996116836571673,
+   0.7495532751553682,
+   0.7994831887816233,
+   0.8494002627645997,
+   0.8993048099120611,
+   0.949200696156296,
+   0.9991002936250944
+  ],
+  "largest_sine_at_stop_edge": 0.4995501468125472,
+  "max_abs_residual_over_f_na": 0.0008997063749055512,
+  "pupil_height_over_f_na": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   1.0
+  ],
+  "sine_mapping_diameter_mm": 20.0,
+  "sine_mapping_over_na": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   1.0
+  ],
+  "stop_diameter_mm": 20.0,
+  "tangent_mapping_over_na": [
+   0.0,
+   0.04998438232040614,
+   0.09987523388778448,
+   0.14957989648326844,
+   0.19900743804199786,
+   0.2480694691784169,
+   0.2966809058604893,
+   0.34476066350449647,
+   0.3922322702763681,
+   0.43902439024390244,
+   0.48507125007266594,
+   0.5303129660420848,
+   0.5746957711326909,
+   0.6181721446751163,
+   0.6607008494562121,
+   0.7022468831767834,
+   0.7427813527082074,
+   0.7822812806897034,
+   0.8207293546575958,
+   0.8581136291365753,
+   0.894427190999916
+  ]
+ },
+ "tolerances": {
+  "accepted_share_absolute": 0.05,
+  "marechal_rms_waves": 0.07142857142857142,
+  "pupil_mapping_relative": 0.01,
+  "zemax_wavefront_waves": 0.01
+ },
+ "zemax_reference": {
+  "_comment": "Numbers copied from the evaluation repository's Zemax reference output for the Cousa black box (not edited): evaluation/designs/blackbox/Cousa/Zemax_reference_output/own_fields/ (rms_wavefront_vs_field_curves.csv, strehl_vs_field_curves.csv, rms_spot_vs_field_curves.csv, fields.csv), made with OpticStudio 24.1.3 on 2026-12-06, evaluation commit 057a246c. Primary wavelength 0.92 um. The file's image space is 0.17 mm BK7 then 0.35 mm of water (RayCrafter's, as a model glass), the image 20.006 mm of air behind the box's output plane plus that. Reference for wavefront: centroid.",
+  "chief_ray_at_image": [
+   {
+    "direction_m": 0.0,
+    "field_deg": 0.0,
+    "y_mm": 0.0
+   },
+   {
+    "direction_m": 0.001722082888729418,
+    "field_deg": 1.732050807569,
+    "y_mm": 0.60455205086959
+   },
+   {
+    "direction_m": 0.0024201327613833723,
+    "field_deg": 2.449489742783,
+    "y_mm": 0.8544867163808454
+   },
+   {
+    "direction_m": 0.002945345814995223,
+    "field_deg": 3.0,
+    "y_mm": 1.0459415361749542
+   },
+   {
+    "direction_m": -0.002945345814995223,
+    "field_deg": -3.0,
+    "y_mm": -1.0459415361749542
+   }
+  ],
+  "effective_focal_length_mm": 20.00972284521099,
+  "field_deg": [
+   0.0,
+   0.75,
+   1.5,
+   2.25,
+   3.0
+  ],
+  "image_global_z_mm": 84.64209861226928,
+  "indices_at_0p92um": {
+   "BK7": 1.5086801609301619,
+   "water_model_glass": 1.3266780522020052
+  },
+  "own_fields": [
+   {
+    "field_deg": 0.0,
+    "rms_spot_um_centroid": 0.6095843223839535,
+    "rms_wavefront_waves_centroid": 0.057879741696974206
+   },
+   {
+    "field_deg": 1.732050807569,
+    "rms_spot_um_centroid": 0.6032632690453739,
+    "rms_wavefront_waves_centroid": 0.05846824972675775
+   },
+   {
+    "field_deg": 2.449489742783,
+    "rms_spot_um_centroid": 0.5773185929276353,
+    "rms_wavefront_waves_centroid": 0.05790861098795771
+   },
+   {
+    "field_deg": 3.0,
+    "rms_spot_um_centroid": 0.6244957368103434,
+    "rms_wavefront_waves_centroid": 0.059973914601985465
+   }
+  ],
+  "rms_spot_um_centroid": [
+   0.6097245121509475,
+   0.6139732594078317,
+   0.6102208219904254,
+   0.5822598749967581,
+   0.6247311895323582
+  ],
+  "rms_wavefront_waves_centroid": [
+   0.05788042345445636,
+   0.058240531232396635,
+   0.05856830271564347,
+   0.05798674563061616,
+   0.05997505554805112
+  ],
+  "strehl": [
+   0.8761146120413704,
+   0.874669487302907,
+   0.8733484277597984,
+   0.8756886221343203,
+   0.8676176507971922
+  ],
+  "wavelength_um": 0.92
+ }
+}
