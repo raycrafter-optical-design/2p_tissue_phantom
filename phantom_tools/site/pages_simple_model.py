@@ -214,7 +214,7 @@ def _finding_depth(context: SiteContext, comparison: dict, large: dict, small: d
         f"light at 1000 µm than at 100 µm in {large['rows'] - large['full_rises']} of "
         f"{large['rows']} rows, the simple model in {large['rows'] - large['simple_rises']}. With the 0.25 mm emitter "
         f"the simple model has more light at 1000 µm than at 100 µm in {small['simple_rises']} of "
-        f"{small['rows']} rows (the full model: {small['full_rises']}). Its glow is too narrow: "
+        f"{small['rows']} rows (the full model: {small['full_rises']}). Its glow is narrower: "
         f"at {glow['depth_um']:g} µm the median radius is "
         f"{glow['full_median_radius_um'] / 1000:.1f} mm in the full model, "
         f"{glow['simple_glow_radius_um'] / 1000 / math.sqrt(2):.2f} mm in the simple one."

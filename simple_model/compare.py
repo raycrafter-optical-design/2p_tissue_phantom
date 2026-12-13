@@ -52,7 +52,7 @@ TEXT, TEXT_SECONDARY, GRID = wp7_report.TEXT, wp7_report.TEXT_SECONDARY, wp7_rep
 
 
 def extra_path(path: Path) -> Path:
-    """The extra 100 um run beside a results file (``wp7_full.json`` to ``wp7_full_extra_100um.json``)."""
+    """The extra 100 um run beside a results file (``wp7_full.json``: ``wp7_full_extra_100um.json``)."""
     return path.with_name(f"{path.stem}_extra_100um{path.suffix}")
 
 
@@ -91,10 +91,13 @@ def merge_wp7(base: dict, extra: dict) -> dict:
 def page_depths_only(simple: dict) -> dict:
     """The simple results restricted to ``PAGE_DEPTHS_UM``."""
     kept = json.loads(json.dumps(simple))
-    keep = lambda records: [each for each in records if each["depth_um"] in PAGE_DEPTHS_UM]  # noqa: E731
+
+    def on_page(records: list[dict]) -> list[dict]:
+        return [each for each in records if each["depth_um"] in PAGE_DEPTHS_UM]
+
     for entry in kept["sets"].values():
-        entry["rows"] = {name: keep(records) for name, records in entry["rows"].items()}
-    kept["glow_check"] = {size: keep(records) for size, records in kept["glow_check"].items()}
+        entry["rows"] = {name: on_page(records) for name, records in entry["rows"].items()}
+    kept["glow_check"] = {size: on_page(records) for size, records in kept["glow_check"].items()}
     kept["depths_um"] = list(PAGE_DEPTHS_UM)
     return kept
 
