@@ -258,7 +258,8 @@ def z3_page(context: SiteContext) -> Page:
             "Z3 cuts",
             "Z3 end to end: how the scene",
             "Z1 comparison tolerances",
-            "Z0 third run",
+            "Z0 passed",
+            "H7422 window glass",
         ),
         kind="warn",
     )

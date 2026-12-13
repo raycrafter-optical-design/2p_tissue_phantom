@@ -329,11 +329,12 @@ def reproduction_page(context: SiteContext) -> Page:
                 "behind a 1 mm window, the 22° half-angle as geometry). Assumed, not stated by the "
                 "paper: the window is fused silica, and the OFA is a Ø4.4 mm disc at the "
                 "objective's front, a stand-in for its clear diameter. The coverslip absorbs "
-                "nothing here (N-BK7 absorbs about 4e-5 per pass in Zemax). Details, commands "
+                "nothing here (N-BK7 absorbs about 4e-5 per pass in Zemax, negligible against the "
+                "tolerances). Details, commands "
                 "and all tables: "
                 + source_link("reproduction/README.md")
                 + ".</p>"
-                + cite(entries, "Z1 comparison tolerances", "Z0 passed"),
+                + cite(entries, "Z1 comparison tolerances", "Z0 passed", "H7422 window glass"),
             ),
         ]
     )

@@ -611,3 +611,7 @@ confirmed publication**.
 **Why:** #2 asks for a dry reference beside the three water objectives, ready for the 14 Dec Zemax
 session. The Pacific Optica Cousa (black box, no prescription) is the second dry reference and is
 handled in the evaluation repository.
+
+## 2026-12-13: The H7422 window glass is assumed fused silica (#39; agent's choice, Rob asleep)
+**Decision:** The H7422's 1 mm window is modelled as fused silica. The paper does not give its glass; the pages that show numbers behind the window say "assumed" and link here.
+**Why:** a window glass is needed to trace the bore; fused silica is the usual choice for a PMT window. The effect on shares is small (the window's loss is in the lost-light lists of the user-designs page); Rob can name another glass.

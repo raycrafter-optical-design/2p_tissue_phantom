@@ -152,6 +152,7 @@ def user_designs_page(context: SiteContext) -> Page:
             "WP7 user designs under scattering: set-up",
             "WP7 results and follow-ups",
             "WP7 review fixes",
+            "H7422 window glass",
         ),
         kind="warn",
     )
