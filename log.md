@@ -572,3 +572,15 @@ RayCrafter's ordinary field sources, keeps the optics identical and needs no new
 Result: the simple model picks the full model's best design for the 2 mm disc and the Fig. 6c
 layouts, but has more light from 1 mm than from the surface in every WP7 row (the full model less),
 misses the 0.25 mm disc's detector choice, and is 0.3-2.5x off in absolute value.
+
+## 2026-12-13: The simple-model page shows one plot per finding (#74)
+**Decision:** `simple_model.html` opens with a two-sentence intro and four findings, each a heading
+that states the finding, one plot and a short caption (numbers read from `comparison.json`): the
+Fig. 6c layouts (agrees), one typical WP7 design with the scattered-light share beside it (light
+against depth), the 0.25 mm emitter's full-best and simple-pick rows, and simple / full for every
+row. The typical design and the small-emitter rows are the deepest depth's best rows, chosen in
+`compare.featured_rows` and stored in `comparison.json`. The summary table, glow check, method and
+every-row tables moved into collapsed "More detail" sections. Plots are drawn by `compare.py`; the
+scatter plot (simple against full) was dropped as no finding needed it.
+**Why:** Rob asked for "a simple analysis page that shows these differences". The 0.25 mm pick is
+the simple model's pick at 1000 um (it changes with depth).

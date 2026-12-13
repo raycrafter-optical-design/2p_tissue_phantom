@@ -22,6 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 
 from simple_model import score  # noqa: E402
@@ -33,6 +34,8 @@ FIG_6C_FULL = "reproduction/results/zinter_levene_full.json"
 COMPARISON = Path(__file__).resolve().parent / "results" / "comparison.json"
 PLOTS = Path(__file__).resolve().parent / "plots"
 FIG_6C = "Fig. 6c layouts"
+WP7_LARGE = "WP7, emitter radius 2 mm"
+WP7_SMALL = "WP7, emitter radius 0.25 mm"
 # Two rows are told apart by a model when their difference is more than this many standard
 # errors (of the difference); a pair both models tell apart but order oppositely is misordered.
 SEPARATION_SE = 2.0
@@ -231,6 +234,7 @@ def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
         "depths_um": depths,
         "sets": sets,
         "glow_check": simple["glow_check"],
+        "featured": featured_rows({"sets": sets}),
     }
 
 
@@ -245,58 +249,122 @@ def _style(axis) -> None:
     axis.tick_params(colors=TEXT_SECONDARY, labelsize=8)
 
 
-def plot_scatter(comparison: dict, path: Path) -> None:
-    """Simple against full for every row, shallowest and deepest depth, one panel a set."""
-    sets = comparison["sets"]
-    depths = comparison["depths_um"]
-    figure, axes = plt.subplots(1, len(sets), figsize=(4.2 * len(sets), 4.2))
-    for axis, (name, entry) in zip(np.atleast_1d(axes), sets.items()):
-        highest = 0.0
-        for colour, index in ((PALETTE[0], 0), (PALETTE[1], len(depths) - 1)):
-            full = [100 * row["full"][index] for row in entry["rows"].values()]
-            simple = [100 * row["simple"][index] for row in entry["rows"].values()]
-            highest = max(highest, *full, *simple)
-            axis.scatter(full, simple, s=18, color=colour, edgecolor="white", linewidth=0.6,
-                         label=f"{depths[index]:g} um", zorder=3)  # fmt: skip
-        axis.plot([0, highest * 1.05], [0, highest * 1.05], color=TEXT_SECONDARY, linewidth=1,
-                  linestyle="--", zorder=2)  # fmt: skip
-        axis.set_xlim(0, highest * 1.05)
-        axis.set_ylim(0, highest * 1.05)
-        axis.set_title(name, fontsize=10, color=TEXT)
-        axis.set_xlabel("Full model: detector / emitted (%)", fontsize=9, color=TEXT)
-        _style(axis)
-    np.atleast_1d(axes)[0].set_ylabel(
-        "Simple model: detector / emitted (%)", fontsize=9, color=TEXT
-    )
-    np.atleast_1d(axes)[0].legend(
-        title="Emitter depth", fontsize=8, title_fontsize=8, frameon=False
-    )
+def featured_rows(comparison: dict) -> dict:
+    """The rows the page's plots single out, at the deepest depth (names from the comparison).
+
+    ``typical_design`` is the full model's best WP7 design for the large emitter; for the small
+    emitter, ``small_emitter_full_best`` is the full model's best and ``small_emitter_simple_pick``
+    the simple model's pick.
+    """
+    large = comparison["sets"][WP7_LARGE]["per_depth"][-1]
+    small = comparison["sets"][WP7_SMALL]["per_depth"][-1]
+    return {
+        "depth_um": large["depth_um"],
+        "typical_design": large["full_best"],
+        "small_emitter_full_best": small["full_best"],
+        "small_emitter_simple_pick": small["simple_best"],
+    }
+
+
+def _line_pair(axis, depths, row, colour, label) -> None:
+    """One row against depth: the full model solid with 2 SE bars, the simple model dashed."""
+    axis.errorbar(depths, 100 * np.array(row["full"]), yerr=200 * np.array(row["full_se"]),
+                  color=colour, linewidth=2, marker="o", markersize=4, capsize=2,
+                  label=f"{label}: full model")  # fmt: skip
+    axis.plot(depths, 100 * np.array(row["simple"]), color=colour, linewidth=2, linestyle="--",
+              marker="s", markersize=4, markerfacecolor="white",
+              label=f"{label}: simple model")  # fmt: skip
+
+
+def _style_key() -> list:
+    """Legend handles for the line styles: full model solid, simple model dashed (grey)."""
+    return [
+        Line2D([], [], color=TEXT_SECONDARY, linewidth=2, marker="o", markersize=4),
+        Line2D([], [], color=TEXT_SECONDARY, linewidth=2, linestyle="--", marker="s",
+               markersize=4, markerfacecolor="white"),
+    ]  # fmt: skip
+
+
+def _depth_axes(axis, ylabel: str) -> None:
+    """Label an against-depth axis (µm) and start it at zero."""
+    axis.set_xlabel("Emitter depth (µm)", fontsize=9, color=TEXT)
+    axis.set_ylabel(ylabel, fontsize=9, color=TEXT)
+    axis.set_ylim(bottom=0)
+    _style(axis)
+
+
+def plot_fig_6c(comparison: dict, path: Path) -> None:
+    """The five Fig. 6c layouts against depth, one colour each: full solid, simple dashed."""
+    entry = comparison["sets"][FIG_6C]
+    figure, axis = plt.subplots(figsize=(6.4, 3.8))
+    for colour, (name, row) in zip(PALETTE, entry["rows"].items()):
+        _line_pair(axis, comparison["depths_um"], row, colour, name.split(" ", 1)[1])
+    _depth_axes(axis, "Light on the detector (% of emitted)")
+    layouts = [
+        Line2D([], [], color=colour, linewidth=2) for colour in PALETTE[: len(entry["rows"])]
+    ]
+    names = [name.split(" ", 1)[1] for name in entry["rows"]]
+    axis.legend(layouts + _style_key(), names + ["full model (bars: 2 SE)", "simple model"],
+                fontsize=7, frameon=False, loc="upper right", ncol=2)  # fmt: skip
     figure.tight_layout()
     figure.savefig(path, dpi=150)
     plt.close(figure)
 
 
-def plot_fig_6c(comparison: dict, path: Path) -> None:
-    """The five Fig. 6c layouts against depth: full model, simple model, simple's ballistic part."""
-    entry = comparison["sets"][FIG_6C]
+def plot_typical_design(comparison: dict, path: Path) -> None:
+    """Left: one WP7 design's delivered light against depth. Right: the share of the emitted
+    light that leaves the tissue scattered, full model (Stage A) against the simple glow."""
+    featured = featured_rows(comparison)
+    row = comparison["sets"][WP7_LARGE]["rows"][featured["typical_design"]]
+    glow = comparison["glow_check"]["2 mm"]
     depths = comparison["depths_um"]
-    figure, axes = plt.subplots(1, len(entry["rows"]), figsize=(3.0 * len(entry["rows"]), 3.2),
-                                sharey=True)  # fmt: skip
-    for axis, (name, row) in zip(axes, entry["rows"].items()):
-        full = 100 * np.array(row["full"])
-        simple = 100 * np.array(row["simple"])
-        ballistic = simple - 100 * np.array(row["simple_glow"])
-        axis.errorbar(depths, full, yerr=200 * np.array(row["full_se"]), color=PALETTE[0],
-                      linewidth=2, marker="o", markersize=4, label="full model")  # fmt: skip
-        axis.plot(depths, simple, color=PALETTE[1], linewidth=2, marker="s", markersize=4,
-                  label="simple model")  # fmt: skip
-        axis.plot(depths, ballistic, color=PALETTE[1], linewidth=1, linestyle=":",
-                  label="simple: ballistic part")  # fmt: skip
-        axis.set_title(name.split(" ", 1)[1], fontsize=10, color=TEXT)
-        axis.set_xlabel("Emitter depth (um)", fontsize=9, color=TEXT)
-        _style(axis)
-    axes[0].set_ylabel("Detector / emitted (%)", fontsize=9, color=TEXT)
-    axes[0].legend(fontsize=7, frameon=False)
+    figure, (axis, cause) = plt.subplots(1, 2, figsize=(8.4, 3.4),
+                                         gridspec_kw={"width_ratios": [3, 2]})  # fmt: skip
+    axis.errorbar(depths, 100 * np.array(row["full"]), yerr=200 * np.array(row["full_se"]),
+                  color=PALETTE[0], linewidth=2, marker="o", markersize=4, capsize=2,
+                  label="full model (bars: 2 SE)")  # fmt: skip
+    axis.plot(depths, 100 * np.array(row["simple"]), color=PALETTE[1], linewidth=2, linestyle="--",
+              marker="s", markersize=4, markerfacecolor="white", label="simple model")  # fmt: skip
+    axis.set_title("WP7 design, 2 mm emitter: light on the detector", fontsize=9, color=TEXT)
+    _depth_axes(axis, "Detector / emitted (%)")
+    axis.legend(fontsize=8, frameon=False, loc="lower right")
+    cause.plot([g["depth_um"] for g in glow], [100 * g["full_escaped_scattered"] for g in glow],
+               color=PALETTE[0], linewidth=2, marker="o", markersize=4, label="full model")  # fmt: skip
+    cause.plot([g["depth_um"] for g in glow], [100 * g["simple_glow_share"] for g in glow],
+               color=PALETTE[1], linewidth=2, linestyle="--", marker="s", markersize=4,
+               markerfacecolor="white", label="simple model")  # fmt: skip
+    cause.set_title("Cause: emitted light leaving scattered", fontsize=10, color=TEXT)
+    _depth_axes(cause, "Scattered light out (% of emitted)")
+    cause.legend(fontsize=8, frameon=False, loc="lower right")
+    figure.tight_layout()
+    figure.savefig(path, dpi=150)
+    plt.close(figure)
+
+
+def plot_small_emitter(comparison: dict, path: Path) -> None:
+    """The 0.25 mm emitter: the full model's best row and the simple model's pick, both models."""
+    featured = featured_rows(comparison)
+    rows = comparison["sets"][WP7_SMALL]["rows"]
+    figure, axis = plt.subplots(figsize=(6.4, 3.6))
+    handles, names = [], []
+    for colour, key, role in (
+        (PALETTE[0], "small_emitter_full_best", "full model's best"),
+        (PALETTE[1], "small_emitter_simple_pick", "simple model's pick"),
+    ):
+        name = featured[key]
+        _line_pair(axis, comparison["depths_um"], rows[name], colour, name)
+        handles.append(Line2D([], [], color=colour, linewidth=2))
+        # the detector is the part of the row's name in brackets
+        names.append(f"{name[name.index('(') + 1 : -1]} ({role})")
+    _depth_axes(axis, "Light on the detector (% of emitted)")
+    axis.set_ylim(top=1.35 * axis.get_ylim()[1])
+    axis.set_title(
+        "0.25 mm emitter, " + featured["small_emitter_full_best"].split(" (")[0],
+        fontsize=10,
+        color=TEXT,
+    )
+    axis.legend(handles + _style_key(), names + ["full model (bars: 2 SE)", "simple model"],
+                fontsize=7, frameon=False, loc="upper right", ncol=2)  # fmt: skip
     figure.tight_layout()
     figure.savefig(path, dpi=150)
     plt.close(figure)
@@ -311,10 +379,10 @@ def plot_ratio(comparison: dict, path: Path) -> None:
         for row in entry["rows"].values():
             axis.plot(depths, row["ratio"], color=PALETTE[0], linewidth=0.6, alpha=0.35)
         medians = [each["ratio_median"] for each in entry["per_depth"]]
-        axis.plot(depths, medians, color=PALETTE[1], linewidth=2.2, label="median")
+        axis.plot(depths, medians, color=PALETTE[1], linewidth=2.2, label="median of all rows")
         axis.axhline(1.0, color=TEXT_SECONDARY, linewidth=1, linestyle="--")
         axis.set_title(name, fontsize=10, color=TEXT)
-        axis.set_xlabel("Emitter depth (um)", fontsize=9, color=TEXT)
+        axis.set_xlabel("Emitter depth (µm)", fontsize=9, color=TEXT)
         _style(axis)
     np.atleast_1d(axes)[0].set_ylabel("Simple / full (detector / emitted)", fontsize=9, color=TEXT)
     np.atleast_1d(axes)[0].legend(fontsize=8, frameon=False)
@@ -333,9 +401,10 @@ def main(argv: list[str] | None = None) -> int:
     comparison = compare(simple, wp7_full, fig_6c_full)
     COMPARISON.write_text(json.dumps(comparison, indent=1) + "\n", encoding="utf-8")
     PLOTS.mkdir(exist_ok=True)
-    plot_scatter(comparison, PLOTS / "simple_vs_full.png")
-    plot_ratio(comparison, PLOTS / "ratio_vs_depth.png")
     plot_fig_6c(comparison, PLOTS / "fig_6c_layouts.png")
+    plot_typical_design(comparison, PLOTS / "typical_design.png")
+    plot_small_emitter(comparison, PLOTS / "small_emitter.png")
+    plot_ratio(comparison, PLOTS / "ratio_vs_depth.png")
     print(COMPARISON)
     return 0
 

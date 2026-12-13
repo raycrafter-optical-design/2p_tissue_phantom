@@ -12,7 +12,10 @@ from scipy.special import expn
 from phantom_tools.site.pages_simple_model import set_summary, summary_rows
 from simple_model import model
 from simple_model.compare import (
+    WP7_LARGE,
+    WP7_SMALL,
     compare_set,
+    featured_rows,
     misordered_pairs,
     pick_within_noise,
     relative_fall,
@@ -138,3 +141,21 @@ def test_relative_fall_and_set_summary():
     assert summary["same_best"] == 2
     row = summary_rows({"sets": {"test": entry}})[0]
     assert row[-1][1] == "cell-bad"  # the trend disagrees
+
+
+def test_featured_rows_come_from_the_deepest_depth_of_each_set():
+    def depth(depth_um, full_best, simple_best):
+        return {"depth_um": depth_um, "full_best": full_best, "simple_best": simple_best}
+
+    comparison = {
+        "sets": {
+            WP7_LARGE: {"per_depth": [depth(0.0, "A", "B"), depth(1000.0, "C", "C")]},
+            WP7_SMALL: {"per_depth": [depth(0.0, "A", "B"), depth(1000.0, "D", "E")]},
+        }
+    }
+    assert featured_rows(comparison) == {
+        "depth_um": 1000.0,
+        "typical_design": "C",
+        "small_emitter_full_best": "D",
+        "small_emitter_simple_pick": "E",
+    }

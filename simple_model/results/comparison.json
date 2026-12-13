@@ -7313,5 +7313,11 @@
     "simple_glow_share": 0.49999849075152475
    }
   ]
+ },
+ "featured": {
+  "depth_um": 1000.0,
+  "typical_design": "C1 Cousa, DFM2/M (bare detector)",
+  "small_emitter_full_best": "C1 Cousa, DFM2/M (bare detector)",
+  "small_emitter_simple_pick": "C1 Cousa, DFM2/M (H7422 bore)"
  }
 }
