@@ -555,7 +555,7 @@ def patent_objectives_page(context: SiteContext) -> Page:
                 "traces it through a surrogate fitted to the box. What exists and where is in "
                 + source_link("objectives/pacific_optica_cousa", "objectives/pacific_optica_cousa")
                 + ". It is the case a datasheet-only virtual objective is for: the "
-                '<a href="virtual_objective.html#cousa">Virtual objective</a> page compares the '
+                '<a href="aplanatic_objective.html#patents">Aplanatic objective</a> page compares the '
                 f"two ({issue_link(7)}).</p>",
             ),
             section(
