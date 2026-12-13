@@ -164,3 +164,12 @@ def test_the_committed_results_agree_with_the_stated_decision():
     by_name = {v.name: v for v in verdicts.cousa_verdicts(cousa)}
     trace_check = [v for name, v in by_name.items() if "against Zemax" in name][0]
     assert trace_check.passed is not False
+
+
+def test_dll_position_difference_is_two_conventions_not_a_propagation_distance():
+    """Committed result: the sphere-centre and run-on terms explain the difference between the
+    virtual objective's pupil position and the DLL's to rounding; a common shift does not."""
+    for system in common.read_result("dll")["systems"].values():
+        edge = system["fields"][-1]
+        assert edge["position_error_beyond_both_terms_max_over_f_na"] < 1e-9
+        assert edge["position_error_after_common_shift_max_over_f_na"] > 0.02
