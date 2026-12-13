@@ -532,7 +532,7 @@ def patent_objectives_page(context: SiteContext) -> Page:
                     "Known cause: mirrored pupil (raycrafter#325, open)",
                     "<p>For an object whose entrance pupil lies behind it, as in the three water "
                     "objectives, RayCrafter launches the pupil grid mirrored "
-                    f"the dry objective fails the same ray-by-ray rows) "
+                    "(the dry objective fails the same ray-by-ray rows) "
                     f"({issue_link(325, 'raycrafter')}). This accounts for the ray-by-ray rows "
                     "(position, slope, stopped rays, rim rays); totals such as RMS spot are "
                     "unaffected. Whether it also explains the footprint-limit and surface rows "
