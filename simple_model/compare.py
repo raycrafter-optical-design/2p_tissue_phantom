@@ -2,8 +2,10 @@
 
 Reads the simple model's ``simple_model/results/simple_<mode>.json`` and the full model's
 results for the same rows (``user_designs/results/wp7_full.json`` for WP7,
-``reproduction/results/zinter_levene_full.json`` for Fig. 6c, at l_s 97.90 um and the depths the
-simple model ran). The quantity compared is the light on the detector per light emitted. Writes
+``reproduction/results/zinter_levene_full.json`` for Fig. 6c, at l_s 97.90 um), with the 100 um
+depth from the extra runs (``*_extra_100um.json``). Only the depths of ``PAGE_DEPTHS_UM`` are
+compared: the page is about scattering tissue above the emitter, so 0 um stays in the JSON files
+and out of the comparison. The quantity compared is the light on the detector per light emitted. Writes
 ``simple_model/results/comparison.json`` and the figures in ``simple_model/plots/``.
 
     uv run python -m simple_model.compare [--quick]
@@ -33,16 +35,68 @@ WP7_FULL = "user_designs/results/wp7_full.json"
 FIG_6C_FULL = "reproduction/results/zinter_levene_full.json"
 COMPARISON = Path(__file__).resolve().parent / "results" / "comparison.json"
 PLOTS = Path(__file__).resolve().parent / "plots"
+PAGE_DEPTHS_UM = [100.0, 200.0, 400.0, 600.0, 800.0, 1000.0]
 FIG_6C = "Fig. 6c layouts"
 WP7_LARGE = "WP7, emitter radius 2 mm"
 WP7_SMALL = "WP7, emitter radius 0.25 mm"
 # Two rows are told apart by a model when their difference is more than this many standard
 # errors (of the difference); a pair both models tell apart but order oppositely is misordered.
 SEPARATION_SE = 2.0
-# WP7's trigger for design follow-ups: a relative fall of more than this from 0 to 1000 um
+# WP7's trigger for design follow-ups: a relative fall of more than this over the depths
 FOLLOW_UP_FALL = wp7_report.FOLLOW_UP_FALL_PERCENT / 100.0
 PALETTE = wp7_report.PALETTE  # the validated reference palette, fixed order
 TEXT, TEXT_SECONDARY, GRID = wp7_report.TEXT, wp7_report.TEXT_SECONDARY, wp7_report.GRID
+
+
+# ---------------------------------------------------------------- reading the runs
+
+
+def extra_path(path: Path) -> Path:
+    """The extra 100 um run beside a results file (``wp7_full.json`` to ``wp7_full_extra_100um.json``)."""
+    return path.with_name(f"{path.stem}_extra_100um{path.suffix}")
+
+
+def merge_simple(base: dict, extra: dict) -> dict:
+    """The simple model's results with the extra run's depths added to every row and check."""
+    merged = json.loads(json.dumps(base))
+    for name, entry in merged["sets"].items():
+        for row, records in entry["rows"].items():
+            records.extend(extra["sets"][name]["rows"][row])
+            records.sort(key=lambda each: each["depth_um"])
+    for size, records in merged["glow_check"].items():
+        records.extend(extra["glow_check"][size])
+        records.sort(key=lambda each: each["depth_um"])
+    merged["depths_um"] = sorted(base["depths_um"] + extra["depths_um"])
+    return merged
+
+
+def merge_wp7(base: dict, extra: dict) -> dict:
+    """The full WP7 results with the extra run's depths added to each design's variants."""
+    merged = json.loads(json.dumps(base))
+    for added in extra["runs"]:
+        for run in merged["runs"]:
+            if (run["project"], run["emitter_radius_um"], run["phantom"]["scattering_length_um"]) == (
+                added["project"], added["emitter_radius_um"], added["phantom"]["scattering_length_um"],
+            ):  # fmt: skip
+                for design, record in added["designs"].items():
+                    for variant, records in record.items():
+                        if variant in ("notes", "clearances"):
+                            continue
+                        run["designs"][design][variant].extend(records)
+                        run["designs"][design][variant].sort(key=lambda each: each["depth_um"])
+    merged["depths_um"] = sorted(base["depths_um"] + extra["depths_um"])
+    return merged
+
+
+def page_depths_only(simple: dict) -> dict:
+    """The simple results restricted to ``PAGE_DEPTHS_UM``."""
+    kept = json.loads(json.dumps(simple))
+    keep = lambda records: [each for each in records if each["depth_um"] in PAGE_DEPTHS_UM]  # noqa: E731
+    for entry in kept["sets"].values():
+        entry["rows"] = {name: keep(records) for name, records in entry["rows"].items()}
+    kept["glow_check"] = {size: keep(records) for size, records in kept["glow_check"].items()}
+    kept["depths_um"] = list(PAGE_DEPTHS_UM)
+    return kept
 
 
 # ---------------------------------------------------------------- the full model's rows
@@ -127,7 +181,7 @@ def pick_within_noise(rows: dict, full_best: str, simple_best: str, index: int) 
 
 
 def relative_fall(values: list[float]) -> float:
-    """The relative fall from the first depth to the last."""
+    """The relative fall from the first depth (100 um) to the last (1000 um)."""
     return (values[0] - values[-1]) / values[0] if values[0] else math.nan
 
 
@@ -214,6 +268,14 @@ def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
     return {
         "source": "simple_model/compare.py",
         "simple": f"simple_model/results/simple_{simple['mode']}.json",
+        "extra_runs": {
+            "note": "The 100 um depth was run on 2026-12-14 (same settings and RayCrafter commit, "
+            "see the files' extra_run_note) and added to the runs of 0 to 1000 um by 200. "
+            "0 um is in the files but not compared.",
+            "simple": f"simple_model/results/simple_{simple['mode']}_extra_100um.json",
+            "WP7 full": "user_designs/results/wp7_full_extra_100um.json",
+            "Fig. 6c full": "100 um is in the full run itself",
+        },
         "full": {"WP7": WP7_FULL, FIG_6C: FIG_6C_FULL},
         "raycrafter_pins": {
             "simple": simple["raycrafter_pin"],
@@ -250,20 +312,11 @@ def _style(axis) -> None:
 
 
 def featured_rows(comparison: dict) -> dict:
-    """The rows the page's plots single out, at the deepest depth (names from the comparison).
+    """The row the page's plot singles out, at the deepest depth (name from the comparison).
 
-    ``typical_design`` is the full model's best WP7 design for the large emitter; for the small
-    emitter, ``small_emitter_full_best`` is the full model's best and ``small_emitter_simple_pick``
-    the simple model's pick.
-    """
+    ``typical_design`` is the full model's best WP7 design for the large emitter."""
     large = comparison["sets"][WP7_LARGE]["per_depth"][-1]
-    small = comparison["sets"][WP7_SMALL]["per_depth"][-1]
-    return {
-        "depth_um": large["depth_um"],
-        "typical_design": large["full_best"],
-        "small_emitter_full_best": small["full_best"],
-        "small_emitter_simple_pick": small["simple_best"],
-    }
+    return {"depth_um": large["depth_um"], "typical_design": large["full_best"]}
 
 
 def _line_pair(axis, depths, row, colour, label) -> None:
@@ -312,59 +365,25 @@ def plot_fig_6c(comparison: dict, path: Path) -> None:
 
 
 def plot_typical_design(comparison: dict, path: Path) -> None:
-    """Left: one WP7 design's delivered light against depth. Right: the share of the emitted
-    light that leaves the tissue scattered, full model (Stage A) against the simple glow."""
+    """One WP7 design's delivered light against depth, full and simple model: the 2 mm emitter
+    (left) and the 0.25 mm emitter (right)."""
     featured = featured_rows(comparison)
-    row = comparison["sets"][WP7_LARGE]["rows"][featured["typical_design"]]
-    glow = comparison["glow_check"]["2 mm"]
     depths = comparison["depths_um"]
-    figure, (axis, cause) = plt.subplots(1, 2, figsize=(8.4, 3.4),
-                                         gridspec_kw={"width_ratios": [3, 2]})  # fmt: skip
-    axis.errorbar(depths, 100 * np.array(row["full"]), yerr=200 * np.array(row["full_se"]),
-                  color=PALETTE[0], linewidth=2, marker="o", markersize=4, capsize=2,
-                  label="full model (bars: 2 SE)")  # fmt: skip
-    axis.plot(depths, 100 * np.array(row["simple"]), color=PALETTE[1], linewidth=2, linestyle="--",
-              marker="s", markersize=4, markerfacecolor="white", label="simple model")  # fmt: skip
-    axis.set_title("WP7 design, 2 mm emitter: light on the detector", fontsize=9, color=TEXT)
-    _depth_axes(axis, "Detector / emitted (%)")
-    axis.legend(fontsize=8, frameon=False, loc="lower right")
-    cause.plot([g["depth_um"] for g in glow], [100 * g["full_escaped_scattered"] for g in glow],
-               color=PALETTE[0], linewidth=2, marker="o", markersize=4, label="full model")  # fmt: skip
-    cause.plot([g["depth_um"] for g in glow], [100 * g["simple_glow_share"] for g in glow],
-               color=PALETTE[1], linewidth=2, linestyle="--", marker="s", markersize=4,
-               markerfacecolor="white", label="simple model")  # fmt: skip
-    cause.set_title("Cause: emitted light leaving scattered", fontsize=10, color=TEXT)
-    _depth_axes(cause, "Scattered light out (% of emitted)")
-    cause.legend(fontsize=8, frameon=False, loc="lower right")
-    figure.tight_layout()
-    figure.savefig(path, dpi=150)
-    plt.close(figure)
-
-
-def plot_small_emitter(comparison: dict, path: Path) -> None:
-    """The 0.25 mm emitter: the full model's best row and the simple model's pick, both models."""
-    featured = featured_rows(comparison)
-    rows = comparison["sets"][WP7_SMALL]["rows"]
-    figure, axis = plt.subplots(figsize=(6.4, 3.6))
-    handles, names = [], []
-    for colour, key, role in (
-        (PALETTE[0], "small_emitter_full_best", "full model's best"),
-        (PALETTE[1], "small_emitter_simple_pick", "simple model's pick"),
+    figure, axes = plt.subplots(1, 2, figsize=(8.4, 3.4), sharey=True)
+    for axis, set_name, title in (
+        (axes[0], WP7_LARGE, "2 mm emitter"),
+        (axes[1], WP7_SMALL, "0.25 mm emitter"),
     ):
-        name = featured[key]
-        _line_pair(axis, comparison["depths_um"], rows[name], colour, name)
-        handles.append(Line2D([], [], color=colour, linewidth=2))
-        # the detector is the part of the row's name in brackets
-        names.append(f"{name[name.index('(') + 1 : -1]} ({role})")
-    _depth_axes(axis, "Light on the detector (% of emitted)")
-    axis.set_ylim(top=1.35 * axis.get_ylim()[1])
-    axis.set_title(
-        "0.25 mm emitter, " + featured["small_emitter_full_best"].split(" (")[0],
-        fontsize=10,
-        color=TEXT,
-    )
-    axis.legend(handles + _style_key(), names + ["full model (bars: 2 SE)", "simple model"],
-                fontsize=7, frameon=False, loc="upper right", ncol=2)  # fmt: skip
+        row = comparison["sets"][set_name]["rows"][featured["typical_design"]]
+        axis.errorbar(depths, 100 * np.array(row["full"]), yerr=200 * np.array(row["full_se"]),
+                      color=PALETTE[0], linewidth=2, marker="o", markersize=4, capsize=2,
+                      label="full model (bars: 2 SE)")  # fmt: skip
+        axis.plot(depths, 100 * np.array(row["simple"]), color=PALETTE[1], linewidth=2,
+                  linestyle="--", marker="s", markersize=4, markerfacecolor="white",
+                  label="simple model")  # fmt: skip
+        axis.set_title(title, fontsize=10, color=TEXT)
+        _depth_axes(axis, "Detector / emitted (%)")
+        axis.legend(fontsize=8, frameon=False, loc="lower left")
     figure.tight_layout()
     figure.savefig(path, dpi=150)
     plt.close(figure)
@@ -396,14 +415,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--quick", action="store_true", help="compare the quick simple run")
     options = parser.parse_args(argv)
     simple = json.loads(score.results_path(options.quick).read_text())
-    wp7_full = json.loads((REPOSITORY / WP7_FULL).read_text())
+    simple = page_depths_only(
+        merge_simple(simple, json.loads(extra_path(score.results_path(options.quick)).read_text()))
+    )
+    wp7_path = REPOSITORY / WP7_FULL
+    wp7_full = merge_wp7(
+        json.loads(wp7_path.read_text()), json.loads(extra_path(wp7_path).read_text())
+    )
     fig_6c_full = json.loads((REPOSITORY / FIG_6C_FULL).read_text())
     comparison = compare(simple, wp7_full, fig_6c_full)
     COMPARISON.write_text(json.dumps(comparison, indent=1) + "\n", encoding="utf-8")
     PLOTS.mkdir(exist_ok=True)
     plot_fig_6c(comparison, PLOTS / "fig_6c_layouts.png")
     plot_typical_design(comparison, PLOTS / "typical_design.png")
-    plot_small_emitter(comparison, PLOTS / "small_emitter.png")
     plot_ratio(comparison, PLOTS / "ratio_vs_depth.png")
     print(COMPARISON)
     return 0

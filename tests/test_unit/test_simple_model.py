@@ -12,11 +12,14 @@ from scipy.special import expn
 from phantom_tools.site.pages_simple_model import set_summary, summary_rows
 from simple_model import model
 from simple_model.compare import (
+    PAGE_DEPTHS_UM,
     WP7_LARGE,
-    WP7_SMALL,
     compare_set,
     featured_rows,
+    merge_simple,
+    merge_wp7,
     misordered_pairs,
+    page_depths_only,
     pick_within_noise,
     relative_fall,
     simple_pick,
@@ -143,19 +146,48 @@ def test_relative_fall_and_set_summary():
     assert row[-1][1] == "cell-bad"  # the trend disagrees
 
 
-def test_featured_rows_come_from_the_deepest_depth_of_each_set():
+def test_featured_rows_come_from_the_deepest_depth():
     def depth(depth_um, full_best, simple_best):
         return {"depth_um": depth_um, "full_best": full_best, "simple_best": simple_best}
 
     comparison = {
         "sets": {
-            WP7_LARGE: {"per_depth": [depth(0.0, "A", "B"), depth(1000.0, "C", "C")]},
-            WP7_SMALL: {"per_depth": [depth(0.0, "A", "B"), depth(1000.0, "D", "E")]},
+            WP7_LARGE: {"per_depth": [depth(100.0, "A", "B"), depth(1000.0, "C", "C")]},
         }
     }
-    assert featured_rows(comparison) == {
-        "depth_um": 1000.0,
-        "typical_design": "C",
-        "small_emitter_full_best": "D",
-        "small_emitter_simple_pick": "E",
+    assert featured_rows(comparison) == {"depth_um": 1000.0, "typical_design": "C"}
+
+
+def test_extra_depth_is_merged_in_order_and_zero_is_left_out():
+    base = {
+        "depths_um": [0.0, 200.0],
+        "sets": {"s": {"rows": {"r": [{"depth_um": 0.0}, {"depth_um": 200.0}]}}},
+        "glow_check": {"2 mm": [{"depth_um": 0.0}, {"depth_um": 200.0}]},
     }
+    extra = {
+        "depths_um": [100.0],
+        "sets": {"s": {"rows": {"r": [{"depth_um": 100.0}]}}},
+        "glow_check": {"2 mm": [{"depth_um": 100.0}]},
+    }
+    merged = merge_simple(base, extra)
+    assert merged["depths_um"] == [0.0, 100.0, 200.0]
+    assert [each["depth_um"] for each in merged["sets"]["s"]["rows"]["r"]] == [0.0, 100.0, 200.0]
+    kept = page_depths_only(merged)
+    assert kept["depths_um"] == PAGE_DEPTHS_UM
+    assert [each["depth_um"] for each in kept["sets"]["s"]["rows"]["r"]] == [100.0, 200.0]
+    assert len(base["sets"]["s"]["rows"]["r"]) == 2  # the inputs are not changed
+
+
+def test_wp7_extra_depth_is_added_to_the_matching_run():
+    key = {"project": "p", "emitter_radius_um": 2000.0, "phantom": {"scattering_length_um": 97.9}}
+    base = {
+        "depths_um": [200.0],
+        "runs": [{**key, "designs": {"d": {"v": [{"depth_um": 200.0}], "notes": []}}}],
+    }
+    extra = {
+        "depths_um": [100.0],
+        "runs": [{**key, "designs": {"d": {"v": [{"depth_um": 100.0}], "notes": ["x"]}}}],
+    }
+    merged = merge_wp7(base, extra)
+    assert [each["depth_um"] for each in merged["runs"][0]["designs"]["d"]["v"]] == [100.0, 200.0]
+    assert merged["runs"][0]["designs"]["d"]["notes"] == []

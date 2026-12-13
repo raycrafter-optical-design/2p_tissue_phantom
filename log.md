@@ -662,3 +662,26 @@ and the paper's model differ from the real objective. Result: all eight pass, at
 reading uncertainty (not a per-unit spread, which is unknown: about ±3 points on T would flip
 Lens 2), worst differences 0.9-2.4 points against the ±3 tolerance. The change alters how an
 extra row is reached, so it waited for Rob, who approved the merge on 2026-12-14 (decided (Rob, 2026-12-14)): the independent 78.9 % at 520 nm brings the 8 OBA-offset checks from 5-7 points high to within 0.9-2.4 points.
+
+## 2026-12-14: The simple-model page covers 100 to 1000 um; the 100 um runs (#74; Rob's requests)
+**Decision:** (1) The page's depths are 100, 200, 400, 600, 800 and 1000 um, where the light passes
+through scattering tissue; 0 um stays in the JSON files but is neither compared nor discussed (Rob:
+at 0 um there is no tissue above the emitter, and that never happens in his experiments). (2) The
+100 um depth was run on 2026-12-14 for WP7 (`wp7_full_extra_100um.json`, l_s 97.90 um only, 41 s)
+and the simple model (`simple_full_extra_100um.json`, 46 s), with `--depths 100` options of
+`score_designs.py` and `simple_model/score.py`: same photons per depth (2^20), 8 replicates, seeds
+(17, 1017) and RayCrafter fad9b4a as the existing depths, which are unchanged; `compare.py` merges
+the files. The Fig. 6c full run already had 100 um. fad9b4a cannot open the project files re-saved
+at pin 43e7aa4, so the runs used copies with the format version set back and the newer keys
+removed (parts and Fig. 6c file from git `a6a831b^`); this reproduced the full run's 200 um row for
+one design exactly. (3) The finding "for a small emitter it picks the wrong detector" and its plot
+were removed (it added nothing; the 0.25 mm rows stay in the tables). (4) The depth-trend finding
+is rewritten: over 100 to 1000 um the 2 mm emitter's trend agrees (less light at 1000 um in all 63
+rows in the full model and the simple one), but for 0.25 mm the simple model has more light at
+1000 um than at 100 um in 47 of 63 rows (the full model in none). "More light from deep than near
+the surface" for the 2 mm emitter came from the 0 um point and is gone. (5) The absolute-values
+sentence now says the simple model's numbers cannot be trusted for how much light reaches the
+detector, 0.37 to 2.51 times the full model's.
+**Why:** Rob's reading of the page. Rejected: re-running every depth (not needed, the seeds are
+per depth); running at pin 43e7aa4 (RayCrafter's physics changed since fad9b4a, the old depths
+would not match).

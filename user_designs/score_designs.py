@@ -16,7 +16,7 @@ opening and L1) inside a port of diameter D, for D from 10 to 80 mm.
 
 Writes ``user_designs/results/wp7_<mode>.json``. ``--quick`` uses fewer photons.
 
-    uv run python -m user_designs.score_designs [--quick] [--workers 6]
+    uv run python -m user_designs.score_designs [--quick] [--workers 6] [--depths 100]
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, replace
 from functools import cache
+from importlib import metadata
 from pathlib import Path
 
 import numpy as np
@@ -253,11 +254,21 @@ def cumulative_at(
 
 
 def _task(
-    project: str, phantom: TissuePhantom, radius_um: float, photons: int, folder: Path
+    project: str,
+    phantom: TissuePhantom,
+    radius_um: float,
+    photons: int,
+    folder: Path,
+    depths_um: list[float] | None = None,
 ) -> dict:
-    """One project's designs, one phantom and emitter, every depth (one process)."""
+    """One project's designs, one phantom and emitter, every depth (one process).
+
+    ``depths_um`` runs only those depths (an extra run, without the cumulative curves)."""
     states = designs.scattering_states(project, folder)
-    depths = [0.0] if math.isinf(phantom.scattering_length_um) else DEPTHS_UM
+    if depths_um is not None:
+        depths = depths_um
+    else:
+        depths = [0.0] if math.isinf(phantom.scattering_length_um) else DEPTHS_UM
     output = {
         "project": project,
         "phantom": asdict(phantom),
@@ -268,7 +279,11 @@ def _task(
     for name, state in states.items():
         output["designs"][name] = run_design(state, phantom, radius_um, depths, photons)
         output["designs"][name]["clearances"] = clearances(state)
-        wanted = name in CUMULATIVE_DESIGNS and abs(phantom.scattering_length_um - 97.90) < 0.01
+        wanted = (
+            depths_um is None
+            and name in CUMULATIVE_DESIGNS
+            and abs(phantom.scattering_length_um - 97.90) < 0.01
+        )
         if wanted:
             plane = designs.cube_entrance(name)
             output["cumulative"][name] = [
@@ -281,19 +296,39 @@ def _task(
 
 
 def raycrafter_pin() -> str:
-    """The RayCrafter commit ``pyproject.toml`` pins."""
+    """The RayCrafter commit this run uses: the installed one if pip recorded it, else the one
+    ``pyproject.toml`` pins (they differ when an extra run reuses an older commit, #74)."""
+    try:
+        direct_url = json.loads(metadata.distribution("raycrafter").read_text("direct_url.json"))
+        commit = direct_url["vcs_info"]["commit_id"]
+        if re.fullmatch("[0-9a-f]{40}", commit):
+            return commit
+    except (metadata.PackageNotFoundError, TypeError, KeyError, ValueError):
+        pass
     found = re.search(PIN_PATTERN, (REPOSITORY / "pyproject.toml").read_text())
     return found.group(1) if found else "unknown"
 
 
-def run_all(quick: bool, workers: int, folder: Path = designs.CHALLENGE_FOLDER) -> dict:
-    """Every task, in parallel processes."""
+def run_all(
+    quick: bool,
+    workers: int,
+    folder: Path = designs.CHALLENGE_FOLDER,
+    depths_um: list[float] | None = None,
+) -> dict:
+    """Every task, in parallel processes.
+
+    With ``depths_um`` only those depths run, for the l_s 97.90 um phantom alone (the one the
+    simple-model page reads), with the same photons, replicates and seed as the full run."""
     started = time.perf_counter()
     photons = PHOTONS_QUICK if quick else PHOTONS_FULL
     reference = replace(NON_SCATTERING, wavelength_nm=designs.WAVELENGTH_NM)
+    if depths_um is None:
+        the_phantoms = [*phantoms(), reference]
+    else:
+        the_phantoms = [p for p in phantoms() if abs(p.scattering_length_um - 97.90) < 0.01]
     tasks = [
-        (project, phantom, radius, photons, folder)
-        for phantom in [*phantoms(), reference]
+        (project, phantom, radius, photons, folder, depths_um)
+        for phantom in the_phantoms
         for project in ("paraxial", "cousa")
         for radius in EMITTER_RADII_UM
     ]
@@ -306,7 +341,7 @@ def run_all(quick: bool, workers: int, folder: Path = designs.CHALLENGE_FOLDER) 
         "photons_per_depth": photons,
         "replicates": REPLICATES,
         "seed": SEED,
-        "depths_um": DEPTHS_UM,
+        "depths_um": DEPTHS_UM if depths_um is None else depths_um,
         "emitter_radii_um": EMITTER_RADII_UM,
         "emitter_thickness_um": EMITTER_THICKNESS_UM,
         "cube_ports_mm": CUBE_PORTS_MM,
@@ -316,9 +351,10 @@ def run_all(quick: bool, workers: int, folder: Path = designs.CHALLENGE_FOLDER) 
     }
 
 
-def results_path(quick: bool) -> Path:
-    """Where a run's JSON goes."""
-    return RESULTS_DIRECTORY / f"wp7_{'quick' if quick else 'full'}.json"
+def results_path(quick: bool, depths_um: list[float] | None = None) -> Path:
+    """Where a run's JSON goes (an extra-depths run has its own file, beside the full run's)."""
+    extra = "" if depths_um is None else "_extra_" + "_".join(f"{d:g}um" for d in depths_um)
+    return RESULTS_DIRECTORY / f"wp7_{'quick' if quick else 'full'}{extra}.json"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -326,10 +362,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--quick", action="store_true", help=f"{PHOTONS_QUICK} photons a depth")
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--folder", type=Path, default=designs.CHALLENGE_FOLDER)
+    parser.add_argument(
+        "--depths",
+        type=float,
+        nargs="+",
+        help="run only these depths (um), l_s 97.90 um only, into a separate file",
+    )
     options = parser.parse_args(argv)
-    results = run_all(options.quick, options.workers, options.folder)
+    results = run_all(options.quick, options.workers, options.folder, options.depths)
     RESULTS_DIRECTORY.mkdir(exist_ok=True)
-    path = results_path(options.quick)
+    path = results_path(options.quick, options.depths)
     path.write_text(json.dumps(results, indent=1, default=str) + "\n", encoding="utf-8")
     print(f"{path} ({results['seconds']:.0f} s)")
     return 0
