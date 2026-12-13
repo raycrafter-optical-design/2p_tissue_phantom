@@ -1,6 +1,6 @@
 {
- "evaluation_commit": "14da7a0efc9ad35c4d49f85b669bcbbfa28d4078",
- "evaluation_date": "2026-12-08",
+ "evaluation_commit": "dcabd30b26d5a34a7fed2e30e4111c493469872d",
+ "evaluation_date": "2026-12-13",
  "objectives": {
   "olympus_xlumplfln20xw": {
    "heading": "Olympus XLUMPLFLN 20XW (US 6,501,603, embodiment 4) at infinity, object in water: RayCrafter (dev) against Zemax",
@@ -16,7 +16,7 @@
     "Rays at the image, ray by ray: position: differs by 17.1 mm",
     "Rays at the image, ray by ray: slope: differs by 0.000231",
     "Rays stopped by apertures and mirrors: differs by 12.69 %",
-    "Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits: differs by 164.5 % of the largest radius",
+    "Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits: differs by 164.6 % of the largest radius",
     "Footprint at surface 1 (front face (the lens in the water)): largest radius: differs by 162 % of the largest radius",
     "Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one: gives no number (The programs do not get the same rim rays to the surface (field 1: RayCrafter 121, Zemax 121; field 2: RayCrafter 78, Zemax 95; field 3: RayCrafter 59, Zemax 85))",
     "Footprint at surface 26 (rear lens face): rim rays, one by one: differs by 17.1 mm"
@@ -55,12 +55,31 @@
     "Rays at the image, ray by ray: position: differs by 7.203 mm",
     "Rays at the image, ray by ray: slope: differs by 0.00047",
     "Rays stopped by apertures and mirrors: differs by 17.52 %",
-    "Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits: differs by 137.4 % of the largest radius",
-    "Footprint at surface 1 (front face (the lens in the water)): largest radius: differs by 122.7 % of the largest radius",
+    "Footprint at surface 1 (front face (the lens in the water)): ray X and Y limits: differs by 139.7 % of the largest radius",
+    "Footprint at surface 1 (front face (the lens in the water)): largest radius: differs by 122.8 % of the largest radius",
     "Footprint at surface 1 (front face (the lens in the water)): rim rays, one by one: gives no number (The programs do not get the same rim rays to the surface (field 1: RayCrafter 121, Zemax 121; field 2: RayCrafter 121, Zemax 121; field 3: RayCrafter 84, Zemax 76))",
     "Footprint at surface 19 (rear lens face): rim rays, one by one: differs by 7.2 mm"
    ],
    "page": "designs/from_raycrafter/objective_olympus_lumplfln40xw/HTML_summary/index.html"
+  },
+  "olympus_uplsapo10x": {
+   "heading": "Olympus UPLSAPO10X (US 7,158,310, embodiment 4) at infinity, dry, with its cover glass: RayCrafter (dev) against Zemax",
+   "tally": {
+    "matching": 16,
+    "partial": 1,
+    "failing": 7,
+    "can be improved": 8
+   },
+   "not_working": [
+    "Rays at the image, ray by ray: position: differs by 14.4 mm",
+    "Rays at the image, ray by ray: slope: differs by 0.00034",
+    "Rays stopped by apertures and mirrors: differs by 18.13 %",
+    "Footprint at surface 3 (front face of the first lens): ray X and Y limits: differs by 8.906 % of the largest radius",
+    "Footprint at surface 3 (front face of the first lens): largest radius: differs by 8.864 % of the largest radius",
+    "Footprint at surface 3 (front face of the first lens): rim rays, one by one: differs by 3.289 mm",
+    "Footprint at surface 17 (rear lens face): rim rays, one by one: differs by 14.4 mm"
+   ],
+   "page": "designs/from_raycrafter/objective_olympus_uplsapo10x/HTML_summary/index.html"
   }
  }
 }

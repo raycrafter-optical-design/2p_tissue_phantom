@@ -685,3 +685,7 @@ detector, 0.37 to 2.51 times the full model's.
 **Why:** Rob's reading of the page. Rejected: re-running every depth (not needed, the seeds are
 per depth); running at pin 43e7aa4 (RayCrafter's physics changed since fad9b4a, the old depths
 would not match).
+
+## 2026-12-13: The evaluation snapshot now includes the dry UPLSAPO10X
+**Decision:** `evaluation_snapshot.py` reads four objectives; snapshot refreshed from evaluation dcabd30b (PR #184, Zemax run of the dry objective: 16 match, 1 partial, 7 fail, the same ray-by-ray and footprint rows as the water objectives). Page text says four, three water and one dry.
+**Why:** the dry objective's Zemax output exists now; the page had said it was not in the snapshot.
