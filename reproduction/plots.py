@@ -51,7 +51,7 @@ CALIBRATED_LABEL = "ours × T(MgF₂): calibrated, not independent (#45; in no v
 INDEPENDENT_COLOUR = COLOURS[5]
 INDEPENDENT_LABEL = "ours × T(Evident): manufacturer's curve ±1 point (#73; extra)"
 FIGURE_ORDER = ("5a", "5b", "6b", "6c")
-PAPER_DEPTH_LIMITS_UM = (-20.0, 1020.0)  # Figs 6b, 6c and 7b run 0-1000 um
+PAPER_DEPTH_LIMITS_UM = (-20.0, 1020.0)  # Figs 6b, 6c and 7b run 0-1000 µm
 DPI = 130
 
 
@@ -385,7 +385,7 @@ def fig_5a(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                 if each["l_s_um"] == nominal and each["place"] == place
             )
             main, residual = panels[row_number * 3 + column]
-            point_row = row_named(rows, f"Fig. 5a {place}, l_s {nominal} um")
+            point_row = row_named(rows, f"Fig. 5a {place}, l_s {nominal} µm")
             tolerance = tolerance_points(point_row)
             depths, values, errors = acceptance.curve(run, place, "emitted")
             compared = _panel(
@@ -401,14 +401,14 @@ def fig_5a(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
             )
             differences += [point["difference_points"] for point in compared]
             if place == "OFA":
-                trend = f"Fig. 5a OFA rises, then plateaus after 2 l_s, l_s {nominal} um"
+                trend = f"Fig. 5a OFA rises, then plateaus after 2 l_s, l_s {nominal} µm"
             else:
-                trend = f"Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s {nominal} um"
+                trend = f"Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s {nominal} µm"
                 _, calibrated, _ = acceptance.curve(run, acceptance.EXTRA_OBA_KEY, "emitted")
                 _calibrated(main, depths / l_s, calibrated)
                 _independent(main, depths / l_s, run, place)
                 independent_row = row_named(
-                    extras, f"Fig. 5a OBA{acceptance.INDEPENDENT_SUFFIX}, l_s {nominal} um"
+                    extras, f"Fig. 5a OBA{acceptance.INDEPENDENT_SUFFIX}, l_s {nominal} µm"
                 )
                 label_at = 6.0  # depth / l_s, clear of the digitised points at 0, 2-3 and 10
                 main.annotate(
@@ -419,7 +419,7 @@ def fig_5a(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
             lines = [_badge("", point_row), _badge("trend: ", row_named(rows, trend))]
             if place != "OFA":
                 lines.append(_badge("extra × T(Evident): ", independent_row, is_verdict=False))
-            _heading(main, f"{place}, l_s {l_s:g} um (paper's {nominal})", lines, reserve=3)
+            _heading(main, f"{place}, l_s {l_s:g} µm (paper's {nominal})", lines, reserve=3)
     _axis_labels(panels, 3, 2, "depth / l_s", "% of all light emitted")
     _legend(figure, calibrated=True, independent=True)
     _title(figure, "Fig. 5a: light at the OFA (top) and the OBA (bottom)", results)
@@ -431,15 +431,15 @@ def _fig_5b_entry(digitised: dict, depth_um: float, nominal: int) -> dict:
         lengths = entry["l_s_um"] if isinstance(entry["l_s_um"], list) else [entry["l_s_um"]]
         if entry["z_um"] == depth_um and nominal in lengths:
             return entry
-    raise KeyError(f"no Fig. 5b entry at {depth_um} um, l_s {nominal}")
+    raise KeyError(f"no Fig. 5b entry at {depth_um} µm, l_s {nominal}")
 
 
 def fig_5b(results: dict, digitised: dict, rows: list[dict], extras: list[dict], path: Path):
     """Fig. 5b: share of the OBA's light inside a circle at the dichroic plane, against
-    theta_f; z 0 (top) and 1000 um (bottom) for the three l_s (columns)."""
+    theta_f; z 0 (top) and 1000 µm (bottom) for the three l_s (columns)."""
     figure, panels = _grid(2, 3)
     differences = []
-    tolerance = tolerance_points(row_named(rows, "Fig. 5b Ø38 at 1000 um, l_s 50 um"))
+    tolerance = tolerance_points(row_named(rows, "Fig. 5b Ø38 at 1000 µm, l_s 50 µm"))
     for column, nominal in enumerate((50, 75, 100)):
         for row_number, depth in enumerate((0, 1000)):
             entry = _fig_5b_entry(digitised, depth, nominal)
@@ -452,13 +452,13 @@ def fig_5b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                 main, residual, theta, values, errors, entry["points"], tolerance, (-0.4, 18.6)
             )
             differences += [point["difference_points"] for point in compared]
-            extra = row_named(extras, f"Fig. 5b z {depth} um, l_s {nominal} um, every point")
+            extra = row_named(extras, f"Fig. 5b z {depth} µm, l_s {nominal} µm, every point")
             if depth == 1000:
-                verdict = row_named(rows, f"Fig. 5b Ø38 at 1000 um, l_s {nominal} um")
+                verdict = row_named(rows, f"Fig. 5b Ø38 at 1000 µm, l_s {nominal} µm")
                 lines = [_badge("Ø38: ", verdict), _badge("all points (extra): ", extra, False)]
             else:
                 lines = [("no WP5 check at z 0", NEUTRAL), _badge("all points (extra): ", extra, False)]  # fmt: skip
-            _heading(main, f"z {depth} um, l_s {model['l_s_um']:g} (paper's {nominal})", lines)
+            _heading(main, f"z {depth} µm, l_s {model['l_s_um']:g} (paper's {nominal})", lines)
             main.set_xticks(range(0, 20, 5))
             for diameter in (23.0, 38.0):
                 angle = theta_f_deg(diameter)
@@ -468,13 +468,13 @@ def fig_5b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                           transform=main.get_xaxis_transform())  # fmt: skip
     _axis_labels(panels, 3, 2, "θ_f (degrees)", "% of the OBA's light")
     _legend(figure)
-    _title(figure, "Fig. 5b: OBA light inside a circle 58.45 mm behind the OBA (z 0 top, 1000 um "
+    _title(figure, "Fig. 5b: OBA light inside a circle 58.45 mm behind the OBA (z 0 top, 1000 µm "
            "bottom)", results)  # fmt: skip
     return _save(figure, path, [residual for _, residual in panels], differences, tolerance)
 
 
 def fig_6b(results: dict, digitised: dict, rows: list[dict], extras: list[dict], path: Path):
-    """Fig. 6b: each place of the Optimised path, share of all light emitted, l_s 97.9 um."""
+    """Fig. 6b: each place of the Optimised path, share of all light emitted, l_s 97.9 µm."""
     figure, panels = _grid(2, 3)
     differences, tolerance = [], None
     parallel = row_named(rows, "Fig. 6b detector parallel to the OBA")
@@ -499,10 +499,10 @@ def fig_6b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
             independent_row = row_named(extras, f"Fig. 6b {place}" + acceptance.INDEPENDENT_SUFFIX)
             lines.append(_badge("extra × T(Evident): ", independent_row, is_verdict=False))
         _heading(main, place, lines, reserve=3)
-    _axis_labels(panels, 3, 2, "depth (um)", "% of all light emitted")
+    _axis_labels(panels, 3, 2, "depth (µm)", "% of all light emitted")
     _legend(figure, calibrated=True, independent=True)
     l_s = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)["l_s_um"]
-    _title(figure, f"Fig. 6b: each place of the Optimised path, l_s {l_s:g} um", results)
+    _title(figure, f"Fig. 6b: each place of the Optimised path, l_s {l_s:g} µm", results)
     return _save(figure, path, [residual for _, residual in panels], differences, tolerance)
 
 
@@ -512,9 +512,9 @@ def fig_6c(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
     figure, panels = _grid(2, 3)
     differences, tolerance = [], None
     special = {
-        "Optimised": ("fall 0–1000 um: ",
-                      "Optimised relative fall over 0-1000 um matches the digitised fall"),
-        "Lens 2 only": ("halves: ", "Fig. 6c Lens 2 only roughly halves over 0-1000 um"),
+        "Optimised": ("fall 0–1000 µm: ",
+                      "Optimised relative fall over 0-1000 µm matches the digitised fall"),
+        "Lens 2 only": ("halves: ", "Fig. 6c Lens 2 only roughly halves over 0-1000 µm"),
     }  # fmt: skip
     all_main, all_residual = panels[5]
     # The all-five panel skips slot 1 (blue), which means "ours" in every other panel
@@ -541,15 +541,15 @@ def fig_6c(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
     _heading(all_main, "All five", [_badge("order: ", ordering)])
     all_main.set_xlim(*PAPER_DEPTH_LIMITS_UM)
     all_main.tick_params(labelleft=False, labelbottom=True)
-    all_main.set_xlabel("depth (um)", fontsize=9)
+    all_main.set_xlabel("depth (µm)", fontsize=9)
     all_residual.axis("off")
     handles, labels = all_main.get_legend_handles_labels()
     legend = all_residual.legend(handles, labels, fontsize=7.5, frameon=False, loc="upper left",
                                  ncol=3, bbox_to_anchor=(0.0, 1.0), borderaxespad=0.0)  # fmt: skip
     legend.set_in_layout(False)  # it fits under the panel: keep the panel as wide as the others
-    _axis_labels(panels[:5], 3, 2, "depth (um)", "% of the OBA's light")
+    _axis_labels(panels[:5], 3, 2, "depth (µm)", "% of the OBA's light")
     _legend(figure)
-    _title(figure, "Fig. 6c: photocathode / OBA for the five configurations, l_s 97.9 um", results)
+    _title(figure, "Fig. 6c: photocathode / OBA for the five configurations, l_s 97.9 µm", results)
     return _save(figure, path, [residual for _, residual in panels[:5]], differences, tolerance)
 
 
@@ -589,7 +589,7 @@ def fig_6c_sensitivity(
         axes.tick_params(labelsize=8.5)
         axes.legend(fontsize=7.5, frameon=False, loc="best")
         _heading(axes, entry["configuration"], reserve=0)
-        axes.set_xlabel("depth (um)", fontsize=9)
+        axes.set_xlabel("depth (µm)", fontsize=9)
     for axes in grid[:, 0]:
         axes.set_ylabel("% of the OBA's light", fontsize=9)
     for axes in list(grid.flat)[len(entries) :]:
@@ -616,7 +616,7 @@ def fig_7b_entry(digitised: dict) -> dict:
 
 def fig_7b_curve(results: dict, optimised: str, alone: str):
     """(depths um, improvement %, standard error %) of ``optimised`` over ``alone`` (Fig. 7b),
-    from their detector / OBA curves at l_s 97.9 um."""
+    from their detector / OBA curves at l_s 97.9 µm."""
     depths, top, top_error = acceptance.curve(
         acceptance.find_run(results, optimised, 100), "Detector", "oba"
     )
@@ -658,7 +658,7 @@ def fig_7b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
     )  # fmt: skip
     main.plot(depths, values, color=NEUTRAL, linewidth=1.3, linestyle=":")
     _heading(main, "Simulated", [("no WP5 check (not in the plan's checks)", NEUTRAL)], 1)
-    _axis_labels(panels, 1, 1, "depth (um)", "% improvement")
+    _axis_labels(panels, 1, 1, "depth (µm)", "% improvement")
     _legend(
         figure, tolerance=False, extra_handles=[
             Line2D([], [], color=NEUTRAL, linewidth=1.3, linestyle=":",

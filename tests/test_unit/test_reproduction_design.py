@@ -115,7 +115,7 @@ def test_sample_side(bench):
 
 def test_in_focus_means_collimated(bench):
     """The design's direct light from the tissue top leaves the OBA collimated; the patent-WD
-    variant converges about a metre behind the OBA (focus about 80 um above the tissue)."""
+    variant converges about a metre behind the OBA (focus about 80 µm above the tissue)."""
     bench.choose_design(design.CONFIGURATIONS[0].name)
     state = bench.state()
     assert abs(design.oba_vergence_per_m(state)) < 0.01  # focus over 100 m away

@@ -314,7 +314,7 @@ def markdown(report: dict[str, Any], set_name: str) -> str:
         lines += [
             f"## {configuration}",
             "",
-            "| Depth (um) | Place | Zemax | ± SE | RayCrafter | Difference | Tolerance | Verdict "
+            "| Depth (µm) | Place | Zemax | ± SE | RayCrafter | Difference | Tolerance | Verdict "
             "| WP5 fresnel | Paper (digitised) |",
             "|---|---|---|---|---|---|---|---|---|---|",
         ]
@@ -376,7 +376,7 @@ def plot(report: dict[str, Any], folder: Path) -> list[Path]:
             paper = [(d, v) for d, v in paper if v is not None]
             if paper:
                 axes.plot(*zip(*[(d, 100 * v) for d, v in paper]), "x", color=colour)
-        axes.set_xlabel("depth (um)")
+        axes.set_xlabel("depth (µm)")
         axes.set_ylabel("share of emitted light (%)")
         axes.set_title(
             f"Z3 {configuration}: dots Zemax (±2 SE), lines RayCrafter, x paper (digitised)"

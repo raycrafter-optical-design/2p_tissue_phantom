@@ -16,7 +16,7 @@ remit (Zemax-vs-Optiland per design) and would crowd it.
 with reflected photons returning to the tissue; no partial reflection, total internal reflection
 kept). Splitting off with polarisation on is not run. The Z1 script deletes each ZRD after writing
 the escaping rays to `rays.csv.gz` unless `--zrd-dir` is given. Source depth is the top face of the
-1 um slab, as RayCrafter's emitter `depth_um`.
+1 µm slab, as RayCrafter's emitter `depth_um`.
 **Why:** Splitting off with polarisation on keeps weight T on the transmitted ray and discards the
 reflection, which matches neither RayCrafter mode (review of raycrafter PR #306). An unfiltered ZRD of
 5 x 10^5 scattered rays is gigabytes per run, which Dropbox and git cannot hold.
@@ -44,9 +44,9 @@ array; the system is reduced to one wavelength; if it still fails, indices come 
 (`snell_index.py`). The HG DLL has two parameters, `Transmission` and `g`, counted from 0; the mean free
 path is the volume's `MeanPath`.
 **Why:** A bulk scatter counts as an intersection (Zemax community, Jeff Wilde), so a photon that scatters
-more than 4000 times is cut off. A random-walk estimate puts that at about 6 to 9 % of photons for the 1000 um
-source at l_s 48.95 um (RayCrafter averages about 213 events per escaping photon at 1200 um, with a
-long tail), 3 % at 400 um. Fallbacks if Z0's measured fraction matters: apply the same 4000-event cap in
+more than 4000 times is cut off. A random-walk estimate puts that at about 6 to 9 % of photons for the 1000 µm
+source at l_s 48.95 µm (RayCrafter averages about 213 events per escaping photon at 1200 µm, with a
+long tail), 3 % at 400 µm. Fallbacks if Z0's measured fraction matters: apply the same 4000-event cap in
 RayCrafter's Monte Carlo (like for like), or relaunch the truncated rays from their last segment with a
 Source File.
 
@@ -55,7 +55,7 @@ Source File.
 water gap is the one where the direct light from the tissue top leaves the OBA collimated: real rays,
 a least-squares fit of slope against height, about 1.97 mm. The objective then moves towards the
 sample by depth x n_water / n_tissue. The patent's 2.05 mm of water placed behind the coverslip
-(the focus is then about 80 um above the emitter) is kept as a labelled variant,
+(the focus is then about 80 µm above the emitter) is kept as a labelled variant,
 "patent WD behind coverslip", and both acceptance tables are reported, in focus first. No refocusing
 is a sensitivity run.
 **Why:** Two-photon fluorescence comes from the excitation focus, so the emitter depth is the focal
@@ -74,9 +74,9 @@ offset too, so it is shown, not adopted. Decided by Rob, 2026-12-07.
     3 points from 2 to 10 l_s (the paper's varies by at most 2);
   - the OBA peaks at 1–4 l_s (the paper says 2–3; ±1 allows for the grid and the digitising) and
     falls by at least 1 point by 10 l_s (the paper's falls 4–6);
-  - OBA − detector varies by at most 3 points over 0–1000 um (the paper's varies by 0.5; 3 is the
+  - OBA − detector varies by at most 3 points over 0–1000 µm (the paper's varies by 0.5; 3 is the
     figure's point tolerance);
-  - Lens 2 only keeps 0.35–0.65 of its 0 um value at 1000 um ("roughly halves"; the paper has 0.42).
+  - Lens 2 only keeps 0.35–0.65 of its 0 µm value at 1000 µm ("roughly halves"; the paper has 0.42).
 **Why:** The plan gives the trends without numbers. Each tolerance is about the paper's own spread
 plus the digitising uncertainty (review of PR #47, H2, M4). Rob reviewed and accepted them on
 2026-12-08: most fails are far outside any reasonable tolerance, and widening them would only hide the
@@ -84,7 +84,7 @@ explained objective-surface loss (#45).
 
 ## 2026-12-07: WP5 Optimised fall check compared with the digitised fall (decided, Rob)
 **Decision:** The check passes if the Optimised path's relative fall in photocathode / OBA over
-0–1000 um is within 5 percentage points of the digitised curve's own fall (67 -> 58 %, 13.4 %)
+0–1000 µm is within 5 percentage points of the digitised curve's own fall (67 -> 58 %, 13.4 %)
 (`FALL_TOLERANCE_POINTS`). It replaces the plan's "falls by less than 10 %".
 **Why:** The digitised curve itself fails "< 10 %", so that rule could not discriminate, and the
 model's verdict flipped between runs within one standard error (review of PR #47, H3). Decided by
@@ -119,7 +119,7 @@ Faces of a Rectangular Volume for coat/scatter are three (0, 1, 2), not six; the
 absorbs one face at a time, and the face setting is read back from a fresh object (the first search
 read back the object it had set, found identical flux for every face and so no top). A run fails if
 over 0.1 % of the power leaves into air although the faces should absorb.
-**Truncation:** the 9 % random-walk estimate was far too high. Measured at 1000 um, l_s 48.95 um,
+**Truncation:** the 9 % random-walk estimate was far too high. Measured at 1000 µm, l_s 48.95 µm,
 2000 rays: no_fresnel 0 of 2000 rays reached the 4000 cap (longest path 3884 segments), fresnel 6 of
 2000 (power 4.6e-4), the fresnel count made with the wrong parent index, which halved path lengths, so
 it is to be repeated. The cap is not a concern for no_fresnel; fresnel to be re-checked.
@@ -183,7 +183,7 @@ rays) is withdrawn.
 `no_fresnel` (0.0010000000475); it is now 1 % (a face setting that fails gives about 0.25). Z1's meta.json
 records the face numbers seen (`hit_faces_seen`; the basic ZRD format gives 0 only).
 **Time:** from the fifth run, the trace takes 2.5 s per 2000 rays and reading about 40 000 segments a second;
-`fresnel` has about 550 segments a ray at l_s 97.9 um, depth 400 um and `no_fresnel` about 85, so the quick
+`fresnel` has about 550 segments a ray at l_s 97.9 µm, depth 400 µm and `no_fresnel` about 85, so the quick
 run (4 points of 50 000 rays) should take about 30 minutes and the full grid days.
 
 ## 2026-12-07: Z1 comparison tolerances and planes (decided, Rob via the coordinator)
@@ -221,12 +221,12 @@ before the interface splits it). **The OFA disc** (O4.4 mm: the Olympus front su
 diameter, `apertures_embodiment4.csv`; the surface is flat, so the vertex plane is exact) follows the
 focus decision above: the objective is in focus on the emitter, so the water gap between the coverslip
 and the front vertex is `water_gap_in_focus_mm` (1.9694 mm, read from `reproduction/results/`, not
-typed) at depth 0 less `depth x n_water / n_tissue` (1.57 mm at 400 um, 0.97 mm at 1000 um), as
+typed) at depth 0 less `depth x n_water / n_tissue` (1.57 mm at 400 µm, 0.97 mm at 1000 µm), as
 `reproduction/` does. The labelled variant "patent WD behind coverslip" (2.05 mm at depth 0, the same
 shift) is also reported and is not in the verdict. A first version used a fixed 2.05 mm and said it
 was as `reproduction/` places the objective, which was wrong (review of PR #52, B1); it matters for
 what the number is called and for reading it against Fig. 5a, not for the verdict.
-**Memory:** the CSV is read in chunks and folded into per-ray power sums and fixed-bin histograms (0.5 um
+**Memory:** the CSV is read in chunks and folded into per-ray power sums and fixed-bin histograms (0.5 µm
 radius, 0.01 degree angle bins); KS is taken at the bin edges, short of the exact D by at most the
 largest bin's share (reported as `resolution`). A synthetic point of 4.27 M rows (3.67 M detector rows,
 500 000 rays, 8 RayCrafter replicates of 500 000 photons) took 26 s and a peak of 1.0 GB.
@@ -259,7 +259,7 @@ C# class, compiled at run time with .NET Framework's own compiler against the lo
 the per-segment loop and returns flat arrays; numpy does the summary. The `properties` reader stays
 as the fallback and as the reference: `z1 --compare-readers` reads the same ZRD both ways and fails
 the run if any count, kept row or power (to 1e-9) differs.
-**Why:** the first point of the `rays100000` grid (fresnel, l_s 48.95 um, depth 0) had 279 million
+**Why:** the first point of the `rays100000` grid (fresnel, l_s 48.95 µm, depth 0) had 279 million
 segments; the trace took 12 s and the read 8932 s (about 32 us a segment, six to eight Python-to-.NET
 calls each). The quick runs, on which the 17 h estimate was based, had about five times fewer
 segments a ray, so that grid will take roughly 25 to 35 h. The ZOS-API has no block read for a ZRD.
@@ -282,10 +282,10 @@ evaluation's splice (`black_box_export.py`) exports only a box that is the bench
 whereas there the Cousa is the objective, at the front and turned round, and the space its surrogate's
 rays are defined in (air at the source, against the vendor's coverslip and SEAWATER) is still open (plan
 WP4.4). A front-box export would not fit before the Zemax licence ends (14 December); a follow-up is for the coordinator to decide.
-**Rays.** One Stage A run per design (`z2_make_inputs.py`): l_s 97.90 um, g 0.9254, n 1.335, depth 400 um,
-65 536 photons, seed 17, `fresnel=True`. Zinter designs: the paper's 100 x 100 x 1 um box, the designs
+**Rays.** One Stage A run per design (`z2_make_inputs.py`): l_s 97.90 µm, g 0.9254, n 1.335, depth 400 µm,
+65 536 photons, seed 17, `fresnel=True`. Zinter designs: the paper's 100 x 100 x 1 µm box, the designs
 as in the project file (in focus on the tissue top, not refocused for the depth: Z2 compares two tracers
-on the same rays, not collection). Paraxial design: a 1 um disc of the field radius (2 mm), at the
+on the same rays, not collection). Paraxial design: a 1 µm disc of the field radius (2 mm), at the
 design's 555 nm (the phantom's index kept at 1.335), the tissue directly under air as the design has no
 coverslip. The rays given to Zemax are RayCrafter's own launched rays (refracted into the source gap and
 stepped back to the source plane), so both sides trace identical rays. 47 759, 47 759 and 35 343 rays;
@@ -322,7 +322,7 @@ at 520 nm (no absorption; read back with `GetIndex`), edges at the larger clear 
 path meets every surface of the sequential design in order, each inside its clear semi-diameter
 (`z3_sequence.py`); apertures with no glass (OBA, dichroic, bore stops, detector) are planes crossed by
 the path. (3) Mode `no_fresnel` only, and the comparison runs RayCrafter's WP5 set-up with
-`fresnel=False` to match (WP5's own `fresnel=True` values are shown, not tested: at 0 um they differ by
+`fresnel=False` to match (WP5's own `fresnel=True` values are shown, not tested: at 0 µm they differ by
 1.2 points at the OFA, 24.5 against 23.3 %). (4) The water's sides and top are absorbing beyond the
 objective's front face, which is coincident with the water's top and governs it as the later object.
 (5) The ZRD keeps only rays that hit the objective's first two pieces of glass (`H5|H6`); if that saves
@@ -351,7 +351,7 @@ transmitted it. `compare-z3` flags every point not run with `--water-top absorbi
 verdict.
 
 ## 2026-12-08: Z3 cuts (deadline: the Zemax licence ends on 14 December)
-**Decision:** Z3 runs l_s 97.9 um only, depths 0-1000 um by 200, configurations Optimised and Lens 2
+**Decision:** Z3 runs l_s 97.9 µm only, depths 0-1000 µm by 200, configurations Optimised and Lens 2
 only (the plan's minimum; the other three of Fig. 6c are available with `--configs all`), one seed per
 point (the error is the per-ray spread). Not done: Fig. 5a (the other l_s) and Fig. 5b (theta_f; `rays.npz`
 keeps each ray's OBA and dichroic-plane crossings, so it can be done later without Zemax), the "patent
@@ -395,7 +395,7 @@ doubles; coma linear in field: constant). Zemax's OSCD is recorded with both arg
 (not checked against the manual). (3) **Parameter response:** Par n and then Par f scaled by 1.05,
 radius kept; a parameter counts as read if a direction cosine or OPD changes by more than 1e-9. Not
 reading one is a warning, reported in the summary. (4) **Focus:** real and paraxial marginal axis
-crossings recorded; real rays more than 0.1 um (about a tenth of lambda / NA^2) from the n f plane
+crossings recorded; real rays more than 0.1 µm (about a tenth of lambda / NA^2) from the n f plane
 trigger the wave-optics analyses again at Quick Focus (RMS wavefront), in `at_best_focus_not_n_f/`.
 (5) A system whose rays all fail is recorded as that system's failure; only a missing DLL at the
 start stops the run. `--check` traces one ray through the DLL. (6) Any failure sends the whole run to
@@ -456,8 +456,8 @@ every set.
 ## 2026-12-08: Z3 end-to-end runs: PASS (#34)
 **Decision:** `zemax_runs/z3_end_to_end/Zemax_reference_output/{quick,full}/` are the Z3 reference
 (small files in git; `rays.npz`, `segments.npz` in Dropbox only). Both sets PASS at every place and
-depth: full set (500k rays, Optimised and Lens 2 only, 0 to 1000 um) detector differences at most
-0.06 points (Zemax SE 0.03 to 0.05), e.g. Optimised 0 um 10.69 against 10.69, Lens 2 only 1000 um
+depth: full set (500k rays, Optimised and Lens 2 only, 0 to 1000 µm) detector differences at most
+0.06 points (Zemax SE 0.03 to 0.05), e.g. Optimised 0 µm 10.69 against 10.69, Lens 2 only 1000 µm
 4.72 against 4.72. The block ZRD reader was used (12 runs, 14 minutes); the Z1 reader test
 (`rays2000`) had it agree with the properties reader, 8.6 times faster.
 **Why:** Z3's pass criterion (Z1 tolerances, per place). The paper's digitised values are shown
@@ -477,17 +477,17 @@ cathode centre); 0.17 mm N-BK7 coverslip and the objective's immersion (air for 
 **Agent's choices:** (1) The originals are copied once to `*_scattering.raycrafter`; the copy keeps
 them unchanged and adds new named designs (S1-S3 paraxial in both back apertures, C1-C4 Cousa,
 F1-F4 follow-ups), built by `user_designs/designs.py`. (2) Coverslip Ø25 on the tissue (source
-plane 5 um in front, source medium the tissue model glass of WP5); objective in focus on the tissue
+plane 5 µm in front, source medium the tissue model glass of WP5); objective in focus on the tissue
 top at 520 nm by WP5's collimation test, then refocused on the emitter at each depth by
 depth x n_air / n_tissue. Air gaps: 19.893 mm (paraxial), 20.692 mm (Cousa; the vendor's 20.006
 focuses below the tissue top). (3) The H7422 window and bore are put at WP5's distances in front of
 Rob's 3.5 x 3.5 mm detector, which stays the detector; the module's front face (16.3 mm in front of
 the cathode) would overlap Rob's L2 (11 mm), so the bore numbers say what the acceptance costs,
 not a buildable layout; the bare detector (Rob's ballistic criterion) is reported beside it.
-(4) The Cousa is marked as the back aperture (#25). (5) Main phantom l_s 97.9 um (the one Z3
-validated); 48.95 and 73.43 reported as sensitivity. Emitters: 1 um discs of radius 2 mm and
+(4) The Cousa is marked as the back aperture (#25). (5) Main phantom l_s 97.9 µm (the one Z3
+validated); 48.95 and 73.43 reported as sensitivity. Emitters: 1 µm discs of radius 2 mm and
 0.25 mm. 2^20 photons a depth in 8 replicates (SE from their spread). (6) Follow-ups: positions
-found by a grid search maximising delivered/emitted averaged over 0 and 1000 um (l_s 97.9, 2 mm
+found by a grid search maximising delivered/emitted averaged over 0 and 1000 µm (l_s 97.9, 2 mm
 disc, 2^18 photons, the same seeds as the scoring); the shorter L1-to-cube gap is not tried, as
 Rob's gaps are already 2 and 3 mm. The search's own photons are the scoring's first seeds, so a
 follow-up's score is slightly optimistic (selection bias, well under a point).
@@ -497,7 +497,7 @@ write-up (Rob: log, don't ask).
 ## 2026-12-08: WP7 results and follow-ups (#35, #36)
 **Decision:** `user_designs/results/wp7_full.json` (2^20 photons a depth, 8 replicates) is the WP7
 result; the tables (`user_designs/report/wp7_tables.md`) and `working.md`'s "Scattering" section come
-from it. With a bare detector S1 (DFM2/M) delivers 6.31 -> 5.84 % of emitted (0 -> 1000 um, 2 mm disc);
+from it. With a bare detector S1 (DFM2/M) delivers 6.31 -> 5.84 % of emitted (0 -> 1000 µm, 2 mm disc);
 the smaller cubes lose 29 % (DFM32R1/M) and 45 % (DFM1) of the OBA light at their entrance port. With
 the H7422 recess Rob's layouts deliver 25-40 % of the OBA light (L2 11 mm from the cathode). Follow-ups:
 F1 (detector re-placed) gains nothing, F2 (Ø2" condenser) and F3 (AC508-075 L1) lose; F4 (L2 clear of
@@ -520,20 +520,20 @@ face (1.14 mm in front); the H7422 front (16.3 mm before the cathode) collides i
 layouts (-5.2 mm paraxial, -4.5 mm Cousa), and fits only F2 and F4. (4) A fall within 1 SE of 10 % is
 "borderline" (`fall_se` in results.json; the site shows it). (5) F4 is recommended per emitter:
 with an H7422 it gains 65-71 % over S1 + recess for the 2 mm disc, but only 4-14 % for the 0.25 mm
-disc; for the Cousa and the 0.25 mm disc it is 3 % worse at 0 um and 6 % better at 1000 um.
+disc; for the Cousa and the 0.25 mm disc it is 3 % worse at 0 µm and 6 % better at 1000 µm.
 **Why:** PR #69 review (must-fix 1-2, should-fix 3-5) and Rob's PDA45 geometry.
 
 ## 2026-12-09: Landing-page showcase (#76; agent's choices, logged as Rob asked)
 **Decision:** the landing page opens with a showcase (`pages_showcase.py`): a question as the
 title, four headline numbers, the problem in three steps, RayCrafter's window with numbered
-parts, the Detector tab at l_s 1000/100/30 um, angle histograms, evidence cards (failures first)
+parts, the Detector tab at l_s 1000/100/30 µm, angle histograms, evidence cards (failures first)
 and a short Limits strip. The older sections follow unchanged. Screenshots and histograms use the
 paper's Optimised path (`reproduction/zinter_levene_2011.raycrafter`, focused at the tissue top
-as saved) with the l_s 100 preset, l_s changed, and a 25 um disc emitter 300 um deep; they come
+as saved) with the l_s 100 preset, l_s changed, and a 25 µm disc emitter 300 µm deep; they come
 from RayCrafter `dev` (b04551ed), run read only by `showcase/*.py` and committed with their JSON.
 The headline per l_s is detector / objective back aperture (98, 86, 73 %), not detector /
 emitted, which rises with scattering here because more of the downward light is turned back up.
-The user-design number is the largest best-over-worst ratio at 1000 um among rows behind the
+The user-design number is the largest best-over-worst ratio at 1000 µm among rows behind the
 same objective and detector (2 mm emitter): 2.4x. Best over worst across all rows (7x) was
 rejected in review: it compares objectives and detectors, and is the same at the surface.
 **Why:** Rob asked for a selling summary for a demo. The 4f relay example was tried first: it
@@ -553,8 +553,8 @@ medium denser than the tissue, only the cone the tissue can reach). Ballistic li
 critical angle is lost at the coverslip's air face. No number comes from the full model. The
 photons go through RayCrafter's own Stage B (`scattered_collection._traced_replicate` and
 `_depth_collection`, private), so the two models differ only in the light leaving the tissue.
-Scope as #74: l_s 97.9 um, 0-1000 um by 200, the WP7 rows (2 mm and 0.25 mm discs, every detector
-variant) against `wp7_full.json`, and the five Fig. 6c layouts with the paper's 100 um box emitter
+Scope as #74: l_s 97.9 µm, 0-1000 µm by 200, the WP7 rows (2 mm and 0.25 mm discs, every detector
+variant) against `wp7_full.json`, and the five Fig. 6c layouts with the paper's 100 µm box emitter
 (the one the full run used) against `zinter_levene_full.json`; 2^20 photons a depth in 8
 replicates. Two rows count as told apart when they differ by more than 2 SE of the difference
 (about 95 % two-sided: a pair of rows that differ only by sampling noise is rarely counted as
@@ -583,7 +583,7 @@ row. The typical design and the small-emitter rows are the deepest depth's best 
 every-row tables moved into collapsed "More detail" sections. Plots are drawn by `compare.py`; the
 scatter plot (simple against full) was dropped as no finding needed it.
 **Why:** Rob asked for "a simple analysis page that shows these differences". The 0.25 mm pick is
-the simple model's pick at 1000 um (it changes with depth).
+the simple model's pick at 1000 µm (it changes with depth).
 
 ## 2026-12-13: Another emission wavelength is a scaling in RayCrafter; the site stays at 520 nm (#37)
 **Decision:** RayCrafter's `set_tissue_phantom(preset, wavelength_nm=...)` scales a preset's 520 nm
@@ -663,23 +663,23 @@ reading uncertainty (not a per-unit spread, which is unknown: about ±3 points o
 Lens 2), worst differences 0.9-2.4 points against the ±3 tolerance. The change alters how an
 extra row is reached, so it waited for Rob, who approved the merge on 2026-12-14 (decided (Rob, 2026-12-14)): the independent 78.9 % at 520 nm brings the 8 OBA-offset checks from 5-7 points high to within 0.9-2.4 points.
 
-## 2026-12-14: The simple-model page covers 100 to 1000 um; the 100 um runs (#74; Rob's requests)
-**Decision:** (1) The page's depths are 100, 200, 400, 600, 800 and 1000 um, where the light passes
-through scattering tissue; 0 um stays in the JSON files but is neither compared nor discussed (Rob:
-at 0 um there is no tissue above the emitter, and that never happens in his experiments). (2) The
-100 um depth was run on 2026-12-14 for WP7 (`wp7_full_extra_100um.json`, l_s 97.90 um only, 41 s)
+## 2026-12-14: The simple-model page covers 100 to 1000 µm; the 100 µm runs (#74; Rob's requests)
+**Decision:** (1) The page's depths are 100, 200, 400, 600, 800 and 1000 µm, where the light passes
+through scattering tissue; 0 µm stays in the JSON files but is neither compared nor discussed (Rob:
+at 0 µm there is no tissue above the emitter, and that never happens in his experiments). (2) The
+100 µm depth was run on 2026-12-14 for WP7 (`wp7_full_extra_100um.json`, l_s 97.90 µm only, 41 s)
 and the simple model (`simple_full_extra_100um.json`, 46 s), with `--depths 100` options of
 `score_designs.py` and `simple_model/score.py`: same photons per depth (2^20), 8 replicates, seeds
 (17, 1017) and RayCrafter fad9b4a as the existing depths, which are unchanged; `compare.py` merges
-the files. The Fig. 6c full run already had 100 um. fad9b4a cannot open the project files re-saved
+the files. The Fig. 6c full run already had 100 µm. fad9b4a cannot open the project files re-saved
 at pin 43e7aa4, so the runs used copies with the format version set back and the newer keys
-removed (parts and Fig. 6c file from git `a6a831b^`); this reproduced the full run's 200 um row for
+removed (parts and Fig. 6c file from git `a6a831b^`); this reproduced the full run's 200 µm row for
 one design exactly. (3) The finding "for a small emitter it picks the wrong detector" and its plot
 were removed (it added nothing; the 0.25 mm rows stay in the tables). (4) The depth-trend finding
-is rewritten: over 100 to 1000 um the 2 mm emitter's trend agrees (less light at 1000 um in all 63
+is rewritten: over 100 to 1000 µm the 2 mm emitter's trend agrees (less light at 1000 µm in all 63
 rows in the full model and the simple one), but for 0.25 mm the simple model has more light at
-1000 um than at 100 um in 47 of 63 rows (the full model in none). "More light from deep than near
-the surface" for the 2 mm emitter came from the 0 um point and is gone. (5) The absolute-values
+1000 µm than at 100 µm in 47 of 63 rows (the full model in none). "More light from deep than near
+the surface" for the 2 mm emitter came from the 0 µm point and is gone. (5) The absolute-values
 sentence now says the simple model's numbers cannot be trusted for how much light reaches the
 detector, 0.37 to 2.51 times the full model's.
 **Why:** Rob's reading of the page. Rejected: re-running every depth (not needed, the seeds are
@@ -700,7 +700,7 @@ would not match).
 **Why:** the page runs the implementation that ships, not a copy. Checked: the committed JSON of the other pages is unchanged by the move.
 
 ## 2026-12-14: Aplanatic-objective validation: the stand-in objective in the phantom (#9; agent's choice, Rob away)
-**Decision:** The delivered-light comparison replaces the Olympus patent objective in the reproduction's design "0 Optimised (paper)" by a stand-in made from the datasheet (f 9.005 mm, NA 0.95, water, working distance 2.05 mm; the project's patent model has NA 0.948): its back focal plane is put where the patent objective's back focal point is, the coverslip and source plane move with the sample, and everything behind the objective is unchanged. Kinds: patent model; aplanatic with no field limit; with a datasheet front aperture; with a FieldFalloff from the patent model's own table (calibrated, not independent); and the paraxial lens at the objective's back aperture and at the aperture for the same cone. 131 072 photons, 4 replicates, seed 17, depths 0 to 1000 um. The paraxial lens matches the detector number within about 20 % by a cancellation (it over-collects at the back aperture by 1.6 to 3.3 times with no limit and is within about 10 % only with the calibrated falloff), and the page says so.
+**Decision:** The delivered-light comparison replaces the Olympus patent objective in the reproduction's design "0 Optimised (paper)" by a stand-in made from the datasheet (f 9.005 mm, NA 0.95, water, working distance 2.05 mm; the project's patent model has NA 0.948): its back focal plane is put where the patent objective's back focal point is, the coverslip and source plane move with the sample, and everything behind the objective is unchanged. Kinds: patent model; aplanatic with no field limit; with a datasheet front aperture; with a FieldFalloff from the patent model's own table (calibrated, not independent); and the paraxial lens at the objective's back aperture and at the aperture for the same cone. 131 072 photons, 4 replicates, seed 17, depths 0 to 1000 µm. The paraxial lens matches the detector number within about 20 % by a cancellation (it over-collects at the back aperture by 1.6 to 3.3 times with no limit and is within about 10 % only with the calibrated falloff), and the page says so.
 **Why:** a like-for-like comparison holds everything but the objective fixed. Rejected: the MTF at the same cone as a comparison (the tangent law claims bandwidth beyond 2 NA / wavelength, which is non-physical; it is drawn once and explained).
 
 ## 2026-12-14: Aplanatic-objective validation page: what the two fresh reviews changed (#9; agent's choices, Rob away)

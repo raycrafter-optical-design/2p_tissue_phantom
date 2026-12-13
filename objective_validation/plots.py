@@ -497,7 +497,7 @@ def draw_delivery(axis, result: dict, plan, place: str) -> None:
             lw=1.4,
             capsize=2,
         )
-    axis.set_xlabel("emitter depth (um); objective refocused on it")
+    axis.set_xlabel("emitter depth (µm); objective refocused on it")
     axis.set_ylabel("share of all the light emitted (%)")
     axis.set_ylim(bottom=0)
 

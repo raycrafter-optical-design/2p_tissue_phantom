@@ -721,7 +721,7 @@ def format_check(objective: Objective, result: dict) -> str:
         )
         lines.append(
             f"    {name:>5}: WD {values['best_focus_working_distance_mm']:.4f} mm "
-            f"(shift {values['focus_shift_from_d_um']:+.1f} um), RMS "
+            f"(shift {values['focus_shift_from_d_um']:+.1f} µm), RMS "
             f"{values['rms_wavefront_error_waves']:.3f} waves, Strehl {values['strehl']:.2f}, "
             f"{verdict}"
         )

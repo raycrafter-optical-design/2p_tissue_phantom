@@ -109,8 +109,8 @@ digits and lies inside its claimed range, with **one exception, which is not cor
 Chromatic results with **model glass are an extrapolation** (`AbbeMaterial`: n_d and nu_d only,
 no partial dispersion). With catalogue glasses (`glass_substitutions.csv`) Example 1 is
 unchanged (EFL 12.4995 mm, RMS 0.009 / 0.007 waves at d / 520 nm). Example 2 has the EFL 12.513
-mm and best focus 38 um further out (the stated WD gives 4.9 waves RMS; at best focus 0.042
-waves); Example 3 has EFL 12.462 mm and best focus 14 um out (1.9 waves at the stated WD, 0.016
+mm and best focus 38 µm further out (the stated WD gives 4.9 waves RMS; at best focus 0.042
+waves); Example 3 has EFL 12.462 mm and best focus 14 µm out (1.9 waves at the stated WD, 0.016
 at best focus). Both are from the glasses whose catalogue match is poor (below); neither is the
 default.
 
@@ -213,8 +213,8 @@ fields (0, 0.345, 0.69 mm), one wavelength (520 nm).
   Hikari E-FKH1. **Not checked in Zemax** (needs Rob's run); use the model-glass file if a name
   is missing.
 - **Water** is the patent's model liquid as `___BLANK 1 0 1.33306 55.8`. RayCrafter's own WATER
-  moves best focus 0.9 um and gives 0.006 waves RMS at best focus.
-- **Working distance** is the printed 3.0 mm; best focus on axis is within 0.1 um of it.
+  moves best focus 0.9 µm and gives 0.006 waves RMS at best focus.
+- **Working distance** is the printed 3.0 mm; best focus on axis is within 0.1 µm of it.
 - **No cover glass.** The output is collimated: set **Afocal image space** in Zemax for
   wavefront analysis. The image surface is a plane 1 mm behind the rear aperture.
 

@@ -12,7 +12,7 @@
   750.0,
   1000.0
  ],
- "emitter": "100 x 100 x 1 um box (the paper's)",
+ "emitter": "100 x 100 x 1 µm box (the paper's)",
  "geometric_point_share": {
   "aplanatic": 0.14847466081929278,
   "ideal_same_aperture": 0.09252784910352968,

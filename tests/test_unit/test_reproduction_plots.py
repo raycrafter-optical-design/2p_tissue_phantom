@@ -22,9 +22,9 @@ def test_tolerance_is_read_from_the_row():
 
 
 def test_figure_of_check():
-    assert plots.figure_of_check("Fig. 5a OBA, l_s 50 um") == "5a"
+    assert plots.figure_of_check("Fig. 5a OBA, l_s 50 µm") == "5a"
     assert plots.figure_of_check("Fig. 6b detector parallel to the OBA") == "6b"
-    assert plots.figure_of_check("Optimised relative fall over 0-1000 um matches the fall") == "6c"
+    assert plots.figure_of_check("Optimised relative fall over 0-1000 µm matches the fall") == "6c"
     with pytest.raises(ValueError):
         plots.figure_of_check("something else")
 
@@ -46,13 +46,13 @@ def test_verdict_text():
 def test_overview_entries_group_by_figure_failures_first():
     rows = [
         _row("Fig. 6c HC125", "±6 points", 27.0, False),
-        _row("Fig. 5a OFA, l_s 50 um", "±3 points", 1.5, True),
-        _row("Fig. 5a OBA, l_s 50 um", "±3 points", 6.0, False),
+        _row("Fig. 5a OFA, l_s 50 µm", "±3 points", 1.5, True),
+        _row("Fig. 5a OBA, l_s 50 µm", "±3 points", 6.0, False),
         _row("Fig. 5a OFA rises, then plateaus", "rise >= 1", None, True),
     ]
     entries = plots.overview_entries(rows)
     assert [entry["label"] for entry in entries] == [
-        "OBA, l_s 50 um", "OFA, l_s 50 um", "OFA rises, then plateaus", "HC125",
+        "OBA, l_s 50 µm", "OFA, l_s 50 µm", "OFA rises, then plateaus", "HC125",
     ]  # fmt: skip
     assert entries[0]["ratio"] == pytest.approx(2.0)
     assert entries[2]["ratio"] is None

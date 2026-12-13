@@ -2,7 +2,7 @@
 
 Opens the paper's set-up (``reproduction/zinter_levene_2011.raycrafter``: the Olympus 20x and the
 Optimised collection path to the H7422's Ø5 mm photocathode), gives it the Zinter & Levene l_s 100
-phantom with a 25 um disc emitter 300 um deep (a small emitter shows the scattering halo; the
+phantom with a 25 µm disc emitter 300 µm deep (a small emitter shows the scattering halo; the
 default 2 mm disc hides it), shows the Detector and Footprint diagram tabs, and for each
 scattering length saves the window and crops of its parts once every background job (live
 numbers, scattered-light band, density images) has finished. The design is as saved (focused

@@ -2,10 +2,10 @@
  "source": "simple_model/compare.py",
  "simple": "simple_model/results/simple_full.json",
  "extra_runs": {
-  "note": "The 100 um depth was run on 2026-12-14 (same settings and RayCrafter commit, see the files' extra_run_note) and added to the runs of 0 to 1000 um by 200. 0 um is in the files but not compared.",
+  "note": "The 100 µm depth was run on 2026-12-14 (same settings and RayCrafter commit, see the files' extra_run_note) and added to the runs of 0 to 1000 µm by 200. 0 µm is in the files but not compared.",
   "simple": "simple_model/results/simple_full_extra_100um.json",
   "WP7 full": "user_designs/results/wp7_full_extra_100um.json",
-  "Fig. 6c full": "100 um is in the full run itself"
+  "Fig. 6c full": "100 µm is in the full run itself"
  },
  "full": {
   "WP7": "user_designs/results/wp7_full.json",

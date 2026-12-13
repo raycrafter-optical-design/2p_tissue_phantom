@@ -1,7 +1,7 @@
 """Angle histograms of the phantom's light for the site's showcase (#76).
 
 For the same set-up as ``make_screenshots.py`` (the paper's Optimised path on the Olympus 20x,
-Zinter & Levene l_s 100 phantom, 25 um disc emitter 300 um deep, design as saved) and each
+Zinter & Levene l_s 100 phantom, 25 µm disc emitter 300 µm deep, design as saved) and each
 scattering length given, RayCrafter's ``core.scattered_paths.compute_scattered_paths`` gives the
 angle to the axis of every photon leaving the tissue top (in the tissue, 1 degree bins) and of
 the photons the objective collects, after its last surface (0.25 degree bins), plus the

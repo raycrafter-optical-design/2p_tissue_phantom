@@ -2,9 +2,9 @@
 
 Reads the simple model's ``simple_model/results/simple_<mode>.json`` and the full model's
 results for the same rows (``user_designs/results/wp7_full.json`` for WP7,
-``reproduction/results/zinter_levene_full.json`` for Fig. 6c, at l_s 97.90 um), with the 100 um
+``reproduction/results/zinter_levene_full.json`` for Fig. 6c, at l_s 97.90 µm), with the 100 µm
 depth from the extra runs (``*_extra_100um.json``). Only the depths of ``PAGE_DEPTHS_UM`` are
-compared: the page is about scattering tissue above the emitter, so 0 um stays in the JSON files
+compared: the page is about scattering tissue above the emitter, so 0 µm stays in the JSON files
 and out of the comparison. The quantity compared is the light on the detector per light emitted. Writes
 ``simple_model/results/comparison.json`` and the figures in ``simple_model/plots/``.
 
@@ -52,7 +52,7 @@ TEXT, TEXT_SECONDARY, GRID = wp7_report.TEXT, wp7_report.TEXT_SECONDARY, wp7_rep
 
 
 def extra_path(path: Path) -> Path:
-    """The extra 100 um run beside a results file (``wp7_full.json``: ``wp7_full_extra_100um.json``)."""
+    """The extra 100 µm run beside a results file (``wp7_full.json``: ``wp7_full_extra_100um.json``)."""
     return path.with_name(f"{path.stem}_extra_100um{path.suffix}")
 
 
@@ -184,7 +184,7 @@ def pick_within_noise(rows: dict, full_best: str, simple_best: str, index: int) 
 
 
 def relative_fall(values: list[float]) -> float:
-    """The relative fall from the first depth (100 um) to the last (1000 um)."""
+    """The relative fall from the first depth (100 µm) to the last (1000 µm)."""
     return (values[0] - values[-1]) / values[0] if values[0] else math.nan
 
 
@@ -272,12 +272,12 @@ def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
         "source": "simple_model/compare.py",
         "simple": f"simple_model/results/simple_{simple['mode']}.json",
         "extra_runs": {
-            "note": "The 100 um depth was run on 2026-12-14 (same settings and RayCrafter commit, "
-            "see the files' extra_run_note) and added to the runs of 0 to 1000 um by 200. "
-            "0 um is in the files but not compared.",
+            "note": "The 100 µm depth was run on 2026-12-14 (same settings and RayCrafter commit, "
+            "see the files' extra_run_note) and added to the runs of 0 to 1000 µm by 200. "
+            "0 µm is in the files but not compared.",
             "simple": f"simple_model/results/simple_{simple['mode']}_extra_100um.json",
             "WP7 full": "user_designs/results/wp7_full_extra_100um.json",
-            "Fig. 6c full": "100 um is in the full run itself",
+            "Fig. 6c full": "100 µm is in the full run itself",
         },
         "full": {"WP7": WP7_FULL, FIG_6C: FIG_6C_FULL},
         "raycrafter_pins": {

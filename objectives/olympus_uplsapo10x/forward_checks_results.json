@@ -35,7 +35,7 @@
  "wavefront_520nm": {
   "NA 0.4 (patent) pupil": {
    "rms at the patent's WD (waves)": 0.04019974687677733,
-   "best-focus shift of the object (um)": 0.8649051181332708,
+   "best-focus shift of the object (µm)": 0.8649051181332708,
    "rms at best focus (waves)": 0.0033026742026482456
   }
  },

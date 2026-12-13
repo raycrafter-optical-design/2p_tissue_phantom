@@ -54,7 +54,7 @@ from phantom_tools.zemax import z2_layout as layout
 PHOTONS = 65_536  # emitted per design (one Stage A run, a power of two for Sobol)
 SEED = 17  # RayCrafter's own first seed (scattered_collection.SEED)
 DEPTH_UM = 400.0  # emitter's top face; deep enough that most light has scattered
-SCATTERING_LENGTH_UM = 97.90  # the paper's "100 um"
+SCATTERING_LENGTH_UM = 97.90  # the paper's "100 µm"
 GAP_TOLERANCE_MM = 1e-9  # .zmx gaps against RayCrafter's optical system
 NOT_LAUNCHED = -2  # first_lost_surface of a photon with no refracted ray into the source gap
 REACHED = -1  # first_lost_surface of a ray still going at the image surface
@@ -66,7 +66,7 @@ FALLBACK_INDEX_TOLERANCE = 1e-12
 
 
 def phantom_at(wavelength_nm: float) -> TissuePhantom:
-    """The paper's l_s 97.90 um phantom (``paper/zinter_levene_2011_setup.json``), at the design's
+    """The paper's l_s 97.90 µm phantom (``paper/zinter_levene_2011_setup.json``), at the design's
     wavelength, so that the rays are traced at the wavelength the ``.zmx`` has."""
     carlo = load_setup()["monte_carlo"]
     return TissuePhantom(
@@ -80,7 +80,7 @@ def phantom_at(wavelength_nm: float) -> TissuePhantom:
 
 
 def emitter_for(design: layout.Z2Design, state: Any) -> Emitter:
-    """The paper's 100 x 100 x 1 um box, or a 1 um disc of the design's field radius."""
+    """The paper's 100 x 100 x 1 µm box, or a 1 µm disc of the design's field radius."""
     if design.emitter_shape == "box":
         size = load_setup()["monte_carlo"]["emitter_size_um"]["value"]
         return Emitter(

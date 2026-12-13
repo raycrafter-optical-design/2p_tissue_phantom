@@ -1,10 +1,10 @@
 {
  "source": "user_designs/score_designs.py (wp7_full.json), commit 66f886c",
  "date": "2026-12-08",
- "phantom": "Zinter 2011 l_s 97.9 um (520 nm)",
+ "phantom": "Zinter 2011 l_s 97.9 µm (520 nm)",
  "assumptions": [
-  "Phantom: Zinter & Levene 2011 presets at 520 nm (l_s 97.9 um, g 0.9254, n 1.335); Rob's fields are at 555 nm.",
-  "Emitter: a 1 um thick disc on the axis (radius as given), isotropic; the objective is refocused on it at each depth.",
+  "Phantom: Zinter & Levene 2011 presets at 520 nm (l_s 97.9 µm, g 0.9254, n 1.335); Rob's fields are at 555 nm.",
+  "Emitter: a 1 µm thick disc on the axis (radius as given), isotropic; the objective is refocused on it at each depth.",
   "0.17 mm N-BK7 coverslip on the tissue, air to the objective (both objectives are air objectives).",
   "Detector: 'bare detector' is Rob's 3.5 x 3.5 mm square as designed (the reference). 'PDA45' is the Thorlabs PDA45 SiPM he means (STEP TTN305143-E0W): a 3.0 x 3.0 mm active area (not 3.5) with its tightest opening \u00d89.9 mm 2.1 mm in front of it, no window (none found). '3.0 mm square, no opening' is the same without the opening. 'H7422 bore' is the H7422's \u00d85 round photocathode behind its window and \u00d87.2 bore (22 degrees half-angle at the cathode centre), as validated in Z3.",
   "\u00d812 back aperture: NA 0.3 by the sine condition, NA 0.287 under the paraxial tangent mapping. With the H7422, S1 and S2 at \u00d812 give the same numbers: everything the bore accepts also passes the DFM32R1/M's \u00d829.2 port.",

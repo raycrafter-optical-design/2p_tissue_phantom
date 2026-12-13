@@ -76,7 +76,7 @@ class Z2Design:
     key: str  # folder name
     project: str | None
     design_name: str
-    emitter_shape: str  # "box" (the paper's 100 x 100 x 1 um) or "disc" (the design's field)
+    emitter_shape: str  # "box" (the paper's 100 x 100 x 1 µm) or "disc" (the design's field)
     real_lenses: bool  # in the 99.5 % verdict (Cousa, a surrogate, would not be)
 
 

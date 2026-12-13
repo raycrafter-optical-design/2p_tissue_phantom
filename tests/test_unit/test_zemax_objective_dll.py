@@ -296,7 +296,7 @@ def test_dll_names_match_loosely():
 
 
 def test_axis_crossings_and_focus_verdict():
-    # a ray at y = 1 um above the axis at the image, going down at M = -0.5: crosses 1.732 um on
+    # a ray at y = 1 µm above the axis at the image, going down at M = -0.5: crosses 1.732 µm on
     assert plan.axis_crossing_mm(0.001, -0.5, math.sqrt(0.75)) == pytest.approx(
         0.001 * math.sqrt(3)
     )

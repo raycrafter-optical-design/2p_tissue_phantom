@@ -221,7 +221,7 @@ def _z1_point_table(points_list: list[dict]) -> str:
                 [
                     escape(
                         f"{point['mode']}, l_s {point['scattering_length_um']:g}, "
-                        f"{point['depth_um']} um"
+                        f"{point['depth_um']} µm"
                     ),
                     escape(QUANTITY_LABELS.get(name, "OFA, variant: patent WD (not in verdict)")),
                     points(fraction["zemax"]),
@@ -302,7 +302,7 @@ def z1_page(context: SiteContext) -> Page:
         + cite(entries, "Z1 comparison tolerances", "Z1 scene follows", "Zemax output in git")
     )
     grid = table(
-        ["Mode", "l_s (um)"] + [f"{d} um" for d in depths],
+        ["Mode", "l_s (µm)"] + [f"{d} µm" for d in depths],
         grid_rows,
         numeric=set(range(1, 2 + len(depths))),
     )
@@ -329,7 +329,7 @@ def z1_page(context: SiteContext) -> Page:
                 + grid
                 + figure(
                     context.copy_figure(f"{Z1_COMPARISON}/{Z1_REFERENCE_SET}/{example}"),
-                    "One point in full (fresnel, l_s 48.95 um, 1000 um, the deepest and most "
+                    "One point in full (fresnel, l_s 48.95 µm, 1000 µm, the deepest and most "
                     "scattered): CDFs and fractions. Every point's plot is in "
                     + source_link(f"{Z1_COMPARISON}/{Z1_REFERENCE_SET}")
                     + ".",
@@ -342,7 +342,7 @@ def z1_page(context: SiteContext) -> Page:
                 "The numbers",
                 drilldown(_z1_point_table(comparison["points"]), "Every fraction, every point")
                 + f"<p>Earlier set <code>quick</code> ({quick['points_compared']} points, l_s 97.9 "
-                f"um, depths 0 and 400 um): {chip(quick['verdict'])}. Reports: "
+                f"µm, depths 0 and 400 µm): {chip(quick['verdict'])}. Reports: "
                 + source_link(Z1_COMPARISON)
                 + ".</p>",
             ),

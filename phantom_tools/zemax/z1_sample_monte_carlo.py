@@ -15,8 +15,8 @@ repository root)::
 The scene is Zinter & Levene's (``scatter_layout.py`` draws it): an isotropic 520 nm source
 volume (0.1 x 0.1 x 0.001 mm) at depth d inside a 10 mm cube of index 1.335 with Henyey-Greenstein
 bulk scatter (mean path l_s, g = 0.9254, no absorption), under a 0.1 mm N-BK7 coverslip and water,
-with a Detector Rectangle in the water. The grid is l_s in {48.95, 73.43, 97.90} um and depth in
-{0, 100, 200, 400, 600, 800, 1000} um, in two modes: ``fresnel`` (Split NSC Rays and Use
+with a Detector Rectangle in the water. The grid is l_s in {48.95, 73.43, 97.90} µm and depth in
+{0, 100, 200, 400, 600, 800, 1000} µm, in two modes: ``fresnel`` (Split NSC Rays and Use
 Polarization on, so reflected child rays go back into the tissue; RayCrafter ``fresnel=True``) and
 ``no_fresnel`` (both off: full-weight transmission, total internal reflection still happens;
 RayCrafter ``fresnel=False``). Splitting off with polarization on is not offered: it matches neither.
@@ -124,7 +124,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--quick",
         action="store_true",
         help=f"a short first run: {layout.QUICK_RAY_COUNT} rays, l_s "
-        f"{layout.QUICK_SCATTERING_LENGTHS_UM[0]} um, depths {list(layout.QUICK_DEPTHS_UM)} um; "
+        f"{layout.QUICK_SCATTERING_LENGTHS_UM[0]} µm, depths {list(layout.QUICK_DEPTHS_UM)} µm; "
         "ends with the projected time and disk use of the full grid",
     )
     parser.add_argument(
@@ -259,8 +259,8 @@ def list_plan(options: argparse.Namespace, root: Path = layout.Z1_FOLDER) -> int
             state = "done; will be moved to superseded/ and redone"
         todo += (not done) or options.overwrite
         print(
-            f"  {point.mode:13s} l_s {point.scattering_length_um:6.2f} um  "
-            f"depth {point.depth_um:4d} um   {state}"
+            f"  {point.mode:13s} l_s {point.scattering_length_um:6.2f} µm  "
+            f"depth {point.depth_um:4d} µm   {state}"
         )
     print(f"ZRD save filter: {zrd_filter_text(options) or 'none (every ray is saved)'}")
     if not options.skip_interface_probe:
@@ -567,7 +567,7 @@ def trace_and_read(
         "scene": description,
         "notes": [
             "source slab top face at the stated depth, as RayCrafter's emitter depth_um (so the "
-            "centre is 0.5 um deeper)",
+            "centre is 0.5 µm deeper)",
             "rows with hit_object = detector are at z = detector_z_mm, in the water; rows with "
             "hit_object = coverslip entered the coverslip through its bottom face (z = 0)",
             "fresnel mode includes the reflections at the coverslip/water face and repeated "
@@ -786,7 +786,7 @@ def interface_probe(
 ) -> dict[str, Any] | None:
     """Record what OpticStudio does to the energy of a ray at each interface, in one mode.
 
-    The scene is the sample's with scattering switched off in the ray trace, a source at 50 um,
+    The scene is the sample's with scattering switched off in the ray trace, a source at 50 µm,
     and 20 000 rays, so that rays meet the tissue/coverslip and coverslip/water interfaces (up),
     and the detector. The whole record of every ray is read and summarised
     (``zrd_reading.summarise_interfaces``): for each interface the number of children a hit has and

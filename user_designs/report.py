@@ -33,7 +33,7 @@ from user_designs.score_designs import (  # noqa: E402
 
 REPORT_DIRECTORY = Path(__file__).resolve().parent / "report"
 MAIN_SCATTERING_LENGTH_UM = 97.90  # Z3 validated this one
-FOLLOW_UP_FALL_PERCENT = 10.0  # plan WP7: a larger relative fall 0 -> 1000 um triggers follow-ups
+FOLLOW_UP_FALL_PERCENT = 10.0  # plan WP7: a larger relative fall 0 -> 1000 µm triggers follow-ups
 DETECTOR = "detector"
 OBA = "objective back aperture (OBA)"
 # The dataviz reference palette, in fixed order (validated: scripts/validate_palette.js)
@@ -119,12 +119,12 @@ def design_order(results: dict) -> list[str]:
 
 
 def main_table(results: dict, radius_um: float) -> str:
-    """Delivered per emitted at 0 and 1000 um (l_s 97.9), both detector variants."""
+    """Delivered per emitted at 0 and 1000 µm (l_s 97.9), both detector variants."""
     scattering = runs_for(results, MAIN_SCATTERING_LENGTH_UM, radius_um)
     clear = runs_for(results, math.inf, radius_um)
     rows = [
-        "| Design | Detector | No scattering, 0 um | 0 um | 1000 um | Change 0→1000 (rel.) "
-        "| Fall > 10 %? | Delivered/OBA 0 um | Delivered/OBA 1000 um |",
+        "| Design | Detector | No scattering, 0 µm | 0 µm | 1000 µm | Change 0→1000 (rel.) "
+        "| Fall > 10 %? | Delivered/OBA 0 µm | Delivered/OBA 1000 µm |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for name in design_order(results):
@@ -145,10 +145,10 @@ def main_table(results: dict, radius_um: float) -> str:
 
 
 def losses_table(results: dict, radius_um: float, variant: str, top: int = 4) -> str:
-    """Where the light leaving the objective is lost at 1000 um (share of the OBA's light)."""
+    """Where the light leaving the objective is lost at 1000 µm (share of the OBA's light)."""
     scattering = runs_for(results, MAIN_SCATTERING_LENGTH_UM, radius_um)
     rows = [
-        "| Design | Largest losses at 1000 um (% of the light leaving the objective) |",
+        "| Design | Largest losses at 1000 µm (% of the light leaving the objective) |",
         "|---|---|",
     ]
     for name in design_order(results):
@@ -165,7 +165,7 @@ def losses_table(results: dict, radius_um: float, variant: str, top: int = 4) ->
 
 
 def scattering_length_table(results: dict, radius_um: float) -> str:
-    """Delivered per emitted at 1000 um for each l_s (bare and bore)."""
+    """Delivered per emitted at 1000 µm for each l_s (bare and bore)."""
     lengths = sorted(
         {
             run["phantom"]["scattering_length_um"]
@@ -173,7 +173,7 @@ def scattering_length_table(results: dict, radius_um: float) -> str:
             if not math.isinf(float(run["phantom"]["scattering_length_um"]))
         }
     )
-    header = " | ".join(f"l_s {length:g} um" for length in lengths)
+    header = " | ".join(f"l_s {length:g} µm" for length in lengths)
     rows = [f"| Design | Detector | {header} |", "|---|---|" + "---|" * len(lengths)]
     by_length = {length: runs_for(results, length, radius_um) for length in lengths}
     for name in design_order(results):
@@ -211,7 +211,7 @@ def clearance_table(results: dict) -> str:
 
 def outside_fit_table(results: dict) -> str:
     """The Cousa's light outside its surrogate's fit (as much as leaves the objective)."""
-    rows = ["| Design | Emitter radius (um) | 0 um | 1000 um |", "|---|---|---|---|"]
+    rows = ["| Design | Emitter radius (µm) | 0 µm | 1000 µm |", "|---|---|---|---|"]
     for radius in results["emitter_radii_um"]:
         scattering = runs_for(results, MAIN_SCATTERING_LENGTH_UM, radius)
         for name, record in scattering.items():
@@ -229,7 +229,7 @@ def cumulative_table(results: dict, radius_um: float) -> str:
     """Share of the OBA's light inside each cube port's diameter at the cube entrance."""
     ports = sorted(results["cube_ports_mm"].items(), key=lambda item: item[1])
     header = " | ".join(f"{name} Ø{size:g}" for name, size in ports)
-    rows = [f"| Path | Depth (um) | {header} | Ø80 |", "|---|---|" + "---|" * (len(ports) + 1)]
+    rows = [f"| Path | Depth (µm) | {header} | Ø80 |", "|---|---|" + "---|" * (len(ports) + 1)]
     for run in results["runs"]:
         if run["emitter_radius_um"] != radius_um:
             continue
@@ -256,7 +256,7 @@ def cumulative_table(results: dict, radius_um: float) -> str:
 
 def _style(axes, title: str, ylabel: str) -> None:
     axes.set_title(title, fontsize=10, color=TEXT, loc="left")
-    axes.set_xlabel("Emitter depth (um)", color=TEXT_SECONDARY)
+    axes.set_xlabel("Emitter depth (µm)", color=TEXT_SECONDARY)
     axes.set_ylabel(ylabel, color=TEXT_SECONDARY)
     axes.grid(True, **GRID)
     for side in ("top", "right"):
@@ -299,7 +299,7 @@ def depth_figure(results: dict, of: str, path: Path, names_by_panel: dict) -> No
             _style(axes, f"{panel}, {variant}", ylabel)
             axes.legend(fontsize=7, frameon=False, loc="best")
     figure.suptitle(
-        f"l_s {MAIN_SCATTERING_LENGTH_UM:g} um, 2 mm disc emitter, 520 nm; error bars: SE over "
+        f"l_s {MAIN_SCATTERING_LENGTH_UM:g} µm, 2 mm disc emitter, 520 nm; error bars: SE over "
         f"{results['replicates']} replicates",
         fontsize=9, color=TEXT_SECONDARY,
     )  # fmt: skip
@@ -322,7 +322,7 @@ def cumulative_figure(results: dict, path: Path) -> None:
             values = [100 * value for value in curve["fraction_of_oba"]]
             axes.plot(
                 curve["diameters_mm"], values, color=PALETTE[slot], linewidth=2,
-                label=f"{curve['depth_um']:g} um",
+                label=f"{curve['depth_um']:g} µm",
             )  # fmt: skip
         for size, port in PORT_LABELS.items():
             axes.axvline(size, color=TEXT_SECONDARY, linewidth=0.8, linestyle=":")
@@ -334,7 +334,7 @@ def cumulative_figure(results: dict, path: Path) -> None:
         axes.grid(True, **GRID)
         axes.legend(fontsize=7, frameon=False, loc="lower right")
     figure.suptitle(
-        f"Through the Ø52 opening and L1; l_s {MAIN_SCATTERING_LENGTH_UM:g} um, 2 mm disc",
+        f"Through the Ø52 opening and L1; l_s {MAIN_SCATTERING_LENGTH_UM:g} µm, 2 mm disc",
         fontsize=9, color=TEXT_SECONDARY,
     )  # fmt: skip
     figure.tight_layout()
@@ -364,9 +364,9 @@ def panels(results: dict) -> tuple[dict, dict]:
 
 SITE_FILE = Path(__file__).resolve().parent / "results.json"
 SITE_ASSUMPTIONS = [
-    "Phantom: Zinter & Levene 2011 presets at 520 nm (l_s 97.9 um, g 0.9254, n 1.335); Rob's "
+    "Phantom: Zinter & Levene 2011 presets at 520 nm (l_s 97.9 µm, g 0.9254, n 1.335); Rob's "
     "fields are at 555 nm.",
-    "Emitter: a 1 um thick disc on the axis (radius as given), isotropic; the objective is "
+    "Emitter: a 1 µm thick disc on the axis (radius as given), isotropic; the objective is "
     "refocused on it at each depth.",
     "0.17 mm N-BK7 coverslip on the tissue, air to the objective (both objectives are air "
     "objectives).",
@@ -399,7 +399,7 @@ def _objective(name: str, state_variant: str) -> str:
 
 def site_results(results: dict, source: str, date: str) -> dict:
     """The results in the schema the WP8 site reads (``phantom_tools/site/pages_user_designs.py``):
-    one entry per design, detector variant and emitter radius, at l_s 97.9 um."""
+    one entry per design, detector variant and emitter radius, at l_s 97.9 µm."""
     entries = []
     for radius in results["emitter_radii_um"]:
         scattering = runs_for(results, MAIN_SCATTERING_LENGTH_UM, radius)
@@ -445,7 +445,7 @@ def site_results(results: dict, source: str, date: str) -> dict:
     return {
         "source": source,
         "date": date,
-        "phantom": f"Zinter 2011 l_s {MAIN_SCATTERING_LENGTH_UM:g} um (520 nm)",
+        "phantom": f"Zinter 2011 l_s {MAIN_SCATTERING_LENGTH_UM:g} µm (520 nm)",
         "assumptions": SITE_ASSUMPTIONS,
         "designs": entries,
     }
@@ -465,23 +465,23 @@ def write_report(quick: bool) -> Path:
         f"Generated by `python -m user_designs.report` from `{results_path(quick).name}` "
         f"({results['photons_per_depth']} photons a depth in {results['replicates']} replicates; "
         f"RayCrafter {results['raycrafter_pin'][:7]}). Values ± SE, in percent.",
-        f"## Light on the detector, % of light emitted (l_s 97.9 um, {large:g} um disc)",
+        f"## Light on the detector, % of light emitted (l_s 97.9 µm, {large:g} µm disc)",
         main_table(results, large),
-        f"## Light on the detector, % of light emitted (l_s 97.9 um, {small:g} um disc)",
+        f"## Light on the detector, % of light emitted (l_s 97.9 µm, {small:g} µm disc)",
         main_table(results, small),
-        f"## Where the light is lost (bare detector, {large:g} um disc)",
+        f"## Where the light is lost (bare detector, {large:g} µm disc)",
         losses_table(results, large, BARE),
-        f"## Where the light is lost (PDA45, {large:g} um disc)",
+        f"## Where the light is lost (PDA45, {large:g} µm disc)",
         losses_table(results, large, PDA45),
-        f"## Where the light is lost (H7422 bore, {large:g} um disc)",
+        f"## Where the light is lost (H7422 bore, {large:g} µm disc)",
         losses_table(results, large, BORE),
         "## Room for the detector behind the last lens (mm; negative: they collide)",
         clearance_table(results),
-        f"## Other scattering lengths: on detector at 1000 um, % of emitted ({large:g} um disc)",
+        f"## Other scattering lengths: on detector at 1000 µm, % of emitted ({large:g} µm disc)",
         scattering_length_table(results, large),
-        f"## Cube entrance (Fig. 5b style), % of OBA light inside each port ({large:g} um disc)",
+        f"## Cube entrance (Fig. 5b style), % of OBA light inside each port ({large:g} µm disc)",
         cumulative_table(results, large),
-        f"## Cube entrance, {small:g} um disc",
+        f"## Cube entrance, {small:g} µm disc",
         cumulative_table(results, small),
         "## Cousa: light outside the surrogate's fit, as much as leaves the objective",
         outside_fit_table(results),

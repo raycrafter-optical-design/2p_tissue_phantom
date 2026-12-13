@@ -1,11 +1,11 @@
 """Design follow-ups for WP7 (issue #36): new named designs tried because deep delivery fell.
 
-The plan (WP7) says: if delivery falls more than 10 % (relative) from 0 to 1000 um, try a shorter
+The plan (WP7) says: if delivery falls more than 10 % (relative) from 0 to 1000 µm, try a shorter
 L1-to-cube gap, a faster L1 (AC508-075), a larger L2 (a Ø2" condenser), and the detector at the
 image of the back aperture. Each try starts from a scattering design (``designs``) and changes the
 back end only; the objective, the cube opening, L1 and the cube stay where Rob put them unless the
 try is about them. Positions are found by a grid search (``best_back_end``) that maximises the
-light on the detector per light emitted, averaged over the emitter at 0 and 1000 um (l_s 97.9 um,
+light on the detector per light emitted, averaged over the emitter at 0 and 1000 µm (l_s 97.9 µm,
 2 mm disc, ``SEARCH_PHOTONS`` photons). The tries:
 
 - **F1 detector placed**: Rob's L2, the detector moved to where the scattered light is best
@@ -140,7 +140,7 @@ def with_l1(base: OpticalState, part_number: str) -> OpticalState:
 
 
 def score(state: OpticalState, emitter_radius_um: float = SEARCH_RADIUS_UM) -> float:
-    """Light on the detector per light emitted, averaged over SEARCH_DEPTHS_UM (l_s 97.9 um)."""
+    """Light on the detector per light emitted, averaged over SEARCH_DEPTHS_UM (l_s 97.9 µm)."""
     phantom = phantoms()[-1]
     values = []
     for depth in SEARCH_DEPTHS_UM:
@@ -273,5 +273,5 @@ def design_note(follow_up: FollowUp, search: dict) -> str:
         + (f", L1 {follow_up.l1}" if follow_up.l1 else "")
         + f"; {detector}. L2 {search['part']} front at z = {search['l2_front_mm']:.2f}, detector "
         f"at z = {search['detector_mm']:.2f} (searched: delivered/emitted averaged over 0 and "
-        f"1000 um, l_s 97.9 um, 2 mm disc). Tried: {tried}."
+        f"1000 µm, l_s 97.9 µm, 2 mm disc). Tried: {tried}."
     )

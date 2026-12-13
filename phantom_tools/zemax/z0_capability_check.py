@@ -719,7 +719,7 @@ def filter_test(run: Run, work: Path, hits: dict[str, Any]) -> dict[str, Any]:
 def probe_truncation(run: Run, work: Path) -> dict[str, Any]:
     """How many rays reach OpticStudio's cap on intersections per ray, in the hardest Z1 case.
 
-    The deepest source (1000 um) at the shortest l_s (48.95 um) in both modes, 2000 rays. A bulk
+    The deepest source (1000 µm) at the shortest l_s (48.95 µm) in both modes, 2000 rays. A bulk
     scatter counts as an intersection, so a ray that scatters more often than the cap is cut off.
     A path (the chain of a segment's parents) is compared with the cap, not the whole split tree.
     ``estimate`` is a random-walk estimate (not a measurement) to compare with.
@@ -773,8 +773,8 @@ def truncation_estimate(depth_um: float, scattering_length_um: float, g: float) 
         "depth_um": depth_um,
         "scattering_length_um": scattering_length_um,
         "reading": "photons still wandering after the cap, by a diffusion estimate. It was far too "
-        "high: Z0's fourth run measured 0 of 2000 rays at 1000 um, l_s 48.95 um in both modes "
-        "(RayCrafter's mean is about 213 events per escaping photon at 1200 um, l_s 48.95 um)",
+        "high: Z0's fourth run measured 0 of 2000 rays at 1000 µm, l_s 48.95 µm in both modes "
+        "(RayCrafter's mean is about 213 events per escaping photon at 1200 µm, l_s 48.95 µm)",
     }
 
 
