@@ -1,0 +1,1586 @@
+{
+ "objectives": {
+  "nikon_cfi75_lwd16xw": {
+   "acceptance": {
+    "datasheet_front_aperture_diameter_mm": 4.501441951284368,
+    "heights_mm": [
+     0.0,
+     0.1,
+     0.34,
+     0.69,
+     1.0,
+     1.5
+    ],
+    "shares": {
+     "real": [
+      1.0,
+      1.0,
+      0.9731329690346083,
+      0.8979963570127504,
+      0.7918943533697632,
+      0.5856102003642987
+     ],
+     "virtual_calibrated_falloff": [
+      1.0,
+      1.0,
+      0.9730590506374979,
+      0.8980546662062222,
+      0.7917585055427087,
+      0.5856430050593282
+     ],
+     "virtual_datasheet_front_aperture": [
+      1.0,
+      0.9791906978930404,
+      0.9264185815881714,
+      0.841675748636185,
+      0.7596337732722425,
+      0.6176409807479231
+     ],
+     "virtual_no_field_limit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "tolerance": 0.05,
+    "worst_absolute_difference": {
+     "virtual_calibrated_falloff": 0.00013584782705455822,
+     "virtual_datasheet_front_aperture": 0.056320608376565384,
+     "virtual_no_field_limit": 0.41438979963570133
+    },
+    "worst_absolute_difference_within_field_radius": {
+     "virtual_calibrated_falloff": 7.391839711046178e-05,
+     "virtual_datasheet_front_aperture": 0.056320608376565384,
+     "virtual_no_field_limit": 0.10200364298724962
+    }
+   },
+   "fields": [
+    {
+     "accepted_fraction_of_grid": 1.0,
+     "direction": {
+      "angular_spread_rms_mrad": 0.006547358432229838,
+      "equivalent_spot_rms_um": 0.08184198040287298,
+      "mean_difference_mrad": 2.0043445533700507e-14,
+      "mean_difference_over_tan_alpha": null
+     },
+     "height_mm": 0.0,
+     "pupil_mapping": {
+      "max_error_mm": 0.025667326246088754,
+      "max_error_over_f_na": 0.0025667326246088754,
+      "mean_shift_mm": [
+       2.7015426932545477e-17,
+       -9.336153249671919e-17
+      ],
+      "rms_error_mm": 0.01495496432108421,
+      "rms_error_over_f_na": 0.0014954964321084211,
+      "two_sphere_rule_max_error_over_f_na": 0.0025667326246088754,
+      "two_sphere_rule_rms_error_over_f_na": 0.001495496432108449
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.006887311300687162,
+      "sphere": 0.006887311300631961
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.009609780286336739,
+      "sphere": 0.009609780286218896
+     },
+     "rms_wavefront_waves": {
+      "plane": 3.234753846993827e-12,
+      "plane_best_focus": 3.232805660878498e-12,
+      "plane_whole_pupil": 3.234753321476777e-12,
+      "real": 0.009609780286218896,
+      "real_best_focus": 0.006887311300631961,
+      "sphere": 0.0,
+      "sphere_best_focus": 0.0,
+      "sphere_whole_pupil": 0.0
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.9733333333333334,
+     "direction": {
+      "angular_spread_rms_mrad": 0.020782685335586658,
+      "equivalent_spot_rms_um": 0.2597835666948332,
+      "mean_difference_mrad": 0.0037866194698543904,
+      "mean_difference_over_tan_alpha": 0.00027439271520683986
+     },
+     "height_mm": 0.1725,
+     "pupil_mapping": {
+      "max_error_mm": 0.024635356621206757,
+      "max_error_over_f_na": 0.0024635356621206758,
+      "mean_shift_mm": [
+       -3.3822470543551806e-06,
+       -0.0006440505391857885
+      ],
+      "rms_error_mm": 0.010782017187436132,
+      "rms_error_over_f_na": 0.0010782017187436132,
+      "two_sphere_rule_max_error_over_f_na": 0.012354899181494414,
+      "two_sphere_rule_rms_error_over_f_na": 0.00481779618465641
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.051384584451792586,
+      "sphere": 0.1348465469054982
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.05146757340519564,
+      "sphere": 0.17288405786556962
+     },
+     "rms_wavefront_waves": {
+      "plane": 7.862960365178243e-06,
+      "plane_best_focus": 7.862810730717688e-06,
+      "plane_whole_pupil": 6.295500576874677e-12,
+      "real": 0.05147466351568521,
+      "real_best_focus": 0.05139168876929179,
+      "sphere": 0.19901796416304307,
+      "sphere_best_focus": 0.1651125151547676,
+      "sphere_whole_pupil": 0.20598438176826842
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.9388888888888889,
+     "direction": {
+      "angular_spread_rms_mrad": 0.03808865494482422,
+      "equivalent_spot_rms_um": 0.4761081868103027,
+      "mean_difference_mrad": 0.03481563307047403,
+      "mean_difference_over_tan_alpha": 0.0012614359808142764
+     },
+     "height_mm": 0.345,
+     "pupil_mapping": {
+      "max_error_mm": 0.027927738317589906,
+      "max_error_over_f_na": 0.002792773831758991,
+      "mean_shift_mm": [
+       -2.4950908772541682e-06,
+       -0.002259649165177276
+      ],
+      "rms_error_mm": 0.013039629465454304,
+      "rms_error_over_f_na": 0.0013039629465454305,
+      "two_sphere_rule_max_error_over_f_na": 0.02025228785265377,
+      "two_sphere_rule_rms_error_over_f_na": 0.008826407513198393
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.1454159226202028,
+      "sphere": 0.49965657571662625
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.14627254982932458,
+      "sphere": 0.642346482160523
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.00010572233488448362,
+      "plane_best_focus": 0.00010479920963664803,
+      "plane_whole_pupil": 6.210016500447811e-12,
+      "real": 0.1463733740740926,
+      "real_best_focus": 0.1455158253936605,
+      "sphere": 0.7432191483579246,
+      "sphere_best_focus": 0.6339915242710318,
+      "sphere_whole_pupil": 0.8240521395239709
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.9125925925925926,
+     "direction": {
+      "angular_spread_rms_mrad": 0.0640762119228059,
+      "equivalent_spot_rms_um": 0.8009526490350737,
+      "mean_difference_mrad": 0.15184911673248672,
+      "mean_difference_over_tan_alpha": 0.003667853061171177
+     },
+     "height_mm": 0.5175,
+     "pupil_mapping": {
+      "max_error_mm": 0.07915398281905228,
+      "max_error_over_f_na": 0.007915398281905229,
+      "mean_shift_mm": [
+       -2.401260418924677e-06,
+       -0.005523078729026647
+      ],
+      "rms_error_mm": 0.035778186978012896,
+      "rms_error_over_f_na": 0.00357781869780129,
+      "two_sphere_rule_max_error_over_f_na": 0.02981733477398619,
+      "two_sphere_rule_rms_error_over_f_na": 0.012614932096160807
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.28609192367601693,
+      "sphere": 1.111238497018774
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.29319838356758127,
+      "sphere": 1.404276470581594
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.00048273409971498623,
+      "plane_best_focus": 0.00046358508101325386,
+      "plane_whole_pupil": 6.227263274333949e-12,
+      "real": 0.29366353224057556,
+      "real_best_focus": 0.2865384346922013,
+      "sphere": 1.6041291157077215,
+      "sphere_best_focus": 1.3936858464247963,
+      "sphere_whole_pupil": 1.8545473520224982
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.8874074074074074,
+     "direction": {
+      "angular_spread_rms_mrad": 0.10624961704859691,
+      "equivalent_spot_rms_um": 1.3281202131074612,
+      "mean_difference_mrad": 0.3843090355554739,
+      "mean_difference_over_tan_alpha": 0.006962120209338296
+     },
+     "height_mm": 0.69,
+     "pupil_mapping": {
+      "max_error_mm": 0.14416900360630042,
+      "max_error_over_f_na": 0.014416900360630041,
+      "mean_shift_mm": [
+       9.377828167758506e-06,
+       -0.010780264783524538
+      ],
+      "rms_error_mm": 0.06910547990076835,
+      "rms_error_over_f_na": 0.006910547990076834,
+      "two_sphere_rule_max_error_over_f_na": 0.040698526355207314,
+      "two_sphere_rule_rms_error_over_f_na": 0.01616376369060283
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.45920095288652546,
+      "sphere": 1.9679905130987505
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.48398672825549083,
+      "sphere": 2.4369561606768926
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.001406091080657217,
+      "plane_best_focus": 0.0012560948751190947,
+      "plane_whole_pupil": 6.1305552378173306e-12,
+      "real": 0.4853225993958011,
+      "real_best_focus": 0.46039847030399966,
+      "sphere": 2.743320530525903,
+      "sphere_best_focus": 2.424416731763344,
+      "sphere_whole_pupil": 3.2980442895956914
+     }
+    }
+   ],
+   "label": "Nikon CFI75 LWD 16X W (JP2005189732)",
+   "on_axis": {
+    "accepted": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "back_aperture_diameter_model_mm": 20.0,
+    "back_aperture_diameter_sine_mm": 20.0,
+    "marginal_height_real_mm": null,
+    "marginal_height_sine_mm": 10.0,
+    "marginal_height_tangent_mm": 12.501442099123206,
+    "max_abs_residual_over_f_na": 0.0023290767089834572,
+    "real_height_over_f_na": [
+     0.0,
+     0.050074743810056034,
+     0.10014985808310284,
+     0.15022570987305936,
+     0.20030266190522714,
+     0.25038107683131433,
+     0.3004613297394497,
+     0.35054383260020916,
+     0.40062907513308155,
+     0.45071768755636776,
+     0.5008105317497168,
+     0.5509088282979839,
+     0.6010143272288494,
+     0.6511295290353702,
+     0.7012579578457727,
+     0.7514044765332043,
+     0.8015756066200795,
+     0.8517797592048536,
+     0.9020271673988487,
+     0.9523290767089836,
+     1.0026952762913068
+    ],
+    "sine_height_over_f_na": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35000000000000003,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7000000000000001,
+     0.75,
+     0.8,
+     0.85,
+     0.9,
+     0.9500000000000002,
+     1.0
+    ],
+    "sine_theta": [
+     0.0,
+     0.03000615126100851,
+     0.06001230252201702,
+     0.09001845378302553,
+     0.12002460504403405,
+     0.15003075630504256,
+     0.18003690756605106,
+     0.2100430588270596,
+     0.2400492100880681,
+     0.2700553613490766,
+     0.3000615126100851,
+     0.33006766387109365,
+     0.3600738151321021,
+     0.39007996639311066,
+     0.4200861176541192,
+     0.45009226891512766,
+     0.4800984201761362,
+     0.5101045714371447,
+     0.5401107226981532,
+     0.5701168739591618,
+     0.6001230252201702
+    ],
+    "tangent_height_over_f_na": [
+     0.0,
+     0.050022524439211236,
+     0.10018056168583385,
+     0.15061146786203214,
+     0.20145634458075695,
+     0.25286206225455127,
+     0.30498347394259456,
+     0.3579859006684331,
+     0.41204798617787697,
+     0.4673650433781423,
+     0.5241530487965383,
+     0.5826534891905398,
+     0.6431393317411868,
+     0.7059224848844319,
+     0.7713632543524727,
+     0.8398824996681619,
+     0.91197749412095,
+     0.9882429416115752,
+     1.0693992994963817,
+     1.1563316573033784,
+     1.2501442099123206
+    ]
+   },
+   "values": {
+    "back_focal_point_z_mm": 41.746807680802334,
+    "field_radius_mm": 0.69,
+    "focal_length_mm": 12.5,
+    "numerical_aperture": 0.8,
+    "object_index": 1.33306,
+    "wavelength_um": 0.52,
+    "working_distance_mm": 3.0
+   },
+   "variant": "oba_20_0"
+  },
+  "olympus_lumplfln40xw": {
+   "acceptance": {
+    "datasheet_front_aperture_diameter_mm": 4.951702253006075,
+    "heights_mm": [
+     0.0,
+     0.05,
+     0.17,
+     0.33,
+     0.5,
+     0.75
+    ],
+    "shares": {
+     "real": [
+      1.0,
+      0.9836065573770492,
+      0.855191256830601,
+      0.6953551912568307,
+      0.5154826958105647,
+      0.23132969034608378
+     ],
+     "virtual_calibrated_falloff": [
+      1.0,
+      0.9836913255006983,
+      0.8550910646569649,
+      0.6952562352685994,
+      0.5158638275509142,
+      0.2312775450641978
+     ],
+     "virtual_datasheet_front_aperture": [
+      1.0,
+      0.9907118244718661,
+      0.9677447239035795,
+      0.9355007146486627,
+      0.8994642361195838,
+      0.8436197264628241
+     ],
+     "virtual_no_field_limit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "tolerance": 0.05,
+    "worst_absolute_difference": {
+     "virtual_calibrated_falloff": 0.00038113174034948294,
+     "virtual_datasheet_front_aperture": 0.6122900361167404,
+     "virtual_no_field_limit": 0.7686703096539163
+    },
+    "worst_absolute_difference_within_field_radius": {
+     "virtual_calibrated_falloff": 0.00010019217363610444,
+     "virtual_datasheet_front_aperture": 0.24014552339183204,
+     "virtual_no_field_limit": 0.30464480874316935
+    }
+   },
+   "fields": [
+    {
+     "accepted_fraction_of_grid": 1.0,
+     "direction": {
+      "angular_spread_rms_mrad": 0.04426669703600037,
+      "equivalent_spot_rms_um": 0.19920013666200168,
+      "mean_difference_mrad": 1.056747870874319e-14,
+      "mean_difference_over_tan_alpha": null
+     },
+     "height_mm": 0.0,
+     "pupil_mapping": {
+      "max_error_mm": 0.008237253549361263,
+      "max_error_over_f_na": 0.0022881259859336843,
+      "mean_shift_mm": [
+       8.972246813822562e-17,
+       4.159738397357126e-17
+      ],
+      "rms_error_mm": 0.00417775141796111,
+      "rms_error_over_f_na": 0.001160486504989197,
+      "two_sphere_rule_max_error_over_f_na": 0.0022881259859336843,
+      "two_sphere_rule_rms_error_over_f_na": 0.001160486504989202
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.012362189134076463,
+      "sphere": 0.012362189134283484
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.04332051292505426,
+      "sphere": 0.043320512925214785
+     },
+     "rms_wavefront_waves": {
+      "plane": 1.1661404804673621e-12,
+      "plane_best_focus": 1.1613265694888346e-12,
+      "plane_whole_pupil": 1.1661405515129723e-12,
+      "real": 0.043320512925214785,
+      "real_best_focus": 0.012362189134283484,
+      "sphere": 0.0,
+      "sphere_best_focus": 0.0,
+      "sphere_whole_pupil": 0.0
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.912962962962963,
+     "direction": {
+      "angular_spread_rms_mrad": 0.04377233001063562,
+      "equivalent_spot_rms_um": 0.19697548504786028,
+      "mean_difference_mrad": 0.01066739637144511,
+      "mean_difference_over_tan_alpha": 0.0005818579838970059
+     },
+     "height_mm": 0.0825,
+     "pupil_mapping": {
+      "max_error_mm": 0.007974935363366192,
+      "max_error_over_f_na": 0.0022152598231572757,
+      "mean_shift_mm": [
+       5.53192470644441e-07,
+       -0.000681089181986202
+      ],
+      "rms_error_mm": 0.003084020677233763,
+      "rms_error_over_f_na": 0.0008566724103427119,
+      "two_sphere_rule_max_error_over_f_na": 0.015192435513349298,
+      "two_sphere_rule_rms_error_over_f_na": 0.0057902605441084885
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.01952632294925432,
+      "sphere": 0.08221962063507765
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.04412763155541623,
+      "sphere": 0.12679505246103404
+     },
+     "rms_wavefront_waves": {
+      "plane": 6.1466383599490365e-06,
+      "plane_best_focus": 6.065096687359888e-06,
+      "plane_whole_pupil": 1.9283380500150843e-12,
+      "real": 0.04413057262385085,
+      "real_best_focus": 0.01953094681278169,
+      "sphere": 0.11328287419413492,
+      "sphere_best_focus": 0.09792655765649642,
+      "sphere_whole_pupil": 0.1308850137825668
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.8285185185185185,
+     "direction": {
+      "angular_spread_rms_mrad": 0.05504503949315378,
+      "equivalent_spot_rms_um": 0.24770267771919202,
+      "mean_difference_mrad": 0.07286324520697275,
+      "mean_difference_over_tan_alpha": 0.0019871794147356204
+     },
+     "height_mm": 0.165,
+     "pupil_mapping": {
+      "max_error_mm": 0.009045882125335475,
+      "max_error_over_f_na": 0.0025127450348154095,
+      "mean_shift_mm": [
+       1.7241457844758932e-06,
+       -0.002529854256817202
+      ],
+      "rms_error_mm": 0.004010956393482123,
+      "rms_error_over_f_na": 0.0011141545537450342,
+      "two_sphere_rule_max_error_over_f_na": 0.027184434701269272,
+      "two_sphere_rule_rms_error_over_f_na": 0.010499167241195349
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.04686303144317221,
+      "sphere": 0.3065195857999685
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.08077232980684787,
+      "sphere": 0.383982289067851
+     },
+     "rms_wavefront_waves": {
+      "plane": 7.704128946051236e-05,
+      "plane_best_focus": 5.760279434432974e-05,
+      "plane_whole_pupil": 1.9127331613241016e-12,
+      "real": 0.08084605250345948,
+      "real_best_focus": 0.04691827711624939,
+      "sphere": 0.3897533283976371,
+      "sphere_best_focus": 0.3529001827869292,
+      "sphere_whole_pupil": 0.5236686205908394
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.7444444444444445,
+     "direction": {
+      "angular_spread_rms_mrad": 0.09558992208631634,
+      "equivalent_spot_rms_um": 0.4301546493884235,
+      "mean_difference_mrad": 0.22527496200298058,
+      "mean_difference_over_tan_alpha": 0.0040959084000541926
+     },
+     "height_mm": 0.2475,
+     "pupil_mapping": {
+      "max_error_mm": 0.020473073806562977,
+      "max_error_over_f_na": 0.005686964946267493,
+      "mean_shift_mm": [
+       -9.30330539160507e-07,
+       -0.006451173906502657
+      ],
+      "rms_error_mm": 0.00943340411437488,
+      "rms_error_over_f_na": 0.0026203900317708,
+      "two_sphere_rule_max_error_over_f_na": 0.03832202028589616,
+      "two_sphere_rule_rms_error_over_f_na": 0.014901914092569909
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.0758954539843035,
+      "sphere": 0.6245063320713314
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.15113465800905015,
+      "sphere": 0.7335125995887544
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.00042921373385233205,
+      "plane_best_focus": 0.00016542707601768789,
+      "plane_whole_pupil": 1.942534837861861e-12,
+      "real": 0.15154985151341213,
+      "real_best_focus": 0.07604018778621893,
+      "sphere": 0.7440413285991432,
+      "sphere_best_focus": 0.6994679195330473,
+      "sphere_whole_pupil": 1.1787369950181672
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.66,
+     "direction": {
+      "angular_spread_rms_mrad": 0.1863783417758034,
+      "equivalent_spot_rms_um": 0.8387025379911153,
+      "mean_difference_mrad": 0.5152545240913322,
+      "mean_difference_over_tan_alpha": 0.007026198055790894
+     },
+     "height_mm": 0.33,
+     "pupil_mapping": {
+      "max_error_mm": 0.04009737692814197,
+      "max_error_over_f_na": 0.011138160257817213,
+      "mean_shift_mm": [
+       4.078259571741309e-06,
+       -0.013388258257795103
+      ],
+      "rms_error_mm": 0.01820305813957999,
+      "rms_error_over_f_na": 0.00505640503877222,
+      "two_sphere_rule_max_error_over_f_na": 0.04861644961179971,
+      "two_sphere_rule_rms_error_over_f_na": 0.019408119461015543
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.09767342392215979,
+      "sphere": 0.9818859433576421
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.25601400343326575,
+      "sphere": 1.1104858965310935
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.0017315689228290625,
+      "plane_best_focus": 0.0006006561016868312,
+      "plane_whole_pupil": 2.1190911973299166e-12,
+      "real": 0.2575719256261102,
+      "real_best_focus": 0.09782088010352652,
+      "sphere": 1.107437328376403,
+      "sphere_best_focus": 1.0713368948102036,
+      "sphere_whole_pupil": 2.0967353591492546
+     }
+    }
+   ],
+   "label": "Olympus LUMPLFLN40XW (JPH08292374)",
+   "on_axis": {
+    "accepted": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "back_aperture_diameter_model_mm": 7.2,
+    "back_aperture_diameter_sine_mm": 7.2,
+    "marginal_height_real_mm": null,
+    "marginal_height_sine_mm": 3.6,
+    "marginal_height_tangent_mm": 4.5005571622821945,
+    "max_abs_residual_over_f_na": 0.0019200164200886918,
+    "real_height_over_f_na": [
+     0.0,
+     0.050059228993477714,
+     0.10011846452234893,
+     0.1501777116021827,
+     0.20023697371521898,
+     0.2502962560940022,
+     0.3003555747251615,
+     0.3504149746210647,
+     0.40047456279462357,
+     0.4505345645046961,
+     0.5005954165721268,
+     0.5506579204334042,
+     0.6007234928786765,
+     0.6507945791638168,
+     0.7008753404337803,
+     0.7509728102946761,
+     0.8010988536041886,
+     0.8512734475900621,
+     0.9015298058799026,
+     0.9519200164200889,
+     1.0025055966272336
+    ],
+    "sine_height_over_f_na": [
+     0.0,
+     0.05000000000000001,
+     0.10000000000000002,
+     0.15000000000000005,
+     0.20000000000000004,
+     0.25000000000000006,
+     0.3000000000000001,
+     0.35000000000000003,
+     0.4000000000000001,
+     0.4500000000000001,
+     0.5000000000000001,
+     0.5500000000000002,
+     0.6000000000000002,
+     0.65,
+     0.7000000000000001,
+     0.7500000000000001,
+     0.8000000000000002,
+     0.8500000000000001,
+     0.9000000000000002,
+     0.9500000000000002,
+     1.0000000000000002
+    ],
+    "sine_theta": [
+     0.0,
+     0.030006601452319516,
+     0.06001320290463903,
+     0.09001980435695855,
+     0.12002640580927806,
+     0.15003300726159757,
+     0.1800396087139171,
+     0.21004621016623662,
+     0.24005281161855613,
+     0.27005941307087566,
+     0.30006601452319515,
+     0.3300726159755147,
+     0.3600792174278342,
+     0.3900858188801537,
+     0.42009242033247324,
+     0.4500990217847927,
+     0.48010562323711226,
+     0.5101122246894317,
+     0.5401188261417513,
+     0.5701254275940708,
+     0.6001320290463903
+    ],
+    "tangent_height_over_f_na": [
+     0.0,
+     0.050022525115554994,
+     0.10018056711860082,
+     0.15061148632259155,
+     0.2014563887595293,
+     0.2528621496164177,
+     0.30498362722768013,
+     0.35798614856406247,
+     0.4120483641977549,
+     0.46736559499826363,
+     0.524153826915445,
+     0.5826545580064294,
+     0.6431407691732176,
+     0.7059243857151936,
+     0.7713657343405087,
+     0.8398857009855346,
+     0.9119815926304148,
+     0.9882481567429494,
+     1.0694059078665719,
+     1.1563400118445892,
+     1.2501547673006095
+    ]
+   },
+   "values": {
+    "back_focal_point_z_mm": 19.32925934096016,
+    "field_radius_mm": 0.33,
+    "focal_length_mm": 4.5,
+    "numerical_aperture": 0.8,
+    "object_index": 1.33304,
+    "wavelength_um": 0.52,
+    "working_distance_mm": 3.3
+   },
+   "variant": "oba_7_2"
+  },
+  "olympus_uplsapo10x": {
+   "acceptance": {
+    "datasheet_front_aperture_diameter_mm": 3.316911931587084,
+    "heights_mm": [
+     0.0,
+     0.25,
+     0.66,
+     1.0,
+     1.325,
+     2.0
+    ],
+    "shares": {
+     "real": [
+      1.0,
+      1.0053547523427042,
+      1.002342704149933,
+      0.9779116465863454,
+      0.9394243641231593,
+      0.7406291834002677
+     ],
+     "virtual_calibrated_falloff": [
+      1.0,
+      1.0,
+      1.0,
+      0.9778058407848739,
+      0.9395669744894235,
+      0.7405278309228194
+     ],
+     "virtual_datasheet_front_aperture": [
+      1.0,
+      0.9134823845911347,
+      0.7640174180028398,
+      0.6362713609907833,
+      0.5146487522011498,
+      0.2791842406758032
+     ],
+     "virtual_no_field_limit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "tolerance": 0.05,
+    "worst_absolute_difference": {
+     "virtual_calibrated_falloff": 0.0053547523427042165,
+     "virtual_datasheet_front_aperture": 0.4614449427244645,
+     "virtual_no_field_limit": 0.25937081659973227
+    },
+    "worst_absolute_difference_within_field_radius": {
+     "virtual_calibrated_falloff": 0.0053547523427042165,
+     "virtual_datasheet_front_aperture": 0.4247756119220095,
+     "virtual_no_field_limit": 0.06057563587684067
+    }
+   },
+   "fields": [
+    {
+     "accepted_fraction_of_grid": 1.0,
+     "direction": {
+      "angular_spread_rms_mrad": 0.015417820563850495,
+      "equivalent_spot_rms_um": 0.2775207701493089,
+      "mean_difference_mrad": 2.6069620287156596e-15,
+      "mean_difference_over_tan_alpha": null
+     },
+     "height_mm": 0.0,
+     "pupil_mapping": {
+      "max_error_mm": 0.0020484345237479808,
+      "max_error_over_f_na": 0.0002845047949649973,
+      "mean_shift_mm": [
+       -2.2410057348915198e-17,
+       5.006283453633808e-17
+      ],
+      "rms_error_mm": 0.001050194066810301,
+      "rms_error_over_f_na": 0.00014586028705698624,
+      "two_sphere_rule_max_error_over_f_na": 0.0002845047949649973,
+      "two_sphere_rule_rms_error_over_f_na": 0.00014586028705698473
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.0037059801708783694,
+      "sphere": 0.0037059801720235866
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.04010468529308383,
+      "sphere": 0.040104685293529535
+     },
+     "rms_wavefront_waves": {
+      "plane": 4.016415038522627e-12,
+      "plane_best_focus": 4.001883850426229e-12,
+      "plane_whole_pupil": 4.016415015504981e-12,
+      "real": 0.040104685293529535,
+      "real_best_focus": 0.0037059801720235866,
+      "sphere": 0.0,
+      "sphere_best_focus": 0.0,
+      "sphere_whole_pupil": 0.0
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.9744444444444444,
+     "direction": {
+      "angular_spread_rms_mrad": 0.019288427657046293,
+      "equivalent_spot_rms_um": 0.3471916978268333,
+      "mean_difference_mrad": 2.6419554773212445e-05,
+      "mean_difference_over_tan_alpha": 1.4356286367330536e-06
+     },
+     "height_mm": 0.33125,
+     "pupil_mapping": {
+      "max_error_mm": 0.003779415735443212,
+      "max_error_over_f_na": 0.0005249188521448905,
+      "mean_shift_mm": [
+       -3.4633566935043434e-08,
+       3.753217274895426e-05
+      ],
+      "rms_error_mm": 0.0021029171250417727,
+      "rms_error_over_f_na": 0.0002920718229224684,
+      "two_sphere_rule_max_error_over_f_na": 0.011639376408275509,
+      "two_sphere_rule_rms_error_over_f_na": 0.00478834138887726
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.029058986757460395,
+      "sphere": 0.172451151687058
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.04124801633408528,
+      "sphere": 0.2320691231319498
+     },
+     "rms_wavefront_waves": {
+      "plane": 8.36309012689289e-06,
+      "plane_best_focus": 7.443437838537279e-06,
+      "plane_whole_pupil": 4.634795789205478e-12,
+      "real": 0.041250104082848425,
+      "real_best_focus": 0.02906579016204643,
+      "sphere": 0.22635240705004805,
+      "sphere_best_focus": 0.18802413307220472,
+      "sphere_whole_pupil": 0.23436555797052977
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.9411111111111111,
+     "direction": {
+      "angular_spread_rms_mrad": 0.031210479404720166,
+      "equivalent_spot_rms_um": 0.561788629284963,
+      "mean_difference_mrad": 0.031677679880905446,
+      "mean_difference_over_tan_alpha": 0.0008606765854434688
+     },
+     "height_mm": 0.6625,
+     "pupil_mapping": {
+      "max_error_mm": 0.008928782919309918,
+      "max_error_over_f_na": 0.001240108738793044,
+      "mean_shift_mm": [
+       1.1176594105318586e-06,
+       -0.0033293559625287707
+      ],
+      "rms_error_mm": 0.00618419552818891,
+      "rms_error_over_f_na": 0.000858916045581793,
+      "two_sphere_rule_max_error_over_f_na": 0.022835028927757513,
+      "two_sphere_rule_rms_error_over_f_na": 0.008948469308750531
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.0788367745592915,
+      "sphere": 0.6550855166746631
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.07894238544034647,
+      "sphere": 0.7942825258255816
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.0001138869914280035,
+      "plane_best_focus": 0.00010107690646642192,
+      "plane_whole_pupil": 4.6011120097092185e-12,
+      "real": 0.07903662076422528,
+      "real_best_focus": 0.07893383235487726,
+      "sphere": 0.8479667433641329,
+      "sphere_best_focus": 0.7217364786662375,
+      "sphere_whole_pupil": 0.9379103757047506
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.912962962962963,
+     "direction": {
+      "angular_spread_rms_mrad": 0.05122566650221882,
+      "equivalent_spot_rms_um": 0.9220619970399387,
+      "mean_difference_mrad": 0.12341531163408354,
+      "mean_difference_over_tan_alpha": 0.002235447154126796
+     },
+     "height_mm": 0.9937499999999999,
+     "pupil_mapping": {
+      "max_error_mm": 0.02350263768143273,
+      "max_error_over_f_na": 0.0032642552335323234,
+      "mean_shift_mm": [
+       -3.572921412184225e-06,
+       -0.01337084553333028
+      ],
+      "rms_error_mm": 0.016796467929581716,
+      "rms_error_over_f_na": 0.0023328427679974607,
+      "two_sphere_rule_max_error_over_f_na": 0.033493518054709036,
+      "two_sphere_rule_rms_error_over_f_na": 0.012503855511779608
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.15655656060485207,
+      "sphere": 1.4354827834934023
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.15930984320402838,
+      "sphere": 1.6851669899998571
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.0005413682081135451,
+      "plane_best_focus": 0.00048726302191723516,
+      "plane_whole_pupil": 4.6913083663200275e-12,
+      "real": 0.15981906214860872,
+      "real_best_focus": 0.15703023071116665,
+      "sphere": 1.8269405773145841,
+      "sphere_best_focus": 1.5827736007544642,
+      "sphere_whole_pupil": 2.1119821077747276
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.8851851851851852,
+     "direction": {
+      "angular_spread_rms_mrad": 0.07780253826951411,
+      "equivalent_spot_rms_um": 1.400445688851254,
+      "mean_difference_mrad": 0.30465261391676407,
+      "mean_difference_over_tan_alpha": 0.004138677019246606
+     },
+     "height_mm": 1.325,
+     "pupil_mapping": {
+      "max_error_mm": 0.05496838044019258,
+      "max_error_over_f_na": 0.007634497283360081,
+      "mean_shift_mm": [
+       -3.1607271508702002e-06,
+       -0.03362003844543576
+      ],
+      "rms_error_mm": 0.03753433782961919,
+      "rms_error_over_f_na": 0.005213102476335998,
+      "two_sphere_rule_max_error_over_f_na": 0.04322310700844465,
+      "two_sphere_rule_rms_error_over_f_na": 0.015370476967895397
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.2645985345586666,
+      "sphere": 2.4785329644629486
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.27361442934362445,
+      "sphere": 2.8486172318724376
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.001678076944364597,
+      "plane_best_focus": 0.0015382661488312955,
+      "plane_whole_pupil": 4.680713545539793e-12,
+      "real": 0.2752169856344249,
+      "real_best_focus": 0.266079016580702,
+      "sphere": 3.1092146897800284,
+      "sphere_best_focus": 2.737384487249763,
+      "sphere_whole_pupil": 3.7588376370648215
+     }
+    }
+   ],
+   "label": "Olympus UPLSAPO10X (US7158310)",
+   "on_axis": {
+    "accepted": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "back_aperture_diameter_model_mm": 14.4,
+    "back_aperture_diameter_sine_mm": 14.4,
+    "marginal_height_real_mm": null,
+    "marginal_height_sine_mm": 7.2,
+    "marginal_height_tangent_mm": 7.855844048495726,
+    "max_abs_residual_over_f_na": 0.00018687612473219,
+    "real_height_over_f_na": [
+     0.0,
+     0.0499750909517663,
+     0.09995064241713415,
+     0.14992711347329105,
+     0.1999049608420659,
+     0.249884639050044,
+     0.29986660232503615,
+     0.34985130905057227,
+     0.3998392298648351,
+     0.44983086091160174,
+     0.4998267444269427,
+     0.5498274999518957,
+     0.5998338713145103,
+     0.6498467977062785,
+     0.6998675227808053,
+     0.7498977658234244,
+     0.7999399978050152,
+     0.8499979008734743,
+     0.9000771598817103,
+     0.9501868761247322,
+     1.0003421894446707
+    ],
+    "sine_height_over_f_na": [
+     0.0,
+     0.049999999999999996,
+     0.09999999999999999,
+     0.15,
+     0.19999999999999998,
+     0.25,
+     0.3,
+     0.35000000000000003,
+     0.39999999999999997,
+     0.44999999999999996,
+     0.5,
+     0.5499999999999999,
+     0.6,
+     0.6499999999999999,
+     0.7000000000000001,
+     0.7499999999999999,
+     0.7999999999999999,
+     0.85,
+     0.8999999999999999,
+     0.95,
+     1.0
+    ],
+    "sine_theta": [
+     0.0,
+     0.02,
+     0.04,
+     0.06,
+     0.08,
+     0.1,
+     0.12,
+     0.14,
+     0.16,
+     0.18,
+     0.2,
+     0.22,
+     0.24,
+     0.26,
+     0.28,
+     0.3,
+     0.32,
+     0.34,
+     0.36,
+     0.38,
+     0.4
+    ],
+    "tangent_height_over_f_na": [
+     0.0,
+     0.05001000300100035,
+     0.10008009612817946,
+     0.15027073119391143,
+     0.20064308847628198,
+     0.251259453814803,
+     0.3021836115095176,
+     0.35348125892046495,
+     0.4052204492365538,
+     0.45747206964126264,
+     0.5103103630798288,
+     0.5638135030720016,
+     0.6180642325727469,
+     0.6731505798346332,
+     0.7291666666666667,
+     0.7862136275414386,
+     0.8444006618414981,
+     0.9038462463756161,
+     0.964679541426612,
+     1.027042031402975,
+     1.0910894511799618
+    ]
+   },
+   "values": {
+    "back_focal_point_z_mm": 31.070293763793988,
+    "field_radius_mm": 1.325,
+    "focal_length_mm": 18.0,
+    "numerical_aperture": 0.4,
+    "object_index": 1.0,
+    "wavelength_um": 0.52,
+    "working_distance_mm": 3.8
+   },
+   "variant": "oba_14_4"
+  },
+  "olympus_xlumplfln20xw": {
+   "acceptance": {
+    "datasheet_front_aperture_diameter_mm": 4.077704188372924,
+    "heights_mm": [
+     0.0,
+     0.1,
+     0.33,
+     0.66,
+     1.0,
+     1.5
+    ],
+    "shares": {
+     "real": [
+      1.0,
+      0.954809286898839,
+      0.8007877280265341,
+      0.5910033167495853,
+      0.3774875621890547,
+      0.07794361525704809
+     ],
+     "virtual_calibrated_falloff": [
+      1.0,
+      0.9549558424327159,
+      0.800785553898085,
+      0.5908052870971934,
+      0.3775154398109293,
+      0.07805006348110283
+     ],
+     "virtual_datasheet_front_aperture": [
+      1.0,
+      0.9805283335814172,
+      0.9315874940682991,
+      0.8500259111622657,
+      0.7531355790467806,
+      0.5894916709024521
+     ],
+     "virtual_no_field_limit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "tolerance": 0.05,
+    "worst_absolute_difference": {
+     "virtual_calibrated_falloff": 0.00019802965239190673,
+     "virtual_datasheet_front_aperture": 0.5115480556454041,
+     "virtual_no_field_limit": 0.9220563847429519
+    },
+    "worst_absolute_difference_within_field_radius": {
+     "virtual_calibrated_falloff": 0.00019802965239190673,
+     "virtual_datasheet_front_aperture": 0.2590225944126804,
+     "virtual_no_field_limit": 0.4089966832504147
+    }
+   },
+   "fields": [
+    {
+     "accepted_fraction_of_grid": 1.0,
+     "direction": {
+      "angular_spread_rms_mrad": 0.070503013908554,
+      "equivalent_spot_rms_um": 0.6348796402465288,
+      "mean_difference_mrad": 1.055317211149786e-14,
+      "mean_difference_over_tan_alpha": null
+     },
+     "height_mm": 0.0,
+     "pupil_mapping": {
+      "max_error_mm": 0.013549397021898377,
+      "max_error_over_f_na": 0.0016006942977185696,
+      "mean_shift_mm": [
+       -1.9593380416069893e-16,
+       1.6597834218146091e-16
+      ],
+      "rms_error_mm": 0.009369640221189808,
+      "rms_error_over_f_na": 0.0011069075361430183,
+      "two_sphere_rule_max_error_over_f_na": 0.0016006942977185696,
+      "two_sphere_rule_rms_error_over_f_na": 0.0011069075361430337
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.02651572551742817,
+      "sphere": 0.026515725516837507
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.18207434231491032,
+      "sphere": 0.18207434231559447
+     },
+     "rms_wavefront_waves": {
+      "plane": 3.5079937430187366e-12,
+      "plane_best_focus": 3.420530852260973e-12,
+      "plane_whole_pupil": 3.5079936145772997e-12,
+      "real": 0.18207434231559447,
+      "real_best_focus": 0.026515725516837507,
+      "sphere": 0.0,
+      "sphere_best_focus": 0.0,
+      "sphere_whole_pupil": 0.0
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.9233333333333333,
+     "direction": {
+      "angular_spread_rms_mrad": 0.06280567892820335,
+      "equivalent_spot_rms_um": 0.5655651387484711,
+      "mean_difference_mrad": 0.024333496955690676,
+      "mean_difference_over_tan_alpha": 0.0013280190308242094
+     },
+     "height_mm": 0.165,
+     "pupil_mapping": {
+      "max_error_mm": 0.016546150922890746,
+      "max_error_over_f_na": 0.001954723844068986,
+      "mean_shift_mm": [
+       -8.244255649863304e-07,
+       -0.0012107598378079318
+      ],
+      "rms_error_mm": 0.008230334140176845,
+      "rms_error_over_f_na": 0.0009723125616001565,
+      "two_sphere_rule_max_error_over_f_na": 0.014955366704849612,
+      "two_sphere_rule_rms_error_over_f_na": 0.006631055143204195
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.04120375202127047,
+      "sphere": 0.26502879613167574
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.1530370745618968,
+      "sphere": 0.2651151195975159
+     },
+     "rms_wavefront_waves": {
+      "plane": 9.4147070380974e-06,
+      "plane_best_focus": 8.92738835824205e-06,
+      "plane_whole_pupil": 4.537783863831421e-12,
+      "real": 0.15303582566175145,
+      "real_best_focus": 0.041209807124080525,
+      "sphere": 0.3123064359125094,
+      "sphere_best_focus": 0.2716132720910414,
+      "sphere_whole_pupil": 0.36122546834968144
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.8255555555555556,
+     "direction": {
+      "angular_spread_rms_mrad": 0.04935422545632469,
+      "equivalent_spot_rms_um": 0.4444348002342038,
+      "mean_difference_mrad": 0.19992019221229046,
+      "mean_difference_over_tan_alpha": 0.005455397972338412
+     },
+     "height_mm": 0.33,
+     "pupil_mapping": {
+      "max_error_mm": 0.09299829665756579,
+      "max_error_over_f_na": 0.010986602792487126,
+      "mean_shift_mm": [
+       -6.734239527964026e-06,
+       -0.0009634276635976926
+      ],
+      "rms_error_mm": 0.047168546826329975,
+      "rms_error_over_f_na": 0.005572382580165862,
+      "two_sphere_rule_max_error_over_f_na": 0.030452789047657514,
+      "two_sphere_rule_rms_error_over_f_na": 0.011962385098966395
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.054624320283160596,
+      "sphere": 0.93857665088284
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.09775941198858629,
+      "sphere": 0.9937050795232479
+     },
+     "rms_wavefront_waves": {
+      "plane": 9.430317831003686e-05,
+      "plane_best_focus": 7.38195907466562e-05,
+      "plane_whole_pupil": 4.4821213064228105e-12,
+      "real": 0.09773861780961238,
+      "real_best_focus": 0.05467415465159403,
+      "sphere": 1.0523231856313238,
+      "sphere_best_focus": 0.9702643905518733,
+      "sphere_whole_pupil": 1.4452352686963472
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.7285185185185186,
+     "direction": {
+      "angular_spread_rms_mrad": 0.03458886244117023,
+      "equivalent_spot_rms_um": 0.31147270628273793,
+      "mean_difference_mrad": 0.6929300749925517,
+      "mean_difference_over_tan_alpha": 0.012605727929915008
+     },
+     "height_mm": 0.495,
+     "pupil_mapping": {
+      "max_error_mm": 0.2074117610343723,
+      "max_error_over_f_na": 0.024503143765800595,
+      "mean_shift_mm": [
+       -4.959904218362742e-05,
+       0.00390533275597885
+      ],
+      "rms_error_mm": 0.10621943701905107,
+      "rms_error_over_f_na": 0.012548517610671502,
+      "two_sphere_rule_max_error_over_f_na": 0.04504009554371303,
+      "two_sphere_rule_rms_error_over_f_na": 0.01737694097296181
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.06030275647963889,
+      "sphere": 1.848684990525612
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.060756147211021655,
+      "sphere": 1.9350425691644548
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.000444844274083496,
+      "plane_best_focus": 0.000277982319569605,
+      "plane_whole_pupil": 4.590891722818209e-12,
+      "real": 0.060992059944226684,
+      "real_best_focus": 0.06049692463405071,
+      "sphere": 1.9763855661845848,
+      "sphere_best_focus": 1.8942420850543626,
+      "sphere_whole_pupil": 3.2530307640984706
+     }
+    },
+    {
+     "accepted_fraction_of_grid": 0.6251851851851852,
+     "direction": {
+      "angular_spread_rms_mrad": 0.06973808047750464,
+      "equivalent_spot_rms_um": 0.6279914146999293,
+      "mean_difference_mrad": 1.6747244733935023,
+      "mean_difference_over_tan_alpha": 0.022849839216528015
+     },
+     "height_mm": 0.66,
+     "pupil_mapping": {
+      "max_error_mm": 0.3583920496645826,
+      "max_error_over_f_na": 0.04233960443542979,
+      "mean_shift_mm": [
+       -1.3225969578523383e-05,
+       0.023017098893123797
+      ],
+      "rms_error_mm": 0.17744653289250312,
+      "rms_error_over_f_na": 0.020963121302881745,
+      "two_sphere_rule_max_error_over_f_na": 0.06020816602455205,
+      "two_sphere_rule_rms_error_over_f_na": 0.024014881797942197
+     },
+     "rms_difference_from_real_best_focus_waves": {
+      "plane": 0.12176543757960967,
+      "sphere": 2.697687337061723
+     },
+     "rms_difference_from_real_waves": {
+      "plane": 0.1502373918915829,
+      "sphere": 2.752328028402915
+     },
+     "rms_wavefront_waves": {
+      "plane": 0.0015912820132626066,
+      "plane_best_focus": 0.0012004430306451746,
+      "plane_whole_pupil": 4.5483925467520576e-12,
+      "real": 0.1515862201658518,
+      "real_best_focus": 0.12267432566993848,
+      "sphere": 2.775753121768743,
+      "sphere_best_focus": 2.7379317206445526,
+      "sphere_whole_pupil": 5.786284825655664
+     }
+    }
+   ],
+   "label": "Olympus XLUMPLFLN20XW (US6501603)",
+   "on_axis": {
+    "accepted": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "back_aperture_diameter_model_mm": 17.1,
+    "back_aperture_diameter_sine_mm": 16.9294,
+    "marginal_height_real_mm": 8.475680882244623,
+    "marginal_height_sine_mm": 8.4647,
+    "marginal_height_tangent_mm": 11.938389035689141,
+    "max_abs_residual_over_f_na": 0.0015992825686856728,
+    "real_height_over_f_na": [
+     0.0,
+     0.05006472970164569,
+     0.10012821140947473,
+     0.15018936322264084,
+     0.20024743755993132,
+     0.2503021923698808,
+     0.3003540632620894,
+     0.3504043292089661,
+     0.4004552555304658,
+     0.45051018333412984,
+     0.5005735116583832,
+     0.5506504837241352,
+     0.6007466384428443,
+     0.6508667219690719,
+     0.7010127813881425,
+     0.7511811227411835,
+     0.8013579206451007,
+     0.8515137966874181,
+     0.9015992825686857,
+     0.9515471581680837,
+     1.0012972559269226
+    ],
+    "sine_height_over_f_na": [
+     0.0,
+     0.05,
+     0.1,
+     0.14999999999999997,
+     0.2,
+     0.25,
+     0.29999999999999993,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.5999999999999999,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.8499999999999999,
+     0.9,
+     0.95,
+     1.0
+    ],
+    "sine_theta": [
+     0.0,
+     0.035258814703675916,
+     0.07051762940735183,
+     0.10577644411102774,
+     0.14103525881470366,
+     0.17629407351837958,
+     0.21155288822205548,
+     0.2468117029257314,
+     0.2820705176294073,
+     0.31732933233308325,
+     0.35258814703675917,
+     0.3878469617404351,
+     0.42310577644411096,
+     0.4583645911477869,
+     0.4936234058514628,
+     0.5288822205551388,
+     0.5641410352588146,
+     0.5993998499624905,
+     0.6346586646661665,
+     0.6699174793698424,
+     0.7051762940735183
+    ],
+    "tangent_height_over_f_na": [
+     0.0,
+     0.050031108608658226,
+     0.10024956796625092,
+     0.1508462572290332,
+     0.20201926872970952,
+     0.2539779180811761,
+     0.3069472754301343,
+     0.361173458296449,
+     0.4169299949977054,
+     0.47452567021438136,
+     0.5343144169409401,
+     0.5967080479613583,
+     0.6621929678450845,
+     0.731352544940572,
+     0.8048976751737119,
+     0.8837094539259011,
+     0.9689001888514868,
+     1.0619029968244005,
+     1.1646074477414299,
+     1.2795723191272403,
+     1.41037355555296
+    ]
+   },
+   "values": {
+    "back_focal_point_z_mm": 23.305462777693776,
+    "field_radius_mm": 0.66,
+    "focal_length_mm": 9.005,
+    "numerical_aperture": 0.94,
+    "object_index": 1.333,
+    "wavelength_um": 0.52,
+    "working_distance_mm": 2.05
+   },
+   "variant": "gauss_stop_na_094"
+  }
+ },
+ "tolerances": {
+  "accepted_share_absolute": 0.05,
+  "direction_relative": 0.01,
+  "marechal_rms_waves": 0.07142857142857142,
+  "pupil_mapping_relative": 0.01
+ }
+}

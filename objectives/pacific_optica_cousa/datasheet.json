@@ -1,0 +1,16 @@
+{
+ "_comment": "Pacific Optica's datasheet values for the Cousa (https://pacificoptica.com/cousa/, read 2026-12-06 for the evaluation repository's design.json, 'vendor_specs'). These, and no prescription, are all a virtual objective gets.",
+ "source": "https://pacificoptica.com/cousa/ (2026-12-06)",
+ "paper": "Nature Methods 2023, https://doi.org/10.1038/s41592-023-02098-1",
+ "effective_focal_length_mm": 20,
+ "magnification": 10,
+ "numerical_aperture": 0.5,
+ "working_distance_in_air_mm": 20,
+ "entrance_pupil_diameter_mm": 20,
+ "immersion": "air",
+ "object_index_for_virtual_objective": 1.0,
+ "field_of_view_mm": "2 x 2 nominal, 3 x 3 with the scan at +-5 deg",
+ "scan_angle_deg": "+-3 nominal, +-5 usable",
+ "wavelengths_nm": "910 to 930 primary, 800 to 1300 full",
+ "correction_collar_cover_glass_mm": "0 to 1"
+}

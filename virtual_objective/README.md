@@ -38,7 +38,7 @@ function as `trace_rays`. Details of the API are in the docstrings.
 | `working_distance_mm` | object plane to front of the objective; checked, and the default place of a front aperture | none |
 | `magnification` M | finite conjugate (image height / object height); `None` is infinite | `None` |
 | `field_limit` | `FrontAperture` or `FieldFalloff` (below) | `None` (off) |
-| `field_path` | `"sphere"`: the two-sphere path above; `"plane"` (infinite conjugate): the Debye path n(rho - s.u), a flat wavefront at every field (no second-order aberration, rays normal to the wavefront) | `"sphere"` |
+| `field_path` | `"sphere"`: the two-sphere path above; `"plane"` (infinite conjugate): the Debye path n(rho - s.u), a flat wavefront at every field (no second-order aberration, rays normal to the wavefront) | `"plane"` for the infinite conjugate, `"sphere"` for a finite one (decision of #7) |
 
 ## The equations
 
@@ -122,7 +122,7 @@ geometry, recovery of a known aperture, and the finding above.
   valley / rms (piston and tilt removed) at 520 nm: Olympus 20x (f 9.005, NA 0.94, water): 6.2 / 1.5
   waves at 0.33 mm and 26 / 6.0 at 0.66 mm; f 9 mm, NA 0.8, air: 7.8 / 1.9 and 33 / 7.7. A real plan
   objective has well under 0.1 waves there. Off-axis wavefront figures from this model must say so;
-  `field_path="plane"` removes it (review of PR #85); which to use is a decision for #7 (the DLL has the sphere path).
+  `field_path="plane"` (the default since #7) removes it: the sphere path's wavefront is an artefact of its path convention, not physical (log.md, 2026-12-13).
 * The wavefront keeps a small tilt, equal to the difference between the tangent and sine image
   mappings (distortion, third order in the field); a reference at the chief ray removes it from OPD.
 * At second order the rays are not exactly normal to the wavefront their paths make (Malus's law,
@@ -130,12 +130,15 @@ geometry, recovery of a known aperture, and the finding above.
 * Herschel: an aplanat cannot also satisfy the Herschel condition, so through-focus behaviour is
   approximate. No dispersion, transmission, apodisation or polarisation; the image side is air.
 
-## Left for #7
+## Validation (#7)
 
-The comparisons (DLL, patents, ideal lens, defocus sweep; none is done here) and the summary pages,
-using `trace_rays(objective, positions, directions)` and `AplanaticObjective.opd_mm`. For the DLL,
-note its set-up: stop `f` in front of a sphere of radius n f, as the default here (the back focal
-plane). Then the move to RayCrafter (#9). Also for #7: the tests check the model against its own derivation and Optiland's ideal lens, not against an independent aplanat; sources far off the focal plane are only paraxially right (a ray's field point is where its line crosses z = 0, which also feeds `FieldFalloff`); the finite conjugate's NA/back-aperture sets differ by 0.1 to 1 % (sag of the image sphere); `make_optic` is a ray container, not a system with a stop for Optiland's aiming. Not done: the spec file could not be checked.
+`validation/` compares the model with the Zemax DLL (rays), the four patent objectives, the
+corrected ideal lens, a defocus sweep and the Pacific Optica Cousa black box. Run everything with
+`uv run python -m virtual_objective.validation.run_all` (about 2 minutes); the results are
+`results/*.json`, the figures `plots/*.png`, and the summary is the site page
+`docs/virtual_objective.html`. Tolerances and reasons: `validation/tolerances.py` and log.md. Not
+done: a Zemax run of an independent aplanat; the move to RayCrafter (#9); sources far off the focal
+plane are only paraxially right; the finite conjugate is tested for stigmatic focus only.
 
 Files: `aplanatic.py` (the objective, the mapping, `trace_rays`, OPD, `acceptance_share`),
-`field_limit.py`, `optiland_model.py`.
+`field_limit.py`, `optiland_model.py`, `validation/`.

@@ -1,0 +1,87 @@
+{
+ "_comment": "Numbers copied from the evaluation repository's Zemax reference output for the Cousa black box (not edited): evaluation/designs/blackbox/Cousa/Zemax_reference_output/own_fields/ (rms_wavefront_vs_field_curves.csv, strehl_vs_field_curves.csv, rms_spot_vs_field_curves.csv, fields.csv), made with OpticStudio 24.1.3 on 2026-12-06, evaluation commit 057a246c. Primary wavelength 0.92 um. The file's image space is 0.17 mm BK7 then 0.35 mm of water (RayCrafter's, as a model glass), the image 20.006 mm of air behind the box's output plane plus that. Reference for wavefront: centroid.",
+ "wavelength_um": 0.92,
+ "field_deg": [
+  0.0,
+  0.75,
+  1.5,
+  2.25,
+  3.0
+ ],
+ "rms_wavefront_waves_centroid": [
+  0.05788042345445636,
+  0.058240531232396635,
+  0.05856830271564347,
+  0.05798674563061616,
+  0.05997505554805112
+ ],
+ "strehl": [
+  0.8761146120413704,
+  0.874669487302907,
+  0.8733484277597984,
+  0.8756886221343203,
+  0.8676176507971922
+ ],
+ "rms_spot_um_centroid": [
+  0.6097245121509475,
+  0.6139732594078317,
+  0.6102208219904254,
+  0.5822598749967581,
+  0.6247311895323582
+ ],
+ "effective_focal_length_mm": 20.00972284521099,
+ "chief_ray_at_image": [
+  {
+   "field_deg": 0.0,
+   "y_mm": 0.0,
+   "direction_m": 0.0
+  },
+  {
+   "field_deg": 1.732050807569,
+   "y_mm": 0.60455205086959,
+   "direction_m": 0.001722082888729418
+  },
+  {
+   "field_deg": 2.449489742783,
+   "y_mm": 0.8544867163808454,
+   "direction_m": 0.0024201327613833723
+  },
+  {
+   "field_deg": 3.0,
+   "y_mm": 1.0459415361749542,
+   "direction_m": 0.002945345814995223
+  },
+  {
+   "field_deg": -3.0,
+   "y_mm": -1.0459415361749542,
+   "direction_m": -0.002945345814995223
+  }
+ ],
+ "image_global_z_mm": 84.64209861226928,
+ "indices_at_0p92um": {
+  "BK7": 1.5086801609301619,
+  "water_model_glass": 1.3266780522020052
+ },
+ "own_fields": [
+  {
+   "field_deg": 0.0,
+   "rms_wavefront_waves_centroid": 0.057879741696974206,
+   "rms_spot_um_centroid": 0.6095843223839535
+  },
+  {
+   "field_deg": 1.732050807569,
+   "rms_wavefront_waves_centroid": 0.05846824972675775,
+   "rms_spot_um_centroid": 0.6032632690453739
+  },
+  {
+   "field_deg": 2.449489742783,
+   "rms_wavefront_waves_centroid": 0.05790861098795771,
+   "rms_spot_um_centroid": 0.5773185929276353
+  },
+  {
+   "field_deg": 3.0,
+   "rms_wavefront_waves_centroid": 0.059973914601985465,
+   "rms_spot_um_centroid": 0.6244957368103434
+  }
+ ]
+}

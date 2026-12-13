@@ -376,7 +376,7 @@ def test_no_coma_linear_in_field_and_a_control_that_has_it():
     if there were one. And the wavefront is not trivially flat: there is a large astigmatism
     and curvature of field of the construction at the edge of the field (module docstring)."""
     focal_length = 9.0
-    objective = AplanaticObjective(focal_length, 0.8, 1.0)
+    objective = AplanaticObjective(focal_length, 0.8, 1.0, field_path="sphere")
     disc = hexapolar_disc(14)
     fields = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.66])  # mm, up to the rated field edge
     objective_coma = np.array([objective_coma_waves(objective, y, disc) for y in fields])
@@ -418,7 +418,7 @@ def test_wavefront_of_a_field_point_matches_the_derived_second_order_term():
     u = (L, M) of the ray, i.e. (y^2 / 2 f) sin^2(theta) sin^2(phi) for a field point on the y
     axis, to second order in the field (piston aside)."""
     focal_length, field = 9.0, 0.1
-    objective = AplanaticObjective(focal_length, 0.7, 1.0)
+    objective = AplanaticObjective(focal_length, 0.7, 1.0, field_path="sphere")
     disc = hexapolar_disc(12)
     starts, directions = rays_aimed_at_pupil(objective, (0.0, field), disc)
     opd = objective.opd_mm(objective.trace(starts, directions), reference_index=0)
@@ -514,7 +514,7 @@ def test_plane_path_removes_the_field_aberration_and_agrees_with_the_sphere_on_a
     """With field_path="plane" the wavefront of a field point is a plane (tilt and piston only);
     with the sphere path it has the aberration of the module docstring. On axis the two agree."""
     disc = hexapolar_disc(14)
-    sphere = AplanaticObjective(9.0, 0.8, 1.0)
+    sphere = AplanaticObjective(9.0, 0.8, 1.0, field_path="sphere")
     plane = AplanaticObjective(9.0, 0.8, 1.0, field_path="plane")
 
     def residual_rms_waves(objective, field):
@@ -535,3 +535,21 @@ def test_plane_path_removes_the_field_aberration_and_agrees_with_the_sphere_on_a
     )
     with pytest.raises(ValueError):
         AplanaticObjective(9.0, 0.5, 1.0, magnification=5.0, field_path="plane")
+
+
+def test_default_field_path_is_plane_for_the_infinite_conjugate_and_sphere_for_a_finite_one():
+    """The decision of #7: the plane path where it exists. The default is resolved at
+    construction, so ``to_dict`` holds the path in use and round-trips."""
+    infinite = AplanaticObjective(9.0, 0.8, 1.0)
+    finite = AplanaticObjective(9.0, 0.5, 1.0, magnification=5.0)
+    assert infinite.field_path == "plane"
+    assert finite.field_path == "sphere"
+    assert AplanaticObjective.from_dict(infinite.to_dict()) == infinite
+    assert AplanaticObjective.from_dict(finite.to_dict()) == finite
+    # The default's wavefront of an off-axis point is flat (tilt and piston only).
+    disc = hexapolar_disc(10)
+    starts, directions = rays_aimed_at_pupil(infinite, (0.0, 0.66), disc)
+    opd = infinite.opd_mm(infinite.trace(starts, directions), reference_index=0)
+    design = np.column_stack([np.ones(len(disc)), disc])
+    residual = opd - design @ np.linalg.lstsq(design, opd, rcond=None)[0]
+    assert residual.std() / WAVELENGTH_MM < 1e-6

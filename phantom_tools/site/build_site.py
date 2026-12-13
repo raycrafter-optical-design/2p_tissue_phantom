@@ -26,6 +26,7 @@ from phantom_tools.site.pages_reproduction import reproduction_page
 from phantom_tools.site.pages_sample import z0_page, z1_page
 from phantom_tools.site.pages_simple_model import simple_model_page
 from phantom_tools.site.pages_user_designs import user_designs_page
+from phantom_tools.site.pages_virtual_objective import virtual_objective_page
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
@@ -38,6 +39,7 @@ SOURCE_PATHS = (
     "paper",
     "objectives",
     "user_designs",
+    "virtual_objective",
     "showcase",
     "simple_model",
     "log.md",
@@ -55,6 +57,7 @@ PAGE_BUILDERS = (
     z3_page,
     dll_page,
     patent_objectives_page,
+    virtual_objective_page,
     user_designs_page,
     simple_model_page,
     assumptions_page,

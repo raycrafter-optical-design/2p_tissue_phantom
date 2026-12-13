@@ -25,6 +25,7 @@ SITE_PAGES = (
     ("z3.html", "Z3"),
     ("objective_dll.html", "Objective DLL"),
     ("patent_objectives.html", "Patent objectives"),
+    ("virtual_objective.html", "Virtual objective"),
     ("user_designs.html", "User designs"),
     ("simple_model.html", "Simple model"),
     ("assumptions.html", "Assumptions and log"),

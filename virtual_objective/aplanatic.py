@@ -142,12 +142,15 @@ for an emitter well off that plane every direction gets a different "field point
 this is the lens law, beyond it a convention. A ``FieldFalloff`` is applied to that crossing
 point, not to the emitter's own height.
 
-``field_path="plane"``. The sphere path leaves an OPD of (Y.u)^2 / (2 f) (6 waves rms at the
-Olympus 20x's field edge) and the rays are then not normal to the wavefront (Malus). The option
-``field_path="plane"`` replaces it by the path n (rho - s.u) to the plane through F + rho u normal
-to u: on axis the same (n rho), off axis exactly the Debye sine-condition phase n Y.u, which the
-beam tilt cancels, leaving only a tilt (tan against sin) and piston. Which is wanted is for #7
-(the DLL has the sphere path).
+``field_path``. The sphere path leaves an OPD of (Y.u)^2 / (2 f) (6 waves rms at the Olympus
+20x's field edge) and the rays are then not normal to the wavefront (Malus). ``field_path="plane"``
+replaces it by the path n (rho - s.u) to the plane through F + rho u normal to u: on axis the same
+(n rho), off axis exactly the Debye sine-condition phase n Y.u, which the beam tilt cancels,
+leaving only a tilt (tan against sin) and piston. **#7 decided (log.md, 2026-12-13): the default
+is "plane" for the infinite conjugate** (the sphere path's 3 to 6 waves are 20 times more than any
+patent objective's and contradict the rays, which are stigmatic at every field, as the DLL's are);
+"sphere" stays available, and is the only path of a finite conjugate. The rays and so the pupil
+mapping are the same for both.
 
 What the model is not (for #7)
 ------------------------------
@@ -209,13 +212,16 @@ class AplanaticObjective:
         infinite conjugate: the output is collimated.
     field_limit : FrontAperture or FieldFalloff, optional
         A limit on the field the objective accepts (default ``None``: off).
-    field_path : {"sphere", "plane"}
-        "sphere" (default) is the two-reference-sphere path of the module docstring, with its
-        second-order field aberration (Y.u)^2 / (2 f). "plane" (infinite conjugate only) takes
-        the path to the plane normal to the ray through F + n f u instead, n (rho - s.u) for a
-        ray starting at s: exactly the Debye / sine-condition phase, so the wavefront of
-        every field point is a plane (tilt and piston only) and rays and path agree
-        (Malus). Use it when the field aberration of the sphere path must not enter.
+    field_path : {"plane", "sphere"}, optional
+        Default (``None``): "plane" for the infinite conjugate, "sphere" for a finite one (the
+        plane path exists for the infinite conjugate only). "plane" takes the path to the plane
+        normal to the ray through F + n f u, n (rho - s.u) for a ray starting at s: exactly the
+        Debye / sine-condition phase, so the wavefront of every field point is a plane (tilt and
+        piston only) and rays and path agree (Malus). "sphere" is the two-reference-sphere path of
+        the module docstring, with its second-order field aberration (Y.u)^2 / (2 f), which a
+        real objective does not have (``virtual_objective/validation``, #7). The rays, and so
+        the pupil mapping and acceptance, are the same for both. After construction this holds
+        the path in use.
     """
 
     focal_length_mm: float
@@ -226,9 +232,13 @@ class AplanaticObjective:
     pupil_distance_mm: float | None = None
     magnification: float | None = None
     field_limit: FieldLimitType | None = None
-    field_path: str = "sphere"
+    field_path: str | None = None
 
     def __post_init__(self) -> None:
+        if self.field_path is None:  # the decision of #7: the plane path where it exists
+            object.__setattr__(
+                self, "field_path", "plane" if self.magnification is None else "sphere"
+            )
         if not self.focal_length_mm > 0:
             raise ValueError("focal_length_mm must be positive")
         if not 0 < self.numerical_aperture < self.object_index:
