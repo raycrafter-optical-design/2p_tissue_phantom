@@ -1,6 +1,6 @@
 """Snapshot of the patent objectives' status on the evaluation pages.
 
-The three patent water-immersion objectives are checked against Zemax (sequential) in the
+The patent objectives (three water-immersion, one dry) are checked against Zemax (sequential) in the
 `evaluation` repository, which owns that check. This page builder does not import from that
 repository; instead this script reads each objective's generated page from a local checkout
 (``git show <ref>:<page>``) and writes the tally and the "Not working on this page" list to
@@ -29,6 +29,7 @@ OBJECTIVES = (
     ("olympus_xlumplfln20xw", "objective_olympus_xlumplfln20xw"),
     ("nikon_cfi75_lwd16xw", "objective_nikon_cfi75_lwd16xw"),
     ("olympus_lumplfln40xw", "objective_olympus_lumplfln40xw"),
+    ("olympus_uplsapo10x", "objective_olympus_uplsapo10x"),
 )
 PAGE_TEMPLATE = "designs/from_raycrafter/{folder}/HTML_summary/index.html"
 

@@ -464,6 +464,10 @@ OBJECTIVE_NOTES = {
     "olympus_xlumplfln20xw": "US 6,501,603 B2 embodiment 4; the paper's objective",
     "nikon_cfi75_lwd16xw": "JP 2005-189732 A example 1",
     "olympus_lumplfln40xw": "JP H08-292374 A example 1 (match to the product not confirmed)",
+    "olympus_uplsapo10x": (
+        "Dry 10x/0.4, US 7,158,310 B2 embodiment 4, with its cover glass "
+        "(match to the product not confirmed)"
+    ),
 }
 
 
@@ -473,7 +477,7 @@ def load_evaluation_snapshot(path: Path = SNAPSHOT_PATH) -> dict:
 
 
 def patent_objectives_page(context: SiteContext) -> Page:
-    """The three patent objectives: built here, checked against Zemax on the evaluation pages."""
+    """The four patent objectives: built here, checked against Zemax on the evaluation pages."""
     entries = context.log_entries
     snapshot = load_evaluation_snapshot()
     commit = snapshot["evaluation_commit"]
@@ -526,8 +530,9 @@ def patent_objectives_page(context: SiteContext) -> Page:
                 "the live pages may be newer.</p>"
                 + callout(
                     "Known cause: mirrored pupil (raycrafter#325, open)",
-                    "<p>For an object whose entrance pupil lies behind it, as in all three "
-                    f"objectives, RayCrafter launches the pupil grid mirrored "
+                    "<p>For an object whose entrance pupil lies behind it, as in the three water "
+                    "objectives, RayCrafter launches the pupil grid mirrored "
+                    "(the dry objective fails the same ray-by-ray rows) "
                     f"({issue_link(325, 'raycrafter')}). This accounts for the ray-by-ray rows "
                     "(position, slope, stopped rays, rim rays); totals such as RMS spot are "
                     "unaffected. Whether it also explains the footprint-limit and surface rows "
@@ -542,8 +547,8 @@ def patent_objectives_page(context: SiteContext) -> Page:
                 "others",
                 "Other reference objectives",
                 "<p>The <b>Olympus UPLSAPO10X</b> (10×/0.4, dry, US 7,158,310 embodiment 4; "
-                "the match to the product is not confirmed) is a fourth patent objective, built "
-                "from its prescription; it is not in the evaluation snapshot above. "
+                "the match to the product is not confirmed) is the dry patent objective, built "
+                "from its prescription; its evaluation result is above. "
                 + source_link("objectives/olympus_uplsapo10x", "objectives/olympus_uplsapo10x")
                 + "</p><p>The <b>Pacific Optica Cousa</b> (10×/0.5, air) is the black-box tier: "
                 "the vendor publishes a Zemax black box and no prescription, so RayCrafter "
@@ -568,9 +573,10 @@ def patent_objectives_page(context: SiteContext) -> Page:
         file_name="patent_objectives.html",
         title="Patent objectives",
         eyebrow="Objectives in RayCrafter",
-        heading="Patent water-immersion objectives",
+        heading="Patent objectives (three water, one dry)",
         lede=(
-            "Three objectives built from their patent prescriptions, with clear apertures, as "
+            "Four objectives (three water, one dry) built from their patent prescriptions, with "
+            "clear apertures, as "
             "RayCrafter user parts. Their Zemax check lives on the evaluation pages."
         ),
         body=body,
