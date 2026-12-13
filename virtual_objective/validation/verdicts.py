@@ -45,13 +45,21 @@ def dll_verdicts(result: dict) -> list[Verdict]:
     out = []
     for key, system in result["systems"].items():
         worst = max(f["position_error_max_over_f_na"] for f in system["fields"])
+        shifted = max(
+            f["position_error_after_common_shift_max_over_f_na"] for f in system["fields"]
+        )
         out.append(
             Verdict(
                 f"{key}: pupil position at every field",
                 worst <= tolerances["pupil_mapping_relative"],
                 f"worst {100 * worst:.1f} % of f NA at "
                 f"{system['fields'][-1]['height_mm']:.2f} mm (tolerance "
-                f"{100 * tolerances['pupil_mapping_relative']:.0f} %)",
+                f"{100 * tolerances['pupil_mapping_relative']:.0f} %); "
+                f"{100 * shifted:.1f} % after the mean shift per field, so not a propagation "
+                "distance. Two conventions explain it to rounding (results/dll.json): the DLL "
+                "refracts on the sphere about the on-axis focus, the prototype about the field "
+                "point, and the DLL's beam runs on from the sphere point, the prototype's from a "
+                "plane",
             )
         )
         direction = max(f["direction_error_max_over_tan_alpha"] or 0.0 for f in system["fields"])
