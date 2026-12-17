@@ -4,21 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Assumptions and decision log</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://raycrafter.org/theme/theme.css">
 <link rel="stylesheet" href="style.css">
-<script>
-(function () {
-  var saved = localStorage.getItem("theme");
-  if (saved) document.documentElement.setAttribute("data-theme", saved);
-})();
-</script>
 </head>
 <body class="page-assumptions">
+<script src="https://raycrafter.org/theme/topbar.js" data-section="validation"></script>
 <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
 <main>
-<nav class="sitebar" aria-label="Site"><a href="index.html">Overview</a> <a href="model.html">Phantom model</a> <a href="reproduction.html">Paper reproduction</a> <a href="z0.html">Z0</a> <a href="z1.html">Z1</a> <a href="z2.html">Z2</a> <a href="z3.html">Z3</a> <a href="objective_dll.html">Objective DLL</a> <a href="patent_objectives.html">Patent objectives</a> <a href="aplanatic_objective.html">Aplanatic objective</a> <a href="user_designs.html">User designs</a> <a href="simple_model.html">Simple model</a> <b aria-current="page">Assumptions and log</b><button class="theme-toggle" id="theme-toggle" type="button">Light / dark</button></nav>
+<nav class="sitebar" aria-label="Site"><a href="index.html">Overview</a> <a href="model.html">Phantom model</a> <a href="reproduction.html">Paper reproduction</a> <a href="z0.html">Z0</a> <a href="z1.html">Z1</a> <a href="z2.html">Z2</a> <a href="z3.html">Z3</a> <a href="objective_dll.html">Objective DLL</a> <a href="patent_objectives.html">Patent objectives</a> <a href="aplanatic_objective.html">Aplanatic objective</a> <a href="user_designs.html">User designs</a> <a href="simple_model.html">Simple model</a> <b aria-current="page">Assumptions and log</b></nav>
 <header class="top">
   <p class="eyebrow">Assumptions</p>
   <h1>Assumptions, caveats and decisions</h1>
@@ -127,20 +120,10 @@ openTarget();
 </script>
 </section>
 
-<footer>Built from commit 581a1346 (with uncommitted changes) (the last to change the pages' sources or data)
+<footer>Built from commit 0f6f4f1d (the last to change the pages' sources or data)
 by <code>phantom_tools/site/build_site.py</code>.
 <a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom">Source on GitHub</a>.</footer>
 </main>
 </div>
-<script>
-document.getElementById("theme-toggle").addEventListener("click", function () {
-  var root = document.documentElement;
-  var dark = root.getAttribute("data-theme") === "dark" ||
-    (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-  var next = dark ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  localStorage.setItem("theme", next);
-});
-</script>
 </body>
 </html>
