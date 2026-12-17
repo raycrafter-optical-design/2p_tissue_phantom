@@ -13,7 +13,7 @@ In deep two-photon imaging most of the collected fluorescence has been scattered
 objective's back aperture spread in position and angle, and a collection path that delivers
 all of the ballistic light can lose much of the scattered light.
 
-[Validation webpage](https://raycrafter-optical-design.github.io/2p_tissue_phantom/).
+[Validation webpage](https://raycrafter.org/2p_tissue_phantom/).
 
 
 ## Set-up
