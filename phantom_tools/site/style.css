@@ -1,48 +1,33 @@
-/* Style of the 2p_tissue_phantom pages, copied from the evaluation pages' style.css (IBM Plex, teal accent,
-   light/dark): lab-report column, white figure plates, ok/warn/bad chips. */
+/* Style of the 2p_tissue_phantom pages, copied from the evaluation pages' style.css: lab-report column, white figure plates, ok/warn/bad chips. */
+/* The colours and lettering are the shared RayCrafter theme's (raycrafter.org/theme/theme.css, linked
+   before this file): warm paper and sepia ink, as in the software and its documentation. The names
+   below are this site's own, given the theme's values. Light only, like the software. */
 :root {
-  --bg: #f4f6f7;
-  --surface: #ffffff;
-  --ink: #15212b;
-  --muted: #55636e;
-  --rule: #d5dde2;
-  --accent: #0d6a86;
-  --ok: #1f7a4a;   --ok-bg: #e2f2e9;
-  --warn: #8a5a00; --warn-bg: #fbefd5;
-  --bad: #a32a2a;  --bad-bg: #f8e1e1;
-  --unsure: #5b3f9a; --unsure-bg: #ece6f7;
+  --bg: #eee0c2;       /* the theme's --window */
+  --surface: #fbf4e4;  /* --paper */
+  --ink: #3b2f22;      /* --text */
+  --muted: #66553f;    /* --text-secondary */
+  --rule: #dccaa5;     /* --border-soft */
+  --accent: #35546a;   /* --accent-dark */
+  --ok: #3f6b28;   --ok-bg: #e3e6c4;
+  --warn: #8a5a00; --warn-bg: #f1e2b6;
+  --bad: #a8352a;  --bad-bg: #f2d4c8;
+  --unsure: #58478c; --unsure-bg: #e6dfe9;
   --plate: #ffffff;
-    --code-bg: #e9eef1;
-  --font-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1519; --surface: #172026; --ink: #e2e9ed; --muted: #9aa9b3; --rule: #2a3741;
-    --accent: #5db8d4;
-    --ok: #7fd3a3; --ok-bg: #173527; --warn: #f0c46a; --warn-bg: #3a2f14; --bad: #f19a9a; --bad-bg: #3d1d1d;
-    --unsure: #b9a2ec; --unsure-bg: #2b2145;
-    --plate: #f4f6f7; --code-bg: #1f2a31;
-        color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1519; --surface: #172026; --ink: #e2e9ed; --muted: #9aa9b3; --rule: #2a3741;
-  --accent: #5db8d4;
-  --ok: #7fd3a3; --ok-bg: #173527; --warn: #f0c46a; --warn-bg: #3a2f14; --bad: #f19a9a; --bad-bg: #3d1d1d;
-  --unsure: #b9a2ec; --unsure-bg: #2b2145;
-  --plate: #f4f6f7; --code-bg: #1f2a31;
-      color-scheme: dark;
+  --code-bg: #f4e8d0;   /* --panel */
+  --font-display: "EB Garamond", Baskerville, "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "EB Garamond", Baskerville, "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 body {
   background: var(--bg); color: var(--ink);
-  font: 15px/1.6 var(--font-body);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0 4rem;
+  font: 16.5px/1.58 var(--font-body);
+  margin: 0; padding-block: 0 4rem;
 }
+/* The page's side margins are on .wrap, so that the shared top bar runs the full width. */
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 a { color: var(--accent); }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 3rem; }
@@ -54,7 +39,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .rail a:hover { color: var(--accent); }
 .rail .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; transform: translateY(-1px); }
 main { min-width: 0; }
-header.top { padding-block: 3rem 1.5rem; border-bottom: 1px solid var(--rule); }
+header.top { padding-block: 2rem 1.5rem; border-bottom: 1px solid var(--rule); }
 .eyebrow { font: 600 12px/1 var(--font-display); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin: 0 0 .9rem; }
 h1 { font: 700 clamp(2rem, 5vw, 2.9rem)/1.08 var(--font-display); margin: 0 0 .8rem; text-wrap: balance; letter-spacing: -.01em; }
 h2 { font: 600 1.55rem/1.2 var(--font-display); margin: 0 0 .4rem; text-wrap: balance; }
@@ -78,7 +63,7 @@ section > p, section > ul, .prose { max-width: 70ch; }
 .chip.unsure { color: var(--unsure); background: var(--unsure-bg); }
 .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: .3rem; }
 .scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
 th { font: 600 11.5px/1.2 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -198,8 +183,6 @@ tr.flagged > td:first-child { border-left: 4px solid var(--warn); background: va
 .tag a { color: inherit; }
 
 /* 2p_tissue_phantom additions */
-.theme-toggle { margin-left: auto; font: 500 12.5px/1 var(--font-body); color: var(--muted); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .6rem; cursor: pointer; }
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 .digitised { font: 600 10.5px/1.4 var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: var(--unsure); background: var(--unsure-bg); border-radius: 3px; padding: 0 .3rem; white-space: nowrap; }
 td.cell-ok { background: var(--ok-bg); }
 td.cell-bad { background: var(--bad-bg); color: var(--bad); font-weight: 600; }
@@ -211,9 +194,7 @@ td.cell-none { color: var(--muted); }
 
 /* Showcase on the landing page (#76): hero, big numbers, RayCrafter's window, halo, angles,
    evidence cards and the limits strip. */
-:root { --rose: #b8466a; --rose-bg: #fbe8ee; --s1: #0b4458; --s2: #1f86a3; --s3: #5aaec6; --hero-glow: rgba(13,106,134,.10); }
-:root[data-theme="dark"] { --rose: #f08cab; --rose-bg: #3a1c27; --s1: #c9eef7; --s2: #5db8d4; --s3: #2a7590; --hero-glow: rgba(93,184,212,.12); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rose: #f08cab; --rose-bg: #3a1c27; --s1: #c9eef7; --s2: #5db8d4; --s3: #2a7590; --hero-glow: rgba(93,184,212,.12); } }
+:root { --rose: #b8466a; --rose-bg: #fbe8ee; --s1: #2c4659; --s2: #4a6f86; --s3: #8fa9b9; --hero-glow: rgba(74,111,134,.10); }
 body.page-index { background:
   radial-gradient(ellipse 900px 520px at 18% 0, var(--hero-glow), transparent 70%) no-repeat,
   radial-gradient(ellipse 700px 460px at 88% 80px, color-mix(in srgb, var(--rose) 11%, transparent), transparent 70%) no-repeat,

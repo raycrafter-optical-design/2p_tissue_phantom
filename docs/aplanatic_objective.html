@@ -4,21 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aplanatic objective</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://raycrafter.org/theme/theme.css">
 <link rel="stylesheet" href="style.css">
-<script>
-(function () {
-  var saved = localStorage.getItem("theme");
-  if (saved) document.documentElement.setAttribute("data-theme", saved);
-})();
-</script>
 </head>
 <body class="page-aplanatic_objective">
+<script src="https://raycrafter.org/theme/topbar.js" data-section="validation"></script>
 <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
 <main>
-<nav class="sitebar" aria-label="Site"><a href="index.html">Overview</a> <a href="model.html">Phantom model</a> <a href="reproduction.html">Paper reproduction</a> <a href="z0.html">Z0</a> <a href="z1.html">Z1</a> <a href="z2.html">Z2</a> <a href="z3.html">Z3</a> <a href="objective_dll.html">Objective DLL</a> <a href="patent_objectives.html">Patent objectives</a> <b aria-current="page">Aplanatic objective</b> <a href="user_designs.html">User designs</a> <a href="simple_model.html">Simple model</a> <a href="assumptions.html">Assumptions and log</a><button class="theme-toggle" id="theme-toggle" type="button">Light / dark</button></nav>
+<nav class="sitebar" aria-label="Site"><a href="index.html">Overview</a> <a href="model.html">Phantom model</a> <a href="reproduction.html">Paper reproduction</a> <a href="z0.html">Z0</a> <a href="z1.html">Z1</a> <a href="z2.html">Z2</a> <a href="z3.html">Z3</a> <a href="objective_dll.html">Objective DLL</a> <a href="patent_objectives.html">Patent objectives</a> <b aria-current="page">Aplanatic objective</b> <a href="user_designs.html">User designs</a> <a href="simple_model.html">Simple model</a> <a href="assumptions.html">Assumptions and log</a></nav>
 <header class="top">
   <p class="eyebrow">Objectives in RayCrafter</p>
   <h1>The aplanatic objective, validated</h1>
@@ -62,20 +55,10 @@
 <p>This is the case for an upstream feature in Optiland, in short.</p><ul><li>A datasheet-only objective is what a user has. Optiland's paraxial lens gives the tangent mapping, which at a high NA needs a back aperture up to 41 % wider than the real objective's and has the wrong pupil irradiance (<a href="#paraxial">section 5</a>).</li><li>The sine mapping is a few lines and is checked against four real designs, a black box and a Zemax DLL (<a href="#patents">section 6</a>, <a href="#dll">section 7</a>), with the plane path chosen on a stated physical ground (<a href="#how">section 2</a>).</li><li>Its limits are known and measured: no residual aberration, no vignetting without a field limit, paraxial through focus (<a href="#verdicts">section 3</a>).</li><li>It is a refractive surface in a normal Optiland system (<a href="#model">section 4</a>).</li></ul><p>The implementation is in RayCrafter (<a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom/issues/9">#9</a>, <a href="https://github.com/raycrafter-optical-design/RayCrafter/pull/357">RayCrafter #357</a>); the draft for Optiland is in the evaluation repository (issue #183).</p>
 </section>
 
-<footer>Built from commit 581a1346 (with uncommitted changes) (the last to change the pages' sources or data)
+<footer>Built from commit 0f6f4f1d (the last to change the pages' sources or data)
 by <code>phantom_tools/site/build_site.py</code>.
 <a href="https://github.com/raycrafter-optical-design/2p_tissue_phantom">Source on GitHub</a>.</footer>
 </main>
 </div>
-<script>
-document.getElementById("theme-toggle").addEventListener("click", function () {
-  var root = document.documentElement;
-  var dark = root.getAttribute("data-theme") === "dark" ||
-    (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-  var next = dark ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  localStorage.setItem("theme", next);
-});
-</script>
 </body>
 </html>

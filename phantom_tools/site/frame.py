@@ -1,7 +1,8 @@
 """The frame of every site page and small HTML helpers.
 
-The look is the evaluation pages' (IBM Plex, teal accent, light and dark), copied into
-``style.css`` beside this module rather than imported from that repository. Every page sits in
+The colours, lettering and the top bar above every page come from the theme shared by the RayCrafter
+sites, served from raycrafter.org (raycrafter-docs, ``theme/``). The layout is the evaluation
+pages', copied into ``style.css`` beside this module rather than imported from that repository. Every page sits in
 ``docs/`` itself, so links between pages are plain file names.
 """
 
@@ -37,18 +38,11 @@ FRAME = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>@@TITLE@@</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://raycrafter.org/theme/theme.css">
 <link rel="stylesheet" href="style.css">
-<script>
-(function () {
-  var saved = localStorage.getItem("theme");
-  if (saved) document.documentElement.setAttribute("data-theme", saved);
-})();
-</script>
 </head>
 <body class="page-@@PAGE@@">
+<script src="https://raycrafter.org/theme/topbar.js" data-section="validation"></script>
 <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
 <main>
 @@BAR@@
@@ -65,16 +59,6 @@ by <code>phantom_tools/site/build_site.py</code>.
 <a href="@@REPOSITORY@@">Source on GitHub</a>.</footer>
 </main>
 </div>
-<script>
-document.getElementById("theme-toggle").addEventListener("click", function () {
-  var root = document.documentElement;
-  var dark = root.getAttribute("data-theme") === "dark" ||
-    (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-  var next = dark ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  localStorage.setItem("theme", next);
-});
-</script>
 </body>
 </html>
 """
@@ -93,8 +77,7 @@ def site_bar_html(current: str) -> str:
             links.append(f'<b aria-current="page">{escape(label)}</b>')
         else:
             links.append(f'<a href="{file_name}">{escape(label)}</a>')
-    toggle = '<button class="theme-toggle" id="theme-toggle" type="button">Light / dark</button>'
-    return '<nav class="sitebar" aria-label="Site">' + " ".join(links) + toggle + "</nav>"
+    return '<nav class="sitebar" aria-label="Site">' + " ".join(links) + "</nav>"
 
 
 def render_page(
