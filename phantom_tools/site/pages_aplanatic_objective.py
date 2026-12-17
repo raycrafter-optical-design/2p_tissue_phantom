@@ -33,7 +33,7 @@ LOG_PIN = "Aplanatic-objective validation: the RayCrafter pin"
 LOG_STAND_IN = "Aplanatic-objective validation: the stand-in"
 FILE_NAME = "aplanatic_objective.html"
 RAYCRAFTER = "https://github.com/raycrafter-optical-design/RayCrafter"
-EVALUATION = "https://raycrafter-optical-design.github.io/evaluation/designs/from_raycrafter"
+EVALUATION = "https://raycrafter.org/evaluation/designs/from_raycrafter"
 
 
 def percent(value: float, digits: int = 0) -> str:

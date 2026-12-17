@@ -13,7 +13,7 @@ import re
 
 REPOSITORY_URL = "https://github.com/raycrafter-optical-design/2p_tissue_phantom"
 RAYCRAFTER_URL = "https://github.com/raycrafter-optical-design/raycrafter"
-EVALUATION_PAGES_URL = "https://raycrafter-optical-design.github.io/evaluation/"
+EVALUATION_PAGES_URL = "https://raycrafter.org/evaluation/"
 
 # (file name, label): the site's pages, in the order the bar shows them.
 SITE_PAGES = (
