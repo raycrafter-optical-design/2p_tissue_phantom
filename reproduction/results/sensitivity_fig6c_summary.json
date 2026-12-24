@@ -1,4 +1,624 @@
 {
+ "acceptance_angle": [
+  {
+   "design": "0 Optimised (paper)",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": null,
+   "at_0_um": [
+    58.49757673667205,
+    0.16638699737587165
+   ],
+   "at_1000_um": [
+    58.08048659735483,
+    0.26739351680776446
+   ],
+   "worst": -8.502423263327948,
+   "rms": 4.55345548377379,
+   "passed": false
+  },
+  {
+   "design": "0 Optimised (paper)",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": 22.0,
+   "at_0_um": [
+    58.42891760904685,
+    0.1869839635622005
+   ],
+   "at_1000_um": [
+    57.93196124195488,
+    0.28437547758194653
+   ],
+   "worst": -8.571082390953151,
+   "rms": 4.625713632734848,
+   "passed": false
+  },
+  {
+   "design": "0 Optimised (paper)",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": 11.0,
+   "at_0_um": [
+    53.962035541195476,
+    0.16969121174630172
+   ],
+   "at_1000_um": [
+    41.41735624867388,
+    0.30839370417013523
+   ],
+   "worst": -16.582643751326117,
+   "rms": 13.323525103411393,
+   "passed": false
+  },
+  {
+   "design": "13 Optimised, 5 x 5 mm cathode (sensitivity)",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": null,
+   "at_0_um": [
+    73.11389337641357,
+    0.20766583199984073
+   ],
+   "at_1000_um": [
+    68.20142867246622,
+    0.32143718449308867
+   ],
+   "worst": 10.201428672466221,
+   "rms": 8.450034441410152,
+   "passed": false
+  },
+  {
+   "design": "13 Optimised, 5 x 5 mm cathode (sensitivity)",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": 22.0,
+   "at_0_um": [
+    72.92407108239095,
+    0.2503302708997866
+   ],
+   "at_1000_um": [
+    67.57903670698069,
+    0.33930025168616773
+   ],
+   "worst": 9.579036706980688,
+   "rms": 8.059208826813544,
+   "passed": false
+  },
+  {
+   "design": "13 Optimised, 5 x 5 mm cathode (sensitivity)",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": 11.0,
+   "at_0_um": [
+    67.53634894991922,
+    0.2221591890135666
+   ],
+   "at_1000_um": [
+    47.16033665747224,
+    0.31968105711087114
+   ],
+   "worst": -10.839663342527757,
+   "rms": 5.667856743342068,
+   "passed": false
+  },
+  {
+   "design": "1 Lens 2 only",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": null,
+   "at_0_um": [
+    87.4151857835218,
+    0.09424072003745643
+   ],
+   "at_1000_um": [
+    42.513614824244996,
+    0.375756942532637
+   ],
+   "worst": 21.13662508403675,
+   "rms": 18.422566628938867,
+   "passed": false
+  },
+  {
+   "design": "1 Lens 2 only",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": 22.0,
+   "at_0_um": [
+    85.97738287560581,
+    0.10415333574978299
+   ],
+   "at_1000_um": [
+    34.06181483839027,
+    0.21082082668243646
+   ],
+   "worst": 18.977382875605812,
+   "rms": 12.872476052239973,
+   "passed": false
+  },
+  {
+   "design": "1 Lens 2 only",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": 11.0,
+   "at_0_um": [
+    33.352180936995154,
+    0.02509998866074157
+   ],
+   "at_1000_um": [
+    13.515807341396139,
+    0.2751290144557255
+   ],
+   "worst": -33.647819063004846,
+   "rms": 23.69742938098827,
+   "passed": false
+  },
+  {
+   "design": "3 Lens 1 only",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": null,
+   "at_0_um": [
+    24.002423263327948,
+    0.222953725957865
+   ],
+   "at_1000_um": [
+    24.117688662564536,
+    0.43104851919417536
+   ],
+   "worst": -7.997576736672052,
+   "rms": 4.922260242143433,
+   "passed": false
+  },
+  {
+   "design": "3 Lens 1 only",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": 22.0,
+   "at_0_um": [
+    24.002423263327948,
+    0.222953725957865
+   ],
+   "at_1000_um": [
+    24.117688662564536,
+    0.43104851919417536
+   ],
+   "worst": -7.997576736672052,
+   "rms": 4.922260242143433,
+   "passed": false
+  },
+  {
+   "design": "3 Lens 1 only",
+   "focus": "in_focus",
+   "acceptance_half_angle_deg": 11.0,
+   "at_0_um": [
+    24.002423263327948,
+    0.222953725957865
+   ],
+   "at_1000_um": [
+    24.117688662564536,
+    0.43104851919417536
+   ],
+   "worst": -7.997576736672052,
+   "rms": 4.922260242143433,
+   "passed": false
+  },
+  {
+   "design": "0 Optimised (paper)",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": null,
+   "at_0_um": [
+    65.64215148188804,
+    0.1708867845321658
+   ],
+   "at_1000_um": [
+    59.09090909090909,
+    0.25587613685918215
+   ],
+   "worst": -1.3578485181119646,
+   "rms": 0.8322417378945035,
+   "passed": true
+  },
+  {
+   "design": "0 Optimised (paper)",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": 22.0,
+   "at_0_um": [
+    65.57710289872749,
+    0.15928011778374346
+   ],
+   "at_1000_um": [
+    58.86850152905198,
+    0.2889489529475873
+   ],
+   "worst": -1.4228971012725111,
+   "rms": 0.767016000727755,
+   "passed": true
+  },
+  {
+   "design": "0 Optimised (paper)",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": 11.0,
+   "at_0_um": [
+    60.91799812985323,
+    0.15746937405942354
+   ],
+   "at_1000_um": [
+    42.250486516541564,
+    0.3153960701057561
+   ],
+   "worst": -15.749513483458436,
+   "rms": 10.379714934009122,
+   "passed": false
+  },
+  {
+   "design": "13 Optimised, 5 x 5 mm cathode (sensitivity)",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": null,
+   "at_0_um": [
+    80.1195267715575,
+    0.1867647282717436
+   ],
+   "at_1000_um": [
+    69.1340005560189,
+    0.480589572270542
+   ],
+   "worst": 13.119526771557503,
+   "rms": 11.615698230713438,
+   "passed": false
+  },
+  {
+   "design": "13 Optimised, 5 x 5 mm cathode (sensitivity)",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": 22.0,
+   "at_0_um": [
+    79.95283977720861,
+    0.18705381769699847
+   ],
+   "at_1000_um": [
+    68.54323046983598,
+    0.49112574237263046
+   ],
+   "worst": 12.95283977720861,
+   "rms": 11.272605345603855,
+   "passed": false
+  },
+  {
+   "design": "13 Optimised, 5 x 5 mm cathode (sensitivity)",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": 11.0,
+   "at_0_um": [
+    74.3505305525064,
+    0.14072210721188114
+   ],
+   "at_1000_um": [
+    48.04698359744231,
+    0.4179226625874097
+   ],
+   "worst": -9.953016402557687,
+   "rms": 6.192822632726472,
+   "passed": false
+  },
+  {
+   "design": "1 Lens 2 only",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": null,
+   "at_0_um": [
+    87.5025409602797,
+    0.10708234009578832
+   ],
+   "at_1000_um": [
+    43.72393661384487,
+    0.2969091606857619
+   ],
+   "worst": 21.39238429120202,
+   "rms": 19.336420767838494,
+   "passed": false
+  },
+  {
+   "design": "1 Lens 2 only",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": 22.0,
+   "at_0_um": [
+    86.04707891206245,
+    0.09928022340176881
+   ],
+   "at_1000_um": [
+    35.33500139004726,
+    0.27398543785011176
+   ],
+   "worst": 19.047078912062446,
+   "rms": 14.240167023543686,
+   "passed": false
+  },
+  {
+   "design": "1 Lens 2 only",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": 11.0,
+   "at_0_um": [
+    50.54274911574582,
+    0.09667653988152487
+   ],
+   "at_1000_um": [
+    14.595496246872393,
+    0.16915857169432097
+   ],
+   "worst": -16.73484706323888,
+   "rms": 15.46491151531818,
+   "passed": false
+  },
+  {
+   "design": "3 Lens 1 only",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": null,
+   "at_0_um": [
+    21.681505874700164,
+    0.19975506067170648
+   ],
+   "at_1000_um": [
+    22.817625799277174,
+    0.4181668224040879
+   ],
+   "worst": -10.318494125299836,
+   "rms": 6.760710578898951,
+   "passed": false
+  },
+  {
+   "design": "3 Lens 1 only",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": 22.0,
+   "at_0_um": [
+    21.681505874700164,
+    0.19975506067170648
+   ],
+   "at_1000_um": [
+    22.817625799277174,
+    0.4181668224040879
+   ],
+   "worst": -10.318494125299836,
+   "rms": 6.760710578898951,
+   "passed": false
+  },
+  {
+   "design": "3 Lens 1 only",
+   "focus": "patent_wd",
+   "acceptance_half_angle_deg": 11.0,
+   "at_0_um": [
+    21.681505874700164,
+    0.19975506067170648
+   ],
+   "at_1000_um": [
+    22.817625799277174,
+    0.4181668224040879
+   ],
+   "worst": -10.318494125299836,
+   "rms": 6.760710578898951,
+   "passed": false
+  }
+ ],
+ "dichroic_plane": {
+  "diameters_mm": [
+   17.1,
+   23.0,
+   38.0
+  ],
+  "digitised": [
+   [
+    90,
+    92
+   ],
+   [
+    95,
+    95
+   ],
+   [
+    98,
+    98
+   ]
+  ],
+  "committed_runs": {
+   "quick": [
+    [
+     89.38556778901798,
+     0.16242207529616365
+    ],
+    [
+     95.39531779072075,
+     0.14911394250324256
+    ],
+    [
+     99.84653601494793,
+     0.010408760042433239
+    ]
+   ],
+   "quick_patent_wd": [
+    [
+     91.31943287457263,
+     0.1420445691514093
+    ],
+    [
+     95.36977029720039,
+     0.13904374859099625
+    ],
+    [
+     99.8413429242406,
+     0.01570504297548816
+    ]
+   ],
+   "full": [
+    [
+     89.32395088360407,
+     0.03275038183068892
+    ],
+    [
+     95.35378899051867,
+     0.02965615559932422
+    ],
+    [
+     99.81062567238911,
+     0.016331521152071503
+    ]
+   ],
+   "full_patent_wd": [
+    [
+     91.27557577906555,
+     0.05209267598825505
+    ],
+    [
+     95.36792626476266,
+     0.0422616815834642
+    ],
+    [
+     99.80954955764278,
+     0.014212057895111362
+    ]
+   ]
+  },
+  "focus_scan": [
+   {
+    "offset_um": -200.0,
+    "inside": [
+     [
+      0.9108096468561585,
+      0.001803157191265481
+     ],
+     [
+      0.9523255813953488,
+      0.0022001390529523407
+     ],
+     [
+      0.9982773471145564,
+      0.0001888196802059092
+     ]
+    ]
+   },
+   {
+    "offset_um": -150.0,
+    "inside": [
+     [
+      0.9119909216996596,
+      0.0023069309026355874
+     ],
+     [
+      0.9530534190728366,
+      0.0022456657860964783
+     ],
+     [
+      0.9983188332702896,
+      0.00020884417747813158
+     ]
+    ]
+   },
+   {
+    "offset_um": -100.0,
+    "inside": [
+     [
+      0.9132826934920961,
+      0.0019003623329768298
+     ],
+     [
+      0.9538903715869431,
+      0.0016119217425446157
+     ],
+     [
+      0.9983986861014166,
+      0.00018593729969143883
+     ]
+    ]
+   },
+   {
+    "offset_um": -50.0,
+    "inside": [
+     [
+      0.9131986208002566,
+      0.0013392453118526689
+     ],
+     [
+      0.9547750781813809,
+      0.0012008655488839918
+     ],
+     [
+      0.998516558415524,
+      0.0001672844243435983
+     ]
+    ]
+   },
+   {
+    "offset_um": 0.0,
+    "inside": [
+     [
+      0.8938610662358643,
+      0.0016242207529616364
+     ],
+     [
+      0.9539579967689822,
+      0.0014911394250324255
+     ],
+     [
+      0.9984652665589661,
+      0.00010408760042433239
+     ]
+    ]
+   },
+   {
+    "offset_um": 50.0,
+    "inside": [
+     [
+      0.8467502754003898,
+      0.0012546449389920777
+     ],
+     [
+      0.9519955935937633,
+      0.0014631729379718968
+     ],
+     [
+      0.9980933819167868,
+      0.0001387516046682747
+     ]
+    ]
+   },
+   {
+    "offset_um": 100.0,
+    "inside": [
+     [
+      0.8034788052226793,
+      0.0021159002529549014
+     ],
+     [
+      0.9489357896619567,
+      0.0015558397882587725
+     ],
+     [
+      0.9979878375961366,
+      0.00017859500910910996
+     ]
+    ]
+   },
+   {
+    "offset_um": 150.0,
+    "inside": [
+     [
+      0.765515949224788,
+      0.001711682192754325
+     ],
+     [
+      0.9462269895545459,
+      0.0017856701985724632
+     ],
+     [
+      0.9978921729355005,
+      0.0002642448961400548
+     ]
+    ]
+   },
+   {
+    "offset_um": 200.0,
+    "inside": [
+     [
+      0.7343459088682018,
+      0.0012290279868558214
+     ],
+     [
+      0.943704066634003,
+      0.0013544595236772699
+     ],
+     [
+      0.9978931896129348,
+      0.0003735210485756803
+     ]
+    ]
+   }
+  ]
+ },
  "source": "reproduction/sensitivity_fig6c.py",
  "modes": {
   "quick": {
@@ -7,6 +627,49 @@
    "design_0_change_points": 0.004802129993508597,
    "photons_per_depth": 131072,
    "replicates": 4,
+   "largest_standard_error_points": {
+    "0 Optimised (paper)": 0.3788135733670621,
+    "1 Lens 2 only": 0.43799555100108467,
+    "2 HC125": 0.5076840929817518,
+    "3 Lens 1 only": 0.4500451539004547,
+    "4 No lenses": 0.25168680573932334,
+    "5 Lens 2 only, \u00d823 aperture (sensitivity)": 0.43799555100108467,
+    "6 Lens 1 only, \u00d823 aperture (sensitivity)": 0.47407583601551334,
+    "7 No lenses, \u00d823 aperture (sensitivity)": 0.25168680573932334,
+    "8 Optimised, bare \u00d85 cathode (sensitivity)": 0.4066141571515764,
+    "9 Lens 2 only, bare \u00d85 cathode (sensitivity)": 0.43602669279002304,
+    "10 Lens 1 only, bare \u00d85 cathode (sensitivity)": 0.4541557498180028,
+    "11 No lenses, bare \u00d85 cathode (sensitivity)": 0.25222687172405234,
+    "12 Lens 2 only, plano first (sensitivity)": 0.5164608799243826,
+    "13 Optimised, 5 x 5 mm cathode (sensitivity)": 0.42233680178479455,
+    "14 Lens 2 only, 5 x 5 mm cathode (sensitivity)": 0.5152404801358769,
+    "15 Lens 1 only, 5 x 5 mm cathode (sensitivity)": 0.45445533516370473,
+    "16 No lenses, 5 x 5 mm cathode (sensitivity)": 0.2275346412104962,
+    "17 Lens 2 only, 80 mm before the cathode (sensitivity)": 0.16805002344829817,
+    "18 Lens 2 only, 80 mm, plano first (sensitivity)": 0.16060214877574244,
+    "19 Lens 2 only, plano first, 5 x 5 mm cathode (sensitivity)": 0.49629385889731237,
+    "20 HC125, second \u00d823 at the Lens 2 position (sensitivity)": 0.5076840929817518,
+    "21 HC125, second \u00d823 at the cathode (sensitivity)": 0.5076840929817518,
+    "22 HC125, three \u00d823 apertures (sensitivity)": 0.5076840929817518,
+    "23 Optimised, Dichroic 2 at 99.8 mm (sensitivity)": 0.3787479590871424,
+    "24 Optimised, Dichroic 2 at 131.2 mm (sensitivity)": 0.37129673740353425,
+    "25 Optimised, Dichroic 2 at 162.6 mm (sensitivity)": 0.3788135733670621,
+    "26 Lens 1 only, Dichroic 2 at 99.8 mm (sensitivity)": 0.4958321396448155,
+    "27 Lens 1 only, Dichroic 2 at 131.2 mm (sensitivity)": 0.4344064575914488,
+    "28 Lens 1 only, Dichroic 2 at 162.6 mm (sensitivity)": 0.4500451539004547,
+    "29 Optimised, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.48227618428464014,
+    "30 Optimised, Dichroic 2 at 131.2 mm, square (sensitivity)": 0.4226996133898206,
+    "31 Optimised, Dichroic 2 at 162.6 mm, square (sensitivity)": 0.42233680178479455,
+    "32 Lens 1 only, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.5502776967212846,
+    "33 Lens 1 only, Dichroic 2 at 131.2 mm, square (sensitivity)": 0.43958509593494444,
+    "34 Lens 1 only, Dichroic 2 at 162.6 mm, square (sensitivity)": 0.45445533516370473,
+    "35 HC125, as close to the OBA as fits (sensitivity)": 0.43810007805989176,
+    "36 Lens 2 only, as close to the OBA as fits (sensitivity)": 0.3149694672172648
+   },
+   "constant_factor_clue": [
+    0.6978218594282445,
+    0.7498411212768852
+   ],
    "designs": [
     {
      "design": "0 Optimised (paper)",
@@ -2521,6 +3184,49 @@
    "design_0_change_points": 0.0052594977905218165,
    "photons_per_depth": 131072,
    "replicates": 4,
+   "largest_standard_error_points": {
+    "0 Optimised (paper)": 0.5033698521464107,
+    "1 Lens 2 only": 0.3551421215867563,
+    "2 HC125": 0.39833015506551456,
+    "3 Lens 1 only": 0.4181668224040879,
+    "4 No lenses": 0.2846528689903791,
+    "5 Lens 2 only, \u00d823 aperture (sensitivity)": 0.3551421215867563,
+    "6 Lens 1 only, \u00d823 aperture (sensitivity)": 0.4676674069223108,
+    "7 No lenses, \u00d823 aperture (sensitivity)": 0.2846528689903791,
+    "8 Optimised, bare \u00d85 cathode (sensitivity)": 0.46573070341934114,
+    "9 Lens 2 only, bare \u00d85 cathode (sensitivity)": 0.38023383835611,
+    "10 Lens 1 only, bare \u00d85 cathode (sensitivity)": 0.39892247349739623,
+    "11 No lenses, bare \u00d85 cathode (sensitivity)": 0.2855322454533316,
+    "12 Lens 2 only, plano first (sensitivity)": 0.3823178141936139,
+    "13 Optimised, 5 x 5 mm cathode (sensitivity)": 0.5303579965388555,
+    "14 Lens 2 only, 5 x 5 mm cathode (sensitivity)": 0.3383943998470349,
+    "15 Lens 1 only, 5 x 5 mm cathode (sensitivity)": 0.47820283869129887,
+    "16 No lenses, 5 x 5 mm cathode (sensitivity)": 0.24683339056744943,
+    "17 Lens 2 only, 80 mm before the cathode (sensitivity)": 0.1774374966270679,
+    "18 Lens 2 only, 80 mm, plano first (sensitivity)": 0.18228968745173382,
+    "19 Lens 2 only, plano first, 5 x 5 mm cathode (sensitivity)": 0.3560679092520468,
+    "20 HC125, second \u00d823 at the Lens 2 position (sensitivity)": 0.39833015506551456,
+    "21 HC125, second \u00d823 at the cathode (sensitivity)": 0.39833015506551456,
+    "22 HC125, three \u00d823 apertures (sensitivity)": 0.39833015506551456,
+    "23 Optimised, Dichroic 2 at 99.8 mm (sensitivity)": 0.5174547098893916,
+    "24 Optimised, Dichroic 2 at 131.2 mm (sensitivity)": 0.5044320493998696,
+    "25 Optimised, Dichroic 2 at 162.6 mm (sensitivity)": 0.5033698521464107,
+    "26 Lens 1 only, Dichroic 2 at 99.8 mm (sensitivity)": 0.45827575646331814,
+    "27 Lens 1 only, Dichroic 2 at 131.2 mm (sensitivity)": 0.4255187309764672,
+    "28 Lens 1 only, Dichroic 2 at 162.6 mm (sensitivity)": 0.4181668224040879,
+    "29 Optimised, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.5092689807444566,
+    "30 Optimised, Dichroic 2 at 131.2 mm, square (sensitivity)": 0.4994734757141528,
+    "31 Optimised, Dichroic 2 at 162.6 mm, square (sensitivity)": 0.5303579965388555,
+    "32 Lens 1 only, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.5162430528833182,
+    "33 Lens 1 only, Dichroic 2 at 131.2 mm, square (sensitivity)": 0.4727203401854816,
+    "34 Lens 1 only, Dichroic 2 at 162.6 mm, square (sensitivity)": 0.47820283869129887,
+    "35 HC125, as close to the OBA as fits (sensitivity)": 0.42783089067933044,
+    "36 Lens 2 only, as close to the OBA as fits (sensitivity)": 0.37537088832417803
+   },
+   "constant_factor_clue": [
+    0.6971247440958968,
+    0.7496882722325332
+   ],
    "designs": [
     {
      "design": "0 Optimised (paper)",
@@ -5010,6 +5716,32 @@
    "design_0_change_points": 0.004105642236407192,
    "photons_per_depth": 524288,
    "replicates": 4,
+   "largest_standard_error_points": {
+    "0 Optimised (paper)": 0.3386158521568966,
+    "1 Lens 2 only": 0.37705773700479217,
+    "2 HC125": 0.40569714257923245,
+    "3 Lens 1 only": 0.3641461848097857,
+    "4 No lenses": 0.1541831287919198,
+    "5 Lens 2 only, \u00d823 aperture (sensitivity)": 0.37705773700479217,
+    "6 Lens 1 only, \u00d823 aperture (sensitivity)": 0.26350432259590184,
+    "7 No lenses, \u00d823 aperture (sensitivity)": 0.1541831287919198,
+    "8 Optimised, bare \u00d85 cathode (sensitivity)": 0.35852872161805693,
+    "9 Lens 2 only, bare \u00d85 cathode (sensitivity)": 0.38937543127463203,
+    "10 Lens 1 only, bare \u00d85 cathode (sensitivity)": 0.3606037285792947,
+    "11 No lenses, bare \u00d85 cathode (sensitivity)": 0.1546711316136371,
+    "12 Lens 2 only, plano first (sensitivity)": 0.35684896052080317,
+    "13 Optimised, 5 x 5 mm cathode (sensitivity)": 0.30296915098602883,
+    "14 Lens 2 only, 5 x 5 mm cathode (sensitivity)": 0.3660810354418728,
+    "15 Lens 1 only, 5 x 5 mm cathode (sensitivity)": 0.41205552413665386,
+    "16 No lenses, 5 x 5 mm cathode (sensitivity)": 0.15109381852631856,
+    "19 Lens 2 only, plano first, 5 x 5 mm cathode (sensitivity)": 0.37506156492306886,
+    "29 Optimised, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.300069244809112,
+    "32 Lens 1 only, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.35123233522965824
+   },
+   "constant_factor_clue": [
+    0.695647337584674,
+    0.7483590458243394
+   ],
    "designs": [
     {
      "design": "0 Optimised (paper)",
@@ -5808,6 +6540,32 @@
    "design_0_change_points": 0.0034248265100900177,
    "photons_per_depth": 524288,
    "replicates": 4,
+   "largest_standard_error_points": {
+    "0 Optimised (paper)": 0.33966259944716537,
+    "1 Lens 2 only": 0.3512350797117841,
+    "2 HC125": 0.3876263865594631,
+    "3 Lens 1 only": 0.3658369531845659,
+    "4 No lenses": 0.1410850973630526,
+    "5 Lens 2 only, \u00d823 aperture (sensitivity)": 0.3512350797117841,
+    "6 Lens 1 only, \u00d823 aperture (sensitivity)": 0.30623206500976247,
+    "7 No lenses, \u00d823 aperture (sensitivity)": 0.1410850973630526,
+    "8 Optimised, bare \u00d85 cathode (sensitivity)": 0.3776038236288692,
+    "9 Lens 2 only, bare \u00d85 cathode (sensitivity)": 0.3590672601962899,
+    "10 Lens 1 only, bare \u00d85 cathode (sensitivity)": 0.3799300449145305,
+    "11 No lenses, bare \u00d85 cathode (sensitivity)": 0.1417045996944335,
+    "12 Lens 2 only, plano first (sensitivity)": 0.3725477766216808,
+    "13 Optimised, 5 x 5 mm cathode (sensitivity)": 0.3326305469214737,
+    "14 Lens 2 only, 5 x 5 mm cathode (sensitivity)": 0.35564644557561964,
+    "15 Lens 1 only, 5 x 5 mm cathode (sensitivity)": 0.41313595335690156,
+    "16 No lenses, 5 x 5 mm cathode (sensitivity)": 0.15263782260178138,
+    "19 Lens 2 only, plano first, 5 x 5 mm cathode (sensitivity)": 0.3709206210530097,
+    "29 Optimised, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.306635893241407,
+    "32 Lens 1 only, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.34476059232214135
+   },
+   "constant_factor_clue": [
+    0.6952248703632846,
+    0.7479169458826505
+   ],
    "designs": [
     {
      "design": "0 Optimised (paper)",

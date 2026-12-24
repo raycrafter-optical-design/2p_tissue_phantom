@@ -145,3 +145,40 @@ def test_merging_with_the_committed_run():
     new["runs"][0]["photons"] = [2]
     with pytest.raises(ValueError):
         sensitivity.merged(committed, new)
+
+
+def test_constant_factor_range():
+    """Curves at twice the digitised values: any factor within the tolerance of a half will do."""
+    digitised = load_digitised()
+    results = synthetic_results()
+    factors = {"Lens 2 only": 2.0, "HC125": 2.0}
+    for run in results["runs"]:
+        if run["paper_curve"] in factors:
+            detector = run["places"]["Detector"]
+            detector["fraction_of_oba"] = [2 * each for each in detector["fraction_of_oba"]]
+    low, high = sensitivity.constant_factor_range(results, digitised)
+    # The largest digitised value of the two curves, 67, sets both ends: (67 -+ 6) / 134
+    assert (low, high) == pytest.approx((61 / 134, 73 / 134))
+    # One curve far off and the other right: no single factor
+    for run in results["runs"]:
+        if run["paper_curve"] == "HC125":
+            detector = run["places"]["Detector"]
+            detector["fraction_of_oba"] = [each / 2 for each in detector["fraction_of_oba"]]
+    assert sensitivity.constant_factor_range(results, digitised) is None
+
+
+def test_acceptance_angle_rows():
+    digitised = load_digitised()
+    paper = sensitivity._digitised_curve(digitised, "Optimised")["points"]
+    values = [[(point["y"] + 7) / 100, 0.001] for point in paper]
+    run = {"design": "0", "paper_curve": "Optimised", "focus": "in_focus",
+           "acceptance_half_angle_deg": 11.0, "photocathode_of_oba": values}  # fmt: skip
+    content = {"depths_um": [point["x"] for point in paper], "runs": [run]}
+    (row,) = sensitivity.acceptance_angle_rows(content, digitised)
+    assert row["worst"] == pytest.approx(7.0) and row["rms"] == pytest.approx(7.0)
+    assert not row["passed"]
+
+
+def test_digitised_fig_5b_at_the_surface():
+    ranges = sensitivity.fig_5b_surface_digitised(load_digitised())
+    assert ranges == [[90, 92], [95, 95], [98, 98]]

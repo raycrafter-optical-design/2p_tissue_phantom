@@ -339,8 +339,9 @@ def positions_for(configuration: Configuration) -> dict[str, float]:
     the first part (Lens 2, or the photocathode with no lens) is at Lens 1's front, 79.96 mm: the
     paper puts Lens 1 "as close as possible to the excitation/emission dichroic mirror" there, so
     it is the nearest place the paper shows to be free. "Placed as close as possible to the OBA"
-    (section 3.1) is read so; the primary designs follow "the distance between the photocathodes
-    and OBA was equal" instead.
+    (section 3.1) is read so; it is one assumed distance, and leaves no room for the HC125's own
+    housing in front of its photocathode (its dimensions were not found). The primary designs
+    follow "the distance between the photocathodes and OBA was equal" instead.
     """
     positions = collection_positions()
     if not configuration.closest_to_oba:

@@ -3,7 +3,9 @@ verdict: the primary designs 0-4 and ``acceptance`` are used as they are.
 
 Hypotheses (designs 13-36 of ``zinter_levene_design``):
 
-- **H1** the photocathode is the paper's 5 x 5 mm square, not the datasheet's Ø5 disc;
+- **H1** the photocathode is the paper's 5 x 5 mm square, not the datasheet's Ø5 disc. These runs
+  have no surface loss behind the OBA (the paper's lenses are AR coated, and the H7422 has a
+  window), so they do not decide it: that needs the square with the losses of #99;
 - **H2** "f1" is Lens 1's focal length, 80 mm: "Lens 2 only" has its lens there, either way round;
 - **H3** HC125 has further Ø23 apertures along its path;
 - **H4** each of them under both focus settings (in focus, patent WD behind the coverslip);
@@ -11,17 +13,24 @@ Hypotheses (designs 13-36 of ``zinter_levene_design``):
 - **H6** Dichroic 2 is one of the system's apertures: Ø23 between Lens 1 and Lens 2 (inferred from
   the paper's Fig. 3b; three places, as its own is not stated);
 - **H7** HC125 and Lens 2 only "placed as close as possible to the OBA" (section 3.1), against the
-  same section's equal distance from OBA to photocathode, which the primary designs follow.
+  same section's equal distance from OBA to photocathode, which the primary designs follow;
+- **H8** the H7422's "low angular acceptance of 22 degrees" (section 2.2) is a cut on the angle at
+  the photocathode, besides the recess: 22 degrees as a half-angle, or 11 (22 as the full angle).
 
 Designs 0-12, the other two scattering lengths and Fig. 5b come from the committed runs of
 ``reproduce_zinter_levene`` (same seeds). Only the new designs are run here, with design 0 again to
 check that the committed runs still hold: all of them at quick settings, and FULL_DESIGNS, those
 that decide a hypothesis, at full settings. The footprint and the focus scan are at quick settings.
 
-It writes, in ``results/``: ``sensitivity_fig6c_{quick,full}[_patent_wd].json`` (the runs),
-``sensitivity_fig6c_footprint.json`` (the light's footprint at the photocathode, with the hand
-calculation of ``cathode_geometry`` beside it), ``sensitivity_fig6c_focus_scan.json`` (H5) and
-``sensitivity_fig6c_summary.json`` (the tables), and the plots ``plots/sensitivity_fig6c_*.png``.
+It writes, in ``results/``, ``sensitivity_fig6c_<name>.json``:
+
+- ``quick``, ``full`` and the same with ``_patent_wd``: the runs;
+- ``footprint``: the light at the photocathode, with ``cathode_geometry``'s hand calculation;
+- ``focus_scan`` and ``dichroic_plane``: H5, at the photocathode and, as Fig. 5b, at the dichroic;
+- ``acceptance_angle``: H8;
+- ``summary``: the tables;
+
+and the plots ``plots/sensitivity_fig6c_*.png``.
 The tables are printed as Markdown.
 
 Usage::
@@ -47,6 +56,7 @@ from raycrafter.core.scattered_collection import (
     IMAGE_PLANE,
     compute_scattered_collection,
 )
+from raycrafter.core.scattered_rays_at import scattered_rays_at
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 
 from phantom_tools.paper import load_digitised
@@ -87,7 +97,7 @@ QUICK_DESIGNS = (0, *range(13, len(design.CONFIGURATIONS)))
 # The square cathode (H1), and the runs within a point of the tolerance; the other hypotheses miss
 # by tens of points, or change nothing, at quick settings already
 FULL_DESIGNS = (0, 13, 14, 15, 16, 19, 29, 32)
-STEPS = ("footprint", "focus_scan", "quick", "full")
+STEPS = ("footprint", "focus_scan", "dichroic_plane", "acceptance_angle", "quick", "full")
 MAX_WORKERS = 2  # each holds a few hundred MB of rays
 FOOTPRINT_DESIGNS = (0, 1, 2, 3, 4, 12, 17, 18, 35, 36)
 FOOTPRINT_DEPTHS_UM = (0.0, 1000.0)
@@ -95,6 +105,13 @@ FOOTPRINT_DIAMETERS_MM = tuple(np.arange(0.5, 10.01, 0.5)) + tuple(np.arange(11.
 DISC_MM = 5.0
 FOCUS_OFFSETS_UM = tuple(float(offset) for offset in range(-200, 201, 50))
 FOCUS_SCAN_DESIGNS = (0, 1, 2, 3, 4, 13, 14, 15, 16)
+# H5: the paper's Fig. 5b at 0 µm, inside the OBA's own Ø17.1 and the two clear apertures
+DICHROIC_PLANE_DIAMETERS_MM = (17.1, 23.0, 38.0)
+# H8: the paper's 22 degrees as a half-angle and as a full angle; None: the recess alone
+ACCEPTANCE_HALF_ANGLES_DEG = (None, 22.0, 11.0)
+ACCEPTANCE_DESIGNS = (0, 13, 1, 3)
+ACCEPTANCE_DEPTHS_UM = (0.0, 200.0, 400.0, 600.0, 800.0, 1000.0)  # Fig. 6c's digitised depths
+CONVENTIONAL_CURVES = ("Lens 2 only", "HC125")
 POINT = Emitter("box", size_x_um=1e-3, size_y_um=1e-3, thickness_um=1e-3)
 RECESS_LABELS = (design.WINDOW_LABEL, design.BORE_FRONT_LABEL, design.BORE_BACK_LABEL)
 
@@ -252,7 +269,140 @@ def focus_scan_point(offset_um: float, photons: int) -> dict:
     return point
 
 
+def dichroic_plane_point(offset_um: float, photons: int) -> dict:
+    """The share of the OBA's light inside each of DICHROIC_PLANE_DIAMETERS_MM at the dichroic's
+    plane, from the tissue top, with the focal plane ``offset_um`` below it (Fig. 5b's quantity)."""
+    state = _states([0])[0]
+    result = scattered_rays_at(
+        design.focused_on(state, 0.0, design.refocus_mm(state, offset_um)),
+        main_phantom(),
+        reproduce.emitter(),
+        0.0,
+        element=next(
+            index
+            for index, element in enumerate(state.elements)
+            if element.label.startswith(design.DICHROIC_LABEL)
+        ),
+        aperture_diameters_mm=DICHROIC_PLANE_DIAMETERS_MM,
+        photons=photons,
+        replicates=reproduce.REPLICATES,
+    )
+    if result.unavailable_reason:
+        raise RuntimeError(result.unavailable_reason)
+    return {
+        "offset_um": offset_um,
+        "inside": [[each.fraction_of_oba, each.standard_error] for each in result.apertures],
+    }
+
+
+# ---------------------------------------------------------------- H8: the acceptance angle
+
+
+def acceptance_angle_runs(focus: str, photons: int) -> list[dict]:
+    """ACCEPTANCE_DESIGNS with each of ACCEPTANCE_HALF_ANGLES_DEG on the detector (RayCrafter's own
+    ``acceptance_half_angle_deg``), at Fig. 6c's digitised depths."""
+    runs = []
+    for number, state in _states(ACCEPTANCE_DESIGNS).items():
+        for half_angle in ACCEPTANCE_HALF_ANGLES_DEG:
+            # 0 is RayCrafter's "no cut"
+            detector = changed_detector(state.detector, acceptance_half_angle_deg=half_angle or 0.0)
+            values = []
+            for depth in ACCEPTANCE_DEPTHS_UM:
+                result = compute_scattered_collection(
+                    reproduce.state_at(replace(state, detector=detector), depth, focus),
+                    main_phantom(),
+                    reproduce.emitter(),
+                    [depth],
+                    photons,
+                    reproduce.REPLICATES,
+                )
+                arrival = next(
+                    each for each in result.depths[0].places if each.place.startswith(DETECTOR)
+                )
+                values.append([arrival.fraction_of_oba, arrival.standard_error_of_oba])
+            runs.append(
+                {
+                    "design": design.CONFIGURATIONS[number].name,
+                    "paper_curve": design.CONFIGURATIONS[number].paper_curve,
+                    "focus": focus,
+                    "acceptance_half_angle_deg": half_angle,
+                    "photocathode_of_oba": values,
+                }
+            )
+    return runs
+
+
 # ---------------------------------------------------------------- the tables
+
+
+def _digitised_curve(digitised: dict, curve: str) -> dict:
+    """The digitised Fig. 6c entry of a curve."""
+    return next(
+        entry
+        for entry in digitised["figures"]
+        if entry["figure"] == "6c" and entry["configuration"] == curve
+    )
+
+
+def acceptance_angle_rows(content: dict, digitised: dict) -> list[dict]:
+    """H8's runs against their Fig. 6c curves."""
+    rows = []
+    for run in content["runs"]:
+        values, errors = 100 * np.array(run["photocathode_of_oba"]).T
+        points = _digitised_curve(digitised, run["paper_curve"])["points"]
+        result = acceptance.compare_curve(
+            np.array(content["depths_um"]), values, errors, points, acceptance.FIG_6C_TOLERANCE
+        )
+        differences = [point["difference_points"] for point in result["points"]]
+        rows.append(
+            {
+                **{key: run[key] for key in ("design", "focus", "acceptance_half_angle_deg")},
+                "at_0_um": [float(values[0]), float(errors[0])],
+                "at_1000_um": [float(values[-1]), float(errors[-1])],
+                "worst": result["worst_difference_points"],
+                "rms": float(np.sqrt(np.mean(np.square(differences)))),
+                "passed": result["passed"],
+            }
+        )
+    return rows
+
+
+def constant_factor_range(results: dict, digitised: dict, curves=CONVENTIONAL_CURVES) -> list:
+    """The range of one constant factor that would bring these curves' primary designs within
+    Fig. 6c's tolerance at every digitised depth; None if there is none.
+
+    A clue noticed after the results were seen (review of PR #104), not evidence and not a model.
+    """
+    lowest, highest = 0.0, math.inf
+    for curve in curves:
+        run = acceptance.find_run(results, acceptance.design_for_curve(results, curve), 100)
+        depths, values, _ = acceptance.curve(run, "Detector", "oba")
+        for point in _digitised_curve(digitised, curve)["points"]:
+            model = float(np.interp(point["x"], depths, values))
+            lowest = max(lowest, (point["y"] - acceptance.FIG_6C_TOLERANCE) / model)
+            highest = min(highest, (point["y"] + acceptance.FIG_6C_TOLERANCE) / model)
+    return [lowest, highest] if lowest <= highest else None
+
+
+def fig_5b_surface(results: dict) -> list[list[float]]:
+    """Ours at the dichroic's plane from the committed run (0 µm, l_s 97.9 µm): [share, standard
+    error] in percent inside each of DICHROIC_PLANE_DIAMETERS_MM."""
+    committed = acceptance.fig_5b_curve(results, 100, 0.0)
+    rows = []
+    for diameter in DICHROIC_PLANE_DIAMETERS_MM:
+        index = committed["diameters_mm"].index(diameter)
+        rows.append([100 * committed[key][index] for key in ("fraction_of_oba", "se_of_oba")])
+    return rows
+
+
+def fig_5b_surface_digitised(digitised: dict) -> list[list[float]]:
+    """The paper's Fig. 5b at 0 µm at theta_f 0, 2.9 and 10 degrees (Ø17.1, 23 and 38), as ranges."""
+    entry = next(e for e in digitised["figures"] if e["figure"] == "5b" and e["z_um"] == 0)
+    points = {point["x"]: point for point in entry["points"] if "x" in point}
+    return [
+        [points[x].get("y_low", points[x].get("y")), points[x].get("y_high", points[x].get("y"))]
+        for x in (0, 2.9, 10)
+    ]
 
 
 def with_primaries(results: dict, replacement: dict[str, int]) -> dict:
@@ -351,6 +501,19 @@ def design_rows(results: dict, digitised: dict) -> list[dict]:
     return rows
 
 
+def design_errors(results: dict) -> list[dict]:
+    """Each design's largest standard error of photocathode / OBA over 0-1000 µm (points)."""
+    rows = []
+    for run in results["runs"]:
+        if run["l_s_um"] != main_phantom().scattering_length_um:
+            continue
+        depths, _, errors = acceptance.curve(run, "Detector", "oba")
+        rows.append(
+            {"design": run["design"], "standard_error": float(np.max(errors[depths <= 1000.0]))}
+        )
+    return rows
+
+
 def committed_results(mode: str) -> dict:
     """The committed run of ``reproduce_zinter_levene`` in this mode."""
     return json.loads((reproduce.RESULTS_DIRECTORY / f"zinter_levene_{mode}.json").read_text())
@@ -379,10 +542,17 @@ def merged(committed: dict, new: dict) -> dict:
     }
 
 
-def summarise(all_results: dict[str, dict]) -> dict:
-    """The tables of every mode, from the merged runs."""
+def summarise(all_results: dict[str, dict], acceptance_angle: dict, dichroic_plane: dict) -> dict:
+    """The tables of every mode, from the merged runs, and those of H5 and H8."""
     digitised = load_digitised()
     return {
+        "acceptance_angle": acceptance_angle_rows(acceptance_angle, digitised),
+        "dichroic_plane": {
+            "diameters_mm": list(DICHROIC_PLANE_DIAMETERS_MM),
+            "digitised": fig_5b_surface_digitised(digitised),
+            "committed_runs": {m: fig_5b_surface(results) for m, results in all_results.items()},
+            "focus_scan": dichroic_plane["points"],
+        },
         "source": "reproduction/sensitivity_fig6c.py",
         "modes": {
             mode: {
@@ -391,6 +561,10 @@ def summarise(all_results: dict[str, dict]) -> dict:
                 "design_0_change_points": results["design_0_change_points"],
                 "photons_per_depth": results["runs"][0]["photons"][0],
                 "replicates": results["replicates"],
+                "largest_standard_error_points": {
+                    row["design"]: row["standard_error"] for row in design_errors(results)
+                },
+                "constant_factor_clue": constant_factor_range(results, digitised),
                 "designs": design_rows(results, digitised),
                 "replacements": replacement_rows(results, digitised),
             }
@@ -401,11 +575,24 @@ def summarise(all_results: dict[str, dict]) -> dict:
 
 def markdown(summary: dict, footprints: list[dict], scan: dict) -> str:
     """The tables as Markdown."""
-    lines = []
+    lines = [
+        "No run here has a surface loss behind the OBA. The 5 x 5 mm cathode (H1) overshoots so, and "
+        "is not decided until the losses of #99 are applied (a run for #101).",
+        "",
+    ]
     for mode, block in summary["modes"].items():
+        clue = block["constant_factor_clue"]
         lines += [
             f"### {mode} ({block['photons_per_depth']} photons a depth, {block['replicates']} "
             "replicates)",
+            "",
+            f"Designs 0-12: RayCrafter {block['committed_run_raycrafter_pin'][:8]} (committed "
+            f"runs); 13-36: {block['new_runs_raycrafter_pin'][:8]}. Largest standard error "
+            f"{max(block['largest_standard_error_points'].values()):.2f} points.",
+            "",
+            "Clue noticed after the fact, not evidence: one constant factor that brings both "
+            "Lens 2 only and HC125 within tolerance: "
+            + (f"{clue[0]:.3f} to {clue[1]:.3f}." if clue else "none."),
             "",
             "| Design | Curve | at 0 µm (paper) | at 1000 µm (paper) | Worst | RMS | Within ±6 |",
             "|---|---|---|---|---|---|---|",
@@ -482,6 +669,39 @@ def markdown(summary: dict, footprints: list[dict], scan: dict) -> str:
         lines.append(
             f"| {point['offset_um']:+g} | {point['vergence_per_m']:+.2f} | {' | '.join(cells)} |"
         )
+    plane = summary["dichroic_plane"]
+    names = [f"Ø{diameter:g}" for diameter in plane["diameters_mm"]]
+    lines += [
+        "",
+        "### H5: the light at the dichroic's plane, 0 µm (Fig. 5b; percent of the OBA's light)",
+        "",
+        f"| | {' | '.join(names)} |",
+        "|---|" + "---|" * len(names),
+        "| Paper, digitised | "
+        + " | ".join(f"{a:g}" if a == b else f"{a:g}-{b:g}" for a, b in plane["digitised"])
+        + " |",
+    ]
+    for mode, shares in plane["committed_runs"].items():
+        cells = [f"{value:.1f} ± {error:.1f}" for value, error in shares]
+        lines.append(f"| Ours, {mode} | {' | '.join(cells)} |")
+    for point in plane["focus_scan"]:
+        cells = [f"{100 * value:.1f} ± {100 * error:.1f}" for value, error in point["inside"]]
+        lines.append(f"| Focal plane {point['offset_um']:+g} µm | {' | '.join(cells)} |")
+    lines += [
+        "",
+        "### H8: the 22 degree acceptance as a cut at the photocathode (quick)",
+        "",
+        "| Design | Focus | Half-angle | at 0 µm | at 1000 µm | Worst | RMS | Within ±6 |",
+        "|" + "---|" * 8,
+    ]
+    for row in summary["acceptance_angle"]:
+        angle = row["acceptance_half_angle_deg"]
+        lines.append(
+            f"| {row['design']} | {row['focus']} | {f'{angle:g}°' if angle else 'no cut'} | "
+            + " | ".join(f"{v:.1f} ± {e:.1f}" for v, e in (row["at_0_um"], row["at_1000_um"]))
+            + f" | {row['worst']:+.1f} | {row['rms']:.1f} | "
+            f"{'yes' if row['passed'] else '**no**'} |"
+        )
     return "\n".join(lines)
 
 
@@ -509,6 +729,18 @@ def run_step(step: str) -> None:
             points = list(pool.map(focus_scan_point, FOCUS_OFFSETS_UM, [photons] * count))
             content = {"depths_um": list(FOOTPRINT_DEPTHS_UM), "points": points}
             _write(step, {**_header(photons), **content})
+        elif step == "dichroic_plane":
+            count = len(FOCUS_OFFSETS_UM)
+            points = list(pool.map(dichroic_plane_point, FOCUS_OFFSETS_UM, [photons] * count))
+            content = {"diameters_mm": list(DICHROIC_PLANE_DIAMETERS_MM), "points": points}
+            _write(step, {**_header(photons), **content})
+        elif step == "acceptance_angle":
+            outputs = pool.map(acceptance_angle_runs, FOCUSES, [photons] * len(FOCUSES))
+            runs = [run for output in outputs for run in output]
+            _write(
+                step,
+                {**_header(photons), "depths_um": list(ACCEPTANCE_DEPTHS_UM), "runs": runs},
+            )
         else:
             quick = step == "quick"
             outputs = pool.map(
@@ -544,7 +776,9 @@ def main() -> None:
                 all_results[mode] = merged(committed_results(mode), new)
     footprints = json.loads(results_file("footprint").read_text())
     scan = json.loads(results_file("focus_scan").read_text())
-    summary = summarise(all_results)
+    acceptance_angle = json.loads(results_file("acceptance_angle").read_text())
+    dichroic_plane = json.loads(results_file("dichroic_plane").read_text())
+    summary = summarise(all_results, acceptance_angle, dichroic_plane)
     _write("summary", summary)
     for path in sensitivity_fig6c_plots.draw_all(all_results, footprints, scan):
         print(path)
