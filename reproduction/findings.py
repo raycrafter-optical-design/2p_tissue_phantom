@@ -123,6 +123,10 @@ STATED_ALONE = {
     "square": ("the 5 x 5 mm photocathode", 98),
 }
 OUTER_FACES = coating_effects.SENSITIVITIES[coating_effects.OUTER_FACES]
+DICHROIC_2_APERTURE = (
+    f"Dichroic 2's Ø{design.DICHROIC_2_DIAMETER_MM:g} clear aperture is inferred (the paper states "
+    "25.4 × 36 mm)"
+)
 FIG_5B_TRACED = "Fig. 5b Ø38 at 1000 µm, l_s 100 µm"  # the only l_s with Zemax rays (#100)
 FIG_5B_L_S_UM = (50, 75, 100)
 # What the paper does not state that bears on a check: ids of the audit's "not_stated" list
@@ -394,7 +398,7 @@ def _tested_evidence(check: str, in_focus: dict[str, dict], elsewhere: list[str]
     if any(in_focus[key][check]["passed"] for key in DICHROIC_2_VARIANTS):
         return (
             text + "Dichroic 2 is stated too, but not its place. With it in as well, at "
-            f"{'; at '.join(places)}. The places are our assumption."
+            f"{'; at '.join(places)}. The places are our assumption, and {DICHROIC_2_APERTURE}."
         )
     return text + f"It passes only with something the paper does not state: {elsewhere[0]}."
 
@@ -519,6 +523,7 @@ def build(all_results: dict[str, dict], fig5b: dict) -> dict:
             e["rests_on_every_face_coated"] for e in entries
         ),
         "outer_faces": outer_faces,
+        "worse_runs": worse_runs(all_results, digitised),
         "closest_runs": closest,
         "fig_5b_rim_test": rims,
         "findings": entries,
@@ -584,6 +589,37 @@ def count_rows(tables: list[dict]) -> list[list[str]]:
     return rows
 
 
+def worse_runs(all_results: dict[str, dict], digitised: dict) -> list[dict]:
+    """The other designs' full runs in the verdict's set-up (in focus, no losses) that fail more
+    checks than the verdict run: each one's designs and count. The count table leaves them out."""
+    results = all_results[reproduce.mode_name(False, "in_focus")]
+
+    def failing(run: dict) -> int:
+        return sum(not row["passed"] for row in check_table(run, digitised).values())
+
+    limit = failing(results)
+    worse = []
+    for replacement in other_replacements().values():
+        fails = failing(sensitivity.with_primaries(results, replacement))
+        if fails > limit:
+            names = [design.CONFIGURATIONS[number].name for number in replacement.values()]
+            worse.append({"designs": names, "fails": fails})
+    return worse
+
+
+def count_table_note(content: dict) -> str:
+    """What the count table lists, and the committed runs it leaves out that do worse."""
+    left_out = "; ".join(
+        " with ".join(f"design {name.removesuffix(' (sensitivity)')}" for name in each["designs"])
+        + f" ({each['fails']} fail)"
+        for each in content["worse_runs"]
+    )
+    return (
+        f"The table lists {len(VARIANTS)} variants, not every committed run. These, left out, do "
+        f"worse than the verdict run (in focus, no losses): {left_out}."
+    )
+
+
 def coatings_condition(content: dict) -> str:
     """How far "explained" rests on our reading of the coatings, in one sentence or two."""
     outer = content["outer_faces"]
@@ -625,7 +661,9 @@ def markdown(content: dict) -> str:
         _markdown_table(counts),
         coatings_condition(content),
         _markdown_table(failing),
-        "**Failing checks in every run beside the verdict.**",
+        "**Failing checks in the verdict run and beside it.** "
+        + count_table_note(content)
+        + f" {DICHROIC_2_APERTURE}, and its place is our assumption.",
         _markdown_table(count_rows(content["variants"])),
         "**The photocathode's shape and the surface losses.** Worst difference in points and "
         "verdict, for the checks on the photocathode's light. Only the first column in focus is "
@@ -637,8 +675,8 @@ def markdown(content: dict) -> str:
             _markdown_table(cathode_rows(content["variants"], focus)),
         ]
     parts += [
-        "**Dichroic 2.** The paper states that it is in the model, not where. Its Ø23 clear aperture "
-        "is inferred, and the three places are **our assumption**.",
+        "**Dichroic 2.** The paper states that it is in the model, not where. "
+        f"{DICHROIC_2_APERTURE}, and the three places are **our assumption**.",
     ]
     for focus, label in FOCUS_LABELS.items():
         parts += [

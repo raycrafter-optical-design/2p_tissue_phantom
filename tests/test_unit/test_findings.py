@@ -108,3 +108,10 @@ def test_page_tables_name_the_assumed_window(committed):
     html = reproduction_findings.cathode_table(committed, "in_focus")
     assert "our assumption" in html and "(the verdict)" in html
     assert "(the verdict)" not in reproduction_findings.cathode_table(committed, "patent_wd")
+
+
+def test_the_count_table_names_the_worse_runs_it_leaves_out(committed):
+    verdict_fails = 30 - committed["counts"][findings.PASSES]
+    assert committed["worse_runs"]
+    assert all(each["fails"] > verdict_fails for each in committed["worse_runs"])
+    assert "Lens 2 only" in findings.count_table_note(committed)

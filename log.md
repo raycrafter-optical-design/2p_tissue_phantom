@@ -795,7 +795,8 @@ Otherwise it is *unexplained*, with what the paper does not state beside it. "Un
 reading that every air-glass face of the objective is coated**: with only the outer faces coated they
 fail again, and 17 of 30 fail. With Dichroic 2 at 99.8 mm, the square and the stated coatings, Fig. 6c
 Optimised (+4.9), Lens 1 only (-2.8) and the fall (-2.4) pass and 6 of 30 fail, with no window
-assumed. At 131.2 and 162.6 mm 9 still fail. The place is our assumption, so these three stay
+assumed. At 131.2 and 162.6 mm 9 still fail. The place is our assumption, and
+Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm), so these three stay
 "tested". Lens 2 only is unexplained by 0.02 points: plano first with the square it is -6.02 ± 0.19
 against ±6, and -5.2 (a pass) in the quick run.
 **Why:** one RayCrafter commit removes a caveat from every table. The rule keeps a run that happens to

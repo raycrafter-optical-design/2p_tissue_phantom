@@ -197,7 +197,7 @@
   {
    "topic": "Dichroic 2 in the model",
    "entry": "collection_path.dichroic_2.in_paper_model",
-   "reproduction": "Left out. Tried as a Ø23 aperture at three assumed places: it matters only close behind Lens 1 (#98)",
+   "reproduction": "Left out. Tried at three assumed places: it matters only close behind Lens 1 (#98). Its Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm)",
    "status": "different"
   },
   {

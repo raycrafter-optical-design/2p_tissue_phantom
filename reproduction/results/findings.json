@@ -330,6 +330,33 @@
    }
   }
  },
+ "worse_runs": [
+  {
+   "designs": [
+    "17 Lens 2 only, 80 mm before the cathode (sensitivity)"
+   ],
+   "fails": 18
+  },
+  {
+   "designs": [
+    "18 Lens 2 only, 80 mm, plano first (sensitivity)"
+   ],
+   "fails": 18
+  },
+  {
+   "designs": [
+    "36 Lens 2 only, as close to the OBA as fits (sensitivity)"
+   ],
+   "fails": 18
+  },
+  {
+   "designs": [
+    "35 HC125, as close to the OBA as fits (sensitivity)",
+    "36 Lens 2 only, as close to the OBA as fits (sensitivity)"
+   ],
+   "fails": 18
+  }
+ ],
  "closest_runs": {
   "Fig. 5a OBA, l_s 50 µm": {
    "run": "Disc, stated coatings, in focus on the emitter",
@@ -1078,7 +1105,7 @@
    "category": "tested",
    "worst_difference_points": -8.444416307926055,
    "detail": "0 Optimised (paper)",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in it still fails: +8.4 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (+4.9 points); at 131.2 mm from the OBA it fails (+8.0 points); at 162.6 mm from the OBA it fails (+8.4 points). The places are our assumption.",
+   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in it still fails: +8.4 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (+4.9 points); at 131.2 mm from the OBA it fails (+8.0 points); at 162.6 mm from the OBA it fails (+8.4 points). The places are our assumption, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm).",
    "not_stated": "",
    "rests_on_every_face_coated": false,
    "issues": [
@@ -1123,7 +1150,7 @@
    "category": "tested",
    "worst_difference_points": -7.944289693593316,
    "detail": "3 Lens 1 only",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in it still fails: +6.5 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (-2.8 points); at 131.2 mm from the OBA it fails (+6.1 points); at 162.6 mm from the OBA it fails (+6.5 points). The places are our assumption.",
+   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in it still fails: +6.5 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (-2.8 points); at 131.2 mm from the OBA it fails (+6.1 points); at 162.6 mm from the OBA it fails (+6.5 points). The places are our assumption, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm).",
    "not_stated": "",
    "rests_on_every_face_coated": false,
    "issues": [
@@ -1158,7 +1185,7 @@
    "category": "tested",
    "worst_difference_points": -12.414292007925551,
    "detail": "model 58.6 -> 58.0 %, fall 1.0 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in it still fails: -6.7 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (-2.4 points); at 131.2 mm from the OBA it fails (-6.4 points); at 162.6 mm from the OBA it fails (-6.7 points). The places are our assumption.",
+   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in it still fails: -6.7 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (-2.4 points); at 131.2 mm from the OBA it fails (-6.4 points); at 162.6 mm from the OBA it fails (-6.7 points). The places are our assumption, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm).",
    "not_stated": "",
    "rests_on_every_face_coated": false,
    "issues": [

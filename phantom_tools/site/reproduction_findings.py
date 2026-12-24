@@ -102,9 +102,10 @@ def findings_section(context: SiteContext) -> str:
         f"Built from {source_link(FINDINGS)} ({issue_link(101)}).</p>"
         + cite(context.log_entries, "every check by cause")
         + causes_table(content)
-        + "<p>How many of the 30 checks fail in the verdict run and in every run beside it. The paper "
-        "states that Dichroic 2 is in the model, but not where; the places, and the window, are "
-        "<strong>our assumptions</strong>.</p>"
+        + "<p>How many of the 30 checks fail in the verdict run and beside it. The places of "
+        "Dichroic 2, and the window, are <strong>our assumptions</strong>. "
+        f"{escape(findings.DICHROIC_2_APERTURE)}.</p>"
+        f"<p>{escape(findings.count_table_note(content))}</p>"
         + run_counts_table(content)
         + "".join(
             drilldown(
@@ -118,8 +119,8 @@ def findings_section(context: SiteContext) -> str:
         )
         + "".join(
             drilldown(
-                "<p>The coatings, the square photocathode and Dichroic 2 (a Ø23 clear aperture, "
-                "inferred) are in. Only the first column in focus is the verdict.</p>"
+                "<p>The coatings, the square photocathode and Dichroic 2 are in. "
+                f"{escape(findings.DICHROIC_2_APERTURE)}. Only the first column in focus is the verdict.</p>"
                 + dichroic_2_table(content, focus),
                 f"Dichroic 2 at the three places we tried, {label}",
             )
