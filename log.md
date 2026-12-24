@@ -719,6 +719,12 @@ RayCrafter's own requirement of the time.
 plano first), by up to 12 points of the OBA's light at 1000 µm. RayCrafter now counts a ray totally
 reflected at a lens's last face as lost at that lens (its #314), not at the next place. Counted
 directly: 1718 such rays of 14139 at the OBA, 12.2 %. Its detector share is unchanged.
+The full runs move the same place and nothing else beyond a standard error, and so do `user_designs`,
+`simple_model`, `objective_validation` and the showcase's histograms: nothing moves in them. The
+showcase's screenshots were not taken again.
+**Found on the way:** `simple_model.score` had not run since RayCrafter 6ea755d4 (its #339, already in
+b8c2c28e): `model._only` did not cut the photons' new origins. Fixed, with a test; a pin move now
+means rerunning every pipeline.
 **Z2 inputs:** left as they are. At the new pin the rays are the same bit for bit, and so are the
 places and the first lost surfaces; image positions and directions of `paraxial_design1` differ by
 at most 3e-14 (rounding). The text of `design.zmx` is reproduced only up to b8c2c28e: the glass

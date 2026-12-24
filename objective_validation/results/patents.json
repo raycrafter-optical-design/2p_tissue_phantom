@@ -423,7 +423,7 @@
       "two_sphere_rule_max_error_over_f_na": 0.0022881259859336843,
       "two_sphere_rule_rms_error_over_f_na": 0.001160486504989202
      },
-     "rms_difference_from_real_best_focus_waves": 0.012362189134076463,
+     "rms_difference_from_real_best_focus_waves": 0.012362189134076464,
      "rms_difference_from_real_waves": 0.04332051292505426,
      "rms_wavefront_waves": {
       "aplanatic": 1.1661404804673621e-12,
@@ -767,7 +767,7 @@
       "two_sphere_rule_max_error_over_f_na": 0.0002845047949649973,
       "two_sphere_rule_rms_error_over_f_na": 0.00014586028705698473
      },
-     "rms_difference_from_real_best_focus_waves": 0.0037059801708783694,
+     "rms_difference_from_real_best_focus_waves": 0.0037059801708783685,
      "rms_difference_from_real_waves": 0.04010468529308383,
      "rms_wavefront_waves": {
       "aplanatic": 4.016415038522627e-12,
@@ -827,7 +827,7 @@
       "two_sphere_rule_max_error_over_f_na": 0.022835028927757513,
       "two_sphere_rule_rms_error_over_f_na": 0.008948469308750531
      },
-     "rms_difference_from_real_best_focus_waves": 0.0788367745592915,
+     "rms_difference_from_real_best_focus_waves": 0.07883677455929151,
      "rms_difference_from_real_waves": 0.07894238544034647,
      "rms_wavefront_waves": {
       "aplanatic": 0.0001138869914280035,
@@ -1141,7 +1141,7 @@
       "two_sphere_rule_max_error_over_f_na": 0.014955366704849612,
       "two_sphere_rule_rms_error_over_f_na": 0.006631055143204195
      },
-     "rms_difference_from_real_best_focus_waves": 0.04120375202127047,
+     "rms_difference_from_real_best_focus_waves": 0.04120375202127046,
      "rms_difference_from_real_waves": 0.1530370745618968,
      "rms_wavefront_waves": {
       "aplanatic": 9.4147070380974e-06,
@@ -1171,7 +1171,7 @@
       "two_sphere_rule_max_error_over_f_na": 0.030452789047657514,
       "two_sphere_rule_rms_error_over_f_na": 0.011962385098966395
      },
-     "rms_difference_from_real_best_focus_waves": 0.054624320283160596,
+     "rms_difference_from_real_best_focus_waves": 0.05462432028316059,
      "rms_difference_from_real_waves": 0.09775941198858629,
      "rms_wavefront_waves": {
       "aplanatic": 9.430317831003686e-05,
