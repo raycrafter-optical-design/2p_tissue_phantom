@@ -501,8 +501,7 @@ def evidence_cards(numbers: dict) -> str:
             "The paper: the whole collection path",
             f"{numbers['paper_failing']} of {numbers['paper_checks']} checks fail",
             "Behind the objective we read {:.1f}–{:.1f} points high; {} of {} Fig. 6c layouts are "
-            "outside ±6 points. Zemax agrees with us on Lens 2 only; HC125 was not traced in "
-            "Zemax.".format(
+            "outside ±6 points. Zemax agrees with RayCrafter on all five layouts.".format(
                 *numbers["paper_behind_objective_points"],
                 numbers["paper_6c_failing"],
                 numbers["paper_6c_layouts"],

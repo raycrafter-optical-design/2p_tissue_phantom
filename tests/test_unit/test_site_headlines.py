@@ -87,7 +87,7 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "at normal incidence",
         "of them rest on it",
         "neither that distance nor the mirror's aperture",
-        "were not traced in Zemax",
+        "all five layouts",
         "Waiting for Rob",
     ):
         assert caveat in html, caveat
@@ -138,7 +138,7 @@ def _z3_fails(inputs):
 
 
 def _z3_traces_another_layout(inputs):
-    inputs["z3"]["points"]["hc125/0"] = {}
+    inputs["z3"]["points"]["another_layout/0"] = {}
 
 
 def _clear_rims_fit_the_narrow_circle(inputs):
@@ -224,7 +224,7 @@ def test_the_landing_page_has_the_same_three_findings(committed):
     assert len(items) == 4
     assert "ranking" in items[0] and "too high" in items[0] and "of their value" not in items[0]
     assert "not in the verdict" in items[2] and "our reading" in items[2]
-    assert "unexplained" in items[3] and "HC125 was not traced in Zemax" in items[3]
+    assert "unexplained" in items[3] and "all five layouts" in items[3]
 
 
 def test_the_ranking_sentence_names_each_layout_with_its_own_depths():

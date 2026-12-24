@@ -55,7 +55,13 @@ OPTIMISED, LENS_2_ONLY, HC125, LENS_1_ONLY = (f"Fig. 6c {name}" for name in LAYO
 ORDERING = "Fig. 6c ordering of the five configurations"
 FALL = "Optimised relative fall over 0-1000 µm matches the digitised fall"
 LAYOUT_LIMIT_POINTS = 6.0  # the Fig. 6c tolerance of ``reproduction/acceptance.py``
-Z3_LAYOUTS = {"optimised": "Optimised", "lens_2_only": "Lens 2 only"}
+Z3_LAYOUTS = {
+    "optimised": "Optimised",
+    "lens_2_only": "Lens 2 only",
+    "hc125": "HC125",
+    "lens_1_only": "Lens 1 only",
+    "no_lenses": "No lenses",
+}
 NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five"}
 
 
@@ -267,7 +273,7 @@ def numbers(
 
     _require(z3["status"] == "PASS", "Z3 passes")
     z3_layouts = {key.split("/")[0] for key in z3["points"]}
-    _require(z3_layouts == set(Z3_LAYOUTS), "Z3 traced Optimised and Lens 2 only")
+    _require(z3_layouts == set(Z3_LAYOUTS), "Z3 traced all five layouts")
 
     return {
         "total": total,
@@ -439,10 +445,10 @@ def headline_section(
     )
     reading = (
         "<p><strong>Is it the ray tracing?</strong> Zemax gives the same answers as RayCrafter for "
-        "the two layouts traced in it "
+        "all five layouts "
         f'(<a href="{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison">Z3</a>: '
-        f"{_listed(list(Z3_LAYOUTS.values()))}, one scattering length), so the tracing of the "
-        "imaged light is not the cause there. HC125 and Lens 1 only were not traced in Zemax.</p>"
+        "one scattering length, no loss at the glass surfaces), so the tracing of the imaged "
+        "light is not the cause. What differs from the paper is the set-up.</p>"
         "<p><strong>Waiting for Rob:</strong> whether the coated rows enter the verdict, the "
         "photocathode's shape, the RayCrafter commit, and the rule that sorts the fails by cause "
         f"({issue_link(99)}, {issue_link(101)}).</p>"
@@ -490,6 +496,6 @@ def landing_items(
         "collection layouts.</strong> Two of the five layouts "
         f"(Lens 2 only up to {n['lens_2_only']:+.1f} points, HC125 up to {n['hc125']:+.1f}) are "
         "far above the paper and unexplained; the paper's best layout misses by less "
-        f"({n['optimised']:+.1f}). Zemax agrees with RayCrafter on Lens 2 only, so the cause "
-        "there is probably the set-up; HC125 was not traced in Zemax.",
+        f"({n['optimised']:+.1f}). Zemax agrees with RayCrafter on all five layouts, so the cause "
+        "is probably the set-up.",
     ]

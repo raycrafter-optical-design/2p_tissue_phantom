@@ -321,8 +321,9 @@ replaces this guess):
 
 A run that is done is skipped, so an interrupted session is started again with the same command; a
 failed run is kept in `zemax_runs\z3_end_to_end\failed_runs\` and the others go on. The three other
-Fig. 6c configurations (HC125, Lens 1 only, No lenses) are there if time allows: `z3 --configs all`
-(15 more runs). `--zrd-dir D:\zrd_scratch` keeps the ZRD files outside Dropbox (by default they
+Fig. 6c configurations (HC125, Lens 1 only, No lenses) were run on 2026-12-24 (#111) with
+`z3 --configs "hc125,lens_1_only,no_lenses"` (18 runs; all pass). In PowerShell a list with commas
+must be in quotes, or the names arrive as one argument. `--zrd-dir D:\zrd_scratch` keeps the ZRD files outside Dropbox (by default they
 go to a temporary folder and are deleted after reading).
 
 **Output**, in `zemax_runs\z3_end_to_end\Zemax_reference_output\<set>\<configuration>\depth_<d>um\`:

@@ -1,0 +1,3 @@
+2026-12-24 22:21:16,461 == lens_1_only/depth_0400um: 500000 rays
+2026-12-24 22:22:14,482    trace 27.31 s, read 29.0 s (block reader): 146189 rays, 8348358 segments
+2026-12-24 22:22:32,408    % of emitted: OFA 29.23±0.06 (RC 29.15); OBA 18.76±0.06 (RC 18.72); Dichroic 18.71±0.06 (RC 18.66); Lens 1 18.50±0.05 (RC 18.46); Detector 4.56±0.03 (RC 4.60)

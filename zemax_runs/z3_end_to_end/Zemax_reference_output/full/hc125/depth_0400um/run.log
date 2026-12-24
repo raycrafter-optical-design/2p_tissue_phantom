@@ -1,0 +1,3 @@
+2026-12-24 22:14:28,107 == hc125/depth_0400um: 500000 rays
+2026-12-24 22:15:09,545    trace 10.64 s, read 29.2 s (block reader): 146081 rays, 7959267 segments
+2026-12-24 22:15:29,989    % of emitted: OFA 29.20±0.06 (RC 29.15); OBA 18.76±0.06 (RC 18.72); Dichroic 17.31±0.05 (RC 17.29); Detector 12.54±0.05 (RC 12.55)
