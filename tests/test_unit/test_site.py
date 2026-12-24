@@ -262,7 +262,9 @@ def test_site_builds_from_the_repository_with_no_broken_links(tmp_path):
     assert len(written) == len(PAGE_BUILDERS)
     assert broken_links(tmp_path / "docs") == []
     landing = (tmp_path / "docs" / "index.html").read_text(encoding="utf-8")
-    assert "digitised" in landing and "chip bad" in landing
+    # the failing paper comparison is on the landing page: in the headline numbers and in words
+    assert "checks against the paper's figures fail" in landing
+    assert 'id="where-we-are"' in landing and 'id="at-a-glance"' not in landing
 
 
 def test_committed_site_has_every_page_in_the_bar():
