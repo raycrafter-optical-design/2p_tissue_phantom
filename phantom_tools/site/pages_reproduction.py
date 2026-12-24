@@ -118,10 +118,22 @@ def count_failures(rows: list[dict]) -> tuple[int, int]:
     return sum(not row["passed"] for row in rows), len(rows)
 
 
-def _names(rows: list[dict], prefix: str, passed: bool) -> list[str]:
-    """The checks of one figure that pass (or fail), named without the figure's prefix."""
+# The paper's names for the places along the path, in plain words (Figs 5a and 6b only)
+PLACE_WORDS = (
+    ("OFA", "into the objective"),
+    ("OBA", "out of the objective"),
+    ("Dichroic", "after the dichroic"),
+    ("Lens 1", "after lens 1"),
+    ("Lens 2", "after lens 2"),
+    ("Detector", "on the detector"),
+    ("l_s ", "scattering length "),
+)
+
+
+def _curves(rows: list[dict], prefix: str, passed: bool) -> list[dict]:
+    """The checks of one figure's curves (those with a difference in points) that pass (or fail)."""
     return [
-        row["check"].removeprefix(prefix).strip()
+        row
         for row in rows
         if row["check"].startswith(prefix)
         and row["worst_difference_points"] is not None
@@ -129,29 +141,43 @@ def _names(rows: list[dict], prefix: str, passed: bool) -> list[str]:
     ]
 
 
+def _name(row: dict, prefix: str, plain_places: bool) -> str:
+    name = row["check"].removeprefix(prefix).strip()
+    if plain_places:
+        for paper_word, plain in PLACE_WORDS:
+            name = name.replace(paper_word, plain)
+    return name
+
+
 def _listed(names: list[str]) -> str:
-    """Names as a sentence has them: "A, B and C"."""
-    return " and ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
+    """Names as a sentence has them: "A; B and C"."""
+    return " and ".join(["; ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
 
 
-def _outcome(rows: list[dict], prefix: str, tolerance: str) -> str:
-    """One sentence: which of a figure's curves are within the tolerance of the paper."""
-    passing, failing = _names(rows, prefix, True), _names(rows, prefix, False)
+def _outcome(
+    rows: list[dict], coated: list[dict], prefix: str, tolerance: str, plain_places: bool = False
+) -> str:
+    """Which of a figure's curves are within the tolerance of the paper and which are not; and,
+    where the stated coatings change that, how many of the failing ones pass with them."""
+    passing, failing = _curves(rows, prefix, True), _curves(rows, prefix, False)
     if not failing:
         return f"All {len(passing)} curves are within {tolerance} points of the paper."
-    if not passing:
-        return f"None of the {len(failing)} curves is within {tolerance} points of the paper."
-    return f"Within {tolerance} points of the paper: {_listed(passing)}. Not: {_listed(failing)}."
-
-
-def _with_coatings(coated: list[dict], prefix: str) -> str:
-    """One sentence: how many of a figure's failing-high curves pass with the stated coatings."""
-    rows = [row for row in coated if row["check"].startswith(prefix)]
-    passing = sum(row["passed"] for row in rows)
-    return (
-        f"The model has no loss at the glass surfaces. With the coatings the paper states, "
-        f"{passing} of the {len(rows)} curves behind the objective's front are within tolerance."
+    names = _listed([_name(row, prefix, plain_places) for row in failing])
+    if passing:
+        within = _listed([_name(row, prefix, plain_places) for row in passing])
+        text = f"Within {tolerance} points of the paper: {within}. Not: {names}."
+    else:
+        text = f"None of the {len(failing)} curves is within {tolerance} points of the paper."
+    coated_passes = {row["check"]: row["passed"] for row in coated}
+    fixed = sum(
+        coated_passes.get(row["check"] + acceptance.COATED_SUFFIX, False) for row in failing
     )
+    if fixed:
+        text += (
+            " The model has no loss at the glass surfaces: with the coatings the paper states, "
+            f"{fixed} of these {len(failing)} are within {tolerance} points."
+        )
+    return text
 
 
 def figures_section(context: SiteContext, rows: list[dict], coated: list[dict]) -> str:
@@ -162,27 +188,23 @@ def figures_section(context: SiteContext, rows: list[dict], coated: list[dict]) 
         "layouts": (
             "The paper's five collection layouts, the best first (its Fig. 6c)",
             "How much of the light leaving the objective reaches the detector, from the tissue "
-            "surface to 1000 µm deep. " + _outcome(rows, "Fig. 6c ", "6"),
+            "surface to 1000 µm deep. " + _outcome(rows, coated, "Fig. 6c ", "6"),
         ),
         "stages": (
             "Along the Optimised layout, from the tissue to the detector (Fig. 6b)",
             "The light left at each place, as a share of all the light emitted. "
-            + _outcome(rows, "Fig. 6b ", "3")
-            + " "
-            + _with_coatings(coated, "Fig. 6b "),
+            + _outcome(rows, coated, "Fig. 6b ", "3", plain_places=True),
         ),
         "objective": (
             "The objective alone, for three scattering lengths (Fig. 5a)",
             "The light entering and leaving the objective. "
-            + _outcome(rows, "Fig. 5a ", "3")
-            + " "
-            + _with_coatings(coated, "Fig. 5a "),
+            + _outcome(rows, coated, "Fig. 5a ", "3", plain_places=True),
         ),
         "spread": (
             "How widely the light spreads behind the objective, from 1000 µm deep (Fig. 5b)",
             "The share of the light leaving the objective that is inside a circle behind it, "
             "against the circle's angular radius. The check is at the Ø38 mm circle: "
-            + _outcome(rows, "Fig. 5b ", "3")
+            + _outcome(rows, coated, "Fig. 5b ", "3")
             + " The paper's curves level off below 100 %; the model's do not.",
         ),
     }
