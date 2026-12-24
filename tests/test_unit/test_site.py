@@ -360,3 +360,42 @@ def test_showcase_evidence_reads_the_committed_reports():
     assert (numbers["paper_6c_failing"], numbers["paper_6c_layouts"]) == (4, 5)
     assert (numbers["z2_worst_disagreeing"], numbers["z2_worst_rays"]) == (2, 35343)
     assert numbers["design_same_objective_spread"] == pytest.approx(2.36, abs=0.01)
+
+
+def _trust_inputs():
+    from pathlib import Path
+
+    from phantom_tools.paper import load_digitised
+    from phantom_tools.site.context import SiteContext
+    from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON
+    from phantom_tools.site.pages_showcase import evidence
+    from phantom_tools.site.reproduction_findings import FINDINGS
+    from phantom_tools.site.reproduction_headlines import numbers
+    from reproduction import acceptance
+
+    root = Path(__file__).resolve().parents[2]
+    context = SiteContext.for_repository(root, root / "docs")
+    results = context.read_json(RESULTS.format(mode="full"))
+    paper = numbers(
+        context.read_json(FINDINGS),
+        acceptance.coated_rows(results, load_digitised()),
+        results["objective_transmission"],
+        acceptance.independent_transmission()["transmittance_percent"],
+        context.read_json(Z3_FULL_COMPARISON),
+    )
+    return evidence(context), paper
+
+
+def test_landing_trust_section_states_the_failures_and_stops_when_untrue():
+    """The landing page's first section: Zemax agreement, the paper's fails in numbers, and a
+    build that stops if Zemax no longer agrees everywhere."""
+    from phantom_tools.site.landing_trust import trust_items
+
+    evidence, paper = _trust_inputs()
+    text = " ".join(trust_items(evidence, paper))
+    assert f"{paper['failing']} fail" in text and "not explained" in text
+    assert "all five layouts" in text and "too high" in text
+
+    evidence["z3_points_passing"] -= 1
+    with pytest.raises(ValueError, match="out of date"):
+        trust_items(evidence, paper)

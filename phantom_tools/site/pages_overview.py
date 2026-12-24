@@ -25,11 +25,12 @@ from phantom_tools.site.frame import (
     source_link,
     table,
 )
+from phantom_tools.site.landing_trust import trust_section
 from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON
-from phantom_tools.site.pages_showcase import showcase_sections
+from phantom_tools.site.pages_showcase import evidence, showcase_sections
 from phantom_tools.site.pages_simple_model import COMPARISON_FILE, overview_sentence
 from phantom_tools.site.reproduction_findings import FINDINGS
-from phantom_tools.site.reproduction_headlines import landing_items
+from phantom_tools.site.reproduction_headlines import landing_items, numbers
 from reproduction import acceptance
 
 PRESETS = (ZINTER_2011_LS50, ZINTER_2011_LS75, ZINTER_2011_LS100)
@@ -46,15 +47,17 @@ PAPER_URL = "https://doi.org/10.1364/OE.19.015348"
 def landing_page(context: SiteContext) -> Page:
     """What the phantom model is and the state of every validation."""
     in_focus = context.read_json(RESULTS.format(mode="full"))
-    paper_items = landing_items(
-        context.read_json(FINDINGS),
-        acceptance.coated_rows(in_focus, load_digitised()),
-        in_focus,
-        acceptance.independent_transmission()["transmittance_percent"],
-        context.read_json(Z3_FULL_COMPARISON),
+    content = context.read_json(FINDINGS)
+    coated = acceptance.coated_rows(in_focus, load_digitised())
+    manufacturer_percent = acceptance.independent_transmission()["transmittance_percent"]
+    z3 = context.read_json(Z3_FULL_COMPARISON)
+    paper_items = landing_items(content, coated, in_focus, manufacturer_percent, z3)
+    paper_numbers = numbers(
+        content, coated, in_focus["objective_transmission"], manufacturer_percent, z3
     )
     body = "\n".join(
         [
+            trust_section(evidence(context), paper_numbers),
             section(
                 "where-we-are",
                 "Where we are, in plain terms",
