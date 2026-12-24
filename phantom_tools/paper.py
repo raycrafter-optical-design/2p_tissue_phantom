@@ -33,6 +33,18 @@ def load_setup() -> dict:
     return json.loads((PAPER_DIRECTORY / "zinter_levene_2011_setup.json").read_text())
 
 
+def load_audit() -> dict:
+    """Load the audit of the reproduction against the paper's text (#97).
+
+    Returns
+    -------
+    dict
+        ``rows`` (what the reproduction does about each statement of the set-up file),
+        ``not_stated`` and ``text_results`` (numbers the text gives for its figures).
+    """
+    return json.loads((PAPER_DIRECTORY / "zinter_levene_2011_audit.json").read_text())
+
+
 def theta_f_deg(aperture_diameter_mm: float) -> float:
     """Angular spread theta_f for a circular aperture behind the OBA (plan section 1.5).
 

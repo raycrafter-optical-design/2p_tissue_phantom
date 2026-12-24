@@ -100,3 +100,9 @@ def test_dichroic_at_zero_is_oba_minus_offset():
     oba_at_zero = by_place["OBA"]["points"][0]["y"]
     dichroic_at_zero = by_place["Dichroic"]["points"][0]
     assert dichroic_at_zero["y"] == pytest.approx(oba_at_zero - 0.3)
+
+
+def test_lens_2_catalogue_values_are_not_tagged_as_the_papers():
+    lens_2 = paper.load_setup()["collection_path"]["lens_2"]
+    for name in ("centre_thickness_mm", "radius_of_curvature_mm"):
+        assert lens_2[name]["provenance"] == "assumed"

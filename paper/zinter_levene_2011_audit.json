@@ -1,0 +1,504 @@
+{
+ "note": "The reproduction's default run against the statements in zinter_levene_2011_setup.json, and what the paper does not state (#97). Shown on the reproduction page.",
+ "rows_note": "'entry' is the path of the statement in the set-up file. Names in {braces} are read from the design code and the results (phantom_tools/site/reproduction_audit.py, reproduction_values). Update the words and 'status' when the reproduction changes",
+ "rows": [
+  {
+   "topic": "Emitter",
+   "entry": "monte_carlo.emitter",
+   "reproduction": "Volume source; shares do not depend on its power",
+   "status": "same"
+  },
+  {
+   "topic": "Emitter size",
+   "entry": "monte_carlo.emitter_size_um",
+   "reproduction": "{emitter_um} µm",
+   "status": "same"
+  },
+  {
+   "topic": "Emitter depths",
+   "entry": "monte_carlo.emitter_depth_um",
+   "reproduction": "{depths_um} µm",
+   "status": "same"
+  },
+  {
+   "topic": "Rays per run",
+   "entry": "monte_carlo.rays_per_run",
+   "reproduction": "{photons} a depth: {photons_requested} rounded up to powers of two in {replicates} replicates",
+   "status": "same"
+  },
+  {
+   "topic": "Emission",
+   "entry": "monte_carlo.ray_emission",
+   "reproduction": "Isotropic, scrambled Sobol",
+   "status": "same"
+  },
+  {
+   "topic": "Wavelength",
+   "entry": "monte_carlo.wavelength_nm",
+   "reproduction": "{wavelength_nm} nm",
+   "status": "same"
+  },
+  {
+   "topic": "Scattering lengths",
+   "entry": "monte_carlo.emission_scattering_length_um",
+   "reproduction": "{scattering_lengths_um} µm",
+   "status": "same"
+  },
+  {
+   "topic": "Anisotropy g",
+   "entry": "monte_carlo.emission_anisotropy_g",
+   "reproduction": "{anisotropy_g}",
+   "status": "same"
+  },
+  {
+   "topic": "Tissue index",
+   "entry": "monte_carlo.medium_index",
+   "reproduction": "{tissue_index}",
+   "status": "same"
+  },
+  {
+   "topic": "Phase function",
+   "entry": "monte_carlo.phase_function",
+   "reproduction": "Henyey-Greenstein",
+   "status": "same"
+  },
+  {
+   "topic": "Absorption in the tissue",
+   "entry": "monte_carlo.absorption",
+   "reproduction": "None",
+   "status": "same"
+  },
+  {
+   "topic": "Scattering volume",
+   "entry": "monte_carlo.scattering_volume_mm",
+   "reproduction": "{box_mm} mm; light reaching its sides or bottom is lost",
+   "status": "same"
+  },
+  {
+   "topic": "Coverslip",
+   "entry": "monte_carlo.coverslip_thickness_um",
+   "reproduction": "The same, in {coverslip_material} (assumed)",
+   "status": "same"
+  },
+  {
+   "topic": "Immersion",
+   "entry": "monte_carlo.above_coverslip",
+   "reproduction": "Water",
+   "status": "same"
+  },
+  {
+   "topic": "Objective",
+   "entry": "monte_carlo.objective",
+   "reproduction": "Same patent; embodiment 4 is our choice",
+   "status": "same"
+  },
+  {
+   "topic": "Objective apertures",
+   "entry": "monte_carlo.objective_apertures",
+   "reproduction": "Modelled; diameters derived (Ø17.1 mm at the back)",
+   "status": "same"
+  },
+  {
+   "topic": "Objective coatings",
+   "entry": "monte_carlo.objective_coating",
+   "reproduction": "No surface loss in the checks; MgF₂ only as extra rows (#45, #99)",
+   "status": "different"
+  },
+  {
+   "topic": "Objective NA",
+   "entry": "monte_carlo.objective_na",
+   "reproduction": "0.948 traced (the patent says 0.94)",
+   "status": "same"
+  },
+  {
+   "topic": "Unfolded path",
+   "entry": "collection_path.unfolded",
+   "reproduction": "Unfolded too: every element square to one axis",
+   "status": "same"
+  },
+  {
+   "topic": "Dichroic 1 size",
+   "entry": "collection_path.dichroic_1.size_mm",
+   "reproduction": "The mirror's outline: only its Ø{dichroic_mm} clear aperture is modelled",
+   "status": "same"
+  },
+  {
+   "topic": "Dichroic 1 angle",
+   "entry": "collection_path.dichroic_1.angle_deg",
+   "reproduction": "The built instrument; unfolded here, as in the paper's model",
+   "status": "same"
+  },
+  {
+   "topic": "Dichroic 1 from the OBA",
+   "entry": "collection_path.dichroic_1.centre_from_oba_mm",
+   "reproduction": "{dichroic} mm",
+   "status": "same"
+  },
+  {
+   "topic": "Dichroic 1 clear aperture",
+   "entry": "collection_path.dichroic_1.clear_aperture_diameter_mm",
+   "reproduction": "Ø{dichroic_mm} mm",
+   "status": "same"
+  },
+  {
+   "topic": "Dichroic 1 coating",
+   "entry": "collection_path.dichroic_1.cutoff",
+   "reproduction": "Reflects everything. Whether the paper's model has the coating is not stated",
+   "status": "ambiguous"
+  },
+  {
+   "topic": "Lens 1 part",
+   "entry": "collection_path.lens_1.part",
+   "reproduction": "Not in the catalogue: rebuilt from f and f_b as N-BK7 (assumed)",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 1 diameter",
+   "entry": "collection_path.lens_1.diameter_mm",
+   "reproduction": "{lens_1_diameter_mm} mm",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 1 focal length",
+   "entry": "collection_path.lens_1.focal_length_mm",
+   "reproduction": "Rebuilt to have it",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 1 back focal length",
+   "entry": "collection_path.lens_1.back_focal_length_mm",
+   "reproduction": "Rebuilt to have it",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 1 orientation",
+   "entry": "collection_path.lens_1.orientation",
+   "reproduction": "Plano face towards the OBA",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 1 position",
+   "entry": "collection_path.lens_1.plano_from_oba_mm",
+   "reproduction": "{lens_1_plano} mm",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 1 coating",
+   "entry": "collection_path.lens_1.coating",
+   "reproduction": "No surface loss modelled (#99)",
+   "status": "different"
+  },
+  {
+   "topic": "Dichroic 2 size",
+   "entry": "collection_path.dichroic_2.size_mm",
+   "reproduction": "Left out",
+   "status": "different"
+  },
+  {
+   "topic": "Dichroic 2 in the model",
+   "entry": "collection_path.dichroic_2.in_paper_model",
+   "reproduction": "Left out, so it clips nothing between Lens 1 and Lens 2",
+   "status": "different"
+  },
+  {
+   "topic": "Lens 2 part",
+   "entry": "collection_path.lens_2.part",
+   "reproduction": "{lens_2_part} from the Thorlabs catalogue",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 2 diameter",
+   "entry": "collection_path.lens_2.diameter_mm",
+   "reproduction": "The catalogue lens",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 2 focal length",
+   "entry": "collection_path.lens_2.focal_length_mm",
+   "reproduction": "The catalogue lens",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 2 back focal length",
+   "entry": "collection_path.lens_2.back_focal_length_mm",
+   "reproduction": "The catalogue lens",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 2 orientation (Optimised)",
+   "entry": "collection_path.lens_2.orientation",
+   "reproduction": "Convex face towards Lens 1",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 2 coating",
+   "entry": "collection_path.lens_2.coating",
+   "reproduction": "No surface loss modelled (#99)",
+   "status": "different"
+  },
+  {
+   "topic": "Lens 1 to Lens 2",
+   "entry": "collection_path.lens_1_convex_to_lens_2_convex_mm",
+   "reproduction": "{lens_1_to_lens_2} mm",
+   "status": "same"
+  },
+  {
+   "topic": "Lens 2 to photocathode",
+   "entry": "collection_path.lens_2_plano_to_photocathode_mm",
+   "reproduction": "{lens_2_to_photocathode} mm",
+   "status": "same"
+  },
+  {
+   "topic": "Detector",
+   "entry": "collection_path.detector.part",
+   "reproduction": "H7422, from its drawing",
+   "status": "same"
+  },
+  {
+   "topic": "H7422 photocathode",
+   "entry": "collection_path.detector.photocathode_mm",
+   "reproduction": "Ø{h7422_cathode_mm} mm disc, as the Hamamatsu drawing has it: {cathode_area_lost_percent} % less area (#98)",
+   "status": "different"
+  },
+  {
+   "topic": "H7422 recess",
+   "entry": "collection_path.detector.recessed",
+   "reproduction": "Ø{bore_mm} mm bore behind a {window_mm} mm window, from the drawing (#30)",
+   "status": "same"
+  },
+  {
+   "topic": "H7422 acceptance",
+   "entry": "collection_path.detector.angular_acceptance_deg",
+   "reproduction": "Read as the half-angle at the cathode centre, {acceptance_deg}° from the bore (#30). Half or full is not stated",
+   "status": "ambiguous"
+  },
+  {
+   "topic": "HC125",
+   "entry": "collection_path.alternative_detector.part",
+   "reproduction": "HC125-02",
+   "status": "same"
+  },
+  {
+   "topic": "HC125 photocathode",
+   "entry": "collection_path.alternative_detector.photocathode_diameter_mm",
+   "reproduction": "Ø{hc125_cathode_mm} mm",
+   "status": "same"
+  },
+  {
+   "topic": "HC125 quantum efficiency",
+   "entry": "collection_path.alternative_detector.relative_qe",
+   "reproduction": "Not applied: Fig. 6c does not include it either",
+   "status": "same"
+  },
+  {
+   "topic": "OBA to photocathode, all five",
+   "entry": "configurations.same_photocathode_distance",
+   "reproduction": "{photocathode} mm in all five",
+   "status": "same"
+  },
+  {
+   "topic": "HC125 and Lens 2 only: how close",
+   "entry": "configurations.as_close_as_possible",
+   "reproduction": "At the same {photocathode} mm as the others: the paper also says the distances were equal. A path without Lens 1 could be shorter (#98)",
+   "status": "ambiguous"
+  },
+  {
+   "topic": "Lens 2 only: lens to detector",
+   "entry": "configurations.list.1.lens_placement",
+   "reproduction": "\"f1\" read as one focal length (30 mm). It could be f₁ = 80 mm: undecided (#98)",
+   "status": "ambiguous"
+  },
+  {
+   "topic": "HC125 apertures",
+   "entry": "configurations.list.2.aperture_diameter",
+   "reproduction": "One Ø{hc125_aperture_mm} aperture at {dichroic} mm. The plural may mean one for each PMT, or several (#98)",
+   "status": "ambiguous"
+  },
+  {
+   "topic": "Lens 1 only",
+   "entry": "configurations.list.3",
+   "reproduction": "Lens 1 where the Optimised path has it, no Lens 2",
+   "status": "same"
+  },
+  {
+   "topic": "No lenses",
+   "entry": "configurations.list.4",
+   "reproduction": "H7422 alone",
+   "status": "same"
+  },
+  {
+   "topic": "Fig. 5b plane",
+   "entry": "fig_5b_definition.aperture_position_from_oba_mm",
+   "reproduction": "{dichroic} mm; the θ_f formula is inferred from the dashed lines",
+   "status": "same"
+  }
+ ],
+ "not_stated": [
+  {
+   "id": "focus_with_depth",
+   "item": "How the objective is focused as the emitter goes deeper",
+   "reproduction": "In focus on the emitter at every depth (assumed); variant with the patent's working distance"
+  },
+  {
+   "id": "fresnel_splitting",
+   "item": "Fresnel reflection, ray splitting or polarisation settings in Zemax",
+   "reproduction": "Fresnel reflection at the coverslip's faces; none behind the coverslip"
+  },
+  {
+   "id": "virtual_detector_positions",
+   "item": "Where the virtual detectors for the OFA and OBA sit, and their size",
+   "reproduction": "OFA: Ø4.4 mm disc at the front vertex. OBA: Ø17.1 mm at the rear vertex",
+   "note": "Fig. 3 draws them at the objective's two ends, with no dimensions"
+  },
+  {
+   "id": "patent_embodiment",
+   "item": "Which embodiment of US 6,501,603 B2",
+   "reproduction": "Embodiment 4 (NA 0.94), chosen from Fig. 2 (#20)"
+  },
+  {
+   "id": "coverslip_glass",
+   "item": "The coverslip's glass and the immersion water's thickness",
+   "reproduction": "N-BK7; water gap set by the focus"
+  },
+  {
+   "id": "h7422_window",
+   "item": "The H7422's window glass and recess dimensions",
+   "reproduction": "1 mm fused silica (assumed); recess from the Hamamatsu drawing (#30)"
+  },
+  {
+   "id": "hc125_housing",
+   "item": "The HC125's window or housing",
+   "reproduction": "None: a bare Ø21 cathode"
+  },
+  {
+   "id": "other_configurations_apertures",
+   "item": "Clear apertures of Lens 2 only, Lens 1 only and No lenses",
+   "reproduction": "Ø38 at 58.45 mm (assumed); Ø23 as a sensitivity run"
+  },
+  {
+   "id": "lens_2_only_orientation",
+   "item": "Which way round Lens 2 is in Lens 2 only",
+   "reproduction": "Convex face first (assumed); plano first as a sensitivity run"
+  },
+  {
+   "id": "filters_and_reflectivity",
+   "item": "Whether the band-pass filters and the dichroics' reflectivity are in the model",
+   "reproduction": "Neither is modelled",
+   "note": "section 2.2 puts the filters in the tubes with Lens 2, for the real instrument"
+  }
+ ],
+ "text_results_note": "Numbers the text gives for its figures. text_low and text_high are our reading of its wording ('~70' as 65-75, 'about half' as 0.4-0.6): about one step either side of the number given",
+ "text_results": [
+  {
+   "id": "optimised_near_surface",
+   "statement": "Optimised, near the surface: photocathode / OBA",
+   "units": "%",
+   "text_low": 65,
+   "text_high": 75,
+   "text_shown": "~70",
+   "quote": "collection of fluroescence emerging from the OBA onto the H7422P-40mod photocathode for the optimized geometry is ~70%",
+   "section": "3.1"
+  },
+  {
+   "id": "optimised_fall_relative",
+   "statement": "Optimised, fall over 0–1000 µm, relative",
+   "units": "%",
+   "text_low": 0,
+   "text_high": 10,
+   "text_shown": "< 10",
+   "quote": "falling by less than 10% over the entire imaging depth range of 0 – 1000 μm",
+   "section": "3.1"
+  },
+  {
+   "id": "optimised_fall_points",
+   "statement": "Optimised, fall over 0–1000 µm, in points",
+   "units": "points",
+   "text_low": 0,
+   "text_high": 10,
+   "text_shown": "< 10",
+   "quote": "falling by less than 10% over the entire imaging depth range of 0 – 1000 μm",
+   "section": "3.1"
+  },
+  {
+   "id": "gain_23_to_38_surface",
+   "statement": "Gain from Ø23 to Ø38 at the surface",
+   "units": "%",
+   "text_low": 4,
+   "text_high": 6,
+   "text_shown": "~5",
+   "quote": "a small increase in collected fluorescence of approximately 5% for the three scattering lengths",
+   "section": "3.1"
+  },
+  {
+   "id": "gain_23_to_38_deep_lowest",
+   "statement": "Gain from Ø23 to Ø38 at 1000 µm, smallest of the three l_s",
+   "units": "%",
+   "text_low": 20,
+   "text_high": 20,
+   "text_shown": "20",
+   "quote": "an increase in the collected fraction of fluorescence ranging from 20% – 32%, depending on scattering length",
+   "section": "3.1"
+  },
+  {
+   "id": "gain_23_to_38_deep_highest",
+   "statement": "Gain from Ø23 to Ø38 at 1000 µm, largest of the three l_s",
+   "units": "%",
+   "text_low": 32,
+   "text_high": 32,
+   "text_shown": "32",
+   "quote": "an increase in the collected fraction of fluorescence ranging from 20% – 32%, depending on scattering length",
+   "section": "3.1"
+  },
+  {
+   "id": "gain_23_to_38_deep_lowest_points",
+   "statement": "The same, smallest, in points",
+   "units": "points",
+   "text_low": 20,
+   "text_high": 20,
+   "text_shown": "20",
+   "quote": "an increase in the collected fraction of fluorescence ranging from 20% – 32%, depending on scattering length",
+   "section": "3.1"
+  },
+  {
+   "id": "gain_23_to_38_deep_highest_points",
+   "statement": "The same, largest, in points",
+   "units": "points",
+   "text_low": 32,
+   "text_high": 32,
+   "text_shown": "32",
+   "quote": "an increase in the collected fraction of fluorescence ranging from 20% – 32%, depending on scattering length",
+   "section": "3.1"
+  },
+  {
+   "id": "lens_1_only_over_optimised",
+   "statement": "Lens 1 only / Optimised, mean over depth",
+   "units": "ratio",
+   "text_low": 0.4,
+   "text_high": 0.6,
+   "text_shown": "about half",
+   "quote": "albeit at approximately half that of the optimized case",
+   "section": "3.1"
+  },
+  {
+   "id": "improvement_1000_simulated",
+   "statement": "Fig. 7b, simulated improvement at 1000 µm",
+   "units": "%",
+   "text_low": 90,
+   "text_high": 100,
+   "text_shown": "nearly 100",
+   "quote": "Simulations predict nearly a 100% improvement in fluorescent signal at a depth of 1000 μm",
+   "section": "3.2"
+  },
+  {
+   "id": "design_theta_f",
+   "statement": "θ_f of the Ø38 aperture",
+   "units": "degrees",
+   "text_low": 9,
+   "text_high": 11,
+   "text_shown": "~10",
+   "quote": "a well-optimized post-objective fluorescence collection system should have a θf of ~10 degrees",
+   "section": "3.1",
+   "source": "our formula"
+  }
+ ]
+}
