@@ -408,57 +408,57 @@
   "committed_runs": {
    "quick": [
     [
-     89.38556778901798,
+     89.38610662358643,
      0.16242207529616365
     ],
     [
-     95.39531779072075,
+     95.39579967689822,
      0.14911394250324256
     ],
     [
-     99.84653601494793,
+     99.84652665589661,
      0.010408760042433239
     ]
    ],
    "quick_patent_wd": [
     [
-     91.31943287457263,
+     91.32007968451438,
      0.1420445691514093
     ],
     [
-     95.36977029720039,
+     95.36935398625849,
      0.13904374859099625
     ],
     [
-     99.8413429242406,
+     99.84144407854616,
      0.01570504297548816
     ]
    ],
    "full": [
     [
-     89.32395088360407,
+     89.32387946315524,
      0.03275038183068892
     ],
     [
-     95.35378899051867,
+     95.35376044568245,
      0.02965615559932422
     ],
     [
-     99.81062567238911,
+     99.81058495821728,
      0.016331521152071503
     ]
    ],
    "full_patent_wd": [
     [
-     91.27557577906555,
+     91.27556424672044,
      0.05209267598825505
     ],
     [
-     95.36792626476266,
+     95.36788071376192,
      0.0422616815834642
     ],
     [
-     99.80954955764278,
+     99.80954126945328,
      0.014212057895111362
     ]
    ]
@@ -622,9 +622,9 @@
  "source": "reproduction/sensitivity_fig6c.py",
  "modes": {
   "quick": {
-   "committed_run_raycrafter_pin": "fad9b4a11a28f9ba2a03e75b69450811e3fd8fcc",
+   "committed_run_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
    "new_runs_raycrafter_pin": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
-   "design_0_change_points": 0.004802129993508597,
+   "design_0_change_points": 0.0,
    "photons_per_depth": 131072,
    "replicates": 4,
    "largest_standard_error_points": {
@@ -667,24 +667,24 @@
     "36 Lens 2 only, as close to the OBA as fits (sensitivity)": 0.3149694672172648
    },
    "constant_factor_clue": [
-    0.6978218594282445,
-    0.7498411212768852
+    0.6978192570689337,
+    0.7498414801495291
    ],
    "designs": [
     {
      "design": "0 Optimised (paper)",
      "paper_curve": "Optimised",
-     "worst_difference_points": -8.50305215014236,
-     "rms_difference_points": 4.554165967307395,
+     "worst_difference_points": -8.502423263327948,
+     "rms_difference_points": 4.55345548377379,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 58.49694784985764,
+       "model": 58.49757673667205,
        "standard_error": 0.16638699737587165,
        "digitised": 67
       },
       "1000": {
-       "model": 58.07972955305345,
+       "model": 58.08048659735483,
        "standard_error": 0.26739351680776446,
        "digitised": 58
       }
@@ -693,17 +693,17 @@
     {
      "design": "1 Lens 2 only",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.13845737371564,
-     "rms_difference_points": 18.423194230141597,
+     "worst_difference_points": 21.13662508403675,
+     "rms_difference_points": 18.422566628938867,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.41485978954562,
+       "model": 87.4151857835218,
        "standard_error": 0.09424072003745643,
        "digitised": 67
       },
       "1000": {
-       "model": 42.51581856661004,
+       "model": 42.513614824244996,
        "standard_error": 0.375756942532637,
        "digitised": 28
       }
@@ -712,17 +712,17 @@
     {
      "design": "2 HC125",
      "paper_curve": "HC125",
-     "worst_difference_points": 27.351414031569846,
-     "rms_difference_points": 17.831737828520975,
+     "worst_difference_points": 27.351373182552507,
+     "rms_difference_points": 17.83103525419238,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 85.35141403156985,
+       "model": 85.3513731825525,
        "standard_error": 0.0942154677073703,
        "digitised": 58
       },
       "1000": {
-       "model": 31.544740862626803,
+       "model": 31.543956432562414,
        "standard_error": 0.17835461400335625,
        "digitised": 25
       }
@@ -731,17 +731,17 @@
     {
      "design": "3 Lens 1 only",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -7.998870368932369,
-     "rms_difference_points": 4.921940060405225,
+     "worst_difference_points": -7.997576736672052,
+     "rms_difference_points": 4.922260242143433,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 24.00112963106763,
+       "model": 24.002423263327948,
        "standard_error": 0.222953725957865,
        "digitised": 32
       },
       "1000": {
-       "model": 24.11574417590929,
+       "model": 24.117688662564536,
        "standard_error": 0.43104851919417536,
        "digitised": 23
       }
@@ -750,17 +750,17 @@
     {
      "design": "4 No lenses",
      "paper_curve": "No lenses",
-     "worst_difference_points": -5.218903668928562,
-     "rms_difference_points": 2.4978995170787983,
+     "worst_difference_points": -5.218901453957997,
+     "rms_difference_points": 2.4982836564617075,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 6.781096331071438,
+       "model": 6.781098546042003,
        "standard_error": 0.0930109236047713,
        "digitised": 12
       },
       "1000": {
-       "model": 2.1719750926358605,
+       "model": 2.171299243227951,
        "standard_error": 0.09184177263341475,
        "digitised": 1
       }
@@ -769,17 +769,17 @@
     {
      "design": "5 Lens 2 only, \u00d823 aperture (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.13845737371564,
-     "rms_difference_points": 18.423194230141597,
+     "worst_difference_points": 21.13662508403675,
+     "rms_difference_points": 18.422566628938867,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.41485978954562,
+       "model": 87.4151857835218,
        "standard_error": 0.09424072003745643,
        "digitised": 67
       },
       "1000": {
-       "model": 42.51581856661004,
+       "model": 42.513614824244996,
        "standard_error": 0.375756942532637,
        "digitised": 28
       }
@@ -788,17 +788,17 @@
     {
      "design": "6 Lens 1 only, \u00d823 aperture (sensitivity)",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -8.620661285163035,
-     "rms_difference_points": 5.884760470907036,
+     "worst_difference_points": -8.619547657512115,
+     "rms_difference_points": 5.884805417205287,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 23.379338714836965,
+       "model": 23.380452342487885,
        "standard_error": 0.18163803401111567,
        "digitised": 32
       },
       "1000": {
-       "model": 20.93224448649354,
+       "model": 20.93500247542259,
        "standard_error": 0.47407583601551334,
        "digitised": 23
       }
@@ -807,17 +807,17 @@
     {
      "design": "7 No lenses, \u00d823 aperture (sensitivity)",
      "paper_curve": "No lenses",
-     "worst_difference_points": -5.218903668928562,
-     "rms_difference_points": 2.4978995170787983,
+     "worst_difference_points": -5.218901453957997,
+     "rms_difference_points": 2.4982836564617075,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 6.781096331071438,
+       "model": 6.781098546042003,
        "standard_error": 0.0930109236047713,
        "digitised": 12
       },
       "1000": {
-       "model": 2.1719750926358605,
+       "model": 2.171299243227951,
        "standard_error": 0.09184177263341475,
        "digitised": 1
       }
@@ -826,17 +826,17 @@
     {
      "design": "8 Optimised, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Optimised",
-     "worst_difference_points": -9.464506174082175,
-     "rms_difference_points": 5.453339443687142,
+     "worst_difference_points": -9.463651050080777,
+     "rms_difference_points": 5.452492456267739,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 57.535493825917825,
+       "model": 57.53634894991922,
        "standard_error": 0.17323743022030583,
        "digitised": 67
       },
       "1000": {
-       "model": 56.452201801765625,
+       "model": 56.45378032392673,
        "standard_error": 0.333302986474192,
        "digitised": 58
       }
@@ -845,17 +845,17 @@
     {
      "design": "9 Lens 2 only, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 20.888220422831523,
-     "rms_difference_points": 17.985653997789576,
+     "worst_difference_points": 20.886382311197423,
+     "rms_difference_points": 17.984994072714688,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.27778411540048,
+       "model": 87.2778675282714,
        "standard_error": 0.06975234037826747,
        "digitised": 67
       },
       "1000": {
-       "model": 41.73759244689489,
+       "model": 41.735624867388076,
        "standard_error": 0.3867696318419604,
        "digitised": 28
       }
@@ -864,17 +864,17 @@
     {
      "design": "10 Lens 1 only, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -8.297687527293835,
-     "rms_difference_points": 5.133734963806549,
+     "worst_difference_points": -8.296445880452342,
+     "rms_difference_points": 5.134086896742035,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 23.702312472706165,
+       "model": 23.703554119547658,
        "standard_error": 0.2255686739082289,
        "digitised": 32
       },
       "1000": {
-       "model": 24.05207760480579,
+       "model": 24.0540349388217,
        "standard_error": 0.3961779796757649,
        "digitised": 23
       }
@@ -883,17 +883,17 @@
     {
      "design": "11 No lenses, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "No lenses",
-     "worst_difference_points": -5.218940890410012,
-     "rms_difference_points": 2.4953857473579664,
+     "worst_difference_points": -5.218901453957997,
+     "rms_difference_points": 2.495754474255078,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 6.781059109589988,
+       "model": 6.781098546042003,
        "standard_error": 0.08997895517969749,
        "digitised": 12
       },
       "1000": {
-       "model": 2.1719750926358605,
+       "model": 2.171299243227951,
        "standard_error": 0.09184177263341475,
        "digitised": 1
       }
@@ -902,17 +902,17 @@
     {
      "design": "12 Lens 2 only, plano first (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": -8.38977287316655,
-     "rms_difference_points": 6.234424350480455,
+     "worst_difference_points": -8.389337641357024,
+     "rms_difference_points": 6.233975960833215,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 58.61022712683345,
+       "model": 58.610662358642976,
        "standard_error": 0.0989387635277699,
        "digitised": 67
       },
       "1000": {
-       "model": 22.7879838913968,
+       "model": 22.788033099936346,
        "standard_error": 0.17855973005045375,
        "digitised": 28
       }
@@ -1424,49 +1424,49 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
-      "Fig. 6c Optimised": -8.50305215014236,
-      "Fig. 6c Lens 2 only": 21.13845737371564,
-      "Fig. 6c HC125": 27.351414031569846,
-      "Fig. 6c Lens 1 only": -7.998870368932369,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719604939388585,
+      "Fig. 6c Optimised": -8.502423263327948,
+      "Fig. 6c Lens 2 only": 21.13662508403675,
+      "Fig. 6c HC125": 27.351373182552507,
+      "Fig. 6c Lens 1 only": -7.997576736672052,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.50305215014236,
-       "rms": 4.554165967307395,
+       "worst": -8.502423263327948,
+       "rms": 4.55345548377379,
        "passed": false
       },
       "Lens 2 only": {
-       "worst": 21.13845737371564,
-       "rms": 18.423194230141597,
+       "worst": 21.13662508403675,
+       "rms": 18.422566628938867,
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.998870368932369,
-       "rms": 4.921940060405225,
+       "worst": -7.997576736672052,
+       "rms": 4.922260242143433,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -1528,9 +1528,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
@@ -1538,7 +1538,7 @@
       "Fig. 6b Detector": 4.90985107421875,
       "Fig. 6c Optimised": 10.201428672466221,
       "Fig. 6c Lens 2 only": 21.38686785687608,
-      "Fig. 6c HC125": 27.351414031569846,
+      "Fig. 6c HC125": 27.351373182552507,
       "Fig. 6c Lens 1 only": 6.464601456963006,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -6.713914864714979,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
@@ -1559,8 +1559,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
@@ -1632,16 +1632,16 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
       "Fig. 6b Detector": 4.90985107421875,
       "Fig. 6c Optimised": 10.201428672466221,
-      "Fig. 6c HC125": 27.351414031569846,
+      "Fig. 6c HC125": 27.351373182552507,
       "Fig. 6c Lens 1 only": 6.464601456963006,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -6.713914864714979,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
@@ -1663,8 +1663,8 @@
        "passed": true
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
@@ -1729,29 +1729,29 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
-      "Fig. 6c Optimised": -8.50305215014236,
+      "Fig. 6c Optimised": -8.502423263327948,
       "Fig. 6c Lens 2 only": -64.43941841680129,
-      "Fig. 6c HC125": 27.351414031569846,
-      "Fig. 6c Lens 1 only": -7.998870368932369,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719604939388585,
+      "Fig. 6c HC125": 27.351373182552507,
+      "Fig. 6c Lens 1 only": -7.997576736672052,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.50305215014236,
-       "rms": 4.554165967307395,
+       "worst": -8.502423263327948,
+       "rms": 4.55345548377379,
        "passed": false
       },
       "Lens 2 only": {
@@ -1760,18 +1760,18 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.998870368932369,
-       "rms": 4.921940060405225,
+       "worst": -7.997576736672052,
+       "rms": 4.922260242143433,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -1829,29 +1829,29 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
-      "Fig. 6c Optimised": -8.50305215014236,
+      "Fig. 6c Optimised": -8.502423263327948,
       "Fig. 6c Lens 2 only": -64.52019386106623,
-      "Fig. 6c HC125": 27.351414031569846,
-      "Fig. 6c Lens 1 only": -7.998870368932369,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719604939388585,
+      "Fig. 6c HC125": 27.351373182552507,
+      "Fig. 6c Lens 1 only": -7.997576736672052,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.50305215014236,
-       "rms": 4.554165967307395,
+       "worst": -8.502423263327948,
+       "rms": 4.55345548377379,
        "passed": false
       },
       "Lens 2 only": {
@@ -1860,18 +1860,18 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.998870368932369,
-       "rms": 4.921940060405225,
+       "worst": -7.997576736672052,
+       "rms": 4.922260242143433,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -1926,34 +1926,34 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
-      "Fig. 6c Optimised": -8.50305215014236,
-      "Fig. 6c Lens 2 only": 21.13845737371564,
+      "Fig. 6c Optimised": -8.502423263327948,
+      "Fig. 6c Lens 2 only": 21.13662508403675,
       "Fig. 6c HC125": 27.351373182552507,
-      "Fig. 6c Lens 1 only": -7.998870368932369,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719604939388585,
+      "Fig. 6c Lens 1 only": -7.997576736672052,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.50305215014236,
-       "rms": 4.554165967307395,
+       "worst": -8.502423263327948,
+       "rms": 4.55345548377379,
        "passed": false
       },
       "Lens 2 only": {
-       "worst": 21.13845737371564,
-       "rms": 18.423194230141597,
+       "worst": 21.13662508403675,
+       "rms": 18.422566628938867,
        "passed": false
       },
       "HC125": {
@@ -1962,13 +1962,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.998870368932369,
-       "rms": 4.921940060405225,
+       "worst": -7.997576736672052,
+       "rms": 4.922260242143433,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -2023,34 +2023,34 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
-      "Fig. 6c Optimised": -8.50305215014236,
-      "Fig. 6c Lens 2 only": 21.13845737371564,
+      "Fig. 6c Optimised": -8.502423263327948,
+      "Fig. 6c Lens 2 only": 21.13662508403675,
       "Fig. 6c HC125": 27.351373182552507,
-      "Fig. 6c Lens 1 only": -7.998870368932369,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719604939388585,
+      "Fig. 6c Lens 1 only": -7.997576736672052,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.50305215014236,
-       "rms": 4.554165967307395,
+       "worst": -8.502423263327948,
+       "rms": 4.55345548377379,
        "passed": false
       },
       "Lens 2 only": {
-       "worst": 21.13845737371564,
-       "rms": 18.423194230141597,
+       "worst": 21.13662508403675,
+       "rms": 18.422566628938867,
        "passed": false
       },
       "HC125": {
@@ -2059,13 +2059,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.998870368932369,
-       "rms": 4.921940060405225,
+       "worst": -7.997576736672052,
+       "rms": 4.922260242143433,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -2120,34 +2120,34 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
-      "Fig. 6c Optimised": -8.50305215014236,
-      "Fig. 6c Lens 2 only": 21.13845737371564,
+      "Fig. 6c Optimised": -8.502423263327948,
+      "Fig. 6c Lens 2 only": 21.13662508403675,
       "Fig. 6c HC125": 27.351373182552507,
-      "Fig. 6c Lens 1 only": -7.998870368932369,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719604939388585,
+      "Fig. 6c Lens 1 only": -7.997576736672052,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.50305215014236,
-       "rms": 4.554165967307395,
+       "worst": -8.502423263327948,
+       "rms": 4.55345548377379,
        "passed": false
       },
       "Lens 2 only": {
-       "worst": 21.13845737371564,
-       "rms": 18.423194230141597,
+       "worst": 21.13662508403675,
+       "rms": 18.422566628938867,
        "passed": false
       },
       "HC125": {
@@ -2156,13 +2156,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.998870368932369,
-       "rms": 4.921940060405225,
+       "worst": -7.997576736672052,
+       "rms": 4.922260242143433,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -2225,9 +2225,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
@@ -2323,16 +2323,16 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 5.31158447265625,
       "Fig. 6c Optimised": -9.088045234248781,
-      "Fig. 6c Lens 2 only": 21.13845737371564,
-      "Fig. 6c HC125": 27.351414031569846,
+      "Fig. 6c Lens 2 only": 21.13662508403675,
+      "Fig. 6c HC125": 27.351373182552507,
       "Fig. 6c Lens 1 only": -8.63166397415186,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -9.925687834395163,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
@@ -2340,7 +2340,7 @@
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.054931640625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
@@ -2349,13 +2349,13 @@
        "passed": false
       },
       "Lens 2 only": {
-       "worst": 21.13845737371564,
-       "rms": 18.423194230141597,
+       "worst": 21.13662508403675,
+       "rms": 18.422566628938867,
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
@@ -2364,8 +2364,8 @@
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -2421,16 +2421,16 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 5.8441162109375,
       "Fig. 6c Optimised": -8.514539579967689,
-      "Fig. 6c Lens 2 only": 21.13845737371564,
-      "Fig. 6c HC125": 27.351414031569846,
+      "Fig. 6c Lens 2 only": 21.13662508403675,
+      "Fig. 6c HC125": 27.351373182552507,
       "Fig. 6c Lens 1 only": -8.114701130856218,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.70412183363968,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
@@ -2438,7 +2438,7 @@
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.19989013671875,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
@@ -2447,13 +2447,13 @@
        "passed": false
       },
       "Lens 2 only": {
-       "worst": 21.13845737371564,
-       "rms": 18.423194230141597,
+       "worst": 21.13662508403675,
+       "rms": 18.422566628938867,
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
@@ -2462,8 +2462,8 @@
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -2519,16 +2519,16 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
       "Fig. 6c Optimised": -8.502423263327948,
-      "Fig. 6c Lens 2 only": 21.13845737371564,
-      "Fig. 6c HC125": 27.351414031569846,
+      "Fig. 6c Lens 2 only": 21.13662508403675,
+      "Fig. 6c HC125": 27.351373182552507,
       "Fig. 6c Lens 1 only": -7.997576736672052,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
@@ -2536,7 +2536,7 @@
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
@@ -2545,13 +2545,13 @@
        "passed": false
       },
       "Lens 2 only": {
-       "worst": 21.13845737371564,
-       "rms": 18.423194230141597,
+       "worst": 21.13662508403675,
+       "rms": 18.422566628938867,
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
@@ -2560,8 +2560,8 @@
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -2623,9 +2623,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
@@ -2633,7 +2633,7 @@
       "Fig. 6b Detector": 4.59552001953125,
       "Fig. 6c Optimised": 6.308780789937586,
       "Fig. 6c Lens 2 only": 21.38686785687608,
-      "Fig. 6c HC125": 27.351414031569846,
+      "Fig. 6c HC125": 27.351373182552507,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
@@ -2654,8 +2654,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
@@ -2727,9 +2727,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
@@ -2737,7 +2737,7 @@
       "Fig. 6b Detector": 4.874755859375,
       "Fig. 6c Optimised": 9.685126246552088,
       "Fig. 6c Lens 2 only": 21.38686785687608,
-      "Fig. 6c HC125": 27.351414031569846,
+      "Fig. 6c HC125": 27.351373182552507,
       "Fig. 6c Lens 1 only": 6.0968243864488265,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -6.181948990668598,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
@@ -2758,8 +2758,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
@@ -2831,9 +2831,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
@@ -2841,7 +2841,7 @@
       "Fig. 6b Detector": 4.90985107421875,
       "Fig. 6c Optimised": 10.201428672466221,
       "Fig. 6c Lens 2 only": 21.38686785687608,
-      "Fig. 6c HC125": 27.351414031569846,
+      "Fig. 6c HC125": 27.351373182552507,
       "Fig. 6c Lens 1 only": 6.464601456963006,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -6.713914864714979,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
@@ -2862,8 +2862,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
@@ -2928,34 +2928,34 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
-      "Fig. 6c Optimised": -8.50305215014236,
-      "Fig. 6c Lens 2 only": 21.13845737371564,
+      "Fig. 6c Optimised": -8.502423263327948,
+      "Fig. 6c Lens 2 only": 21.13662508403675,
       "Fig. 6c HC125": 40.960407832674264,
-      "Fig. 6c Lens 1 only": -7.998870368932369,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719604939388585,
+      "Fig. 6c Lens 1 only": -7.997576736672052,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.50305215014236,
-       "rms": 4.554165967307395,
+       "worst": -8.502423263327948,
+       "rms": 4.55345548377379,
        "passed": false
       },
       "Lens 2 only": {
-       "worst": 21.13845737371564,
-       "rms": 18.423194230141597,
+       "worst": 21.13662508403675,
+       "rms": 18.422566628938867,
        "passed": false
       },
       "HC125": {
@@ -2964,13 +2964,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.998870368932369,
-       "rms": 4.921940060405225,
+       "worst": -7.997576736672052,
+       "rms": 4.922260242143433,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -3028,29 +3028,29 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
-      "Fig. 6c Optimised": -8.50305215014236,
+      "Fig. 6c Optimised": -8.502423263327948,
       "Fig. 6c Lens 2 only": 41.39670415163731,
-      "Fig. 6c HC125": 27.351414031569846,
-      "Fig. 6c Lens 1 only": -7.998870368932369,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719604939388585,
+      "Fig. 6c HC125": 27.351373182552507,
+      "Fig. 6c Lens 1 only": -7.997576736672052,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.50305215014236,
-       "rms": 4.554165967307395,
+       "worst": -8.502423263327948,
+       "rms": 4.55345548377379,
        "passed": false
       },
       "Lens 2 only": {
@@ -3059,18 +3059,18 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.351414031569846,
-       "rms": 17.831737828520975,
+       "worst": 27.351373182552507,
+       "rms": 17.83103525419238,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.998870368932369,
-       "rms": 4.921940060405225,
+       "worst": -7.997576736672052,
+       "rms": 4.922260242143433,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -3129,29 +3129,29 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.195526123046875,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.863258972167969,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.42694091796875,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.149169650284733,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.266186640915834,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.32890249801352,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.148005730226956,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.26627045271114,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.328099582714486,
       "Fig. 6b OBA": 5.42694091796875,
       "Fig. 6b Dichroic": 5.161389160156251,
       "Fig. 6b Lens 1": 5.208038330078125,
       "Fig. 6b Lens 2": 6.208038330078125,
-      "Fig. 6c Optimised": -8.50305215014236,
+      "Fig. 6c Optimised": -8.502423263327948,
       "Fig. 6c Lens 2 only": 41.39670415163731,
       "Fig. 6c HC125": 40.960407832674264,
-      "Fig. 6c Lens 1 only": -7.998870368932369,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719604939388585,
+      "Fig. 6c Lens 1 only": -7.997576736672052,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.719831688784607,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.466461181640625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 1.9010009765625,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.479600524902345,
       "Fig. 6b OFA": 1.54461669921875,
       "Fig. 6b Detector": 2.201416015625,
-      "Fig. 6c No lenses": -5.218903668928562
+      "Fig. 6c No lenses": -5.218901453957997
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.50305215014236,
-       "rms": 4.554165967307395,
+       "worst": -8.502423263327948,
+       "rms": 4.55345548377379,
        "passed": false
       },
       "Lens 2 only": {
@@ -3165,13 +3165,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.998870368932369,
-       "rms": 4.921940060405225,
+       "worst": -7.997576736672052,
+       "rms": 4.922260242143433,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.218903668928562,
-       "rms": 2.4978995170787983,
+       "worst": -5.218901453957997,
+       "rms": 2.4982836564617075,
        "passed": true
       }
      }
@@ -3179,9 +3179,9 @@
    ]
   },
   "quick_patent_wd": {
-   "committed_run_raycrafter_pin": "fad9b4a11a28f9ba2a03e75b69450811e3fd8fcc",
+   "committed_run_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
    "new_runs_raycrafter_pin": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
-   "design_0_change_points": 0.0052594977905218165,
+   "design_0_change_points": 0.0,
    "photons_per_depth": 131072,
    "replicates": 4,
    "largest_standard_error_points": {
@@ -3224,24 +3224,24 @@
     "36 Lens 2 only, as close to the OBA as fits (sensitivity)": 0.37537088832417803
    },
    "constant_factor_clue": [
-    0.6971247440958968,
-    0.7496882722325332
+    0.6971226130186313,
+    0.7496942565958662
    ],
    "designs": [
     {
      "design": "0 Optimised (paper)",
      "paper_curve": "Optimised",
-     "worst_difference_points": -1.3579631310643805,
-     "rms_difference_points": 0.8329232898639741,
+     "worst_difference_points": -1.3578485181119646,
+     "rms_difference_points": 0.8322417378945035,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 65.64203686893562,
+       "model": 65.64215148188804,
        "standard_error": 0.1708867845321658,
        "digitised": 67
       },
       "1000": {
-       "model": 59.093542665560484,
+       "model": 59.09090909090909,
        "standard_error": 0.25587613685918215,
        "digitised": 58
       }
@@ -3250,17 +3250,17 @@
     {
      "design": "1 Lens 2 only",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.393180756385775,
-     "rms_difference_points": 19.33724305129963,
+     "worst_difference_points": 21.39238429120202,
+     "rms_difference_points": 19.336420767838494,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.50227346916381,
+       "model": 87.5025409602797,
        "standard_error": 0.10708234009578832,
        "digitised": 67
       },
       "1000": {
-       "model": 43.72718558059682,
+       "model": 43.72393661384487,
        "standard_error": 0.2969091606857619,
        "digitised": 28
       }
@@ -3269,17 +3269,17 @@
     {
      "design": "2 HC125",
      "paper_curve": "HC125",
-     "worst_difference_points": 27.368815773803263,
-     "rms_difference_points": 18.904960501641533,
+     "worst_difference_points": 27.368134325324235,
+     "rms_difference_points": 18.90432277843334,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 85.36881577380326,
+       "model": 85.36813432532423,
        "standard_error": 0.13367027691076788,
        "digitised": 58
       },
       "1000": {
-       "model": 32.592720262586155,
+       "model": 32.58965804837364,
        "standard_error": 0.3277919351992809,
        "digitised": 25
       }
@@ -3288,17 +3288,17 @@
     {
      "design": "3 Lens 1 only",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -10.32005149117354,
-     "rms_difference_points": 6.760538316218355,
+     "worst_difference_points": -10.318494125299836,
+     "rms_difference_points": 6.760710578898951,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 21.67994850882646,
+       "model": 21.681505874700164,
        "standard_error": 0.19975506067170648,
        "digitised": 32
       },
       "1000": {
-       "model": 22.813494681286368,
+       "model": 22.817625799277174,
        "standard_error": 0.4181668224040879,
        "digitised": 23
       }
@@ -3307,17 +3307,17 @@
     {
      "design": "4 No lenses",
      "paper_curve": "No lenses",
-     "worst_difference_points": 4.2311342497617375,
-     "rms_difference_points": 2.746662796366118,
+     "worst_difference_points": 4.233132554473057,
+     "rms_difference_points": 2.7469826199952654,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 10.880188712963484,
+       "model": 10.879375533601658,
        "standard_error": 0.1179143570654846,
        "digitised": 12
       },
       "1000": {
-       "model": 2.3035711799258456,
+       "model": 2.3005282179594104,
        "standard_error": 0.21178339811180508,
        "digitised": 1
       }
@@ -3326,17 +3326,17 @@
     {
      "design": "5 Lens 2 only, \u00d823 aperture (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.393180756385775,
-     "rms_difference_points": 19.33724305129963,
+     "worst_difference_points": 21.39238429120202,
+     "rms_difference_points": 19.336420767838494,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.50227346916381,
+       "model": 87.5025409602797,
        "standard_error": 0.10708234009578832,
        "digitised": 67
       },
       "1000": {
-       "model": 43.72718558059682,
+       "model": 43.72393661384487,
        "standard_error": 0.2969091606857619,
        "digitised": 28
       }
@@ -3345,17 +3345,17 @@
     {
      "design": "6 Lens 1 only, \u00d823 aperture (sensitivity)",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -10.917271307616517,
-     "rms_difference_points": 7.838539053311734,
+     "worst_difference_points": -10.916127983087371,
+     "rms_difference_points": 7.838725992649933,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 21.082728692383483,
+       "model": 21.08387201691263,
        "standard_error": 0.13995330048306942,
        "digitised": 32
       },
       "1000": {
-       "model": 19.761787604696824,
+       "model": 19.76647206005004,
        "standard_error": 0.4676674069223108,
        "digitised": 23
       }
@@ -3364,17 +3364,17 @@
     {
      "design": "7 No lenses, \u00d823 aperture (sensitivity)",
      "paper_curve": "No lenses",
-     "worst_difference_points": 4.2311342497617375,
-     "rms_difference_points": 2.746662796366118,
+     "worst_difference_points": 4.233132554473057,
+     "rms_difference_points": 2.7469826199952654,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 10.880188712963484,
+       "model": 10.879375533601658,
        "standard_error": 0.1179143570654846,
        "digitised": 12
       },
       "1000": {
-       "model": 2.3035711799258456,
+       "model": 2.3005282179594104,
        "standard_error": 0.21178339811180508,
        "digitised": 1
       }
@@ -3383,17 +3383,17 @@
     {
      "design": "8 Optimised, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Optimised",
-     "worst_difference_points": -2.199832068805833,
-     "rms_difference_points": 1.1467865801436996,
+     "worst_difference_points": -2.1994145627515564,
+     "rms_difference_points": 1.1462212703351333,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 64.80016793119417,
+       "model": 64.80058543724844,
        "standard_error": 0.14138278708614,
        "digitised": 67
       },
       "1000": {
-       "model": 57.206616035044156,
+       "model": 57.20739505143175,
        "standard_error": 0.26354330737161574,
        "digitised": 58
       }
@@ -3402,17 +3402,17 @@
     {
      "design": "9 Lens 2 only, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.202891913890085,
-     "rms_difference_points": 18.904587885740384,
+     "worst_difference_points": 21.20217804796181,
+     "rms_difference_points": 18.903601908646063,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.41682664548453,
+       "model": 87.41716469488149,
        "standard_error": 0.09997326280609227,
        "digitised": 67
       },
       "1000": {
-       "model": 43.0754510740761,
+       "model": 43.07061440088963,
        "standard_error": 0.33975491206669756,
        "digitised": 28
       }
@@ -3421,17 +3421,17 @@
     {
      "design": "10 Lens 1 only, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -10.600622903197078,
-     "rms_difference_points": 6.968386868421069,
+     "worst_difference_points": -10.599016140179696,
+     "rms_difference_points": 6.968548492254845,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 21.399377096802922,
+       "model": 21.400983859820304,
        "standard_error": 0.20272300986621217,
        "digitised": 32
       },
       "1000": {
-       "model": 22.71650201629399,
+       "model": 22.72032249096469,
        "standard_error": 0.3945915928451448,
        "digitised": 23
       }
@@ -3440,17 +3440,17 @@
     {
      "design": "11 No lenses, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "No lenses",
-     "worst_difference_points": 4.24737986533958,
-     "rms_difference_points": 2.7544827793711986,
+     "worst_difference_points": 4.249302664025549,
+     "rms_difference_points": 2.7548079776167635,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 10.908630994946796,
+       "model": 10.9078342887344,
        "standard_error": 0.11752880647133124,
        "digitised": 12
       },
       "1000": {
-       "model": 2.3035711799258456,
+       "model": 2.3005282179594104,
        "standard_error": 0.21178339811180508,
        "digitised": 1
       }
@@ -3459,17 +3459,17 @@
     {
      "design": "12 Lens 2 only, plano first (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 12.839677503752668,
-     "rms_difference_points": 6.929089682210145,
+     "worst_difference_points": 12.839004756677639,
+     "rms_difference_points": 6.928534264763993,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 79.83967750375267,
+       "model": 79.83900475667764,
        "standard_error": 0.08697947966669342,
        "digitised": 67
       },
       "1000": {
-       "model": 24.280146260685992,
+       "model": 24.277175423964415,
        "standard_error": 0.33916445955763125,
        "digitised": 28
       }
@@ -3979,49 +3979,49 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 6.089019775390625,
       "Fig. 6b Detector": 3.4862060546875,
-      "Fig. 6c Lens 2 only": 21.393180756385775,
-      "Fig. 6c HC125": 27.368815773803263,
-      "Fig. 6c Lens 1 only": -10.32005149117354,
+      "Fig. 6c Lens 2 only": 21.39238429120202,
+      "Fig. 6c HC125": 27.368134325324235,
+      "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
-      "Fig. 6c Optimised": -1.3579631310643805,
-      "Fig. 6c No lenses": 4.2311342497617375,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4567678685097567
+      "Fig. 6c Optimised": -1.3578485181119646,
+      "Fig. 6c No lenses": 4.233132554473057,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.3579631310643805,
-       "rms": 0.8329232898639741,
+       "worst": -1.3578485181119646,
+       "rms": 0.8322417378945035,
        "passed": true
       },
       "Lens 2 only": {
-       "worst": 21.393180756385775,
-       "rms": 19.33724305129963,
+       "worst": 21.39238429120202,
+       "rms": 19.336420767838494,
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.32005149117354,
-       "rms": 6.760538316218355,
+       "worst": -10.318494125299836,
+       "rms": 6.760710578898951,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -4083,9 +4083,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
@@ -4093,7 +4093,7 @@
       "Fig. 6b Detector": 6.012298583984375,
       "Fig. 6c Optimised": 13.119526771557503,
       "Fig. 6c Lens 2 only": 21.597508671166977,
-      "Fig. 6c HC125": 27.368815773803263,
+      "Fig. 6c HC125": 27.368134325324235,
       "Fig. 6c No lenses": 6.614181186077536,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
@@ -4114,8 +4114,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
@@ -4189,9 +4189,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
@@ -4199,7 +4199,7 @@
       "Fig. 6b Detector": 6.012298583984375,
       "Fig. 6c Optimised": 13.119526771557503,
       "Fig. 6c Lens 2 only": 14.501809163719159,
-      "Fig. 6c HC125": 27.368815773803263,
+      "Fig. 6c HC125": 27.368134325324235,
       "Fig. 6c No lenses": 6.614181186077536,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
@@ -4220,8 +4220,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
@@ -4284,29 +4284,29 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 6.089019775390625,
       "Fig. 6b Detector": 3.4862060546875,
       "Fig. 6c Lens 2 only": -63.914257836321504,
-      "Fig. 6c HC125": 27.368815773803263,
-      "Fig. 6c Lens 1 only": -10.32005149117354,
+      "Fig. 6c HC125": 27.368134325324235,
+      "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
-      "Fig. 6c Optimised": -1.3579631310643805,
-      "Fig. 6c No lenses": 4.2311342497617375,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4567678685097567
+      "Fig. 6c Optimised": -1.3578485181119646,
+      "Fig. 6c No lenses": 4.233132554473057,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.3579631310643805,
-       "rms": 0.8329232898639741,
+       "worst": -1.3578485181119646,
+       "rms": 0.8322417378945035,
        "passed": true
       },
       "Lens 2 only": {
@@ -4315,18 +4315,18 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.32005149117354,
-       "rms": 6.760538316218355,
+       "worst": -10.318494125299836,
+       "rms": 6.760710578898951,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -4379,29 +4379,29 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 6.089019775390625,
       "Fig. 6b Detector": 3.4862060546875,
       "Fig. 6c Lens 2 only": -63.963044273691914,
-      "Fig. 6c HC125": 27.368815773803263,
-      "Fig. 6c Lens 1 only": -10.32005149117354,
+      "Fig. 6c HC125": 27.368134325324235,
+      "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
-      "Fig. 6c Optimised": -1.3579631310643805,
-      "Fig. 6c No lenses": 4.2311342497617375,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4567678685097567
+      "Fig. 6c Optimised": -1.3578485181119646,
+      "Fig. 6c No lenses": 4.233132554473057,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.3579631310643805,
-       "rms": 0.8329232898639741,
+       "worst": -1.3578485181119646,
+       "rms": 0.8322417378945035,
        "passed": true
       },
       "Lens 2 only": {
@@ -4410,18 +4410,18 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.32005149117354,
-       "rms": 6.760538316218355,
+       "worst": -10.318494125299836,
+       "rms": 6.760710578898951,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -4474,34 +4474,34 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 6.089019775390625,
       "Fig. 6b Detector": 3.4862060546875,
-      "Fig. 6c Lens 2 only": 21.393180756385775,
+      "Fig. 6c Lens 2 only": 21.39238429120202,
       "Fig. 6c HC125": 27.368134325324235,
-      "Fig. 6c Lens 1 only": -10.32005149117354,
+      "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
-      "Fig. 6c Optimised": -1.3579631310643805,
-      "Fig. 6c No lenses": 4.2311342497617375,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4567678685097567
+      "Fig. 6c Optimised": -1.3578485181119646,
+      "Fig. 6c No lenses": 4.233132554473057,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.3579631310643805,
-       "rms": 0.8329232898639741,
+       "worst": -1.3578485181119646,
+       "rms": 0.8322417378945035,
        "passed": true
       },
       "Lens 2 only": {
-       "worst": 21.393180756385775,
-       "rms": 19.33724305129963,
+       "worst": 21.39238429120202,
+       "rms": 19.336420767838494,
        "passed": false
       },
       "HC125": {
@@ -4510,13 +4510,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.32005149117354,
-       "rms": 6.760538316218355,
+       "worst": -10.318494125299836,
+       "rms": 6.760710578898951,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -4569,34 +4569,34 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 6.089019775390625,
       "Fig. 6b Detector": 3.4862060546875,
-      "Fig. 6c Lens 2 only": 21.393180756385775,
+      "Fig. 6c Lens 2 only": 21.39238429120202,
       "Fig. 6c HC125": 27.368134325324235,
-      "Fig. 6c Lens 1 only": -10.32005149117354,
+      "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
-      "Fig. 6c Optimised": -1.3579631310643805,
-      "Fig. 6c No lenses": 4.2311342497617375,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4567678685097567
+      "Fig. 6c Optimised": -1.3578485181119646,
+      "Fig. 6c No lenses": 4.233132554473057,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.3579631310643805,
-       "rms": 0.8329232898639741,
+       "worst": -1.3578485181119646,
+       "rms": 0.8322417378945035,
        "passed": true
       },
       "Lens 2 only": {
-       "worst": 21.393180756385775,
-       "rms": 19.33724305129963,
+       "worst": 21.39238429120202,
+       "rms": 19.336420767838494,
        "passed": false
       },
       "HC125": {
@@ -4605,13 +4605,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.32005149117354,
-       "rms": 6.760538316218355,
+       "worst": -10.318494125299836,
+       "rms": 6.760710578898951,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -4664,34 +4664,34 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 6.089019775390625,
       "Fig. 6b Detector": 3.4862060546875,
-      "Fig. 6c Lens 2 only": 21.393180756385775,
+      "Fig. 6c Lens 2 only": 21.39238429120202,
       "Fig. 6c HC125": 27.368134325324235,
-      "Fig. 6c Lens 1 only": -10.32005149117354,
+      "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
-      "Fig. 6c Optimised": -1.3579631310643805,
-      "Fig. 6c No lenses": 4.2311342497617375,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4567678685097567
+      "Fig. 6c Optimised": -1.3578485181119646,
+      "Fig. 6c No lenses": 4.233132554473057,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.3579631310643805,
-       "rms": 0.8329232898639741,
+       "worst": -1.3578485181119646,
+       "rms": 0.8322417378945035,
        "passed": true
       },
       "Lens 2 only": {
-       "worst": 21.393180756385775,
-       "rms": 19.33724305129963,
+       "worst": 21.39238429120202,
+       "rms": 19.336420767838494,
        "passed": false
       },
       "HC125": {
@@ -4700,13 +4700,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.32005149117354,
-       "rms": 6.760538316218355,
+       "worst": -10.318494125299836,
+       "rms": 6.760710578898951,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -4769,9 +4769,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
@@ -4865,23 +4865,23 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 5.17730712890625,
       "Fig. 6b Detector": 3.312255859375,
-      "Fig. 6c Lens 2 only": 21.393180756385775,
-      "Fig. 6c HC125": 27.368815773803263,
+      "Fig. 6c Lens 2 only": 21.39238429120202,
+      "Fig. 6c HC125": 27.368134325324235,
       "Fig. 6c Lens 1 only": -10.944586738220107,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
       "Fig. 6c Optimised": -2.004268813269917,
-      "Fig. 6c No lenses": 4.2311342497617375,
+      "Fig. 6c No lenses": 4.233132554473057,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -0.9580980843912151
      },
      "fig_6c": {
@@ -4891,13 +4891,13 @@
        "passed": true
       },
       "Lens 2 only": {
-       "worst": 21.393180756385775,
-       "rms": 19.33724305129963,
+       "worst": 21.39238429120202,
+       "rms": 19.336420767838494,
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
@@ -4906,8 +4906,8 @@
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -4961,23 +4961,23 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 5.718994140625,
       "Fig. 6b Detector": 3.48162841796875,
-      "Fig. 6c Lens 2 only": 21.393180756385775,
-      "Fig. 6c HC125": 27.368815773803263,
+      "Fig. 6c Lens 2 only": 21.39238429120202,
+      "Fig. 6c HC125": 27.368134325324235,
       "Fig. 6c Lens 1 only": -10.432329145830792,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
       "Fig. 6c Optimised": -1.3619140545594917,
-      "Fig. 6c No lenses": 4.2311342497617375,
+      "Fig. 6c No lenses": 4.233132554473057,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.415819472751573
      },
      "fig_6c": {
@@ -4987,13 +4987,13 @@
        "passed": true
       },
       "Lens 2 only": {
-       "worst": 21.393180756385775,
-       "rms": 19.33724305129963,
+       "worst": 21.39238429120202,
+       "rms": 19.336420767838494,
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
@@ -5002,8 +5002,8 @@
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -5057,23 +5057,23 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 6.089019775390625,
       "Fig. 6b Detector": 3.4862060546875,
-      "Fig. 6c Lens 2 only": 21.393180756385775,
-      "Fig. 6c HC125": 27.368815773803263,
+      "Fig. 6c Lens 2 only": 21.39238429120202,
+      "Fig. 6c HC125": 27.368134325324235,
       "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
       "Fig. 6c Optimised": -1.3578485181119646,
-      "Fig. 6c No lenses": 4.2311342497617375,
+      "Fig. 6c No lenses": 4.233132554473057,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
@@ -5083,13 +5083,13 @@
        "passed": true
       },
       "Lens 2 only": {
-       "worst": 21.393180756385775,
-       "rms": 19.33724305129963,
+       "worst": 21.39238429120202,
+       "rms": 19.336420767838494,
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
@@ -5098,8 +5098,8 @@
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -5161,9 +5161,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
@@ -5171,7 +5171,7 @@
       "Fig. 6b Detector": 5.676605224609375,
       "Fig. 6c Optimised": 11.842948327031749,
       "Fig. 6c Lens 2 only": 21.597508671166977,
-      "Fig. 6c HC125": 27.368815773803263,
+      "Fig. 6c HC125": 27.368134325324235,
       "Fig. 6c No lenses": 6.614181186077536,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
@@ -5192,8 +5192,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
@@ -5265,9 +5265,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
@@ -5275,7 +5275,7 @@
       "Fig. 6b Detector": 5.973388671875,
       "Fig. 6c Optimised": 12.985364068788883,
       "Fig. 6c Lens 2 only": 21.597508671166977,
-      "Fig. 6c HC125": 27.368815773803263,
+      "Fig. 6c HC125": 27.368134325324235,
       "Fig. 6c No lenses": 6.614181186077536,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
@@ -5296,8 +5296,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
@@ -5369,9 +5369,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
@@ -5379,7 +5379,7 @@
       "Fig. 6b Detector": 6.012298583984375,
       "Fig. 6c Optimised": 13.119526771557503,
       "Fig. 6c Lens 2 only": 21.597508671166977,
-      "Fig. 6c HC125": 27.368815773803263,
+      "Fig. 6c HC125": 27.368134325324235,
       "Fig. 6c No lenses": 6.614181186077536,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
@@ -5400,8 +5400,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
@@ -5464,34 +5464,34 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 6.089019775390625,
       "Fig. 6b Detector": 3.4862060546875,
-      "Fig. 6c Lens 2 only": 21.393180756385775,
+      "Fig. 6c Lens 2 only": 21.39238429120202,
       "Fig. 6c HC125": 41.95402514543066,
-      "Fig. 6c Lens 1 only": -10.32005149117354,
+      "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
-      "Fig. 6c Optimised": -1.3579631310643805,
-      "Fig. 6c No lenses": 4.2311342497617375,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4567678685097567
+      "Fig. 6c Optimised": -1.3578485181119646,
+      "Fig. 6c No lenses": 4.233132554473057,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.3579631310643805,
-       "rms": 0.8329232898639741,
+       "worst": -1.3578485181119646,
+       "rms": 0.8322417378945035,
        "passed": true
       },
       "Lens 2 only": {
-       "worst": 21.393180756385775,
-       "rms": 19.33724305129963,
+       "worst": 21.39238429120202,
+       "rms": 19.336420767838494,
        "passed": false
       },
       "HC125": {
@@ -5500,13 +5500,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.32005149117354,
-       "rms": 6.760538316218355,
+       "worst": -10.318494125299836,
+       "rms": 6.760710578898951,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -5562,29 +5562,29 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
       "Fig. 6b Lens 2": 6.089019775390625,
       "Fig. 6b Detector": 3.4862060546875,
       "Fig. 6c Lens 2 only": 41.80817347789825,
-      "Fig. 6c HC125": 27.368815773803263,
-      "Fig. 6c Lens 1 only": -10.32005149117354,
+      "Fig. 6c HC125": 27.368134325324235,
+      "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
-      "Fig. 6c Optimised": -1.3579631310643805,
-      "Fig. 6c No lenses": 4.2311342497617375,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4567678685097567
+      "Fig. 6c Optimised": -1.3578485181119646,
+      "Fig. 6c No lenses": 4.233132554473057,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.3579631310643805,
-       "rms": 0.8329232898639741,
+       "worst": -1.3578485181119646,
+       "rms": 0.8322417378945035,
        "passed": true
       },
       "Lens 2 only": {
@@ -5593,18 +5593,18 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.368815773803263,
-       "rms": 18.904960501641533,
+       "worst": 27.368134325324235,
+       "rms": 18.90432277843334,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.32005149117354,
-       "rms": 6.760538316218355,
+       "worst": -10.318494125299836,
+       "rms": 6.760710578898951,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -5661,9 +5661,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.0650634765625,
       "Fig. 5a OBA, l_s 75 \u00b5m": 5.867095947265625,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.456695556640625,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.10506140559339,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.273123273350166,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.382914394615128,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.104499703966837,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.274112404772168,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.3814289685849275,
       "Fig. 6b OBA": 5.456695556640625,
       "Fig. 6b Dichroic": 5.036267089843751,
       "Fig. 6b Lens 1": 5.089019775390625,
@@ -5671,19 +5671,19 @@
       "Fig. 6b Detector": 3.4862060546875,
       "Fig. 6c Lens 2 only": 41.80817347789825,
       "Fig. 6c HC125": 41.95402514543066,
-      "Fig. 6c Lens 1 only": -10.32005149117354,
+      "Fig. 6c Lens 1 only": -10.318494125299836,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.215240478515625,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8436370849609354,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3440063476562507,
       "Fig. 6b OFA": 0.54876708984375,
-      "Fig. 6c Optimised": -1.3579631310643805,
-      "Fig. 6c No lenses": 4.2311342497617375,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4567678685097567
+      "Fig. 6c Optimised": -1.3578485181119646,
+      "Fig. 6c No lenses": 4.233132554473057,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.4525986667453283
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.3579631310643805,
-       "rms": 0.8329232898639741,
+       "worst": -1.3578485181119646,
+       "rms": 0.8322417378945035,
        "passed": true
       },
       "Lens 2 only": {
@@ -5697,13 +5697,13 @@
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.32005149117354,
-       "rms": 6.760538316218355,
+       "worst": -10.318494125299836,
+       "rms": 6.760710578898951,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.2311342497617375,
-       "rms": 2.746662796366118,
+       "worst": 4.233132554473057,
+       "rms": 2.7469826199952654,
        "passed": true
       }
      }
@@ -5711,9 +5711,9 @@
    ]
   },
   "full": {
-   "committed_run_raycrafter_pin": "fad9b4a11a28f9ba2a03e75b69450811e3fd8fcc",
+   "committed_run_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
    "new_runs_raycrafter_pin": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
-   "design_0_change_points": 0.004105642236407192,
+   "design_0_change_points": 0.0,
    "photons_per_depth": 524288,
    "replicates": 4,
    "largest_standard_error_points": {
@@ -5739,24 +5739,24 @@
     "32 Lens 1 only, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.35123233522965824
    },
    "constant_factor_clue": [
-    0.695647337584674,
-    0.7483590458243394
+    0.6956480304955528,
+    0.7483595878242331
    ],
    "designs": [
     {
      "design": "0 Optimised (paper)",
      "paper_curve": "Optimised",
-     "worst_difference_points": -8.444560459210692,
-     "rms_difference_points": 4.650376810324647,
+     "worst_difference_points": -8.444416307926055,
+     "rms_difference_points": 4.650091821035975,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 58.55543954078931,
+       "model": 58.555583692073945,
        "standard_error": 0.06585471333031258,
        "digitised": 67
       },
       "1000": {
-       "model": 57.95969811227759,
+       "model": 57.95916941722987,
        "standard_error": 0.21016937579671852,
        "digitised": 58
       }
@@ -5765,17 +5765,17 @@
     {
      "design": "1 Lens 2 only",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.0404265200724,
-     "rms_difference_points": 18.50777202531024,
+     "worst_difference_points": 21.04064131245339,
+     "rms_difference_points": 18.507533136382047,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.68810962720762,
+       "model": 87.68802228412255,
        "standard_error": 0.03569078571531025,
        "digitised": 67
       },
       "1000": {
-       "model": 43.37151905743556,
+       "model": 43.3715792598802,
        "standard_error": 0.2179460811603346,
        "digitised": 28
       }
@@ -5784,17 +5784,17 @@
     {
      "design": "2 HC125",
      "paper_curve": "HC125",
-     "worst_difference_points": 27.52044684580798,
-     "rms_difference_points": 17.85907109588066,
+     "worst_difference_points": 27.52038490757154,
+     "rms_difference_points": 17.859152818319682,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 85.52044684580798,
+       "model": 85.52038490757154,
        "standard_error": 0.03888194293648936,
        "digitised": 58
       },
       "1000": {
-       "model": 31.956963509610283,
+       "model": 31.95717853338223,
        "standard_error": 0.40569714257923245,
        "digitised": 25
       }
@@ -5803,17 +5803,17 @@
     {
      "design": "3 Lens 1 only",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -7.944296051396478,
-     "rms_difference_points": 4.919542016975416,
+     "worst_difference_points": -7.944289693593316,
+     "rms_difference_points": 4.919476897645,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 24.055703948603522,
+       "model": 24.055710306406684,
        "standard_error": 0.04676187014570585,
        "digitised": 32
       },
       "1000": {
-       "model": 24.715040836984834,
+       "model": 24.71490194023856,
        "standard_error": 0.16867009401373972,
        "digitised": 23
       }
@@ -5822,17 +5822,17 @@
     {
      "design": "4 No lenses",
      "paper_curve": "No lenses",
-     "worst_difference_points": -5.153768970882278,
-     "rms_difference_points": 2.4604389388196775,
+     "worst_difference_points": -5.153709799949354,
+     "rms_difference_points": 2.4605041210218275,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 6.846231029117722,
+       "model": 6.846290200050646,
        "standard_error": 0.015274977547273657,
        "digitised": 12
       },
       "1000": {
-       "model": 2.289536382558887,
+       "model": 2.289516424791743,
        "standard_error": 0.08236370102988756,
        "digitised": 1
       }
@@ -5841,17 +5841,17 @@
     {
      "design": "5 Lens 2 only, \u00d823 aperture (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.0404265200724,
-     "rms_difference_points": 18.50777202531024,
+     "worst_difference_points": 21.04064131245339,
+     "rms_difference_points": 18.507533136382047,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.68810962720762,
+       "model": 87.68802228412255,
        "standard_error": 0.03569078571531025,
        "digitised": 67
       },
       "1000": {
-       "model": 43.37151905743556,
+       "model": 43.3715792598802,
        "standard_error": 0.2179460811603346,
        "digitised": 28
       }
@@ -5860,17 +5860,17 @@
     {
      "design": "6 Lens 1 only, \u00d823 aperture (sensitivity)",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -8.510557559690543,
-     "rms_difference_points": 5.761298846282147,
+     "worst_difference_points": -8.510508989617627,
+     "rms_difference_points": 5.761375682525373,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 23.489442440309457,
+       "model": 23.489491010382373,
        "standard_error": 0.04100807326110795,
        "digitised": 32
       },
       "1000": {
-       "model": 21.299236171900297,
+       "model": 21.298964391121356,
        "standard_error": 0.12738335003561588,
        "digitised": 23
       }
@@ -5879,17 +5879,17 @@
     {
      "design": "7 No lenses, \u00d823 aperture (sensitivity)",
      "paper_curve": "No lenses",
-     "worst_difference_points": -5.153768970882278,
-     "rms_difference_points": 2.4604389388196775,
+     "worst_difference_points": -5.153709799949354,
+     "rms_difference_points": 2.4605041210218275,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 6.846231029117722,
+       "model": 6.846290200050646,
        "standard_error": 0.015274977547273657,
        "digitised": 12
       },
       "1000": {
-       "model": 2.289536382558887,
+       "model": 2.289516424791743,
        "standard_error": 0.08236370102988756,
        "digitised": 1
       }
@@ -5898,17 +5898,17 @@
     {
      "design": "8 Optimised, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Optimised",
-     "worst_difference_points": -9.443253513753042,
-     "rms_difference_points": 5.565845760724686,
+     "worst_difference_points": -9.443150164598634,
+     "rms_difference_points": 5.56571077725752,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 57.55674648624696,
+       "model": 57.556849835401366,
        "standard_error": 0.06337866474206849,
        "digitised": 67
       },
       "1000": {
-       "model": 56.27617726482548,
+       "model": 56.27565009343183,
        "standard_error": 0.2128890354544591,
        "digitised": 58
       }
@@ -5917,17 +5917,17 @@
     {
      "design": "9 Lens 2 only, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 20.840875205548528,
-     "rms_difference_points": 18.051294310907203,
+     "worst_difference_points": 20.841163310961974,
+     "rms_difference_points": 18.051109737459353,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.56759708832519,
+       "model": 87.56748543935173,
        "standard_error": 0.04279811138841989,
        "digitised": 67
       },
       "1000": {
-       "model": 42.64510335888316,
+       "model": 42.64508129442378,
        "standard_error": 0.24871423364175244,
        "digitised": 28
       }
@@ -5936,17 +5936,17 @@
     {
      "design": "10 Lens 1 only, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -8.275555488738743,
-     "rms_difference_points": 5.13581554868889,
+     "worst_difference_points": -8.275512788047607,
+     "rms_difference_points": 5.135696523947379,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 23.724444511261257,
+       "model": 23.724487211952393,
        "standard_error": 0.044890672340423515,
        "digitised": 32
       },
       "1000": {
-       "model": 24.554327774149446,
+       "model": 24.554234120954927,
        "standard_error": 0.16986874331300675,
        "digitised": 23
       }
@@ -5955,17 +5955,17 @@
     {
      "design": "11 No lenses, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "No lenses",
-     "worst_difference_points": -5.152757546612147,
-     "rms_difference_points": 2.4584327275110804,
+     "worst_difference_points": -5.152696885287415,
+     "rms_difference_points": 2.4584990578383477,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 6.847242453387853,
+       "model": 6.847303114712585,
        "standard_error": 0.01606435943117037,
        "digitised": 12
       },
       "1000": {
-       "model": 2.287779681814796,
+       "model": 2.2877700354517034,
        "standard_error": 0.08310985259309903,
        "digitised": 1
       }
@@ -5974,17 +5974,17 @@
     {
      "design": "12 Lens 2 only, plano first (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": -8.31074186427417,
-     "rms_difference_points": 6.24831612060663,
+     "worst_difference_points": -8.310711572550005,
+     "rms_difference_points": 6.2484701379856835,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 58.68925813572583,
+       "model": 58.689288427449995,
        "standard_error": 0.013720967694011307,
        "digitised": 67
       },
       "1000": {
-       "model": 23.375181190755374,
+       "model": 23.375421316428284,
        "standard_error": 0.35622333277493484,
        "digitised": 28
       }
@@ -6173,49 +6173,49 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.054242324829101,
       "Fig. 5a OBA, l_s 75 \u00b5m": 6.045051574707031,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.470848083496094,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.22253187997336,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.343437491408963,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.400949109399832,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.22258283644048,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.343485000455914,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.400988456366463,
       "Fig. 6b OBA": 5.4620361328125,
       "Fig. 6b Dichroic": 5.094631958007813,
       "Fig. 6b Lens 1": 5.150627136230469,
       "Fig. 6b Lens 2": 6.150627136230469,
-      "Fig. 6c Optimised": -8.444560459210692,
-      "Fig. 6c Lens 2 only": 21.0404265200724,
-      "Fig. 6c HC125": 27.52044684580798,
-      "Fig. 6c Lens 1 only": -7.944296051396478,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.415438576192534,
+      "Fig. 6c Optimised": -8.444416307926055,
+      "Fig. 6c Lens 2 only": 21.04064131245339,
+      "Fig. 6c HC125": 27.52038490757154,
+      "Fig. 6c Lens 1 only": -7.944289693593316,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -12.414292007925551,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.2835464477539062,
       "Fig. 5a OFA, l_s 75 \u00b5m": 2.043670654296875,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.4766052246093757,
       "Fig. 6b OFA": 1.5264968872070312,
       "Fig. 6b Detector": 2.1064300537109375,
-      "Fig. 6c No lenses": -5.153768970882278
+      "Fig. 6c No lenses": -5.153709799949354
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -8.444560459210692,
-       "rms": 4.650376810324647,
+       "worst": -8.444416307926055,
+       "rms": 4.650091821035975,
        "passed": false
       },
       "Lens 2 only": {
-       "worst": 21.0404265200724,
-       "rms": 18.50777202531024,
+       "worst": 21.04064131245339,
+       "rms": 18.507533136382047,
        "passed": false
       },
       "HC125": {
-       "worst": 27.52044684580798,
-       "rms": 17.85907109588066,
+       "worst": 27.52038490757154,
+       "rms": 17.859152818319682,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -7.944296051396478,
-       "rms": 4.919542016975416,
+       "worst": -7.944289693593316,
+       "rms": 4.919476897645,
        "passed": false
       },
       "No lenses": {
-       "worst": -5.153768970882278,
-       "rms": 2.4604389388196775,
+       "worst": -5.153709799949354,
+       "rms": 2.4605041210218275,
        "passed": true
       }
      }
@@ -6277,9 +6277,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.054242324829101,
       "Fig. 5a OBA, l_s 75 \u00b5m": 6.045051574707031,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.470848083496094,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.22253187997336,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.343437491408963,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.400949109399832,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.22258283644048,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.343485000455914,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.400988456366463,
       "Fig. 6b OBA": 5.4620361328125,
       "Fig. 6b Dichroic": 5.094631958007813,
       "Fig. 6b Lens 1": 5.150627136230469,
@@ -6287,7 +6287,7 @@
       "Fig. 6b Detector": 4.790260314941406,
       "Fig. 6c Optimised": 10.117916208239464,
       "Fig. 6c Lens 2 only": 21.338926174496635,
-      "Fig. 6c HC125": 27.52044684580798,
+      "Fig. 6c HC125": 27.52038490757154,
       "Fig. 6c Lens 1 only": 6.910410226855976,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -6.7479631004887,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.2835464477539062,
@@ -6308,8 +6308,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.52044684580798,
-       "rms": 17.85907109588066,
+       "worst": 27.52038490757154,
+       "rms": 17.859152818319682,
        "passed": false
       },
       "Lens 1 only": {
@@ -6381,9 +6381,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.054242324829101,
       "Fig. 5a OBA, l_s 75 \u00b5m": 6.045051574707031,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.470848083496094,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.22253187997336,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.343437491408963,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.400949109399832,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.22258283644048,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.343485000455914,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.400988456366463,
       "Fig. 6b OBA": 5.4620361328125,
       "Fig. 6b Dichroic": 5.094631958007813,
       "Fig. 6b Lens 1": 5.150627136230469,
@@ -6391,7 +6391,7 @@
       "Fig. 6b Detector": 4.790260314941406,
       "Fig. 6c Optimised": 10.117916208239464,
       "Fig. 6c Lens 2 only": -6.019743379271613,
-      "Fig. 6c HC125": 27.52044684580798,
+      "Fig. 6c HC125": 27.52038490757154,
       "Fig. 6c Lens 1 only": 6.910410226855976,
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -6.7479631004887,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.2835464477539062,
@@ -6412,8 +6412,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.52044684580798,
-       "rms": 17.85907109588066,
+       "worst": 27.52038490757154,
+       "rms": 17.859152818319682,
        "passed": false
       },
       "Lens 1 only": {
@@ -6485,9 +6485,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.054242324829101,
       "Fig. 5a OBA, l_s 75 \u00b5m": 6.045051574707031,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.470848083496094,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.22253187997336,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.343437491408963,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.400949109399832,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.22258283644048,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.343485000455914,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.400988456366463,
       "Fig. 6b OBA": 5.4620361328125,
       "Fig. 6b Dichroic": 5.094631958007813,
       "Fig. 6b Lens 1": 5.150627136230469,
@@ -6495,7 +6495,7 @@
       "Fig. 6b Detector": 4.476692199707031,
       "Fig. 6c Optimised": 6.6962785114045715,
       "Fig. 6c Lens 2 only": 21.338926174496635,
-      "Fig. 6c HC125": 27.52044684580798,
+      "Fig. 6c HC125": 27.52038490757154,
       "Fig. 5a OFA, l_s 50 \u00b5m": 2.2835464477539062,
       "Fig. 5a OFA, l_s 75 \u00b5m": 2.043670654296875,
       "Fig. 5a OFA, l_s 100 \u00b5m": 2.4766052246093757,
@@ -6516,8 +6516,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.52044684580798,
-       "rms": 17.85907109588066,
+       "worst": 27.52038490757154,
+       "rms": 17.859152818319682,
        "passed": false
       },
       "Lens 1 only": {
@@ -6535,9 +6535,9 @@
    ]
   },
   "full_patent_wd": {
-   "committed_run_raycrafter_pin": "fad9b4a11a28f9ba2a03e75b69450811e3fd8fcc",
+   "committed_run_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
    "new_runs_raycrafter_pin": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
-   "design_0_change_points": 0.0034248265100900177,
+   "design_0_change_points": 0.0,
    "photons_per_depth": 524288,
    "replicates": 4,
    "largest_standard_error_points": {
@@ -6563,24 +6563,24 @@
     "32 Lens 1 only, Dichroic 2 at 99.8 mm, square (sensitivity)": 0.34476059232214135
    },
    "constant_factor_clue": [
-    0.6952248703632846,
-    0.7479169458826505
+    0.6952249616938292,
+    0.7479172072318698
    ],
    "designs": [
     {
      "design": "0 Optimised (paper)",
      "paper_curve": "Optimised",
-     "worst_difference_points": -1.4710030705521149,
-     "rms_difference_points": 0.8782203055624414,
+     "worst_difference_points": -1.4709932371873151,
+     "rms_difference_points": 0.87771832685187,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 65.52899692944789,
+       "model": 65.52900676281268,
        "standard_error": 0.02782370901981961,
        "digitised": 67
       },
       "1000": {
-       "model": 59.07658601320961,
+       "model": 59.075970059365055,
        "standard_error": 0.22660068029871683,
        "digitised": 58
       }
@@ -6589,17 +6589,17 @@
     {
      "design": "1 Lens 2 only",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.34405780690591,
-     "rms_difference_points": 19.367221722105903,
+     "worst_difference_points": 21.344048450966696,
+     "rms_difference_points": 19.366828559455403,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.7413950512514,
+       "model": 87.74138352481056,
        "standard_error": 0.05414968458268064,
        "digitised": 67
       },
       "1000": {
-       "model": 44.52577897958841,
+       "model": 44.52550976512088,
        "standard_error": 0.31850795665686416,
        "digitised": 28
       }
@@ -6608,17 +6608,17 @@
     {
      "design": "2 HC125",
      "paper_curve": "HC125",
-     "worst_difference_points": 27.570998694876096,
-     "rms_difference_points": 18.927219533980193,
+     "worst_difference_points": 27.57096879328607,
+     "rms_difference_points": 18.927175051672627,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 85.5709986948761,
+       "model": 85.57096879328607,
        "standard_error": 0.04300976907908421,
        "digitised": 58
       },
       "1000": {
-       "model": 33.082756047721126,
+       "model": 33.08268089133614,
        "standard_error": 0.3876263865594631,
        "digitised": 25
       }
@@ -6627,17 +6627,17 @@
     {
      "design": "3 Lens 1 only",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -10.34885277481786,
-     "rms_difference_points": 6.782004073825805,
+     "worst_difference_points": -10.348814470789538,
+     "rms_difference_points": 6.781831865942498,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 21.65114722518214,
+       "model": 21.651185529210462,
        "standard_error": 0.031504122383530564,
        "digitised": 32
       },
       "1000": {
-       "model": 23.40058901246459,
+       "model": 23.40015486535318,
        "standard_error": 0.1875159581654587,
        "digitised": 23
       }
@@ -6646,17 +6646,17 @@
     {
      "design": "4 No lenses",
      "paper_curve": "No lenses",
-     "worst_difference_points": 4.224666746887037,
-     "rms_difference_points": 2.75845169623284,
+     "worst_difference_points": 4.224565065404841,
+     "rms_difference_points": 2.7585884559391634,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 10.785889277088229,
+       "model": 10.785871425079442,
        "standard_error": 0.012237784738688907,
        "digitised": 12
       },
       "1000": {
-       "model": 2.5348173590201957,
+       "model": 2.53462961369698,
        "standard_error": 0.07563270404104111,
        "digitised": 1
       }
@@ -6665,17 +6665,17 @@
     {
      "design": "5 Lens 2 only, \u00d823 aperture (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.34405780690591,
-     "rms_difference_points": 19.367221722105903,
+     "worst_difference_points": 21.344048450966696,
+     "rms_difference_points": 19.366828559455403,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.7413950512514,
+       "model": 87.74138352481056,
        "standard_error": 0.05414968458268064,
        "digitised": 67
       },
       "1000": {
-       "model": 44.52577897958841,
+       "model": 44.52550976512088,
        "standard_error": 0.31850795665686416,
        "digitised": 28
       }
@@ -6684,17 +6684,17 @@
     {
      "design": "6 Lens 1 only, \u00d823 aperture (sensitivity)",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -10.894790914090017,
-     "rms_difference_points": 7.751798506959261,
+     "worst_difference_points": -10.894728265297807,
+     "rms_difference_points": 7.751747806244792,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 21.105209085909983,
+       "model": 21.105271734702193,
        "standard_error": 0.026804624084825035,
        "digitised": 32
       },
       "1000": {
-       "model": 20.26716576829074,
+       "model": 20.26671255269724,
        "standard_error": 0.18375166818830455,
        "digitised": 23
       }
@@ -6703,17 +6703,17 @@
     {
      "design": "7 No lenses, \u00d823 aperture (sensitivity)",
      "paper_curve": "No lenses",
-     "worst_difference_points": 4.224666746887037,
-     "rms_difference_points": 2.75845169623284,
+     "worst_difference_points": 4.224565065404841,
+     "rms_difference_points": 2.7585884559391634,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 10.785889277088229,
+       "model": 10.785871425079442,
        "standard_error": 0.012237784738688907,
        "digitised": 12
       },
       "1000": {
-       "model": 2.5348173590201957,
+       "model": 2.53462961369698,
        "standard_error": 0.07563270404104111,
        "digitised": 1
       }
@@ -6722,17 +6722,17 @@
     {
      "design": "8 Optimised, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Optimised",
-     "worst_difference_points": -2.286698084931402,
-     "rms_difference_points": 1.2375677440106652,
+     "worst_difference_points": -2.2868084412939,
+     "rms_difference_points": 1.2376316104308038,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 64.7133019150686,
+       "model": 64.7131915587061,
        "standard_error": 0.06259982822480155,
        "digitised": 67
       },
       "1000": {
-       "model": 57.495153085933694,
+       "model": 57.4946227307924,
        "standard_error": 0.22863343578909695,
        "digitised": 58
       }
@@ -6741,17 +6741,17 @@
     {
      "design": "9 Lens 2 only, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 21.13905138113863,
-     "rms_difference_points": 18.946619080805394,
+     "worst_difference_points": 21.139063591893773,
+     "rms_difference_points": 18.946176117299235,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 87.63855868416816,
+       "model": 87.63851544039763,
        "standard_error": 0.061727077540273644,
        "digitised": 67
       },
       "1000": {
-       "model": 43.79629393823357,
+       "model": 43.79592187903295,
        "standard_error": 0.30169430568151745,
        "digitised": 28
       }
@@ -6760,17 +6760,17 @@
     {
      "design": "10 Lens 1 only, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "Lens 1 only",
-     "worst_difference_points": -10.625875860603351,
-     "rms_difference_points": 6.985504101445174,
+     "worst_difference_points": -10.625845351584779,
+     "rms_difference_points": 6.9853614806510596,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 21.37412413939665,
+       "model": 21.37415464841522,
        "standard_error": 0.02703566330046446,
        "digitised": 32
       },
       "1000": {
-       "model": 23.290487279733238,
+       "model": 23.290028391981416,
        "standard_error": 0.18646017306046855,
        "digitised": 23
       }
@@ -6779,17 +6779,17 @@
     {
      "design": "11 No lenses, bare \u00d85 cathode (sensitivity)",
      "paper_curve": "No lenses",
-     "worst_difference_points": 4.219593892659814,
-     "rms_difference_points": 2.754454758135348,
+     "worst_difference_points": 4.219498849969096,
+     "rms_difference_points": 2.754596569760413,
      "passed": true,
      "at_depth_um": {
       "0": {
-       "model": 10.796071276356338,
+       "model": 10.796056383932209,
        "standard_error": 0.0112688059497703,
        "digitised": 12
       },
       "1000": {
-       "model": 2.531375592310395,
+       "model": 2.5311881614041125,
        "standard_error": 0.07510672549591546,
        "digitised": 1
       }
@@ -6798,17 +6798,17 @@
     {
      "design": "12 Lens 2 only, plano first (sensitivity)",
      "paper_curve": "Lens 2 only",
-     "worst_difference_points": 13.019124497135692,
-     "rms_difference_points": 6.912995605071647,
+     "worst_difference_points": 13.019147722643197,
+     "rms_difference_points": 6.9134738186129985,
      "passed": false,
      "at_depth_um": {
       "0": {
-       "model": 80.01912449713569,
+       "model": 80.0191477226432,
        "standard_error": 0.06773951768959051,
        "digitised": 67
       },
       "1000": {
-       "model": 24.537643760669354,
+       "model": 24.537554848145916,
        "standard_error": 0.33652974892282017,
        "digitised": 28
       }
@@ -6995,49 +6995,49 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.1187004089355455,
       "Fig. 5a OBA, l_s 75 \u00b5m": 6.00823974609375,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.4731185913085945,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.208591143366505,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.326543800986641,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.394330433004868,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.208673091178653,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.326490766116748,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.394304396455297,
       "Fig. 6b OBA": 5.470619201660156,
       "Fig. 6b Dichroic": 4.991444396972657,
       "Fig. 6b Lens 1": 5.049346923828125,
       "Fig. 6b Lens 2": 6.049346923828125,
       "Fig. 6b Detector": 3.3418197631835938,
-      "Fig. 6c Lens 2 only": 21.34405780690591,
-      "Fig. 6c HC125": 27.570998694876096,
-      "Fig. 6c Lens 1 only": -10.34885277481786,
+      "Fig. 6c Lens 2 only": 21.344048450966696,
+      "Fig. 6c HC125": 27.57096879328607,
+      "Fig. 6c Lens 1 only": -10.348814470789538,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.0472030639648438,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8670272827148438,
       "Fig. 5a OFA, l_s 100 \u00b5m": 1.3392974853515618,
       "Fig. 6b OFA": 0.654815673828125,
-      "Fig. 6c Optimised": -1.4710030705521149,
-      "Fig. 6c No lenses": 4.224666746887037,
-      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.586185912328635
+      "Fig. 6c Optimised": -1.4709932371873151,
+      "Fig. 6c No lenses": 4.224565065404841,
+      "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": -3.585232412522653
      },
      "fig_6c": {
       "Optimised": {
-       "worst": -1.4710030705521149,
-       "rms": 0.8782203055624414,
+       "worst": -1.4709932371873151,
+       "rms": 0.87771832685187,
        "passed": true
       },
       "Lens 2 only": {
-       "worst": 21.34405780690591,
-       "rms": 19.367221722105903,
+       "worst": 21.344048450966696,
+       "rms": 19.366828559455403,
        "passed": false
       },
       "HC125": {
-       "worst": 27.570998694876096,
-       "rms": 18.927219533980193,
+       "worst": 27.57096879328607,
+       "rms": 18.927175051672627,
        "passed": false
       },
       "Lens 1 only": {
-       "worst": -10.34885277481786,
-       "rms": 6.782004073825805,
+       "worst": -10.348814470789538,
+       "rms": 6.781831865942498,
        "passed": false
       },
       "No lenses": {
-       "worst": 4.224666746887037,
-       "rms": 2.75845169623284,
+       "worst": 4.224565065404841,
+       "rms": 2.7585884559391634,
        "passed": true
       }
      }
@@ -7099,9 +7099,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.1187004089355455,
       "Fig. 5a OBA, l_s 75 \u00b5m": 6.00823974609375,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.4731185913085945,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.208591143366505,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.326543800986641,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.394330433004868,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.208673091178653,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.326490766116748,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.394304396455297,
       "Fig. 6b OBA": 5.470619201660156,
       "Fig. 6b Dichroic": 4.991444396972657,
       "Fig. 6b Lens 1": 5.049346923828125,
@@ -7109,7 +7109,7 @@
       "Fig. 6b Detector": 5.891181945800781,
       "Fig. 6c Optimised": 12.814430049702594,
       "Fig. 6c Lens 2 only": 21.61425576519916,
-      "Fig. 6c HC125": 27.570998694876096,
+      "Fig. 6c HC125": 27.57096879328607,
       "Fig. 6c No lenses": 6.5641433536319695,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.0472030639648438,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8670272827148438,
@@ -7130,8 +7130,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.570998694876096,
-       "rms": 18.927219533980193,
+       "worst": 27.57096879328607,
+       "rms": 18.927175051672627,
        "passed": false
       },
       "Lens 1 only": {
@@ -7205,9 +7205,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.1187004089355455,
       "Fig. 5a OBA, l_s 75 \u00b5m": 6.00823974609375,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.4731185913085945,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.208591143366505,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.326543800986641,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.394330433004868,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.208673091178653,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.326490766116748,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.394304396455297,
       "Fig. 6b OBA": 5.470619201660156,
       "Fig. 6b Dichroic": 4.991444396972657,
       "Fig. 6b Lens 1": 5.049346923828125,
@@ -7215,7 +7215,7 @@
       "Fig. 6b Detector": 5.891181945800781,
       "Fig. 6c Optimised": 12.814430049702594,
       "Fig. 6c Lens 2 only": 14.647722643200524,
-      "Fig. 6c HC125": 27.570998694876096,
+      "Fig. 6c HC125": 27.57096879328607,
       "Fig. 6c No lenses": 6.5641433536319695,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.0472030639648438,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8670272827148438,
@@ -7236,8 +7236,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.570998694876096,
-       "rms": 18.927219533980193,
+       "worst": 27.57096879328607,
+       "rms": 18.927175051672627,
        "passed": false
       },
       "Lens 1 only": {
@@ -7309,9 +7309,9 @@
       "Fig. 5a OBA, l_s 50 \u00b5m": 7.1187004089355455,
       "Fig. 5a OBA, l_s 75 \u00b5m": 6.00823974609375,
       "Fig. 5a OBA, l_s 100 \u00b5m": 5.4731185913085945,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.208591143366505,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.326543800986641,
-      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.394330433004868,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": 12.208673091178653,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": 9.326490766116748,
+      "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": 7.394304396455297,
       "Fig. 6b OBA": 5.470619201660156,
       "Fig. 6b Dichroic": 4.991444396972657,
       "Fig. 6b Lens 1": 5.049346923828125,
@@ -7319,7 +7319,7 @@
       "Fig. 6b Detector": 5.568077087402344,
       "Fig. 6c Optimised": 11.557606127271256,
       "Fig. 6c Lens 2 only": 21.61425576519916,
-      "Fig. 6c HC125": 27.570998694876096,
+      "Fig. 6c HC125": 27.57096879328607,
       "Fig. 6c No lenses": 6.5641433536319695,
       "Fig. 5a OFA, l_s 50 \u00b5m": 1.0472030639648438,
       "Fig. 5a OFA, l_s 75 \u00b5m": 0.8670272827148438,
@@ -7340,8 +7340,8 @@
        "passed": false
       },
       "HC125": {
-       "worst": 27.570998694876096,
-       "rms": 18.927219533980193,
+       "worst": 27.57096879328607,
+       "rms": 18.927175051672627,
        "passed": false
       },
       "Lens 1 only": {
@@ -7358,5 +7358,110 @@
     }
    ]
   }
+ },
+ "pin_check": [
+  {
+   "design": "0 Optimised (paper)",
+   "mode": "quick",
+   "before_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "now_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "largest_change_points": 0.0,
+   "largest_change_in_standard_errors": 0.0,
+   "at_0_um": [
+    58.49757673667205,
+    58.49757673667205
+   ],
+   "at_1000_um": [
+    58.08048659735483,
+    58.08048659735483
+   ]
+  },
+  {
+   "design": "19 Lens 2 only, plano first, 5 x 5 mm cathode (sensitivity)",
+   "mode": "quick",
+   "before_pin": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
+   "now_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "largest_change_points": 0.0,
+   "largest_change_in_standard_errors": 0.0,
+   "at_0_um": [
+    61.82552504038772,
+    61.82552504038772
+   ],
+   "at_1000_um": [
+    23.665039960393237,
+    23.665039960393237
+   ]
+  },
+  {
+   "design": "35 HC125, as close to the OBA as fits (sensitivity)",
+   "mode": "quick",
+   "before_pin": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
+   "now_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "largest_change_points": 0.0,
+   "largest_change_in_standard_errors": 0.0,
+   "at_0_um": [
+    92.10823909531503,
+    92.10823909531503
+   ],
+   "at_1000_um": [
+    64.4387863356673,
+    64.4387863356673
+   ]
+  },
+  {
+   "design": "0 Optimised (paper)",
+   "mode": "quick_patent_wd",
+   "before_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "now_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "largest_change_points": 0.0,
+   "largest_change_in_standard_errors": 0.0,
+   "at_0_um": [
+    65.64215148188804,
+    65.64215148188804
+   ],
+   "at_1000_um": [
+    59.09090909090909,
+    59.09090909090909
+   ]
+  },
+  {
+   "design": "19 Lens 2 only, plano first, 5 x 5 mm cathode (sensitivity)",
+   "mode": "quick_patent_wd",
+   "before_pin": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
+   "now_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "largest_change_points": 0.0,
+   "largest_change_in_standard_errors": 0.0,
+   "at_0_um": [
+    81.50180916371916,
+    81.50180916371916
+   ],
+   "at_1000_um": [
+    25.173755907700862,
+    25.173755907700862
+   ]
+  },
+  {
+   "design": "35 HC125, as close to the OBA as fits (sensitivity)",
+   "mode": "quick_patent_wd",
+   "before_pin": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
+   "now_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "largest_change_points": 0.0,
+   "largest_change_in_standard_errors": 0.0,
+   "at_0_um": [
+    92.18197341139164,
+    92.18197341139164
+   ],
+   "at_1000_um": [
+    65.56852932999722,
+    65.56852932999722
+   ]
+  }
+ ],
+ "raycrafter_pins": {
+  "footprint": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
+  "focus_scan": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
+  "dichroic_plane": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
+  "acceptance_angle": "b8c2c28e281595c5a20b5f167ec69decac8c13e7",
+  "pin_check": "597dc8550cc572b85187752fe08d9357d2cc8e87"
  }
 }

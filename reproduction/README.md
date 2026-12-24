@@ -90,6 +90,9 @@ the tables below.
   overshoots (Optimised +10.1 instead of −8.4; still 17 fails). The run that decides it is the
   square with #99's stated losses (AR lenses, the H7422's window), in #101. Lens 2 only turned plano
   first is −8.3 (design 12) in focus and +13.0 with the patent WD; its orientation is not stated.
+  #98's runs (designs 13–36, footprint, focus and angle scans) were made at RayCrafter b8c2c28e, the
+  tables below at 597dc855. Designs 19 and 35, run again at 597dc855 (quick), give the same
+  photocathode shares; #101 reruns every design at one commit.
 - **The focus (depth 0): 3 fails.** These are Optimised −8.4 at 0 µm, its fall, and the detector
   not parallel to the OBA. In focus on the emitter, Optimised is flat with depth (58.6 → 58.0 %, a
   1.0 % fall), where the paper falls 67 → 58 (13.4 %). With the variant "patent WD behind

@@ -182,3 +182,20 @@ def test_acceptance_angle_rows():
 def test_digitised_fig_5b_at_the_surface():
     ranges = sensitivity.fig_5b_surface_digitised(load_digitised())
     assert ranges == [[90, 92], [95, 95], [98, 98]]
+
+
+def test_pin_check_rows():
+    """A shift of three standard errors at one depth is reported as such, with both commits."""
+    before = {**synthetic_results(), "raycrafter_pin": "older", "sensitivity_pin": "old"}
+    run = before["runs"][2]  # design 0 at l_s 97.9 µm
+    run["photons"] = [1] * len(run["depths_um"])
+    again = copy.deepcopy(run)
+    again["places"]["Detector"]["fraction_of_oba"][4] += 0.003  # the standard error is 0.001
+    content = {"raycrafter_pin": "new", "runs_by_mode": {"quick": [again]}}
+    (row,) = sensitivity.pin_check_rows(content, {"quick": before})
+    assert row["largest_change_points"] == pytest.approx(0.3)
+    assert row["largest_change_in_standard_errors"] == pytest.approx(3.0)
+    assert (row["before_pin"], row["now_pin"]) == ("older", "new")
+    again["photons"] = [2]
+    with pytest.raises(ValueError):
+        sensitivity.pin_check_rows(content, {"quick": before})

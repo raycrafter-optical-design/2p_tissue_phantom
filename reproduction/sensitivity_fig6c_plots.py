@@ -78,7 +78,9 @@ def _against_paper(all_results: dict, panels: dict[str, tuple[int, ...]], name: 
         axes.legend(fontsize=7.5, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.14))
     figure.suptitle(
         f"{title} ({'full' if in_full else 'quick'} runs)\n"
-        "black circles: paper, digitised (±1–2 points); shaded: ±6; not verdicts",
+        "black circles: paper, digitised (±1–2 points); shaded: ±6; not verdicts\n"
+        f"RayCrafter {by_focus['in_focus']['raycrafter_pin'][:8]} (designs 0–12), "
+        f"{by_focus['in_focus']['sensitivity_pin'][:8]} (13–36)",
         fontsize=11,
     )
     return _save(figure, name)
@@ -114,7 +116,7 @@ def focus_scan(scan: dict) -> Path:
     grid[0].set_ylabel("photocathode, % of the OBA's light", fontsize=9)
     figure.suptitle(
         "Focus offset scan (sensitivity only; no value is chosen). "
-        "Dotted: the paper at that depth, digitised",
+        f"Dotted: the paper at that depth, digitised. RayCrafter {scan['raycrafter_pin'][:8]}",
         fontsize=11,
     )
     return _save(figure, "focus_scan")
@@ -144,7 +146,9 @@ def footprint(content: dict) -> Path:
         axes.set_xlabel("circle at the photocathode's plane, Ø (mm)", fontsize=9)
     grid[0, 0].legend(fontsize=8, frameon=False, loc="lower right")
     figure.suptitle(
-        "Footprint at the photocathode, H7422 recess removed (dotted: the Ø5 disc)", fontsize=11
+        "Footprint at the photocathode, H7422 recess removed (dotted: the Ø5 disc). "
+        f"RayCrafter {content['raycrafter_pin'][:8]}",
+        fontsize=11,
     )
     return _save(figure, "footprint")
 
