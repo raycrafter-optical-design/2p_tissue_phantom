@@ -69,11 +69,11 @@
  },
  "box": {
   "coverslip_thickness_mm": 0.17,
-  "front_focal_point_z_mm": -1.5217177151038421,
+  "front_focal_point_z_mm": -1.5217177151038443,
   "glass_index": 1.508680160930162,
   "name": "Pacific Optica Cousa",
   "stop_radius_mm": 10.0,
-  "surrogate_focal_length_mm": 20.009723011022608,
+  "surrogate_focal_length_mm": 20.009723011022622,
   "water_index": 1.3266788642905678,
   "water_thickness_mm": 0.35,
   "wavelength_um": 0.92
@@ -107,158 +107,158 @@
    },
    "rms_wavefront_waves": {
     "aplanatic": 2.765054432355942e-12,
-    "box": 0.05779459544234735,
-    "box_best_focus": 0.009535722517905026
+    "box": 0.05779459544234734,
+    "box_best_focus": 0.009535722517905024
    }
   },
   {
    "accepted_fraction_of_grid": 1.0,
-   "chief_ray_direction_in_air_equivalent": 0.0013245507705413034,
+   "chief_ray_direction_in_air_equivalent": 0.001324550770541303,
    "field_deg": 1.0,
    "height_mm": 0.3491012985643517,
    "largest_sine_at_focus": 0.4916072539577901,
    "pupil_mapping": {
-    "max_error_over_f_na": 0.0006825509373666395,
+    "max_error_over_f_na": 0.0006825509373666396,
     "mean_shift_mm": [
      -2.4034848185768474e-13,
-     -0.0004705613827314072
+     -0.0004705613827314217
     ],
-    "rms_error_over_f_na": 0.00028567354120688775
+    "rms_error_over_f_na": 0.00028567354120688797
    },
-   "rms_difference_from_box_waves": 0.05815645200077654,
+   "rms_difference_from_box_waves": 0.058156452000774614,
    "rms_spot_um": {
-    "box_about_centroid": 0.615100011124194,
+    "box_about_centroid": 0.6151000111241955,
     "virtual": 0.0
    },
    "rms_wavefront_waves": {
     "aplanatic": 2.912874777419116e-12,
-    "box": 0.05815645200052982,
-    "box_best_focus": 0.014103085433583736
+    "box": 0.05815645200052788,
+    "box_best_focus": 0.014103085433606572
    }
   },
   {
    "accepted_fraction_of_grid": 1.0,
-   "chief_ray_direction_in_air_equivalent": 0.002284649512880411,
+   "chief_ray_direction_in_air_equivalent": 0.0022846495128804115,
    "field_deg": 1.732050807569,
    "height_mm": 0.6047840270527378,
    "largest_sine_at_focus": 0.49224574193762904,
    "pupil_mapping": {
     "max_error_over_f_na": 0.0010169755788868983,
     "mean_shift_mm": [
-     -7.089441174030682e-13,
-     -0.001159953141057191
+     -7.089446442450127e-13,
+     -0.0011599531410573013
     ],
-    "rms_error_over_f_na": 0.00046465438171050343
+    "rms_error_over_f_na": 0.00046465438171050646
    },
-   "rms_difference_from_box_waves": 0.058030672470123126,
+   "rms_difference_from_box_waves": 0.05803067247011694,
    "rms_spot_um": {
-    "box_about_centroid": 0.6033685817079341,
+    "box_about_centroid": 0.6033685817079381,
     "virtual": 0.0
    },
    "rms_wavefront_waves": {
     "aplanatic": 2.993815827374579e-12,
-    "box": 0.05803067246987692,
-    "box_best_focus": 0.01574329571717486
+    "box": 0.05803067246987074,
+    "box_best_focus": 0.015743295717118917
    }
   },
   {
    "accepted_fraction_of_grid": 1.0,
-   "chief_ray_direction_in_air_equivalent": 0.0032107369433450753,
+   "chief_ray_direction_in_air_equivalent": 0.003210736943345078,
    "field_deg": 2.449489742783,
    "height_mm": 0.8555545172487027,
    "largest_sine_at_focus": 0.4932444017722824,
    "pupil_mapping": {
     "max_error_over_f_na": 0.003014318605966351,
     "mean_shift_mm": [
-     -1.383043930152588e-12,
-     -0.0023742357162173564
+     -1.3830435189588752e-12,
+     -0.002374235716217394
     ],
-    "rms_error_over_f_na": 0.0012632074602744999
+    "rms_error_over_f_na": 0.0012632074602745007
    },
-   "rms_difference_from_box_waves": 0.05762182590630769,
+   "rms_difference_from_box_waves": 0.05762182590633424,
    "rms_spot_um": {
-    "box_about_centroid": 0.5845787560505005,
+    "box_about_centroid": 0.5845787560504999,
     "virtual": 0.0
    },
    "rms_wavefront_waves": {
     "aplanatic": 2.942582026105788e-12,
-    "box": 0.05762182590611352,
-    "box_best_focus": 0.01121744760081244
+    "box": 0.05762182590614008,
+    "box_best_focus": 0.011217447600794234
    }
   },
   {
    "accepted_fraction_of_grid": 1.0,
-   "chief_ray_direction_in_air_equivalent": 0.00390752555726939,
+   "chief_ray_direction_in_air_equivalent": 0.003907525557269392,
    "field_deg": 3.0,
    "height_mm": 1.0481555856608242,
    "largest_sine_at_focus": 0.49428071913004695,
    "pupil_mapping": {
     "max_error_over_f_na": 0.00508698435114769,
     "mean_shift_mm": [
-     -2.0217460164854108e-12,
-     -0.0038097317719349598
+     -2.02174863784533e-12,
+     -0.0038097317719352217
     ],
-    "rms_error_over_f_na": 0.002104366808010991
+    "rms_error_over_f_na": 0.0021043668080109957
    },
-   "rms_difference_from_box_waves": 0.0603521053289192,
+   "rms_difference_from_box_waves": 0.06035210532889223,
    "rms_spot_um": {
-    "box_about_centroid": 0.6505962287242231,
+    "box_about_centroid": 0.6505962287242253,
     "virtual": 0.0
    },
    "rms_wavefront_waves": {
     "aplanatic": 2.944632391340699e-12,
-    "box": 0.06035210532867126,
-    "box_best_focus": 0.012553946072313388
+    "box": 0.060352105328644295,
+    "box_best_focus": 0.012553946072365195
    }
   },
   {
    "accepted_fraction_of_grid": 1.0,
-   "chief_ray_direction_in_air_equivalent": 0.005132788090791401,
+   "chief_ray_direction_in_air_equivalent": 0.005132788090791405,
    "field_deg": 4.0,
    "height_mm": 1.3985362388702083,
    "largest_sine_at_focus": 0.4968192188271009,
    "pupil_mapping": {
     "max_error_over_f_na": 0.010164062302396654,
     "mean_shift_mm": [
-     -3.3737110584610136e-12,
-     -0.007902174097645511
+     -3.373711366856298e-12,
+     -0.007902174097645626
     ],
-    "rms_error_over_f_na": 0.004115700099322073
+    "rms_error_over_f_na": 0.004115700099322075
    },
-   "rms_difference_from_box_waves": 0.09423387363851546,
+   "rms_difference_from_box_waves": 0.09423387363855175,
    "rms_spot_um": {
-    "box_about_centroid": 1.3214267306725387,
+    "box_about_centroid": 1.3214267306725411,
     "virtual": 0.0
    },
    "rms_wavefront_waves": {
     "aplanatic": 2.8973364158799317e-12,
-    "box": 0.09423387363831963,
-    "box_best_focus": 0.060466475471293815
+    "box": 0.0942338736383559,
+    "box_best_focus": 0.060466475471358076
    }
   },
   {
    "accepted_fraction_of_grid": 1.0,
-   "chief_ray_direction_in_air_equivalent": 0.006291671549054455,
+   "chief_ray_direction_in_air_equivalent": 0.006291671549054456,
    "field_deg": 5.0,
    "height_mm": 1.7497732705184799,
    "largest_sine_at_focus": 0.5002977830421625,
    "pupil_mapping": {
     "max_error_over_f_na": 0.017121298751539667,
     "mean_shift_mm": [
-     -4.819324826042135e-12,
-     -0.014457531805722037
+     -4.819322153283001e-12,
+     -0.014457531805722474
     ],
-    "rms_error_over_f_na": 0.0067781179882284185
+    "rms_error_over_f_na": 0.006778117988228427
    },
-   "rms_difference_from_box_waves": 0.19118975580926714,
+   "rms_difference_from_box_waves": 0.19118975580936257,
    "rms_spot_um": {
-    "box_about_centroid": 2.877044025751588,
+    "box_about_centroid": 2.877044025751601,
     "virtual": 0.0
    },
    "rms_wavefront_waves": {
     "aplanatic": 3.041519481956293e-12,
-    "box": 0.19118975580913533,
-    "box_best_focus": 0.1597055401938021
+    "box": 0.19118975580923075,
+    "box_best_focus": 0.1597055401939907
    }
   }
  ],

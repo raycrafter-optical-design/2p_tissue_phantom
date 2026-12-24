@@ -1,7 +1,7 @@
 {
  "source": "simple_model/score.py",
  "mode": "full",
- "raycrafter_pin": "fad9b4a11a28f9ba2a03e75b69450811e3fd8fcc",
+ "raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
  "phantom": {
   "name": "Zinter 2011 l_s 97.9",
   "scattering_length_um": 97.9,
@@ -26,150 +26,150 @@
   "WP7, emitter radius 2 mm": {
    "radius_um": 2000.0,
    "rows": {
-    "S1 DFM2/M, BA \u00d820 (H7422 bore)": [
+    "S1 DFM2/M, BA Ø20 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.03926372528076172,
       "detector_se": 0.00020502730422280842,
-      "detector_of_oba": 0.40743839441660934,
+      "detector_of_oba": 0.4074440606846319,
       "detector_from_glow": 0.03477668762207031
      }
     ],
-    "S1 DFM2/M, BA \u00d820 (bare detector)": [
+    "S1 DFM2/M, BA Ø20 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.0918416976928711,
       "detector_se": 0.00031490629596901356,
-      "detector_of_oba": 0.9530543829923463,
+      "detector_of_oba": 0.9530515502686868,
       "detector_from_glow": 0.08208656311035156
      }
     ],
-    "S1 DFM2/M, BA \u00d820 (PDA45)": [
+    "S1 DFM2/M, BA Ø20 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07779979705810547,
       "detector_se": 0.00024547356718763015,
-      "detector_of_oba": 0.8073489314969665,
+      "detector_of_oba": 0.8073371797282453,
       "detector_from_glow": 0.06949996948242188
      }
     ],
-    "S1 DFM2/M, BA \u00d820 (3.0 mm square, no opening)": [
+    "S1 DFM2/M, BA Ø20 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07779979705810547,
       "detector_se": 0.00024547356718763015,
-      "detector_of_oba": 0.8073489314969665,
+      "detector_of_oba": 0.8073371797282453,
       "detector_from_glow": 0.06949996948242188
      }
     ],
-    "S2 DFM32R1/M, BA \u00d820 (H7422 bore)": [
+    "S2 DFM32R1/M, BA Ø20 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.037200927734375,
       "detector_se": 0.00020480950922328718,
-      "detector_of_oba": 0.3860366078282577,
+      "detector_of_oba": 0.38603818025275366,
       "detector_from_glow": 0.03293037414550781
      }
     ],
-    "S2 DFM32R1/M, BA \u00d820 (bare detector)": [
+    "S2 DFM32R1/M, BA Ø20 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.08280181884765625,
       "detector_se": 0.00026230824022470915,
-      "detector_of_oba": 0.8592534231306341,
+      "detector_of_oba": 0.8592437182697161,
       "detector_from_glow": 0.0737905502319336
      }
     ],
-    "S2 DFM32R1/M, BA \u00d820 (PDA45)": [
+    "S2 DFM32R1/M, BA Ø20 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07055377960205078,
       "detector_se": 0.00019910661677684648,
-      "detector_of_oba": 0.7321634741967488,
+      "detector_of_oba": 0.7321444476332796,
       "detector_from_glow": 0.06284332275390625
      }
     ],
-    "S2 DFM32R1/M, BA \u00d820 (3.0 mm square, no opening)": [
+    "S2 DFM32R1/M, BA Ø20 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07055377960205078,
       "detector_se": 0.00019910661677684648,
-      "detector_of_oba": 0.7321634741967488,
+      "detector_of_oba": 0.7321444476332796,
       "detector_from_glow": 0.06284332275390625
      }
     ],
-    "S3 DFM1, BA \u00d820 (H7422 bore)": [
+    "S3 DFM1, BA Ø20 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.030765533447265625,
       "detector_se": 0.0001704399615286435,
-      "detector_of_oba": 0.31925275453974367,
+      "detector_of_oba": 0.31925737528080994,
       "detector_from_glow": 0.027250289916992188
      }
     ],
-    "S3 DFM1, BA \u00d820 (bare detector)": [
+    "S3 DFM1, BA Ø20 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.06583023071289062,
       "detector_se": 0.00024058529099540865,
-      "detector_of_oba": 0.6831377734998629,
+      "detector_of_oba": 0.683127653468188,
       "detector_from_glow": 0.058579444885253906
      }
     ],
-    "S3 DFM1, BA \u00d820 (PDA45)": [
+    "S3 DFM1, BA Ø20 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.05606269836425781,
       "detector_se": 0.000187867270307069,
-      "detector_of_oba": 0.5817841951420325,
+      "detector_of_oba": 0.5817688798281988,
       "detector_from_glow": 0.04986095428466797
      }
     ],
-    "S3 DFM1, BA \u00d820 (3.0 mm square, no opening)": [
+    "S3 DFM1, BA Ø20 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.05606269836425781,
       "detector_se": 0.000187867270307069,
-      "detector_of_oba": 0.5817841951420325,
+      "detector_of_oba": 0.5817688798281988,
       "detector_from_glow": 0.04986095428466797
      }
     ],
-    "S1 DFM2/M, BA \u00d812 (H7422 bore)": [
+    "S1 DFM2/M, BA Ø12 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
       "oba_se": 0.0002480200274373847,
       "detector": 0.016028404235839844,
       "detector_se": 0.0001748734397345646,
-      "detector_of_oba": 0.4015598113293961,
+      "detector_of_oba": 0.4016297464573327,
       "detector_from_glow": 0.01416778564453125
      }
     ],
-    "S1 DFM2/M, BA \u00d812 (bare detector)": [
+    "S1 DFM2/M, BA Ø12 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -180,7 +180,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S1 DFM2/M, BA \u00d812 (PDA45)": [
+    "S1 DFM2/M, BA Ø12 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -191,7 +191,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S1 DFM2/M, BA \u00d812 (3.0 mm square, no opening)": [
+    "S1 DFM2/M, BA Ø12 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -202,91 +202,91 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S2 DFM32R1/M, BA \u00d812 (H7422 bore)": [
+    "S2 DFM32R1/M, BA Ø12 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
       "oba_se": 0.0002480200274373847,
       "detector": 0.016028404235839844,
       "detector_se": 0.0001748734397345646,
-      "detector_of_oba": 0.4015598113293961,
+      "detector_of_oba": 0.4016297464573327,
       "detector_from_glow": 0.01416778564453125
      }
     ],
-    "S2 DFM32R1/M, BA \u00d812 (bare detector)": [
+    "S2 DFM32R1/M, BA Ø12 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
       "oba_se": 0.0002480200274373847,
       "detector": 0.039440155029296875,
       "detector_se": 0.000242791535571324,
-      "detector_of_oba": 0.988270901808156,
+      "detector_of_oba": 0.9882667813702296,
       "detector_from_glow": 0.035162925720214844
      }
     ],
-    "S2 DFM32R1/M, BA \u00d812 (PDA45)": [
+    "S2 DFM32R1/M, BA Ø12 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
       "oba_se": 0.0002480200274373847,
       "detector": 0.039440155029296875,
       "detector_se": 0.000242791535571324,
-      "detector_of_oba": 0.988270901808156,
+      "detector_of_oba": 0.9882667813702296,
       "detector_from_glow": 0.035162925720214844
      }
     ],
-    "S2 DFM32R1/M, BA \u00d812 (3.0 mm square, no opening)": [
+    "S2 DFM32R1/M, BA Ø12 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
       "oba_se": 0.0002480200274373847,
       "detector": 0.039440155029296875,
       "detector_se": 0.000242791535571324,
-      "detector_of_oba": 0.988270901808156,
+      "detector_of_oba": 0.9882667813702296,
       "detector_from_glow": 0.035162925720214844
      }
     ],
-    "S3 DFM1, BA \u00d812 (H7422 bore)": [
+    "S3 DFM1, BA Ø12 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
       "oba_se": 0.0002480200274373847,
       "detector": 0.015549659729003906,
       "detector_se": 0.00016867715497716811,
-      "detector_of_oba": 0.38956799245968193,
+      "detector_of_oba": 0.38963366549573447,
       "detector_from_glow": 0.013744354248046875
      }
     ],
-    "S3 DFM1, BA \u00d812 (bare detector)": [
+    "S3 DFM1, BA Ø12 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
       "oba_se": 0.0002480200274373847,
       "detector": 0.03386402130126953,
       "detector_se": 0.00021867204556732655,
-      "detector_of_oba": 0.8485360029560458,
+      "detector_of_oba": 0.8485435037159175,
       "detector_from_glow": 0.03011322021484375
      }
     ],
-    "S3 DFM1, BA \u00d812 (PDA45)": [
+    "S3 DFM1, BA Ø12 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
       "oba_se": 0.0002480200274373847,
       "detector": 0.03386402130126953,
       "detector_se": 0.00021867204556732655,
-      "detector_of_oba": 0.8485360029560458,
+      "detector_of_oba": 0.8485435037159175,
       "detector_from_glow": 0.03011322021484375
      }
     ],
-    "S3 DFM1, BA \u00d812 (3.0 mm square, no opening)": [
+    "S3 DFM1, BA Ø12 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
       "oba_se": 0.0002480200274373847,
       "detector": 0.03386402130126953,
       "detector_se": 0.00021867204556732655,
-      "detector_of_oba": 0.8485360029560458,
+      "detector_of_oba": 0.8485435037159175,
       "detector_from_glow": 0.03011322021484375
      }
     ],
@@ -297,7 +297,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.09245872497558594,
       "detector_se": 0.00034071141124929975,
-      "detector_of_oba": 0.9594506828790992,
+      "detector_of_oba": 0.9594545112670342,
       "detector_from_glow": 0.08264923095703125
      }
     ],
@@ -308,7 +308,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.07832050323486328,
       "detector_se": 0.0002339391895365985,
-      "detector_of_oba": 0.8127533478424237,
+      "detector_of_oba": 0.8127406058566805,
       "detector_from_glow": 0.06996917724609375
      }
     ],
@@ -319,40 +319,40 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.07832050323486328,
       "detector_se": 0.0002339391895365985,
-      "detector_of_oba": 0.8127533478424237,
+      "detector_of_oba": 0.8127406058566805,
       "detector_from_glow": 0.06996917724609375
      }
     ],
-    "F2 DFM2/M, \u00d82\" condenser (paraxial) (bare detector)": [
+    "F2 DFM2/M, Ø2\" condenser (paraxial) (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.051077842712402344,
       "detector_se": 0.0002672911834140534,
-      "detector_of_oba": 0.5300240180724235,
+      "detector_of_oba": 0.530040476214039,
       "detector_from_glow": 0.04562568664550781
      }
     ],
-    "F2 DFM2/M, \u00d82\" condenser (paraxial) (PDA45)": [
+    "F2 DFM2/M, Ø2\" condenser (paraxial) (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.038964271545410156,
       "detector_se": 0.00022759044867383445,
-      "detector_of_oba": 0.40432479076445493,
+      "detector_of_oba": 0.4043365958415391,
       "detector_from_glow": 0.03481292724609375
      }
     ],
-    "F2 DFM2/M, \u00d82\" condenser (paraxial) (3.0 mm square, no opening)": [
+    "F2 DFM2/M, Ø2\" condenser (paraxial) (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.038964271545410156,
       "detector_se": 0.00022759044867383445,
-      "detector_of_oba": 0.40432479076445493,
+      "detector_of_oba": 0.4043365958415391,
       "detector_from_glow": 0.03481292724609375
      }
     ],
@@ -363,7 +363,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.07630729675292969,
       "detector_se": 0.00026745178820919375,
-      "detector_of_oba": 0.7918557752025808,
+      "detector_of_oba": 0.7918493374370342,
       "detector_from_glow": 0.06803321838378906
      }
     ],
@@ -374,7 +374,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.06697559356689453,
       "detector_se": 0.00020129242062992994,
-      "detector_of_oba": 0.6950286944308607,
+      "detector_of_oba": 0.6950132116737756,
       "detector_from_glow": 0.05959129333496094
      }
     ],
@@ -385,7 +385,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.06697559356689453,
       "detector_se": 0.00020129242062992994,
-      "detector_of_oba": 0.6950286944308607,
+      "detector_of_oba": 0.6950132116737756,
       "detector_from_glow": 0.05959129333496094
      }
     ],
@@ -396,7 +396,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.0709848403930664,
       "detector_se": 0.0003106559712031914,
-      "detector_of_oba": 0.7366096554184978,
+      "detector_of_oba": 0.7366176135857572,
       "detector_from_glow": 0.06321907043457031
      }
     ],
@@ -407,7 +407,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.05148601531982422,
       "detector_se": 0.00026439590008967077,
-      "detector_of_oba": 0.5342614860360624,
+      "detector_of_oba": 0.5342761289301018,
       "detector_from_glow": 0.045703887939453125
      }
     ],
@@ -418,7 +418,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.03952217102050781,
       "detector_se": 0.0002342802289675955,
-      "detector_of_oba": 0.41011250237577046,
+      "detector_of_oba": 0.4101259809791483,
       "detector_from_glow": 0.034992218017578125
      }
     ],
@@ -429,7 +429,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.03952217102050781,
       "detector_se": 0.0002342802289675955,
-      "detector_of_oba": 0.41011250237577046,
+      "detector_of_oba": 0.4101259809791483,
       "detector_from_glow": 0.034992218017578125
      }
     ],
@@ -440,7 +440,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.05052471160888672,
       "detector_se": 0.00019663770665614673,
-      "detector_of_oba": 0.41987647415910284,
+      "detector_of_oba": 0.4198784247525302,
       "detector_from_glow": 0.044739723205566406
      }
     ],
@@ -451,7 +451,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.11518478393554688,
       "detector_se": 0.0003417143916818267,
-      "detector_of_oba": 0.9572257516854736,
+      "detector_of_oba": 0.9572267528947431,
       "detector_from_glow": 0.10305976867675781
      }
     ],
@@ -462,7 +462,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.09487342834472656,
       "detector_se": 0.00024324384392473627,
-      "detector_of_oba": 0.7884410498154025,
+      "detector_of_oba": 0.7884321231286209,
       "detector_from_glow": 0.0848703384399414
      }
     ],
@@ -473,7 +473,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.09487342834472656,
       "detector_se": 0.00024324384392473627,
-      "detector_of_oba": 0.7884410498154025,
+      "detector_of_oba": 0.7884321231286209,
       "detector_from_glow": 0.0848703384399414
      }
     ],
@@ -484,7 +484,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.04920482635498047,
       "detector_se": 0.00020929217318046633,
-      "detector_of_oba": 0.40890404904877786,
+      "detector_of_oba": 0.4089097062063609,
       "detector_from_glow": 0.04356670379638672
      }
     ],
@@ -495,7 +495,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.10894489288330078,
       "detector_se": 0.00042159354876649075,
-      "detector_of_oba": 0.9053532233582875,
+      "detector_of_oba": 0.9053710264152738,
       "detector_from_glow": 0.09726428985595703
      }
     ],
@@ -506,7 +506,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.09044170379638672,
       "detector_se": 0.00029338447240434415,
-      "detector_of_oba": 0.7515989044882453,
+      "detector_of_oba": 0.7516029070274297,
       "detector_from_glow": 0.0807332992553711
      }
     ],
@@ -517,7 +517,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.09044170379638672,
       "detector_se": 0.00029338447240434415,
-      "detector_of_oba": 0.7515989044882453,
+      "detector_of_oba": 0.7516029070274297,
       "detector_from_glow": 0.0807332992553711
      }
     ],
@@ -528,7 +528,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.04120635986328125,
       "detector_se": 0.00017625623440755393,
-      "detector_of_oba": 0.3424364201481417,
+      "detector_of_oba": 0.342439588831562,
       "detector_from_glow": 0.036459922790527344
      }
     ],
@@ -539,7 +539,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.09015655517578125,
       "detector_se": 0.00028968385773447296,
-      "detector_of_oba": 0.749232991625256,
+      "detector_of_oba": 0.7492332200004755,
       "detector_from_glow": 0.08032703399658203
      }
     ],
@@ -550,7 +550,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.07551383972167969,
       "detector_se": 0.00020483868879491818,
-      "detector_of_oba": 0.6275532145949676,
+      "detector_of_oba": 0.6275470172852422,
       "detector_from_glow": 0.06725311279296875
      }
     ],
@@ -561,7 +561,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.07551383972167969,
       "detector_se": 0.00020483868879491818,
-      "detector_of_oba": 0.6275532145949676,
+      "detector_of_oba": 0.6275470172852422,
       "detector_from_glow": 0.06725311279296875
      }
     ],
@@ -572,7 +572,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.06916999816894531,
       "detector_se": 0.00023888460661854869,
-      "detector_of_oba": 0.5748282189240121,
+      "detector_of_oba": 0.5748274249665153,
       "detector_from_glow": 0.06145668029785156
      }
     ],
@@ -583,7 +583,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.06770133972167969,
       "detector_se": 0.00023093776131396604,
-      "detector_of_oba": 0.5626210654826558,
+      "detector_of_oba": 0.5626223479715003,
       "detector_from_glow": 0.06040000915527344
      }
     ],
@@ -594,7 +594,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.04966259002685547,
       "detector_se": 0.0002455286076473454,
-      "detector_of_oba": 0.41270127050423533,
+      "detector_of_oba": 0.412713886048963,
       "detector_from_glow": 0.044277191162109375
      }
     ],
@@ -605,7 +605,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.04966259002685547,
       "detector_se": 0.0002455286076473454,
-      "detector_of_oba": 0.41270127050423533,
+      "detector_of_oba": 0.412713886048963,
       "detector_from_glow": 0.044277191162109375
      }
     ],
@@ -616,7 +616,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.1150808334350586,
       "detector_se": 0.00033699574890777074,
-      "detector_of_oba": 0.9563625852178139,
+      "detector_of_oba": 0.9563628870554856,
       "detector_from_glow": 0.10295963287353516
      }
     ],
@@ -627,7 +627,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.0951395034790039,
       "detector_se": 0.00034134746919852084,
-      "detector_of_oba": 0.7906350100602801,
+      "detector_of_oba": 0.7906433026621333,
       "detector_from_glow": 0.08510398864746094
      }
     ],
@@ -638,40 +638,40 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.0951395034790039,
       "detector_se": 0.00034134746919852084,
-      "detector_of_oba": 0.7906350100602801,
+      "detector_of_oba": 0.7906433026621333,
       "detector_from_glow": 0.08510398864746094
      }
     ],
-    "F2 Cousa DFM2/M, \u00d82\" condenser (bare detector)": [
+    "F2 Cousa DFM2/M, Ø2\" condenser (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.1203317642211914,
       "oba_se": 0.00034659637700054326,
       "detector": 0.06924915313720703,
       "detector_se": 0.00036735848030912117,
-      "detector_of_oba": 0.5754738005198781,
+      "detector_of_oba": 0.5754852310642986,
       "detector_from_glow": 0.06183815002441406
      }
     ],
-    "F2 Cousa DFM2/M, \u00d82\" condenser (PDA45)": [
+    "F2 Cousa DFM2/M, Ø2\" condenser (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.1203317642211914,
       "oba_se": 0.00034659637700054326,
       "detector": 0.05494880676269531,
       "detector_se": 0.00032680291283859666,
-      "detector_of_oba": 0.4566312666075129,
+      "detector_of_oba": 0.45664423785634467,
       "detector_from_glow": 0.049065589904785156
      }
     ],
-    "F2 Cousa DFM2/M, \u00d82\" condenser (3.0 mm square, no opening)": [
+    "F2 Cousa DFM2/M, Ø2\" condenser (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.1203317642211914,
       "oba_se": 0.00034659637700054326,
       "detector": 0.05494880676269531,
       "detector_se": 0.00032680291283859666,
-      "detector_of_oba": 0.4566312666075129,
+      "detector_of_oba": 0.45664423785634467,
       "detector_from_glow": 0.049065589904785156
      }
     ],
@@ -682,7 +682,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.08485603332519531,
       "detector_se": 0.00037133444669553735,
-      "detector_of_oba": 0.705166387876344,
+      "detector_of_oba": 0.7051839875730125,
       "detector_from_glow": 0.07545757293701172
      }
     ],
@@ -693,7 +693,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.05914878845214844,
       "detector_se": 0.0002741269241209777,
-      "detector_of_oba": 0.4915370805925491,
+      "detector_of_oba": 0.49154758791221853,
       "detector_from_glow": 0.052337646484375
      }
     ],
@@ -704,7 +704,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.04453277587890625,
       "detector_se": 0.0001901836605037933,
-      "detector_of_oba": 0.3700766277657688,
+      "detector_of_oba": 0.3700832956878036,
       "detector_from_glow": 0.039376258850097656
      }
     ],
@@ -715,7 +715,7 @@
       "oba_se": 0.00034659637700054326,
       "detector": 0.04453277587890625,
       "detector_se": 0.0001901836605037933,
-      "detector_of_oba": 0.3700766277657688,
+      "detector_of_oba": 0.3700832956878036,
       "detector_from_glow": 0.039376258850097656
      }
     ]
@@ -724,7 +724,7 @@
   "WP7, emitter radius 0.25 mm": {
    "radius_um": 250.0,
    "rows": {
-    "S1 DFM2/M, BA \u00d820 (H7422 bore)": [
+    "S1 DFM2/M, BA Ø20 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
@@ -735,40 +735,40 @@
       "detector_from_glow": 0.08612251281738281
      }
     ],
-    "S1 DFM2/M, BA \u00d820 (bare detector)": [
+    "S1 DFM2/M, BA Ø20 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.0910491943359375,
       "detector_se": 0.0003375337363404089,
-      "detector_of_oba": 0.9448230934628163,
+      "detector_of_oba": 0.9448276544578266,
       "detector_from_glow": 0.08138084411621094
      }
     ],
-    "S1 DFM2/M, BA \u00d820 (PDA45)": [
+    "S1 DFM2/M, BA Ø20 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07641792297363281,
       "detector_se": 0.0002223478645154972,
-      "detector_of_oba": 0.7930126098666512,
+      "detector_of_oba": 0.7929973180797055,
       "detector_from_glow": 0.06826019287109375
      }
     ],
-    "S1 DFM2/M, BA \u00d820 (3.0 mm square, no opening)": [
+    "S1 DFM2/M, BA Ø20 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07641792297363281,
       "detector_se": 0.0002223478645154972,
-      "detector_of_oba": 0.7930126098666512,
+      "detector_of_oba": 0.7929973180797055,
       "detector_from_glow": 0.06826019287109375
      }
     ],
-    "S2 DFM32R1/M, BA \u00d820 (H7422 bore)": [
+    "S2 DFM32R1/M, BA Ø20 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
@@ -779,40 +779,40 @@
       "detector_from_glow": 0.08612251281738281
      }
     ],
-    "S2 DFM32R1/M, BA \u00d820 (bare detector)": [
+    "S2 DFM32R1/M, BA Ø20 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.0910491943359375,
       "detector_se": 0.0003375337363404089,
-      "detector_of_oba": 0.9448230934628163,
+      "detector_of_oba": 0.9448276544578266,
       "detector_from_glow": 0.08138084411621094
      }
     ],
-    "S2 DFM32R1/M, BA \u00d820 (PDA45)": [
+    "S2 DFM32R1/M, BA Ø20 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07641792297363281,
       "detector_se": 0.0002223478645154972,
-      "detector_of_oba": 0.7930126098666512,
+      "detector_of_oba": 0.7929973180797055,
       "detector_from_glow": 0.06826019287109375
      }
     ],
-    "S2 DFM32R1/M, BA \u00d820 (3.0 mm square, no opening)": [
+    "S2 DFM32R1/M, BA Ø20 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07641792297363281,
       "detector_se": 0.0002223478645154972,
-      "detector_of_oba": 0.7930126098666512,
+      "detector_of_oba": 0.7929973180797055,
       "detector_from_glow": 0.06826019287109375
      }
     ],
-    "S3 DFM1, BA \u00d820 (H7422 bore)": [
+    "S3 DFM1, BA Ø20 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
@@ -823,40 +823,40 @@
       "detector_from_glow": 0.08612251281738281
      }
     ],
-    "S3 DFM1, BA \u00d820 (bare detector)": [
+    "S3 DFM1, BA Ø20 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.0910491943359375,
       "detector_se": 0.0003375337363404089,
-      "detector_of_oba": 0.9448230934628163,
+      "detector_of_oba": 0.9448276544578266,
       "detector_from_glow": 0.08138084411621094
      }
     ],
-    "S3 DFM1, BA \u00d820 (PDA45)": [
+    "S3 DFM1, BA Ø20 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07641792297363281,
       "detector_se": 0.0002223478645154972,
-      "detector_of_oba": 0.7930126098666512,
+      "detector_of_oba": 0.7929973180797055,
       "detector_from_glow": 0.06826019287109375
      }
     ],
-    "S3 DFM1, BA \u00d820 (3.0 mm square, no opening)": [
+    "S3 DFM1, BA Ø20 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.07641792297363281,
       "detector_se": 0.0002223478645154972,
-      "detector_of_oba": 0.7930126098666512,
+      "detector_of_oba": 0.7929973180797055,
       "detector_from_glow": 0.06826019287109375
      }
     ],
-    "S1 DFM2/M, BA \u00d812 (H7422 bore)": [
+    "S1 DFM2/M, BA Ø12 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -867,7 +867,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S1 DFM2/M, BA \u00d812 (bare detector)": [
+    "S1 DFM2/M, BA Ø12 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -878,7 +878,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S1 DFM2/M, BA \u00d812 (PDA45)": [
+    "S1 DFM2/M, BA Ø12 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -889,7 +889,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S1 DFM2/M, BA \u00d812 (3.0 mm square, no opening)": [
+    "S1 DFM2/M, BA Ø12 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -900,7 +900,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S2 DFM32R1/M, BA \u00d812 (H7422 bore)": [
+    "S2 DFM32R1/M, BA Ø12 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -911,7 +911,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S2 DFM32R1/M, BA \u00d812 (bare detector)": [
+    "S2 DFM32R1/M, BA Ø12 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -922,7 +922,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S2 DFM32R1/M, BA \u00d812 (PDA45)": [
+    "S2 DFM32R1/M, BA Ø12 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -933,7 +933,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S2 DFM32R1/M, BA \u00d812 (3.0 mm square, no opening)": [
+    "S2 DFM32R1/M, BA Ø12 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -944,7 +944,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S3 DFM1, BA \u00d812 (H7422 bore)": [
+    "S3 DFM1, BA Ø12 (H7422 bore)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -955,7 +955,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S3 DFM1, BA \u00d812 (bare detector)": [
+    "S3 DFM1, BA Ø12 (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -966,7 +966,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S3 DFM1, BA \u00d812 (PDA45)": [
+    "S3 DFM1, BA Ø12 (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -977,7 +977,7 @@
       "detector_from_glow": 0.03561878204345703
      }
     ],
-    "S3 DFM1, BA \u00d812 (3.0 mm square, no opening)": [
+    "S3 DFM1, BA Ø12 (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.039908409118652344,
@@ -995,7 +995,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.08989429473876953,
       "detector_se": 0.00034282568870580083,
-      "detector_of_oba": 0.9328362597559618,
+      "detector_of_oba": 0.932843132403733,
       "detector_from_glow": 0.08034420013427734
      }
     ],
@@ -1006,7 +1006,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.07486343383789062,
       "detector_se": 0.0002430568207993846,
-      "detector_of_oba": 0.7768753855462667,
+      "detector_of_oba": 0.7768662107732045,
       "detector_from_glow": 0.06685352325439453
      }
     ],
@@ -1017,40 +1017,40 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.07486343383789062,
       "detector_se": 0.0002430568207993846,
-      "detector_of_oba": 0.7768753855462667,
+      "detector_of_oba": 0.7768662107732045,
       "detector_from_glow": 0.06685352325439453
      }
     ],
-    "F2 DFM2/M, \u00d82\" condenser (paraxial) (bare detector)": [
+    "F2 DFM2/M, Ø2\" condenser (paraxial) (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.048781394958496094,
       "detector_se": 0.000247923618427714,
-      "detector_of_oba": 0.5061980266353784,
+      "detector_of_oba": 0.5062099814937603,
       "detector_from_glow": 0.04346466064453125
      }
     ],
-    "F2 DFM2/M, \u00d82\" condenser (paraxial) (PDA45)": [
+    "F2 DFM2/M, Ø2\" condenser (paraxial) (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.03665447235107422,
       "detector_se": 0.0002455667053542432,
-      "detector_of_oba": 0.38034400705833715,
+      "detector_of_oba": 0.3803675517333518,
       "detector_from_glow": 0.032692909240722656
      }
     ],
-    "F2 DFM2/M, \u00d82\" condenser (paraxial) (3.0 mm square, no opening)": [
+    "F2 DFM2/M, Ø2\" condenser (paraxial) (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.09636592864990234,
       "oba_se": 0.0003375042876946784,
       "detector": 0.03665447235107422,
       "detector_se": 0.0002455667053542432,
-      "detector_of_oba": 0.38034400705833715,
+      "detector_of_oba": 0.3803675517333518,
       "detector_from_glow": 0.032692909240722656
      }
     ],
@@ -1061,7 +1061,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.08951187133789062,
       "detector_se": 0.00032577157297787574,
-      "detector_of_oba": 0.9288730683332773,
+      "detector_of_oba": 0.9288746820786367,
       "detector_from_glow": 0.08009910583496094
      }
     ],
@@ -1072,7 +1072,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.08951187133789062,
       "detector_se": 0.00032577157297787574,
-      "detector_of_oba": 0.9288730683332773,
+      "detector_of_oba": 0.9288746820786367,
       "detector_from_glow": 0.08009910583496094
      }
     ],
@@ -1083,7 +1083,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.08951187133789062,
       "detector_se": 0.00032577157297787574,
-      "detector_of_oba": 0.9288730683332773,
+      "detector_of_oba": 0.9288746820786367,
       "detector_from_glow": 0.08009910583496094
      }
     ],
@@ -1094,7 +1094,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.0750579833984375,
       "detector_se": 0.00031987940126050287,
-      "detector_of_oba": 0.7788717023382425,
+      "detector_of_oba": 0.7788850732827298,
       "detector_from_glow": 0.06706809997558594
      }
     ],
@@ -1105,7 +1105,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.049048423767089844,
       "detector_se": 0.00025385221648820686,
-      "detector_of_oba": 0.5089650183512258,
+      "detector_of_oba": 0.5089809692519323,
       "detector_from_glow": 0.043753623962402344
      }
     ],
@@ -1116,7 +1116,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.03703498840332031,
       "detector_se": 0.0002605060006578485,
-      "detector_of_oba": 0.3842903158579366,
+      "detector_of_oba": 0.3843162092887468,
       "detector_from_glow": 0.03306102752685547
      }
     ],
@@ -1127,7 +1127,7 @@
       "oba_se": 0.0003375042876946784,
       "detector": 0.03703498840332031,
       "detector_se": 0.0002605060006578485,
-      "detector_of_oba": 0.3842903158579366,
+      "detector_of_oba": 0.3843162092887468,
       "detector_from_glow": 0.03306102752685547
      }
     ],
@@ -1149,7 +1149,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.10802078247070312,
       "detector_se": 0.00033255759762120614,
-      "detector_of_oba": 0.9118816347824454,
+      "detector_of_oba": 0.9118852294043297,
       "detector_from_glow": 0.09660816192626953
      }
     ],
@@ -1160,7 +1160,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.0864572525024414,
       "detector_se": 0.00025376621538394413,
-      "detector_of_oba": 0.7298519466939468,
+      "detector_of_oba": 0.7298511427950376,
       "detector_from_glow": 0.0773019790649414
      }
     ],
@@ -1171,7 +1171,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.0864572525024414,
       "detector_se": 0.00025376621538394413,
-      "detector_of_oba": 0.7298519466939468,
+      "detector_of_oba": 0.7298511427950376,
       "detector_from_glow": 0.0773019790649414
      }
     ],
@@ -1193,7 +1193,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.10802078247070312,
       "detector_se": 0.00033255759762120614,
-      "detector_of_oba": 0.9118816347824454,
+      "detector_of_oba": 0.9118852294043297,
       "detector_from_glow": 0.09660816192626953
      }
     ],
@@ -1204,7 +1204,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.0864572525024414,
       "detector_se": 0.00025376621538394413,
-      "detector_of_oba": 0.7298519466939468,
+      "detector_of_oba": 0.7298511427950376,
       "detector_from_glow": 0.0773019790649414
      }
     ],
@@ -1215,7 +1215,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.0864572525024414,
       "detector_se": 0.00025376621538394413,
-      "detector_of_oba": 0.7298519466939468,
+      "detector_of_oba": 0.7298511427950376,
       "detector_from_glow": 0.0773019790649414
      }
     ],
@@ -1237,7 +1237,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.10802078247070312,
       "detector_se": 0.00033255759762120614,
-      "detector_of_oba": 0.9118816347824454,
+      "detector_of_oba": 0.9118852294043297,
       "detector_from_glow": 0.09660816192626953
      }
     ],
@@ -1248,7 +1248,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.0864572525024414,
       "detector_se": 0.00025376621538394413,
-      "detector_of_oba": 0.7298519466939468,
+      "detector_of_oba": 0.7298511427950376,
       "detector_from_glow": 0.0773019790649414
      }
     ],
@@ -1259,7 +1259,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.0864572525024414,
       "detector_se": 0.00025376621538394413,
-      "detector_of_oba": 0.7298519466939468,
+      "detector_of_oba": 0.7298511427950376,
       "detector_from_glow": 0.0773019790649414
      }
     ],
@@ -1270,7 +1270,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.11380195617675781,
       "detector_se": 0.0003370676458171747,
-      "detector_of_oba": 0.9606865434919144,
+      "detector_of_oba": 0.960688494763028,
       "detector_from_glow": 0.10180091857910156
      }
     ],
@@ -1281,7 +1281,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.0698089599609375,
       "detector_se": 0.00022276936193919532,
-      "detector_of_oba": 0.5893164050819207,
+      "detector_of_oba": 0.5893102976339031,
       "detector_from_glow": 0.06238079071044922
      }
     ],
@@ -1292,7 +1292,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.051207542419433594,
       "detector_se": 0.00027319137067435,
-      "detector_of_oba": 0.43226397661048427,
+      "detector_of_oba": 0.4322816452384211,
       "detector_from_glow": 0.045696258544921875
      }
     ],
@@ -1303,7 +1303,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.051207542419433594,
       "detector_se": 0.00027319137067435,
-      "detector_of_oba": 0.43226397661048427,
+      "detector_of_oba": 0.4322816452384211,
       "detector_from_glow": 0.045696258544921875
      }
     ],
@@ -1314,7 +1314,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.10729694366455078,
       "detector_se": 0.00033107571959801346,
-      "detector_of_oba": 0.9057712518053607,
+      "detector_of_oba": 0.9057747578755847,
       "detector_from_glow": 0.09595012664794922
      }
     ],
@@ -1325,7 +1325,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.08557510375976562,
       "detector_se": 0.0002479175916197887,
-      "detector_of_oba": 0.7224050048200101,
+      "detector_of_oba": 0.7224042572033523,
       "detector_from_glow": 0.07649040222167969
      }
     ],
@@ -1336,40 +1336,40 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.08557510375976562,
       "detector_se": 0.0002479175916197887,
-      "detector_of_oba": 0.7224050048200101,
+      "detector_of_oba": 0.7224042572033523,
       "detector_from_glow": 0.07649040222167969
      }
     ],
-    "F2 Cousa DFM2/M, \u00d82\" condenser (bare detector)": [
+    "F2 Cousa DFM2/M, Ø2\" condenser (bare detector)": [
      {
       "depth_um": 100.0,
       "oba": 0.11845874786376953,
       "oba_se": 0.00033602740493028497,
       "detector": 0.06328964233398438,
       "detector_se": 0.00025670066194716045,
-      "detector_of_oba": 0.5342685728031559,
+      "detector_of_oba": 0.5342758004395676,
       "detector_from_glow": 0.056446075439453125
      }
     ],
-    "F2 Cousa DFM2/M, \u00d82\" condenser (PDA45)": [
+    "F2 Cousa DFM2/M, Ø2\" condenser (PDA45)": [
      {
       "depth_um": 100.0,
       "oba": 0.11845874786376953,
       "oba_se": 0.00033602740493028497,
       "detector": 0.045813560485839844,
       "detector_se": 0.00027066091258128337,
-      "detector_of_oba": 0.38673080827340256,
+      "detector_of_oba": 0.3867469588529381,
       "detector_from_glow": 0.040851593017578125
      }
     ],
-    "F2 Cousa DFM2/M, \u00d82\" condenser (3.0 mm square, no opening)": [
+    "F2 Cousa DFM2/M, Ø2\" condenser (3.0 mm square, no opening)": [
      {
       "depth_um": 100.0,
       "oba": 0.11845874786376953,
       "oba_se": 0.00033602740493028497,
       "detector": 0.045813560485839844,
       "detector_se": 0.00027066091258128337,
-      "detector_of_oba": 0.38673080827340256,
+      "detector_of_oba": 0.3867469588529381,
       "detector_from_glow": 0.040851593017578125
      }
     ],
@@ -1380,7 +1380,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.08734416961669922,
       "detector_se": 0.0003047972698944531,
-      "detector_of_oba": 0.7373311229032808,
+      "detector_of_oba": 0.7373382818223535,
       "detector_from_glow": 0.07812786102294922
      }
     ],
@@ -1391,7 +1391,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.05391693115234375,
       "detector_se": 0.0002614230870590977,
-      "detector_of_oba": 0.45513974750252983,
+      "detector_of_oba": 0.4551536473638025,
       "detector_from_glow": 0.048130035400390625
      }
     ],
@@ -1402,7 +1402,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.03948974609375,
       "detector_se": 0.0002885693945514891,
-      "detector_of_oba": 0.3333363926169858,
+      "detector_of_oba": 0.3333628525194625,
       "detector_from_glow": 0.03525829315185547
      }
     ],
@@ -1413,7 +1413,7 @@
       "oba_se": 0.00033602740493028497,
       "detector": 0.03948974609375,
       "detector_se": 0.0002885693945514891,
-      "detector_of_oba": 0.3333363926169858,
+      "detector_of_oba": 0.3333628525194625,
       "detector_from_glow": 0.03525829315185547
      }
     ]
@@ -1429,7 +1429,7 @@
       "oba_se": 0.00040202854760718146,
       "detector": 0.1444711685180664,
       "detector_se": 0.00044613891014264935,
-      "detector_of_oba": 0.6169290243451885,
+      "detector_of_oba": 0.6169299499497054,
       "detector_from_glow": 0.1168832778930664
      }
     ],
@@ -1440,7 +1440,7 @@
       "oba_se": 0.00040202854760718146,
       "detector": 0.22774314880371094,
       "detector_se": 0.00038364539283502683,
-      "detector_of_oba": 0.972523902896658,
+      "detector_of_oba": 0.9725232434545699,
       "detector_from_glow": 0.18388938903808594
      }
     ],
@@ -1451,7 +1451,7 @@
       "oba_se": 0.00040202854760718146,
       "detector": 0.20932769775390625,
       "detector_se": 0.00038685404728216295,
-      "detector_of_oba": 0.8938851699923611,
+      "detector_of_oba": 0.8938844159916597,
       "detector_from_glow": 0.16547393798828125
      }
     ],
@@ -1462,7 +1462,7 @@
       "oba_se": 0.00040202854760718146,
       "detector": 0.08621883392333984,
       "detector_se": 0.00028380951204768474,
-      "detector_of_oba": 0.36817637192642083,
+      "detector_of_oba": 0.36817713487515935,
       "detector_from_glow": 0.07259654998779297
      }
     ],
@@ -1473,7 +1473,7 @@
       "oba_se": 0.00040202854760718146,
       "detector": 0.01605987548828125,
       "detector_se": 8.52016833984073e-05,
-      "detector_of_oba": 0.06857873410584014,
+      "detector_of_oba": 0.06857989924782022,
       "detector_from_glow": 0.011974334716796875
      }
     ]
@@ -1506,8 +1506,7 @@
    }
   ]
  },
- "seconds": 45.66701374994591,
- "extra_run_note": "Extra run (2026-12-14, #74): the 100 µm depth only, added to the full run's 0 to 1000 µm by 200; same photons per depth, replicates, seed and settings, RayCrafter fad9b4a (the pin of the full run). Run from the project files as they were before the re-save at pin 43e7aa4 (downgraded copies of the challenge folder's files; the parts and Fig. 6c file from git a6a831b^), which reproduced the full run's 200 µm row exactly. Existing depths are unchanged.",
- "run_date": "2026-12-14",
- "folder": null
+ "seconds": 129.19631433300674,
+ "extra_run_note": "Extra run (2026-12-24, #99): the 100 µm depth only, added to the full run's 0 to 1000 µm by 200; same photons per depth, replicates, seed, project files and RayCrafter (597dc85) as the full run. It replaces the run of 2026-12-14 (#74), whose shares it reproduces within their standard errors.",
+ "run_date": "2026-12-24"
 }

@@ -12,7 +12,7 @@
   750.0,
   1000.0
  ],
- "emitter": "100 x 100 x 1 µm box (the paper's)",
+ "emitter": "100 x 100 x 1 \u00b5m box (the paper's)",
  "geometric_point_share": {
   "aplanatic": 0.14847466081929278,
   "ideal_same_aperture": 0.09252784910352968,
@@ -497,7 +497,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 0.9468328749062493
+   "seconds": 1.6440745829604566
   },
   "aplanatic_calibrated_falloff": {
    "depths": [
@@ -977,7 +977,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 0.8183084588963538
+   "seconds": 1.9140717082191259
   },
   "aplanatic_datasheet_front_aperture": {
    "depths": [
@@ -1457,7 +1457,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 0.8611642500618473
+   "seconds": 2.0671598331537098
   },
   "ideal_same_aperture": {
    "depths": [
@@ -1937,7 +1937,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 0.6727222920162603
+   "seconds": 1.2283974590245634
   },
   "ideal_same_cone": {
    "depths": [
@@ -2417,7 +2417,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 0.7696067499928176
+   "seconds": 1.3902417921926826
   },
   "patent": {
    "depths": [
@@ -2897,7 +2897,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 6.267244084039703
+   "seconds": 14.483728958060965
   }
  },
  "objective": "Olympus XLUMPLFLN20XW (US 6,501,603, Embodiment 4, Gauss-stop variant)",

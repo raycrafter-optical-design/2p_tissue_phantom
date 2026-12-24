@@ -6,11 +6,12 @@ readme = "README.md"
 requires-python = ">=3.12.0"
 version = "0.1.0"
 
-# RayCrafter does the calculations and is pinned to one commit of its `tissue-phantom` branch.
+# RayCrafter does the calculations and is pinned to one commit of its `dev` branch.
 # Move the pin to evaluate a newer commit, then re-run the analyses.
+# Optiland is used here directly but is not listed: RayCrafter pins its exact version, which this
+# repository follows and which moves with the RayCrafter pin (Rob, 2026-12-24; log.md).
 dependencies = [
-  "optiland>=0.6.3,<0.7",
-  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@b8c2c28e281595c5a20b5f167ec69decac8c13e7",
+  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@597dc8550cc572b85187752fe08d9357d2cc8e87",
   "numpy",
   "scipy",
   "matplotlib",

@@ -272,7 +272,7 @@ def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
         "source": "simple_model/compare.py",
         "simple": f"simple_model/results/simple_{simple['mode']}.json",
         "extra_runs": {
-            "note": "The 100 µm depth was run on 2026-12-14 (same settings and RayCrafter commit, "
+            "note": "The 100 µm depth was run on its own (same settings and RayCrafter commit, "
             "see the files' extra_run_note) and added to the runs of 0 to 1000 µm by 200. "
             "0 µm is in the files but not compared.",
             "simple": f"simple_model/results/simple_{simple['mode']}_extra_100um.json",

@@ -191,3 +191,14 @@ def test_wp7_extra_depth_is_added_to_the_matching_run():
     merged = merge_wp7(base, extra)
     assert [each["depth_um"] for each in merged["runs"][0]["designs"]["d"]["v"]] == [100.0, 200.0]
     assert merged["runs"][0]["designs"]["d"]["notes"] == []
+
+
+def test_the_glow_alone_can_be_traced_through_an_objective():
+    """Every per-photon array is cut to the glow (RayCrafter added the photons' origins in its
+    #339, and the trace then failed on arrays of different lengths)."""
+    photons = draw(100.0, photons=1000)
+    glow = model._only(photons, ~photons.ballistic)
+    count = int((~photons.ballistic).sum())
+    assert 0 < count < photons.escaped.escaped_top
+    arrays = {name: value for name, value in vars(glow).items() if isinstance(value, np.ndarray)}
+    assert {name: value.size for name, value in arrays.items()} == dict.fromkeys(arrays, count)

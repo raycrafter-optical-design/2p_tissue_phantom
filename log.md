@@ -705,3 +705,42 @@ would not match).
 
 ## 2026-12-14: Aplanatic-objective validation page: what the two fresh reviews changed (#9; agent's choices, Rob away)
 **Review (two fresh sonnet agents, technical and newcomer):** the code checks are out of the tally and the table gains a "where a difference comes from" column; the "model is good for what it was built for" and "when to use" claims were rewritten to what the evidence shows (the aplanat for pupil geometry, a measured field limit needed, absolute light 14 to 46 % high); the 1 % back-aperture claim now rests on the 20x only (0.13 %; the other three are set equal to 2 f NA); the PSF claim was removed; the Cousa front aperture is stated to be the 17.3 mm stop, not the datasheet's 20 mm; the Cousa wavefront is stated at the box's fixed focus (mostly defocus) and the pending rows that already exceed tolerance on the surrogate are said so; delivered-light ranges are min to max; terms are defined on the page.
+
+## 2026-12-24: Optiland follows RayCrafter's pin (decided, Rob)
+**Decision (Rob, 2026-12-24):** this repository follows RayCrafter's Optiland pin. It lists no
+Optiland requirement of its own, so a pin move brings the version RayCrafter names (now 0.7.1, was
+0.6.3).
+**Why:** the old cap, `optiland<0.7`, came with the repository's set-up (a99d221) with no reason
+recorded. It equals RayCrafter's own requirement of the time, and it stopped the pin from moving.
+
+## 2026-12-24: The RayCrafter pin moves to 597dc855 (#99; proposed, awaiting Rob)
+**Decision (proposed):** the RayCrafter pin moves from b8c2c28e to `dev` commit 597dc855.
+`z2_make_inputs.py` takes `local_z` and `transmitted` from their new place, `core.field_launch`. No
+verdict changes.
+**Why:** #99 needs a coating on a lens the catalogue does not know (raycrafter#316).
+**What moved:** the committed results were made at fad9b4a and not made again at the last pin move
+(2026-12-14), so the comparison spans two pin moves. Shares of all light emitted are identical, except
+at the "Lens 2" place of design 12 (Lens 2 only, plano first). There the full run falls from 49.8 to
+37.8 % of the OBA's light at 1000 µm, and by 12.5 points at most (825 µm). RayCrafter now counts a ray
+totally reflected at a lens's last face as lost at that lens (raycrafter#314), not at the next place.
+Counted directly in the quick run at 1000 µm: 1718 such rays of 14139 at the OBA, 12.2 %. The
+design's detector share does not change.
+**Shares of the OBA's light are worked out differently** since RayCrafter 6ea755d4 (raycrafter#339),
+already in b8c2c28e: the replicates pooled (sum over sum), where the committed results held the mean
+of the replicates' own ratios. This feeds the Fig. 5b, Fig. 6c and fall checks. The effect is at most
+0.03 combined standard errors; no check's worst difference moves by more than 0.005 points. In
+`simple_model` the `oba` and `detector` shares are identical, and `detector_of_oba` changes by at most
+1.1e-4 (690 of 786 values; 110 of 131 at 100 µm).
+**The OFA's share of the OBA's light is now blank** (NaN), since RayCrafter b2cd9564, also in
+b8c2c28e: the OFA comes before the OBA, so the ratio has no meaning. Nothing here reads it.
+**Other pipelines:** `user_designs` and `objective_validation` move by far less than a standard error
+or by rounding. The showcase's histograms are identical; its screenshots were not taken again.
+**Found on the way:** `simple_model.score` failed from RayCrafter 6ea755d4 on, as `model._only` did
+not cut the photons' new origins. Fixed, with a test.
+**Z2 inputs:** left as they are. At the new pin the rays are the same bit for bit, and so are the
+places and the first lost surfaces; image positions and directions of `paraxial_design1` differ by
+at most 3e-14 (rounding). The text of `design.zmx` is reproduced only up to b8c2c28e. The
+differences: the glass lines carry n_d and V_d; there are part-name comments (`COMM`); one value of
+parameter 2 (1) is written in full precision; and in `paraxial_design1` the aspheric parameter 2 of
+surface 9 is at the end of its block, not just after `TYPE`. Zemax is expected to read the new text the same; no Zemax
+run has shown it.

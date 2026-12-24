@@ -172,6 +172,8 @@ def _only(photons: SimplePhotons, keep: np.ndarray) -> EscapedPhotons:
         M=escaped.M[keep],
         N=escaped.N[keep],
         scatter_count=escaped.scatter_count[keep],
+        origin_x_mm=escaped.origin_x_mm[keep],
+        origin_y_mm=escaped.origin_y_mm[keep],
         escaped_top=int(keep.sum()),
         lost_bottom=escaped.lost_bottom + int((~keep).sum()),
     )

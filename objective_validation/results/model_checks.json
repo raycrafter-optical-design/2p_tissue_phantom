@@ -12,26 +12,26 @@
      {
       "aplanatic_waves": 4.261160187060201e-13,
       "field_mm": 0.01,
-      "ideal_correct_path_waves": -6.749772176445186e-13,
-      "ideal_optiland_path_waves": 0.5140493266482323
+      "ideal_correct_path_waves": -6.749772176445187e-13,
+      "ideal_optiland_path_waves": 0.5140493266482327
      },
      {
-      "aplanatic_waves": 1.3470757399221692e-13,
+      "aplanatic_waves": 1.3470767196544633e-13,
       "field_mm": 0.1,
-      "ideal_correct_path_waves": -1.842326505528155e-13,
-      "ideal_optiland_path_waves": 5.140278371126088
+      "ideal_correct_path_waves": -1.8423265055281553e-13,
+      "ideal_optiland_path_waves": 5.140278371126089
      },
      {
-      "aplanatic_waves": -7.013479053037685e-13,
+      "aplanatic_waves": -7.013507061434991e-13,
       "field_mm": 0.33,
-      "ideal_correct_path_waves": -1.447562867101879e-13,
+      "ideal_correct_path_waves": -1.4475628671018783e-13,
       "ideal_optiland_path_waves": 16.955836433492873
      }
     ],
     "waves_per_mm_at_smallest_field": {
      "aplanatic_waves": 4.2611601870602013e-11,
-     "ideal_correct_path_waves": 6.749772176445186e-11,
-     "ideal_optiland_path_waves": 51.404932664823235
+     "ideal_correct_path_waves": 6.749772176445187e-11,
+     "ideal_optiland_path_waves": 51.404932664823264
     }
    },
    "f": 20,
@@ -62,28 +62,28 @@
    "coma": {
     "rows": [
      {
-      "aplanatic_waves": 5.574839307236243e-14,
+      "aplanatic_waves": 5.574838629847382e-14,
       "field_mm": 0.01,
-      "ideal_correct_path_waves": 2.870150086320082e-13,
-      "ideal_optiland_path_waves": 12.49863095904512
+      "ideal_correct_path_waves": 2.8701500863200826e-13,
+      "ideal_optiland_path_waves": 12.498630959045117
      },
      {
-      "aplanatic_waves": 1.1533197346333135e-13,
+      "aplanatic_waves": 1.1532156755444152e-13,
       "field_mm": 0.1,
-      "ideal_correct_path_waves": 4.62779297379306e-13,
-      "ideal_optiland_path_waves": 124.94313813224456
+      "ideal_correct_path_waves": 4.627792973793058e-13,
+      "ideal_optiland_path_waves": 124.94313813224453
      },
      {
-      "aplanatic_waves": -3.478760039310282e-14,
+      "aplanatic_waves": -3.4787444747276206e-14,
       "field_mm": 0.33,
-      "ideal_correct_path_waves": -3.1639295186383105e-13,
+      "ideal_correct_path_waves": -3.1639295186383095e-13,
       "ideal_optiland_path_waves": 410.89405665573685
      }
     ],
     "waves_per_mm_at_smallest_field": {
-     "aplanatic_waves": 5.574839307236243e-12,
-     "ideal_correct_path_waves": 2.870150086320082e-11,
-     "ideal_optiland_path_waves": 1249.863095904512
+     "aplanatic_waves": 5.5748386298473815e-12,
+     "ideal_correct_path_waves": 2.8701500863200824e-11,
+     "ideal_optiland_path_waves": 1249.8630959045117
     }
    },
    "f": 4.5,
@@ -114,28 +114,28 @@
    "coma": {
     "rows": [
      {
-      "aplanatic_waves": -1.5760615261580906e-13,
+      "aplanatic_waves": -1.57606152577391e-13,
       "field_mm": 0.01,
-      "ideal_correct_path_waves": 1.376818015301886e-13,
-      "ideal_optiland_path_waves": 1.9207403481516987
+      "ideal_correct_path_waves": 1.3768180153018854e-13,
+      "ideal_optiland_path_waves": 1.920740348151698
      },
      {
-      "aplanatic_waves": -3.200355959406657e-14,
+      "aplanatic_waves": -3.2003592094962545e-14,
       "field_mm": 0.1,
-      "ideal_correct_path_waves": 1.8523809125523113e-13,
-      "ideal_optiland_path_waves": 19.2059654302551
+      "ideal_correct_path_waves": 1.8523809125523116e-13,
+      "ideal_optiland_path_waves": 19.205965430255095
      },
      {
-      "aplanatic_waves": 2.566915731017918e-13,
+      "aplanatic_waves": 2.566949582288131e-13,
       "field_mm": 0.33,
       "ideal_correct_path_waves": 1.339588406478117e-13,
-      "ideal_optiland_path_waves": 63.33230281145772
+      "ideal_optiland_path_waves": 63.332302811457694
      }
     ],
     "waves_per_mm_at_smallest_field": {
-     "aplanatic_waves": 1.5760615261580907e-11,
-     "ideal_correct_path_waves": 1.376818015301886e-11,
-     "ideal_optiland_path_waves": 192.07403481516985
+     "aplanatic_waves": 1.57606152577391e-11,
+     "ideal_correct_path_waves": 1.3768180153018853e-11,
+     "ideal_optiland_path_waves": 192.0740348151698
     }
    },
    "f": 12.5,
@@ -166,27 +166,27 @@
    "coma": {
     "rows": [
      {
-      "aplanatic_waves": 1.473482921493378e-13,
+      "aplanatic_waves": 1.4734829130230486e-13,
       "field_mm": 0.01,
-      "ideal_correct_path_waves": 2.612919735599721e-13,
+      "ideal_correct_path_waves": 2.6129197355997223e-13,
       "ideal_optiland_path_waves": 16.909278290156745
      },
      {
-      "aplanatic_waves": 7.678612455690047e-14,
+      "aplanatic_waves": 7.678528150783976e-14,
       "field_mm": 0.1,
-      "ideal_correct_path_waves": 1.1687413383705148e-12,
-      "ideal_optiland_path_waves": 168.98641345920413
+      "ideal_correct_path_waves": 1.168741338370516e-12,
+      "ideal_optiland_path_waves": 168.98641345920424
      },
      {
-      "aplanatic_waves": -7.620290110336127e-15,
+      "aplanatic_waves": -7.592534534720498e-15,
       "field_mm": 0.33,
-      "ideal_correct_path_waves": -4.818860836191574e-13,
-      "ideal_optiland_path_waves": 554.1746573022544
+      "ideal_correct_path_waves": -4.818860836191575e-13,
+      "ideal_optiland_path_waves": 554.1746573022547
      }
     ],
     "waves_per_mm_at_smallest_field": {
-     "aplanatic_waves": 1.473482921493378e-11,
-     "ideal_correct_path_waves": 2.6129197355997206e-11,
+     "aplanatic_waves": 1.4734829130230485e-11,
+     "ideal_correct_path_waves": 2.6129197355997222e-11,
      "ideal_optiland_path_waves": 1690.9278290156744
     }
    },
@@ -218,27 +218,27 @@
    "coma": {
     "rows": [
      {
-      "aplanatic_waves": -4.9522446611152614e-14,
+      "aplanatic_waves": -4.952244564808968e-14,
       "field_mm": 0.01,
-      "ideal_correct_path_waves": 1.553176809478381e-13,
+      "ideal_correct_path_waves": 1.55317680947838e-13,
       "ideal_optiland_path_waves": 1.9207718578415447
      },
      {
-      "aplanatic_waves": -1.7469337818369702e-13,
+      "aplanatic_waves": -1.7469562382478345e-13,
       "field_mm": 0.1,
-      "ideal_correct_path_waves": 1.3251783234810214e-13,
+      "ideal_correct_path_waves": 1.3251783234810211e-13,
       "ideal_optiland_path_waves": 19.19662590895413
      },
      {
       "aplanatic_waves": -8.544635460230836e-14,
       "field_mm": 0.33,
-      "ideal_correct_path_waves": 2.513409687959333e-14,
-      "ideal_optiland_path_waves": 62.98464023055548
+      "ideal_correct_path_waves": 2.5134096879593304e-14,
+      "ideal_optiland_path_waves": 62.98464023055544
      }
     ],
     "waves_per_mm_at_smallest_field": {
-     "aplanatic_waves": 4.952244661115261e-12,
-     "ideal_correct_path_waves": 1.553176809478381e-11,
+     "aplanatic_waves": 4.952244564808968e-12,
+     "ideal_correct_path_waves": 1.55317680947838e-11,
      "ideal_optiland_path_waves": 192.07718578415447
     }
    },
@@ -270,28 +270,28 @@
    "coma": {
     "rows": [
      {
-      "aplanatic_waves": 4.1566134467346586e-13,
+      "aplanatic_waves": 4.1566134462317394e-13,
       "field_mm": 0.01,
-      "ideal_correct_path_waves": -3.0383751999666764e-13,
-      "ideal_optiland_path_waves": 0.2390837785718703
+      "ideal_correct_path_waves": -3.038375199966677e-13,
+      "ideal_optiland_path_waves": 0.23908377857187027
      },
      {
-      "aplanatic_waves": -6.678966624439153e-15,
+      "aplanatic_waves": -6.6789007295361454e-15,
       "field_mm": 0.1,
-      "ideal_correct_path_waves": 2.3958619051787397e-13,
-      "ideal_optiland_path_waves": 2.3907005749231844
+      "ideal_correct_path_waves": 2.3958619051787386e-13,
+      "ideal_optiland_path_waves": 2.3907005749231836
      },
      {
-      "aplanatic_waves": -4.1185484412050156e-13,
+      "aplanatic_waves": -4.1184970560609895e-13,
       "field_mm": 0.33,
-      "ideal_correct_path_waves": 8.153056539042513e-14,
-      "ideal_optiland_path_waves": 7.884790498571542
+      "ideal_correct_path_waves": 8.15305653904251e-14,
+      "ideal_optiland_path_waves": 7.884790498571544
      }
     ],
     "waves_per_mm_at_smallest_field": {
-     "aplanatic_waves": 4.1566134467346586e-11,
+     "aplanatic_waves": 4.156613446231739e-11,
      "ideal_correct_path_waves": 3.0383751999666766e-11,
-     "ideal_optiland_path_waves": 23.90837785718703
+     "ideal_optiland_path_waves": 23.908377857187027
     }
    },
    "f": 18.0,
@@ -322,28 +322,28 @@
    "coma": {
     "rows": [
      {
-      "aplanatic_waves": 7.25537026423987e-15,
+      "aplanatic_waves": 7.255370560201321e-15,
       "field_mm": 0.01,
-      "ideal_correct_path_waves": 2.6857726875388447e-13,
-      "ideal_optiland_path_waves": 3.4978483485575884
+      "ideal_correct_path_waves": 2.6857726875388427e-13,
+      "ideal_optiland_path_waves": 3.497848348557588
      },
      {
-      "aplanatic_waves": 1.581360502403706e-13,
+      "aplanatic_waves": 1.5813644208939808e-13,
       "field_mm": 0.1,
-      "ideal_correct_path_waves": 3.4399078431573105e-13,
-      "ideal_optiland_path_waves": 34.97439728554336
+      "ideal_correct_path_waves": 3.439907843157311e-13,
+      "ideal_optiland_path_waves": 34.974397285543354
      },
      {
-      "aplanatic_waves": 3.576301044048962e-14,
+      "aplanatic_waves": 3.578240657018619e-14,
       "field_mm": 0.33,
-      "ideal_correct_path_waves": 6.90072261089371e-14,
-      "ideal_optiland_path_waves": 115.28091637839609
+      "ideal_correct_path_waves": 6.900722610893712e-14,
+      "ideal_optiland_path_waves": 115.28091637839604
      }
     ],
     "waves_per_mm_at_smallest_field": {
-     "aplanatic_waves": 7.255370264239869e-13,
-     "ideal_correct_path_waves": 2.6857726875388447e-11,
-     "ideal_optiland_path_waves": 349.78483485575885
+     "aplanatic_waves": 7.255370560201321e-13,
+     "ideal_correct_path_waves": 2.6857726875388425e-11,
+     "ideal_optiland_path_waves": 349.7848348557588
     }
    },
    "f": 9.005,
