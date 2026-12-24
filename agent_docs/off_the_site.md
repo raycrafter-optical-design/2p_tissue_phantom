@@ -50,3 +50,18 @@ a design that loses more than 10 % of its delivered light between the shallowest
 a trigger for follow-ups, not a validation. The page builder
 (`phantom_tools/site/pages_user_designs.py`) is kept but no longer built into the site; the
 landing page still uses its results for one number.
+
+## The Zemax checks Z0 to Z3
+
+Rob, 2026-12-24: of historical interest only, so their pages are off the site. The landing page
+keeps one paragraph and the headline numbers, which link to the comparison folders.
+
+| Check | Question | Comparison output | Page builder (kept, not built) |
+|---|---|---|---|
+| Z0 (#31) | Can Zemax model a scattering phantom at all? | `zemax_runs/z0_capability_check/` | `pages_sample.z0_page` |
+| Z1 (#32) | Does the light leaving the tissue alone agree? | `zemax_runs/z1_sample_only/comparison/` | `pages_sample.z1_page` |
+| Z2 (#33) | Do the same scattered rays end at the same aperture? | `zemax_runs/z2_sequential/comparison/` | `pages_paths.z2_page` |
+| Z3 (#34) | Does the whole system, tissue to detector, agree? | `zemax_runs/z3_end_to_end/comparison/` | `pages_paths.z3_page` |
+
+How to run them is in `RUN_ZEMAX_SCATTERING.md`. To see a page again, add its builder back to
+`PAGE_BUILDERS` in `phantom_tools/site/build_site.py` and build into a scratch folder.

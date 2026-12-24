@@ -22,9 +22,8 @@ from phantom_tools.site.context import SiteContext
 from phantom_tools.site.frame import render_page
 from phantom_tools.site.pages_aplanatic_objective import aplanatic_objective_page
 from phantom_tools.site.pages_overview import landing_page, model_page
-from phantom_tools.site.pages_paths import dll_page, patent_objectives_page, z2_page, z3_page
+from phantom_tools.site.pages_paths import dll_page, patent_objectives_page
 from phantom_tools.site.pages_reproduction import reproduction_page
-from phantom_tools.site.pages_sample import z0_page, z1_page
 from phantom_tools.site.pages_simple_model import simple_model_page
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
@@ -51,10 +50,6 @@ PAGE_BUILDERS = (
     landing_page,
     model_page,
     reproduction_page,
-    z0_page,
-    z1_page,
-    z2_page,
-    z3_page,
     dll_page,
     patent_objectives_page,
     aplanatic_objective_page,

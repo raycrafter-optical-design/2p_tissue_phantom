@@ -17,6 +17,7 @@ from phantom_tools.site.decision_log import (
 )
 from phantom_tools.site.frame import (
     RAYCRAFTER_URL,
+    REPOSITORY_URL,
     callout,
     escape,
     issue_link,
@@ -84,17 +85,19 @@ def landing_page(context: SiteContext) -> Page:
             ),
             section(
                 "zemax-checks",
-                "How we checked it against Zemax (Z0–Z3)",
+                "How it was checked against Zemax",
                 "<p>Zemax OpticStudio is the standard commercial optics program, and the paper "
                 "itself used it. Each check runs the same set-up in both programs. "
-                '<a href="z0.html">Z0</a> asks whether Zemax can model a scattering phantom at '
-                'all. <a href="z1.html">Z1</a> compares the tissue alone: the light that leaves '
-                'it, which is the source for everything else. <a href="z2.html">Z2</a> sends '
+                "Z0 asks whether Zemax can model a scattering phantom at "
+                "all. Z1 compares the tissue alone: the light that leaves "
+                "it, which is the source for everything else. Z2 sends "
                 "the same scattered rays through the lenses in both programs and checks that "
-                'each ray ends in the same place. <a href="z3.html">Z3</a> runs the whole '
+                "each ray ends in the same place. Z3 runs the whole "
                 "experiment, tissue to detector, in both. All four pass: RayCrafter computes "
                 "what Zemax computes. They do not show that the set-up matches the paper's; "
-                'that is the <a href="reproduction.html">paper reproduction</a>.</p>',
+                'that is the <a href="reproduction.html">paper reproduction</a>. The '
+                f'comparisons are in <a href="{REPOSITORY_URL}/tree/main/zemax_runs">'
+                "<code>zemax_runs</code></a> in the repository.</p>",
             ),
         ]
     )

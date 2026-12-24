@@ -15,6 +15,7 @@ import re
 
 from phantom_tools.site.frame import (
     DIGITISED,
+    REPOSITORY_URL,
     callout,
     chip,
     escape,
@@ -438,7 +439,8 @@ def headline_section(
     )
     reading = (
         "<p><strong>Is it the ray tracing?</strong> Zemax gives the same answers as RayCrafter for "
-        f'the two layouts we traced in it (<a href="z3.html">Z3</a>: '
+        "the two layouts traced in it "
+        f'(<a href="{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison">Z3</a>: '
         f"{_listed(list(Z3_LAYOUTS.values()))}, one scattering length), so the tracing of the "
         "imaged light is not the cause there. HC125 and Lens 1 only were not traced in Zemax.</p>"
         "<p><strong>Waiting for Rob:</strong> whether the coated rows enter the verdict, the "
