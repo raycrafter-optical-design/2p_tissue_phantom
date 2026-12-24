@@ -10,6 +10,7 @@ uv run python -m reproduction.reproduce_zinter_levene --quick       # 100 µm st
 uv run python -m reproduction.reproduce_zinter_levene               # 25 µm steps, 5e5 photons, ~11 min
 uv run python -m reproduction.reproduce_zinter_levene --focus patent_wd --no-build   # variant
 uv run python -m reproduction.reproduce_zinter_levene --quick --focus fixed --no-build
+uv run python -m reproduction.sensitivity_fig6c                     # Fig. 6c sensitivity runs (#98)
 ```
 
 **Set-up (assumptions in bold).** Source plane = tissue top (n 1.335 model glass); 0.1 mm N-BK7
@@ -37,6 +38,11 @@ Fig. 5b uses RayCrafter's `scattered_rays_at` at the dichroic's plane. The detec
 - Designs 5–7 repeat 1, 3 and 4 with a Ø23 aperture. 8–11 repeat 0, 1, 3 and 4 with a bare Ø5
   cathode (no recess). 12 is Lens 2 only, turned plano first (its rear principal plane at
   f = 30 mm before the cathode). The paper does not say which way round its Lens 2 only was.
+- Designs 13–36 are the sensitivity runs of #98 (`sensitivity_fig6c.py`; results and plots
+  `sensitivity_fig6c_*`): the paper's 5 × 5 mm cathode (13–16, 19), "f1" read as 80 mm (17, 18),
+  more Ø23 apertures for HC125 (20–22), Dichroic 2 between the lenses (23–34), and HC125 and
+  Lens 2 only moved close to the OBA (35, 36). None is primary, and the tables below do not have
+  them yet.
 - "× T (MgF₂)" multiplies each place behind the objective by the objective's estimated
   transmission (`objective_transmission.py`). This assumes normal incidence and one quarter-wave
   MgF₂ layer at 520 nm on each of the 17 air–glass faces, with cemented and water faces bare. Glass
@@ -76,10 +82,17 @@ the tables below.
   NSC model needs an absorbing ring for (see #34's absorbing-ring note). Our objective passes
   nothing from more than about 2 mm off axis (the stop and clear semi-diameters from #44).
 - **Paths behind the dichroic: Lens 2 only +21, HC125 +27.5 and Lens 1 only −8, plus the ordering.**
-  Our direct light reaches these detectors completely, so the paper's model loses light there in
-  something we do not model (HC125 housing or window, more Ø23 stops, a different layout). Lens 2
-  turned plano first (design 12) brings Lens 2 only to −8.3 (RMS 6.2), so its orientation matters
-  and is not stated. WP6 Z3 (this geometry in Zemax) is the decisive test.
+  Our direct light reaches the Lens 2 only and HC125 detectors completely; the paper's does not. It
+  is not the tracing: Z3 (this geometry in Zemax) passed. #98 ruled out more Ø23 stops for HC125,
+  "f1" as 80 mm, a 22° angle cut at the photocathode and a defocus (our light matches Fig. 5b at the
+  dichroic's plane at 0 µm). So the loss arises behind that plane or in the normalisation.
+- **The paper's 5 × 5 mm cathode (#98): not decided.** With no surface loss behind the OBA it
+  overshoots (Optimised +10.1 instead of −8.4; still 17 fails). The run that decides it is the
+  square with #99's stated losses (AR lenses, the H7422's window), in #101. Lens 2 only turned plano
+  first is −8.3 (design 12) in focus and +13.0 with the patent WD; its orientation is not stated.
+  #98's runs (designs 13–36, footprint, focus and angle scans) were made at RayCrafter b8c2c28e, the
+  tables below at 597dc855. Designs 19 and 35, run again at 597dc855 (quick), give the same
+  photocathode shares; #101 reruns every design at one commit.
 - **The focus (depth 0): 3 fails.** These are Optimised −8.4 at 0 µm, its fall, and the detector
   not parallel to the OBA. In focus on the emitter, Optimised is flat with depth (58.6 → 58.0 %, a
   1.0 % fall), where the paper falls 67 → 58 (13.4 %). With the variant "patent WD behind

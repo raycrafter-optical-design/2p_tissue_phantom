@@ -19,7 +19,7 @@ Layout along the axis (mm, light left to right), the path unfolded as in the pap
 - the Olympus part (PR #44: Ø17.1 back aperture at the rear vertex, the stop and the OBA);
 - behind the OBA, per configuration (``CONFIGURATIONS``): the dichroic as a clear aperture
   (Ø38, or Ø23), Lens 1, Lens 2, the H7422 recess (window and bore stops) and the photocathode
-  as a round detector on the image plane.
+  as a round detector on the image plane (square in some sensitivity designs, #98).
 """
 
 from __future__ import annotations
@@ -90,6 +90,22 @@ WINDOW_LABEL = "H7422 window (fused silica, assumed)"
 BORE_FRONT_LABEL = "H7422 bore stop (window end)"
 BORE_BACK_LABEL = "H7422 bore stop (PMT end)"
 COVERSLIP_LABEL = "Coverslip (0.1 mm N-BK7)"
+SECOND_APERTURE_LABEL = "Second aperture (Lens 2 position, assumed)"
+CATHODE_APERTURE_LABEL = "Second aperture (at the photocathode, assumed)"
+
+# The paper's H7422P-40mod photocathode is "(5 mm x 5 mm)" (section 2.2); the datasheet's is Ø5
+PAPER_CATHODE_SIDE_MM = 5.0
+# HC125 "using 23 mm clear apertures" (section 3.1): where the further ones sit is not stated
+HC125_APERTURE_DIAMETER_MM = 23.0
+CATHODE_APERTURE_GAP_MM = 1.0  # assumed: "just in front of" the photocathode
+# Dichroic 2, "25.4 mm x 36 mm ... placed after Lens 1" (section 2.2). At 45 degrees it is 25.4 x
+# 25.5 mm across the beam and reaches 12.7 mm along the axis on either side of its centre. Its clear
+# aperture (about Ø23 in a 1-inch mount) and its place are not stated. The places run here are the
+# two ends of where it fits between Lens 1's convex vertex (87.09) and Lens 2's (175.28), and the
+# middle, rounded to 0.1 mm.
+DICHROIC_2_LABEL = "Dichroic 2 clear aperture (Ø23, inferred)"
+DICHROIC_2_DIAMETER_MM = 23.0
+DICHROIC_2_PLACES_MM = (99.8, 131.2, 162.6)
 
 
 @dataclass(frozen=True)
@@ -100,12 +116,30 @@ class Configuration:
     paper_curve: str  # the Fig. 6c curve it reproduces ("" for none)
     aperture_diameter_mm: float  # the dichroic's clear aperture at OBA + 58.45 mm
     lens_1: bool
-    # "optimised" (convex at 175.28), "alone" (convex first, rear principal plane f in front of
-    # the cathode), "alone_plano_first" (plano first, the same) or ""
+    # "" for none, or a key of LENS_2_PLACES: "optimised" (convex at 175.28), "alone" (convex
+    # first, rear principal plane f = 30 mm in front of the cathode), "alone_plano_first" (plano
+    # first, the same), "alone_f1" and "alone_f1_plano_first" (the same two with Lens 1's 80 mm)
     lens_2: str
     photocathode_diameter_mm: float
     recess: bool  # the H7422 window and bore stops in front of the photocathode
     note: str
+    photocathode_side_mm: float = 0.0  # a square photocathode of this side; 0: round
+    second_aperture: bool = False  # a further Ø23 aperture at the Optimised path's Lens 2 position
+    cathode_aperture: bool = False  # a further Ø23 aperture just in front of the photocathode
+    dichroic_2_mm: float = 0.0  # Dichroic 2's Ø23 clear aperture this far from the OBA; 0: none
+    # Everything behind the dichroic moved towards the OBA until its first part is where the paper
+    # has Lens 1's front (``positions_for``)
+    closest_to_oba: bool = False
+
+
+# Per ``Configuration.lens_2``: the ``collection_positions`` keys of its front and back vertices
+LENS_2_PLACES = {
+    "optimised": ("lens_2_convex", "lens_2_plano"),
+    "alone": ("lens_2_alone_convex", "lens_2_alone_plano"),
+    "alone_plano_first": ("lens_2_plano_first_front", "lens_2_plano_first_back"),
+    "alone_f1": ("lens_2_f1_convex", "lens_2_f1_plano"),
+    "alone_f1_plano_first": ("lens_2_f1_plano_first_front", "lens_2_f1_plano_first_back"),
+}
 
 
 CONFIGURATIONS = (
@@ -163,6 +197,84 @@ CONFIGURATIONS = (
         "Orientation sensitivity: as 1 with the LA1805 plano face first, its rear principal plane "
         "(the convex vertex) 30 mm in front of the photocathode (the paper does not say)",
     ),
+    # Sensitivity designs of issue #98 (``reproduction/sensitivity_fig6c.py``)
+    Configuration(
+        "13 Optimised, 5 x 5 mm cathode (sensitivity)", "Optimised", 38.0, True, "optimised", 5.0,
+        True, "H1 (#98): as 0 with the paper's square cathode",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
+    ),
+    Configuration(
+        "14 Lens 2 only, 5 x 5 mm cathode (sensitivity)", "Lens 2 only", 38.0, False, "alone", 5.0,
+        True, "H1 (#98): as 1 with the paper's square cathode",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
+    ),
+    Configuration(
+        "15 Lens 1 only, 5 x 5 mm cathode (sensitivity)", "Lens 1 only", 38.0, True, "", 5.0, True,
+        "H1 (#98): as 3 with the paper's square cathode",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
+    ),
+    Configuration(
+        "16 No lenses, 5 x 5 mm cathode (sensitivity)", "No lenses", 38.0, False, "", 5.0, True,
+        "H1 (#98): as 4 with the paper's square cathode",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
+    ),
+    Configuration(
+        "17 Lens 2 only, 80 mm before the cathode (sensitivity)", "Lens 2 only", 38.0, False,
+        "alone_f1", 5.0, True,
+        "H2 (#98): as 1 with 'f1' read as Lens 1's focal length: the LA1805's rear principal plane "
+        "80 mm in front of the photocathode",
+    ),
+    Configuration(
+        "18 Lens 2 only, 80 mm, plano first (sensitivity)", "Lens 2 only", 38.0, False,
+        "alone_f1_plano_first", 5.0, True, "H2 (#98): as 17 with the plano face first",
+    ),
+    Configuration(
+        "19 Lens 2 only, plano first, 5 x 5 mm cathode (sensitivity)", "Lens 2 only", 38.0, False,
+        "alone_plano_first", 5.0, True, "H1 (#98): as 12 with the paper's square cathode",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
+    ),
+    Configuration(
+        "20 HC125, second Ø23 at the Lens 2 position (sensitivity)", "HC125", 23.0, False, "",
+        21.0, False, "H3a (#98): as 2 with a second Ø23 aperture 175.28 mm from the OBA",
+        second_aperture=True,
+    ),
+    Configuration(
+        "21 HC125, second Ø23 at the cathode (sensitivity)", "HC125", 23.0, False, "", 21.0, False,
+        "H3b (#98): as 2 with a second Ø23 aperture 1 mm in front of the photocathode",
+        cathode_aperture=True,
+    ),
+    Configuration(
+        "22 HC125, three Ø23 apertures (sensitivity)", "HC125", 23.0, False, "", 21.0, False,
+        "H3a and H3b together (#98)", second_aperture=True, cathode_aperture=True,
+    ),
+    # H6 (#98): Dichroic 2 between Lens 1 and Lens 2, at each of DICHROIC_2_PLACES_MM
+    *(
+        Configuration(
+            f"{first + offset} {curve}, Dichroic 2 at {place:g} mm{cathode} (sensitivity)",
+            curve, 38.0, True, lens_2, 5.0, True,
+            f"H6 (#98): Dichroic 2 as a Ø23 clear aperture {place:g} mm from the OBA (inferred "
+            "from the paper's Fig. 3b; its place is not stated)",
+            photocathode_side_mm=side, dichroic_2_mm=place,
+        )
+        for first, curve, lens_2, cathode, side in (
+            (23, "Optimised", "optimised", "", 0.0),
+            (26, "Lens 1 only", "", "", 0.0),
+            (29, "Optimised", "optimised", ", square", PAPER_CATHODE_SIDE_MM),
+            (32, "Lens 1 only", "", ", square", PAPER_CATHODE_SIDE_MM),
+        )
+        for offset, place in enumerate(DICHROIC_2_PLACES_MM)
+    ),
+    Configuration(
+        "35 HC125, as close to the OBA as fits (sensitivity)", "HC125", 23.0, False, "", 21.0,
+        False, "H7 (#98): as 2 with the photocathode 79.96 mm from the OBA, where Lens 1 starts",
+        closest_to_oba=True,
+    ),
+    Configuration(
+        "36 Lens 2 only, as close to the OBA as fits (sensitivity)", "Lens 2 only", 38.0, False,
+        "alone", 5.0, True, "H7 (#98): as 1 with the lens starting 79.96 mm from the OBA, where "
+        "Lens 1 starts, and the H7422 the same distance behind it",
+        closest_to_oba=True,
+    ),
 )  # fmt: skip
 
 
@@ -174,7 +286,8 @@ def collection_positions(setup: dict | None = None) -> dict[str, float]:
     to the photocathode (stated). "Lens 2 only" puts Lens 2's rear principal plane f (30 mm) in
     front of the photocathode (the set-up file's assumption): convex face first, its plano vertex
     the back focal length in front; plano face first, its convex vertex (where the rear principal
-    plane of a plano-convex lens then lies) f in front.
+    plane of a plano-convex lens then lies) f in front. The ``lens_2_f1_*`` positions are the
+    same two with Lens 1's focal length (80 mm) for f (#98, H2).
 
     Parameters
     ----------
@@ -186,7 +299,8 @@ def collection_positions(setup: dict | None = None) -> dict[str, float]:
     dict
         ``dichroic``, ``lens_1_plano``, ``lens_1_convex``, ``lens_2_convex``, ``lens_2_plano``,
         ``lens_2_alone_convex``, ``lens_2_alone_plano``, ``lens_2_plano_first_front``,
-        ``lens_2_plano_first_back`` and ``photocathode``, in mm from the OBA.
+        ``lens_2_plano_first_back``, the same four as ``lens_2_f1_*`` and ``photocathode``, in mm
+        from the OBA.
     """
     path = (setup or load_setup())["collection_path"]
     lens_1, lens_2 = path["lens_1"], path["lens_2"]
@@ -198,6 +312,8 @@ def collection_positions(setup: dict | None = None) -> dict[str, float]:
     photocathode = lens_2_plano + path["lens_2_plano_to_photocathode_mm"]["value"]
     alone_plano = photocathode - lens_2["back_focal_length_mm"]["value"]
     plano_first_back = photocathode - lens_2["focal_length_mm"]["value"]
+    # "f1" read as Lens 1's focal length: the lens further from the cathode by f1 - f2
+    f1_shift = lens_1["focal_length_mm"]["value"] - lens_2["focal_length_mm"]["value"]
     return {
         "dichroic": path["dichroic_1"]["centre_from_oba_mm"]["value"],
         "lens_1_plano": lens_1_plano,
@@ -208,8 +324,33 @@ def collection_positions(setup: dict | None = None) -> dict[str, float]:
         "lens_2_alone_plano": alone_plano,
         "lens_2_plano_first_front": plano_first_back - lens_2_thickness,
         "lens_2_plano_first_back": plano_first_back,
+        "lens_2_f1_convex": alone_plano - lens_2_thickness - f1_shift,
+        "lens_2_f1_plano": alone_plano - f1_shift,
+        "lens_2_f1_plano_first_front": plano_first_back - lens_2_thickness - f1_shift,
+        "lens_2_f1_plano_first_back": plano_first_back - f1_shift,
         "photocathode": photocathode,
     }
+
+
+def positions_for(configuration: Configuration) -> dict[str, float]:
+    """``collection_positions`` as this configuration has them.
+
+    With ``closest_to_oba`` everything behind the dichroic moves towards the OBA together, until
+    the first part (Lens 2, or the photocathode with no lens) is at Lens 1's front, 79.96 mm: the
+    paper puts Lens 1 "as close as possible to the excitation/emission dichroic mirror" there, so
+    it is the nearest place the paper shows to be free. "Placed as close as possible to the OBA"
+    (section 3.1) is read so; it is one assumed distance, and leaves no room for the HC125's own
+    housing in front of its photocathode (its dimensions were not found). The primary designs
+    follow "the distance between the photocathodes and OBA was equal" instead.
+    """
+    positions = collection_positions()
+    if not configuration.closest_to_oba:
+        return positions
+    if configuration.lens_1:
+        raise ValueError("Lens 1 is already as close as possible")
+    first = LENS_2_PLACES[configuration.lens_2][0] if configuration.lens_2 else "photocathode"
+    shift = positions[first] - positions["lens_1_plano"]
+    return {key: value if key == "dichroic" else value - shift for key, value in positions.items()}
 
 
 def recess_positions(photocathode_mm: float) -> dict[str, float]:
@@ -247,11 +388,7 @@ def lens_2_clearance_mm(configuration: Configuration, positions: dict[str, float
     """Free space from Lens 2's back vertex to the module's front (inf without one of them)."""
     if not (configuration.lens_2 and configuration.recess):
         return float("inf")
-    back = {
-        "optimised": "lens_2_plano",
-        "alone": "lens_2_alone_plano",
-        "alone_plano_first": "lens_2_plano_first_back",
-    }[configuration.lens_2]
+    back = LENS_2_PLACES[configuration.lens_2][1]
     return recess_positions(positions["photocathode"])["module_front"] - positions[back]
 
 
@@ -504,17 +641,16 @@ def _collection_path(
         bench.insert_user_part(LENS_1_PART_NAME, oba_z + positions["lens_1_plano"])
         lens = next(each for each in bench.elements if each.label == LENS_1_LABEL)
         placed(lens, positions["lens_1_plano"], LENS_1_LABEL)
+    if configuration.dichroic_2_mm:
+        stop = bench.add_aperture(
+            front_z_mm=oba_z + configuration.dichroic_2_mm, diameter_mm=DICHROIC_2_DIAMETER_MM
+        )
+        placed(stop, configuration.dichroic_2_mm, DICHROIC_2_LABEL)
     if configuration.lens_2:
-        front = positions[
-            {
-                "optimised": "lens_2_convex",
-                "alone": "lens_2_alone_convex",
-                "alone_plano_first": "lens_2_plano_first_front",
-            }[configuration.lens_2]
-        ]
+        front = positions[LENS_2_PLACES[configuration.lens_2][0]]
         # The catalogue lens has its convex face first: towards Lens 1, as the paper has it
         lens = bench.add_lens(LENS_2_PART_NUMBER, front_z_mm=oba_z + front)
-        if configuration.lens_2 == "alone_plano_first":
+        if configuration.lens_2.endswith("plano_first"):
             lens = bench.flip_lens(lens.index)
         placed(lens, front, LENS_2_LABEL)
     if configuration.recess:
@@ -531,8 +667,26 @@ def _collection_path(
                 front_z_mm=oba_z + recess[key], diameter_mm=H7422_RECESS["bore_diameter_mm"]
             )
             placed(stop, recess[key], label)
+    further_apertures = (
+        (configuration.second_aperture, positions["lens_2_convex"], SECOND_APERTURE_LABEL),
+        (
+            configuration.cathode_aperture,
+            positions["photocathode"] - CATHODE_APERTURE_GAP_MM,
+            CATHODE_APERTURE_LABEL,
+        ),
+    )
+    for wanted, position, label in further_apertures:
+        if wanted:
+            stop = bench.add_aperture(
+                front_z_mm=oba_z + position, diameter_mm=HC125_APERTURE_DIAMETER_MM
+            )
+            placed(stop, position, label)
     bench.set_image_z(photocathode_z)
-    bench.set_detector(shape="round", diameter_mm=configuration.photocathode_diameter_mm)
+    side = configuration.photocathode_side_mm
+    if side:
+        bench.set_detector(shape="rectangle", width_mm=side, height_mm=side)
+    else:
+        bench.set_detector(shape="round", diameter_mm=configuration.photocathode_diameter_mm)
 
 
 # The variables ``user_parts.default_parts_folder`` reads the user's data folder from
@@ -564,14 +718,13 @@ def _bench_with_parts(folder: Path) -> Bench:
 
 def build_bench(configurations=CONFIGURATIONS) -> Bench:
     """A headless bench holding every configuration as a named design (the last one chosen)."""
-    positions = collection_positions()
     write_lens_1_part()
     with tempfile.TemporaryDirectory() as folder:
         bench = _bench_with_parts(Path(folder))
         oba_index = _sample_and_objective(bench)
         for configuration in configurations:
             _clear_behind(bench, oba_index)
-            _collection_path(bench, oba_index, configuration, positions)
+            _collection_path(bench, oba_index, configuration, positions_for(configuration))
             bench.save_design(configuration.name, note=configuration.note, overwrite=True)
     return bench
 

@@ -1,5 +1,7 @@
 """Tests for the reproduction's design file builder and objective transmission (#28)."""
 
+import math
+
 import pytest
 from raycrafter import Bench
 from raycrafter.core import user_parts
@@ -49,6 +51,41 @@ def test_lens_2_clears_the_module():
     assert positions["lens_2_plano_first_front"] == pytest.approx(168.90)
 
 
+def test_lens_2_at_lens_1s_focal_length():
+    """#98 H2: the rear principal plane 80 mm before the cathode, either way round."""
+    positions = design.collection_positions()
+    # convex first: the principal plane is f - f_b = 5.8 mm in front of the plano vertex
+    assert positions["photocathode"] - (positions["lens_2_f1_plano"] - 5.8) == pytest.approx(80.0)
+    assert positions["photocathode"] - positions["lens_2_f1_plano_first_back"] == pytest.approx(80)
+
+
+def test_only_the_closest_designs_move_the_photocathode():
+    """All keep the paper's equal OBA-to-photocathode distance but #98's H7."""
+    distances = {
+        number: design.positions_for(each)["photocathode"]
+        for number, each in enumerate(design.CONFIGURATIONS)
+    }
+    assert distances.pop(35) == pytest.approx(79.96)
+    # Lens 2's front at 79.96, then 8.64 of glass and 24.2 mm of back focal length
+    assert distances.pop(36) == pytest.approx(79.96 + 8.64 + 24.2)
+    assert set(distances.values()) == {design.collection_positions()["photocathode"]}
+
+
+def test_dichroic_2_fits_between_the_lenses():
+    """#98 H6: a 36 mm plate at 45 degrees, at each end of its range and in the middle."""
+    positions = design.collection_positions()
+    reach = 36 / 2 * math.cos(math.radians(45))
+    nearest, middle, farthest = design.DICHROIC_2_PLACES_MM
+    assert nearest == pytest.approx(positions["lens_1_convex"] + reach, abs=0.06)
+    assert farthest == pytest.approx(positions["lens_2_convex"] - reach, abs=0.06)
+    assert middle == pytest.approx((nearest + farthest) / 2, abs=0.06)
+
+
+def test_design_names_start_with_their_number():
+    for number, configuration in enumerate(design.CONFIGURATIONS):
+        assert int(configuration.name.split()[0]) == number
+
+
 def test_lens_1_part(tmp_path):
     part = user_parts.load_part(design.write_lens_1_part(tmp_path))
     lens = part.elements[0]
@@ -75,7 +112,7 @@ def test_project_file_positions(bench, configuration):
     oba = next(each for each in elements if each.is_back_aperture)
     assert oba.label == "Olympus back aperture" and oba.clear_diameter_mm == pytest.approx(17.1)
     placed = {each.label: each.front_z_mm - oba.front_z_mm for each in elements[oba.index + 1 :]}
-    positions = design.collection_positions()
+    positions = design.positions_for(configuration)
     expected = {f"{design.DICHROIC_LABEL} (Ø{configuration.aperture_diameter_mm:g})": 58.45}
     if configuration.lens_1:
         expected[design.LENS_1_LABEL] = positions["lens_1_plano"]
@@ -84,10 +121,18 @@ def test_project_file_positions(bench, configuration):
             "optimised": "lens_2_convex",
             "alone": "lens_2_alone_convex",
             "alone_plano_first": "lens_2_plano_first_front",
+            "alone_f1": "lens_2_f1_convex",
+            "alone_f1_plano_first": "lens_2_f1_plano_first_front",
         }[configuration.lens_2]
         expected[design.LENS_2_LABEL] = positions[key]
         lens_2 = next(each for each in elements if each.label == design.LENS_2_LABEL)
-        assert lens_2.flipped == (configuration.lens_2 == "alone_plano_first")
+        assert lens_2.flipped == configuration.lens_2.endswith("plano_first")
+    if configuration.dichroic_2_mm:
+        expected[design.DICHROIC_2_LABEL] = configuration.dichroic_2_mm
+    if configuration.second_aperture:
+        expected[design.SECOND_APERTURE_LABEL] = positions["lens_2_convex"]
+    if configuration.cathode_aperture:
+        expected[design.CATHODE_APERTURE_LABEL] = positions["photocathode"] - 1.0
     if configuration.recess:
         recess = design.recess_positions(positions["photocathode"])
         expected[design.WINDOW_LABEL] = recess["window_front"]
@@ -95,7 +140,13 @@ def test_project_file_positions(bench, configuration):
         expected[design.BORE_BACK_LABEL] = recess["bore_back"]
     assert placed == pytest.approx(expected, abs=1e-6)
     assert bench.image_z_mm - oba.front_z_mm == pytest.approx(positions["photocathode"])
-    assert bench.detector.diameter_mm == configuration.photocathode_diameter_mm
+    detector = bench.detector
+    if configuration.photocathode_side_mm:
+        assert detector.shape == "rectangle"
+        assert (detector.width_mm, detector.height_mm) == (5.0, 5.0)
+    else:
+        assert detector.shape == "round"
+        assert detector.diameter_mm == configuration.photocathode_diameter_mm
 
 
 def test_sample_side(bench):
