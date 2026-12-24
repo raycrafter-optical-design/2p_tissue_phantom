@@ -352,8 +352,9 @@ def test_showcase_evidence_reads_the_committed_reports():
 
     root = Path(__file__).resolve().parents[2]
     numbers = evidence(SiteContext.for_repository(root, root / "docs"))
-    # Known values of the committed reports (2026-12-09); a changed report changes them
-    assert (numbers["z3_points_passing"], numbers["z3_points"]) == (12, 12)
+    # Known values of the committed reports (Z3 with all five layouts, 2026-12-24); a changed
+    # report changes them
+    assert (numbers["z3_points_passing"], numbers["z3_points"]) == (30, 30)
     assert (numbers["z1_points_passing"], numbers["z1_points"]) == (42, 42)
     assert (numbers["paper_failing"], numbers["paper_checks"]) == (17, 30)
     assert (numbers["paper_6c_failing"], numbers["paper_6c_layouts"]) == (4, 5)

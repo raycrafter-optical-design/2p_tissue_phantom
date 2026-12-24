@@ -1,0 +1,4 @@
+2026-12-24 22:17:56,543 == hc125/depth_1000um: 500000 rays
+2026-12-24 22:18:57,533    trace 26.8 s, read 32.6 s (block reader): 137451 rays, 9528291 segments
+2026-12-24 22:19:17,838 WARNING 2 saved segments have ray errors (4.00e-06 of the power)
+2026-12-24 22:19:17,884    % of emitted: OFA 27.47±0.06 (RC 27.45); OBA 10.90±0.04 (RC 10.90); Dichroic 8.88±0.04 (RC 8.86); Detector 3.49±0.03 (RC 3.50)

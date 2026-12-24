@@ -1,0 +1,70 @@
+2026-12-24 22:12:45,024 {'zospy': '2.2.0', 'opticstudio': '24.1.3'}; set 'full', 18 runs
+2026-12-24 22:12:45,024 == checking how the indices can be read back
+2026-12-24 22:12:46,919    GetIndex works (N-BK7: GetIndex 1.5201596882462758, Snell 1.520160)
+2026-12-24 22:12:56,030 == hc125/depth_0000um: 500000 rays
+2026-12-24 22:13:23,061    trace 4.08 s, read 20.6 s (block reader): 116265 rays, 5075912 segments
+2026-12-24 22:13:36,206 WARNING 1 saved segments have ray errors (2.00e-06 of the power)
+2026-12-24 22:13:36,227    % of emitted: OFA 23.25±0.06 (RC 23.26); OBA 18.32±0.05 (RC 18.33); Dichroic 17.59±0.05 (RC 17.59); Detector 16.03±0.05 (RC 16.01)
+2026-12-24 22:13:36,372 == hc125/depth_0200um: 500000 rays
+2026-12-24 22:14:09,949    trace 5.58 s, read 26.2 s (block reader): 141603 rays, 6986779 segments
+2026-12-24 22:14:27,943    % of emitted: OFA 28.31±0.06 (RC 28.40); OBA 20.53±0.06 (RC 20.59); Dichroic 19.37±0.06 (RC 19.41); Detector 16.33±0.05 (RC 16.31)
+2026-12-24 22:14:28,107 == hc125/depth_0400um: 500000 rays
+2026-12-24 22:15:09,545    trace 10.64 s, read 29.2 s (block reader): 146081 rays, 7959267 segments
+2026-12-24 22:15:29,989    % of emitted: OFA 29.20±0.06 (RC 29.15); OBA 18.76±0.06 (RC 18.72); Dichroic 17.31±0.05 (RC 17.29); Detector 12.54±0.05 (RC 12.55)
+2026-12-24 22:15:30,176 == hc125/depth_0600um: 500000 rays
+2026-12-24 22:16:18,262    trace 15.2 s, read 30.8 s (block reader): 144762 rays, 8651928 segments
+2026-12-24 22:16:40,228 WARNING 1 saved segments have ray errors (2.00e-06 of the power)
+2026-12-24 22:16:40,273    % of emitted: OFA 28.94±0.06 (RC 28.98); OBA 16.05±0.05 (RC 15.95); Dichroic 14.30±0.05 (RC 14.25); Detector 8.51±0.04 (RC 8.44)
+2026-12-24 22:16:40,465 == hc125/depth_0800um: 500000 rays
+2026-12-24 22:17:34,925    trace 20.7 s, read 31.6 s (block reader): 141637 rays, 9165783 segments
+2026-12-24 22:17:56,315 WARNING 2 saved segments have ray errors (4.00e-06 of the power)
+2026-12-24 22:17:56,362    % of emitted: OFA 28.31±0.06 (RC 28.37); OBA 13.37±0.05 (RC 13.32); Dichroic 11.45±0.05 (RC 11.40); Detector 5.49±0.03 (RC 5.49)
+2026-12-24 22:17:56,543 == hc125/depth_1000um: 500000 rays
+2026-12-24 22:18:57,533    trace 26.8 s, read 32.6 s (block reader): 137451 rays, 9528291 segments
+2026-12-24 22:19:17,838 WARNING 2 saved segments have ray errors (4.00e-06 of the power)
+2026-12-24 22:19:17,884    % of emitted: OFA 27.47±0.06 (RC 27.45); OBA 10.90±0.04 (RC 10.90); Dichroic 8.88±0.04 (RC 8.86); Detector 3.49±0.03 (RC 3.50)
+2026-12-24 22:19:18,069 == lens_1_only/depth_0000um: 500000 rays
+2026-12-24 22:19:56,405    trace 14.67 s, read 21.3 s (block reader): 116283 rays, 5446623 segments
+2026-12-24 22:20:10,058 WARNING 1 saved segments have ray errors (2.00e-06 of the power)
+2026-12-24 22:20:10,091    % of emitted: OFA 23.25±0.06 (RC 23.26); OBA 18.32±0.05 (RC 18.33); Dichroic 18.29±0.05 (RC 18.31); Lens 1 18.17±0.05 (RC 18.18); Detector 4.47±0.03 (RC 4.47)
+2026-12-24 22:20:10,213 == lens_1_only/depth_0200um: 500000 rays
+2026-12-24 22:21:01,299    trace 20.73 s, read 28.1 s (block reader): 141648 rays, 7406662 segments
+2026-12-24 22:21:16,290    % of emitted: OFA 28.32±0.06 (RC 28.40); OBA 20.54±0.06 (RC 20.59); Dichroic 20.50±0.06 (RC 20.55); Lens 1 20.32±0.06 (RC 20.37); Detector 4.91±0.03 (RC 4.88)
+2026-12-24 22:21:16,461 == lens_1_only/depth_0400um: 500000 rays
+2026-12-24 22:22:14,482    trace 27.31 s, read 29.0 s (block reader): 146189 rays, 8348358 segments
+2026-12-24 22:22:32,408    % of emitted: OFA 29.23±0.06 (RC 29.15); OBA 18.76±0.06 (RC 18.72); Dichroic 18.71±0.06 (RC 18.66); Lens 1 18.50±0.05 (RC 18.46); Detector 4.56±0.03 (RC 4.60)
+2026-12-24 22:22:32,580 == lens_1_only/depth_0600um: 500000 rays
+2026-12-24 22:23:37,076    trace 32.36 s, read 29.8 s (block reader): 144849 rays, 8995105 segments
+2026-12-24 22:23:59,821 WARNING 1 saved segments have ray errors (2.00e-06 of the power)
+2026-12-24 22:23:59,871    % of emitted: OFA 28.96±0.06 (RC 28.98); OBA 16.08±0.05 (RC 15.95); Dichroic 16.02±0.05 (RC 15.89); Lens 1 15.77±0.05 (RC 15.66); Detector 4.00±0.03 (RC 3.98)
+2026-12-24 22:24:00,090 == lens_1_only/depth_0800um: 500000 rays
+2026-12-24 22:25:06,137    trace 36.92 s, read 27.4 s (block reader): 141656 rays, 9463821 segments
+2026-12-24 22:25:29,832 WARNING 3 saved segments have ray errors (6.00e-06 of the power)
+2026-12-24 22:25:29,882    % of emitted: OFA 28.31±0.06 (RC 28.37); OBA 13.36±0.05 (RC 13.32); Dichroic 13.30±0.05 (RC 13.26); Lens 1 13.04±0.05 (RC 13.00); Detector 3.36±0.03 (RC 3.32)
+2026-12-24 22:25:30,069 == lens_1_only/depth_1000um: 500000 rays
+2026-12-24 22:26:47,905    trace 41.45 s, read 34.1 s (block reader): 137622 rays, 9792028 segments
+2026-12-24 22:27:12,052 WARNING 2 saved segments have ray errors (4.00e-06 of the power)
+2026-12-24 22:27:12,101    % of emitted: OFA 27.51±0.06 (RC 27.45); OBA 10.92±0.04 (RC 10.90); Dichroic 10.85±0.04 (RC 10.84); Lens 1 10.60±0.04 (RC 10.57); Detector 2.68±0.02 (RC 2.71)
+2026-12-24 22:27:12,283 == no_lenses/depth_0000um: 500000 rays
+2026-12-24 22:27:54,253    trace 20.25 s, read 20.0 s (block reader): 116294 rays, 5132035 segments
+2026-12-24 22:28:07,290 WARNING 1 saved segments have ray errors (2.00e-06 of the power)
+2026-12-24 22:28:07,321    % of emitted: OFA 23.25±0.06 (RC 23.26); OBA 18.33±0.05 (RC 18.33); Dichroic 18.30±0.05 (RC 18.31); Detector 1.27±0.02 (RC 1.27)
+2026-12-24 22:28:07,444 == no_lenses/depth_0200um: 500000 rays
+2026-12-24 22:29:03,653    trace 28.31 s, read 26.2 s (block reader): 141590 rays, 7045455 segments
+2026-12-24 22:29:21,683    % of emitted: OFA 28.31±0.06 (RC 28.40); OBA 20.54±0.06 (RC 20.59); Dichroic 20.49±0.06 (RC 20.55); Detector 1.52±0.02 (RC 1.54)
+2026-12-24 22:29:21,837 == no_lenses/depth_0400um: 500000 rays
+2026-12-24 22:30:26,634    trace 33.84 s, read 28.4 s (block reader): 146084 rays, 8009992 segments
+2026-12-24 22:30:46,723    % of emitted: OFA 29.20±0.06 (RC 29.15); OBA 18.77±0.06 (RC 18.72); Dichroic 18.72±0.06 (RC 18.66); Detector 1.24±0.02 (RC 1.25)
+2026-12-24 22:30:46,904 == no_lenses/depth_0600um: 500000 rays
+2026-12-24 22:31:56,557    trace 37.39 s, read 30.1 s (block reader): 144778 rays, 8682718 segments
+2026-12-24 22:32:18,573 WARNING 1 saved segments have ray errors (2.00e-06 of the power)
+2026-12-24 22:32:18,620    % of emitted: OFA 28.94±0.06 (RC 28.98); OBA 16.05±0.05 (RC 15.95); Dichroic 15.99±0.05 (RC 15.89); Detector 0.79±0.01 (RC 0.80)
+2026-12-24 22:32:18,778 == no_lenses/depth_0800um: 500000 rays
+2026-12-24 22:33:36,284    trace 43.48 s, read 32.0 s (block reader): 141637 rays, 9183907 segments
+2026-12-24 22:33:59,491 WARNING 2 saved segments have ray errors (4.00e-06 of the power)
+2026-12-24 22:33:59,543    % of emitted: OFA 28.31±0.06 (RC 28.37); OBA 13.37±0.05 (RC 13.32); Dichroic 13.31±0.05 (RC 13.26); Detector 0.43±0.01 (RC 0.44)
+2026-12-24 22:33:59,719 == no_lenses/depth_1000um: 500000 rays
+2026-12-24 22:35:24,585    trace 50.02 s, read 32.5 s (block reader): 137451 rays, 9539087 segments
+2026-12-24 22:35:48,444 WARNING 2 saved segments have ray errors (4.00e-06 of the power)
+2026-12-24 22:35:48,499    % of emitted: OFA 27.47±0.06 (RC 27.45); OBA 10.90±0.04 (RC 10.90); Dichroic 10.83±0.04 (RC 10.84); Detector 0.25±0.01 (RC 0.26)
+2026-12-24 22:35:48,686 Runs: 18. Failed: 0.
