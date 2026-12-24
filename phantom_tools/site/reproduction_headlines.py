@@ -190,8 +190,9 @@ def not_reproduced_items(n: dict) -> list[str]:
         f"{n['optimised']:+.1f} points and Lens 1 only {n['lens_1_only']:+.1f} (limit ±6), and our "
         "Optimised stays flat with depth where the paper's falls. With the paper's coatings, its "
         f"square photocathode and its second dichroic {best_mm:g} mm behind the objective, all "
-        f"three pass and {best_fails} of {n['total']} checks fail. The paper does not give that "
-        "distance, and at the two other places we tried they fail "
+        f"three pass and {best_fails} of {n['total']} checks fail. The paper gives neither that "
+        "distance nor the dichroic's clear aperture (both are ours), and at the two other places "
+        "we tried they fail "
         f"({' or '.join(map(str, other_fails))} of {n['total']}). <strong>Tested, not "
         "demonstrated.</strong>",
         "<strong>The spread of light behind the objective at depth.</strong> At 1000 µm the paper "
