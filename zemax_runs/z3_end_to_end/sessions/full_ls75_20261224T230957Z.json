@@ -1,0 +1,98 @@
+{
+ "options": {
+  "check": false,
+  "list": false,
+  "quick": false,
+  "configs": "optimised",
+  "depths": "0,1000",
+  "scattering_length": 75,
+  "rays": null,
+  "seed": 1,
+  "cores": null,
+  "sampling": "Sobol",
+  "max_segments": 100000,
+  "zrd_format": "CompressedFullData",
+  "zrd_filter": "auto",
+  "zrd_reader": "auto",
+  "zrd_dir": null,
+  "no_segments": false,
+  "water_top": "absorbing",
+  "tissue_top_face": 2,
+  "hg_dll": null,
+  "hg_parameters": null,
+  "hg_parameter_base": null,
+  "accept_unverified": false,
+  "overwrite": false,
+  "geometry": "<home> Campbell\\UCL Dropbox\\Rob Campbell\\work\\Projects\\2026_RayCrafter\\2p_tissue_phantom\\zemax_runs\\z3_end_to_end\\geometry.json",
+  "index_overrides": {}
+ },
+ "index_overrides": {
+  "model:1.335": {
+   "nd": 1.3328152397773296,
+   "index": 1.3349857517097596,
+   "steps": [
+    {
+     "nd": 1.335,
+     "index": 1.3371847602226703
+    },
+    {
+     "nd": 1.3328152397773296,
+     "index": 1.3349857517097596
+    }
+   ]
+  },
+  "model:1.335883699865966": {
+   "nd": 1.3336931764423487,
+   "index": 1.335869413990015,
+   "steps": [
+    {
+     "nd": 1.335883699865966,
+     "index": 1.3380742232895833
+    },
+    {
+     "nd": 1.3336931764423487,
+     "index": 1.335869413990015
+    }
+   ]
+  }
+ },
+ "measurements": [
+  {
+   "configuration": "optimised",
+   "depth_um": 0,
+   "rays": 500000,
+   "seconds": 49.7,
+   "places": {
+    "OFA": 0.2515579993648771,
+    "OBA": 0.19561199950612718,
+    "Dichroic": 0.1952879995069452,
+    "Lens 1": 0.19383799951060612,
+    "Lens 2": 0.19383799951060612,
+    "H7422 window": 0.19383799951060612,
+    "Bore stop (window end)": 0.19383799951060612,
+    "Bore stop (PMT end)": 0.19309199951248956,
+    "Image plane": 0.19309199951248956,
+    "Detector": 0.114955999709764
+   }
+  },
+  {
+   "configuration": "optimised",
+   "depth_um": 1000,
+   "rays": 500000,
+   "seconds": 98.4,
+   "places": {
+    "OFA": 0.30251599923622047,
+    "OBA": 0.10498399973494088,
+    "Dichroic": 0.10424599973680415,
+    "Lens 1": 0.1009679997450803,
+    "Lens 2": 0.1009679997450803,
+    "H7422 window": 0.1009679997450803,
+    "Bore stop (window end)": 0.1009679997450803,
+    "Bore stop (PMT end)": 0.09901999974999853,
+    "Image plane": 0.09901999974999853,
+    "Detector": 0.057625999854508336
+   }
+  }
+ ],
+ "failed": []
+}

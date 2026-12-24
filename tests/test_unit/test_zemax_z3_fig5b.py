@@ -289,3 +289,24 @@ def test_the_committed_report_is_that_of_the_committed_results():
     report = (z3_fig5b.OUTPUT_FOLDER / "fig5b.md").read_text(encoding="utf-8")
     assert report == z3_fig5b_report.markdown(results)
     assert results["t3_text"] == z3_fig5b.text_check(results["t3"])
+
+
+def test_lengths_table_compares_each_circle_with_the_paper():
+    """#111: one row per scattering length, rim variant and circle, against the digitised value."""
+    from phantom_tools.zemax import z3_fig5b_lengths as lengths
+
+    found = [
+        {
+            "nominal_l_s_um": 50,
+            "rim_variants": {
+                "everything": {"share_of_oba": [0.40, 0.63, 0.889], "se": [0.002, 0.002, 0.001]}
+            },
+            "paper_digitised": z3_fig5b.paper_curve(1000, 50),
+        }
+    ]
+    rows = lengths.table_rows(found)
+    assert [row["diameter_mm"] for row in rows] == [17.1, 23.0, 38.0]
+    widest = rows[-1]
+    assert widest["paper_percent"] == 87 and widest["difference_points"] == pytest.approx(1.9)
+    assert widest["within_tolerance"] and not rows[0]["within_tolerance"]
+    assert "digitised" in lengths.markdown(rows)
