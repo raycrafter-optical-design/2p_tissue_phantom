@@ -205,18 +205,29 @@ def _coatings_callout(context, digitised, stated, failing: int, total: int) -> s
     )
 
 
+def _broken_by_the_window(row: dict, stated: coating_effects.Effect) -> str:
+    """A check that the assumed window breaks, with its worst differences where it has them (the
+    ordering and the falls have none; the stated coatings' is at hand for the Fig. 6c curves)."""
+    points = row["worst_difference_points"]
+    if points is None:
+        return row["check"]
+    curve = row["check"].removeprefix("Fig. 6c ")
+    if curve not in stated.fig_6c:
+        return f"{row['check']} ({points:+.1f} points with the window)"
+    with_stated = stated.fig_6c[curve][1]["worst_difference_points"]
+    return (
+        f"{row['check']} ({with_stated:+.1f} points with the stated coatings, "
+        f"{points:+.1f} with the window)"
+    )
+
+
 def _variant_coatings_note(results: dict, digitised: dict) -> str:
     """What the coatings, and the assumed window, do to the patent WD variant."""
     stated = coating_effects.effect(results, digitised, coating_effects.STATED)
     window = coating_effects.effect(
         results, digitised, coating_effects.SENSITIVITIES[coating_effects.WINDOW]
     )
-    broken = [
-        f"{row['check']} ({stated_row['worst_difference_points']:+.1f} points with the stated "
-        f"coatings, {row['worst_difference_points']:+.1f} with the window)"
-        for row in window.broken
-        for stated_row in [stated.fig_6c[row["check"].removeprefix("Fig. 6c ")][1]]
-    ]
+    broken = [_broken_by_the_window(row, stated) for row in window.broken]
     text = (
         f"With the stated coatings in, {stated.failing} fail and "
         f"{len(stated.broken) or 'no'} passing check breaks."

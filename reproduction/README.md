@@ -46,7 +46,8 @@ Fig. 5b uses RayCrafter's `scattered_rays_at` at the dichroic's plane. The detec
   Lens 2 only moved close to the OBA (35, 36). None is primary, and the tables below do not have
   them yet. Their summary (`sensitivity_fig6c_summary.json`, `with_losses`) also has every
   replacement with the stated coatings, and with the assumed window (#99), worked out from the
-  committed runs, which are from RayCrafter b8c2c28e.
+  committed runs. Those mix two RayCrafter commits: designs 13–36 are from b8c2c28e, and 0–12, which
+  fill the other curves, from 597dc855.
 - **"(coated)" rows (#99):** each place times the transmission up to it, with the coatings the paper
   states and nothing else: MgF₂ on the objective, the vendors' limits for Lens 1 (OptoSigma A55,
   0.6 % a face) and Lens 2 (Thorlabs -A, 0.5 %). `coatings_stated.json` holds each source. That
@@ -105,8 +106,13 @@ the tables below.
   "f1" as 80 mm, a 22° angle cut at the photocathode and a defocus (our light matches Fig. 5b at the
   dichroic's plane at 0 µm). So the loss arises behind that plane or in the normalisation.
 - **The paper's 5 × 5 mm cathode (#98): not decided.** With no surface loss behind the OBA it
-  overshoots (Optimised +10.1 instead of −8.4; still 17 fails). The run that decides it is the
-  square with #99's stated losses (AR lenses, the H7422's window), in #101. Lens 2 only turned plano
+  overshoots (Optimised +10.1 instead of −8.4; still 17 fails). The paper states only the coatings
+  as surface losses; the H7422's window is our assumption (#99). Failing of 30 (full), disc / square:
+  no losses 17 / 17 in focus and 15 / 16 with the patent WD; stated coatings 9 / 9 and 7 / 8;
+  coatings and the assumed window 10 / 7 and 8 / 7. **The square beats the disc only with the
+  assumed window.** With the stated coatings its Optimised still fails (+8.4 in focus, +10.8 patent
+  WD). With the window and the patent WD, the square turns Lens 1 only from PASS (+5.5 with no
+  losses) to FAIL (−6.9). #101 reruns the square with these losses. Lens 2 only turned plano
   first is −8.3 (design 12) in focus and +13.0 with the patent WD; its orientation is not stated.
   #98's runs (designs 13–36, footprint, focus and angle scans) were made at RayCrafter b8c2c28e, the
   tables below at 597dc855. Designs 19 and 35, run again at 597dc855 (quick), give the same

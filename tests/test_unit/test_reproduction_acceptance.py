@@ -1,6 +1,7 @@
 """Tests for the WP5 acceptance evaluator, on synthetic results (#29)."""
 
 import copy
+import html
 import json
 import re
 
@@ -8,6 +9,7 @@ import numpy as np
 import pytest
 
 from phantom_tools.paper import load_digitised, theta_f_deg
+from phantom_tools.site import pages_reproduction
 from reproduction import acceptance, coating_effects, reproduce_zinter_levene
 
 
@@ -228,6 +230,28 @@ def test_effects_list_every_check_that_flips():
     # 0.8 of the paper's 68 % is 13.6 points low
     assert before_row["passed"] and after_row["worst_difference_points"] == pytest.approx(-13.6)
     assert "Optimised" in found.fig_6c_worse
+
+
+def test_the_page_names_any_check_the_window_breaks():
+    """Synthetic runs that pass, with a window case that also dims the OBA and spoils the ordering:
+    checks that are not Fig. 6c curves break too, and the page's note names each."""
+    digitised = load_digitised()
+    results = synthetic_results()
+    window = coating_effects.SENSITIVITIES[coating_effects.WINDOW]
+    for run in results["runs"]:
+        run["transmission_to_place"] = dict.fromkeys(run["places"], 1.0)
+        run[window.key] = {place: 1.0 if place == "OFA" else 0.5 for place in run["places"]}
+        if run["paper_curve"] == "Lens 2 only":
+            run[window.key]["Detector"] = 0.05
+    broken = coating_effects.effect(results, digitised, window).broken
+    names = [row["check"] for row in broken]
+    assert any(name.startswith("Fig. 6b") for name in names)
+    assert "Fig. 6c ordering of the five configurations" in names
+    assert any(row["worst_difference_points"] is None for row in broken)
+
+    note = pages_reproduction._variant_coatings_note(results, digitised)
+    text = html.unescape(note)
+    assert all(name in text for name in names)
 
 
 def test_wrong_pairs_are_read_from_the_ordering_detail():

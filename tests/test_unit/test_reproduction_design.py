@@ -11,7 +11,7 @@ from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 from raycrafter.core.transmission import compute_transmission
 
 from phantom_tools.paper import load_setup
-from reproduction import coating_angle_error
+from reproduction import coating_angle_error, coating_effects, reproduce_zinter_levene
 from reproduction import objective_transmission as transmission
 from reproduction import zinter_levene_design as design
 from reproduction.coating_angle_error import angle_error, film_reflectance
@@ -356,3 +356,26 @@ def test_real_angle_loss_stops_if_the_rays_differ_from_raycrafters(singlet, monk
     monkeypatch.setattr(coating_angle_error, "objective_trace", one_ray_changed)
     with pytest.raises(RuntimeError, match="the two traces differ"):
         angle_error(state, phantom, emitter, 520.0, photons=20_000)
+
+
+def test_the_assumed_window_is_at_every_pmt():
+    """The H7422's modelled window counts once; HC125's PMT, whose window is not modelled, gets the
+    same loss at the detector, and nowhere before it (our assumption, #99)."""
+    bench = Bench.from_project(design.PROJECT_FILE)
+    window_key = coating_effects.SENSITIVITIES[coating_effects.WINDOW].key
+    window_passes = None
+    for number, modelled in ((0, True), (2, False)):
+        configuration = design.CONFIGURATIONS[number]
+        bench.choose_design(configuration.name)
+        state = bench.state()
+        assert bool(transmission.pmt_windows(state)) is modelled
+        if window_passes is None:
+            window_passes = reproduce_zinter_levene._assumed_window_passes(state)
+            assert 0.9 < window_passes < 0.95  # two bare faces of fused silica
+        places = {"OFA": {}, "OBA": {}, "Image plane": {}, "Detector": {}}
+        found = reproduce_zinter_levene._run_transmissions(state, places, window_passes)
+        stated, window = found[coating_effects.STATED.key], found[window_key]
+        for place in ("Image plane", "Detector"):
+            assert window[place] == pytest.approx(window_passes * stated[place])
+        assert (window["OFA"], window["OBA"]) == (stated["OFA"], stated["OBA"])
+    assert configuration.paper_curve == "HC125"
