@@ -10,6 +10,7 @@ uv run python -m reproduction.reproduce_zinter_levene --quick       # 100 µm st
 uv run python -m reproduction.reproduce_zinter_levene               # 25 µm steps, 5e5 photons, ~11 min
 uv run python -m reproduction.reproduce_zinter_levene --focus patent_wd --no-build   # variant
 uv run python -m reproduction.reproduce_zinter_levene --quick --focus fixed --no-build
+uv run python -m reproduction.sensitivity_fig6c                     # Fig. 6c sensitivity runs (#98)
 ```
 
 **Set-up (assumptions in bold).** Source plane = tissue top (n 1.335 model glass); 0.1 mm N-BK7
@@ -37,6 +38,11 @@ Fig. 5b uses RayCrafter's `scattered_rays_at` at the dichroic's plane. The detec
 - Designs 5–7 repeat 1, 3 and 4 with a Ø23 aperture. 8–11 repeat 0, 1, 3 and 4 with a bare Ø5
   cathode (no recess). 12 is Lens 2 only, turned plano first (its rear principal plane at
   f = 30 mm before the cathode). The paper does not say which way round its Lens 2 only was.
+- Designs 13–36 are the sensitivity runs of #98 (`sensitivity_fig6c.py`; results and plots
+  `sensitivity_fig6c_*`): the paper's 5 × 5 mm cathode (13–16, 19), "f1" read as 80 mm (17, 18),
+  more Ø23 apertures for HC125 (20–22), Dichroic 2 between the lenses (23–34), and HC125 and
+  Lens 2 only moved close to the OBA (35, 36). None is primary, and the tables below do not have
+  them yet.
 - "× T (MgF₂)" multiplies each place behind the objective by the objective's estimated
   transmission (`objective_transmission.py`). This assumes normal incidence and one quarter-wave
   MgF₂ layer at 520 nm on each of the 17 air–glass faces, with cemented and water faces bare. Glass

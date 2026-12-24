@@ -63,6 +63,9 @@ PLACE_KEYS = (
     (design.WINDOW_LABEL, "H7422 window"),
     (design.BORE_FRONT_LABEL, "Bore stop (window end)"),
     (design.BORE_BACK_LABEL, "Bore stop (PMT end)"),
+    (design.DICHROIC_2_LABEL, "Dichroic 2"),
+    (design.SECOND_APERTURE_LABEL, "Second aperture (Lens 2 position)"),
+    (design.CATHODE_APERTURE_LABEL, "Second aperture (cathode)"),
     (scattered_collection.IMAGE_PLANE, "Image plane"),
     (scattered_collection.DETECTOR, "Detector"),
 )
@@ -121,9 +124,11 @@ def depth_grid(quick: bool) -> list[float]:
     return [float(depth) for depth in np.arange(0.0, DEPTH_MAX_UM + step / 2, step)]
 
 
-def designs_for(phantom: TissuePhantom) -> list[str]:
-    """Every design at l_s 97.90 µm (Figs 6 and 7); the Optimised one alone otherwise (5a)."""
-    names = [configuration.name for configuration in design.CONFIGURATIONS]
+def designs_for(phantom: TissuePhantom, numbers: tuple[int, ...] | None = None) -> list[str]:
+    """Every design (or those of ``numbers``, which start with the Optimised one, 0) at l_s
+    97.90 µm (Figs 6 and 7); the Optimised one alone otherwise (5a)."""
+    chosen = range(len(design.CONFIGURATIONS)) if numbers is None else numbers
+    names = [design.CONFIGURATIONS[number].name for number in chosen]
     return names if phantom.scattering_length_um > 90 else names[:1]
 
 
@@ -175,15 +180,19 @@ def state_at(state, depth_um: float, focus: str):
 
 
 def run_phantom(
-    phantom: TissuePhantom, depths: list[float], photons: int, focus: str = "in_focus"
+    phantom: TissuePhantom,
+    depths: list[float],
+    photons: int,
+    focus: str = "in_focus",
+    numbers: tuple[int, ...] | None = None,
 ) -> dict:
-    """Every design that needs ``phantom``, at every depth (one process; Stage A and the
-    objective trace are shared by the designs through RayCrafter's cache). The objective
+    """Every design (``designs_for``) that needs ``phantom``, at every depth (one process; Stage A
+    and the objective trace are shared by the designs through RayCrafter's cache). The objective
     is focused as ``focus`` says (``state_at``)."""
     started = time.perf_counter()
     bench = Bench.from_project(design.PROJECT_FILE)
     states = {}
-    for name in designs_for(phantom):
+    for name in designs_for(phantom, numbers):
         bench.choose_design(name)
         states[name] = bench.state()
     runs = {name: _empty_run(name, phantom) for name in states}

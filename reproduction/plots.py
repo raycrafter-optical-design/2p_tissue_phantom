@@ -18,6 +18,7 @@ figure shows every check as its worst difference over its tolerance, grouped by 
 
 from __future__ import annotations
 
+import itertools
 import math
 import re
 from pathlib import Path
@@ -574,7 +575,9 @@ def fig_6c_sensitivity(
         tolerance = tolerance_points(row_named(rows, f"Fig. 6c {entry['configuration']}"))
         _tolerance_boxes(axes, entry["points"], tolerance, 1040.0)
         designs = [row for row in sensitivity if row["paper_curve"] == entry["configuration"]]
-        for colour, row in zip(COLOURS, designs):
+        # More designs than colours: the colours again, dashed, then dotted
+        styles = itertools.product(("-", "--", ":"), COLOURS)
+        for (line_style, colour), row in zip(styles, designs):
             run = acceptance.find_run(results, row["design"], entry["l_s_um"])
             depths, values, _ = acceptance.curve(run, "Detector", "oba")
             label = (
@@ -582,7 +585,9 @@ def fig_6c_sensitivity(
                 f"{row['worst_difference_points']:+.1f} "
                 f"({'within' if row['passed'] else 'outside'} ±{tolerance:g})"
             )
-            axes.plot(depths, values, color=colour, linewidth=1.8, label=label)
+            axes.plot(
+                depths, values, color=colour, linestyle=line_style, linewidth=1.8, label=label
+            )
         _digitised(axes, entry["points"])
         axes.set_xlim(*PAPER_DEPTH_LIMITS_UM)
         axes.grid(**GRID)
