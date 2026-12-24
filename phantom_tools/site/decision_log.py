@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from phantom_tools.site.frame import escape, inline_markdown
+from phantom_tools.site.frame import REPOSITORY_URL, escape, inline_markdown
 
 _HEADING = re.compile(r"^## (\d{4}-\d{2}-\d{2}): (.+?)\s*$")
 _BULLET = re.compile(r"^(\s*)- (.*)$")
@@ -106,16 +106,16 @@ def find_entry(entries: list[LogEntry], title_fragment: str) -> LogEntry:
 
 
 def cite(entries: list[LogEntry], *title_fragments: str) -> str:
-    """A "Decisions: ..." line linking to the given entries on the log page."""
+    """A "Decision log: ..." line naming the given entries of ``log.md``, with a link to it."""
     links = []
     for fragment in title_fragments:
         entry = find_entry(entries, fragment)
         links.append(
-            f'<a href="assumptions.html#{entry.anchor}">{escape(entry.date)}: '
-            f"{inline_markdown(entry.display_title, link_issues=False)}</a>"
+            f"{escape(entry.date)}: {inline_markdown(entry.display_title, link_issues=False)}"
         )
     label = "Decision log" if len(links) == 1 else "Decision log entries"
-    return f'<p class="cites">{label}: ' + " · ".join(links) + "</p>"
+    log = f'<a href="{REPOSITORY_URL}/blob/main/log.md">log.md</a>'
+    return f'<p class="cites">{label} ({log}): ' + " · ".join(links) + "</p>"
 
 
 def markdown_blocks_to_html(body: str) -> str:

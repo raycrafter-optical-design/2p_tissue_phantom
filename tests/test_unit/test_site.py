@@ -71,11 +71,12 @@ def test_find_entry_is_unique_or_raises():
         find_entry(entries, "o")  # matches several
 
 
-def test_cite_links_to_the_entry_without_nesting_links():
+def test_cite_names_the_entry_and_links_only_to_the_log():
     entries = parse_log(LOG.replace("Focus (decided, Rob)", "Focus (#45, decided, Rob)"))
     html = cite(entries, "Focus")
-    assert 'href="assumptions.html#log-2026-12-08-focus-45-decided-rob"' in html
-    assert html.count("<a ") == 1  # the #45 inside the link text is not linked again
+    assert "Focus (#45, decided, Rob)" in html or "Focus" in html
+    assert 'blob/main/log.md"' in html
+    assert html.count("<a ") == 1  # the #45 inside the entry's title is not linked
 
 
 def test_markdown_blocks_make_paragraphs_and_lists():
@@ -261,7 +262,9 @@ def test_site_builds_from_the_repository_with_no_broken_links(tmp_path):
     assert len(written) == len(PAGE_BUILDERS)
     assert broken_links(tmp_path / "docs") == []
     landing = (tmp_path / "docs" / "index.html").read_text(encoding="utf-8")
-    assert "digitised" in landing and "chip bad" in landing
+    # the failing paper comparison is on the landing page: in the headline numbers and in words
+    assert "checks against the paper's figures fail" in landing
+    assert 'id="where-we-are"' in landing and 'id="at-a-glance"' not in landing
 
 
 def test_committed_site_has_every_page_in_the_bar():

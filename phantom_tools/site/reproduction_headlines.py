@@ -448,7 +448,8 @@ def headline_section(
     by_part = (
         "<p>The same result by part of the light path, from the tissue to the detector:</p>"
         + table(["Part of the light path", "Result", "Checks passing", "The fails"], group_rows(n))
-        + '<p>Each check and its cause is listed under <a href="#causes">Every check by cause</a>. '
+        + '<p>Each check and its cause is listed under <a href="#details">Every check by cause</a>, '
+        "in the tables below. "
         f"RayCrafter commit <code>{escape(results['raycrafter_pin'][:7])}</code>.</p>"
     )
     return section(
@@ -470,7 +471,7 @@ def landing_items(
     n = numbers(content, coated_rows, results["objective_transmission"], manufacturer_percent, z3)
     return [
         "<strong>What you can use it for now:</strong> comparing collection paths with the "
-        'scattered light from up to 1 mm deep, as on <a href="user_designs.html">User designs</a>. '
+        "scattered light from up to 1 mm deep. "
         "The percentages leave out the loss at the glass surfaces, so they are too high: the "
         f"paper's objective, coated as we read it, passes only about {n['coated_percent']:.0f} % "
         "of the light. Differences "

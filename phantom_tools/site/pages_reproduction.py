@@ -1,4 +1,5 @@
-"""The paper reproduction page (WP5): RayCrafter's runs of Zinter & Levene (2011) against the
+"""The paper reproduction page (WP5): the figures first, then the findings, then the tables in
+closed drill-downs (#112). RayCrafter's runs of Zinter & Levene (2011) against the
 paper's digitised values. The checks are computed by ``reproduction/acceptance.py`` from the
 committed results JSON, as ``reproduction/README.md``'s tables are."""
 
@@ -9,59 +10,25 @@ from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.decision_log import cite
 from phantom_tools.site.frame import (
     DIGITISED,
-    callout,
     chip,
     drilldown,
     escape,
     figure,
     inline_markdown,
     issue_link,
-    more_detail,
     section,
+    section_body,
     source_link,
     table,
-    tally,
 )
 from phantom_tools.site.reproduction_audit import audit_section
-from phantom_tools.site.reproduction_findings import FINDINGS, findings_section
+from phantom_tools.site.reproduction_findings import FINDINGS, category_tally, causes_table
 from phantom_tools.site.reproduction_headlines import headline_section
-from reproduction import acceptance, coating_effects, plots
-from reproduction.objective_transmission import stated_coatings
-from reproduction.reproduce_zinter_levene import transmission_text
+from reproduction import acceptance, plots, site_figures
 
 RESULTS = "reproduction/results/zinter_levene_{mode}.json"
 Z3_FULL_COMPARISON = "zemax_runs/z3_end_to_end/comparison/full/comparison.json"
-PLOTS = "reproduction/plots/{mode}_fig_{figure}.png"
-OVERVIEW = "reproduction/plots/{mode}_overview.png"
-
-# One figure per figure of the paper that has data (see PAPER_FIGURES): (file suffix, caption)
-FIGURES = (
-    (
-        "5a",
-        "Fig. 5a: light at the OFA (top) and OBA (bottom), one panel per l_s, against depth / l_s. "
-        "The OFA passes; the OBA is high (objective surface loss, #45).",
-    ),
-    (
-        "5b",
-        "Fig. 5b: share of the OBA's light inside a circle at the dichroic plane, against θ_f, at "
-        "z 0 (top, no check) and 1000 µm (bottom). Ours has no wide-angle tail, so Ø38 is high "
-        "at 1000 µm.",
-    ),
-    (
-        "6b",
-        "Fig. 6b: each place of the Optimised path, share of all light emitted. The OFA and the "
-        "detector pass; the OBA, Dichroic, Lens 1 and Lens 2 are high near the surface.",
-    ),
-    (
-        "6c",
-        "Fig. 6c: photocathode / OBA, one panel per configuration, and all five together for the "
-        "ordering check. Lens 2 only and HC125 are far too high, Optimised too low at 0 µm.",
-    ),
-    (
-        "7b_simulated",
-        "Fig. 7b (simulated): improvement of the Optimised path over Lens 2 only. Not a WP5 check.",
-    ),
-)
+SITE_FIGURES = "reproduction/plots/{file}"
 
 # Every figure of the paper (PMC3482884): (figure, what it shows, how it is used here). The
 # reproduced ones link to their figure above.
@@ -75,7 +42,7 @@ PAPER_FIGURES = (
     ("4a–c", "Renderings of the objective, detector housing and PMT", "Drawings, no data."),
     ("5a", "OFA and OBA against depth / l_s, three l_s", "Reproduced."),
     ("5b", "OBA light inside a circle against θ_f, z 0 and 1000 µm", "Reproduced."),
-    ("6a", "Schematic of the optimised collection path", "No data; its layout is our set-up."),
+    ("6a", "Schematic of the optimised collection path", "No data; its layout is the set-up used here."),
     ("6b", "Each aperture of the Optimised path against depth", "Reproduced."),
     ("6c", "Photocathode / OBA, five configurations", "Reproduced."),
     ("7a", "Measured phantom intensity against depth (log), three phantoms",
@@ -140,24 +107,6 @@ def acceptance_table(rows: list[dict]) -> str:
     )
 
 
-def sensitivity_table(rows: list[dict]) -> str:
-    """Every design against its Fig. 6c curve."""
-    return table(
-        ["Design", "Fig. 6c curve", "Worst Δ (points)", "RMS Δ (points)", "Within ±6"],
-        [
-            [
-                escape(row["design"]),
-                escape(row["paper_curve"]),
-                f"{row['worst_difference_points']:+.1f}",
-                f"{row['rms_difference_points']:.1f}",
-                chip("PASS" if row["passed"] else "FAIL"),
-            ]
-            for row in rows
-        ],
-        numeric={2, 3},
-    )
-
-
 def photons_per_depth(results: dict) -> str:
     """The photons traced per depth (all replicates together), or their range if they differ."""
     counts = sorted({count for run in results["runs"] for count in run["photons"]})
@@ -169,90 +118,104 @@ def count_failures(rows: list[dict]) -> tuple[int, int]:
     return sum(not row["passed"] for row in rows), len(rows)
 
 
-RUNS = (
-    ("full", "Full, in focus"),
-    ("full_patent_wd", "Full, patent WD"),
-    ("quick", "Quick, in focus"),
-    ("quick_patent_wd", "Quick, patent WD"),
-    ("quick_fixed_focus", "Quick, fixed focus"),
+# The paper's names for the places along the path, in plain words (Figs 5a and 6b only)
+PLACE_WORDS = (
+    ("OFA", "into the objective"),
+    ("OBA", "out of the objective"),
+    ("Dichroic", "after the dichroic"),
+    ("Lens 1", "after lens 1"),
+    ("Lens 2", "after lens 2"),
+    ("Detector", "on the detector"),
+    ("l_s ", "scattering length "),
 )
 
 
-def _listed(names: list[str]) -> str:
-    """Names as a sentence has them: "A, B and C"."""
-    return " and ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
-
-
-def _coatings_callout(context, digitised, stated, failing: int, total: int) -> str:
-    """What the stated coatings do to the checks, the losses beside the gains (#99)."""
-    runs = [context.read_json(RESULTS.format(mode=mode)) for mode, _label in RUNS]
-    fixed = sum(
-        len(coating_effects.effect(run, digitised, coating_effects.STATED).fig_6c_fixed)
-        for run in runs
-    )
-    changes = [
-        f"{name} ({before['worst_difference_points']:+.1f} to "
-        f"{after['worst_difference_points']:+.1f} points)"
-        for name, (before, after) in stated.fig_6c.items()
-        if name in stated.fig_6c_worse
+def _curves(rows: list[dict], prefix: str, passed: bool) -> list[dict]:
+    """The checks of one figure's curves (those with a difference in points) that pass (or fail)."""
+    return [
+        row
+        for row in rows
+        if row["check"].startswith(prefix)
+        and row["worst_difference_points"] is not None
+        and row["passed"] is passed
     ]
-    return callout(
-        "With the coatings the paper states: Figs 5a and 6b better, Fig. 6c not (not the verdict)",
-        f"<p>{stated.failing} of {total} checks fail instead of {failing}; every check gained is in "
-        f"Figs 5a and 6b. <strong>In all {len(runs)} runs together, {fixed or 'no'} Fig. 6c check "
-        f"is fixed, and here {escape(_listed(changes))} get worse.</strong> A window in front of the "
-        "photocathode, which the paper does not mention, would change Fig. 6c more; it is a "
-        f"sensitivity case below. Whether the coatings go into the verdict is Rob's decision "
-        f"({issue_link(99)}).</p>",
-        kind="warn",
-    )
 
 
-def _broken_by_the_window(row: dict, stated: coating_effects.Effect) -> str:
-    """A check that the assumed window breaks, with its worst differences where it has them (the
-    ordering and the falls have none; the stated coatings' is at hand for the Fig. 6c curves)."""
-    points = row["worst_difference_points"]
-    if points is None:
-        return row["check"]
-    curve = row["check"].removeprefix("Fig. 6c ")
-    if curve not in stated.fig_6c:
-        return f"{row['check']} ({points:+.1f} points with the window)"
-    with_stated = stated.fig_6c[curve][1]["worst_difference_points"]
-    return (
-        f"{row['check']} ({with_stated:+.1f} points with the stated coatings, "
-        f"{points:+.1f} with the window)"
-    )
+def _name(row: dict, prefix: str, plain_places: bool) -> str:
+    name = row["check"].removeprefix(prefix).strip()
+    if plain_places:
+        for paper_word, plain in PLACE_WORDS:
+            name = name.replace(paper_word, plain)
+    return name
 
 
-def _variant_coatings_note(results: dict, digitised: dict) -> str:
-    """What the coatings, and the assumed window, do to the patent WD variant."""
-    stated = coating_effects.effect(results, digitised, coating_effects.STATED)
-    window = coating_effects.effect(
-        results, digitised, coating_effects.SENSITIVITIES[coating_effects.WINDOW]
+def _listed(names: list[str]) -> str:
+    """Names as a sentence has them: "A; B and C"."""
+    return " and ".join(["; ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
+
+
+def _outcome(
+    rows: list[dict], coated: list[dict], prefix: str, tolerance: str, plain_places: bool = False
+) -> str:
+    """Which of a figure's curves are within the tolerance of the paper and which are not; and,
+    where the stated coatings change that, how many of the failing ones pass with them."""
+    passing, failing = _curves(rows, prefix, True), _curves(rows, prefix, False)
+    if not failing:
+        return f"All {len(passing)} curves are within {tolerance} points of the paper."
+    names = _listed([_name(row, prefix, plain_places) for row in failing])
+    if passing:
+        within = _listed([_name(row, prefix, plain_places) for row in passing])
+        text = f"Within {tolerance} points of the paper: {within}. Not: {names}."
+    else:
+        text = f"None of the {len(failing)} curves is within {tolerance} points of the paper."
+    coated_passes = {row["check"]: row["passed"] for row in coated}
+    fixed = sum(
+        coated_passes.get(row["check"] + acceptance.COATED_SUFFIX, False) for row in failing
     )
-    broken = [_broken_by_the_window(row, stated) for row in window.broken]
-    text = (
-        f"With the stated coatings in, {stated.failing} fail and "
-        f"{len(stated.broken) or 'no'} passing check breaks."
-    )
-    if broken:
+    if fixed:
         text += (
-            " <strong>With a bare window as well (our assumption), a passing check fails: "
-            f"{escape(_listed(broken))}.</strong>"
+            " The model has no loss at the glass surfaces: with the coatings the paper states, "
+            f"{fixed} of these {len(failing)} are within {tolerance} points."
         )
-    return f"<p>{text}</p>"
+    return text
 
 
-def _effects_table(context, digitised) -> str:
-    """Every check that changes, for each run, with the stated coatings and each sensitivity."""
-    rows = []
-    for mode, label in RUNS:
-        results = context.read_json(RESULTS.format(mode=mode))
-        for cells in coating_effects.effect_cells(results, digitised):
-            rows.append([escape(label), *(escape(cell) for cell in cells)])
-    return table(
-        ["Run", "Losses in", "Failing of 30", "FAIL to PASS", "PASS to FAIL"], rows, numeric={2}
-    )
+def figures_section(context: SiteContext, rows: list[dict], coated: list[dict]) -> str:
+    """The four figures, the collection layouts first, each with a caption of two or three
+    sentences built from the checks."""
+    paper_points = f"Paper values are {DIGITISED} by eye (±2 points)."
+    captions = {
+        "layouts": (
+            "The paper's five collection layouts, the best first (its Fig. 6c)",
+            "How much of the light leaving the objective reaches the detector, from the tissue "
+            "surface to 1000 µm deep. " + _outcome(rows, coated, "Fig. 6c ", "6"),
+        ),
+        "stages": (
+            "Along the Optimised layout, from the tissue to the detector (Fig. 6b)",
+            "The light left at each place, as a share of all the light emitted. "
+            + _outcome(rows, coated, "Fig. 6b ", "3", plain_places=True),
+        ),
+        "objective": (
+            "The objective alone, for three scattering lengths (Fig. 5a)",
+            "The light entering and leaving the objective. "
+            + _outcome(rows, coated, "Fig. 5a ", "3", plain_places=True),
+        ),
+        "spread": (
+            "How widely the light spreads behind the objective, from 1000 µm deep (Fig. 5b)",
+            "The share of the light leaving the objective that is inside a circle behind it, "
+            "against the circle's angular radius. The check is at the Ø38 mm circle: "
+            + _outcome(rows, coated, "Fig. 5b ", "3")
+            + " The paper's curves level off below 100 %; the model's do not.",
+        ),
+    }
+    parts = []
+    for name, (heading, caption) in captions.items():
+        source = context.copy_figure(SITE_FIGURES.format(file=site_figures.FIGURE_FILES[name]))
+        parts.append(
+            f"<h3>{escape(heading)}</h3>"
+            + figure(source, f"{escape(caption)} {paper_points}", heading, full_height=True)
+        )
+    return "".join(parts)
 
 
 def reproduction_page(context: SiteContext) -> Page:
@@ -260,216 +223,70 @@ def reproduction_page(context: SiteContext) -> Page:
     entries = context.log_entries
     digitised = load_digitised()
     in_focus = context.read_json(RESULTS.format(mode="full"))
-    patent_wd = context.read_json(RESULTS.format(mode="full_patent_wd"))
     rows = acceptance.acceptance_rows(in_focus, digitised)
-    rows_patent = acceptance.acceptance_rows(patent_wd, digitised)
     failing, total = count_failures(rows)
-    failing_patent, _ = count_failures(rows_patent)
-    transmission = in_focus["objective_transmission"]
-    independent = acceptance.independent_transmission()
     coated = acceptance.coated_rows(in_focus, digitised)
-    lens_1 = stated_coatings()["lens_1"]
-    stated = coating_effects.effect(in_focus, digitised, coating_effects.STATED)
-    window = coating_effects.effect(
-        in_focus, digitised, coating_effects.SENSITIVITIES[coating_effects.WINDOW]
+    findings = context.read_json(FINDINGS)
+    audit = section_body(audit_section(load_setup(), load_audit(), digitised, in_focus, rows))
+    setup = (
+        "<p>Source plane at the tissue top; 0.1 mm N-BK7 coverslip; water to the Olympus "
+        "20× (patent embodiment 4, Ø17.1 mm back aperture); behind it the Ø38 dichroic "
+        "aperture, Lens 1, Lens 2 and the H7422 with its recess (Ø7.2 mm bore behind a 1 mm "
+        "window, the 22° half-angle as geometry). Assumed, not stated by the paper: the window "
+        "is fused silica, and the objective's front aperture is a Ø4.4 mm disc at its front. "
+        "Details, commands and every table: "
+        + source_link("reproduction/README.md")
+        + ".</p>"
+        + cite(entries, "Z1 comparison tolerances", "Z0 passed", "H7422 window glass")
     )
-    coatings_note = _coatings_callout(context, digitised, stated, failing, total)
-    z3_note = callout(
-        "Zemax agrees with RayCrafter on a subset",
-        "<p>Z3 traces this geometry in Zemax NSC for a subset (l_s 97.9 µm, Optimised and Lens 2 "
-        'only, no Fresnel) and passes at every place and depth (<a href="z3.html">Z3</a>). '
-        "HC125, Lens 1 only, No lenses, the other l_s and the Fresnel mode were not traced in "
-        "Zemax.</p>",
-        kind="info",
-    )
-    below = sorted(-difference for difference in plots.fig_7b_differences(in_focus, digitised))
-    extra_captions = {
-        "7b_simulated": f" Ours is {below[0]:.0f}–{below[-1]:.0f} points below the paper's, "
-        "because our Fig. 6c Lens 2 only reads too high."
-    }
-    overview_figure = figure(
-        context.copy_figure(OVERVIEW.format(mode="full")),
-        "Every WP5 check: its worst difference from the paper's "
-        f"{DIGITISED} values over its tolerance (shaded: within). Trend and ordering checks have "
-        "no difference in points and show only their verdict. Computed from the results file by "
-        f"{source_link('reproduction/acceptance.py')}.",
-        "Overview of the WP5 checks",
-        full_height=True,
-    )
-    figures_html = (
-        "<p>One figure per paper figure, one panel per curve, on the paper's axes. Each panel "
-        "gives its check's verdict and worst Δ; the strip below it is ours − paper.</p>"
-        + more_detail(
-            "<p>Blue line: ours, with a ±1 standard error band (often thinner than the line). Open "
-            f"black markers: the paper's values, {DIGITISED} by eye (a bar is a range). Orange "
-            "boxes: the WP5 tolerance around each paper value. Residuals: green circles within "
-            "tolerance, red crosses outside; over an x range, the worst value in it. Dashed blue: "
-            "with the paper's stated coatings in (" + issue_link(99) + "), in no verdict. Grey "
-            "lines in a panel's heading are extras, not verdicts.</p>",
-            "How to read the figures",
-        )
-        + "".join(
-            figure(
-                context.copy_figure(PLOTS.format(mode="full", figure=name)),
-                f"{escape(caption)}{escape(extra_captions.get(name, ''))} Paper points are "
-                f"{DIGITISED} (±1–2 points).",
-                caption,
-                full_height=True,
-            )
-            for name, caption in FIGURES
-        )
-        + drilldown(paper_figures_table(rows), "Every figure of the paper, and why some are not "
-                    "reproduced")
-    )  # fmt: skip
     body = "\n".join(
         [
+            section(
+                "figures",
+                "The model against the paper",
+                f"<p>{chip('FAIL')} <strong>{failing} of {total} checks against the paper's "
+                "figures fail.</strong> Blue line: the RayCrafter model (commit <code>"
+                f"{escape(in_focus['raycrafter_pin'][:7])}</code>, {photons_per_depth(in_focus)} "
+                "photons a depth). Circles: Zinter &amp; Levene (2011). Nothing is fitted to the "
+                "paper.</p>" + figures_section(context, rows, coated),
+            ),
             headline_section(
-                context.read_json(FINDINGS),
+                findings,
                 coated,
                 in_focus,
-                independent["transmittance_percent"],
+                acceptance.independent_transmission()["transmittance_percent"],
                 context.read_json(Z3_FULL_COMPARISON),
             ),
             section(
-                "verdict",
-                "The verdict in detail",
-                f"<p>{chip('FAIL')} RayCrafter (commit <code>{escape(in_focus['raycrafter_pin'][:7])}"
-                f"</code>, {photons_per_depth(in_focus)} photons a depth in "
-                f"{in_focus['replicates']} replicates, depths every 25 µm) against the paper's "
-                f"values, all {DIGITISED} by eye (±1–2 points). Nothing is tuned. The "
-                "tolerances were reviewed and accepted by Rob (decision log, below).</p>"
-                + tally(
-                    [
-                        (str(total - failing), "passing", "ok"),
-                        (str(failing), "failing", "bad"),
-                    ]
-                )
-                + overview_figure
-                + coatings_note
-                + z3_note,
-            ),
-            section(
-                "checks",
-                "Checks, failures first",
-                acceptance_table(rows)
-                + "<p>Tolerances: ±3 points for Figs 5a, 5b and 6b, ±6 for Fig. 6c; the trend "
-                "tolerances are about the paper's own spread plus the digitising uncertainty.</p>"
-                + cite(
-                    entries,
-                    "WP5 acceptance tolerances",
-                    "WP5 Optimised fall check",
-                    "WP5 reproduction: focus on the emitter",
-                ),
-            ),
-            findings_section(context),
-            section(
-                "variants",
-                "Variants and extras (not verdicts)",
+                "details",
+                "Tables",
                 drilldown(
-                    f"<p>The patent's 2.05 mm of water behind the coverslip at depth 0 (focus about "
-                    f"80 µm above the emitter), which the paper's model may have had: "
-                    f"{failing_patent} of {len(rows_patent)} fail.</p>"
-                    + figure(
-                        context.copy_figure(OVERVIEW.format(mode="full_patent_wd")),
-                        "Variant 'patent WD behind coverslip': every check, as above.",
-                        "Overview of the checks, variant patent WD",
-                        full_height=True,
-                    )
-                    + _variant_coatings_note(patent_wd, digitised)
-                    + acceptance_table(rows_patent),
-                    f"Variant 'patent WD behind coverslip': {failing_patent} of {len(rows_patent)} "
-                    "fail",
-                )
-                + drilldown(
-                    "<p>Each place times the transmission up to it: MgF₂ on the objective, the "
-                    "vendors' limits for Lens 1 and Lens 2. Nothing is taken for what the paper does "
-                    f"not state. {stated.failing} of {total} checks fail with these coatings, "
-                    f"{failing} without ({issue_link(99)}).</p>"
-                    + more_detail(
-                        "<p>The transmission is the central ray's, every face at normal incidence: "
-                        f"RayCrafter has no loss per ray yet ({issue_link(540, 'raycrafter')}). "
-                        + inline_markdown(transmission_text(in_focus))
-                        + " Lens 1 (OptoSigma A55) is at the vendor's limit, "
-                        f"{lens_1['reflectance_percent']:g} % a face; the vendor's theoretical "
-                        f"curve has {lens_1['reflectance_percent_curve']:.2f} %. Sources: "
-                        f"{source_link('reproduction/coatings_stated.json')}.</p>",
-                    )
-                    + acceptance_table(coated),
-                    "Extra: with the coatings the paper states (coated)",
-                )
-                + drilldown(
-                    "<p>Every check that changes, in every run, with one thing changed at a time. "
-                    "<strong>The window is our assumption, not stated</strong>: bare fused silica, "
-                    f"passing {100 * transmission['assumed_window_passes']:.1f} %, at every PMT "
-                    "(the HC125's is not modelled, so it is given the H7422 window's value).</p>"
-                    + _effects_table(context, digitised)
-                    + "<p>Fig. 6c in the full in-focus run, worst difference in points (±6). New "
-                    "wrong pairs in the ordering check: "
-                    f"{escape(coating_effects.pair_text(stated))} with the stated coatings; "
-                    f"{escape(coating_effects.pair_text(window))} with the window.</p>"
-                    + table(
-                        ["Fig. 6c", "No coatings", "Stated coatings", "+ window (assumed)"],
-                        [
-                            [escape(cell) for cell in cells]
-                            for cells in coating_effects.fig_6c_cells(in_focus, digitised)
-                        ],
+                    acceptance_table(rows)
+                    + "<p>Tolerances: ±3 points for Figs 5a, 5b and 6b, ±6 for Fig. 6c; the trend "
+                    "tolerances are about the paper's own spread plus the digitising uncertainty."
+                    "</p>"
+                    + cite(
+                        entries,
+                        "WP5 acceptance tolerances",
+                        "WP5 Optimised fall check",
+                        "WP5 reproduction: focus on the emitter",
                     ),
-                    "Extra: what the coatings change, check by check, and our assumptions",
+                    f"All {total} checks, failures first",
                 )
                 + drilldown(
-                    acceptance_table(acceptance.extra_rows(in_focus, digitised)),
-                    "Extra: every digitised Fig. 5b point",
+                    category_tally(findings) + causes_table(findings),
+                    "Every check by cause",
                 )
                 + drilldown(
-                    "<p>The eight OBA-offset checks with each place times the manufacturer's "
-                    f"transmission of the objective at 520 nm ({independent['transmittance_percent']:g}"
-                    f" ± {independent['uncertainty_percent']:g} %, read from Evident's published "
-                    "curve for the XLUMPLFLN20XW; the uncertainty is the reading of the graph, not "
-                    "unit-to-unit spread). A row passes only if it passes across it. Extra rows, not "
-                    "verdicts: the checks above stand "
-                    f"({issue_link(73)}).</p>"
-                    + acceptance_table(acceptance.independent_rows(in_focus, digitised))
-                    + more_detail(
-                        "<p>"
-                        f'<a href="{escape(independent["source"]["graph_url"])}">Source graph</a>. '
-                        + escape(independent["how_read"])
-                        + " "
-                        + escape(independent["caveats"])
-                        + "</p>",
-                        "Source, how it was read, caveats",
-                    )
-                    + cite(entries, "manufacturer's curve"),
-                    "Extra: × T (Evident), the manufacturer's transmission (8 checks)",
+                    acceptance_table(coated),
+                    "The checks with the coatings the paper states",
                 )
+                + drilldown(audit, "What the paper says, against this set-up")
+                + drilldown(setup, "Set-up")
                 + drilldown(
-                    sensitivity_table(acceptance.sensitivity_rows(in_focus, digitised))
-                    + figure(
-                        context.copy_figure(PLOTS.format(mode="full", figure="6c_sensitivity")),
-                        "Every design against its Fig. 6c curve (sensitivity runs, not verdicts). "
-                        f"Paper points are {DIGITISED}.",
-                        "Fig. 6c sensitivity",
-                        full_height=True,
-                    ),
-                    "Sensitivity: every design against its Fig. 6c curve",
+                    paper_figures_table(rows),
+                    "Every figure of the paper, and why some are not reproduced",
                 ),
-            ),
-            section("figures", "Figures", figures_html),
-            audit_section(load_setup(), load_audit(), digitised, in_focus, rows),
-            section(
-                "setup",
-                "Set-up",
-                "<p>Source plane at the tissue top; 0.1 mm N-BK7 coverslip; water to the Olympus "
-                "20× (patent embodiment 4, Ø17.1 mm back aperture = OBA); behind it the Ø38 "
-                "dichroic aperture, Lens 1, Lens 2 and the H7422 with its recess (Ø7.2 mm bore "
-                "behind a 1 mm window, the 22° half-angle as geometry). Assumed, not stated by the "
-                "paper: the window is fused silica, and the OFA is a Ø4.4 mm disc at the "
-                "objective's front, a stand-in for its clear diameter. The coverslip absorbs "
-                "nothing here (N-BK7 absorbs about 4e-5 per pass in Zemax, negligible against the "
-                "tolerances). Details, commands "
-                "and all tables: "
-                + source_link("reproduction/README.md")
-                + ".</p>"
-                + cite(entries, "Z1 comparison tolerances", "Z0 passed", "H7422 window glass"),
             ),
         ]
     )
@@ -479,8 +296,8 @@ def reproduction_page(context: SiteContext) -> Page:
         eyebrow="WP5",
         heading="Reproducing Zinter & Levene (2011)",
         lede=(
-            f"Issues {issue_link(28)}, {issue_link(29)}. Figs 5a, 5b, 6b, 6c and 7b rebuilt in "
-            "RayCrafter and checked against the paper's digitised values."
+            "The paper's Figs 5a, 5b, 6b and 6c rebuilt in RayCrafter and drawn against the "
+            f"paper's own values (issues {issue_link(28)}, {issue_link(29)})."
         ),
         body=body,
     )

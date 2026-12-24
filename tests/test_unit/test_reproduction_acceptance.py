@@ -1,7 +1,6 @@
 """Tests for the WP5 acceptance evaluator, on synthetic results (#29)."""
 
 import copy
-import html
 import json
 import re
 
@@ -9,7 +8,6 @@ import numpy as np
 import pytest
 
 from phantom_tools.paper import load_digitised, theta_f_deg
-from phantom_tools.site import pages_reproduction
 from reproduction import acceptance, coating_effects, reproduce_zinter_levene
 
 
@@ -232,9 +230,9 @@ def test_effects_list_every_check_that_flips():
     assert "Optimised" in found.fig_6c_worse
 
 
-def test_the_page_names_any_check_the_window_breaks():
+def test_the_window_can_break_checks_that_are_not_fig_6c_curves():
     """Synthetic runs that pass, with a window case that also dims the OBA and spoils the ordering:
-    checks that are not Fig. 6c curves break too, and the page's note names each."""
+    checks that are not Fig. 6c curves break too."""
     digitised = load_digitised()
     results = synthetic_results()
     window = coating_effects.SENSITIVITIES[coating_effects.WINDOW]
@@ -248,10 +246,6 @@ def test_the_page_names_any_check_the_window_breaks():
     assert any(name.startswith("Fig. 6b") for name in names)
     assert "Fig. 6c ordering of the five configurations" in names
     assert any(row["worst_difference_points"] is None for row in broken)
-
-    note = pages_reproduction._variant_coatings_note(results, digitised)
-    text = html.unescape(note)
-    assert all(name in text for name in names)
 
 
 def test_wrong_pairs_are_read_from_the_ordering_detail():

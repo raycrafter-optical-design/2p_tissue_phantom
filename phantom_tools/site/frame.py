@@ -27,9 +27,7 @@ SITE_PAGES = (
     ("objective_dll.html", "Objective DLL"),
     ("patent_objectives.html", "Patent objectives"),
     ("aplanatic_objective.html", "Aplanatic objective"),
-    ("user_designs.html", "User designs"),
     ("simple_model.html", "Simple model"),
-    ("assumptions.html", "Assumptions and log"),
 )
 
 FRAME = """<!doctype html>
@@ -172,6 +170,11 @@ def figure(src: str, caption_html: str, alt: str, full_height: bool = False) -> 
 def section(section_id: str, heading: str, inner_html: str) -> str:
     """A page section with an anchor."""
     return f'<section id="{section_id}">\n<h2>{escape(heading)}</h2>\n{inner_html}\n</section>'
+
+
+def section_body(section_html: str) -> str:
+    """The inside of a ``section``, without its heading: to put it in a drill-down."""
+    return section_html.split("</h2>\n", 1)[1].rsplit("\n</section>", 1)[0]
 
 
 def tally(counts: list[tuple[str, str, str]]) -> str:
