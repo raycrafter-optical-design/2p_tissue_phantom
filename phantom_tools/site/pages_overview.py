@@ -131,7 +131,7 @@ def glance_rows(context: SiteContext) -> list[list[str]]:
         [
             '<a href="patent_objectives.html">Patent objectives (evaluation)</a>',
             chip("FAIL" if any(failing_rows) else "PASS"),
-            escape(
+            inline_markdown(
                 f"Failing rows {', '.join(map(str, failing_rows))} for the four objectives "
                 "against Zemax; mirrored pupil, raycrafter#325."
             ),

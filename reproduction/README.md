@@ -12,6 +12,7 @@ uv run python -m reproduction.reproduce_zinter_levene --focus patent_wd --no-bui
 uv run python -m reproduction.reproduce_zinter_levene --quick --focus fixed --no-build
 uv run python -m reproduction.sensitivity_fig6c                     # Fig. 6c sensitivity runs (#98)
 uv run python -m reproduction.sensitivity_fig6c --steps             # its tables only, no runs
+uv run python -m reproduction.findings                              # every check by cause, no runs (#101)
 uv run python -m reproduction.reproduce_zinter_levene --transmission-only reproduction/results/zinter_levene_full.json
 ```
 
@@ -43,11 +44,11 @@ Fig. 5b uses RayCrafter's `scattered_rays_at` at the dichroic's plane. The detec
 - Designs 13–36 are the sensitivity runs of #98 (`sensitivity_fig6c.py`; results and plots
   `sensitivity_fig6c_*`): the paper's 5 × 5 mm cathode (13–16, 19), "f1" read as 80 mm (17, 18),
   more Ø23 apertures for HC125 (20–22), Dichroic 2 between the lenses (23–34), and HC125 and
-  Lens 2 only moved close to the OBA (35, 36). None is primary, and the tables below do not have
-  them yet. Their summary (`sensitivity_fig6c_summary.json`, `with_losses`) also has every
-  replacement with the stated coatings, and with the assumed window (#99), worked out from the
-  committed runs. Those mix two RayCrafter commits: designs 13–36 are from b8c2c28e, and 0–12, which
-  fill the other curves, from 597dc855.
+  Lens 2 only moved close to the OBA (35, 36). None is primary, so
+  the tables of the runs below leave them out. Their summary (`sensitivity_fig6c_summary.json`,
+  `with_losses`) also has every replacement with the stated coatings, and with the assumed window
+  (#99), worked out from the committed runs. Every design has a quick and a full run at RayCrafter
+  597dc855 (#101).
 - **"(coated)" rows (#99):** each place times the transmission up to it, with the coatings the paper
   states and nothing else: MgF₂ on the objective, the vendors' limits for Lens 1 (OptoSigma A55,
   0.6 % a face) and Lens 2 (Thorlabs -A, 0.5 %). `coatings_stated.json` holds each source. That
@@ -89,17 +90,20 @@ the tables below.
 
 - **The objective's surface loss (#45): 7 fails.** These are the Figs 5a and 6b OBA, Dichroic,
   Lens 1 and Lens 2, which are 5–7 points high. Our shares are geometric. With the paper's coatings
-  in, all of them pass (coated table), and so they do times Evident's transmission. **No Fig. 6c
+  in, all of them pass (coated table), if every air–glass face of the objective is coated, which is
+  our reading; with only its outer faces coated they all fail. Times Evident's transmission they pass. **No Fig. 6c
   check of the primary designs is fixed in any run, and Optimised (−8.4 → −9.9) and Lens 1 only (−7.9 → −8.3) get worse.**
   Whether the coated rows become the verdict is Rob's decision.
 - **A window at the PMTs would matter more, but it is our assumption.** Bare, it takes 7 % from every
   detector: Optimised goes to −13.8, and Lens 2 only improves (+21.0 → +14.4) but still fails.
 - **Fig. 5b shape: 3 fails** (Ø38 at 1000 µm is 99 % against 87–92 %). Ours is *wider* over 0–3°
   (θ_f = 0 is about 10 points lower), agrees at 2.9°, and has no tail: about 100 % is inside 10°,
-  where the paper still has 7–11 % beyond 18°. The paper's tail is probably non-imaged light, for
-  example through the flat annulus around the front lens, which the real objective blocks and an
-  NSC model needs an absorbing ring for (see #34's absorbing-ring note). Our objective passes
-  nothing from more than about 2 mm off axis (the stop and clear semi-diameters from #44).
+  where the paper still has 7–11 % beyond 18°. Clear lens-rim annuli
+  and edges inside the objective can make such a tail: with them clear, our Zemax model puts 92 %
+  inside Ø38, as the paper does, and with them black 99 % (Z3's saved rays, l_s 100 only; #100).
+  But clear rims then miss at Ø23: 72.5 %, where the paper has 82 % and black rims give 81.1 %. The
+  cause is **not demonstrated**: the paper does not say how its rims were treated. For the other two
+  scattering lengths it was **not tested**.
 - **Paths behind the dichroic: Lens 2 only +21, HC125 +27.5 and Lens 1 only −8, plus the ordering.**
   Our direct light reaches the Lens 2 only and HC125 detectors completely; the paper's does not. It
   is not the tracing: Z3 (this geometry in Zemax) passed. #98 ruled out more Ø23 stops for HC125,
@@ -109,14 +113,13 @@ the tables below.
   overshoots (Optimised +10.1 instead of −8.4; still 17 fails). The paper states only the coatings
   as surface losses; the H7422's window is our assumption (#99). Failing of 30 (full), disc / square:
   no losses 17 / 17 in focus and 15 / 16 with the patent WD; stated coatings 9 / 9 and 7 / 8;
-  coatings and the assumed window 10 / 7 and 8 / 7. **The square beats the disc only with the
-  assumed window.** With the stated coatings its Optimised still fails (+8.4 in focus, +10.8 patent
+  coatings and the assumed window 10 / 7 and 8 / 7. **The square beats the disc only with
+  something we assume:** the window, or Dichroic 2 at 99.8 mm (6 fail in focus with the stated
+  coatings and no window). At the other two places tried 9 still fail. Dichroic 2's place is our
+  assumption, and its Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm). With the stated coatings its Optimised still fails (+8.4 in focus, +10.8 patent
   WD). With the window and the patent WD, the square turns Lens 1 only from PASS (+5.5 with no
-  losses) to FAIL (−6.9). #101 reruns the square with these losses. Lens 2 only turned plano
+  losses) to FAIL (−6.9). The table is under "Every check by cause". Lens 2 only turned plano
   first is −8.3 (design 12) in focus and +13.0 with the patent WD; its orientation is not stated.
-  #98's runs (designs 13–36, footprint, focus and angle scans) were made at RayCrafter b8c2c28e, the
-  tables below at 597dc855. Designs 19 and 35, run again at 597dc855 (quick), give the same
-  photocathode shares; #101 reruns every design at one commit.
 - **The focus (depth 0): 3 fails.** These are Optimised −8.4 at 0 µm, its fall, and the detector
   not parallel to the OBA. In focus on the emitter, Optimised is flat with depth (58.6 → 58.0 %, a
   1.0 % fall), where the paper falls 67 → 58 (13.4 %). With the variant "patent WD behind
@@ -128,6 +131,127 @@ the tables below.
 
 What passes: the OFA (all of Figs 5a and 6b), the Fig. 6b detector, No lenses, and the plan's
 trends (OFA rise and plateau, OBA peak at about 2 l_s, Lens 2 only halving: 0.49 against 0.42).
+
+## Every check by cause
+
+The rule is **proposed, awaiting Rob**. A check counts as explained only if a committed run passes it
+with the coatings and the photocathode as the paper states, wherever Dichroic 2 is put. The paper
+states Dichroic 2 too, but not its place.
+
+<!-- findings:start -->
+Generated by `findings.py` from the committed full runs (524288 photons a depth, 4 replicates; RayCrafter 597dc855). Verdict run: Ø5 disc, no surface losses, in focus on the emitter, full run. Paper values are **digitised**.
+
+| Category | Checks |
+|---|---|
+| Passes | 13 |
+| Fails; explained by what the paper states, with our reading of its coatings | 8 |
+| Fails; a possible cause was tested, but it is not demonstrated | 4 |
+| Fails; unexplained | 5 |
+
+7 of the 8 explained checks rest on our reading that every air–glass face of the objective is coated. With only its outer faces coated they fail again, and 17 of 30 fail with the disc (17 with the square).
+
+| Check | Worst difference | Category | Evidence | Issues |
+|---|---|---|---|---|
+| Fig. 5a OBA, l_s 50 µm | +7.1 | fails: explained, with our reading of the coatings | With the stated coatings and the 5 x 5 mm photocathode in: +1.5 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-6.6 points). | #99 |
+| Fig. 5a OBA, l_s 75 µm | +6.0 | fails: explained, with our reading of the coatings | With the stated coatings and the 5 x 5 mm photocathode in: +1.3 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-6.0 points). | #99 |
+| Fig. 5a OBA, l_s 100 µm | +5.5 | fails: explained, with our reading of the coatings | With the stated coatings and the 5 x 5 mm photocathode in: +1.1 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-5.6 points). | #99 |
+| Fig. 6b OBA | +5.5 | fails: explained, with our reading of the coatings | With the stated coatings and the 5 x 5 mm photocathode in: +1.1 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-5.4 points). | #99 |
+| Fig. 6b Dichroic | +5.1 | fails: explained, with our reading of the coatings | With the stated coatings and the 5 x 5 mm photocathode in: +1.1 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-4.7 points). | #99 |
+| Fig. 6b Lens 1 | +5.2 | fails: explained, with our reading of the coatings | With the stated coatings and the 5 x 5 mm photocathode in: +1.0 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-4.7 points). | #99 |
+| Fig. 6b Lens 2 | +6.2 | fails: explained, with our reading of the coatings | With the stated coatings and the 5 x 5 mm photocathode in: +1.8 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-3.8 points). | #99 |
+| Fig. 6b detector parallel to the OBA |  | fails: explained, with our reading of the coatings | With the stated coatings and the 5 x 5 mm photocathode in: model OBA - detector 2.9 to 4.4; digitised 4.0 to 4.5. It passes with the stated coatings or the 5 x 5 mm photocathode alone. It passes on the other reading too (only the objective's outer faces coated). | #99, #98 |
+| Fig. 5b Ø38 at 1000 µm, l_s 100 µm | +7.4 | fails: a cause tested, not demonstrated | Clear lens-rim annuli and edges inside the objective can make such a tail: in our Zemax model Ø38 holds 91.9 % with clear rims and 99.1 % with black ones (paper 92 %). But clear rims then miss at Ø23: 72.5 %, where the paper has 82 % and black rims give 81.1 %. Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black. | #100 |
+| Fig. 6c Optimised | -8.4 | fails: a cause tested, not demonstrated | With the stated coatings and the 5 x 5 mm photocathode in it still fails: +8.4 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (+4.9 points); at 131.2 mm from the OBA it fails (+8.0 points); at 162.6 mm from the OBA it fails (+8.4 points). The places are our assumption, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm). | #98 |
+| Fig. 6c Lens 1 only | -7.9 | fails: a cause tested, not demonstrated | With the stated coatings and the 5 x 5 mm photocathode in it still fails: +6.5 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (-2.8 points); at 131.2 mm from the OBA it fails (+6.1 points); at 162.6 mm from the OBA it fails (+6.5 points). The places are our assumption, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm). | #98 |
+| Optimised relative fall over 0-1000 µm matches the digitised fall | -12.4 | fails: a cause tested, not demonstrated | With the stated coatings and the 5 x 5 mm photocathode in it still fails: -6.7 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (-2.4 points); at 131.2 mm from the OBA it fails (-6.4 points); at 162.6 mm from the OBA it fails (-6.7 points). The places are our assumption, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm). | #98 |
+| Fig. 5b Ø38 at 1000 µm, l_s 50 µm | +12.2 | fails: unexplained | Ø38 holds 99.2 % in ours and 87 % in the paper. Not tested at this l_s: Zemax rays were traced for l_s 100 µm only. Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black. | #100 |
+| Fig. 5b Ø38 at 1000 µm, l_s 75 µm | +9.3 | fails: unexplained | Ø38 holds 99.3 % in ours and 90 % in the paper. Not tested at this l_s: Zemax rays were traced for l_s 100 µm only. Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black. | #100 |
+| Fig. 6c Lens 2 only | +21.0 | fails: unexplained | With the stated coatings and the 5 x 5 mm photocathode in: +20.4 points. No committed full run passes it. The closest is -6.02 ± 0.19 points (limit ±6 points, so it misses by 0.02): Square photocathode + Lens 2 only plano first, no losses, in focus on the emitter. The same run at quick settings passes (-5.2 points), so this fail is a close call. Not stated in the paper: which way round Lens 2 is in Lens 2 only. | #98 |
+| Fig. 6c HC125 | +27.5 | fails: unexplained | With the stated coatings and the 5 x 5 mm photocathode in: +27.5 points. No committed full run passes it. The closest is +21.62 ± 0.04 points (limit ±6 points, so it misses by 15.62): Disc, stated coatings + window (our assumption), in focus on the emitter. Not stated in the paper: the HC125's window or housing. | #98 |
+| Fig. 6c ordering of the five configurations |  | fails: unexplained | With the stated coatings and the 5 x 5 mm photocathode in: 0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only. No committed full run passes it. Not stated in the paper: which way round Lens 2 is in Lens 2 only; the HC125's window or housing. | #98 |
+
+**Failing checks in the verdict run and beside it.** The table lists 9 variants, not every committed run. These, left out, do worse than the verdict run (in focus, no losses): design 17 Lens 2 only, 80 mm before the cathode (18 fail); design 18 Lens 2 only, 80 mm, plano first (18 fail); design 36 Lens 2 only, as close to the OBA as fits (18 fail); design 35 HC125, as close to the OBA as fits with design 36 Lens 2 only, as close to the OBA as fits (18 fail). Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm), and its place is our assumption.
+
+| Failing of 30, full runs | In focus on the emitter | Patent working distance |
+|---|---|---|
+| Disc, no losses | 17 (the verdict) | 15 |
+| Disc, stated coatings | 9 | 7 |
+| Square, no losses | 17 | 16 |
+| Square, stated coatings | 9 | 8 |
+| Disc, stated coatings + window (our assumption) | 10 | 8 |
+| Square, stated coatings + window (our assumption) | 7 | 7 |
+| Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed) | 6 | 8 |
+| Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed) | 9 | 8 |
+| Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed) | 9 | 8 |
+
+**The photocathode's shape and the surface losses.** Worst difference in points and verdict, for the checks on the photocathode's light. Only the first column in focus is the verdict. The window is **our assumption**: the paper mentions none.
+
+In focus on the emitter:
+
+| Check | Disc, no losses (the verdict) | Disc, stated coatings | Square, no losses | Square, stated coatings | Disc, stated coatings + window (our assumption) | Square, stated coatings + window (our assumption) |
+|---|---|---|---|---|---|---|
+| Fig. 6b Detector | +2.1 PASS | -1.0 PASS | +4.8 FAIL | +1.3 PASS | -1.6 PASS | +0.4 PASS |
+| Fig. 6b detector parallel to the OBA | FAIL | PASS | PASS | PASS | FAIL | PASS |
+| Fig. 6c HC125 | +27.5 FAIL | +27.5 FAIL | +27.5 FAIL | +27.5 FAIL | +21.6 FAIL | +21.6 FAIL |
+| Fig. 6c Lens 1 only | -7.9 FAIL | -8.3 FAIL | +6.9 FAIL | +6.5 FAIL | -9.9 FAIL | +4.5 PASS |
+| Fig. 6c Lens 2 only | +21.0 FAIL | +20.1 FAIL | +21.3 FAIL | +20.4 FAIL | +14.4 FAIL | +14.7 FAIL |
+| Fig. 6c Lens 2 only roughly halves over 0-1000 µm | PASS | PASS | PASS | PASS | PASS | PASS |
+| Fig. 6c No lenses | -5.2 PASS | -5.2 PASS | +3.4 PASS | +3.4 PASS | -5.6 PASS | -3.9 PASS |
+| Fig. 6c Optimised | -8.4 FAIL | -9.9 FAIL | +10.1 FAIL | +8.4 FAIL | -13.8 FAIL | +3.8 PASS |
+| Fig. 6c ordering of the five configurations | FAIL | FAIL | FAIL | FAIL | FAIL | FAIL |
+| Optimised relative fall over 0-1000 µm matches the digitised fall | -12.4 FAIL | -12.4 FAIL | -6.7 FAIL | -6.7 FAIL | -12.4 FAIL | -6.7 FAIL |
+| Failing of all 30 | 17 | 9 | 17 | 9 | 10 | 7 |
+
+Patent working distance:
+
+| Check | Disc, no losses | Disc, stated coatings | Square, no losses | Square, stated coatings | Disc, stated coatings + window (our assumption) | Square, stated coatings + window (our assumption) |
+|---|---|---|---|---|---|---|
+| Fig. 6b Detector | +3.3 FAIL | -0.5 PASS | +5.9 FAIL | +2.1 PASS | -1.0 PASS | +1.2 PASS |
+| Fig. 6b detector parallel to the OBA | PASS | PASS | PASS | PASS | PASS | PASS |
+| Fig. 6c HC125 | +27.6 FAIL | +27.6 FAIL | +27.6 FAIL | +27.6 FAIL | +21.7 FAIL | +21.7 FAIL |
+| Fig. 6c Lens 1 only | -10.3 FAIL | -10.6 FAIL | +5.5 PASS | +5.1 PASS | -12.1 FAIL | -6.9 FAIL |
+| Fig. 6c Lens 2 only | +21.3 FAIL | +20.4 FAIL | +21.6 FAIL | +20.6 FAIL | +14.8 FAIL | +15.4 FAIL |
+| Fig. 6c Lens 2 only roughly halves over 0-1000 µm | PASS | PASS | PASS | PASS | PASS | PASS |
+| Fig. 6c No lenses | +4.2 PASS | +4.2 PASS | +6.6 FAIL | +6.6 FAIL | +3.6 PASS | +5.8 PASS |
+| Fig. 6c Optimised | -1.5 PASS | -3.1 PASS | +12.8 FAIL | +10.8 FAIL | -7.5 FAIL | +5.5 PASS |
+| Fig. 6c ordering of the five configurations | FAIL | FAIL | FAIL | FAIL | FAIL | FAIL |
+| Optimised relative fall over 0-1000 µm matches the digitised fall | -3.6 PASS | -3.6 PASS | +0.1 PASS | +0.1 PASS | -3.6 PASS | +0.1 PASS |
+| Failing of all 30 | 15 | 7 | 16 | 8 | 8 | 7 |
+
+**Dichroic 2.** The paper states that it is in the model, not where. Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm), and the three places are **our assumption**.
+
+In focus on the emitter:
+
+| Check | Disc, no losses (the verdict) | Square, stated coatings | Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed) | Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed) | Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed) |
+|---|---|---|---|---|---|
+| Fig. 6b Detector | +2.1 PASS | +1.3 PASS | +1.0 PASS | +1.2 PASS | +1.3 PASS |
+| Fig. 6b detector parallel to the OBA | FAIL | PASS | PASS | PASS | PASS |
+| Fig. 6c HC125 | +27.5 FAIL | +27.5 FAIL | +27.5 FAIL | +27.5 FAIL | +27.5 FAIL |
+| Fig. 6c Lens 1 only | -7.9 FAIL | +6.5 FAIL | -2.8 PASS | +6.1 FAIL | +6.5 FAIL |
+| Fig. 6c Lens 2 only | +21.0 FAIL | +20.4 FAIL | +20.4 FAIL | +20.4 FAIL | +20.4 FAIL |
+| Fig. 6c Lens 2 only roughly halves over 0-1000 µm | PASS | PASS | PASS | PASS | PASS |
+| Fig. 6c No lenses | -5.2 PASS | +3.4 PASS | +3.4 PASS | +3.4 PASS | +3.4 PASS |
+| Fig. 6c Optimised | -8.4 FAIL | +8.4 FAIL | +4.9 PASS | +8.0 FAIL | +8.4 FAIL |
+| Fig. 6c ordering of the five configurations | FAIL | FAIL | FAIL | FAIL | FAIL |
+| Optimised relative fall over 0-1000 µm matches the digitised fall | -12.4 FAIL | -6.7 FAIL | -2.4 PASS | -6.4 FAIL | -6.7 FAIL |
+| Failing of all 30 | 17 | 9 | 6 | 9 | 9 |
+
+Patent working distance:
+
+| Check | Disc, no losses | Square, stated coatings | Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed) | Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed) | Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed) |
+|---|---|---|---|---|---|
+| Fig. 6b Detector | +3.3 FAIL | +2.1 PASS | +1.8 PASS | +2.1 PASS | +2.1 PASS |
+| Fig. 6b detector parallel to the OBA | PASS | PASS | PASS | PASS | PASS |
+| Fig. 6c HC125 | +27.6 FAIL | +27.6 FAIL | +27.6 FAIL | +27.6 FAIL | +27.6 FAIL |
+| Fig. 6c Lens 1 only | -10.3 FAIL | +5.1 PASS | -5.7 PASS | -5.1 PASS | +5.1 PASS |
+| Fig. 6c Lens 2 only | +21.3 FAIL | +20.6 FAIL | +20.6 FAIL | +20.6 FAIL | +20.6 FAIL |
+| Fig. 6c Lens 2 only roughly halves over 0-1000 µm | PASS | PASS | PASS | PASS | PASS |
+| Fig. 6c No lenses | +4.2 PASS | +6.6 FAIL | +6.6 FAIL | +6.6 FAIL | +6.6 FAIL |
+| Fig. 6c Optimised | -1.5 PASS | +10.8 FAIL | +9.6 FAIL | +10.7 FAIL | +10.8 FAIL |
+| Fig. 6c ordering of the five configurations | FAIL | FAIL | FAIL | FAIL | FAIL |
+| Optimised relative fall over 0-1000 µm matches the digitised fall | -3.6 PASS | +0.1 PASS | +4.3 PASS | +0.4 PASS | +0.1 PASS |
+| Failing of all 30 | 15 | 8 | 8 | 8 | 8 |
+<!-- findings:end -->
 
 ## Full run (in focus on the emitter)
 

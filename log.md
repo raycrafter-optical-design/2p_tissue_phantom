@@ -771,3 +771,36 @@ collects (`coating_angle_error.py`). Evident's curve (#73) stays as the independ
 applying the real-angle factor to the rows (our own calculation, not RayCrafter's).
 **Would supersede, if Rob agrees:** the 2026-12-07 "WP5 objective transmission" entry, for how T is
 worked out.
+
+## 2026-12-24: WP5: every design at one RayCrafter commit, and every check by cause (#101; proposed, awaiting Rob)
+**Done:** designs 13-36, with the footprint, focus, dichroic-plane and angle scans and the Fig. 5b
+comparison (#100), were run again at RayCrafter 597dc855 with the same seeds, photons and focus
+settings. Designs 13-36 now all have a full run too. Every result in `reproduction/` is from that
+commit. Only the "Lens 2" place of the plano-first designs 18 and 19 moved (raycrafter#314): down by
+up to 14.0 points of the OBA's light. Every other value is identical, so at equal settings no
+photocathode share, count or PASS/FAIL changed. This replaces "their runs at RayCrafter b8c2c28e" in the #99 entry above.
+**Verdicts at quick and full settings differ in four of the designs new to full runs.** Design 17
+(Lens 2 only, f1 = 80 mm) fails "roughly halves" (0.65 quick, 0.67 full; limit 0.65). Design 33
+(square, Dichroic 2 at 131.2 mm) with the stated coatings fails Lens 1 only (+5.7, +6.1). Designs 24
+and 25 (disc, Dichroic 2 at 131.2 and 162.6 mm) with the assumed window fail "detector parallel to the
+OBA", as the primary designs do there. None changes a conclusion of #98.
+**The rule for causes** (`reproduction/findings.py`; proposed): the paper states three things that the
+verdict run leaves out: the coatings, the 5 x 5 mm photocathode, and Dichroic 2, whose place it does
+not state. A failing check is *explained* if a committed full run passes it with the first two in, and
+with Dichroic 2 at each of the three places tried. It is *tested, not demonstrated* if it passes only
+with something the paper does not state, or, for Fig. 5b at l_s 100 µm, by the lens-rim test of #100.
+Otherwise it is *unexplained*, with what the paper does not state beside it. "Unexplained" replaces
+#101's "not decidable from the paper", as no run shows that the missing statement is the cause.
+**What it gives:** 13 pass, 8 explained, 4 tested, 5 unexplained. **Seven of the eight rest on our
+reading that every air-glass face of the objective is coated**: with only the outer faces coated they
+fail again, and 17 of 30 fail. With Dichroic 2 at 99.8 mm, the square and the stated coatings, Fig. 6c
+Optimised (+4.9), Lens 1 only (-2.8) and the fall (-2.4) pass and 6 of 30 fail, with no window
+assumed. At 131.2 and 162.6 mm 9 still fail. The place is our assumption, and
+Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm), so these three stay
+"tested". Lens 2 only is unexplained by 0.02 points: plano first with the square it is -6.02 ± 0.19
+against ±6, and -5.2 (a pass) in the quick run.
+**Why:** one RayCrafter commit removes a caveat from every table. The rule keeps a run that happens to
+pass from being called an explanation.
+**For Rob to decide (nothing here is changed):** (1) whether the rows with the stated coatings become
+the verdict; (2) whether the paper's 5 x 5 mm photocathode replaces the disc of Ø5 mm in the primary
+designs; (3) whether the pin stays at 597dc855; (4) whether this rule for causes is the right one.

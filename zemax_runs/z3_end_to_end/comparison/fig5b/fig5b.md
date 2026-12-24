@@ -1,6 +1,6 @@
 # Fig. 5b's wide-angle tail (#100)
 
-Written by `python -m phantom_tools.zemax.z3_fig5b` from `fig5b.json` (RayCrafter b8c2c28). Paper values are **digitised** (±1-2 points). Not a verdict on any WP5 check.
+Written by `python -m phantom_tools.zemax.z3_fig5b` from `fig5b.json` (RayCrafter 597dc85). Paper values are **digitised** (±1-2 points). Not a verdict on any WP5 check.
 
 **Result (l_s 97.9 µm, 1000 µm).** Clear, unblackened lens rims in our model of the objective can make a tail of the paper's size: 91.9 % of all the light through the OBA is inside Ø38 (paper 92 %). With the rims blocked it is 99.1 %, and 99.4 % on the imaging path alone. A real objective's rims are blackened or mounted, and whether the paper's model had clear rims is unknown, so the cause of the three failing checks is **not demonstrated**.
 
@@ -180,7 +180,7 @@ Against the text, with its gain taken as relative and as points. At depth the te
 | in_focus (`zinter_levene_full.json`) | 50 | 0 | 85.97 ± 0.08 | 93.97 ± 0.06 | 99.80 ± 0.01 |
 | in_focus (`zinter_levene_full.json`) | 50 | 1000 | 46.53 ± 0.13 | 73.15 ± 0.19 | 99.22 ± 0.04 |
 | in_focus (`zinter_levene_full.json`) | 75 | 0 | 87.73 ± 0.10 | 94.72 ± 0.04 | 99.79 ± 0.01 |
-| in_focus (`zinter_levene_full.json`) | 75 | 1000 | 51.76 ± 0.31 | 77.52 ± 0.24 | 99.34 ± 0.04 |
+| in_focus (`zinter_levene_full.json`) | 75 | 1000 | 51.77 ± 0.31 | 77.52 ± 0.24 | 99.34 ± 0.04 |
 | in_focus (`zinter_levene_full.json`) | 100 | 0 | 89.32 ± 0.03 | 95.35 ± 0.03 | 99.81 ± 0.02 |
 | in_focus (`zinter_levene_full.json`) | 100 | 1000 | 57.56 ± 0.22 | 81.37 ± 0.15 | 99.40 ± 0.03 |
 | patent_wd (`zinter_levene_full_patent_wd.json`) | 50 | 0 | 87.70 ± 0.09 | 93.93 ± 0.05 | 99.79 ± 0.01 |
@@ -190,8 +190,8 @@ Against the text, with its gain taken as relative and as points. At depth the te
 | patent_wd (`zinter_levene_full_patent_wd.json`) | 100 | 0 | 91.28 ± 0.05 | 95.37 ± 0.04 | 99.81 ± 0.01 |
 | patent_wd (`zinter_levene_full_patent_wd.json`) | 100 | 1000 | 58.78 ± 0.19 | 81.88 ± 0.15 | 99.39 ± 0.03 |
 | fixed (`zinter_levene_quick_fixed_focus.json`) | 50 | 0 | 85.80 ± 0.29 | 93.93 ± 0.14 | 99.81 ± 0.03 |
-| fixed (`zinter_levene_quick_fixed_focus.json`) | 50 | 1000 | 52.56 ± 0.47 | 74.88 ± 0.23 | 99.19 ± 0.08 |
+| fixed (`zinter_levene_quick_fixed_focus.json`) | 50 | 1000 | 52.54 ± 0.47 | 74.87 ± 0.23 | 99.19 ± 0.08 |
 | fixed (`zinter_levene_quick_fixed_focus.json`) | 75 | 0 | 87.67 ± 0.24 | 94.63 ± 0.07 | 99.78 ± 0.03 |
-| fixed (`zinter_levene_quick_fixed_focus.json`) | 75 | 1000 | 59.07 ± 0.40 | 79.09 ± 0.49 | 99.34 ± 0.04 |
+| fixed (`zinter_levene_quick_fixed_focus.json`) | 75 | 1000 | 59.06 ± 0.40 | 79.09 ± 0.49 | 99.34 ± 0.04 |
 | fixed (`zinter_levene_quick_fixed_focus.json`) | 100 | 0 | 89.39 ± 0.16 | 95.40 ± 0.15 | 99.85 ± 0.01 |
 | fixed (`zinter_levene_quick_fixed_focus.json`) | 100 | 1000 | 63.34 ± 0.41 | 80.93 ± 0.31 | 99.32 ± 0.05 |

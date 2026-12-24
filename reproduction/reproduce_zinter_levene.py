@@ -490,17 +490,23 @@ def readme_block(results: dict, source: str) -> str:
     )
 
 
-def write_readme_tables(results: dict, results_file: Path) -> None:
-    """Replace README.md's generated block for this mode (quick, full, ...) with the acceptance
-    tables for ``results`` (appended if the README has none yet)."""
-    block = readme_block(results, str(results_file.relative_to(design.REPRODUCTION_DIRECTORY)))
+def replace_readme_block(name: str, block: str) -> None:
+    """Replace what is between README.md's ``<!-- name:start -->`` and ``<!-- name:end -->``
+    (appended if the README has none yet)."""
     text = README.read_text()
-    start, end = (f"<!-- acceptance-{results['mode']}:{edge} -->" for edge in ("start", "end"))
+    start, end = (f"<!-- {name}:{edge} -->" for edge in ("start", "end"))
     if start not in text:
         text += f"\n{start}\n{end}\n"
     before, rest = text.split(start)
     after = rest.split(end)[1]
     README.write_text(f"{before}{start}\n{block}\n{end}{after}")
+
+
+def write_readme_tables(results: dict, results_file: Path) -> None:
+    """Replace README.md's generated block for this mode (quick, full, ...) with the acceptance
+    tables for ``results``."""
+    source = str(results_file.relative_to(design.REPRODUCTION_DIRECTORY))
+    replace_readme_block(f"acceptance-{results['mode']}", readme_block(results, source))
 
 
 def main() -> None:

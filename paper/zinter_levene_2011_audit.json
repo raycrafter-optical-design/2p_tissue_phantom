@@ -101,7 +101,7 @@
   {
    "topic": "Objective coatings",
    "entry": "monte_carlo.objective_coating",
-   "reproduction": "No surface loss in the checks; MgF₂ only as extra rows (#45, #99)",
+   "reproduction": "No surface loss in the verdict. Extra rows have one MgF₂ layer on each of the 17 air–glass faces, our reading of \"all lenses\" (#99)",
    "status": "different"
   },
   {
@@ -185,7 +185,7 @@
   {
    "topic": "Lens 1 coating",
    "entry": "collection_path.lens_1.coating",
-   "reproduction": "No surface loss modelled (#99)",
+   "reproduction": "No surface loss in the verdict. The extra rows have it, at the vendor's limit (#99)",
    "status": "different"
   },
   {
@@ -197,7 +197,7 @@
   {
    "topic": "Dichroic 2 in the model",
    "entry": "collection_path.dichroic_2.in_paper_model",
-   "reproduction": "Left out, so it clips nothing between Lens 1 and Lens 2",
+   "reproduction": "Left out. Tried at three assumed places: it matters only close behind Lens 1 (#98). Its Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm)",
    "status": "different"
   },
   {
@@ -233,7 +233,7 @@
   {
    "topic": "Lens 2 coating",
    "entry": "collection_path.lens_2.coating",
-   "reproduction": "No surface loss modelled (#99)",
+   "reproduction": "No surface loss in the verdict. The extra rows have it, at the vendor's limit (#99)",
    "status": "different"
   },
   {
@@ -257,7 +257,7 @@
   {
    "topic": "H7422 photocathode",
    "entry": "collection_path.detector.photocathode_mm",
-   "reproduction": "Ø{h7422_cathode_mm} mm disc, as the Hamamatsu drawing has it: {cathode_area_lost_percent} % less area (#98)",
+   "reproduction": "Ø{h7422_cathode_mm} mm disc, as the Hamamatsu drawing has it: {cathode_area_lost_percent} % less area. The 5 × 5 mm square is a sensitivity run (#98, #101)",
    "status": "different"
   },
   {
@@ -269,7 +269,7 @@
   {
    "topic": "H7422 acceptance",
    "entry": "collection_path.detector.angular_acceptance_deg",
-   "reproduction": "Read as the half-angle at the cathode centre, {acceptance_deg}° from the bore (#30). Half or full is not stated",
+   "reproduction": "Read as the half-angle at the cathode centre, {acceptance_deg}° from the bore (#30). Half or full is not stated; as a cut on the angle at the photocathode, neither explains Fig. 6c (#98)",
    "status": "ambiguous"
   },
   {
@@ -299,19 +299,19 @@
   {
    "topic": "HC125 and Lens 2 only: how close",
    "entry": "configurations.as_close_as_possible",
-   "reproduction": "At the same {photocathode} mm as the others: the paper also says the distances were equal. A path without Lens 1 could be shorter (#98)",
+   "reproduction": "At the same {photocathode} mm as the others: the paper also says the distances were equal. Moved as close as Lens 1 is, both paths fit Fig. 6c worse (#98)",
    "status": "ambiguous"
   },
   {
    "topic": "Lens 2 only: lens to detector",
    "entry": "configurations.list.1.lens_placement",
-   "reproduction": "\"f1\" read as one focal length (30 mm). It could be f₁ = 80 mm: undecided (#98)",
+   "reproduction": "\"f1\" read as one focal length (30 mm). Read as f₁ = 80 mm almost no light reaches the photocathode, so that reading is ruled out by our runs (#98)",
    "status": "ambiguous"
   },
   {
    "topic": "HC125 apertures",
    "entry": "configurations.list.2.aperture_diameter",
-   "reproduction": "One Ø{hc125_aperture_mm} aperture at {dichroic} mm. The plural may mean one for each PMT, or several (#98)",
+   "reproduction": "One Ø{hc125_aperture_mm} aperture at {dichroic} mm. The plural may mean one for each PMT, or several; further ones along the path change nothing (#98)",
    "status": "ambiguous"
   },
   {
@@ -342,7 +342,7 @@
   {
    "id": "fresnel_splitting",
    "item": "Fresnel reflection, ray splitting or polarisation settings in Zemax",
-   "reproduction": "Fresnel reflection at the coverslip's faces; none behind the coverslip"
+   "reproduction": "Fresnel reflection at the coverslip's faces; none behind the coverslip in the verdict (the extra coated rows take each face's loss, with no reflected rays)"
   },
   {
    "id": "virtual_detector_positions",
@@ -363,12 +363,12 @@
   {
    "id": "h7422_window",
    "item": "The H7422's window glass and recess dimensions",
-   "reproduction": "1 mm fused silica (assumed); recess from the Hamamatsu drawing (#30)"
+   "reproduction": "1 mm fused silica (assumed); recess from the Hamamatsu drawing (#30). Its surface loss is only in a sensitivity case (#99)"
   },
   {
    "id": "hc125_housing",
    "item": "The HC125's window or housing",
-   "reproduction": "None: a bare Ø21 cathode"
+   "reproduction": "None: a bare Ø21 cathode. A sensitivity case gives it the H7422 window's loss (#99)"
   },
   {
    "id": "other_configurations_apertures",
@@ -378,7 +378,12 @@
   {
    "id": "lens_2_only_orientation",
    "item": "Which way round Lens 2 is in Lens 2 only",
-   "reproduction": "Convex face first (assumed); plano first as a sensitivity run"
+   "reproduction": "Convex face first (assumed); plano first as a sensitivity run (#98)"
+  },
+  {
+   "id": "objective_lens_rims",
+   "item": "Whether the rims and edges of the objective's lenses are clear or black",
+   "reproduction": "Only the imaging path is traced, as with black rims; clear rims tested in Zemax for l_s 100 µm (#100)"
   },
   {
    "id": "filters_and_reflectivity",

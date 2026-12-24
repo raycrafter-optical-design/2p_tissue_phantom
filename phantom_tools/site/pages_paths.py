@@ -27,6 +27,7 @@ from phantom_tools.site.frame import (
 )
 
 Z2_COMPARISON = "zemax_runs/z2_sequential/comparison"
+Z2_INPUTS = "zemax_runs/z2_sequential/inputs"
 Z2_REFERENCE_SETS = ("rays50000", "rays50000_model_glass")
 Z2_FIRST_FULL_SETS = ("full", "full_model_glass")
 Z2_QUICK_SETS = ("quick", "quick_model_glass")
@@ -85,6 +86,17 @@ def z2_disagreements(comparison: dict) -> list[str]:
     return lines
 
 
+def z2_raycrafter_commit(context: SiteContext, comparison: dict) -> str:
+    """The RayCrafter commit that traced a set's rays, from the inputs' manifests."""
+    commits = {
+        context.read_json(f"{Z2_INPUTS}/{design['design']}/manifest.json")["raycrafter_pin"]
+        for design in comparison["designs"]
+    }
+    if len(commits) != 1:
+        raise ValueError(f"Z2's designs were traced at different RayCrafter commits: {commits}")
+    return commits.pop()
+
+
 def z2_page(context: SiteContext) -> Page:
     """Z2: every escaping ray of three designs traced by both tracers, place by place."""
     entries = context.log_entries
@@ -93,6 +105,7 @@ def z2_page(context: SiteContext) -> Page:
         for name in Z2_REFERENCE_SETS + Z2_FIRST_FULL_SETS + Z2_QUICK_SETS
     }
     first = sets[Z2_FIRST_FULL_SETS[0]]
+    commit = z2_raycrafter_commit(context, sets[Z2_REFERENCE_SETS[0]])
     unknown = ", ".join(f"{d['rays_error_surface_unknown']:,}" for d in first["designs"])
     first_failure = callout(
         "First full runs: FAIL (superseded)",
@@ -143,7 +156,8 @@ def z2_page(context: SiteContext) -> Page:
             section(
                 "verdict",
                 "Verdict",
-                "<p>RayCrafter's own escaping rays (Stage A, l_s 97.9 µm, 400 µm deep) are traced "
+                "<p>RayCrafter's own escaping rays (Stage A, l_s 97.9 µm, 400 µm deep; commit "
+                f"<code>{escape(commit[:7])}</code>) are traced "
                 "through each design by RayCrafter and by Zemax's sequential batch trace, and each "
                 "ray's place (the element that stops it, or the detector) is compared. The rays are "
                 "identical on both sides, so there is no sampling error. Pass: at least 99.5 % in "
@@ -171,7 +185,7 @@ def z2_page(context: SiteContext) -> Page:
                     "<p>RayCrafter's 'missed image' and 'outside image opening' are one place "
                     "(Zemax tells them apart only as error against vignetting). Inputs (rays, "
                     "<code>.zmx</code>, RayCrafter's per-ray fates) are in "
-                    + source_link("zemax_runs/z2_sequential/inputs")
+                    + source_link(Z2_INPUTS)
                     + ".</p>"
                 ),
             ),
@@ -229,6 +243,7 @@ def z3_page(context: SiteContext) -> Page:
     quick = context.read_json(f"{Z3_COMPARISON}/quick/comparison.json")
     failed = [key for key, point in full["points"].items() if point["status"] != "PASS"]
     worst_ratio, worst_where = z3_worst(full)
+    commit = full["raycrafter"]["raycrafter_pin"]
     configurations = sorted(
         {point["configuration"] for point in full["points"].values()},
         key=lambda name: name != "optimised",
@@ -269,7 +284,8 @@ def z3_page(context: SiteContext) -> Page:
             "Verdict",
             f"<p>{chip(full['status'])} Set <code>full</code>. Each place's share of the emitted "
             "light in Zemax NSC against RayCrafter's WP5 set-up run with "
-            f"<code>fresnel=False</code>. Test: {escape(full['test'])}. The paper's values are "
+            f"<code>fresnel=False</code> at commit <code>{escape(commit[:7])}</code>. "
+            f"Test: {escape(full['test'])}. The paper's values are "
             f"shown beside them, {DIGITISED}, not tested.</p>"
             + status
             + caveats
