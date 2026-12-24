@@ -2,7 +2,15 @@
 
 Written by `python -m phantom_tools.zemax.z3_fig5b` from `fig5b.json` (RayCrafter b8c2c28). Paper values are **digitised** (±1-2 points). Not a verdict on any WP5 check.
 
-**Limits.** The scene has no barrel, and its water is absorbing outside the front lens, so the flat annulus around that lens (#34) is not tested. T1 covers l_s 97.9 µm only.
+**Result (l_s 97.9 µm, 1000 µm).** Clear, unblackened lens rims in our model of the objective can make a tail of the paper's size: 91.9 % of all the light through the OBA is inside Ø38 (paper 92 %). With the rims blocked it is 99.1 %, and 99.4 % on the imaging path alone. A real objective's rims are blackened or mounted, and whether the paper's model had clear rims is unknown, so the cause of the three failing checks is **not demonstrated**.
+
+**Limits.**
+
+- **The lens rims decide T1.** The scene's rims (flat annuli and cylinders outside the clear radii) are clear glass, with each edge at the larger clear radius of the lens's two faces. Both are our choices, not the patent's or the paper's. The errors in the tables are statistical only; the treatment of the rims moves Ø38 from 92 to 99 %.
+- A barrel would change little (without light beside a lens: 92.4 %), and so would another cut at the OBA's plane (Ø13 to Ø21: 90.3 to 91.9 %).
+- The scene has total reflection but no partial reflections (ghosts).
+- Its water is absorbing outside the front lens, so the flat annulus around that lens (#34) is not tested.
+- T1 covers l_s 97.9 µm only, from one seed; l_s 50 and 75 were not traced.
 
 ## T1: light that does not follow the imaging path (l_s 97.9 µm only)
 
@@ -17,12 +25,36 @@ Percent of the light crossing the OBA's plane that is inside each circle at the 
 | Zemax: rays that follow the imaging path (RayCrafter's sequential rule) | 18.32 ± 0.05 | 90.36 ± 0.10 | 95.98 ± 0.06 | 99.83 ± 0.01 | 100.00 ± 0.00 | 3.8 (4 %) |
 | Zemax: every ray crossing the OBA's plane inside Ø17.1 (a rear aperture) | 19.18 ± 0.06 | 87.27 ± 0.11 | 92.92 ± 0.08 | 97.29 ± 0.05 | 97.82 ± 0.05 | 4.4 (5 %) |
 | Zemax: every ray crossing it inside the largest lens (Ø19.8) | 19.72 ± 0.06 | 84.94 ± 0.11 | 91.66 ± 0.09 | 96.90 ± 0.06 | 97.85 ± 0.05 | 5.2 (6 %) |
-| Zemax: every ray crossing it, at any radius (no barrel at all) | 22.14 ± 0.06 | 75.66 ± 0.13 | 81.67 ± 0.12 | 87.30 ± 0.10 | 89.73 ± 0.09 | 5.6 (7 %) |
+| Zemax: every ray crossing it, at any radius | 22.14 ± 0.06 | 75.66 ± 0.13 | 81.67 ± 0.12 | 87.30 ± 0.10 | 89.73 ± 0.09 | 5.6 (7 %) |
 
-- **Zemax's sequential rays against RayCrafter: PASS** at all 79 circles (tolerance max(4 SE, 0.5 points)); worst difference -0.15 points (combined SE 0.12) at Ø20.1; at most 1.4 SE.
-- Light through the Ø17.1 that is off the imaging path: 0.86 % of the emitted light. Where it first missed the sequence: Olympus L8 0.47, Olympus L4 0.12, Olympus L6 0.10, Olympus L5 0.10, Olympus L7 0.04, Olympus L1 0.02, Olympus L9 0.01, Olympus L2 0.01, Olympus L3 0.00.
-- The part of it outside Ø38: 0.49 % of the emitted light. Where it first missed the sequence: Olympus L8 0.41, Olympus L5 0.03, Olympus L4 0.03, Olympus L6 0.01, Olympus L9 0.01, Olympus L1 0.00, Olympus L3 0.00, Olympus L2 0.00, Olympus L7 0.00.
+- **Zemax's sequential rays against RayCrafter: PASS** (tolerance max(4 SE, 0.5 points) at each of 79 circles of one cumulative curve from one Zemax seed, so not independent tests); worst difference -0.15 points (combined SE 0.12) at Ø20.1; at most 1.4 SE.
+- Light through the Ø17.1 that is off the imaging path: 0.86 % of the emitted light (4300 rays). By the first thing they did that an imaged ray does not: through (or off) the flat glass annulus of a lens face 83.2 %, totally reflected at a lens's polished cylinder 14.0 %, travelled beside a lens 2.8 %, other 0.0 %. Largest annuli: Olympus L8 face 3 of 3 52.9 %, Olympus L6 face 1 of 3 10.4 %, Olympus L5 face 3 of 3 10.2 %.
+- The part of it outside Ø38: 0.49 % of the emitted light (2441 rays). By the first thing they did that an imaged ray does not: through (or off) the flat glass annulus of a lens face 89.1 %, totally reflected at a lens's polished cylinder 6.5 %, travelled beside a lens 4.3 %, other 0.0 %. Largest annuli: Olympus L8 face 3 of 3 79.9 %, Olympus L5 face 3 of 3 5.9 %, Olympus L6 face 1 of 3 1.3 %.
 - Files: 116265 of 500000 rays saved (filter `H5|H6`), 116243 of them through the front lens; 110685 cross the OBA's plane going up (1295 of these then leave the scene). On the whole image plane Zemax's own detector, which no filter touches, has 21.883 % of the emitted light and the saved rays 21.878 %. The water's top was absorbing outside the front lens.
+
+Every ray through the Ø17.1 OBA, less the rays that ever did what is blocked:
+
+| Kept | OBA, % of emitted | in Ø17.1 | in Ø23 | in Ø38 |
+|---|---|---|---|---|
+| everything (clear glass rims) | 19.18 ± 0.06 | 87.27 ± 0.11 | 92.92 ± 0.08 | 97.29 ± 0.05 |
+| without light beside a lens (a barrel at the rims) | 19.15 ± 0.06 | 87.41 ± 0.11 | 93.06 ± 0.08 | 97.42 ± 0.05 |
+| without the flat annulus on the back of L8 | 18.72 ± 0.06 | 89.09 ± 0.10 | 94.87 ± 0.07 | 99.36 ± 0.03 |
+| without any flat annulus | 18.42 ± 0.05 | 89.98 ± 0.10 | 95.64 ± 0.07 | 99.64 ± 0.02 |
+| without any flat annulus or lens cylinder (black rims) | 18.33 ± 0.05 | 90.33 ± 0.10 | 95.95 ± 0.07 | 99.81 ± 0.01 |
+| imaging path only | 18.32 ± 0.05 | 90.36 ± 0.10 | 95.98 ± 0.06 | 99.83 ± 0.01 |
+
+Every ray inside another circle at the OBA's plane (rims clear):
+
+| Cut (mm) | OBA, % of emitted | in Ø17.1 | in Ø23 | in Ø38 |
+|---|---|---|---|---|
+| Ø13 | 11.22 ± 0.04 | 88.99 ± 0.13 | 92.74 ± 0.11 | 95.91 ± 0.08 |
+| Ø15 | 14.92 ± 0.05 | 89.25 ± 0.11 | 93.03 ± 0.09 | 96.81 ± 0.06 |
+| Ø17.1 | 19.18 ± 0.06 | 87.27 ± 0.11 | 92.92 ± 0.08 | 97.29 ± 0.05 |
+| Ø19 | 19.67 ± 0.06 | 85.14 ± 0.11 | 91.84 ± 0.09 | 96.93 ± 0.06 |
+| Ø21 | 19.79 ± 0.06 | 84.64 ± 0.11 | 91.36 ± 0.09 | 96.90 ± 0.06 |
+| Ø25 | 20.07 ± 0.06 | 83.45 ± 0.12 | 90.08 ± 0.09 | 96.15 ± 0.06 |
+| Ø30 | 20.29 ± 0.06 | 82.55 ± 0.12 | 89.11 ± 0.10 | 95.25 ± 0.07 |
+| Ø40 | 21.23 ± 0.06 | 78.89 ± 0.13 | 85.16 ± 0.11 | 91.03 ± 0.09 |
 
 ### z 1000 µm
 
@@ -33,12 +65,36 @@ Percent of the light crossing the OBA's plane that is inside each circle at the 
 | Zemax: rays that follow the imaging path (RayCrafter's sequential rule) | 10.90 ± 0.04 | 57.65 ± 0.21 | 81.45 ± 0.17 | 99.37 ± 0.03 | 100.00 ± 0.00 | 17.9 (22 %) |
 | Zemax: every ray crossing the OBA's plane inside Ø17.1 (a rear aperture) | 13.50 ± 0.05 | 51.34 ± 0.19 | 72.53 ± 0.17 | 91.86 ± 0.11 | 94.71 ± 0.09 | 19.3 (27 %) |
 | Zemax: every ray crossing it inside the largest lens (Ø19.8) | 15.04 ± 0.05 | 46.21 ± 0.18 | 68.26 ± 0.17 | 91.07 ± 0.10 | 95.05 ± 0.08 | 22.8 (33 %) |
-| Zemax: every ray crossing it, at any radius (no barrel at all) | 22.88 ± 0.06 | 30.38 ± 0.14 | 45.09 ± 0.15 | 65.00 ± 0.14 | 73.15 ± 0.13 | 19.9 (44 %) |
+| Zemax: every ray crossing it, at any radius | 22.88 ± 0.06 | 30.38 ± 0.14 | 45.09 ± 0.15 | 65.00 ± 0.14 | 73.15 ± 0.13 | 19.9 (44 %) |
 
-- **Zemax's sequential rays against RayCrafter: PASS** at all 79 circles (tolerance max(4 SE, 0.5 points)); worst difference -0.41 points (combined SE 0.29) at Ø18.1; at most 1.7 SE.
-- Light through the Ø17.1 that is off the imaging path: 2.60 % of the emitted light. Where it first missed the sequence: Olympus L4 0.75, Olympus L8 0.68, Olympus L6 0.49, Olympus L5 0.40, Olympus L7 0.15, Olympus L1 0.05, Olympus L2 0.05, Olympus L9 0.02, Olympus L3 0.01.
-- The part of it outside Ø38: 1.03 % of the emitted light. Where it first missed the sequence: Olympus L8 0.65, Olympus L4 0.16, Olympus L5 0.15, Olympus L6 0.05, Olympus L1 0.02, Olympus L3 0.00, Olympus L9 0.00, Olympus L7 0.00, Olympus L2 0.00.
+- **Zemax's sequential rays against RayCrafter: PASS** (tolerance max(4 SE, 0.5 points) at each of 79 circles of one cumulative curve from one Zemax seed, so not independent tests); worst difference -0.41 points (combined SE 0.29) at Ø18.1; at most 1.7 SE.
+- Light through the Ø17.1 that is off the imaging path: 2.60 % of the emitted light (13006 rays). By the first thing they did that an imaged ray does not: through (or off) the flat glass annulus of a lens face 72.8 %, totally reflected at a lens's polished cylinder 24.2 %, travelled beside a lens 3.0 %, other 0.0 %. Largest annuli: Olympus L8 face 3 of 3 26.0 %, Olympus L6 face 1 of 3 17.3 %, Olympus L5 face 3 of 3 12.9 %.
+- The part of it outside Ø38: 1.03 % of the emitted light (5149 rays). By the first thing they did that an imaged ray does not: through (or off) the flat glass annulus of a lens face 80.0 %, totally reflected at a lens's polished cylinder 15.1 %, travelled beside a lens 4.9 %, other 0.0 %. Largest annuli: Olympus L8 face 3 of 3 62.3 %, Olympus L5 face 3 of 3 11.2 %, Olympus L6 face 1 of 3 3.7 %.
 - Files: 137451 of 500000 rays saved (filter `H5|H6`), 137362 of them through the front lens; 114393 cross the OBA's plane going up (4792 of these then leave the scene). On the whole image plane Zemax's own detector, which no filter touches, has 21.923 % of the emitted light and the saved rays 21.920 %. The water's top was absorbing outside the front lens.
+
+Every ray through the Ø17.1 OBA, less the rays that ever did what is blocked:
+
+| Kept | OBA, % of emitted | in Ø17.1 | in Ø23 | in Ø38 |
+|---|---|---|---|---|
+| everything (clear glass rims) | 13.50 ± 0.05 | 51.34 ± 0.19 | 72.53 ± 0.17 | 91.86 ± 0.11 |
+| without light beside a lens (a barrel at the rims) | 13.38 ± 0.05 | 51.74 ± 0.19 | 73.09 ± 0.17 | 92.35 ± 0.10 |
+| without the flat annulus on the back of L8 | 12.76 ± 0.05 | 54.04 ± 0.20 | 76.42 ± 0.17 | 96.87 ± 0.07 |
+| without any flat annulus | 11.41 ± 0.04 | 56.37 ± 0.21 | 79.70 ± 0.17 | 98.30 ± 0.05 |
+| without any flat annulus or lens cylinder (black rims) | 10.94 ± 0.04 | 57.41 ± 0.21 | 81.11 ± 0.17 | 99.11 ± 0.04 |
+| imaging path only | 10.90 ± 0.04 | 57.65 ± 0.21 | 81.45 ± 0.17 | 99.37 ± 0.03 |
+
+Every ray inside another circle at the OBA's plane (rims clear):
+
+| Cut (mm) | OBA, % of emitted | in Ø17.1 | in Ø23 | in Ø38 |
+|---|---|---|---|---|
+| Ø13 | 9.32 ± 0.04 | 64.25 ± 0.22 | 78.45 ± 0.19 | 90.33 ± 0.14 |
+| Ø15 | 11.38 ± 0.04 | 59.00 ± 0.21 | 76.51 ± 0.18 | 91.47 ± 0.12 |
+| Ø17.1 | 13.50 ± 0.05 | 51.34 ± 0.19 | 72.53 ± 0.17 | 91.86 ± 0.11 |
+| Ø19 | 14.78 ± 0.05 | 47.02 ± 0.18 | 69.09 ± 0.17 | 91.08 ± 0.10 |
+| Ø21 | 15.40 ± 0.05 | 45.13 ± 0.18 | 66.95 ± 0.17 | 91.24 ± 0.10 |
+| Ø25 | 16.50 ± 0.05 | 42.11 ± 0.17 | 62.50 ± 0.17 | 89.06 ± 0.11 |
+| Ø30 | 17.36 ± 0.05 | 40.04 ± 0.17 | 59.43 ± 0.17 | 85.68 ± 0.12 |
+| Ø40 | 18.55 ± 0.05 | 37.46 ± 0.16 | 55.60 ± 0.16 | 80.15 ± 0.13 |
 
 ## T2: a larger back aperture (RayCrafter, sensitivity only)
 

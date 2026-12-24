@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from phantom_tools.zemax import z3_fig5b, z3_fig5b_report, z3_sequence
+from phantom_tools.zemax import z3_fig5b_paths as paths
 from phantom_tools.zemax.z3_sequence import Surface
 
 OBA_Z_MM = 10.0
@@ -80,16 +81,118 @@ def test_the_sequential_and_all_rays_split():
         z3_fig5b.ANYWHERE: [1, 2, 3, 4],
     }
 
-    extra = chosen[z3_fig5b.IN_OBA] & ~chosen[z3_fig5b.SEQUENTIAL]
-    lost = z3_fig5b.lost_at_element(progress[extra], crossings.power_w[extra], SURFACES)
-    assert lost == {"plate": pytest.approx(2e-6)}
-
 
 def test_only_the_first_crossing_of_a_ray_counts():
     up_down_up = {1: [START, (0, 0, 1, PLATE, TRANSMITTED), (0, 0, 12, PLATE, TRANSMITTED),
                       (1, 0, 8, PLATE, TRANSMITTED), (2, 0, 20, DETECTOR, TERMINATED)]}  # fmt: skip
     crossings = z3_fig5b.plane_crossings(segments_of(up_down_up), OBA_Z_MM)
     assert crossings.x_mm == pytest.approx([0.0])
+
+
+def test_a_ray_that_ends_in_the_tissue_does_not_cross():
+    """Down through the plate and scattered upwards in the tissue: only a terminated segment can
+    leave the scene, so its upward scatter point is no crossing."""
+    back_down = {1: [START, (0, 0, 1, PLATE, TRANSMITTED), (0, 0, -2, NOTHING, BULK_SCATTERED),
+                     (0.1, 0, -1.5, NOTHING, BULK_SCATTERED)]}  # fmt: skip
+    segments = segments_of(back_down)
+    assert segments["N"][-1] > 0
+    assert z3_fig5b.plane_crossings(segments, OBA_Z_MM).ray_number.size == 0
+
+
+# Three flat lenses A, B, C, one element each: clear radius 2, but A's back face only 1, so it has
+# a flat annulus from 1 to 2 there (surface 1)
+LENSES = [
+    {"element": name, "front_z_mm": z, "thickness_mm": 1.0, "radius_1_mm": None,
+     "radius_2_mm": None, "clear_1_mm": 2.0, "clear_2_mm": clear, "edge_mm": 2.0}
+    for name, z, clear in (("A", 1.0, 1.0), ("B", 3.0, 2.0), ("C", 5.0, 2.0))
+]  # fmt: skip
+LENS_SURFACES = [
+    {"kind": "face", "element": lens["element"], "z_mm": lens["front_z_mm"] + depth}
+    for lens in LENSES
+    for depth in (0.0, 1.0)
+]
+A, B, C, END = 5, 6, 7, 8
+
+
+def _up(x: float, start_z: float = 1.0) -> list[tuple]:
+    """Straight up at x through every face from ``start_z`` on, then to the end."""
+    faces = [(z, lens) for lens, z0 in ((A, 1), (B, 3), (C, 5)) for z in (z0, z0 + 1)]
+    points = [(x, 0, z, lens, TRANSMITTED) for z, lens in faces if z >= start_z]
+    return [*points, (x, 0, 20, END, TERMINATED)]
+
+
+LENS_RAYS = {
+    1: [START, *_up(0.5)],  # the imaging path
+    2: [START, *_up(1.5)],  # through A's flat annulus
+    # reflected at A's cylinder, then through A's clear part and on
+    3: [START, (1.0, 0, 1, A, TRANSMITTED), (2, 0, 1.4, A, TRANSMITTED), (0.8, 0, 2, A, TRANSMITTED),
+        *_up(0.8, 3)],
+    # out through A's cylinder and on beside the others
+    4: [START, (1.0, 0, 1, A, TRANSMITTED), (2, 0, 1.4, A, TRANSMITTED), (4, 0, 20, END, TERMINATED)],
+    # from A straight to C, past B without touching it
+    5: [START, (0.5, 0, 1, A, TRANSMITTED), (0.5, 0, 2, A, TRANSMITTED), *_up(1.9, 5)],
+    # reflected down at B's back and up again at B's front: only clear faces
+    6: [START, (0.5, 0, 1, A, TRANSMITTED), (0.5, 0, 2, A, TRANSMITTED), (0.5, 0, 3, B, TRANSMITTED),
+        (0.5, 0, 4, B, TRANSMITTED), (0.6, 0, 3, B, TRANSMITTED), *_up(0.7, 4)],
+    # A's annulus and, later, C's cylinder: the first counts
+    7: [START, *_up(1.5)[:5], (2, 0, 5.5, C, TRANSMITTED), (1.8, 0, 6, C, TRANSMITTED),
+        (1.8, 0, 20, END, TERMINATED)],
+    # past C without touching it
+    8: [START, *_up(0.5)[:4], (4, 0, 20, END, TERMINATED)],
+}  # fmt: skip
+
+
+def _lens_events():
+    segments = segments_of(LENS_RAYS)
+    crossings = z3_fig5b.plane_crossings(segments, OBA_Z_MM)
+    assert crossings.ray_number.tolist() == list(LENS_RAYS)
+    events = paths.classify(
+        segments, crossings.ray_number, crossings.segment_row, LENSES, LENS_SURFACES, A
+    )
+    return crossings, events
+
+
+def test_the_first_event_off_the_imaging_path():
+    _crossings, events = _lens_events()
+    assert events.first.tolist() == [
+        "other", "annulus", "edge", "beside", "beside", "other", "annulus", "beside",
+    ]  # fmt: skip
+    assert events.first_surface.tolist() == [-1, 1, -1, -1, -1, -1, 1, -1]
+    assert events.ever_annulus.tolist() == [False, True, False, False, False, False, True, False]
+    assert events.ever_cylinder.tolist() == [False, False, True, True, False, False, True, False]
+    assert events.ever_beside.tolist() == [False, False, False, True, True, False, False, True]
+    assert events.annulus_passed[1].tolist() == events.ever_annulus.tolist()
+    assert paths.surface_label(1, LENS_SURFACES) == "A face 2 of 2"
+
+
+def test_a_hit_on_no_part_of_a_lens_is_refused():
+    off_the_glass = {1: [START, (0.5, 0, 1.3, A, TRANSMITTED), (0.5, 0, 20, END, TERMINATED)]}
+    segments = segments_of(off_the_glass)
+    crossings = z3_fig5b.plane_crossings(segments, OBA_Z_MM)
+    with pytest.raises(RuntimeError, match="on no face or rim"):
+        paths.classify(
+            segments, crossings.ray_number, crossings.segment_row, LENSES, LENS_SURFACES, A
+        )
+
+
+def test_rim_variants_and_shares():
+    crossings, events = _lens_events()
+    sequential = crossings.ray_number == 1
+    everything = np.ones(8, dtype=bool)
+    kept = z3_fig5b.rim_variants(events, sequential, everything)
+    rays = {name: crossings.ray_number[rows].tolist() for name, rows in kept.items()}
+    assert list(rays) == list(z3_fig5b.RIM_VARIANTS)
+    assert rays["not_beside"] == [1, 2, 3, 6, 7]
+    assert rays["not_l8_rear"] == rays["everything"]  # no such surface here
+    assert rays["no_annuli"] == [1, 3, 4, 5, 6, 8]
+    assert rays["no_rims"] == [1, 5, 6, 8]
+    assert rays["imaging_path"] == [1]
+
+    found = z3_fig5b.first_event_shares(events, ~sequential, crossings.power_w, LENS_SURFACES)
+    assert found["share_by_first_event"] == pytest.approx(
+        {"annulus": 2 / 7, "edge": 1 / 7, "beside": 3 / 7, "other": 1 / 7}
+    )
+    assert found["annulus_share_by_face"] == pytest.approx({"A face 2 of 2": 2 / 7})
 
 
 def test_radial_cumulative_of_hand_made_rays():
@@ -105,6 +208,7 @@ def test_radial_cumulative_of_hand_made_rays():
         N=np.array([1.0, 1.0, direction_z, direction_z]),
         power_w=np.array([1.0, 1.0, 2.0, 1.0]),
         left_scene=np.zeros(4, dtype=bool),
+        segment_row=np.arange(4),
     )
     radius = crossings.radius_after_mm(20.0)  # the slope adds +2 mm in x
     assert radius == pytest.approx([0.0, 4.0, 5.0, 1.0])

@@ -16,9 +16,9 @@ from phantom_tools.zemax import z3_fig5b as analysis
 T1_ANGLES_DEG = (0.0, 2.9, 10.14, 18.0)
 PLOT_STYLES = {
     analysis.SEQUENTIAL: ("C0", "o", "Zemax, imaging path only (sequential rule)"),
-    analysis.IN_OBA: ("C3", "-", "Zemax, every ray through the Ø17.1 OBA"),
+    analysis.IN_OBA: ("C3", "-", "Zemax, every ray through the Ø17.1 OBA (clear rims)"),
     analysis.IN_LARGEST_LENS: ("C1", "--", "Zemax, every ray within the largest lens (Ø19.8)"),
-    analysis.ANYWHERE: ("C7", ":", "Zemax, every ray at any radius (no barrel)"),
+    analysis.ANYWHERE: ("C7", ":", "Zemax, every ray at any radius"),
 }
 
 
@@ -56,12 +56,55 @@ def _curve_gain(results: dict, curve: dict) -> str:
     return _gain(analysis.gains(*shares))
 
 
-def _lost_line(what: str, lost: dict[str, float]) -> str:
-    parts = sorted(lost.items(), key=lambda item: -item[1])
-    return (
-        f"- {what}: {sum(lost.values()):.2f} % of the emitted light. Where it first missed the "
-        "sequence: " + ", ".join(f"{name} {power:.2f}" for name, power in parts) + "."
+FIRST_EVENTS = {
+    "annulus": "through (or off) the flat glass annulus of a lens face",
+    "edge": "totally reflected at a lens's polished cylinder",
+    "beside": "travelled beside a lens",
+    "other": "other",
+}
+
+
+def _first_event_line(what: str, light: dict[str, Any], source_w: float) -> str:
+    """The off-path light by its first event, with the three largest annuli."""
+    events = ", ".join(
+        f"{FIRST_EVENTS[kind]} {100 * share:.1f} %"
+        for kind, share in light["share_by_first_event"].items()
     )
+    faces = sorted(light["annulus_share_by_face"].items(), key=lambda item: -item[1])[:3]
+    return (
+        f"- {what}: {100 * light['power_w'] / source_w:.2f} % of the emitted light "
+        f"({light['rays']} rays). By the first thing they did that an imaged ray does not: "
+        f"{events}. Largest annuli: "
+        + ", ".join(f"{name} {100 * share:.1f} %" for name, share in faces)
+        + "."
+    )
+
+
+def _rim_lines(results: dict, entry: dict) -> list[str]:
+    """The variants without the light that used the rims, and the cut's diameter."""
+
+    def cells(curve: dict) -> list[str]:
+        return [
+            _with_error(curve["oba_share_of_emitted"], curve["oba_share_se"]),
+            *(_with_error(v, e) for v, e in zip(curve["share_of_oba"], curve["se"], strict=True)),
+        ]
+
+    header = ["OBA, % of emitted", "in Ø17.1", "in Ø23", "in Ø38"]
+    variants = entry["rim_variants_17_1_23_38"]
+    return [
+        "Every ray through the Ø17.1 OBA, less the rays that ever did what is blocked:",
+        "",
+        *_table(
+            ["Kept", *header],
+            [[text, *cells(variants[name])] for name, text in results["rim_variants"].items()],
+        ),
+        "Every ray inside another circle at the OBA's plane (rims clear):",
+        "",
+        *_table(
+            ["Cut (mm)", *header],
+            [[f"Ø{row['cut_diameter_mm']:g}", *cells(row)] for row in entry["cut_at_oba_plane"]],
+        ),
+    ]
 
 
 def _t1_lines(results: dict) -> list[str]:
@@ -74,6 +117,8 @@ def _t1_lines(results: dict) -> list[str]:
     ]
     for entry in results["t1"]:
         ours, files = entry["raycrafter_no_fresnel"], entry["files"]
+        off_path = entry["off_path"]
+        source_w = off_path["source_power_w"]
         paper = [f"{point['share_percent']:g}" for point in entry["paper_digitised"]]
         rows = [
             ["Paper (**digitised**)", "", *paper, ""],
@@ -108,18 +153,16 @@ def _t1_lines(results: dict) -> list[str]:
         )
         check = entry["sequential_against_raycrafter"]
         lines += [
-            f"- **Zemax's sequential rays against RayCrafter: {check['verdict']}** at all "
-            f"{check['circles']} circles (tolerance max(4 SE, 0.5 points)); worst difference "
+            f"- **Zemax's sequential rays against RayCrafter: {check['verdict']}** "
+            f"(tolerance max(4 SE, 0.5 points) at each of {check['circles']} circles of one "
+            "cumulative curve from one Zemax seed, so not independent tests); worst difference "
             f"{check['worst_difference_points']:+.2f} points (combined SE "
             f"{check['combined_se_there_points']:.2f}) at Ø{check['worst_at_diameter_mm']:g}; "
             f"at most {check['most_sigmas']:.1f} SE.",
-            _lost_line(
-                "Light through the Ø17.1 that is off the imaging path",
-                entry["extra_light_in_oba_left_the_path_at"],
+            _first_event_line(
+                "Light through the Ø17.1 that is off the imaging path", off_path["in_oba"], source_w
             ),
-            _lost_line(
-                "The part of it outside Ø38", entry["extra_light_beyond_38_left_the_path_at"]
-            ),
+            _first_event_line("The part of it outside Ø38", off_path["in_oba_beyond_38"], source_w),
             f"- Files: {files['rays_saved']} of {files['rays_launched']} rays saved (filter "
             f"`{files['zrd_filter']}`), {files['rays_through_front_lens']} of them through the "
             f"front lens; {files['rays_crossing_oba_plane']} cross the OBA's plane going up "
@@ -129,6 +172,7 @@ def _t1_lines(results: dict) -> list[str]:
             f"the saved rays {100 * files['image_plane_share_in_files']:.3f} %. The water's top "
             f"was {files['water_top']} outside the front lens.",
             "",
+            *_rim_lines(results, entry),
         ]
     return lines
 
@@ -268,6 +312,45 @@ def _t4_lines(results: dict) -> list[str]:
     ]
 
 
+def _conclusion(results: dict) -> list[str]:
+    """What the deep run shows, and its limits, with the numbers from the results."""
+    deep = next(entry for entry in results["t1"] if entry["depth_um"] == 1000)
+    in_38 = {
+        name: 100 * curve["share_of_oba"][2]
+        for name, curve in deep["rim_variants_17_1_23_38"].items()
+    }
+    near = [
+        100 * row["share_of_oba"][2]
+        for row in deep["cut_at_oba_plane"]
+        if row["cut_diameter_mm"] <= 21
+    ]
+    paper = next(p for p in deep["paper_digitised"] if p["theta_f_deg"] == 10.0)
+    return [
+        f"**Result (l_s {deep['l_s_um']:g} µm, 1000 µm).** Clear, unblackened lens rims in our model "
+        f"of the objective can make a tail of the paper's size: {in_38['everything']:.1f} % of all "
+        f"the light through the OBA is inside Ø38 (paper {paper['share_percent']:g} %). With the "
+        f"rims blocked it is {in_38['no_rims']:.1f} %, and {in_38['imaging_path']:.1f} % on the "
+        "imaging path alone. A real objective's rims are blackened or mounted, and whether the "
+        "paper's model had clear rims is unknown, so the cause of the three failing checks is "
+        "**not demonstrated**.",
+        "",
+        "**Limits.**",
+        "",
+        "- **The lens rims decide T1.** The scene's rims (flat annuli and cylinders outside the "
+        "clear radii) are clear glass, with each edge at the larger clear radius of the lens's two "
+        "faces. Both are our choices, not the patent's or the paper's. The errors in the tables "
+        f"are statistical only; the treatment of the rims moves Ø38 from {in_38['everything']:.0f} "
+        f"to {in_38['no_rims']:.0f} %.",
+        f"- A barrel would change little (without light beside a lens: {in_38['not_beside']:.1f} %), "
+        f"and so would another cut at the OBA's plane (Ø13 to Ø21: {min(near):.1f} to {max(near):.1f} %).",
+        "- The scene has total reflection but no partial reflections (ghosts).",
+        "- Its water is absorbing outside the front lens, so the flat annulus around that lens "
+        "(#34) is not tested.",
+        "- T1 covers l_s 97.9 µm only, from one seed; l_s 50 and 75 were not traced.",
+        "",
+    ]
+
+
 def markdown(results: dict[str, Any]) -> str:
     """The report."""
     lines = [
@@ -277,9 +360,7 @@ def markdown(results: dict[str, Any]) -> str:
         f"{results['raycrafter_pin'][:7]}). Paper values are **digitised** (±1-2 points). Not a "
         "verdict on any WP5 check.",
         "",
-        "**Limits.** The scene has no barrel, and its water is absorbing outside the front lens, "
-        "so the flat annulus around that lens (#34) is not tested. T1 covers l_s 97.9 µm only.",
-        "",
+        *_conclusion(results),
         *_t1_lines(results),
         *_t2_lines(results),
         *_t3_lines(results),
@@ -306,6 +387,16 @@ def plot(results: dict[str, Any], path: Path) -> Path:
             axes.plot(
                 theta[::every], shares[::every], style, color=colour, label=label, markersize=4
             )
+        circles = (17.1, analysis.APERTURE_23_MM, analysis.APERTURE_38_MM)
+        axes.plot(
+            np.interp(circles, results["diameters_mm"], theta),
+            100 * np.asarray(entry["rim_variants_17_1_23_38"]["no_rims"]["share_of_oba"]),
+            "D",
+            color="C2",
+            markersize=6,
+            markerfacecolor="none",
+            label="Zemax, through the Ø17.1 OBA, black rims",
+        )
         points = entry["paper_digitised"]
         axes.errorbar(
             [point["theta_f_deg"] for point in points],
@@ -339,7 +430,7 @@ def plot(results: dict[str, Any], path: Path) -> Path:
         f"Fig. 5b, l_s {results['t1'][0]['l_s_um']:g} µm "
         f"(Zemax's standard errors: at most {100 * largest:.2f} points)"
     )
-    figure.tight_layout(rect=(0, 0.08, 1, 1))
+    figure.tight_layout(rect=(0, 0.11, 1, 1))
     figure.savefig(path, dpi=130)
     plt.close(figure)
     return path

@@ -17,7 +17,9 @@ copy only (``segments.npz``, ``rays.npz``; they are read, never written):
 
 **What the ray files hold.** One seed, l_s 97.9 um, 500 000 rays launched per depth. The ZRD filter
 ``H5|H6`` kept the rays that hit the objective's first two pieces of glass, each with every
-segment that ends on the water or on anything behind it. The scene has no barrel and no stops, but
+segment that ends on the water or on anything behind it. The scene has no barrel and no stops, and
+its lens rims (flat annuli and cylinders outside the clear radii) are clear glass:
+``z3_fig5b_paths`` finds which rays used them, and ``RIM_VARIANTS`` is T1 without those rays. But
 the water's top is absorbing outside the front lens (Ø4.4), which acts as the ring of #34's note:
 light can only enter through the front lens, so **the flat annulus around it is not tested**.
 
@@ -38,10 +40,11 @@ import numpy as np
 
 from phantom_tools.paper import load_digitised, load_setup
 from phantom_tools.zemax import compare_stats as stats
+from phantom_tools.zemax import z3_fig5b_paths as paths
 from phantom_tools.zemax import z3_layout as layout
 from phantom_tools.zemax.compare_report import check_not_reference_output
 from phantom_tools.zemax.ray_csv import STATUS_BITS
-from phantom_tools.zemax.z3_scene import WATER
+from phantom_tools.zemax.z3_scene import FIRST_LENS, WATER
 
 CONFIGURATION = "optimised"  # nothing in front of the dichroic differs between configurations
 DEPTHS_UM = (0, 1000)  # Fig. 5b's
@@ -63,8 +66,20 @@ POPULATIONS = {
     SEQUENTIAL: "rays that follow the imaging path (RayCrafter's sequential rule)",
     IN_OBA: "every ray crossing the OBA's plane inside Ø17.1 (a rear aperture)",
     IN_LARGEST_LENS: "every ray crossing it inside the largest lens (Ø19.8)",
-    ANYWHERE: "every ray crossing it, at any radius (no barrel at all)",
+    ANYWHERE: "every ray crossing it, at any radius",
 }
+# Every ray inside the OBA's circle, less those that ever did what the variant blocks
+L8_REAR_SURFACE = 22  # the back of Olympus L8, whose annulus passes the most light
+RIM_VARIANTS = {
+    "everything": "everything (clear glass rims)",
+    "not_beside": "without light beside a lens (a barrel at the rims)",
+    "not_l8_rear": "without the flat annulus on the back of L8",
+    "no_annuli": "without any flat annulus",
+    "no_rims": "without any flat annulus or lens cylinder (black rims)",
+    "imaging_path": "imaging path only",
+}
+# Where the light is cut at the OBA's plane, as a sensitivity (17.1 is the OBA)
+CUT_DIAMETERS_MM = (13.0, 15.0, 17.1, 19.0, 21.0, 25.0, 30.0, 40.0)
 
 
 # --- Zemax's rays (pure functions) ----------------------------------------------------------------
@@ -82,6 +97,7 @@ class Crossings:
     N: np.ndarray
     power_w: np.ndarray
     left_scene: np.ndarray  # the crossing segment never ended on an object
+    segment_row: np.ndarray  # the crossing segment's row
 
     @property
     def radius_mm(self) -> np.ndarray:
@@ -122,6 +138,7 @@ def plane_crossings(segments: dict[str, np.ndarray], plane_z_mm: float) -> Cross
         direction["N"],
         segments["intensity"][rows],
         left[rows],
+        rows,
     )
 
 
@@ -154,15 +171,42 @@ def cumulative_shares(
     return np.array(shares), np.array(errors)
 
 
-def lost_at_element(
-    progress: np.ndarray, power_w: np.ndarray, surfaces: list[dict]
-) -> dict[str, float]:
-    """Power by the element at which each ray first left the imaging path."""
-    found: dict[str, float] = {}
-    for number in np.unique(progress):
-        name = surfaces[int(number)]["element"]
-        found[name] = found.get(name, 0.0) + float(power_w[progress == number].sum())
-    return found
+def first_event_shares(
+    events: paths.PathEvents, chosen: np.ndarray, power_w: np.ndarray, surfaces: list[dict]
+) -> dict[str, Any]:
+    """The chosen rays' power by their first event off the imaging path, as shares of their sum,
+    and the annuli's part by face."""
+    total = float(power_w[chosen].sum())
+    kinds = (paths.ANNULUS, paths.EDGE, paths.BESIDE, paths.OTHER)
+    by_annulus = {}
+    for number in np.unique(events.first_surface[chosen]):
+        if number != paths.NO_SURFACE:
+            rows = chosen & (events.first_surface == number)
+            label = paths.surface_label(int(number), surfaces)
+            by_annulus[label] = float(power_w[rows].sum()) / total
+    return {
+        "rays": int(chosen.sum()),
+        "power_w": total,
+        "share_by_first_event": {
+            kind: float(power_w[chosen & (events.first == kind)].sum()) / total for kind in kinds
+        },
+        "annulus_share_by_face": by_annulus,
+    }
+
+
+def rim_variants(
+    events: paths.PathEvents, sequential: np.ndarray, in_oba: np.ndarray
+) -> dict[str, np.ndarray]:
+    """Which rays each of ``RIM_VARIANTS`` keeps."""
+    l8_rear = events.annulus_passed.get(L8_REAR_SURFACE, np.zeros(in_oba.size, dtype=bool))
+    return {
+        "everything": in_oba,
+        "not_beside": in_oba & ~events.ever_beside,
+        "not_l8_rear": in_oba & ~l8_rear,
+        "no_annuli": in_oba & ~events.ever_annulus,
+        "no_rims": in_oba & ~events.ever_annulus & ~events.ever_cylinder,
+        "imaging_path": sequential,
+    }
 
 
 # --- Fig. 5b's axis and the paper -----------------------------------------------------------------
@@ -228,9 +272,13 @@ def require_ray_files(set_folder: Path) -> None:
         )
 
 
-def _npz(path: Path) -> dict[str, np.ndarray]:
+def load_segments(path: Path) -> dict[str, np.ndarray]:
+    """``segments.npz`` without the scatter points inside the tissue (most rows; nothing here
+    uses them), one column at a time to spare memory."""
     with np.load(path) as data:
-        return {name: data[name] for name in data.files}
+        terminated = (data["flags"] & STATUS_BITS["terminated"]) != 0
+        keep = (data["hit_object"] >= WATER) | terminated
+        return {name: data[name][keep] for name in data.files if name != "hit_face"}
 
 
 def zemax_fig_5b(folder: Path, diameters_mm: np.ndarray) -> dict[str, Any]:
@@ -238,7 +286,9 @@ def zemax_fig_5b(folder: Path, diameters_mm: np.ndarray) -> dict[str, Any]:
     meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
     configuration = meta["configuration_at_depth"]
     surfaces, places = configuration["surfaces"], configuration["places"]
-    segments, rays = _npz(folder / "segments.npz"), _npz(folder / "rays.npz")
+    segments = load_segments(folder / "segments.npz")
+    with np.load(folder / "rays.npz") as data:
+        rays = {name: data[name] for name in ("ray_number", "progress")}
     launched, source_w = meta["rays_launched"], meta["source_power_w"]
 
     oba, dichroic = surfaces[places["OBA"]], surfaces[places["Dichroic"]]
@@ -257,12 +307,11 @@ def zemax_fig_5b(folder: Path, diameters_mm: np.ndarray) -> dict[str, Any]:
         )
     radius = crossings.radius_after_mm(distance_mm)
 
-    curves = {}
-    chosen_by_name = populations(crossings, sequential, oba_radius_mm, lens_radius_mm)
-    for name, chosen in chosen_by_name.items():
-        shares, errors = cumulative_shares(radius[chosen], crossings.power_w[chosen], diameters_mm)
+    def curve(chosen: np.ndarray, circles_mm: np.ndarray) -> dict[str, Any]:
+        """The chosen rays' share of the emitted light, and of themselves in each circle."""
+        shares, errors = cumulative_shares(radius[chosen], crossings.power_w[chosen], circles_mm)
         emitted = float(crossings.power_w[chosen].sum() / source_w)
-        curves[name] = {
+        return {
             "rays": int(chosen.sum()),
             "oba_share_of_emitted": emitted,
             "oba_share_se": math.sqrt(emitted * (1.0 - emitted) / launched),
@@ -270,12 +319,16 @@ def zemax_fig_5b(folder: Path, diameters_mm: np.ndarray) -> dict[str, Any]:
             "se": errors.tolist(),
         }
 
-    def left_the_path(chosen: np.ndarray) -> dict[str, float]:
-        """Percent of the emitted light, by the element where it left the imaging path."""
-        lost = lost_at_element(progress[chosen], crossings.power_w[chosen], surfaces)
-        return {name: 100.0 * power / source_w for name, power in lost.items()}
-
-    extra = chosen_by_name[IN_OBA] & ~sequential
+    chosen_by_name = populations(crossings, sequential, oba_radius_mm, lens_radius_mm)
+    in_oba = chosen_by_name[IN_OBA]
+    extra = in_oba & ~sequential
+    events = paths.classify(
+        segments, crossings.ray_number, crossings.segment_row, objective, surfaces, FIRST_LENS
+    )
+    used_rims = events.ever_annulus | events.ever_cylinder | events.ever_beside
+    if (used_rims & sequential).any():
+        raise RuntimeError("a ray on the imaging path was found on a rim: the classifier is wrong")
+    circles = np.array([2 * oba_radius_mm, APERTURE_23_MM, APERTURE_38_MM])
     on_image_plane = segments["hit_object"] == segments["hit_object"].max()  # the last object
     return {
         "zemax_run": f"{folder.parent.parent.name}/{folder.parent.name}/{folder.name}",
@@ -283,11 +336,22 @@ def zemax_fig_5b(folder: Path, diameters_mm: np.ndarray) -> dict[str, Any]:
         "l_s_um": meta["scattering_length_um"],
         "largest_lens_radius_mm": lens_radius_mm,
         "distance_mm": distance_mm,
-        "curves": curves,
-        "extra_light_in_oba_left_the_path_at": left_the_path(extra),
-        "extra_light_beyond_38_left_the_path_at": left_the_path(
-            extra & (radius > APERTURE_38_MM / 2.0)
-        ),
+        "curves": {name: curve(chosen, diameters_mm) for name, chosen in chosen_by_name.items()},
+        "off_path": {
+            "source_power_w": source_w,
+            "in_oba": first_event_shares(events, extra, crossings.power_w, surfaces),
+            "in_oba_beyond_38": first_event_shares(
+                events, extra & (radius > APERTURE_38_MM / 2.0), crossings.power_w, surfaces
+            ),
+        },
+        "rim_variants_17_1_23_38": {
+            name: curve(chosen, circles)
+            for name, chosen in rim_variants(events, sequential, in_oba).items()
+        },
+        "cut_at_oba_plane": [
+            {"cut_diameter_mm": cut, **curve(crossings.radius_mm <= cut / 2.0, circles)}
+            for cut in CUT_DIAMETERS_MM
+        ],
         "files": {
             "rays_launched": launched,
             "zrd_filter": meta["zrd"]["filter"],
@@ -402,14 +466,20 @@ def agreement(
     }
 
 
-def t1_not_imaged(set_folder: Path, diameters_mm: np.ndarray) -> list[dict[str, Any]]:
-    """Both depths: Zemax's curves, RayCrafter's, and whether the sequential rays agree."""
+def t1_not_imaged(
+    set_folder: Path, diameters_mm: np.ndarray, kept: list[dict[str, Any]] | None = None
+) -> list[dict[str, Any]]:
+    """Both depths: Zemax's curves, RayCrafter's (run, or taken from ``kept``, an earlier
+    result), and whether the sequential rays agree."""
     found = []
-    for depth in DEPTHS_UM:
+    for number, depth in enumerate(DEPTHS_UM):
         folder = set_folder / layout.GridPoint(CONFIGURATION, depth).folder
         entry = zemax_fig_5b(folder, diameters_mm)
-        ours = raycrafter_curve(layout.SCATTERING_LENGTH_UM, depth, diameters_mm, fresnel=False)
-        del ours["angle_histogram"]  # not used here
+        if kept is not None:
+            ours = kept[number]["raycrafter_no_fresnel"]
+        else:
+            ours = raycrafter_curve(layout.SCATTERING_LENGTH_UM, depth, diameters_mm, fresnel=False)
+            del ours["angle_histogram"]  # not used here
         entry["raycrafter_no_fresnel"] = ours
         entry["sequential_against_raycrafter"] = agreement(
             entry["curves"][SEQUENTIAL], ours, diameters_mm
@@ -576,6 +646,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--report-only", action="store_true", help="tables and plot from the kept fig5b.json"
     )
+    parser.add_argument(
+        "--zemax-only",
+        action="store_true",
+        help="read the rays again, but keep fig5b.json's RayCrafter results (at the same pin)",
+    )
     options = parser.parse_args(argv)
     check_not_reference_output(options.output)
     results_file = options.output / "fig5b.json"
@@ -590,16 +665,23 @@ def main(argv: list[str] | None = None) -> int:
         from reproduction import reproduce_zinter_levene as reproduce  # noqa: PLC0415
 
         diameters = np.array(reproduce.FIG_5B_DIAMETERS_MM)
+        kept = json.loads(results_file.read_text(encoding="utf-8")) if options.zemax_only else None
+        if kept and (
+            kept["raycrafter_pin"] != reproduce.raycrafter_pin()
+            or kept["diameters_mm"] != diameters.tolist()
+        ):
+            parser.error("--zemax-only: fig5b.json is from another RayCrafter pin or other circles")
         oba_radius, distance = fig_5b_definition()
-        readings = t3_readings()
+        readings = kept["t3"] if kept else t3_readings()
         results = {
             "written_by": "phantom_tools/zemax/z3_fig5b.py",
             "raycrafter_pin": reproduce.raycrafter_pin(),
             "populations": POPULATIONS,
+            "rim_variants": RIM_VARIANTS,
             "diameters_mm": diameters.tolist(),
             "theta_f_deg": np.degrees(np.arctan((diameters / 2 - oba_radius) / distance)).tolist(),
-            "t1": t1_not_imaged(options.set_folder, diameters),
-            "t2": t2_back_aperture(),
+            "t1": t1_not_imaged(options.set_folder, diameters, kept["t1"] if kept else None),
+            "t2": kept["t2"] if kept else t2_back_aperture(),
             "t3": readings,
             "t3_text": text_check(readings),
             "t4": t4_focus(),
