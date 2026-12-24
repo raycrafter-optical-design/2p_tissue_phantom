@@ -24,6 +24,7 @@ from phantom_tools.site.frame import (
 )
 from phantom_tools.site.reproduction_audit import audit_section
 from phantom_tools.site.reproduction_findings import FINDINGS, findings_section
+from phantom_tools.site.reproduction_headlines import headline_section
 from reproduction import acceptance, coating_effects, plots
 from reproduction.objective_transmission import stated_coatings
 from reproduction.reproduce_zinter_levene import transmission_text
@@ -271,36 +272,7 @@ def reproduction_page(context: SiteContext) -> Page:
     window = coating_effects.effect(
         in_focus, digitised, coating_effects.SENSITIVITIES[coating_effects.WINDOW]
     )
-    offsets = [
-        row
-        for row in coated
-        if row["check"].startswith(("Fig. 5a", "Fig. 6b"))
-        and row["worst_difference_points"] is not None
-    ]
-    worst = max(abs(row["worst_difference_points"]) for row in offsets)
-    passing = sum(row["passed"] for row in offsets)
-    coated_offsets = f"{passing} of {len(offsets)} pass, the worst {worst:.1f} points off"
-
     coatings_note = _coatings_callout(context, digitised, stated, failing, total)
-    rims = context.read_json(FINDINGS)["fig_5b_rim_test"]
-    causes = callout(
-        f"{failing} of {total} checks fail{acceptance.primary_label()} (in focus on the emitter)",
-        "<p>Grouped by cause (all kept as fails):</p><ul>"
-        "<li><strong>Objective surface loss</strong> (" + issue_link(45) + "): the OBA and the "
-        "places behind it are 5–7 points high. Our shares are geometric. With the paper's stated "
-        f"coatings in (T {transmission['coated']:.2f} for the objective) {coated_offsets}; Evident's "
-        f"published transmission is {independent['transmittance_percent']:g} % (extra tables, not "
-        "verdicts).</li>"
-        "<li><strong>Fig. 5b shape at 1000 µm:</strong> ours has no wide-angle tail. Clear lens rims "
-        "inside the objective could make one of the paper's size (tested for l_s 100 only), but then "
-        f"Ø23 holds {rims['clear_rims_23']:.1f} % where the paper has {rims['paper_digitised_23']:g} %. "
-        "The cause is not demonstrated (" + issue_link(100) + ").</li>"
-        "<li><strong>Paths behind the dichroic</strong> (Lens 2 only, HC125, Lens 1 only, and "
-        "their order): the paper's model loses light there in something we do not model; Lens 2's "
-        "orientation is not stated.</li>"
-        "<li><strong>Focus:</strong> in focus on the emitter, the Optimised path is flat with "
-        "depth where the paper falls.</li></ul>",
-    )
     z3_note = callout(
         "Zemax agrees with RayCrafter on a subset",
         "<p>Z3 traces this geometry in Zemax NSC for a subset (l_s 97.9 µm, Optimised and Lens 2 "
@@ -308,14 +280,6 @@ def reproduction_page(context: SiteContext) -> Page:
         "HC125, Lens 1 only, No lenses, the other l_s and the Fresnel mode were not traced in "
         "Zemax.</p>",
         kind="info",
-    )
-    open_45 = callout(
-        f"Open: Fig. 5a OBA level and OFA trend ({issue_link(45)})",
-        "<p>Opened on the first run, where the OBA was high and the OFA fell with depth. In focus "
-        "on the emitter the OFA trend checks now pass (table below). The OBA level remains 5–7 "
-        "points high: our shares are geometric, with no coating or Fresnel loss in the objective.</p>"
-        + cite(entries, "WP5 objective transmission"),
-        kind="warn",
     )
     below = sorted(-difference for difference in plots.fig_7b_differences(in_focus, digitised))
     extra_captions = {
@@ -358,9 +322,10 @@ def reproduction_page(context: SiteContext) -> Page:
     )  # fmt: skip
     body = "\n".join(
         [
+            headline_section(context.read_json(FINDINGS), coated, in_focus["raycrafter_pin"]),
             section(
                 "verdict",
-                "Verdict",
+                "The verdict in detail",
                 f"<p>{chip('FAIL')} RayCrafter (commit <code>{escape(in_focus['raycrafter_pin'][:7])}"
                 f"</code>, {photons_per_depth(in_focus)} photons a depth in "
                 f"{in_focus['replicates']} replicates, depths every 25 µm) against the paper's "
@@ -373,10 +338,8 @@ def reproduction_page(context: SiteContext) -> Page:
                     ]
                 )
                 + overview_figure
-                + causes
                 + coatings_note
-                + z3_note
-                + open_45,
+                + z3_note,
             ),
             section(
                 "checks",
