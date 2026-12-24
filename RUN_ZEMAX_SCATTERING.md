@@ -326,6 +326,21 @@ Fig. 6c configurations (HC125, Lens 1 only, No lenses) were run on 2026-12-24 (#
 must be in quotes, or the names arrive as one argument. `--zrd-dir D:\zrd_scratch` keeps the ZRD files outside Dropbox (by default they
 go to a temporary folder and are deleted after reading).
 
+**The other two phantoms (#111, for Fig. 5b's tail).** `--scattering-length 50` or `75` runs the same
+scene with the paper's l_s 48.95 or 73.43 µm and writes to a set of its own (`full_ls50`,
+`full_ls75`). No RayCrafter values are printed beside these (the reference file is for l_s 97.9).
+Four runs, the Optimised path at 0 and 1000 µm:
+
+```
+.\run_zemax.ps1 z3 --scattering-length 50 --configs optimised --depths "0,1000" --list
+.\run_zemax.ps1 z3 --scattering-length 50 --configs optimised --depths "0,1000"
+.\run_zemax.ps1 z3 --scattering-length 75 --configs optimised --depths "0,1000"
+```
+
+**A good run:** each point completes; at 1000 µm the OFA share is near 38 % (l_s 50) and 32 %
+(l_s 75), RayCrafter's values with surface losses off being a little different. The Fig. 5b
+analysis is done on the Mac from `rays.npz` and `segments.npz`.
+
 **Output**, in `zemax_runs\z3_end_to_end\Zemax_reference_output\<set>\<configuration>\depth_<d>um\`:
 `meta.json` (each place's share with its standard error, the losses by surface, the geometry and
 every setting read back), `rays.npz` (each saved ray: how far it got, its power, and where it

@@ -33,7 +33,10 @@ RAYCRAFTER_NO_FRESNEL = Z3_FOLDER / "raycrafter_no_fresnel.json"
 OUTPUT_FOLDER = z1_layout.OUTPUT_FOLDER
 
 # --- the grid (plan WP6 Z3) ----------------------------------------------------------------------
-SCATTERING_LENGTH_UM = 97.90  # the paper's "100"
+SCATTERING_LENGTH_UM = 97.90  # the paper's "100"; ``use_scattering_length`` changes it for a run
+# The paper's three phantoms (Table 1): nominal l_s -> actual, in um. Only l_s differs between them.
+SCATTERING_LENGTHS_UM = {50: 48.95, 75: 73.43, 100: 97.90}
+DEFAULT_NOMINAL_L_S = 100
 DEPTHS_UM = (0, 200, 400, 600, 800, 1000)
 # Configuration key -> the WP5 design it reproduces (reproduction/zinter_levene_design.py)
 CONFIGURATIONS = {
@@ -101,9 +104,20 @@ def grid_points(configurations=DEFAULT_CONFIGURATIONS, depths_um=DEPTHS_UM) -> l
     return [GridPoint(name, int(depth)) for name in configurations for depth in depths_um]
 
 
-def set_name(ray_count: int, quick: bool) -> str:
-    """``quick``, ``full`` (5e5 rays) or ``rays<N>``."""
-    return z1_layout.set_name(ray_count, quick)
+def use_scattering_length(nominal_um: int) -> None:
+    """Make every later run of this process use one of the paper's phantoms (50, 75 or 100).
+
+    The scene and the run's records read ``SCATTERING_LENGTH_UM``, so it is set here once, before
+    anything is planned or built (#111: Fig. 5b's tail at the other two scattering lengths)."""
+    global SCATTERING_LENGTH_UM  # noqa: PLW0603
+    SCATTERING_LENGTH_UM = SCATTERING_LENGTHS_UM[nominal_um]
+
+
+def set_name(ray_count: int, quick: bool, nominal_l_s_um: int = DEFAULT_NOMINAL_L_S) -> str:
+    """``quick``, ``full`` (5e5 rays) or ``rays<N>``; for another phantom than l_s 100, with
+    ``_ls50`` or ``_ls75`` added, so that its output has a set of its own."""
+    name = z1_layout.set_name(ray_count, quick)
+    return name if nominal_l_s_um == DEFAULT_NOMINAL_L_S else f"{name}_ls{nominal_l_s_um}"
 
 
 def set_folder(run_set: str, root: Path = Z3_FOLDER) -> Path:

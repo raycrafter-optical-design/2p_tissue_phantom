@@ -713,3 +713,32 @@ def test_build_scene_on_a_fake_editor(monkeypatch):
         absorb_water=False,
     )  # fmt: skip
     assert faces == [(1, 2, None)]
+
+
+def test_another_phantom_has_a_set_of_its_own_and_no_raycrafter_values():
+    """#111: l_s 50 and 75 for Fig. 5b's tail. The output must not land in the l_s 100 set, and
+    RayCrafter's l_s 100 values must not be printed beside it."""
+    parse = script.build_parser().parse_args
+    try:
+        options = parse(["--scattering-length", "50", "--configs", "optimised", "--depths", "0"])
+        z3_layout.use_scattering_length(options.scattering_length)
+        points, run_set, _rays = script.plan(options)
+        assert run_set == "full_ls50" and len(points) == 1
+        assert z3_layout.SCATTERING_LENGTH_UM == 48.95
+        assert script.settings_of(options, points[0], 10)["point"]["scattering_length_um"] == 48.95
+        assert script.raycrafter_reference("optimised", 0) == {}
+    finally:
+        z3_layout.use_scattering_length(z3_layout.DEFAULT_NOMINAL_L_S)
+    assert script.plan(parse([]))[1] == "full"
+    assert script.raycrafter_reference("optimised", 0)
+
+
+def test_lists_may_be_separated_by_spaces():
+    """PowerShell passes an unquoted ``a,b`` as ``"a b"`` (Rob's run of 2026-12-24 failed on it)."""
+    options = script.build_parser().parse_args(
+        ["--configs", "hc125 no_lenses", "--depths", "0 400"]
+    )
+    points, _run_set, _rays = script.plan(options)
+    assert [(p.configuration, p.depth_um) for p in points] == [
+        ("hc125", 0), ("hc125", 400), ("no_lenses", 0), ("no_lenses", 400)
+    ]  # fmt: skip
