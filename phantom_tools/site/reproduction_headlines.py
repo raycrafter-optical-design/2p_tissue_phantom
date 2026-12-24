@@ -320,8 +320,8 @@ def missing_items(n: dict) -> list[str]:
         f"{_listed(n['ordering_beating'])} collect more than it does.",
         "<strong>The paper's best layout, and Lens 1 only.</strong> Optimised is "
         f"{n['optimised']:+.1f} points and Lens 1 only {n['lens_1_only']:+.1f} (limit "
-        f"±{LAYOUT_LIMIT_POINTS:g}); our Optimised ends where it began ({ours_start:g} to "
-        f"{ours_end:g} %) while the paper's falls ({paper_start:g} to {paper_end:g} %). With the "
+        f"±{LAYOUT_LIMIT_POINTS:g}); our Optimised ends where it began ({ours_start:.1f} to "
+        f"{ours_end:.1f} %) while the paper's falls ({paper_start:g} to {paper_end:g} %). With the "
         "paper's coatings, square photocathode and second dichroic mirror "
         f"{n['dichroic_2_mm']:g} mm behind the objective, all three checks pass. The paper gives "
         "neither that distance nor the mirror's aperture, and at the other distances we tried, "
