@@ -10,6 +10,8 @@ else is drawn: no residual strips, no extra curves.
 
 The fuller figures for agents (residuals, tolerances, extras) are ``plots.py``'s. Everything here
 comes from the results file, the digitised values and ``acceptance``'s rows; nothing is typed in.
+
+Redraw them after a full in-focus run: ``uv run python -m reproduction.site_figures``.
 """
 
 from __future__ import annotations
@@ -302,6 +304,18 @@ def spread(results: dict, digitised: dict, rows: list[dict], path: Path) -> Path
     return _save(figure, path)
 
 
+def main() -> None:
+    """Draw the figures from the committed full in-focus results (no Monte Carlo run)."""
+    import json
+
+    from phantom_tools.paper import load_digitised
+
+    folder = Path(__file__).with_name("plots")
+    results = json.loads((folder.parent / "results" / "zinter_levene_full.json").read_text())
+    for path in draw_all(results, load_digitised(), folder).values():
+        print(path)
+
+
 def draw_all(results: dict, digitised: dict, folder: Path) -> dict[str, Path]:
     """Draw the website's four figures for the primary model into ``folder``."""
     primary = acceptance.primary_results(results)
@@ -311,3 +325,7 @@ def draw_all(results: dict, digitised: dict, folder: Path) -> dict[str, Path]:
         name: draw(primary, digitised, rows, folder / FIGURE_FILES[name])
         for name, draw in drawers.items()
     }
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-"""The landing page, the phantom-model page and the assumptions-and-log page."""
+"""The landing page and the phantom-model page."""
 
 from __future__ import annotations
 
@@ -14,35 +14,19 @@ from phantom_tools.paper import load_digitised
 from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.decision_log import (
     cite,
-    find_entry,
-    first_sentence,
-    markdown_blocks_to_html,
 )
 from phantom_tools.site.frame import (
-    DIGITISED,
     RAYCRAFTER_URL,
     callout,
-    chip,
     escape,
-    inline_markdown,
     issue_link,
     section,
     source_link,
     table,
 )
-from phantom_tools.site.pages_paths import (
-    DLL_REFERENCE,
-    Z2_COMPARISON,
-    Z2_REFERENCE_SETS,
-    Z3_COMPARISON,
-    dll_system_passes,
-    load_evaluation_snapshot,
-)
-from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON, count_failures
-from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET, z0_runs
+from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON
 from phantom_tools.site.pages_showcase import showcase_sections
-from phantom_tools.site.pages_simple_model import COMPARISON_FILE, WP7_SMALL, overview_sentence
-from phantom_tools.site.pages_user_designs import RESULTS_FILE, load_results
+from phantom_tools.site.pages_simple_model import COMPARISON_FILE, overview_sentence
 from phantom_tools.site.reproduction_findings import FINDINGS
 from phantom_tools.site.reproduction_headlines import landing_items
 from reproduction import acceptance
@@ -58,121 +42,6 @@ PAPER_URL = "https://doi.org/10.1364/OE.19.015348"
 # ---------------------------------------------------------------- at a glance
 
 
-def glance_rows(context: SiteContext) -> list[list[str]]:
-    """One row per validation: page link, verdict chip and a one-line result, all from files.
-    Failing rows come first."""
-    rows = []
-    results = context.read_json(RESULTS.format(mode="full"))
-    failing, total = count_failures(acceptance.acceptance_rows(results, load_digitised()))
-    rows.append(
-        [
-            '<a href="reproduction.html">Paper reproduction (WP5)</a>',
-            chip("FAIL" if failing else "PASS"),
-            escape(
-                f"{failing} of {total} checks fail against the paper's digitised values. Zemax "
-                "(Z3) agrees with RayCrafter on a subset (l_s 97.9 µm, Optimised and Lens 2 "
-                "only, no Fresnel)."
-            ),
-        ]
-    )
-    last_z0 = z0_runs(context)[-1]
-    rows.append(
-        [
-            '<a href="z0.html">Z0: Zemax capability</a>',
-            chip("FAIL" if last_z0["failed_steps"] else "PASS"),
-            escape(f"Run {last_z0['name']}; four earlier runs failed and were fixed."),
-        ]
-    )
-    z1 = context.read_json(f"{Z1_COMPARISON}/{Z1_REFERENCE_SET}/comparison.json")
-    rows.append(
-        [
-            '<a href="z1.html">Z1: sample against Zemax</a>',
-            chip(z1["verdict"]),
-            escape(
-                f"{z1['points_compared'] - z1['points_failed']} of {z1['points_expected']} "
-                f"grid points pass (set {Z1_REFERENCE_SET})."
-            ),
-        ]
-    )
-    z2_sets = [context.read_json(f"{Z2_COMPARISON}/{n}/comparison.json") for n in Z2_REFERENCE_SETS]
-    z2_verdict = "PASS" if all(s["verdict"] == "PASS" for s in z2_sets) else "FAIL"
-    lowest = min(d["agreement"] for s in z2_sets for d in s["designs"])
-    rows.append(
-        [
-            '<a href="z2.html">Z2: same rays, sequential</a>',
-            chip(z2_verdict),
-            escape(
-                f"Lowest place agreement {100 * lowest:.3f} % over 3 designs × 2 glass "
-                "settings; first full runs failed (fixed)."
-            ),
-        ]
-    )
-    z3 = context.read_json(f"{Z3_COMPARISON}/full/comparison.json")
-    rows.append(
-        [
-            '<a href="z3.html">Z3: end to end</a>',
-            chip(z3["status"]),
-            escape(
-                f"{sum(p['status'] == 'PASS' for p in z3['points'].values())} of "
-                f"{len(z3['points'])} points pass at every place."
-            ),
-        ]
-    )
-    dll = context.read_json(f"{DLL_REFERENCE}/summary.json")
-    passing = sum(dll_system_passes(s) for s in dll["systems"].values())
-    rows.append(
-        [
-            '<a href="objective_dll.html">Objective DLL</a>',
-            chip("PASS" if passing == len(dll["systems"]) else "FAIL"),
-            escape(f"{passing} of {len(dll['systems'])} systems pass; rays only (no wavefront)."),
-        ]
-    )
-    snapshot = load_evaluation_snapshot()
-    failing_rows = [o["tally"].get("failing", 0) for o in snapshot["objectives"].values()]
-    rows.append(
-        [
-            '<a href="patent_objectives.html">Patent objectives (evaluation)</a>',
-            chip("FAIL" if any(failing_rows) else "PASS"),
-            inline_markdown(
-                f"Failing rows {', '.join(map(str, failing_rows))} for the four objectives "
-                "against Zemax; mirrored pupil, raycrafter#325."
-            ),
-        ]
-    )
-    user_results = load_results(context.path(RESULTS_FILE))
-    rows.append(
-        [
-            '<a href="user_designs.html">User designs (WP7)</a>',
-            chip("pending" if user_results is None else "done"),
-            escape(
-                "Not run yet."
-                if user_results is None
-                else f"{len(user_results['designs'])} designs."
-            ),
-        ]
-    )
-    comparison = context.read_json(COMPARISON_FILE)
-    ranges = "; ".join(
-        f"{escape(name)} {min(d['spearman'] for d in entry['per_depth']):.2f}–"
-        f"{max(d['spearman'] for d in entry['per_depth']):.2f}"
-        for name, entry in comparison["sets"].items()
-    )
-    small = comparison["sets"][WP7_SMALL]
-    rows.append(
-        [
-            '<a href="simple_model.html">Simple model (#74)</a>',
-            chip("done"),
-            f"Rank correlation with the full model: {ranges}. "
-            + escape(
-                f"For a 0.25 mm emitter the simple model delivers more from 1000 µm than from "
-                f"100 µm in {small['follow_ups']['simple_rises']} of {small['rows_compared']} WP7 "
-                f"rows, the full model in {small['follow_ups']['full_rises']}."
-            ),
-        ]
-    )
-    return sorted(rows, key=lambda row: "chip bad" not in row[1])  # failures first, order kept
-
-
 def landing_page(context: SiteContext) -> Page:
     """What the phantom model is and the state of every validation."""
     in_focus = context.read_json(RESULTS.format(mode="full"))
@@ -185,7 +54,6 @@ def landing_page(context: SiteContext) -> Page:
     )
     body = "\n".join(
         [
-            showcase_sections(context),
             section(
                 "where-we-are",
                 "Where we are, in plain terms",
@@ -198,6 +66,7 @@ def landing_page(context: SiteContext) -> Page:
                 + f' (<a href="simple_model.html">Simple model</a>, {issue_link(74)}).</li>'
                 "</ul>",
             ),
+            showcase_sections(context),
             section(
                 "about",
                 "What this is",
@@ -224,16 +93,8 @@ def landing_page(context: SiteContext) -> Page:
                 "the same scattered rays through the lenses in both programs and checks that "
                 'each ray ends in the same place. <a href="z3.html">Z3</a> runs the whole '
                 "experiment, tissue to detector, in both. All four pass: RayCrafter computes "
-                "what Zemax computes. They do not show that our set-up matches the paper's; "
+                "what Zemax computes. They do not show that the set-up matches the paper's; "
                 'that is the <a href="reproduction.html">paper reproduction</a>.</p>',
-            ),
-            section(
-                "at-a-glance",
-                "Validation at a glance",
-                table(["Check", "Verdict", "Result"], glance_rows(context))
-                + f"<p>Paper values are {DIGITISED} by eye (±1–2 points) wherever they appear. "
-                "Failures are reported, not tuned away; every assumption is on <a "
-                'href="assumptions.html">Assumptions and log</a>.</p>',
             ),
         ]
     )
@@ -398,138 +259,5 @@ def model_page(context: SiteContext) -> Page:
             "A Monte Carlo of fluorescence scattered in brain-like tissue (Stage A), traced "
             "through the optics by RayCrafter's sequential tracer (Stage B)."
         ),
-        body=body,
-    )
-
-
-# ---------------------------------------------------------------- assumptions and log
-
-# (short statement, log title fragment or None, extra HTML link): Rob asked for these on #39.
-KEY_ASSUMPTIONS = (
-    (
-        "In focus on the emitter by default; the patent working distance is a labelled variant.",
-        "WP5 reproduction: focus on the emitter",
-        "",
-    ),
-    (
-        "The coatings' losses (as the paper states them) are extra rows, not in the verdict.",
-        "WP5: the paper's stated coatings",
-        "",
-    ),
-    (
-        "WP5 tolerances: ±3 points (Figs 5a, 5b, 6b), ±6 (Fig. 6c), trends as logged; accepted by Rob.",
-        "WP5 acceptance tolerances",
-        "",
-    ),
-    (
-        "Z1 tolerances: max(4 × combined SE, 0.5 points); KS D ≤ max(D at 4σ, 0.02).",
-        "Z1 comparison tolerances",
-        "",
-    ),
-    (
-        "The objective front aperture (OFA) is a Ø4.4 mm disc at the front vertex, a stand-in for "
-        "the front surface's clear diameter.",
-        "Z1 comparison tolerances",
-        "",
-    ),
-    (
-        "The H7422's 22° is a half-angle, modelled as the bore geometry.",
-        None,
-        f"Issue {issue_link(30)}",
-    ),
-    (
-        "The H7422 window is assumed 1 mm fused silica; the paper does not say.",
-        None,
-        source_link("reproduction/README.md"),
-    ),
-    (
-        "N-BK7 coverslip absorption (about 2e-4 per mm) is in Zemax, not in RayCrafter's Stage A; "
-        "about 4e-5 per pass.",
-        "Z0 passed",
-        "",
-    ),
-    (
-        "OpticStudio caps a ray at 4000 intersections; no ray reached it in Z0's deepest test.",
-        "Z0 third run",
-        "",
-    ),
-    ("Tissue properties are the paper's 520 nm values.", None, f"Issue {issue_link(37)}"),
-)
-
-
-# Opens the collapsed log entry a link points at (on load and when the #anchor changes).
-OPEN_TARGET_SCRIPT = """<script>
-function openTarget() {
-  var target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target && target.tagName === "DETAILS") { target.open = true; target.scrollIntoView(); }
-}
-window.addEventListener("hashchange", openTarget);
-openTarget();
-</script>"""
-
-
-def assumptions_page(context: SiteContext) -> Page:
-    """Key assumptions and caveats, then every decision-log entry."""
-    entries = context.log_entries
-    key_items = []
-    for statement, fragment, extra in KEY_ASSUMPTIONS:
-        links = []
-        if fragment:
-            entry = find_entry(entries, fragment)
-            links.append(
-                f'<a href="#{entry.anchor}">Log, {escape(entry.date)}: '
-                f"{inline_markdown(entry.display_title, link_issues=False)}</a>"
-            )
-        if extra:
-            links.append(extra)
-        key_items.append(
-            f'<li>{escape(statement)} <span class="src">{" · ".join(links)}</span></li>'
-        )
-    status_counts = {}
-    for entry in entries:
-        status_counts[entry.status] = status_counts.get(entry.status, 0) + 1
-    index_rows = [
-        [
-            escape(entry.date),
-            f'<a href="#{entry.anchor}">{inline_markdown(entry.display_title, link_issues=False)}</a>',
-            escape(entry.status),
-            inline_markdown(first_sentence(entry.body)),
-        ]
-        for entry in entries
-    ]
-    # Each entry collapsed (the table above stays open); a link to one opens it (script).
-    full_entries = (
-        "".join(
-            f'<details class="drilldown log-entry" id="{entry.anchor}"><summary>'
-            f"{escape(entry.date)}: {inline_markdown(entry.display_title, link_issues=False)} "
-            f"({escape(entry.status)})</summary>{markdown_blocks_to_html(entry.body)}</details>"
-            for entry in entries
-        )
-        + OPEN_TARGET_SCRIPT
-    )
-    body = "\n".join(
-        [
-            section(
-                "key",
-                "Key assumptions and caveats",
-                "<ul>" + "".join(key_items) + "</ul>",
-            ),
-            section(
-                "index",
-                "Decision log",
-                f"<p>{len(entries)} entries from {source_link('log.md')}: "
-                + ", ".join(f"{count} {escape(status)}" for status, count in status_counts.items())
-                + '. "Logged" entries are the agents\' recorded choices and run results; Rob '
-                "reviews them.</p>" + table(["Date", "Entry", "Status", "Decision"], index_rows),
-            ),
-            section("entries", "Every entry in full", full_entries),
-        ]
-    )
-    return Page(
-        file_name="assumptions.html",
-        title="Assumptions and decision log",
-        eyebrow="Assumptions",
-        heading="Assumptions, caveats and decisions",
-        lede="Every modelling choice and tolerance, with the reason, from the decision log.",
         body=body,
     )

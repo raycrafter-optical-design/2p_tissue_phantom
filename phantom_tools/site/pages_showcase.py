@@ -16,8 +16,7 @@ import re
 
 from phantom_tools.paper import load_digitised
 from phantom_tools.site.context import SiteContext
-from phantom_tools.site.decision_log import find_entry
-from phantom_tools.site.frame import escape, issue_link, more_detail, table
+from phantom_tools.site.frame import REPOSITORY_URL, escape, issue_link, more_detail, table
 from phantom_tools.site.pages_paths import Z2_COMPARISON, Z2_REFERENCE_SETS, Z3_COMPARISON
 from phantom_tools.site.pages_reproduction import RESULTS
 from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET
@@ -168,7 +167,7 @@ def hero_stats(numbers: dict) -> str:
             f"{numbers['design_same_objective_spread']:.1f}×",
             "between the best and worst user collection paths behind the same objective and "
             f"detector, {numbers['design_deepest_um']:g} µm deep",
-            "user_designs.html",
+            f"{REPOSITORY_URL}/tree/main/user_designs",
             "accent",
         )
         + stat(
@@ -537,10 +536,9 @@ def limits_strip(context: SiteContext) -> str:
         simple_model = (
             f"Not yet compared with a simple model of scattered light ({issue_link(74)})."
         )
-    showcase_entry = find_entry(context.log_entries, "Landing-page showcase")
     items = (
         "The user-design ratio is for a 2 mm emitter; the screenshots are focused at the tissue "
-        f'top, as saved (<a href="assumptions.html#{showcase_entry.anchor}">log</a>).',
+        "top, as saved.",
         "No coating or glass loss inside the objective yet: shares behind it read a few points "
         f"high ({issue_link(45)}, {issue_link(73)}).",
         f"Tissue properties are for 520 nm only ({issue_link(37)}).",
