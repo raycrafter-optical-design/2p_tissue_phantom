@@ -148,20 +148,20 @@ def hero_stats(numbers: dict) -> str:
             f"{numbers['z3_points_passing']}/{numbers['z3_points']}",
             "end-to-end runs agree with Zemax, tissue to detector, worst gap "
             f"{numbers['z3_worst_points']:.2f} points",
-            "z3.html",
+            f"{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison",
         )
         + stat(
             f"{numbers['z1_points_passing']}/{numbers['z1_points']}",
             "tissue set-ups give the same escaping light as Zemax, worst gap "
             f"{numbers['z1_worst_points']:.2f} points",
-            "z1.html",
+            f"{REPOSITORY_URL}/tree/main/zemax_runs/z1_sample_only/comparison",
         )
         + stat(
             f"{100 * numbers['z2_lowest_agreement']:.2f}%",
             "of scattered rays end at the same aperture in Zemax as in RayCrafter (worst of "
             f"{numbers['z2_designs']} designs: {numbers['z2_worst_disagreeing']} of "
             f"{numbers['z2_worst_rays']:,} differ)",
-            "z2.html",
+            f"{REPOSITORY_URL}/tree/main/zemax_runs/z2_sequential/comparison",
         )
         + stat(
             f"{numbers['design_same_objective_spread']:.1f}×",
@@ -469,7 +469,7 @@ def evidence_cards(numbers: dict) -> str:
             f"Every place of {numbers['z3_points']} runs, tissue to detector; the worst differs "
             f"by {numbers['z3_worst_points']:.2f} points ({numbers['z3_worst_sigmas']:.1f} standard "
             "errors).",
-            "z3.html",
+            f"{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison",
         ),
         (
             "ok" if numbers["z1_points_passing"] == numbers["z1_points"] else "bad",
@@ -477,7 +477,7 @@ def evidence_cards(numbers: dict) -> str:
             f"{numbers['z1_points_passing']} of {numbers['z1_points']} pass",
             f"{numbers['z1_shares']} shares of the escaping light; worst "
             f"{numbers['z1_worst_points']:.2f} points.",
-            "z1.html",
+            f"{REPOSITORY_URL}/tree/main/zemax_runs/z1_sample_only/comparison",
         ),
         (
             "ok" if numbers["z2_verdict"] == "PASS" else "bad",
@@ -486,7 +486,7 @@ def evidence_cards(numbers: dict) -> str:
             f"Every scattered ray of {numbers['z2_designs']} designs, {numbers['z2_glass_settings']} "
             f"glass settings; in the worst, {numbers['z2_worst_disagreeing']} of "
             f"{numbers['z2_worst_rays']:,} rays end elsewhere.",
-            "z2.html",
+            f"{REPOSITORY_URL}/tree/main/zemax_runs/z2_sequential/comparison",
         ),
         (
             "ok" if numbers["paper_ofa_passing"] else "bad",
