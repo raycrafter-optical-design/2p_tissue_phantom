@@ -51,6 +51,10 @@ APERTURE_23_MM, APERTURE_38_MM = 23.0, 38.0  # the paper's two apertures
 # T2: up to the last lens's clear diameter (17.5), and on until nothing more passes. The aperture is
 # at the last face's vertex, 3.7 mm behind that lens's rim, so spreading light needs more than 17.5
 BACK_APERTURES_MM = (17.1, 17.3, 17.5, 19.0, 20.0, 22.0)
+# T3: the text's gain of Ø38 over Ø23 (section 3.1), percent, by depth and nominal l_s. At depth it
+# gives only the range "20% - 32%, depending on scattering length"; the larger gain at the shorter
+# l_s is inferred (more scattering spreads the light more), so l_s 75 has no number of its own
+TEXT_GAINS_PERCENT = {0: {50: 5.0, 75: 5.0, 100: 5.0}, 1000: {50: 32.0, 100: 20.0}}
 SEQUENTIAL = "sequential"
 IN_OBA = "in_oba"
 IN_LARGEST_LENS = "in_largest_lens"
@@ -489,6 +493,47 @@ def t3_readings() -> list[dict[str, Any]]:
     return rows
 
 
+def angle_at(share_percent: float, angles_deg: list[float], shares: list[float]) -> float | None:
+    """Where a rising curve, straight between its points, has this share (None: outside it)."""
+    if not shares[0] <= share_percent <= shares[-1]:
+        return None
+    return float(np.interp(share_percent, shares, angles_deg))
+
+
+def text_check(readings: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """RayCrafter's and the digitised Ø23 to Ø38 gains (``t3_readings``) against the text's, and
+    where on the digitised curve the Ø23 value would have to be read for the two to agree, with
+    the text's gain taken as relative or as points. The digitised curve is straight between its
+    points here; the real one bends, so the angles are only approximate."""
+    distance = fig_5b_definition()[1]
+    rows = []
+    for reading in readings:
+        text = TEXT_GAINS_PERCENT[reading["depth_um"]].get(reading["l_s_nominal_um"])
+        if text is None:
+            continue
+        angles, digitised = reading["theta_f_deg"][:3], reading["paper_digitised"][:3]
+        relative = angle_at(digitised[2] / (1.0 + text / 100.0), angles, digitised)
+        # the OBA radius that would put the Ø23 aperture at that angle
+        radius = (
+            None
+            if relative is None
+            else APERTURE_23_MM / 2.0 - distance * math.tan(math.radians(relative))
+        )
+        rows.append(
+            {
+                "l_s_nominal_um": reading["l_s_nominal_um"],
+                "depth_um": reading["depth_um"],
+                "text_percent": text,
+                "raycrafter": reading["raycrafter_23_to_38"],
+                "digitised": reading["digitised_23_to_38"],
+                "angle_if_relative_deg": relative,
+                "angle_if_points_deg": angle_at(digitised[2] - text, angles, digitised),
+                "oba_diameter_if_relative_mm": None if radius is None else 2.0 * radius,
+            }
+        )
+    return rows
+
+
 def t4_focus() -> list[dict[str, Any]]:
     """Fig. 5b at both depths in the three focus settings, from the committed WP5 results."""
     from reproduction import acceptance  # noqa: PLC0415
@@ -546,6 +591,7 @@ def main(argv: list[str] | None = None) -> int:
 
         diameters = np.array(reproduce.FIG_5B_DIAMETERS_MM)
         oba_radius, distance = fig_5b_definition()
+        readings = t3_readings()
         results = {
             "written_by": "phantom_tools/zemax/z3_fig5b.py",
             "raycrafter_pin": reproduce.raycrafter_pin(),
@@ -554,7 +600,8 @@ def main(argv: list[str] | None = None) -> int:
             "theta_f_deg": np.degrees(np.arctan((diameters / 2 - oba_radius) / distance)).tolist(),
             "t1": t1_not_imaged(options.set_folder, diameters),
             "t2": t2_back_aperture(),
-            "t3": t3_readings(),
+            "t3": readings,
+            "t3_text": text_check(readings),
             "t4": t4_focus(),
         }
         options.output.mkdir(parents=True, exist_ok=True)

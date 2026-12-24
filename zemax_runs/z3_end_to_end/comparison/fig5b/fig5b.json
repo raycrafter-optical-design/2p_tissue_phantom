@@ -2907,6 +2907,88 @@
    }
   }
  ],
+ "t3_text": [
+  {
+   "l_s_nominal_um": 50,
+   "depth_um": 0,
+   "text_percent": 5.0,
+   "raycrafter": {
+    "points": 5.82513716044426,
+    "relative_percent": 6.198935545310524
+   },
+   "digitised": {
+    "points": 3.0000000000000027,
+    "relative_percent": 3.157894736842115
+   },
+   "angle_if_relative_deg": 1.691666666666663,
+   "angle_if_points_deg": 1.45,
+   "oba_diameter_if_relative_mm": 19.547506315519374
+  },
+  {
+   "l_s_nominal_um": 50,
+   "depth_um": 1000,
+   "text_percent": 32.0,
+   "raycrafter": {
+    "points": 26.068005132462822,
+    "relative_percent": 35.6341406794088
+   },
+   "digitised": {
+    "points": 14.000000000000002,
+    "relative_percent": 19.17808219178083
+   },
+   "angle_if_relative_deg": 1.6903743315508017,
+   "angle_if_points_deg": null,
+   "oba_diameter_if_relative_mm": 19.550145351913073
+  },
+  {
+   "l_s_nominal_um": 75,
+   "depth_um": 0,
+   "text_percent": 5.0,
+   "raycrafter": {
+    "points": 5.070110562573904,
+    "relative_percent": 5.3528607384212945
+   },
+   "digitised": {
+    "points": 3.0000000000000027,
+    "relative_percent": 3.157894736842115
+   },
+   "angle_if_relative_deg": 1.691666666666663,
+   "angle_if_points_deg": 1.45,
+   "oba_diameter_if_relative_mm": 19.547506315519374
+  },
+  {
+   "l_s_nominal_um": 100,
+   "depth_um": 0,
+   "text_percent": 5.0,
+   "raycrafter": {
+    "points": 4.456824512534818,
+    "relative_percent": 4.673989249824717
+   },
+   "digitised": {
+    "points": 3.0000000000000027,
+    "relative_percent": 3.157894736842115
+   },
+   "angle_if_relative_deg": 1.691666666666663,
+   "angle_if_points_deg": 1.45,
+   "oba_diameter_if_relative_mm": 19.547506315519374
+  },
+  {
+   "l_s_nominal_um": 100,
+   "depth_um": 1000,
+   "text_percent": 20.0,
+   "raycrafter": {
+    "points": 18.033216325247547,
+    "relative_percent": 22.16260302197801
+   },
+   "digitised": {
+    "points": 10.000000000000009,
+    "relative_percent": 12.195121951219523
+   },
+   "angle_if_relative_deg": 1.7952380952380962,
+   "angle_if_points_deg": 0.8285714285714285,
+   "oba_diameter_if_relative_mm": 19.335994735614047
+  }
+ ],
  "t4": [
   {
    "focus": "in_focus",

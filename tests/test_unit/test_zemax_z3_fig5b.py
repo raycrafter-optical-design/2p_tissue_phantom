@@ -145,6 +145,30 @@ def test_the_two_readings_of_theta_f():
     assert z3_fig5b.gains(0.8, 1.0) == pytest.approx({"points": 20.0, "relative_percent": 25.0})
 
 
+def test_text_check_finds_the_angle_that_gives_the_text_s_gain():
+    reading = {
+        "l_s_nominal_um": 100,
+        "depth_um": 1000,
+        "theta_f_deg": [0.0, 2.0, 10.0, 18.0],
+        "paper_digitised": [60.0, 80.0, 90.0, 91.0],
+        "raycrafter_23_to_38": z3_fig5b.gains(0.75, 0.90),
+        "digitised_23_to_38": z3_fig5b.gains(0.80, 0.90),
+    }
+    (row,) = z3_fig5b.text_check([reading])
+    assert row["text_percent"] == 20.0
+    assert row["raycrafter"]["relative_percent"] == pytest.approx(20.0)
+    assert row["angle_if_relative_deg"] == pytest.approx(1.5)  # 90 / 1.2 = 75
+    assert row["angle_if_points_deg"] == pytest.approx(1.0)  # 90 - 20 = 70
+    assert row["oba_diameter_if_relative_mm"] == pytest.approx(
+        23.0 - 2 * 58.45 * math.tan(math.radians(1.5))
+    )
+    reading["paper_digitised"] = [78.0, 80.0, 90.0, 91.0]  # never as low as the text needs
+    (row,) = z3_fig5b.text_check([reading])
+    assert row["angle_if_relative_deg"] is None and row["angle_if_points_deg"] is None
+    # at depth the text has no number for l_s 75
+    assert z3_fig5b.text_check([{**reading, "l_s_nominal_um": 75}]) == []
+
+
 def test_missing_ray_files_stop_with_a_message(tmp_path):
     with pytest.raises(SystemExit, match="segments.npz are not in git"):
         z3_fig5b.main([str(tmp_path), "--output", str(tmp_path / "out")])
@@ -160,3 +184,4 @@ def test_the_committed_report_is_that_of_the_committed_results():
     results = json.loads((z3_fig5b.OUTPUT_FOLDER / "fig5b.json").read_text(encoding="utf-8"))
     report = (z3_fig5b.OUTPUT_FOLDER / "fig5b.md").read_text(encoding="utf-8")
     assert report == z3_fig5b_report.markdown(results)
+    assert results["t3_text"] == z3_fig5b.text_check(results["t3"])

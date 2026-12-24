@@ -171,6 +171,28 @@ def _t3_lines(results: dict) -> list[str]:
         text = "about 5 %" if row["depth_um"] == 0 else "20-32 %, depending on l_s"
         gain_keys = ("raycrafter_23_to_38", "digitised_23_to_38", "digitised_oba_to_38")
         texts.append([*where, text, *(_gain(row[key]) for key in gain_keys)])
+    checks = []
+    for row in results["t3_text"]:
+        text = row["text_percent"]
+        angles = [
+            "none" if row[key] is None else f"{row[key]:.1f}°"
+            for key in ("angle_if_relative_deg", "angle_if_points_deg")
+        ]
+        diameter = row["oba_diameter_if_relative_mm"]
+        checks.append(
+            [
+                str(row["l_s_nominal_um"]),
+                str(row["depth_um"]),
+                f"{text:g}",
+                *(
+                    f"{row[who][unit] - text:+.1f}"
+                    for unit in ("relative_percent", "points")
+                    for who in ("raycrafter", "digitised")
+                ),
+                *angles,
+                "none" if diameter is None else f"Ø{diameter:.1f}",
+            ]
+        )
     return [
         "## T3: another reading of the axis or of the normalisation",
         "",
@@ -203,6 +225,28 @@ def _t3_lines(results: dict) -> list[str]:
                 "Digitised 0° to 10°",
             ],
             texts,
+        ),
+        "Against the text, with its gain taken as relative and as points. At depth the text gives "
+        "only a range; its 32 % is put at l_s 50 and its 20 % at l_s 100 (inferred). The last "
+        "three columns say where the digitised curve would have to be read for Ø23 to agree with "
+        "the text (straight lines between the digitised points), and the OBA that would put Ø23 "
+        "there. The figure prints the Ø23 line at about 2.9°, so none of these readings is shown "
+        "to be right.",
+        "",
+        *_table(
+            [
+                "l_s (µm)",
+                "z (µm)",
+                "Text",
+                "RayCrafter − text, relative",
+                "Digitised − text, relative",
+                "RayCrafter − text, points",
+                "Digitised − text, points",
+                "Ø23 read at, relative",
+                "Ø23 read at, points",
+                "OBA for that angle, relative",
+            ],
+            checks,
         ),
     ]
 

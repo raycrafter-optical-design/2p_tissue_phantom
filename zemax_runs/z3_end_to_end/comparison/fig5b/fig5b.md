@@ -107,6 +107,16 @@ The gain of Ø38 over Ø23 in the paper's **text**, which does not depend on our
 | 100 | 0 | about 5 % | 4.5 (5 %) | 3.0 (3 %) | 7.0 (8 %) |
 | 100 | 1000 | 20-32 %, depending on l_s | 18.0 (22 %) | 10.0 (12 %) | 24.0 (35 %) |
 
+Against the text, with its gain taken as relative and as points. At depth the text gives only a range; its 32 % is put at l_s 50 and its 20 % at l_s 100 (inferred). The last three columns say where the digitised curve would have to be read for Ø23 to agree with the text (straight lines between the digitised points), and the OBA that would put Ø23 there. The figure prints the Ø23 line at about 2.9°, so none of these readings is shown to be right.
+
+| l_s (µm) | z (µm) | Text | RayCrafter − text, relative | Digitised − text, relative | RayCrafter − text, points | Digitised − text, points | Ø23 read at, relative | Ø23 read at, points | OBA for that angle, relative |
+|---|---|---|---|---|---|---|---|---|---|
+| 50 | 0 | 5 | +1.2 | -1.8 | +0.8 | -2.0 | 1.7° | 1.4° | Ø19.5 |
+| 50 | 1000 | 32 | +3.6 | -12.8 | -5.9 | -18.0 | 1.7° | none | Ø19.6 |
+| 75 | 0 | 5 | +0.4 | -1.8 | +0.1 | -2.0 | 1.7° | 1.4° | Ø19.5 |
+| 100 | 0 | 5 | -0.3 | -1.8 | -0.5 | -2.0 | 1.7° | 1.4° | Ø19.5 |
+| 100 | 1000 | 20 | +2.2 | -7.8 | -2.0 | -10.0 | 1.8° | 0.8° | Ø19.3 |
+
 ## T4: the focus (RayCrafter, committed WP5 results)
 
 | Focus | l_s (µm) | z (µm) | in Ø17.1 | in Ø23 | in Ø38 |
