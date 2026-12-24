@@ -740,7 +740,7 @@ not cut the photons' new origins. Fixed, with a test.
 **Z2 inputs:** left as they are. At the new pin the rays are the same bit for bit, and so are the
 places and the first lost surfaces; image positions and directions of `paraxial_design1` differ by
 at most 3e-14 (rounding). The text of `design.zmx` is reproduced only up to b8c2c28e. The
-differences: the glass lines carry n_d and V_d; there are part-name comments (`COMM`); one `PARM 2 1`
-is written in full precision; and in `paraxial_design1` the aspheric `PARM 2` line of surface 9 is at
-the end of its block, not just after `TYPE`. Zemax is expected to read the new text the same; no Zemax
+differences: the glass lines carry n_d and V_d; there are part-name comments (`COMM`); one value of
+parameter 2 (1) is written in full precision; and in `paraxial_design1` the aspheric parameter 2 of
+surface 9 is at the end of its block, not just after `TYPE`. Zemax is expected to read the new text the same; no Zemax
 run has shown it.
