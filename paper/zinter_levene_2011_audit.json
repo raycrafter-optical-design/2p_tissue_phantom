@@ -381,6 +381,11 @@
    "reproduction": "Convex face first (assumed); plano first as a sensitivity run (#98)"
   },
   {
+   "id": "objective_lens_rims",
+   "item": "Whether the rims and edges of the objective's lenses are clear or black",
+   "reproduction": "Only the imaging path is traced, as with black rims; clear rims tested in Zemax for l_s 100 µm (#100)"
+  },
+  {
    "id": "filters_and_reflectivity",
    "item": "Whether the band-pass filters and the dichroics' reflectivity are in the model",
    "reproduction": "Neither is modelled",

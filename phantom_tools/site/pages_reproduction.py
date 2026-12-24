@@ -23,7 +23,7 @@ from phantom_tools.site.frame import (
     tally,
 )
 from phantom_tools.site.reproduction_audit import audit_section
-from phantom_tools.site.reproduction_findings import findings_section
+from phantom_tools.site.reproduction_findings import FINDINGS, findings_section
 from reproduction import acceptance, coating_effects, plots
 from reproduction.objective_transmission import stated_coatings
 from reproduction.reproduce_zinter_levene import transmission_text
@@ -282,6 +282,7 @@ def reproduction_page(context: SiteContext) -> Page:
     coated_offsets = f"{passing} of {len(offsets)} pass, the worst {worst:.1f} points off"
 
     coatings_note = _coatings_callout(context, digitised, stated, failing, total)
+    rims = context.read_json(FINDINGS)["fig_5b_rim_test"]
     causes = callout(
         f"{failing} of {total} checks fail{acceptance.primary_label()} (in focus on the emitter)",
         "<p>Grouped by cause (all kept as fails):</p><ul>"
@@ -291,8 +292,9 @@ def reproduction_page(context: SiteContext) -> Page:
         f"published transmission is {independent['transmittance_percent']:g} % (extra tables, not "
         "verdicts).</li>"
         "<li><strong>Fig. 5b shape at 1000 µm:</strong> ours has no wide-angle tail. Clear lens rims "
-        "inside the objective could make one of the paper's size (shown for l_s 100 only); the cause "
-        "is not demonstrated (" + issue_link(100) + ").</li>"
+        "inside the objective could make one of the paper's size (tested for l_s 100 only), but then "
+        f"Ø23 holds {rims['clear_rims_23']:.1f} % where the paper has {rims['paper_digitised_23']:g} %. "
+        "The cause is not demonstrated (" + issue_link(100) + ").</li>"
         "<li><strong>Paths behind the dichroic</strong> (Lens 2 only, HC125, Lens 1 only, and "
         "their order): the paper's model loses light there in something we do not model; Lens 2's "
         "orientation is not stated.</li>"
