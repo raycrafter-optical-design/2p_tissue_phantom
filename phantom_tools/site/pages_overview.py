@@ -38,11 +38,13 @@ from phantom_tools.site.pages_paths import (
     dll_system_passes,
     load_evaluation_snapshot,
 )
-from phantom_tools.site.pages_reproduction import RESULTS, count_failures
+from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON, count_failures
 from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET, z0_runs
 from phantom_tools.site.pages_showcase import showcase_sections
 from phantom_tools.site.pages_simple_model import COMPARISON_FILE, WP7_SMALL, overview_sentence
 from phantom_tools.site.pages_user_designs import RESULTS_FILE, load_results
+from phantom_tools.site.reproduction_findings import FINDINGS
+from phantom_tools.site.reproduction_headlines import landing_items
 from reproduction import acceptance
 
 PRESETS = (ZINTER_2011_LS50, ZINTER_2011_LS75, ZINTER_2011_LS100)
@@ -173,6 +175,14 @@ def glance_rows(context: SiteContext) -> list[list[str]]:
 
 def landing_page(context: SiteContext) -> Page:
     """What the phantom model is and the state of every validation."""
+    in_focus = context.read_json(RESULTS.format(mode="full"))
+    paper_items = landing_items(
+        context.read_json(FINDINGS),
+        acceptance.coated_rows(in_focus, load_digitised()),
+        in_focus,
+        acceptance.independent_transmission()["transmittance_percent"],
+        context.read_json(Z3_FULL_COMPARISON),
+    )
     body = "\n".join(
         [
             showcase_sections(context),
@@ -180,25 +190,9 @@ def landing_page(context: SiteContext) -> Page:
                 "where-we-are",
                 "Where we are, in plain terms",
                 "<ul>"
-                "<li><strong>What you can use it for now:</strong> comparing collection paths "
-                "with the scattered light from up to 1 mm deep, as on "
-                '<a href="user_designs.html">User designs</a>. Trust the differences between '
-                "designs more than the absolute percentages, which are probably a few points "
-                "high.</li>"
-                "<li><strong>The source is right.</strong> The light leaving the tissue, where "
-                "it leaves and in which direction, agrees with Zemax at every test point (Z1) "
-                "and with the paper's light reaching the objective's front, within about 2.5 "
-                "points. This is the part we are most sure of.</li>"
-                "<li><strong>Through the objective: right shape, too high.</strong> The light "
-                "leaving the back of the paper's objective is 5–7 points above the paper at "
-                "every depth, with the right shape. The likely reason is that our objective "
-                "loses no light at its glass surfaces (coatings, absorption); "
-                f"{issue_link(73)} tests this with the manufacturer's transmission curve (extra rows on "
-                "the reproduction page).</li>"
-                "<li><strong>The paper's collection layouts: partly.</strong> Two of the five "
-                "layouts in Fig. 6c are far too high near the surface. Zemax agrees with us on "
-                "Lens 2 only (HC125 was not traced in Zemax), so the likely cause is our reading "
-                "of the paper's geometry, not the physics.</li>"
+                + "".join(f"<li>{item}</li>" for item in paper_items)
+                + '<li>The full account, with what was tried: <a href="reproduction.html">Paper '
+                "reproduction</a>.</li>"
                 "<li><strong>Against a simple model:</strong> "
                 + overview_sentence(context.read_json(COMPARISON_FILE))
                 + f' (<a href="simple_model.html">Simple model</a>, {issue_link(74)}).</li>'
