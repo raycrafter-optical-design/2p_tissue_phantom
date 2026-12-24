@@ -3,7 +3,7 @@
 | Path | What it holds |
 |---|---|
 | `phantom_tools/` | Python package: comparison scripts, page builder (added as the work goes) |
-| `paper/` | Paper values as JSON (figures digitised by eye; set-up tagged stated/derived/assumed, with quotes and the audit against the reproduction) and a README |
+| `paper/` | Paper values as JSON (figures digitised by eye; set-up tagged stated/derived/assumed, with quotes; the audit of the reproduction against them) and a README |
 | `phantom_tools/paper.py` | Loaders for `paper/` and geometry helpers (`theta_f_deg()`, `non_scattering_fraction()`, `plano_convex_prescription()`) |
 | `phantom_tools/paper_audit.py` | The paper's text against the reproduction and against its own digitised figures (#97), from `paper/` |
 | `phantom_tools/olympus_patent.py` | Loads, builds (Optiland) and checks the Olympus 20×/0.94W prescription from US 6,501,603 B2 |

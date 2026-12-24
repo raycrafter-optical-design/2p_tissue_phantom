@@ -34,6 +34,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_PATHS = (
     "phantom_tools/site",
     "phantom_tools/paper.py",
+    "phantom_tools/paper_audit.py",
     "zemax_runs",
     "reproduction",
     "paper",

@@ -1,8 +1,8 @@
 """Compare the reproduction and the digitised figures with the paper's own text (#97).
 
-The statements are in ``paper/zinter_levene_2011_setup.json``: quotes beside the set-up values,
-``audit`` (what the reproduction does), ``not_stated`` and ``text_results`` (numbers the text gives
-for its figures). Nothing here enters a WP5 verdict.
+The statements are quoted in ``paper/zinter_levene_2011_setup.json``. The audit file beside it has
+what the reproduction does about each, what is not stated, and the numbers the text gives for its
+figures (``text_results``). Nothing here enters a WP5 verdict.
 """
 
 from __future__ import annotations
@@ -75,8 +75,15 @@ def stated_entries(node: object, path: str = "") -> list[tuple[str, str | None, 
     return found
 
 
-def audit_rows(setup: dict) -> list[dict]:
+def audit_rows(setup: dict, audit: dict, values: dict[str, str]) -> list[dict]:
     """The audit table: each statement of the paper beside what the reproduction does.
+
+    Parameters
+    ----------
+    setup, audit : dict
+        ``phantom_tools.paper.load_setup()`` and ``load_audit()``.
+    values : dict
+        The reproduction's own values, for the names in braces in ``reproduction``.
 
     Returns
     -------
@@ -85,9 +92,10 @@ def audit_rows(setup: dict) -> list[dict]:
         first.
     """
     rows = []
-    for row in setup["audit"]["rows"]:
+    for row in audit["rows"]:
         _, quote, section = entry_at(setup, row["entry"])
-        rows.append({**row, "quote": quote, "section": section})
+        reproduction = row["reproduction"].format(**values)
+        rows.append({**row, "reproduction": reproduction, "quote": quote, "section": section})
     return sorted(rows, key=lambda row: AUDIT_STATUSES.index(row["status"]))
 
 
@@ -134,12 +142,16 @@ def _relative_gain_percent(after: float, before: float) -> float:
     return 100 * (after / before - 1)
 
 
+def _difference(rising: float, falling: float) -> float:
+    return rising - falling
+
+
 def _relative_fall_percent(start: float, end: float) -> float:
     return 100 * (1 - end / start)
 
 
 def digitised_estimates(digitised: dict) -> dict[str, tuple[float, float, float]]:
-    """What the digitised figures give for each of the set-up file's ``text_results``.
+    """What the digitised figures give for each of the audit file's ``text_results``.
 
     Parameters
     ----------
@@ -155,12 +167,12 @@ def digitised_estimates(digitised: dict) -> dict[str, tuple[float, float, float]
     optimised = _figure(digitised, figure="6c", curve="Optimised")
     lens_1_only = _figure(digitised, figure="6c", curve="Lens 1 only")
     surface = _figure(digitised, figure="5b", z_um=0)
-    deep_gains = []
+    deep_gains, deep_gains_points = [], []
     for length_um in (50, 75, 100):
         curve = _figure(digitised, figure="5b", z_um=1000, l_s_um=length_um)
-        deep_gains.append(
-            _estimate(_relative_gain_percent, curve[THETA_D38_DEG], curve[THETA_D23_DEG])
-        )
+        apertures = (curve[THETA_D38_DEG], curve[THETA_D23_DEG])
+        deep_gains.append(_estimate(_relative_gain_percent, *apertures))
+        deep_gains_points.append(_estimate(_difference, *apertures))
     ratios = [
         _estimate(lambda one, both: one / both, lens_1_only[depth], optimised[depth])
         for depth in optimised
@@ -171,14 +183,14 @@ def digitised_estimates(digitised: dict) -> dict[str, tuple[float, float, float]
     return {
         "optimised_near_surface": (_middle(optimised[0]), *optimised[0]),
         "optimised_fall_relative": _estimate(_relative_fall_percent, optimised[0], optimised[1000]),
-        "optimised_fall_points": _estimate(
-            lambda start, end: start - end, optimised[0], optimised[1000]
-        ),
+        "optimised_fall_points": _estimate(_difference, optimised[0], optimised[1000]),
         "gain_23_to_38_surface": _estimate(
             _relative_gain_percent, surface[THETA_D38_DEG], surface[THETA_D23_DEG]
         ),
         "gain_23_to_38_deep_lowest": min(deep_gains),
         "gain_23_to_38_deep_highest": max(deep_gains),
+        "gain_23_to_38_deep_lowest_points": min(deep_gains_points),
+        "gain_23_to_38_deep_highest_points": max(deep_gains_points),
         "lens_1_only_over_optimised": tuple(
             sum(ratio[part] for ratio in ratios) / len(ratios) for part in range(3)
         ),
@@ -187,7 +199,7 @@ def digitised_estimates(digitised: dict) -> dict[str, tuple[float, float, float]
     }
 
 
-def text_against_figures(setup: dict, digitised: dict) -> list[dict]:
+def text_against_figures(audit: dict, digitised: dict) -> list[dict]:
     """The numbers the paper's text gives, against its own figures as digitised.
 
     Returns
@@ -199,7 +211,7 @@ def text_against_figures(setup: dict, digitised: dict) -> list[dict]:
     """
     estimates = digitised_estimates(digitised)
     rows = []
-    for result in setup["text_results"]:
+    for result in audit["text_results"]:
         value, low, high = estimates[result["id"]]
         if result["text_low"] <= value <= result["text_high"]:
             outcome = "agrees"
@@ -219,12 +231,15 @@ def text_against_figures(setup: dict, digitised: dict) -> list[dict]:
     return sorted(rows, key=lambda row: OUTCOMES.index(row["outcome"]))
 
 
-def gains_23_to_38(results: dict, depth_um: float) -> list[float]:
-    """The reproduction's own relative gain (percent) from Ø23 to Ø38 at the dichroic's plane,
-    one per scattering length, from ``reproduction/results/zinter_levene_<mode>.json``."""
+def gains_23_to_38(results: dict, depth_um: float, in_points: bool = False) -> list[float]:
+    """The reproduction's own gain from Ø23 to Ø38 at the dichroic's plane, one per scattering
+    length, from ``reproduction/results/zinter_levene_<mode>.json``: relative to Ø23 (percent),
+    or in points of the OBA's light."""
     gains = []
     for curve in results["fig_5b"]:
         if curve["depth_um"] == depth_um:
             shares = dict(zip(curve["diameters_mm"], curve["fraction_of_oba"]))
-            gains.append(_relative_gain_percent(shares[38.0], shares[23.0]))
+            gain = _difference if in_points else _relative_gain_percent
+            scale = 100 if in_points else 1
+            gains.append(scale * gain(shares[38.0], shares[23.0]))
     return gains

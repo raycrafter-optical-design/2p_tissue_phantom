@@ -12,13 +12,17 @@ BY-NC-ND: quote short passages, never commit the text.
   Each entry states its normalisation (fraction of all emitted light, or of OBA light).
 - `zinter_levene_2011_setup.json`: Monte Carlo set-up, collection path, configurations, phantom
   recipe and Table 1. Each value is tagged `stated` (in the paper), `derived` (computed) or
-  `assumed` (not in the paper: our choice, or a catalogue value). Also:
-  - every `stated` value has a verbatim `quote` and its `section` (`X_provenance` goes with
-    `X_quote` and `X_section`); a unit test checks this;
-  - `audit`: what the reproduction does about each statement (`same`, `different`, `ambiguous`).
-    **Update it when the reproduction changes**;
+  `assumed` (not in the paper: our choice, or a catalogue value). Every `stated` value has a short
+  `quote` and its `section` (`X_provenance` goes with `X_quote` and `X_section`). Quotes are
+  verbatim from the plain-text copy, so subscripts are flattened (`gfluor`, `f1`); only the
+  superscript of 5 x 10⁵ is restored. A unit test checks them against that copy where it exists
+  (`ZINTER_LEVENE_FULLTEXT` gives its path).
+- `zinter_levene_2011_audit.json`:
+  - `rows`: what the reproduction does about each statement (`same`, `different`, or `ambiguous`
+    where the paper can be read in more than one way). Names in braces are filled from the design
+    code and results; **update the words and the status when the reproduction changes**;
   - `not_stated`: what the paper leaves out, and what the reproduction does;
   - `text_results`: numbers the text gives for its figures. `phantom_tools/paper_audit.py`
     compares them with the digitised values.
 
-Load both with `phantom_tools.paper.load_digitised()` and `load_setup()`.
+Load them with `phantom_tools.paper.load_digitised()`, `load_setup()` and `load_audit()`.

@@ -4,7 +4,7 @@ committed results JSON, as ``reproduction/README.md``'s tables are."""
 
 from __future__ import annotations
 
-from phantom_tools.paper import load_digitised, load_setup
+from phantom_tools.paper import load_audit, load_digitised, load_setup
 from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.decision_log import cite
 from phantom_tools.site.frame import (
@@ -344,7 +344,7 @@ def reproduction_page(context: SiteContext) -> Page:
                 ),
             ),
             section("figures", "Figures", figures_html),
-            audit_section(load_setup(), digitised, in_focus),
+            audit_section(load_setup(), load_audit(), digitised, in_focus, rows),
             section(
                 "setup",
                 "Set-up",
