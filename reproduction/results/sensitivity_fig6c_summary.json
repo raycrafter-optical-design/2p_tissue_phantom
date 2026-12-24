@@ -1381,7 +1381,84 @@
      "designs": {},
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.162380720901012,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.491951683868052,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -1481,7 +1558,86 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": 1.6217986144649466,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 8.4990008605848,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.4096910002622,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 6.069769930065959,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.449669360764144,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.3438219172510664
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c Lens 1 only"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 3.909578522709218,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 14.722193867381208,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.099711181132488,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": -3.904640929140296,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 0.5264216530454373
+      }
+     },
      "now_pass": [
       "Fig. 6b detector parallel to the OBA"
      ],
@@ -1585,7 +1741,88 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 1.6217986144649466,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 8.4990008605848,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": -5.89898319178576,
+         "passed": true
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 6.069769930065959,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.449669360764144,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.3438219172510664
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c Lens 1 only"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 2 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 3.909578522709218,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": -10.115864164094297,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.099711181132488,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": -3.904640929140296,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 0.5264216530454373
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 2 only",
       "Fig. 6b detector parallel to the OBA"
@@ -1686,7 +1923,84 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": -64.46942483300184,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": -64.64407224196732,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -1783,7 +2097,84 @@
      },
      "fails": 18,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 10,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": -64.54925370262323,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 10,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": -64.71839172960242,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [
       "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m"
@@ -1883,7 +2274,84 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.162380720901012,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.491951683868052,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -1980,7 +2448,84 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.162380720901012,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.491951683868052,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -2077,7 +2622,84 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.162380720901012,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.491951683868052,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -2178,7 +2800,86 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": 1.6217986144649466,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 8.4990008605848,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.4096910002622,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 6.069769930065959,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.449669360764144,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.3438219172510664
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c Lens 1 only"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 3.909578522709218,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 14.722193867381208,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.099711181132488,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": -3.904640929140296,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 0.5264216530454373
+      }
+     },
      "now_pass": [
       "Fig. 6b detector parallel to the OBA"
      ],
@@ -2280,7 +2981,84 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8944712182982038,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -10.533629650186924,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.162380720901012,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.9448043303045,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.0918129284353384
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -14.430650929732032,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.491951683868052,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.53595650764959,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.6721031744222934
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -2378,7 +3156,84 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8092501368419196,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.974439707396392,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.162380720901012,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.43476889205337,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.008546134086906
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.910053428652596,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.491951683868052,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.061121117566483,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5945830301143182
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -2476,7 +3331,84 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.162380720901012,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.491951683868052,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -2576,7 +3508,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 1.3745374485495319,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 6,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 4.528787994901677,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.4096910002622,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -2.7526553377869014,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 3.449669360764144,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.102230936465471
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 6,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -1.687010692041028,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 14.722193867381208,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.77115809992188,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": -3.904640929140296,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.6269706714698264
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only",
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall",
@@ -2680,7 +3691,87 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": 1.594191785260799,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Lens 1 only"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 7.9955862528047845,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.4096910002622,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 5.706921145533208,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 3.449669360764144,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.31684816696918
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c Lens 1 only"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 3.4409070271002022,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 14.722193867381208,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.225839331623309,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": -3.904640929140296,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 0.5013094936217275
+      }
+     },
      "now_pass": [
       "Fig. 6b detector parallel to the OBA"
      ],
@@ -2784,7 +3875,86 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": 1.6217986144649466,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 8.4990008605848,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.4096910002622,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 6.069769930065959,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.449669360764144,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.3438219172510664
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c Lens 1 only"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 3.909578522709218,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 14.722193867381208,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.099711181132488,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": -3.904640929140296,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 0.5264216530454373
+      }
+     },
      "now_pass": [
       "Fig. 6b detector parallel to the OBA"
      ],
@@ -2885,7 +4055,84 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.162380720901012,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 40.960407832674264,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.491951683868052,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 35.510962655674135,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -2982,7 +4229,84 @@
      },
      "fails": 18,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 10,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 40.58347234469797,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.351373182552507,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 10,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 35.85019040189525,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.460856128415273,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [
       "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m"
@@ -3083,7 +4407,84 @@
      },
      "fails": 18,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8074496914590412,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 10,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.962625835365607,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 40.58347234469797,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 40.960407832674264,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.319213988074601,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.218901453957997,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.006786976459825
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 10,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.899054889897393,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 35.85019040189525,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 35.510962655674135,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.953541224500782,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.686898337216238,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.5929452805866857
+      }
+     },
      "now_pass": [],
      "now_fail": [
       "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m"
@@ -3938,7 +5339,86 @@
      "designs": {},
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.415142789733466,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.738419758903937,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -4036,7 +5516,88 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 2.48901314055178,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 11.119602234701816,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.617863400352235,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.9133290431555885,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 6.614181186077536,
+         "passed": false
+        }
+       },
+       "fig_6b_detector": 2.1911495076277276
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c No lenses"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 1 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 5.728185177571277,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 15.385873730279336,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -6.782713111175614,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 5.812629555500905,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.3152710088554525
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only"
      ],
@@ -4140,7 +5701,88 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": 2.48901314055178,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 11.119602234701816,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 13.54672254476084,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.9133290431555885,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 6.614181186077536,
+         "passed": false
+        }
+       },
+       "fig_6b_detector": 2.1911495076277276
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c No lenses"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 1 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 5.728185177571277,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 7.987798005960784,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -6.782713111175614,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 5.812629555500905,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.3152710088554525
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only"
      ],
@@ -4243,7 +5885,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": -63.95041839619527,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": -64.16088498595678,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -4338,7 +6059,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": -63.99863312510918,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": -64.2057721798547,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -4433,7 +6233,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.415142789733466,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.738419758903937,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -4528,7 +6407,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.415142789733466,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.738419758903937,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -4623,7 +6581,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.415142789733466,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.738419758903937,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -4722,7 +6759,88 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 2.48901314055178,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 11.119602234701816,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.617863400352235,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.9133290431555885,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 6.614181186077536,
+         "passed": false
+        }
+       },
+       "fig_6b_detector": 2.1911495076277276
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c No lenses"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 1 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 5.728185177571277,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 15.385873730279336,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -6.782713111175614,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 5.812629555500905,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.3152710088554525
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only"
      ],
@@ -4824,7 +6942,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.5502044900656111,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -3.6266767683473873,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.415142789733466,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -11.226733468755043,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.6981109939252796
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -8.000380756389497,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.738419758903937,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.66039851958811,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.1330352755085
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -4920,7 +7117,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.49832069554830305,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -3.0003563160673394,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.415142789733466,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.721340230111121,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5462370521207429
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.417285751667507,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.738419758903937,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.18988494813959,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9916428996228293
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -5016,7 +7292,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.415142789733466,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.738419758903937,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -5114,7 +7469,88 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 2.2249478177294915,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 9.874889437132609,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.617863400352235,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -5.63531938407548,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 6.614181186077536,
+         "passed": false
+        }
+       },
+       "fig_6b_detector": 1.9331397223227231
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c No lenses"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 1 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 4.569376117554157,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 15.385873730279336,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -7.454875356102079,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 5.812629555500905,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.0869588631305156
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only"
      ],
@@ -5218,7 +7654,88 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 2.4584055690428332,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 10.988788469352187,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.617863400352235,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -5.045693938990901,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 6.614181186077536,
+         "passed": false
+        }
+       },
+       "fig_6b_detector": 2.1612438279673754
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c No lenses"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 1 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 5.606399512028091,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 15.385873730279336,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -6.9059428560787985,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 5.812629555500905,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.2874292668856864
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only"
      ],
@@ -5322,7 +7839,88 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 2.48901314055178,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 11.119602234701816,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.617863400352235,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.9133290431555885,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 6.614181186077536,
+         "passed": false
+        }
+       },
+       "fig_6b_detector": 2.1911495076277276
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c No lenses"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 1 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 5.728185177571277,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 15.385873730279336,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -6.782713111175614,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 5.812629555500905,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.3152710088554525
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only"
      ],
@@ -5423,7 +8021,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.415142789733466,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 41.95402514543066,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.738419758903937,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 36.43600556232744,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -5518,7 +8195,86 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 40.990119828945126,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.368134325324235,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 36.228773147970514,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.476460502482965,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [
       "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m"
@@ -5617,7 +8373,86 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 0.5019215863140616,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -2.996392262571902,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 40.990119828945126,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 41.95402514543066,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.609030621523583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.233132554473057,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5438915086179694
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.413595276954084,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 36.228773147970514,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 36.43600556232744,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.085326376706583,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.595908772977399,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9894592335859853
+      }
+     },
      "now_pass": [],
      "now_fail": [
       "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m"
@@ -6130,7 +8965,83 @@
      "designs": {},
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.8265044050945125,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b detector parallel to the OBA"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -9.9060668357629,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.067521744175792,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.52038490757154,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -8.266641001984325,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.153709799949354,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.0254047280130845
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 10,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -13.846399304373477,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.403639390568102,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.618203525006408,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -9.90459655813876,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": -5.626205879124502,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -1.6102781297541373
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -6230,7 +9141,86 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": 1.5277253432095073,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 8.417573014591198,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.36231112699842,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.52038490757154,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 6.509604773667132,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.387910094394737,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.2519059312361591
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c Lens 1 only"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 3.833770411907011,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 14.678083911648642,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.618203525006408,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 4.4730021544175464,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": -3.883526261521615,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 0.4408492402266013
+      }
+     },
      "now_pass": [
       "Fig. 6b detector parallel to the OBA"
      ],
@@ -6334,7 +9324,86 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": 1.5277253432095073,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 8.417573014591198,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": -6.3827884313258,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.52038490757154,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 6.509604773667132,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.387910094394737,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.2519059312361591
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c Lens 1 only"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 3.833770411907011,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": -9.942752641611847,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.618203525006408,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 4.4730021544175464,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": -3.883526261521615,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 0.4408492402266013
+      }
+     },
      "now_pass": [
       "Fig. 6b detector parallel to the OBA"
      ],
@@ -6438,7 +9507,86 @@
      },
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": 1.2810643257550502,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 6,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 4.906613090576101,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.36231112699842,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.52038490757154,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -2.7872520851406684,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 3.387910094394737,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.0109013363262562
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 6,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -1.8896205424864547,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 14.678083911648642,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.618203525006408,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -4.803367155986027,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": -3.883526261521615,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5755180404766822
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only",
       "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall",
@@ -6954,7 +10102,86 @@
      "designs": {},
      "fails": 15,
      "checks": 30,
-     "fig_6b_detector_times_t": -0.390414962335079,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -3.1067126901291644,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 20.367373377589715,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.57096879328607,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -10.638944668345946,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 4.224565065404841,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.5419857545219671
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [
+        "Fig. 6c Optimised"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": -7.516301950499958,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 14.750314281265048,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.66529636856947,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -12.113175908379453,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 3.5879325683676004,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": -0.9876850049310493
+      }
+     },
      "now_pass": [],
      "now_fail": [],
      "failing": [
@@ -7052,7 +10279,88 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 2.39373957237442,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 10.822121264521186,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.634414241987315,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.57096879328607,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 5.069243925897602,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 6.5641433536319695,
+         "passed": false
+        }
+       },
+       "fig_6b_detector": 2.0980607498614336
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c No lenses"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 1 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 5.451234828783015,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 15.437424413106811,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.66529636856947,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -6.855675137144743,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 5.766045079391413,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.2286067630181936
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only"
      ],
@@ -7156,7 +10464,88 @@
      },
      "fails": 17,
      "checks": 30,
-     "fig_6b_detector_times_t": 2.39373957237442,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 9,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 10.822121264521186,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 13.690926123404324,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.57096879328607,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": 5.069243925897602,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 6.5641433536319695,
+         "passed": false
+        }
+       },
+       "fig_6b_detector": 2.0980607498614336
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c No lenses"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 1 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 5.451234828783015,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 8.12204938808307,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.66529636856947,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -6.855675137144743,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 5.766045079391413,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.2286067630181936
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only"
      ],
@@ -7262,7 +10651,88 @@
      },
      "fails": 16,
      "checks": 30,
-     "fig_6b_detector_times_t": 2.139576699157967,
+     "with_losses": {
+      "stated": {
+       "label": "Stated coatings only",
+       "fails": 8,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector"
+       ],
+       "now_fail": [],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 9.596669881372847,
+         "passed": false
+        },
+        "Lens 2 only": {
+         "worst": 20.634414241987315,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 27.57096879328607,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -5.65791393737365,
+         "passed": true
+        },
+        "No lenses": {
+         "worst": 6.5641433536319695,
+         "passed": false
+        }
+       },
+       "fig_6b_detector": 1.8497263315053658
+      },
+      "stated_and_assumed_window": {
+       "label": "+ a bare window at every PMT (our assumption, not stated)",
+       "fails": 7,
+       "now_pass": [
+        "Fig. 5a OBA, l_s 50 \u00b5m",
+        "Fig. 5a OBA, l_s 75 \u00b5m",
+        "Fig. 5a OBA, l_s 100 \u00b5m",
+        "Fig. 6b OBA",
+        "Fig. 6b Dichroic",
+        "Fig. 6b Lens 1",
+        "Fig. 6b Lens 2",
+        "Fig. 6b Detector",
+        "Fig. 6c Optimised",
+        "Fig. 6c No lenses"
+       ],
+       "now_fail": [
+        "Fig. 6c Lens 1 only"
+       ],
+       "fig_6c": {
+        "Optimised": {
+         "worst": 4.310357858468237,
+         "passed": true
+        },
+        "Lens 2 only": {
+         "worst": 15.437424413106811,
+         "passed": false
+        },
+        "HC125": {
+         "worst": 21.66529636856947,
+         "passed": false
+        },
+        "Lens 1 only": {
+         "worst": -7.475910548413179,
+         "passed": false
+        },
+        "No lenses": {
+         "worst": 5.766045079391413,
+         "passed": true
+        }
+       },
+       "fig_6b_detector": 1.0267715679899947
+      }
+     },
      "now_pass": [
       "Fig. 6c Lens 1 only"
      ],

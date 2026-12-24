@@ -1,14 +1,20 @@
 """Tests for the reproduction's design file builder and objective transmission (#28)."""
 
 import math
+from dataclasses import replace
 
+import numpy as np
 import pytest
 from raycrafter import Bench
 from raycrafter.core import user_parts
+from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
+from raycrafter.core.transmission import compute_transmission
 
 from phantom_tools.paper import load_setup
+from reproduction import coating_angle_error
 from reproduction import objective_transmission as transmission
 from reproduction import zinter_levene_design as design
+from reproduction.coating_angle_error import angle_error, film_reflectance
 
 
 def test_positions_follow_the_setup_file():
@@ -201,30 +207,152 @@ def test_build_matches_the_committed_file(bench):
     )
 
 
-def test_fresnel_known_values():
-    assert transmission.fresnel_reflectance(1.0, 1.5) == pytest.approx(0.04)
-    # A quarter-wave MgF2 layer on n 1.52: ((1.52 - 1.38^2) / (1.52 + 1.38^2))^2
-    assert transmission.quarter_wave_reflectance(1.0, 1.52, 1.38) == pytest.approx(
-        0.01261, abs=1e-5
-    )
-    assert transmission.surface_reflectance(1.0, 1.0, coated=True) == 0.0
-    # Cemented faces stay bare when coated
-    assert transmission.surface_reflectance(1.5, 1.7, coated=True) == pytest.approx(
-        transmission.fresnel_reflectance(1.5, 1.7)
+# ------------------------------------------------------------------ the stated coatings (#45, #99)
+
+
+def test_the_designs_carry_the_stated_coatings(bench):
+    """MgF2 on every objective lens, the vendor's limit on Lens 1, a bare window."""
+    bench.choose_design(design.CONFIGURATIONS[0].name)
+    state = bench.state()
+    stated = transmission.stated_coatings()
+    by_name = {element.name: element for element in state.elements}
+    for index in transmission.objective_elements(state)[:-1]:
+        coating = state.elements[index].coating
+        assert (coating.kind, coating.design_wavelength_nm) == ("MgF2", 520.0)
+    assert by_name[design.LENS_1_LABEL].coating.reflectance_percent == pytest.approx(
+        stated["lens_1"]["reflectance_percent"]
     )
 
 
-def test_objective_transmission_matches_raycrafter(bench):
-    """17 air-glass faces; the uncoated estimate equals RayCrafter's own surface transmission."""
+def test_transmission_of_a_hand_worked_singlet():
+    """One N-BK7 lens in air: (1 - R)^2 with R worked out by hand from the indices."""
+    from raycrafter import Bench
+    from raycrafter.core.lens_coating import make_coating
+
+    bench = Bench()
+    bench.add_lens("LA1805", 50.0)
+    state = bench.state()
+    fields = [replace(each, wavelength_nm=520.0) for each in state.fields]
+    # Not a catalogue part: RayCrafter takes a catalogue lens's coating from the catalogue
+    unknown_part = replace(state.elements[0], part_number="hand-worked singlet", vendor="")
+    state = replace(state, fields=fields, elements=[unknown_part])
+    n, layer = 1.5202, 1.3792  # at 520 nm: N-BK7 (Schott); MgF2, ordinary ray (Dodge 1984)
+    bare = ((n - 1.0) / (n + 1.0)) ** 2
+    quarter_wave = ((n - layer**2) / (n + layer**2)) ** 2
+    assert bare == pytest.approx(0.04261, abs=1e-5)
+    assert quarter_wave == pytest.approx(0.01246, abs=1e-5)
+    for coating, reflectance in (
+        (make_coating("Uncoated"), bare),
+        (make_coating("MgF2", 520.0), quarter_wave),
+        (make_coating("Fixed reflectance", reflectance_percent=0.6), 0.006),
+    ):
+        coated = transmission.with_coating(state, 0, coating)
+        surfaces = compute_transmission(coated, 0).lenses[0].surfaces
+        assert surfaces == pytest.approx((1.0 - reflectance) ** 2, abs=5e-5)
+
+
+def test_objective_transmission_agrees_with_the_estimate_it_replaces(bench):
+    """The estimate of #45 (own Fresnel sums, MgF2 index 1.38) gave 0.7866."""
+    bench.choose_design(design.CONFIGURATIONS[0].name)
+    result = transmission.objective_transmission(bench.state())
+    assert result["coated_faces"] == 17
+    assert result["coated"] == pytest.approx(0.7866, abs=0.003)
+    assert result["uncoated"] == pytest.approx(0.452, abs=0.001)
+
+
+def test_transmission_up_to_each_place_is_cumulative(bench):
+    bench.choose_design(design.CONFIGURATIONS[0].name)
+    state = bench.state()
+    shares = transmission.transmission_up_to(state)
+    names = [element.name for element in state.elements]
+    assert shares[0] == 1.0  # the coverslip, in front of the OFA, is left out
+    assert shares == sorted(shares, reverse=True)
+    lens_1 = names.index(design.LENS_1_LABEL)
+    assert shares[lens_1] / shares[lens_1 - 1] == pytest.approx(0.994**2, abs=2e-3)  # and glass
+    # The window is our assumption: in the stated set it passes everything
+    (window,) = transmission.pmt_windows(state)
+    assert shares[window] == shares[window - 1]
+    assumed = transmission.transmission_up_to(state, with_pmt_window=True)
+    assert assumed[window] / assumed[window - 1] == pytest.approx(0.931, abs=1e-3)
+
+
+def test_lens_2_has_the_reflectance_the_file_states(bench):
+    """RayCrafter takes it from its catalogue, so a pin move could change it unnoticed."""
+    bench.choose_design("1 Lens 2 only")
+    state = bench.state()
+    (lens_2,) = [i for i, each in enumerate(state.elements) if each.name == design.LENS_2_LABEL]
+    percent = transmission.stated_coatings()["lens_2"]["reflectance_percent"]
+    faces = [
+        surface.reflectance
+        for surface in compute_transmission(state, 0).surfaces
+        if surface.element_index == lens_2
+    ]
+    assert faces == pytest.approx([percent / 100.0] * 2)
+
+
+def test_objective_sensitivities(bench):
+    """MgF2 on the outer faces only: the uncoated objective with its last face, and no other,
+    coated. Another design wavelength hardly matters."""
     bench.choose_design(design.CONFIGURATIONS[0].name)
     state = bench.state()
     result = transmission.objective_transmission(state)
-    assert result["air_glass_surfaces"] == 17
-    surfaces, glass = transmission.raycrafter_lens_transmission(state)
-    assert result["uncoated"] == pytest.approx(surfaces, rel=1e-6)
-    assert 0.75 < result["mgf2_single_layer"] < 0.82
+    outer = transmission.outer_faces_only(state)
+    # The last face reflects at least bare glass's 4 % and at most 8 %, and MgF2 about 1 %
+    assert 1.03 < outer / result["uncoated"] < 1.09
+    back = transmission.objective_elements(state)[-1]
+    at_550 = transmission.transmission_up_to(transmission.with_objective_coating(state, 550.0))
+    assert result["coated"] - 0.01 < at_550[back] < result["coated"]
 
 
-def test_transmission_product():
-    indices = [(1.0, 1.5), (1.5, 1.0)]
-    assert transmission.transmission(indices, coated=False) == pytest.approx(0.96**2)
+# --------------------------------------------------------------- loss at the real angles (#99)
+
+
+def test_film_reflectance_known_values():
+    """Normal incidence: the quarter-wave formula. Bare glass: Fresnel at Brewster's angle."""
+    quarter_wave_phase = 2.0 * np.pi / (4.0 * 1.38)
+    s, p = film_reflectance(1.0, 1.38, 1.52, np.array([1.0]), quarter_wave_phase)
+    expected = ((1.52 - 1.38**2) / (1.52 + 1.38**2)) ** 2
+    assert s[0] == pytest.approx(expected, abs=1e-9) and p[0] == pytest.approx(expected, abs=1e-9)
+
+    brewster = np.cos(np.arctan(1.5))
+    s, p = film_reflectance(1.0, 1.0, 1.5, np.array([brewster]), 0.0)
+    assert p[0] == pytest.approx(0.0, abs=1e-12)
+    assert s[0] == pytest.approx(((1 - 1.5**2) / (1 + 1.5**2)) ** 2, abs=1e-12)
+
+
+@pytest.fixture
+def singlet():
+    """One lens as the objective of a small synthetic phantom."""
+    bench = Bench()
+    bench.set_finite_object(True)
+    bench.add_lens("LA1805", 25.0)
+    state = bench.state()
+    fields = [replace(each, wavelength_nm=520.0) for each in state.fields]
+    lens = replace(state.elements[0], is_back_aperture=True)
+    state = replace(state, fields=fields, elements=[lens])
+    return state, TissuePhantom("thin", 1e6, 0.9, 1.0), Emitter("disc", 1.0, depth_um=1.0)
+
+
+def test_real_angle_loss_through_a_singlet(singlet):
+    """Collected rays near the axis lose what they would at normal incidence; none loses less
+    than nothing, and the mean is near 1."""
+    state, phantom, emitter = singlet
+    found = angle_error(state, phantom, emitter, 520.0, photons=20_000)
+    assert found["rays"] > 50
+    assert 0.0 < found["largest_angle_deg"] < 90.0
+    assert found["ratio_lowest_ray"] <= found["ratio_mean"] == pytest.approx(1.0, abs=0.05)
+
+
+def test_real_angle_loss_stops_if_the_rays_differ_from_raycrafters(singlet, monkeypatch):
+    state, phantom, emitter = singlet
+    real_trace = coating_angle_error.objective_trace
+
+    def one_ray_changed(*arguments, **keywords):
+        trace = real_trace(*arguments, **keywords)
+        collected = trace.collected.copy()
+        collected[0] = not collected[0]
+        return replace(trace, collected=collected)
+
+    monkeypatch.setattr(coating_angle_error, "objective_trace", one_ray_changed)
+    with pytest.raises(RuntimeError, match="the two traces differ"):
+        angle_error(state, phantom, emitter, 520.0, photons=20_000)

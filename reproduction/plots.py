@@ -11,9 +11,10 @@ One figure per figure of the paper, as small multiples: one panel per curve, eac
   over an x range, the worst value in it), with ±tolerance shaded.
 
 Each panel's PASS/FAIL and worst difference are the rows of ``acceptance.acceptance_rows`` (the
-verdicts) and ``acceptance.extra_rows`` (extras, in grey), never typed in. The "× T(MgF₂)" curves
-(#45) are dashed and labelled "calibrated, not independent": they are in no verdict. The overview
-figure shows every check as its worst difference over its tolerance, grouped by figure.
+verdicts), ``acceptance.coated_rows`` and ``acceptance.independent_rows`` (extras, in grey), never
+typed in. The dashed curves are ours with the paper's stated coatings in (#99): in no verdict while
+``acceptance.COATED_IS_PRIMARY`` is off. The overview figure shows every check as its worst
+difference over its tolerance, grouped by figure.
 """
 
 from __future__ import annotations
@@ -48,7 +49,7 @@ FAIL_COLOUR = "#a32a2a"
 PASS_MARKER = "o"
 FAIL_MARKER = "X"
 GRID = {"color": "#e7e7e7", "linewidth": 0.6}
-CALIBRATED_LABEL = "ours × T(MgF₂): calibrated, not independent (#45; in no verdict)"
+COATED_LABEL = "ours, stated coatings in (#99; extra, normal incidence)"
 INDEPENDENT_COLOUR = COLOURS[5]
 INDEPENDENT_LABEL = "ours × T(Evident): manufacturer's curve ±1 point (#73; extra)"
 FIGURE_ORDER = ("5a", "5b", "6b", "6c")
@@ -197,7 +198,7 @@ def _ours(axes, x, values, errors):
     axes.plot(x, values, color=OURS, linewidth=2)
 
 
-def _calibrated(axes, x, values):
+def _coated(axes, x, values):
     axes.plot(x, values, color=OURS, linewidth=1.3, linestyle=(0, (4, 2)))
 
 
@@ -301,9 +302,7 @@ def _badge(prefix: str, row: dict, is_verdict: bool = True) -> tuple[str, str]:
     return verdict_text(row, prefix), colour
 
 
-def _legend(
-    figure, tolerance=True, calibrated=False, extra_handles=(), columns=3, independent=False
-):
+def _legend(figure, tolerance=True, coated=False, extra_handles=(), columns=3, independent=False):
     """One legend for the figure, under it."""
     handles = [
         Line2D([], [], color=OURS, linewidth=2, label="ours (RayCrafter), ±1 SE band"),
@@ -318,9 +317,9 @@ def _legend(
             Line2D([], [], color=FAIL_COLOUR, marker=FAIL_MARKER, linestyle="none",
                    label="ours − paper outside tolerance"),
         ]  # fmt: skip
-    if calibrated:
+    if coated:
         handles.append(
-            Line2D([], [], color=OURS, linewidth=1.3, linestyle=(0, (4, 2)), label=CALIBRATED_LABEL)
+            Line2D([], [], color=OURS, linewidth=1.3, linestyle=(0, (4, 2)), label=COATED_LABEL)
         )
     if independent:
         handles.append(
@@ -405,24 +404,20 @@ def fig_5a(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                 trend = f"Fig. 5a OFA rises, then plateaus after 2 l_s, l_s {nominal} µm"
             else:
                 trend = f"Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s {nominal} µm"
-                _, calibrated, _ = acceptance.curve(run, acceptance.EXTRA_OBA_KEY, "emitted")
-                _calibrated(main, depths / l_s, calibrated)
+                coated_place = place + acceptance.COATED_SUFFIX
+                _coated(main, depths / l_s, acceptance.curve(run, coated_place, "emitted")[1])
                 _independent(main, depths / l_s, run, place)
                 independent_row = row_named(
                     extras, f"Fig. 5a OBA{acceptance.INDEPENDENT_SUFFIX}, l_s {nominal} µm"
                 )
-                label_at = 6.0  # depth / l_s, clear of the digitised points at 0, 2-3 and 10
-                main.annotate(
-                    "× T: calibrated,\nnot independent", fontsize=7, color=OURS, va="top",
-                    xy=(label_at, np.interp(label_at * l_s, depths, calibrated)), ha="center",
-                    xytext=(0, -5), textcoords="offset points",
-                )  # fmt: skip
             lines = [_badge("", point_row), _badge("trend: ", row_named(rows, trend))]
             if place != "OFA":
+                coated_row = row_named(extras, point_row["check"] + acceptance.COATED_SUFFIX)
+                lines.append(_badge("extra, coated: ", coated_row, is_verdict=False))
                 lines.append(_badge("extra × T(Evident): ", independent_row, is_verdict=False))
-            _heading(main, f"{place}, l_s {l_s:g} µm (paper's {nominal})", lines, reserve=3)
+            _heading(main, f"{place}, l_s {l_s:g} µm (paper's {nominal})", lines, reserve=4)
     _axis_labels(panels, 3, 2, "depth / l_s", "% of all light emitted")
-    _legend(figure, calibrated=True, independent=True)
+    _legend(figure, coated=True, independent=True)
     _title(figure, "Fig. 5a: light at the OFA (top) and the OBA (bottom)", results)
     return _save(figure, path, [residual for _, residual in panels], differences, tolerance)
 
@@ -493,15 +488,17 @@ def fig_6b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
         lines = [_badge("", point_row)]
         if place == "Detector":
             lines.append(_badge("parallel to the OBA: ", parallel))
-        if place != "OFA":  # behind the objective: times its estimated transmission
-            calibrated = acceptance.curve(run, place + acceptance.TRANSMISSION_SUFFIX, "emitted")
-            _calibrated(main, depths, calibrated[1])
+        if place != "OFA":  # behind the objective: with the paper's coatings in
+            coated_place = place + acceptance.COATED_SUFFIX
+            _coated(main, depths, acceptance.curve(run, coated_place, "emitted")[1])
+            coated_row = row_named(extras, point_row["check"] + acceptance.COATED_SUFFIX)
+            lines.append(_badge("extra, coated: ", coated_row, is_verdict=False))
             _independent(main, depths, run, place)
             independent_row = row_named(extras, f"Fig. 6b {place}" + acceptance.INDEPENDENT_SUFFIX)
             lines.append(_badge("extra × T(Evident): ", independent_row, is_verdict=False))
-        _heading(main, place, lines, reserve=3)
+        _heading(main, place, lines, reserve=4)
     _axis_labels(panels, 3, 2, "depth (µm)", "% of all light emitted")
-    _legend(figure, calibrated=True, independent=True)
+    _legend(figure, coated=True, independent=True)
     l_s = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)["l_s_um"]
     _title(figure, f"Fig. 6b: each place of the Optimised path, l_s {l_s:g} µm", results)
     return _save(figure, path, [residual for _, residual in panels], differences, tolerance)
@@ -535,7 +532,11 @@ def fig_6c(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
         if name in special:
             prefix, check = special[name]
             lines.append(_badge(prefix, row_named(rows, check)))
-        _heading(main, name, lines)
+        coated_place = "Detector" + acceptance.COATED_SUFFIX
+        _coated(main, depths, acceptance.curve(run, coated_place, "oba")[1])
+        coated_row = row_named(extras, point_row["check"] + acceptance.COATED_SUFFIX)
+        lines.append(_badge("extra, coated: ", coated_row, is_verdict=False))
+        _heading(main, name, lines, reserve=3)
         all_main.plot(depths, values, color=colour, linewidth=2, label=name)
         _digitised(all_main, entry["points"], colour=colour)
     ordering = row_named(rows, "Fig. 6c ordering of the five configurations")
@@ -549,7 +550,7 @@ def fig_6c(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                                  ncol=3, bbox_to_anchor=(0.0, 1.0), borderaxespad=0.0)  # fmt: skip
     legend.set_in_layout(False)  # it fits under the panel: keep the panel as wide as the others
     _axis_labels(panels[:5], 3, 2, "depth (µm)", "% of the OBA's light")
-    _legend(figure)
+    _legend(figure, coated=True)
     _title(figure, "Fig. 6c: photocathode / OBA for the five configurations, l_s 97.9 µm", results)
     return _save(figure, path, [residual for _, residual in panels[:5]], differences, tolerance)
 
@@ -754,9 +755,12 @@ def draw_all(results: dict, digitised: dict, folder: Path) -> list[Path]:
     """Every figure, as ``<mode>_*.png`` in ``folder`` (the overview first); return the files."""
     mode = results["mode"]
     rows = acceptance.acceptance_rows(results, digitised)
-    extras = acceptance.extra_rows(results, digitised) + acceptance.independent_rows(
-        results, digitised
+    extras = (
+        acceptance.extra_rows(results, digitised)
+        + acceptance.coated_rows(results, digitised)
+        + acceptance.independent_rows(results, digitised)
     )
+    results = acceptance.primary_results(results)  # the main curves are the verdict's
     paths = [overview(results, rows, folder / f"{mode}_overview.png")]
     for name, draw in (
         ("fig_5a", fig_5a), ("fig_5b", fig_5b), ("fig_6b", fig_6b), ("fig_6c", fig_6c),

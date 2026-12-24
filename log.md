@@ -744,3 +744,30 @@ differences: the glass lines carry n_d and V_d; there are part-name comments (`C
 parameter 2 (1) is written in full precision; and in `paraxial_design1` the aspheric parameter 2 of
 surface 9 is at the end of its block, not just after `TYPE`. Zemax is expected to read the new text the same; no Zemax
 run has shown it.
+
+## 2026-12-24: WP5: the paper's stated coatings as extra rows (#99; proposed, awaiting Rob)
+**Decision (proposed):** the checks are also run with the coatings the paper states, and nothing else:
+each place times the transmission up to it, from RayCrafter. MgF2 on the objective is one quarter-wave
+layer at 520 nm on the 17 air-glass faces; Lens 1 is at OptoSigma's limit for A55 (0.6 % a face); Lens
+2 is at Thorlabs' limit (0.5 %). The rows have their own PASS/FAIL and are outside the verdict. **For
+Rob to decide:** whether they become the verdict (`acceptance.COATED_IS_PRIMARY`, off; flipping it
+also needs the labels in `reproduction/README.md` changed).
+**What it does:** full run in focus, 9 of 30 checks fail instead of 17; patent WD, 7 instead of 15.
+Every check gained is in Figs 5a and 6b. No Fig. 6c check of the primary designs is fixed in any run,
+and Optimised and Lens 1 only get worse. `sensitivity_fig6c_summary.json` has the same sets for the
+replacement designs of #98 (`with_losses`, from their runs at RayCrafter b8c2c28e); it chooses none.
+**Our assumptions, shown apart as sensitivities:** (1) a bare fused-silica window at every PMT (passes
+93.1 %; the paper mentions none; the HC125's is given the H7422's value): 10 fail in focus, 8 with
+patent WD, where Fig. 6c Optimised goes from PASS (-1.5) to FAIL (-7.5). (2) That every air-glass face
+is coated is our reading of "all lenses": with the objective's outer faces only (one face, as the
+front one is in water) it passes 47.6 %, not 78.8 %, and 17 fail in focus. (3) Lens 1 at its vendor's
+theoretical curve (0.09 %), or the MgF2 designed for 550 nm (78.5 %): the counts do not change.
+**Why:** the paper's model had its coatings in, so the geometric shares compare unlike things behind
+the objective. The window was in the coated rows at first; it was moved out because the paper does not
+state it (review of PR #106), not for its effect on the agreement. Normal incidence is RayCrafter's
+(raycrafter#540 is open); at the real angles the objective passes 1 to 3 % less of the light it
+collects (`coating_angle_error.py`). Evident's curve (#73) stays as the independent check.
+**Rejected:** the home-made estimate of #45 (0.787 against RayCrafter's 0.788; kept as a test);
+applying the real-angle factor to the rows (our own calculation, not RayCrafter's).
+**Would supersede, if Rob agrees:** the 2026-12-07 "WP5 objective transmission" entry, for how T is
+worked out.

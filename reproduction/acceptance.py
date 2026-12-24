@@ -50,8 +50,14 @@ FIG_5A_PLACES = ("OFA", "OBA")
 FIG_6B_PLACES = ("OFA", "OBA", "Dichroic", "Lens 1", "Lens 2", "Detector")
 FIG_6C_CURVES = ("Optimised", "Lens 2 only", "HC125", "Lens 1 only", "No lenses")
 PRIMARY_DESIGN = "0 Optimised (paper)"
-TRANSMISSION_SUFFIX = " x T (MgF2)"  # a place's light times the objective's estimated transmission
-EXTRA_OBA_KEY = "OBA" + TRANSMISSION_SUFFIX
+# The set-up with the coatings the paper states (#99): each place times the transmission up to it.
+# Other sets (an assumed window, ...) are sensitivities, in coating_effects.py.
+COATED_SUFFIX = " (coated)"
+TRANSMISSION_KEY = "transmission_to_place"
+# The verdict (``acceptance_rows``) is computed from the geometric shares. True computes it from the
+# coated ones instead: the stated coatings only. Rob decides (log.md, #99), and some labels would
+# need changing with it (the README's More detail lists them).
+COATED_IS_PRIMARY = False
 # The manufacturer's transmission of the objective (#73): a place's light times its value at the
 # reading, or at the low / high end of its uncertainty.
 INDEPENDENT_FILE = Path(__file__).with_name("objective_transmission_independent.json")
@@ -85,23 +91,70 @@ def curve(run: dict, place: str, normalisation: str) -> tuple[np.ndarray, np.nda
     """(depths um, values %, standard errors %) at a place.
 
     ``normalisation`` is "emitted" (share of all light emitted) or "oba" (of the OBA's light).
-    A place ending in TRANSMISSION_SUFFIX is that place times the objective's estimated MgF2
-    transmission (``run`` must hold ``objective_transmission_mgf2``).
+    A place ending in COATED_SUFFIX is that place times the transmission up to it, and one ending
+    in INDEPENDENT_SUFFIX times the manufacturer's transmission of the objective; both start from
+    the geometric share, also in a run of ``coated_results``.
     """
     depths = np.asarray(run["depths_um"], dtype=float)
     for suffix in (INDEPENDENT_SUFFIX, *INDEPENDENT_END_SUFFIXES.values()):
         if place.endswith(suffix):
             factor = independent_transmission_factor(suffix)
-            values, errors = curve(run, place[: -len(suffix)], normalisation)[1:]
+            geometric = run.get("geometric", run)
+            values, errors = curve(geometric, place[: -len(suffix)], normalisation)[1:]
             return depths, values * factor, errors * factor
-    if place.endswith(TRANSMISSION_SUFFIX):
-        factor = run["objective_transmission_mgf2"]
-        values, errors = curve(run, place[: -len(TRANSMISSION_SUFFIX)], normalisation)[1:]
-        return depths, values * factor, errors * factor
+    if place.endswith(COATED_SUFFIX):
+        return curve(
+            _coated_run(run, TRANSMISSION_KEY), place[: -len(COATED_SUFFIX)], normalisation
+        )
     entry = run["places"][place]
     values = 100.0 * np.asarray(entry[f"fraction_of_{normalisation}"], dtype=float)
     errors = 100.0 * np.asarray(entry[f"se_of_{normalisation}"], dtype=float)
     return depths, values, errors
+
+
+def _coated_run(run: dict, transmission_key: str) -> dict:
+    """A run with every share times the transmission up to its place (the run itself if that is
+    already done); the geometric one is kept as ``geometric``."""
+    if "geometric" in run:
+        return run
+    transmission = run[transmission_key]
+    places = {}
+    for place, entry in run["places"].items():
+        behind_oba = transmission[place] / transmission.get("OBA", 1.0)
+        factors = {"emitted": transmission[place], "oba": behind_oba}
+        places[place] = {
+            **entry,
+            **{
+                f"{quantity}_of_{name}": [
+                    factor * value for value in entry[f"{quantity}_of_{name}"]
+                ]
+                for name, factor in factors.items()
+                for quantity in ("fraction", "se")
+            },
+        }
+    return {**run, "places": places, "geometric": run}
+
+
+def coated_results(results: dict, transmission_key: str = TRANSMISSION_KEY) -> dict:
+    """The results as the paper states its set-up: with the coatings' losses in (#99).
+
+    A share of all light emitted is multiplied by the transmission from the objective's front face
+    up to the place; a share of the OBA's light (Fig. 6c) by the part of it behind the OBA. Fig. 5b,
+    a ratio at a plane with no glass behind the OBA, does not change.
+    """
+    runs = [_coated_run(run, transmission_key) for run in results["runs"]]
+    return {**results, "runs": runs}
+
+
+def primary_label() -> str:
+    """What to say after a count of the verdict's checks: "" for the geometric shares, or that
+    they are coated."""
+    return " (coated as the paper states)" if COATED_IS_PRIMARY else ""
+
+
+def primary_results(results: dict) -> dict:
+    """The results the verdict is computed from: geometric, or coated if COATED_IS_PRIMARY."""
+    return coated_results(results) if COATED_IS_PRIMARY else results
 
 
 def independent_transmission() -> dict:
@@ -260,11 +313,10 @@ def fig_5a_rows(
 
 
 def fig_6b_rows(
-    results: dict, digitised: dict, extra: bool = False, suffix: str = TRANSMISSION_SUFFIX
+    results: dict, digitised: dict, extra: bool = False, suffix: str = ""
 ) -> list[dict]:
     """Fig. 6b: each place, share of all light emitted, l_s 100 µm, the Optimised path; with
-    ``extra`` every place behind the OFA times the objective's transmission (``suffix``: the
-    MgF2 estimate by default)."""
+    ``extra`` only the places behind the OFA, times a transmission (``suffix``)."""
     rows = []
     for entry in _figure(digitised, "6b"):
         place = entry["place"]
@@ -430,7 +482,13 @@ def fig_5b_rows(results: dict, digitised: dict, whole_curves: bool = False) -> l
 
 
 def acceptance_rows(results: dict, digitised: dict) -> list[dict]:
-    """Every WP5 check, failures first (then in figure order)."""
+    """The verdict: every WP5 check on ``primary_results``, failures first (then in figure
+    order)."""
+    return every_check(primary_results(results), digitised)
+
+
+def every_check(results: dict, digitised: dict) -> list[dict]:
+    """The 30 checks on these results as they are, failures first."""
     rows = (
         fig_5a_rows(results, digitised)
         + fig_5b_rows(results, digitised)
@@ -442,14 +500,25 @@ def acceptance_rows(results: dict, digitised: dict) -> list[dict]:
     return sorted(rows, key=lambda row: row["passed"])  # stable: figure order kept
 
 
+def coated_rows(
+    results: dict, digitised: dict, transmission_key: str = TRANSMISSION_KEY
+) -> list[dict]:
+    """Extra, labelled rows: the checks with the paper's stated coatings in (#99), failures first.
+
+    The same checks and tolerances as the verdict, on ``coated_results``. The ones the coatings do
+    not touch (the OFA's, and Fig. 5b) are left out: they are the same in both.
+    """
+    rows = every_check(coated_results(results, transmission_key), digitised)
+    return [
+        {**row, "check": row["check"] + COATED_SUFFIX, "extra": True}
+        for row in rows
+        if " OFA" not in row["check"] and not row["check"].startswith("Fig. 5b")
+    ]
+
+
 def extra_rows(results: dict, digitised: dict) -> list[dict]:
-    """Not verdicts: the places behind the OFA times the objective's estimated MgF2
-    transmission (#45), and every Fig. 5b point."""
-    return (
-        fig_5a_rows(results, digitised, EXTRA_OBA_KEY, extra=True)
-        + fig_6b_rows(results, digitised, extra=True)
-        + fig_5b_rows(results, digitised, whole_curves=True)
-    )
+    """Not verdicts: every digitised Fig. 5b point."""
+    return fig_5b_rows(results, digitised, whole_curves=True)
 
 
 def independent_rows(results: dict, digitised: dict) -> list[dict]:
@@ -503,7 +572,9 @@ def independent_rows(results: dict, digitised: dict) -> list[dict]:
 
 
 def sensitivity_rows(results: dict, digitised: dict) -> list[dict]:
-    """Every design against its Fig. 6c curve: worst and RMS difference (points)."""
+    """Every design against its Fig. 6c curve: worst and RMS difference (points), on
+    ``primary_results``."""
+    results = primary_results(results)
     entries = {entry["configuration"]: entry for entry in _figure(digitised, "6c")}
     rows = []
     for run in results["runs"]:

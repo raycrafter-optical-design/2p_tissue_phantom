@@ -1,0 +1,46 @@
+{
+  "wavelength_nm": 520.0,
+  "objective": {
+    "coating": "MgF2",
+    "design_wavelength_nm": 520.0,
+    "provenance": "stated (the coating); our reading (which faces have it); assumed (one quarter-wave layer, and its design wavelength)",
+    "source": "Zinter & Levene 2011, section 2.1: \"The spatial dimensions, curvature, and physical properties of all lenses and the objective front and rear apertures, including broadband anti-reflective magnesium fluoride (MgF2) coatings, were modeled in Zemax to match the objective used experimentally.\"",
+    "note": "That every air-glass face is coated is our reading of \"all lenses\". The paper gives neither the layer's thickness nor its design wavelength: we take a single layer, a quarter wave thick at the emission wavelength. Cemented faces and the front face in water are bare. Two sensitivity cases: the coating on the objective's outer faces only (one face, as the front one is in water), and a design wavelength of 550 nm.",
+    "design_wavelength_sensitivity_nm": 550.0
+  },
+  "lens_1": {
+    "part": "OptoSigma 011-2570-A55",
+    "coating": "Fixed reflectance",
+    "reflectance_percent": 0.6,
+    "reflectance_percent_curve": 0.090521,
+    "provenance": "stated (that it is AR coated, and the part number); the reflectance is the vendor's limit",
+    "source": "Zinter & Levene 2011, section 2.2: \"anti-reflective coated plano-convex lens (Lens 1)\"; OptoSigma, coating A55: \"Ravg<0.6% Per Surface\", 425-675 nm, BK7, normal incidence",
+    "page_url": "https://www.optosigma.com/quote-request/coatings",
+    "graph_url": "https://www.optosigma.com/media/quote-request/coatings/A55.pdf",
+    "graph_sha256": "71006f8a734292bd20d416dc69364ff8b9901a235b83140ba4cdc4690b03e93a",
+    "curve_url": "https://www.optosigma.com/media/quote-request/coatings/A55.csv",
+    "curve_sha256": "f969124a77c4f348ab979128c843e99ccf7924bf3d4fdf5a305fa27add785141",
+    "retrieved": "2026-12-24",
+    "how_read": "The limit from the title of the vendor's graph (A55.pdf). The curve's value is the 520 nm row of the vendor's table (A55.csv, percent reflected per surface), which the graph labels \"Theoretical Reference\". The limit is used, as RayCrafter uses Thorlabs' limit for Lens 2; the curve is the sensitivity case."
+  },
+  "lens_2": {
+    "part": "Thorlabs LA1805-A",
+    "reflectance_percent": 0.5,
+    "provenance": "stated (that it is AR coated, and the part number); the reflectance is the vendor's limit",
+    "source": "Zinter & Levene 2011, section 2.2; Thorlabs -A coating, average reflectance below 0.5 % per surface, 350-700 nm, as RayCrafter's catalogue has it (raycrafter/lenscatalog/thorlabs.py, read from thorlabs.com on 2026-11-29)",
+    "note": "RayCrafter takes this value from its own catalogue, not from here; a test checks that the two agree."
+  },
+  "dichroic": {
+    "transmission": 1.0,
+    "provenance": "not stated",
+    "source": "The paper gives no reflectance for the 680 LP dichroic, so no loss is taken there"
+  },
+  "not_stated": {
+    "pmt_window": {
+      "coating": "Uncoated",
+      "provenance": "our assumption, not stated: a sensitivity case, not in the stated set",
+      "source": "The paper does not mention a window. That the H7422 has one, of fused silica, is assumed (#39), and so is that it is bare",
+      "note": "In the sensitivity case every PMT has this window. The HC125's is not modelled in the design, so it is given the H7422 window's transmission: its glass (fused silica) and that it is bare are our assumption too."
+    }
+  }
+}

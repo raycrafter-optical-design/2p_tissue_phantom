@@ -147,6 +147,18 @@ def test_merging_with_the_committed_run():
         sensitivity.merged(committed, new)
 
 
+def test_replacements_with_the_surface_losses_in():
+    """Made-up losses, 0.8 behind the OBA: "with losses" is the same runs' share times 0.8."""
+    digitised = load_digitised()
+    (row,) = sensitivity.replacement_rows(synthetic_results(), digitised)  # the primary designs
+    assert set(row["with_losses"]) == {"stated", "stated_and_assumed_window"}
+    for losses in row["with_losses"].values():
+        # The paper's Lens 2 only is 67 % at most, and the synthetic runs follow it
+        assert losses["fig_6c"]["Lens 2 only"]["worst"] == pytest.approx(-0.2 * 67.0)
+        assert "Fig. 6c Lens 2 only" in losses["now_fail"]
+    assert row["fig_6c"]["Lens 2 only"]["passed"]
+
+
 def test_constant_factor_range():
     """Curves at twice the digitised values: any factor within the tolerance of a half will do."""
     digitised = load_digitised()

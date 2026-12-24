@@ -1,12 +1,14 @@
 """Tests for the WP5 acceptance evaluator, on synthetic results (#29)."""
 
 import copy
+import json
+import re
 
 import numpy as np
 import pytest
 
 from phantom_tools.paper import load_digitised, theta_f_deg
-from reproduction import acceptance
+from reproduction import acceptance, coating_effects, reproduce_zinter_levene
 
 
 def _midpoints(points, x_scale=1.0):
@@ -53,7 +55,7 @@ def synthetic_results():
                     places[entry["place"]] = _place(_on_grid(entry["points"], depths))
         runs.append(
             {"design": acceptance.PRIMARY_DESIGN, "paper_curve": "Optimised", "l_s_um": length,
-             "depths_um": depths, "places": places, "objective_transmission_mgf2": 0.5}
+             "depths_um": depths, "places": places}
         )  # fmt: skip
     for number, entry in enumerate(e for e in figures if e["figure"] == "6c"):
         oba = _on_grid(entry["points"], depths)
@@ -77,6 +79,10 @@ def synthetic_results():
                  "fraction_of_oba": list(np.interp(theta, xs, ys) / 100.0),
                  "se_of_oba": [0.001] * 4}
             )  # fmt: skip
+    for run in runs:  # made-up coatings: half the light through the objective, 0.8 behind it
+        for key in (coating_set.key for coating_set in coating_effects.ALL_SETS):
+            run[key] = {place: {"OFA": 1.0, "OBA": 0.5}.get(place, 0.4) for place in run["places"]}
+            run[key].setdefault("OBA", 0.5)
     return {"runs": runs, "fig_5b": fig_5b}
 
 
@@ -152,11 +158,86 @@ def test_rise_fails_the_fall_check():
     assert not row["passed"]
 
 
-def test_extra_rows_scale_the_oba():
-    rows = acceptance.extra_rows(synthetic_results(), load_digitised())
-    oba = next(row for row in rows if row["check"] == "Fig. 6b OBA x T (MgF2)")
-    assert oba["extra"] and not oba["passed"]
+def test_coated_rows_scale_each_place_by_its_own_transmission():
+    rows = {
+        row["check"]: row for row in acceptance.coated_rows(synthetic_results(), load_digitised())
+    }
+    assert all(row["extra"] for row in rows.values())
+    oba = rows["Fig. 6b OBA (coated)"]
+    assert not oba["passed"]
     assert oba["worst_difference_points"] == pytest.approx(-7.5)  # 0.5 x 15 % at 200 µm
+    # Fig. 6c is a share of the OBA's light: only the loss behind the OBA (0.8), not 0.4
+    results = synthetic_results()
+    run = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 97.9)
+    geometric = acceptance.curve(run, "Detector", "oba")[1]
+    coated = acceptance.curve(run, "Detector (coated)", "oba")[1]
+    assert np.allclose(coated, 0.8 * np.asarray(geometric))
+    # What the coatings do not touch is not repeated
+    assert not any("OFA" in check or check.startswith("Fig. 5b") for check in rows)
+
+
+def test_coatings_are_applied_once_and_the_geometric_shares_kept(synthetic_transmission):
+    results = synthetic_results()
+    coated = acceptance.coated_results(results)
+    again = acceptance.coated_results(coated)
+    run, first, second = (
+        acceptance.find_run(r, acceptance.PRIMARY_DESIGN, 97.9) for r in (results, coated, again)
+    )
+    for place in ("OBA (coated)", f"OBA{acceptance.INDEPENDENT_SUFFIX}"):
+        expected = acceptance.curve(run, place, "emitted")[1]
+        assert np.allclose(acceptance.curve(first, place, "emitted")[1], expected)
+        assert np.allclose(acceptance.curve(second, place, "emitted")[1], expected)
+
+
+def test_the_switch_is_off_and_selects_the_stated_coatings_only(monkeypatch):
+    results, digitised = synthetic_results(), load_digitised()
+    window = coating_effects.SENSITIVITIES[coating_effects.WINDOW]
+    for run in results["runs"]:  # a window that would fail everything behind the OBA
+        run[window.key] = {place: 1e-6 for place in run[window.key]}
+    assert acceptance.COATED_IS_PRIMARY is False and acceptance.primary_label() == ""
+
+    def failing():
+        rows = acceptance.acceptance_rows(results, digitised)
+        return sum(not row["passed"] for row in rows)
+
+    stated = coating_effects.effect(results, digitised, coating_effects.STATED).failing
+    assert failing() == coating_effects.geometric_failing(results, digitised) < stated
+    monkeypatch.setattr(acceptance, "COATED_IS_PRIMARY", True)
+    assert failing() == stated
+
+
+def test_with_the_switch_on_the_readme_count_says_coated(monkeypatch):
+    """The verdict's count must never be read as the geometric one."""
+    path = reproduce_zinter_levene.RESULTS_DIRECTORY / "zinter_levene_quick.json"
+    results = json.loads(path.read_text(encoding="utf-8"))
+    count = re.compile(r"\*\*\d+ of 30 checks fail(.*?)\.\*\*")
+    assert count.findall(reproduce_zinter_levene.readme_block(results, "x.json")) == [""]
+    monkeypatch.setattr(acceptance, "COATED_IS_PRIMARY", True)
+    labels = count.findall(reproduce_zinter_levene.readme_block(results, "x.json"))
+    assert labels and all("coated" in label for label in labels)
+
+
+def test_effects_list_every_check_that_flips():
+    """Made-up losses on results that follow the paper: checks break, none is fixed."""
+    results, digitised = synthetic_results(), load_digitised()
+    found = coating_effects.effect(results, digitised, coating_effects.STATED)
+    before = coating_effects.geometric_failing(results, digitised)
+    assert found.failing == before + len(found.broken) - len(found.fixed)
+    assert "Fig. 6b OBA" in [row["check"] for row in found.broken]
+    before_row, after_row = found.fig_6c["Optimised"]
+    # 0.8 of the paper's 68 % is 13.6 points low
+    assert before_row["passed"] and after_row["worst_difference_points"] == pytest.approx(-13.6)
+    assert "Optimised" in found.fig_6c_worse
+
+
+def test_wrong_pairs_are_read_from_the_ordering_detail():
+    row = {"passed": False, "detail": "0 µm: A / B, C / D; 200 µm: A / B"}
+    assert coating_effects.wrong_pairs(row) == [
+        "A / B at 0 µm",
+        "C / D at 0 µm",
+        "A / B at 200 µm",
+    ]
+    assert coating_effects.wrong_pairs({"passed": True, "detail": "all in order"}) == []
 
 
 def test_find_run_needs_an_exact_l_s():
