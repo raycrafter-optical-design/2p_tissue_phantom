@@ -17,8 +17,15 @@ same for every check (``category_of``; proposed, awaiting Rob):
   air-glass face of the objective. ``outer_faces`` in the JSON says which checks rest on that;
 - **tested, not demonstrated**: it passes only in a run with something the paper does not state
   (the focus, the window, an aperture's place), or a test outside the checks can make the difference
-  (Fig. 5b's lens rims, #100, for the one l_s traced). That shows what could cause it, not what did;
+  (Fig. 5b's lens rims, #100, counted for l_s 100 only: see the note below). That shows what could
+  cause it, not what did;
 - **unexplained**: no committed full run passes it, or no test was made.
+
+Since #111 the rim test exists for l_s 50 and 75 too, with the same outcome as at l_s 100 (Ø38
+matched, the narrower circles not). ``category_of`` still counts it for l_s 100 only, so the three
+Fig. 5b checks are split 1 "tested" and 2 "unexplained" on the same evidence. Whether all three
+are "tested" (6 and 3) or, by #111's stricter criterion, all "unexplained" (3 and 6) is Rob's to
+decide with the rule itself (#110).
 
 Only full runs count: at quick settings a check near its limit can pass by chance.
 
@@ -127,7 +134,9 @@ DICHROIC_2_APERTURE = (
     f"Dichroic 2's Ø{design.DICHROIC_2_DIAMETER_MM:g} clear aperture is inferred (the paper states "
     "25.4 × 36 mm)"
 )
-FIG_5B_TRACED = "Fig. 5b Ø38 at 1000 µm, l_s 100 µm"  # the only l_s with Zemax rays (#100)
+FIG_5B_TRACED = (
+    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm"  # the rim test of #100; l_s 50 and 75 are in #111
+)
 FIG_5B_L_S_UM = (50, 75, 100)
 # What the paper does not state that bears on a check: ids of the audit's "not_stated" list
 NOT_STATED = {
@@ -409,8 +418,9 @@ def _rims_evidence(check: str, worst: float, rims: dict) -> str:
         l_s = check.split("l_s ")[1].removesuffix(" µm")
         paper = rims["paper_digitised_by_l_s_um"][l_s]
         return (
-            f"Ø38 holds {paper + worst:.1f} % in ours and {paper:g} % in the paper. Not tested at "
-            "this l_s: Zemax rays were traced for l_s 100 µm only."
+            f"Ø38 holds {paper + worst:.1f} % in ours and {paper:g} % in the paper. Zemax rays at "
+            "this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower "
+            "circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md)."
         )
     return (
         "Clear lens-rim annuli and edges inside the objective can make such a tail: in our Zemax "

@@ -10,7 +10,7 @@ Written by `python -m phantom_tools.zemax.z3_fig5b` from `fig5b.json` (RayCrafte
 - A barrel would change little (without light beside a lens: 92.4 %), and so would another cut at the OBA's plane (Ø13 to Ø21: 90.3 to 91.9 %).
 - The scene has total reflection but no partial reflections (ghosts).
 - Its water is absorbing outside the front lens, so the flat annulus around that lens (#34) is not tested.
-- T1 covers l_s 97.9 µm only, from one seed; l_s 50 and 75 were not traced.
+- T1 covers l_s 97.9 µm only, from one seed; l_s 50 and 75 are in `lengths.md` (#111).
 
 ## T1: light that does not follow the imaging path (l_s 97.9 µm only)
 

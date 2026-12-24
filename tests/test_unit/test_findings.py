@@ -69,7 +69,8 @@ def test_every_run_is_at_one_raycrafter_commit(committed):
 
 
 def test_fig_5b_rows_quote_their_own_digitised_value(committed):
-    """The digitised 87, 90 and 92 % inside Ø38; only l_s 100 µm was traced in Zemax (#100)."""
+    """The digitised 87, 90 and 92 % inside Ø38; the rim test counts for l_s 100 µm only (#100;
+    #111 traced the others)."""
     rows = {e["check"]: e for e in committed["findings"] if e["check"].startswith("Fig. 5b")}
     for l_s, percent in ((50, 87), (75, 90), (100, 92)):
         entry = rows[f"Fig. 5b Ø38 at 1000 µm, l_s {l_s} µm"]

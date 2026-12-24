@@ -346,7 +346,7 @@ def _conclusion(results: dict) -> list[str]:
         "- The scene has total reflection but no partial reflections (ghosts).",
         "- Its water is absorbing outside the front lens, so the flat annulus around that lens "
         "(#34) is not tested.",
-        "- T1 covers l_s 97.9 µm only, from one seed; l_s 50 and 75 were not traced.",
+        "- T1 covers l_s 97.9 µm only, from one seed; l_s 50 and 75 are in `lengths.md` (#111).",
         "",
     ]
 
