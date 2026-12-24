@@ -19,8 +19,8 @@ Hypotheses (designs 13-36 of ``zinter_levene_design``):
 
 Designs 0-12, the other two scattering lengths and Fig. 5b come from the committed runs of
 ``reproduce_zinter_levene`` (same seeds). Only the new designs are run here, with design 0 again to
-check that the committed runs still hold: all of them at quick settings, and FULL_DESIGNS, those
-that decide a hypothesis, at full settings. The footprint and the focus scan are at quick settings.
+check that the committed runs still hold, at quick and at full settings. The footprint and the
+scans are at quick settings.
 
 It writes, in ``results/``, ``sensitivity_fig6c_<name>.json``:
 
@@ -28,8 +28,6 @@ It writes, in ``results/``, ``sensitivity_fig6c_<name>.json``:
 - ``footprint``: the light at the photocathode, with ``cathode_geometry``'s hand calculation;
 - ``focus_scan`` and ``dichroic_plane``: H5, at the photocathode and, as Fig. 5b, at the dichroic;
 - ``acceptance_angle``: H8;
-- ``pin_check``: PIN_CHECK_DESIGNS run again at the RayCrafter commit now pinned, to compare with
-  the runs above if those were made at an earlier one;
 - ``summary``: the tables;
 
 and the plots ``plots/sensitivity_fig6c_*.png``.
@@ -100,16 +98,10 @@ for _index, _place in enumerate(design.DICHROIC_2_PLACES_MM):
 REPLACEMENTS["H7: HC125 close to the OBA"] = {"HC125": 35}
 REPLACEMENTS["H7: Lens 2 only close to the OBA"] = {"Lens 2 only": 36}
 REPLACEMENTS["H7: both close to the OBA"] = {"HC125": 35, "Lens 2 only": 36}
-QUICK_DESIGNS = (0, *range(13, len(design.CONFIGURATIONS)))
-# The square cathode (H1), and the runs within a point of the tolerance; the other hypotheses miss
-# by tens of points, or change nothing, at quick settings already
-FULL_DESIGNS = (0, 13, 14, 15, 16, 19, 29, 32)
+RUN_DESIGNS = (0, *range(13, len(design.CONFIGURATIONS)))
 STEPS = (
-    "footprint", "focus_scan", "dichroic_plane", "acceptance_angle", "quick", "full", "pin_check",
+    "footprint", "focus_scan", "dichroic_plane", "acceptance_angle", "quick", "full",
 )  # fmt: skip
-# Design 0, and those a change in how rays are lost at a lens or a stop would show in first: Lens 2
-# only plano first (rays totally reflected at its convex back face) and HC125 close to the OBA
-PIN_CHECK_DESIGNS = (0, 19, 35)
 MAX_WORKERS = 2  # each holds a few hundred MB of rays
 FOOTPRINT_DESIGNS = (0, 1, 2, 3, 4, 12, 17, 18, 35, 36)
 FOOTPRINT_DEPTHS_UM = (0.0, 1000.0)
@@ -572,42 +564,23 @@ def merged(committed: dict, new: dict) -> dict:
     }
 
 
-def pin_check_rows(again: dict, before: dict[str, dict]) -> list[dict]:
-    """The pin check's runs against the same designs' quick runs (``before``, by mode; design 0's is
-    ``reproduce_zinter_levene``'s): the largest change of photocathode / OBA over the depths, in
-    points and in standard errors. The seeds are the same, so an unchanged RayCrafter gives 0."""
-    rows = []
-    for mode, runs in again["runs_by_mode"].items():
-        for run in runs:
-            old = acceptance.find_run(before[mode], run["design"], 100)
-            if old["depths_um"] != run["depths_um"] or old["photons"] != run["photons"]:
-                raise ValueError("The pin check and the quick runs have other depths or photons")
-            new_values, old_values, errors = (
-                100 * np.array(each["places"]["Detector"][key])
-                for each, key in (
-                    (run, "fraction_of_oba"), (old, "fraction_of_oba"), (old, "se_of_oba"),
-                )
-            )  # fmt: skip
-            change = np.abs(new_values - old_values)
-            is_primary = run["design"] == acceptance.PRIMARY_DESIGN
-            rows.append(
-                {
-                    "design": run["design"],
-                    "mode": mode,
-                    "before_pin": before[mode][
-                        "raycrafter_pin" if is_primary else "sensitivity_pin"
-                    ],
-                    "now_pin": again["raycrafter_pin"],
-                    "largest_change_points": float(np.max(change)),
-                    "largest_change_in_standard_errors": float(np.max(change / errors)),
-                    "at_0_um": [float(old_values[0]), float(new_values[0])],
-                    "at_1000_um": [
-                        float(values[run["depths_um"].index(1000.0)])
-                        for values in (old_values, new_values)
-                    ],
-                }
-            )
-    return rows
+def pins_text(committed_pin: str, sensitivity_pin: str) -> str:
+    """Which RayCrafter commit made the runs: one, or that of designs 0-12 and that of 13-36."""
+    if committed_pin == sensitivity_pin:
+        return f"RayCrafter {committed_pin[:8]} (every design)"
+    return f"RayCrafter {committed_pin[:8]} (designs 0-12), {sensitivity_pin[:8]} (13-36)"
+
+
+def every_design_results() -> dict[str, dict]:
+    """Each mode's results with all 37 designs, and the transmission up to each place (#99)."""
+    all_results = {}
+    for quick in (True, False):
+        for focus in FOCUSES:
+            mode = reproduce.mode_name(quick, focus)
+            new = json.loads(results_file(mode).read_text())
+            all_results[mode] = merged(committed_results(mode), new)
+            reproduce.add_run_transmissions(all_results[mode]["runs"])
+    return all_results
 
 
 def summarise(all_results: dict[str, dict], acceptance_angle: dict, dichroic_plane: dict) -> dict:
@@ -683,8 +656,8 @@ def markdown(summary: dict, footprints: list[dict], scan: dict) -> str:
             f"### {mode} ({block['photons_per_depth']} photons a depth, {block['replicates']} "
             "replicates)",
             "",
-            f"Designs 0-12: RayCrafter {block['committed_run_raycrafter_pin'][:8]} (committed "
-            f"runs); 13-36: {block['new_runs_raycrafter_pin'][:8]}. Largest standard error "
+            f"{pins_text(block['committed_run_raycrafter_pin'], block['new_runs_raycrafter_pin'])}. "
+            "Largest standard error "
             f"{max(block['largest_standard_error_points'].values()):.2f} points.",
             "",
             "Clue noticed after the fact, not evidence: one constant factor that brings both "
@@ -787,20 +760,6 @@ def markdown(summary: dict, footprints: list[dict], scan: dict) -> str:
         lines.append(f"| Focal plane {point['offset_um']:+g} µm | {' | '.join(cells)} |")
     lines += [
         "",
-        "### The RayCrafter commit now pinned against that of the runs above (quick)",
-        "",
-        "| Design | Mode | Before | Now | at 0 µm | at 1000 µm | Largest change (points) | in SE |",
-        "|" + "---|" * 8,
-    ]
-    for row in summary["pin_check"]:
-        cells = [f"{old:.2f} -> {new:.2f}" for old, new in (row["at_0_um"], row["at_1000_um"])]
-        lines.append(
-            f"| {row['design']} | {row['mode']} | {row['before_pin'][:8]} | {row['now_pin'][:8]} | "
-            f"{' | '.join(cells)} | {row['largest_change_points']:.4f} | "
-            f"{row['largest_change_in_standard_errors']:.3f} |"
-        )
-    lines += [
-        "",
         "### H8: the 22 degree acceptance as a cut at the photocathode (quick)",
         "",
         "| Design | Focus | Half-angle | at 0 µm | at 1000 µm | Worst | RMS | Within ±6 |",
@@ -853,20 +812,6 @@ def run_step(step: str) -> None:
                 step,
                 {**_header(photons), "depths_um": list(ACCEPTANCE_DEPTHS_UM), "runs": runs},
             )
-        elif step == "pin_check":
-            outputs = pool.map(
-                reproduce.run_phantom,
-                [main_phantom()] * len(FOCUSES),
-                [reproduce.depth_grid(True)] * len(FOCUSES),
-                [photons] * len(FOCUSES),
-                FOCUSES,
-                [PIN_CHECK_DESIGNS] * len(FOCUSES),
-            )
-            runs = {
-                reproduce.mode_name(True, focus): output["runs"]
-                for focus, output in zip(FOCUSES, outputs)
-            }
-            _write(step, {**_header(photons), "runs_by_mode": runs}, indent=None)
         else:
             quick = step == "quick"
             outputs = pool.map(
@@ -875,7 +820,7 @@ def run_step(step: str) -> None:
                 [reproduce.depth_grid(quick)] * len(FOCUSES),
                 [photons] * len(FOCUSES),
                 FOCUSES,
-                [QUICK_DESIGNS if quick else FULL_DESIGNS] * len(FOCUSES),
+                [RUN_DESIGNS] * len(FOCUSES),
             )
             for focus, output in zip(FOCUSES, outputs):
                 content = {"focus": reproduce.FOCUS_NOTES[focus], "runs": output["runs"]}
@@ -893,27 +838,17 @@ def main() -> None:
 
     from reproduction import sensitivity_fig6c_plots  # matplotlib only when drawing
 
-    all_results = {}
-    for quick in (True, False):
-        for focus in FOCUSES:
-            mode = reproduce.mode_name(quick, focus)
-            if results_file(mode).exists():
-                new = json.loads(results_file(mode).read_text())
-                all_results[mode] = merged(committed_results(mode), new)
-                reproduce.add_run_transmissions(all_results[mode]["runs"])
+    all_results = every_design_results()
     footprints = json.loads(results_file("footprint").read_text())
     scan = json.loads(results_file("focus_scan").read_text())
     acceptance_angle = json.loads(results_file("acceptance_angle").read_text())
     dichroic_plane = json.loads(results_file("dichroic_plane").read_text())
     summary = summarise(all_results, acceptance_angle, dichroic_plane)
-    pin_check = json.loads(results_file("pin_check").read_text())
-    summary["pin_check"] = pin_check_rows(pin_check, all_results)
     summary["raycrafter_pins"] = {
         "footprint": footprints["raycrafter_pin"],
         "focus_scan": scan["raycrafter_pin"],
         "dichroic_plane": dichroic_plane["raycrafter_pin"],
         "acceptance_angle": acceptance_angle["raycrafter_pin"],
-        "pin_check": pin_check["raycrafter_pin"],
     }
     _write("summary", summary)
     for path in sensitivity_fig6c_plots.draw_all(all_results, footprints, scan):

@@ -79,8 +79,9 @@ def _against_paper(all_results: dict, panels: dict[str, tuple[int, ...]], name: 
     figure.suptitle(
         f"{title} ({'full' if in_full else 'quick'} runs)\n"
         "black circles: paper, digitised (±1–2 points); shaded: ±6; not verdicts\n"
-        f"RayCrafter {by_focus['in_focus']['raycrafter_pin'][:8]} (designs 0–12), "
-        f"{by_focus['in_focus']['sensitivity_pin'][:8]} (13–36)",
+        + sensitivity.pins_text(
+            by_focus["in_focus"]["raycrafter_pin"], by_focus["in_focus"]["sensitivity_pin"]
+        ),
         fontsize=11,
     )
     return _save(figure, name)

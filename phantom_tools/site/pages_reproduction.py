@@ -23,6 +23,7 @@ from phantom_tools.site.frame import (
     tally,
 )
 from phantom_tools.site.reproduction_audit import audit_section
+from phantom_tools.site.reproduction_findings import findings_section
 from reproduction import acceptance, coating_effects, plots
 from reproduction.objective_transmission import stated_coatings
 from reproduction.reproduce_zinter_levene import transmission_text
@@ -289,8 +290,9 @@ def reproduction_page(context: SiteContext) -> Page:
         f"coatings in (T {transmission['coated']:.2f} for the objective) {coated_offsets}; Evident's "
         f"published transmission is {independent['transmittance_percent']:g} % (extra tables, not "
         "verdicts).</li>"
-        "<li><strong>Fig. 5b shape at 1000 µm:</strong> ours has no wide-angle tail; the paper's "
-        "is probably non-imaged light around the front lens.</li>"
+        "<li><strong>Fig. 5b shape at 1000 µm:</strong> ours has no wide-angle tail. Clear lens rims "
+        "inside the objective could make one of the paper's size (shown for l_s 100 only); the cause "
+        "is not demonstrated (" + issue_link(100) + ").</li>"
         "<li><strong>Paths behind the dichroic</strong> (Lens 2 only, HC125, Lens 1 only, and "
         "their order): the paper's model loses light there in something we do not model; Lens 2's "
         "orientation is not stated.</li>"
@@ -387,6 +389,7 @@ def reproduction_page(context: SiteContext) -> Page:
                     "WP5 reproduction: focus on the emitter",
                 ),
             ),
+            findings_section(context),
             section(
                 "variants",
                 "Variants and extras (not verdicts)",
@@ -412,7 +415,7 @@ def reproduction_page(context: SiteContext) -> Page:
                     f"{failing} without ({issue_link(99)}).</p>"
                     + more_detail(
                         "<p>The transmission is the central ray's, every face at normal incidence: "
-                        "RayCrafter has no loss per ray yet (raycrafter#540). "
+                        f"RayCrafter has no loss per ray yet ({issue_link(540, 'raycrafter')}). "
                         + inline_markdown(transmission_text(in_focus))
                         + " Lens 1 (OptoSigma A55) is at the vendor's limit, "
                         f"{lens_1['reflectance_percent']:g} % a face; the vendor's theoretical "

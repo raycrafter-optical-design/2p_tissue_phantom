@@ -771,3 +771,20 @@ collects (`coating_angle_error.py`). Evident's curve (#73) stays as the independ
 applying the real-angle factor to the rows (our own calculation, not RayCrafter's).
 **Would supersede, if Rob agrees:** the 2026-12-07 "WP5 objective transmission" entry, for how T is
 worked out.
+
+## 2026-12-24: WP5: every design at one RayCrafter commit, and every check by cause (#101; proposed, awaiting Rob)
+**Done:** designs 13-36, with the footprint, focus, dichroic-plane and angle scans and the Fig. 5b
+comparison (#100), were run again at RayCrafter 597dc855 with the same seeds, photons and focus
+settings. Designs 13-36 now all have a full run too. Every result in `reproduction/` is from that
+commit. Only the "Lens 2" place of the plano-first designs 18 and 19 moved (raycrafter#314): down by
+up to 14.0 points of the OBA's light. Every other value is identical, so no photocathode share, count
+or PASS/FAIL changed. This replaces "their runs at RayCrafter b8c2c28e" in the #99 entry above.
+**The rule for causes** (`reproduction/findings.py`): a failing check is explained only if a committed
+full run passes it with everything the paper states and the verdict run leaves out (its coatings and its
+5 x 5 mm photocathode). It is tested, not demonstrated, if it passes only with something the paper does
+not state, or, for Fig. 5b, by the lens-rim test of #100. Otherwise it is unexplained.
+**Why:** one RayCrafter commit removes a caveat from every table. The rule keeps a run that happens to
+pass from being called an explanation.
+**For Rob to decide (nothing here is changed):** (1) whether the rows with the stated coatings become
+the verdict; (2) whether the paper's 5 x 5 mm photocathode replaces the disc of Ø5 mm in the primary
+designs; (3) whether the pin stays at 597dc855.
