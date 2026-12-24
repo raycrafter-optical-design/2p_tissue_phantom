@@ -38,7 +38,7 @@ from phantom_tools.site.pages_paths import (
     dll_system_passes,
     load_evaluation_snapshot,
 )
-from phantom_tools.site.pages_reproduction import RESULTS, count_failures
+from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON, count_failures
 from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET, z0_runs
 from phantom_tools.site.pages_showcase import showcase_sections
 from phantom_tools.site.pages_simple_model import COMPARISON_FILE, WP7_SMALL, overview_sentence
@@ -177,7 +177,11 @@ def landing_page(context: SiteContext) -> Page:
     """What the phantom model is and the state of every validation."""
     in_focus = context.read_json(RESULTS.format(mode="full"))
     paper_items = landing_items(
-        context.read_json(FINDINGS), acceptance.coated_rows(in_focus, load_digitised())
+        context.read_json(FINDINGS),
+        acceptance.coated_rows(in_focus, load_digitised()),
+        in_focus,
+        acceptance.independent_transmission()["transmittance_percent"],
+        context.read_json(Z3_FULL_COMPARISON),
     )
     body = "\n".join(
         [
@@ -186,11 +190,6 @@ def landing_page(context: SiteContext) -> Page:
                 "where-we-are",
                 "Where we are, in plain terms",
                 "<ul>"
-                "<li><strong>What you can use it for now:</strong> comparing collection paths "
-                "with the scattered light from up to 1 mm deep, as on "
-                '<a href="user_designs.html">User designs</a>. Trust the differences between '
-                "designs more than the absolute percentages: with no loss at the glass "
-                "surfaces they are a few points high.</li>"
                 + "".join(f"<li>{item}</li>" for item in paper_items)
                 + '<li>The full account, with what was tried: <a href="reproduction.html">Paper '
                 "reproduction</a>.</li>"

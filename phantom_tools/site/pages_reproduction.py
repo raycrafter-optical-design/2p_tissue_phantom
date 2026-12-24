@@ -30,6 +30,7 @@ from reproduction.objective_transmission import stated_coatings
 from reproduction.reproduce_zinter_levene import transmission_text
 
 RESULTS = "reproduction/results/zinter_levene_{mode}.json"
+Z3_FULL_COMPARISON = "zemax_runs/z3_end_to_end/comparison/full/comparison.json"
 PLOTS = "reproduction/plots/{mode}_fig_{figure}.png"
 OVERVIEW = "reproduction/plots/{mode}_overview.png"
 
@@ -322,7 +323,13 @@ def reproduction_page(context: SiteContext) -> Page:
     )  # fmt: skip
     body = "\n".join(
         [
-            headline_section(context.read_json(FINDINGS), coated, in_focus["raycrafter_pin"]),
+            headline_section(
+                context.read_json(FINDINGS),
+                coated,
+                in_focus,
+                independent["transmittance_percent"],
+                context.read_json(Z3_FULL_COMPARISON),
+            ),
             section(
                 "verdict",
                 "The verdict in detail",
