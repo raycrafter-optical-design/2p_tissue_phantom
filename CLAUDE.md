@@ -6,16 +6,17 @@ Opt. Express 19(16):15348), validates it against the paper and against Zemax Opt
 The code is written mainly by coding agents, but it must be readable and maintainable by people
 who use little or no AI. The generated HTML pages are served by GitHub Pages from `main`.
 
-The plan is `../Claude_collection_path_challenge/scattering_plan.md` (outside this repo). The
-GitHub issues and milestones are the working record; the plan is crossed off as issues close.
+The GitHub issues and milestones are the plan and the working record. The earlier plan file
+outside this repo (`scattering_plan.md`) was out of date and has been deleted (Rob, 2026-12-24).
 
 
 # Who owns what
 
 - **RayCrafter owns the calculations.** The Monte Carlo (`raycrafter/core/tissue_scattering.py`),
-  the scattered-collection analysis and the new tools live in RayCrafter, on its long-lived
-  `tissue-phantom` branch (off `dev`). This repo calls `raycrafter`, pinned to a commit in
-  `pyproject.toml`. Never reimplement a RayCrafter analysis here.
+  the scattered-collection analysis and the new tools live in RayCrafter, on its `dev` branch
+  (the long-lived `tissue-phantom` branch has been merged and no longer exists). This repo calls
+  `raycrafter`, pinned to a `dev` commit in `pyproject.toml`; Optiland is not listed here and
+  follows RayCrafter's own pin. Never reimplement a RayCrafter analysis here.
 - **This repository owns the evidence:** the paper's digitised values, the Zemax NSC scripts and
   their reference output, the comparison scripts, tolerances, verdicts and pages.
 - **Optiland and other outside projects: never post anything upstream.** No issues, PRs,
@@ -75,18 +76,16 @@ move or remove a file or module.
 - **Issues and milestones.** Each work package is a milestone; each piece of work is an issue in
   it. Open the issue before starting, reference it in commits and PRs, and close it with a
   hand-off comment: what was done, what was tried and rejected (and why), what is left, test
-  results. Put plots and screenshots in issue comments where they help. Cross off the issue in the
-  plan when it closes.
+  results. Put plots and screenshots in issue comments where they help.
 - **Branches.** Work happens on short-lived branches with a pull request into `main`. Trivial
   changes (typos, a log entry, a link) may go straight to `main`.
 - **Review.** Each PR gets an independent adversarial review by a fresh agent session (Opus) that
   did not write it. Once tests pass and the review's findings are answered, the coordinating
   agent may merge into `main` (Rob, 2026-12-07). Push-notify Rob before merging anything that
   changes how a verdict is reached (tolerances, comparison or reader code).
-- **RayCrafter changes** go on sub-branches off RayCrafter's `tissue-phantom` branch, follow
-  RayCrafter's own `CLAUDE.md` and `agent_docs` rules, are reviewed, and are then merged into
-  `tissue-phantom` by the coordinating agent. Rob merges `tissue-phantom` into `dev`. Never push to
-  RayCrafter `dev` or `main`.
+- **RayCrafter changes** go on short-lived branches off RayCrafter's `dev`, follow RayCrafter's
+  own `CLAUDE.md` and `agent_docs` rules, and are reviewed as a pull request into `dev`. Rob
+  merges into `dev`. Never push to RayCrafter `dev` or `main`.
 - **Before committing:** `uv run pre-commit run --all-files` and `uv run pytest`.
 - Commit messages end with the attribution lines given in the session.
 - Re-read a file before modifying it; other people and agents work here too.
