@@ -82,7 +82,10 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "which is how we read the paper",
         "With only the outer surfaces coated they fail again",
         "digitised",
-        "a detector window that we assume",
+        "or more in every full run",
+        "not all three do",
+        "at normal incidence",
+        "of them rest on it",
         "neither that distance nor the mirror's aperture",
         "were not traced in Zemax",
         "Waiting for Rob",
@@ -143,6 +146,17 @@ def _clear_rims_fit_the_narrow_circle(inputs):
     rim["clear_rims_23"] = rim["paper_digitised_23"]
 
 
+def _clear_rims_miss(inputs):
+    inputs["content"]["fig_5b_rim_test"]["within_tolerance"] = False
+
+
+def _verdict_difference(check: str, points: float):
+    def change(inputs):
+        _variant(inputs["content"], "disc")["checks"][check]["worst_difference_points"] = points
+
+    return change
+
+
 def _optimised_falls(inputs):
     row = _variant(inputs["content"], "disc")["checks"][headlines.FALL]
     row["detail"] = "model 67.0 -> 58.0 %, fall 13.4 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
@@ -171,6 +185,12 @@ STALE = {
     "the patent working distance passes all three": _pass(
         headlines.OPTIMISED, BEST_DICHROIC, "patent_wd"
     ),
+    "Lens 2 only is no longer unexplained": _set_category("Fig. 6c Lens 2 only", findings.TESTED),
+    "Optimised is no longer only tested": _set_category("Fig. 6c Optimised", findings.STATED),
+    "Lens 2 only misses narrowly": _verdict_difference(headlines.LENS_2_ONLY, 7.0),
+    "Lens 2 only is below the paper": _verdict_difference(headlines.LENS_2_ONLY, -20.0),
+    "Optimised misses by a wide margin": _verdict_difference(headlines.OPTIMISED, -30.0),
+    "clear rims miss the paper's Ø38 value": _clear_rims_miss,
     "Z3 fails": _z3_fails,
     "Z3 traces another layout": _z3_traces_another_layout,
 }
@@ -202,6 +222,14 @@ def test_the_landing_page_has_the_same_three_findings(committed):
     items = headlines.landing_items(**committed)
 
     assert len(items) == 4
-    assert "ranking" in items[0] and "too high" in items[0]
+    assert "ranking" in items[0] and "too high" in items[0] and "of their value" not in items[0]
     assert "not in the verdict" in items[2] and "our reading" in items[2]
     assert "unexplained" in items[3] and "HC125 was not traced in Zemax" in items[3]
+
+
+def test_the_ranking_sentence_names_each_layout_with_its_own_depths():
+    above = headlines._wrong_pairs(
+        "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125"
+    )
+
+    assert above == {"HC125": [0, 200], "Lens 2 only": [200]}

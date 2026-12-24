@@ -114,12 +114,15 @@ def _all_pass(variant: dict, checks: tuple[str, ...]) -> bool:
     return all(variant["checks"][check]["passed"] for check in checks)
 
 
-def _wrong_pairs(detail: str) -> tuple[list[int], list[str]]:
-    """The ordering check's detail ("0 µm: Optimised / HC125; 200 µm: ...") as the depths (µm)
-    with a wrong pair and the layouts that beat Optimised there."""
-    depths = [int(depth) for depth in re.findall(r"(\d+) µm:", detail)]
-    beating = sorted(set(re.findall(r"Optimised / ([^,;]+)", detail)))
-    return depths, beating
+def _wrong_pairs(detail: str) -> dict[str, list[int]]:
+    """The ordering check's detail ("0 µm: Optimised / HC125; 200 µm: ...") as each layout that
+    is above Optimised in ours, against the paper's order, with the depths (µm) where it is."""
+    above: dict[str, list[int]] = {}
+    for part in detail.split(";"):
+        depth, _, pairs = part.partition(" µm:")
+        for layout in re.findall(r"Optimised / ([^,;]+)", pairs):
+            above.setdefault(layout.strip(), []).append(int(depth))
+    return above
 
 
 def numbers(
@@ -211,8 +214,8 @@ def numbers(
     _require("window" in hc125_closest["run"], "HC125 is closest with an assumed window")
     _require(not hc125_closest["passed"], "HC125 fails in every full run")
 
-    depths, beating = _wrong_pairs(verdict[ORDERING]["detail"])
-    _require(not verdict[ORDERING]["passed"] and depths and beating, "the ranking differs")
+    above_optimised = _wrong_pairs(verdict[ORDERING]["detail"])
+    _require(not verdict[ORDERING]["passed"] and above_optimised, "the ranking differs")
     fall = re.search(
         r"model ([\d.]+) -> ([\d.]+) %.*digitised ([\d.]+) -> ([\d.]+) %", verdict[FALL]["detail"]
     )
@@ -237,6 +240,30 @@ def numbers(
         "they do not all pass at the patent working distance",
     )
 
+    categories = {entry["check"]: entry["category"] for entry in content["findings"]}
+    _require(
+        categories[LENS_2_ONLY] == categories[HC125] == findings.UNEXPLAINED,
+        "Lens 2 only and HC125 are unexplained",
+    )
+    _require(
+        all(categories[check] == findings.TESTED for check in three),
+        "Optimised, its fall and Lens 1 only are tested, not demonstrated",
+    )
+    wide_margin = 2 * LAYOUT_LIMIT_POINTS
+    _require(
+        min(
+            verdict[LENS_2_ONLY]["worst_difference_points"],
+            verdict[HC125]["worst_difference_points"],
+        )
+        > wide_margin,
+        "Lens 2 only and HC125 are above the paper by a wide margin",
+    )
+    _require(
+        abs(verdict[OPTIMISED]["worst_difference_points"]) < wide_margin,
+        "the paper's best layout misses by less",
+    )
+    _require(rim["within_tolerance"], "clear rims would give the paper's value inside Ø38")
+
     _require(z3["status"] == "PASS", "Z3 passes")
     z3_layouts = {key.split("/")[0] for key in z3["points"]}
     _require(z3_layouts == set(Z3_LAYOUTS), "Z3 traced Optimised and Lens 2 only")
@@ -256,7 +283,6 @@ def numbers(
         "offsets_coated_span": _span([row["worst_difference_points"] for row in coated], True),
         "coated_percent": 100 * transmission["coated"],
         "manufacturer_percent": manufacturer_percent,
-        "too_high_percent": 100 * (1 / transmission["coated"] - 1),
         "paper_38": f"{min(paper_38.values()):g}–{max(paper_38.values()):g}",
         "ours_38": f"{min(ours_38):.0f}"
         if round(min(ours_38)) == round(max(ours_38))
@@ -269,8 +295,8 @@ def numbers(
         "lens_1_only": verdict[LENS_1_ONLY]["worst_difference_points"],
         "lens_2_only_closest": lens_2_closest["worst_difference_points"],
         "hc125_closest": hc125_closest["worst_difference_points"],
-        "ordering_depths": depths,
-        "ordering_beating": beating,
+        "above_optimised": above_optimised,
+        "resting_on_reading": content["explained_resting_on_every_face_coated"],
         "fall": fall_values,
         "dichroic_2_mm": best["dichroic_2_mm"],
     }
@@ -297,35 +323,38 @@ def coatings_item(n: dict) -> str:
         f"{n['offsets_span']} points too high, and {n['offsets_failing']} checks fail. With the "
         "paper's coatings on every glass surface, which is how we read the paper, all "
         f"{n['offsets_failing']} pass ({n['offsets_coated_span']} points). With only the outer "
-        "surfaces coated they fail again. Our coated objective passes "
-        f"{n['coated_percent']:.1f} % of the light; the manufacturer's curve gives "
-        f"{n['manufacturer_percent']:g} %."
+        "surfaces coated they fail again. Our coated objective passes about "
+        f"{n['coated_percent']:.0f} % at normal incidence; the manufacturer's curve, read by eye, "
+        f"gives about {n['manufacturer_percent']:.0f} %."
     )
 
 
 def missing_items(n: dict) -> list[str]:
     """What does not match, one HTML list item each, the largest miss first."""
-    depths = _listed([str(depth) for depth in n["ordering_depths"]])
+    above = _listed(
+        [
+            f"{layout} at {_listed([str(depth) for depth in depths])} µm"
+            for layout, depths in sorted(n["above_optimised"].items())
+        ]
+    )
     ours_start, ours_end, paper_start, paper_end = n["fall"]
     return [
         "<strong>Two collection layouts, by a wide margin.</strong> Lens 2 only is up to "
-        f"{n['lens_2_only']:+.1f} points and HC125 up to {n['hc125']:+.1f} points above the paper "
-        f"(limit ±{LAYOUT_LIMIT_POINTS:g}). Turning Lens 2 round, which the paper does not specify, "
-        "and using the paper's square photocathode brings Lens 2 only to "
-        f"{n['lens_2_only_closest']:+.2f}, just outside; HC125 is {n['hc125_closest']:+.1f} at "
-        "best in the full runs, with a detector window that we assume. A large defocus would "
-        "lower HC125, but contradicts the paper's own Fig. 5b. <strong>Unexplained.</strong>",
-        "<strong>The ranking of the layouts near the surface.</strong> In the paper the "
-        f"Optimised layout is the best. In ours, at {depths} µm, "
-        f"{_listed(n['ordering_beating'])} collect more than it does.",
+        f"{n['lens_2_only']:+.1f} points and HC125 up to {n['hc125']:+.1f} above the paper (limit "
+        f"±{LAYOUT_LIMIT_POINTS:g}). Turning Lens 2 round, which the paper does not specify, and "
+        f"using its square photocathode gives {n['lens_2_only_closest']:+.2f}, just outside. "
+        f"HC125 is {n['hc125_closest']:+.1f} or more in every full run. "
+        "<strong>Unexplained.</strong>",
+        "<strong>The ranking of the layouts near the surface.</strong> In the paper no layout "
+        f"collects more than Optimised. In ours these do: {above}.",
         "<strong>The paper's best layout, and Lens 1 only.</strong> Optimised is "
         f"{n['optimised']:+.1f} points and Lens 1 only {n['lens_1_only']:+.1f} (limit "
         f"±{LAYOUT_LIMIT_POINTS:g}); our Optimised ends where it began ({ours_start:.1f} to "
         f"{ours_end:.1f} %) while the paper's falls ({paper_start:g} to {paper_end:g} %). With the "
         "paper's coatings, square photocathode and second dichroic mirror "
         f"{n['dichroic_2_mm']:g} mm behind the objective, all three checks pass. The paper gives "
-        "neither that distance nor the mirror's aperture, and at the other distances we tried, "
-        "and at the patent's working distance, they do not. <strong>Tested, not demonstrated."
+        "neither that distance nor the mirror's aperture; at the other distances we tried, and "
+        "at the patent's working distance, not all three do. <strong>Tested, not demonstrated."
         "</strong>",
         "<strong>How widely the light spreads behind the objective.</strong> From 1000 µm deep "
         f"the paper has {n['paper_38']} % of the light inside a Ø38 mm circle, over its three "
@@ -345,6 +374,8 @@ def group_rows(n: dict) -> list[list[str]]:
             count = sum(entry["category"] == category for entry in entries)
             if count:
                 label = findings.SHORT_LABELS[category].removeprefix("fails: ")
+                if category == findings.STATED:
+                    label += f" ({n['resting_on_reading']} of them rest on it)"
                 causes.append(f"{count} {label}")
         rows.append(
             [
@@ -401,6 +432,8 @@ def headline_section(
     )
     missing = callout(
         "Does not match",
+        "<p>The layouts are the paper's (Fig. 6c). Optimised: two lenses before a small detector. "
+        "Lens 2 only: one lens before it. HC125: a large detector with no lens.</p>"
         "<ul>" + "".join(f"<li>{item}</li>" for item in missing_items(n)) + "</ul>",
     )
     reading = (
@@ -438,8 +471,9 @@ def landing_items(
     return [
         "<strong>What you can use it for now:</strong> comparing collection paths with the "
         'scattered light from up to 1 mm deep, as on <a href="user_designs.html">User designs</a>. '
-        "The percentages leave out the loss at the glass surfaces, so they are too high (by about "
-        f"{n['too_high_percent']:.0f} % of their value for the paper's objective). Differences "
+        "The percentages leave out the loss at the glass surfaces, so they are too high: the "
+        f"paper's objective, coated as we read it, passes only about {n['coated_percent']:.0f} % "
+        "of the light. Differences "
         "between designs are safer, but our ranking of the paper's own layouts differs from the "
         "paper's near the surface.",
         "<strong>Matches the paper: the light reaching the objective.</strong> It agrees with the "
@@ -449,7 +483,8 @@ def landing_items(
         f"</strong> With no loss at the glass surfaces it is up to {n['offsets_span']} points above "
         "the paper. With the paper's coatings on every glass surface, which is our reading, all "
         f"{n['offsets_failing']} of those checks pass; they are not in the verdict.",
-        "<strong>Does not match: the paper's collection layouts.</strong> Two of the five "
+        "<strong>Does not match: how the light spreads behind the objective, and the paper's "
+        "collection layouts.</strong> Two of the five layouts "
         f"(Lens 2 only up to {n['lens_2_only']:+.1f} points, HC125 up to {n['hc125']:+.1f}) are "
         "far above the paper and unexplained; the paper's best layout misses by less "
         f"({n['optimised']:+.1f}). Zemax agrees with RayCrafter on Lens 2 only, so the cause "
