@@ -337,9 +337,18 @@ Four runs, the Optimised path at 0 and 1000 µm:
 .\run_zemax.ps1 z3 --scattering-length 75 --configs optimised --depths "0,1000"
 ```
 
-**A good run:** each point completes; at 1000 µm the OFA share is near 38 % (l_s 50) and 32 %
-(l_s 75), RayCrafter's values with surface losses off being a little different. The Fig. 5b
-analysis is done on the Mac from `rays.npz` and `segments.npz`.
+**A good run:** each point completes, and the OFA and OBA shares are within about 1.5 points of
+RayCrafter's WP5 values (`reproduction/results/zinter_levene_full.json`; those have Fresnel loss
+at the tissue surface, which Z3's mode has not, so they are not a strict test):
+
+| l_s | Depth | OFA | OBA |
+|---|---|---|---|
+| 50 | 0 µm | 30.3 | 22.8 |
+| 50 | 1000 µm | 34.3 | 10.1 |
+| 75 | 0 µm | 26.9 | 20.3 |
+| 75 | 1000 µm | 30.3 | 10.5 |
+
+The Fig. 5b analysis is done on the Mac from `rays.npz` and `segments.npz`.
 
 **Output**, in `zemax_runs\z3_end_to_end\Zemax_reference_output\<set>\<configuration>\depth_<d>um\`:
 `meta.json` (each place's share with its standard error, the losses by surface, the geometry and
