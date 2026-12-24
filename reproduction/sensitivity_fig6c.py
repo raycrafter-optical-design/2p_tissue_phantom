@@ -5,7 +5,7 @@ Hypotheses (designs 13-36 of ``zinter_levene_design``):
 
 - **H1** the photocathode is the paper's 5 x 5 mm square, not the datasheet's Ø5 disc. These runs
   have no surface loss behind the OBA (the paper's lenses are AR coated, and the H7422 has a
-  window), so they do not decide it: that needs the square with the losses of #99;
+  window); the summary's ``with_losses`` applies those of #99 to every replacement afterwards;
 - **H2** "f1" is Lens 1's focal length, 80 mm: "Lens 2 only" has its lens there, either way round;
 - **H3** HC125 has further Ø23 apertures along its path;
 - **H4** each of them under both focus settings (in focus, patent WD behind the coverslip);
@@ -62,12 +62,17 @@ from raycrafter.core.scattered_rays_at import scattered_rays_at
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 
 from phantom_tools.paper import load_digitised
-from reproduction import acceptance, cathode_geometry
+from reproduction import acceptance, cathode_geometry, coating_effects
 from reproduction import reproduce_zinter_levene as reproduce
 from reproduction import zinter_levene_design as design
 
 FOCUSES = ("in_focus", "patent_wd")
 CURVES = acceptance.FIG_6C_CURVES
+# The surface losses of #99, applied to the runs afterwards (extra rows, no verdict)
+LOSSES = {
+    "stated": coating_effects.STATED,
+    "stated_and_assumed_window": coating_effects.SENSITIVITIES[coating_effects.WINDOW],
+}
 H1 = {"Optimised": 13, "Lens 2 only": 14, "Lens 1 only": 15, "No lenses": 16}
 # The primary design of a Fig. 6c curve replaced by another design, for the count of the 30 checks
 REPLACEMENTS = {
@@ -434,6 +439,28 @@ def with_primaries(results: dict, replacement: dict[str, int]) -> dict:
     return {**results, "runs": runs}
 
 
+def _with_losses(results: dict, digitised: dict, coating_set: coating_effects.CoatingSet) -> dict:
+    """The 30 checks with one set of surface losses in (#99): the count, what changes verdict
+    against no losses, and the worst differences of Fig. 6c's curves and Fig. 6b's detector."""
+    found = coating_effects.effect(results, digitised, coating_set)
+    detector = next(
+        row
+        for row in acceptance.coated_rows(results, digitised, coating_set.key)
+        if row["check"] == f"Fig. 6b Detector{acceptance.COATED_SUFFIX}"
+    )
+    return {
+        "label": coating_set.label,
+        "fails": found.failing,
+        "now_pass": [row["check"] for row in found.fixed],
+        "now_fail": [row["check"] for row in found.broken],
+        "fig_6c": {
+            curve: {"worst": after["worst_difference_points"], "passed": after["passed"]}
+            for curve, (_before, after) in found.fig_6c.items()
+        },
+        "fig_6b_detector": detector["worst_difference_points"],
+    }
+
+
 def replacement_rows(results: dict, digitised: dict) -> list[dict]:
     """For each of REPLACEMENTS: the 30 checks' count, which change verdict, and Fig. 6c's rows."""
     base = {row["check"]: row["passed"] for row in acceptance.acceptance_rows(results, digitised)}
@@ -449,19 +476,17 @@ def replacement_rows(results: dict, digitised: dict) -> list[dict]:
             for row in acceptance.sensitivity_rows(replaced, digitised)
             if row["design"] == acceptance.design_for_curve(replaced, row["paper_curve"])
         }
-        times_t = next(
-            row
-            for row in acceptance.extra_rows(replaced, digitised)
-            if row["check"] == f"Fig. 6b Detector{acceptance.TRANSMISSION_SUFFIX}"
-        )
         rows.append(
             {
                 "name": name,
                 "designs": {c: design.CONFIGURATIONS[n].name for c, n in replacement.items()},
                 "fails": sum(not row["passed"] for row in checks),
                 "checks": len(checks),
-                # Extra, in no verdict (#45): Fig. 6b's detector times the objective's estimated T
-                "fig_6b_detector_times_t": times_t["worst_difference_points"],
+                # Extra, in no verdict (#99): the same checks with the surface losses in
+                "with_losses": {
+                    key: _with_losses(replaced, digitised, coating_set)
+                    for key, coating_set in LOSSES.items()
+                },
                 "now_pass": [r["check"] for r in checks if r["passed"] and not base[r["check"]]],
                 "now_fail": [r["check"] for r in checks if not r["passed"] and base[r["check"]]],
                 "failing": [row["check"] for row in checks if not row["passed"]],
@@ -539,11 +564,9 @@ def merged(committed: dict, new: dict) -> dict:
     if again["depths_um"] != before["depths_um"] or again["photons"] != before["photons"]:
         raise ValueError("The new runs and the committed ones have other depths or photons")
     change = np.subtract(*(run["places"]["Detector"]["fraction_of_oba"] for run in (again, before)))
-    transmission = before["objective_transmission_mgf2"]
     return {
         **committed,
-        "runs": committed["runs"]
-        + [{**run, "objective_transmission_mgf2": transmission} for run in extra],
+        "runs": committed["runs"] + extra,
         "design_0_change_points": 100 * float(np.max(np.abs(change))),
         "sensitivity_pin": new["raycrafter_pin"],
     }
@@ -618,11 +641,36 @@ def summarise(all_results: dict[str, dict], acceptance_angle: dict, dichroic_pla
     }
 
 
+def _losses_table(replacements: list[dict]) -> list[str]:
+    """The replacements with the surface losses in: worst differences, and what changes verdict
+    against the same runs without them."""
+    lines = [
+        "",
+        "| If it were primary, with losses in (extra) | Losses | Fails | "
+        + " | ".join(CURVES)
+        + " | Fig. 6b detector | FAIL to PASS | PASS to FAIL |",
+        "|---|---|---|" + "---|" * (len(CURVES) + 3),
+    ]
+    for row in replacements:
+        for losses in row["with_losses"].values():
+            cells = [
+                f"{each['worst']:+.1f}{'' if each['passed'] else ' **no**'}"
+                for each in losses["fig_6c"].values()
+            ]
+            lines.append(
+                f"| {row['name']} | {losses['label']} | {losses['fails']} of {row['checks']} | "
+                f"{' | '.join(cells)} | {losses['fig_6b_detector']:+.1f} | "
+                f"{'; '.join(losses['now_pass'])} | {'; '.join(losses['now_fail'])} |"
+            )
+    return lines
+
+
 def markdown(summary: dict, footprints: list[dict], scan: dict) -> str:
     """The tables as Markdown."""
     lines = [
-        "No run here has a surface loss behind the OBA. The 5 x 5 mm cathode (H1) overshoots so, and "
-        "is not decided until the losses of #99 are applied (a run for #101).",
+        "The runs have no surface loss behind the OBA. The second table of each mode applies the "
+        "losses of #99 to them afterwards: the coatings the paper states, and with them a bare window "
+        "at every PMT, which is our assumption. Neither is a verdict.",
         "",
         "RayCrafter commits: "
         + "; ".join(f"{name} {pin[:8]}" for name, pin in summary["raycrafter_pins"].items())
@@ -658,17 +706,18 @@ def markdown(summary: dict, footprints: list[dict], scan: dict) -> str:
             )
         lines += [
             "",
-            "| If it were primary | Fails | " + " | ".join(CURVES) + " | Fig. 6b detector, "
-            "× T (extra) | Now pass | Now fail |",
+            "| If it were primary | Fails | " + " | ".join(CURVES) + " | Fig. 6b detector "
+            "| Now pass | Now fail |",
             "|---|---|" + "---|" * (len(CURVES) + 3),
         ]
         for row in block["replacements"]:
             cells = [f"{each['worst']:+.1f} / {each['rms']:.1f}" for each in row["fig_6c"].values()]
             lines.append(
                 f"| {row['name']} | {row['fails']} of {row['checks']} | {' | '.join(cells)} | "
-                f"{row['worst_differences']['Fig. 6b Detector']:+.1f}, "
-                f"{row['fig_6b_detector_times_t']:+.1f} | {'; '.join(row['now_pass'])} | {'; '.join(row['now_fail'])} |"
+                f"{row['worst_differences']['Fig. 6b Detector']:+.1f} | "
+                f"{'; '.join(row['now_pass'])} | {'; '.join(row['now_fail'])} |"
             )
+        lines += _losses_table(block["replacements"])
         lines.append("")
     lines += [
         "### Footprint at the photocathode (percent of the OBA's light; Ø in mm)",
@@ -851,6 +900,7 @@ def main() -> None:
             if results_file(mode).exists():
                 new = json.loads(results_file(mode).read_text())
                 all_results[mode] = merged(committed_results(mode), new)
+                reproduce.add_run_transmissions(all_results[mode]["runs"])
     footprints = json.loads(results_file("footprint").read_text())
     scan = json.loads(results_file("focus_scan").read_text())
     acceptance_angle = json.loads(results_file("acceptance_angle").read_text())

@@ -11,6 +11,8 @@ uv run python -m reproduction.reproduce_zinter_levene               # 25 µm ste
 uv run python -m reproduction.reproduce_zinter_levene --focus patent_wd --no-build   # variant
 uv run python -m reproduction.reproduce_zinter_levene --quick --focus fixed --no-build
 uv run python -m reproduction.sensitivity_fig6c                     # Fig. 6c sensitivity runs (#98)
+uv run python -m reproduction.sensitivity_fig6c --steps             # its tables only, no runs
+uv run python -m reproduction.reproduce_zinter_levene --transmission-only reproduction/results/zinter_levene_full.json
 ```
 
 **Set-up (assumptions in bold).** Source plane = tissue top (n 1.335 model glass); 0.1 mm N-BK7
@@ -42,14 +44,28 @@ Fig. 5b uses RayCrafter's `scattered_rays_at` at the dichroic's plane. The detec
   `sensitivity_fig6c_*`): the paper's 5 × 5 mm cathode (13–16, 19), "f1" read as 80 mm (17, 18),
   more Ø23 apertures for HC125 (20–22), Dichroic 2 between the lenses (23–34), and HC125 and
   Lens 2 only moved close to the OBA (35, 36). None is primary, and the tables below do not have
-  them yet.
-- "× T (MgF₂)" multiplies each place behind the objective by the objective's estimated
-  transmission (`objective_transmission.py`). This assumes normal incidence and one quarter-wave
-  MgF₂ layer at 520 nm on each of the 17 air–glass faces, with cemented and water faces bare. Glass
-  absorption comes from RayCrafter. It estimates the paper's model, not the real objective, and is
-  probably 1–3 % optimistic. RayCrafter cannot coat an imported lens yet (raycrafter#316); its own
-  uncoated value is given beside the estimate. These curves are shown beside the geometric ones,
-  never in a verdict (#45; Rob's decision).
+  them yet. Their summary (`sensitivity_fig6c_summary.json`, `with_losses`) also has every
+  replacement with the stated coatings, and with the assumed window (#99), worked out from the
+  committed runs. Those mix two RayCrafter commits: designs 13–36 are from b8c2c28e, and 0–12, which
+  fill the other curves, from 597dc855.
+- **"(coated)" rows (#99):** each place times the transmission up to it, with the coatings the paper
+  states and nothing else: MgF₂ on the objective, the vendors' limits for Lens 1 (OptoSigma A55,
+  0.6 % a face) and Lens 2 (Thorlabs -A, 0.5 %). `coatings_stated.json` holds each source. That
+  every air–glass face of the objective is coated is our reading of "all lenses". Fig. 6c, a share
+  of the OBA's light, takes only the losses behind the OBA.
+- **Sensitivities** (`coating_effects.py`): a bare window at every PMT (**our assumption**; the paper
+  does not mention one), Lens 1 at its vendor's curve, MgF₂ at 550 nm, and MgF₂ on the objective's
+  outer faces only. Each run's section lists every check that changes.
+- RayCrafter works the transmission out (`objective_transmission.py`), for the central ray at normal
+  incidence. Loss per ray at its real angle is raycrafter#540 (open); `coating_angle_error.py` says
+  how much it matters (1–3 % of the light collected).
+- The coated rows are extras. `acceptance.COATED_IS_PRIMARY` (off) would make the stated coatings
+  the verdict: Rob's decision. The counts here and on the page would then say "(coated as the paper
+  states)", but these would still need changing: the "Extra, not a verdict" section would repeat the
+  verdict and the geometric rows would be gone; the "No coatings (the verdict)" label; the page's
+  "Our shares are geometric" and "in no verdict" text; the plots' "extra" legend and badges; and the
+  page's Fig. 7b caption, which reads the geometric results.
+- `--transmission-only <results JSON>` works the transmission out again without a new run.
 - "× T (Evident)" (#73) multiplies the same places by Evident's published transmission of the
   XLUMPLFLN20XW at 520 nm (78.9 ± 1.0 %, digitised from their graph;
   `objective_transmission_independent.json` holds the source and how it was read).
@@ -72,9 +88,12 @@ Failures grouped by cause (full run, in focus; all are kept as fails). The numbe
 the tables below.
 
 - **The objective's surface loss (#45): 7 fails.** These are the Figs 5a and 6b OBA, Dichroic,
-  Lens 1 and Lens 2, which are 5–7 points high. Our shares are geometric. Times the estimated MgF₂
-  transmission (T ≈ 0.79), every one is within 2.2 points (extra table). Whether the verdict should
-  use × T is Rob's decision.
+  Lens 1 and Lens 2, which are 5–7 points high. Our shares are geometric. With the paper's coatings
+  in, all of them pass (coated table), and so they do times Evident's transmission. **No Fig. 6c
+  check of the primary designs is fixed in any run, and Optimised (−8.4 → −9.9) and Lens 1 only (−7.9 → −8.3) get worse.**
+  Whether the coated rows become the verdict is Rob's decision.
+- **A window at the PMTs would matter more, but it is our assumption.** Bare, it takes 7 % from every
+  detector: Optimised goes to −13.8, and Lens 2 only improves (+21.0 → +14.4) but still fails.
 - **Fig. 5b shape: 3 fails** (Ø38 at 1000 µm is 99 % against 87–92 %). Ours is *wider* over 0–3°
   (θ_f = 0 is about 10 points lower), agrees at 2.9°, and has no tail: about 100 % is inside 10°,
   where the paper still has 7–11 % beyond 18°. The paper's tail is probably non-imaged light, for
@@ -87,8 +106,13 @@ the tables below.
   "f1" as 80 mm, a 22° angle cut at the photocathode and a defocus (our light matches Fig. 5b at the
   dichroic's plane at 0 µm). So the loss arises behind that plane or in the normalisation.
 - **The paper's 5 × 5 mm cathode (#98): not decided.** With no surface loss behind the OBA it
-  overshoots (Optimised +10.1 instead of −8.4; still 17 fails). The run that decides it is the
-  square with #99's stated losses (AR lenses, the H7422's window), in #101. Lens 2 only turned plano
+  overshoots (Optimised +10.1 instead of −8.4; still 17 fails). The paper states only the coatings
+  as surface losses; the H7422's window is our assumption (#99). Failing of 30 (full), disc / square:
+  no losses 17 / 17 in focus and 15 / 16 with the patent WD; stated coatings 9 / 9 and 7 / 8;
+  coatings and the assumed window 10 / 7 and 8 / 7. **The square beats the disc only with the
+  assumed window.** With the stated coatings its Optimised still fails (+8.4 in focus, +10.8 patent
+  WD). With the window and the patent WD, the square turns Lens 1 only from PASS (+5.5 with no
+  losses) to FAIL (−6.9). #101 reruns the square with these losses. Lens 2 only turned plano
   first is −8.3 (design 12) in focus and +13.0 with the patent WD; its orientation is not stated.
   #98's runs (designs 13–36, footprint, focus and angle scans) were made at RayCrafter b8c2c28e, the
   tables below at 597dc855. Designs 19 and 35, run again at 597dc855 (quick), give the same
@@ -96,7 +120,8 @@ the tables below.
 - **The focus (depth 0): 3 fails.** These are Optimised −8.4 at 0 µm, its fall, and the detector
   not parallel to the OBA. In focus on the emitter, Optimised is flat with depth (58.6 → 58.0 %, a
   1.0 % fall), where the paper falls 67 → 58 (13.4 %). With the variant "patent WD behind
-  coverslip" (focus about 80 µm above the emitter), Optimised passes (−1.5), falls 9.8 % (passes)
+  coverslip" (focus about 80 µm above the emitter), Optimised passes (−1.5; −3.1
+  with the stated coatings, but −7.5, a fail, with the assumed window), falls 9.8 % (passes)
   and the detector runs parallel. But Lens 1 only gets worse (−10.3) and the Fig. 6b detector fails
   (+3.3): 15 of 30 fail, against 17 in focus. The paper's model may have had this offset. With no
   refocusing at all, 26 of 30 fail (quick).
@@ -142,18 +167,58 @@ Generated by `reproduce_zinter_levene.py` from `results/zinter_levene_full.json`
 | PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 1.5 l_s, falls 9.6; digitised peak at 2.5 l_s, falls 6.0 |
 | PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.49; digitised 0.42 |
 
-**Extra, not a verdict (#45):** each place behind the objective times the objective's estimated transmission (single-layer MgF₂ at normal incidence with RayCrafter's glass absorption: T = 0.787; RayCrafter's own value, uncoated, 0.452), and every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees for these).
+**Extra, not a verdict: with the coatings the paper states (coated) (#99).** Each place times the transmission up to it: MgF₂ on the objective, the vendors' limits for Lens 1 and Lens 2; central ray, normal incidence. Nothing is taken for what the paper does not state: the dichroic, and any window in front of the photocathode. RayCrafter's transmission of the MgF₂-coated objective is **78.8 %** at normal incidence (45.2 % uncoated). At the real angles the collected light passes less: 76.6–77.1 % at 0 µm, 77.2–77.5 % at 400 µm, 77.6–77.8 % at 1000 µm (the range is how s and p mix from face to face); the worst ray 72 % (raycrafter#540 will do this per ray). Evident's curve for the real objective: 78.9 ± 1 %. With MgF₂ on the objective's outer faces only it would pass 47.6 %; that every air–glass face is coated is our reading.
+
+Every check that changes, with the stated coatings and with one thing changed at a time. The window is **our assumption**: bare fused silica, passing 93.1 %, at every PMT. The HC125's is not modelled, so it is given the H7422 window's value.
+
+| Losses in | Failing of 30 | FAIL → PASS | PASS → FAIL |
+|---|---|---|---|
+| No coatings (the verdict) | 17 |  |  |
+| Stated coatings only | 9 | Fig. 5a OBA, l_s 50 µm (+1.5); Fig. 5a OBA, l_s 75 µm (+1.3); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.1); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.8); Fig. 6b detector parallel to the OBA | none |
+| + a bare window at every PMT (our assumption, not stated) | 10 | Fig. 5a OBA, l_s 50 µm (+1.5); Fig. 5a OBA, l_s 75 µm (+1.3); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.1); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.8) | none |
+| Lens 1 at its vendor's theoretical curve, not the limit | 9 | Fig. 5a OBA, l_s 50 µm (+1.5); Fig. 5a OBA, l_s 75 µm (+1.3); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.1); Fig. 6b Lens 1 (+1.2); Fig. 6b Lens 2 (+2.0); Fig. 6b detector parallel to the OBA | none |
+| MgF₂ a quarter wave thick at 550 nm, not 520 nm | 9 | Fig. 5a OBA, l_s 50 µm (+1.4); Fig. 5a OBA, l_s 75 µm (+1.2); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.0); Fig. 6b Lens 1 (+0.9); Fig. 6b Lens 2 (+1.8); Fig. 6b detector parallel to the OBA | none |
+| MgF₂ on the objective's outer faces only (the front one is in water, so on one face) | 17 | Fig. 6b detector parallel to the OBA | Fig. 6b Detector (-4.6) |
+
+| Fig. 6c, worst difference (points, ±6) | No coatings | Stated coatings only | + bare window (our assumption) |
+|---|---|---|---|
+| Optimised | -8.4 FAIL | -9.9 FAIL | -13.8 FAIL |
+| Lens 2 only | +21.0 FAIL | +20.1 FAIL | +14.4 FAIL |
+| HC125 | +27.5 FAIL | +27.5 FAIL | +21.6 FAIL |
+| Lens 1 only | -7.9 FAIL | -8.3 FAIL | -9.9 FAIL |
+| No lenses | -5.2 PASS | -5.2 PASS | -5.6 PASS |
+
+New wrong pairs in the ordering check. Stated coatings only: Optimised / Lens 2 only at 600 µm. + a bare window at every PMT (our assumption, not stated): Optimised / Lens 2 only at 600 µm.
+
+The checks with the stated coatings (those the coatings do not touch are left out):
 
 | Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
 |---|---|---|---|---|---|---|
-| PASS | Fig. 5a OBA x T (MgF2), l_s 50 µm | ±3 points | +1.5 | 97.9-146.85 | 0.07 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 75 µm | ±3 points | +1.2 | 146.86-220.29 | 0.07 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 100 µm | ±3 points | +1.1 | 195.8-293.7 | 0.05 |  |
-| PASS | Fig. 6b OBA x T (MgF2) | ±3 points | +1.1 | 200 | 0.06 |  |
-| PASS | Fig. 6b Dichroic x T (MgF2) | ±3 points | +1.1 | 0 | 0.02 |  |
-| PASS | Fig. 6b Lens 1 x T (MgF2) | ±3 points | +1.2 | 0 | 0.02 |  |
-| PASS | Fig. 6b Lens 2 x T (MgF2) | ±3 points | +2.2 | 0 | 0.02 |  |
-| PASS | Fig. 6b Detector x T (MgF2) | ±3 points | -0.8 | 0 | 0.05 |  |
+| **FAIL** | Fig. 6c Optimised (coated) | ±6 points | -9.9 | 0 | 0.20 | 0 Optimised (paper) |
+| **FAIL** | Fig. 6c Lens 2 only (coated) | ±6 points | +20.1 | 200 | 0.22 | 1 Lens 2 only |
+| **FAIL** | Fig. 6c HC125 (coated) | ±6 points | +27.5 | 0 | 0.41 | 2 HC125 |
+| **FAIL** | Fig. 6c Lens 1 only (coated) | ±6 points | -8.3 | 0 | 0.19 | 3 Lens 1 only |
+| **FAIL** | Fig. 6c ordering of the five configurations (coated) | same order (paper gaps < 4 points tied) |  |  |  | 0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125; 600 µm: Optimised / Lens 2 only |
+| **FAIL** | Optimised relative fall over 0-1000 µm matches the digitised fall (coated) | ±5 points of the digitised fall | -12.4 | 0-1000 | 0.38 | model 57.1 -> 56.5 %, fall 1.0 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 % |
+| PASS | Fig. 5a OBA, l_s 50 µm (coated) | ±3 points | +1.5 | 97.9-146.85 | 0.07 |  |
+| PASS | Fig. 5a OBA, l_s 75 µm (coated) | ±3 points | +1.3 | 146.86-220.29 | 0.07 |  |
+| PASS | Fig. 5a OBA, l_s 100 µm (coated) | ±3 points | +1.1 | 195.8-293.7 | 0.05 |  |
+| PASS | Fig. 6b OBA (coated) | ±3 points | +1.1 | 200 | 0.06 |  |
+| PASS | Fig. 6b Dichroic (coated) | ±3 points | +1.1 | 0 | 0.02 |  |
+| PASS | Fig. 6b Lens 1 (coated) | ±3 points | +1.0 | 0 | 0.02 |  |
+| PASS | Fig. 6b Lens 2 (coated) | ±3 points | +1.8 | 0 | 0.02 |  |
+| PASS | Fig. 6b Detector (coated) | ±3 points | -1.0 | 0 | 0.05 |  |
+| PASS | Fig. 6c No lenses (coated) | ±6 points | -5.2 | 0 | 0.08 | 4 No lenses |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 3.1 l_s, falls 5.4; digitised peak at 2.5 l_s, falls 4.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 2.0 l_s, falls 6.6; digitised peak at 2.5 l_s, falls 5.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 1.5 l_s, falls 7.5; digitised peak at 2.5 l_s, falls 6.0 |
+| PASS | Fig. 6b detector parallel to the OBA (coated) | OBA - detector varies <= 3 points |  |  |  | model OBA - detector 3.7 to 6.4; digitised 4.0 to 4.5 |
+| PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm (coated) | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.49; digitised 0.42 |
+
+**Extra:** every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees).
+
+| Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
+|---|---|---|---|---|---|---|
 | **FAIL** | Fig. 5b z 0 µm, l_s 50 µm, every point | ±3 points | -4.0 | 0 | 0.08 |  |
 | PASS | Fig. 5b z 0 µm, l_s 75 µm, every point | ±3 points | -2.3 | 0 | 0.10 |  |
 | PASS | Fig. 5b z 0 µm, l_s 100 µm, every point | ±3 points | +1.8 | 10 | 0.03 |  |
@@ -218,18 +283,58 @@ Generated by `reproduce_zinter_levene.py` from `results/zinter_levene_full_paten
 | PASS | Fig. 6b detector parallel to the OBA | OBA - detector varies <= 3 points |  |  |  | model OBA - detector 4.5 to 6.6; digitised 4.0 to 4.5 |
 | PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.51; digitised 0.42 |
 
-**Extra, not a verdict (#45):** each place behind the objective times the objective's estimated transmission (single-layer MgF₂ at normal incidence with RayCrafter's glass absorption: T = 0.787; RayCrafter's own value, uncoated, 0.452), and every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees for these).
+**Extra, not a verdict: with the coatings the paper states (coated) (#99).** Each place times the transmission up to it: MgF₂ on the objective, the vendors' limits for Lens 1 and Lens 2; central ray, normal incidence. Nothing is taken for what the paper does not state: the dichroic, and any window in front of the photocathode. RayCrafter's transmission of the MgF₂-coated objective is **78.8 %** at normal incidence (45.2 % uncoated). At the real angles the collected light passes less: 76.9–77.3 % at 0 µm, 77.2–77.6 % at 400 µm, 77.6–77.9 % at 1000 µm (the range is how s and p mix from face to face); the worst ray 72 % (raycrafter#540 will do this per ray). Evident's curve for the real objective: 78.9 ± 1 %. With MgF₂ on the objective's outer faces only it would pass 47.6 %; that every air–glass face is coated is our reading.
+
+Every check that changes, with the stated coatings and with one thing changed at a time. The window is **our assumption**: bare fused silica, passing 93.1 %, at every PMT. The HC125's is not modelled, so it is given the H7422 window's value.
+
+| Losses in | Failing of 30 | FAIL → PASS | PASS → FAIL |
+|---|---|---|---|
+| No coatings (the verdict) | 15 |  |  |
+| Stated coatings only | 7 | Fig. 5a OBA, l_s 50 µm (+1.6); Fig. 5a OBA, l_s 75 µm (+1.2); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.0); Fig. 6b Lens 1 (+0.9); Fig. 6b Lens 2 (+1.8); Fig. 6b Detector (-0.5) | none |
+| + a bare window at every PMT (our assumption, not stated) | 8 | Fig. 5a OBA, l_s 50 µm (+1.6); Fig. 5a OBA, l_s 75 µm (+1.2); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.0); Fig. 6b Lens 1 (+0.9); Fig. 6b Lens 2 (+1.8); Fig. 6b Detector (-1.0) | Fig. 6c Optimised (-7.5) |
+| Lens 1 at its vendor's theoretical curve, not the limit | 7 | Fig. 5a OBA, l_s 50 µm (+1.6); Fig. 5a OBA, l_s 75 µm (+1.2); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.0); Fig. 6b Lens 1 (+1.1); Fig. 6b Lens 2 (+1.9); Fig. 6b Detector (-0.5) | none |
+| MgF₂ a quarter wave thick at 550 nm, not 520 nm | 7 | Fig. 5a OBA, l_s 50 µm (+1.5); Fig. 5a OBA, l_s 75 µm (+1.2); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.0); Fig. 6b Lens 1 (+0.9); Fig. 6b Lens 2 (+1.7); Fig. 6b Detector (-0.6) | none |
+| MgF₂ on the objective's outer faces only (the front one is in water, so on one face) | 15 | none | none |
+
+| Fig. 6c, worst difference (points, ±6) | No coatings | Stated coatings only | + bare window (our assumption) |
+|---|---|---|---|
+| Optimised | -1.5 PASS | -3.1 PASS | -7.5 FAIL |
+| Lens 2 only | +21.3 FAIL | +20.4 FAIL | +14.8 FAIL |
+| HC125 | +27.6 FAIL | +27.6 FAIL | +21.7 FAIL |
+| Lens 1 only | -10.3 FAIL | -10.6 FAIL | -12.1 FAIL |
+| No lenses | +4.2 PASS | +4.2 PASS | +3.6 PASS |
+
+New wrong pairs in the ordering check. Stated coatings only: none. + a bare window at every PMT (our assumption, not stated): none.
+
+The checks with the stated coatings (those the coatings do not touch are left out):
 
 | Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
 |---|---|---|---|---|---|---|
-| PASS | Fig. 5a OBA x T (MgF2), l_s 50 µm | ±3 points | +1.5 | 97.9-146.85 | 0.08 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 75 µm | ±3 points | +1.2 | 146.86-220.29 | 0.07 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 100 µm | ±3 points | +1.1 | 195.8-293.7 | 0.04 |  |
-| PASS | Fig. 6b OBA x T (MgF2) | ±3 points | +1.1 | 200 | 0.06 |  |
-| PASS | Fig. 6b Dichroic x T (MgF2) | ±3 points | +1.0 | 0 | 0.01 |  |
-| PASS | Fig. 6b Lens 1 x T (MgF2) | ±3 points | +1.1 | 0 | 0.01 |  |
-| PASS | Fig. 6b Lens 2 x T (MgF2) | ±3 points | +2.1 | 0 | 0.01 |  |
-| PASS | Fig. 6b Detector x T (MgF2) | ±3 points | -0.4 | 800 | 0.06 |  |
+| **FAIL** | Fig. 6c Lens 2 only (coated) | ±6 points | +20.4 | 200 | 0.31 | 1 Lens 2 only |
+| **FAIL** | Fig. 6c HC125 (coated) | ±6 points | +27.6 | 0 | 0.39 | 2 HC125 |
+| **FAIL** | Fig. 6c Lens 1 only (coated) | ±6 points | -10.6 | 0 | 0.21 | 3 Lens 1 only |
+| **FAIL** | Fig. 6c ordering of the five configurations (coated) | same order (paper gaps < 4 points tied) |  |  |  | 0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125 |
+| PASS | Fig. 5a OBA, l_s 50 µm (coated) | ±3 points | +1.6 | 97.9-146.85 | 0.08 |  |
+| PASS | Fig. 5a OBA, l_s 75 µm (coated) | ±3 points | +1.2 | 146.86-220.29 | 0.07 |  |
+| PASS | Fig. 5a OBA, l_s 100 µm (coated) | ±3 points | +1.1 | 195.8-293.7 | 0.04 |  |
+| PASS | Fig. 6b OBA (coated) | ±3 points | +1.1 | 200 | 0.06 |  |
+| PASS | Fig. 6b Dichroic (coated) | ±3 points | +1.0 | 0 | 0.01 |  |
+| PASS | Fig. 6b Lens 1 (coated) | ±3 points | +0.9 | 0 | 0.01 |  |
+| PASS | Fig. 6b Lens 2 (coated) | ±3 points | +1.8 | 0 | 0.01 |  |
+| PASS | Fig. 6b Detector (coated) | ±3 points | -0.5 | 800 | 0.06 |  |
+| PASS | Fig. 6c Optimised (coated) | ±6 points | -3.1 | 0 | 0.23 | 0 Optimised (paper) |
+| PASS | Fig. 6c No lenses (coated) | ±6 points | +4.2 | 400 | 0.10 | 4 No lenses |
+| PASS | Optimised relative fall over 0-1000 µm matches the digitised fall (coated) | ±5 points of the digitised fall | -3.6 | 0-1000 | 0.35 | model 63.9 -> 57.6 %, fall 9.8 ± 0.3 %; digitised 67 -> 58 %, fall 13.4 % |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 3.1 l_s, falls 5.2; digitised peak at 2.5 l_s, falls 4.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 2.4 l_s, falls 6.4; digitised peak at 2.5 l_s, falls 5.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 1.5 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0 |
+| PASS | Fig. 6b detector parallel to the OBA (coated) | OBA - detector varies <= 3 points |  |  |  | model OBA - detector 3.7 to 5.5; digitised 4.0 to 4.5 |
+| PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm (coated) | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.51; digitised 0.42 |
+
+**Extra:** every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees).
+
+| Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
+|---|---|---|---|---|---|---|
 | PASS | Fig. 5b z 0 µm, l_s 50 µm, every point | ±3 points | -2.3 | 0 | 0.09 |  |
 | PASS | Fig. 5b z 0 µm, l_s 75 µm, every point | ±3 points | +1.8 | 10 | 0.06 |  |
 | PASS | Fig. 5b z 0 µm, l_s 100 µm, every point | ±3 points | +1.8 | 10 | 0.05 |  |
@@ -294,18 +399,58 @@ Generated by `reproduce_zinter_levene.py` from `results/zinter_levene_quick.json
 | PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 2.0 l_s, falls 9.4; digitised peak at 2.5 l_s, falls 6.0 |
 | PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.49; digitised 0.42 |
 
-**Extra, not a verdict (#45):** each place behind the objective times the objective's estimated transmission (single-layer MgF₂ at normal incidence with RayCrafter's glass absorption: T = 0.787; RayCrafter's own value, uncoated, 0.452), and every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees for these).
+**Extra, not a verdict: with the coatings the paper states (coated) (#99).** Each place times the transmission up to it: MgF₂ on the objective, the vendors' limits for Lens 1 and Lens 2; central ray, normal incidence. Nothing is taken for what the paper does not state: the dichroic, and any window in front of the photocathode. RayCrafter's transmission of the MgF₂-coated objective is **78.8 %** at normal incidence (45.2 % uncoated). At the real angles the collected light passes less: 76.6–77.1 % at 0 µm, 77.2–77.5 % at 400 µm, 77.6–77.8 % at 1000 µm (the range is how s and p mix from face to face); the worst ray 72 % (raycrafter#540 will do this per ray). Evident's curve for the real objective: 78.9 ± 1 %. With MgF₂ on the objective's outer faces only it would pass 47.6 %; that every air–glass face is coated is our reading.
+
+Every check that changes, with the stated coatings and with one thing changed at a time. The window is **our assumption**: bare fused silica, passing 93.1 %, at every PMT. The HC125's is not modelled, so it is given the H7422 window's value.
+
+| Losses in | Failing of 30 | FAIL → PASS | PASS → FAIL |
+|---|---|---|---|
+| No coatings (the verdict) | 17 |  |  |
+| Stated coatings only | 9 | Fig. 5a OBA, l_s 50 µm (+1.6); Fig. 5a OBA, l_s 75 µm (+1.1); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.2); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.9); Fig. 6b detector parallel to the OBA | none |
+| + a bare window at every PMT (our assumption, not stated) | 9 | Fig. 5a OBA, l_s 50 µm (+1.6); Fig. 5a OBA, l_s 75 µm (+1.1); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.2); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.9); Fig. 6b detector parallel to the OBA | none |
+| Lens 1 at its vendor's theoretical curve, not the limit | 9 | Fig. 5a OBA, l_s 50 µm (+1.6); Fig. 5a OBA, l_s 75 µm (+1.1); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.2); Fig. 6b Lens 1 (+1.2); Fig. 6b Lens 2 (+2.0); Fig. 6b detector parallel to the OBA | none |
+| MgF₂ a quarter wave thick at 550 nm, not 520 nm | 9 | Fig. 5a OBA, l_s 50 µm (+1.6); Fig. 5a OBA, l_s 75 µm (+1.0); Fig. 5a OBA, l_s 100 µm (+1.0); Fig. 6b OBA (+1.0); Fig. 6b Dichroic (+1.1); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.8); Fig. 6b detector parallel to the OBA | none |
+| MgF₂ on the objective's outer faces only (the front one is in water, so on one face) | 17 | Fig. 6b detector parallel to the OBA | Fig. 6b Detector (-4.6) |
+
+| Fig. 6c, worst difference (points, ±6) | No coatings | Stated coatings only | + bare window (our assumption) |
+|---|---|---|---|
+| Optimised | -8.5 FAIL | -10.0 FAIL | -13.9 FAIL |
+| Lens 2 only | +21.1 FAIL | +20.2 FAIL | +14.5 FAIL |
+| HC125 | +27.4 FAIL | +27.4 FAIL | +21.5 FAIL |
+| Lens 1 only | -8.0 FAIL | -8.3 FAIL | -10.0 FAIL |
+| No lenses | -5.2 PASS | -5.2 PASS | -5.7 PASS |
+
+New wrong pairs in the ordering check. Stated coatings only: none. + a bare window at every PMT (our assumption, not stated): none.
+
+The checks with the stated coatings (those the coatings do not touch are left out):
 
 | Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
 |---|---|---|---|---|---|---|
-| PASS | Fig. 5a OBA x T (MgF2), l_s 50 µm | ±3 points | +1.6 | 97.9-146.85 | 0.13 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 75 µm | ±3 points | +1.1 | 146.86-220.29 | 0.08 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 100 µm | ±3 points | +1.1 | 195.8-293.7 | 0.11 |  |
-| PASS | Fig. 6b OBA x T (MgF2) | ±3 points | +1.1 | 200 | 0.11 |  |
-| PASS | Fig. 6b Dichroic x T (MgF2) | ±3 points | +1.1 | 0 | 0.03 |  |
-| PASS | Fig. 6b Lens 1 x T (MgF2) | ±3 points | +1.2 | 0 | 0.04 |  |
-| PASS | Fig. 6b Lens 2 x T (MgF2) | ±3 points | +2.2 | 0 | 0.04 |  |
-| PASS | Fig. 6b Detector x T (MgF2) | ±3 points | -0.8 | 0 | 0.09 |  |
+| **FAIL** | Fig. 6c Optimised (coated) | ±6 points | -10.0 | 0 | 0.34 | 0 Optimised (paper) |
+| **FAIL** | Fig. 6c Lens 2 only (coated) | ±6 points | +20.2 | 200 | 0.43 | 1 Lens 2 only |
+| **FAIL** | Fig. 6c HC125 (coated) | ±6 points | +27.4 | 0 | 0.47 | 2 HC125 |
+| **FAIL** | Fig. 6c Lens 1 only (coated) | ±6 points | -8.3 | 0 | 0.44 | 3 Lens 1 only |
+| **FAIL** | Fig. 6c ordering of the five configurations (coated) | same order (paper gaps < 4 points tied) |  |  |  | 0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125; 600 µm: Optimised / Lens 2 only |
+| **FAIL** | Optimised relative fall over 0-1000 µm matches the digitised fall (coated) | ±5 points of the digitised fall | -12.7 | 0-1000 | 0.54 | model 57.0 -> 56.6 %, fall 0.7 ± 0.5 %; digitised 67 -> 58 %, fall 13.4 % |
+| PASS | Fig. 5a OBA, l_s 50 µm (coated) | ±3 points | +1.6 | 97.9-146.85 | 0.13 |  |
+| PASS | Fig. 5a OBA, l_s 75 µm (coated) | ±3 points | +1.1 | 146.86-220.29 | 0.08 |  |
+| PASS | Fig. 5a OBA, l_s 100 µm (coated) | ±3 points | +1.1 | 195.8-293.7 | 0.11 |  |
+| PASS | Fig. 6b OBA (coated) | ±3 points | +1.1 | 200 | 0.11 |  |
+| PASS | Fig. 6b Dichroic (coated) | ±3 points | +1.2 | 0 | 0.03 |  |
+| PASS | Fig. 6b Lens 1 (coated) | ±3 points | +1.0 | 0 | 0.04 |  |
+| PASS | Fig. 6b Lens 2 (coated) | ±3 points | +1.9 | 0 | 0.04 |  |
+| PASS | Fig. 6b Detector (coated) | ±3 points | -1.0 | 0 | 0.08 |  |
+| PASS | Fig. 6c No lenses (coated) | ±6 points | -5.2 | 0 | 0.25 | 4 No lenses |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 2.0 l_s, falls 5.4; digitised peak at 2.5 l_s, falls 4.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 1.4 l_s, falls 6.5; digitised peak at 2.5 l_s, falls 5.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 2.0 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0 |
+| PASS | Fig. 6b detector parallel to the OBA (coated) | OBA - detector varies <= 3 points |  |  |  | model OBA - detector 3.7 to 6.4; digitised 4.0 to 4.5 |
+| PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm (coated) | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.49; digitised 0.42 |
+
+**Extra:** every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees).
+
+| Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
+|---|---|---|---|---|---|---|
 | **FAIL** | Fig. 5b z 0 µm, l_s 50 µm, every point | ±3 points | -4.2 | 0 | 0.29 |  |
 | PASS | Fig. 5b z 0 µm, l_s 75 µm, every point | ±3 points | -2.3 | 0 | 0.24 |  |
 | PASS | Fig. 5b z 0 µm, l_s 100 µm, every point | ±3 points | +1.8 | 10 | 0.16 |  |
@@ -370,18 +515,58 @@ Generated by `reproduce_zinter_levene.py` from `results/zinter_levene_quick_pate
 | PASS | Fig. 6b detector parallel to the OBA | OBA - detector varies <= 3 points |  |  |  | model OBA - detector 4.5 to 6.5; digitised 4.0 to 4.5 |
 | PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.50; digitised 0.42 |
 
-**Extra, not a verdict (#45):** each place behind the objective times the objective's estimated transmission (single-layer MgF₂ at normal incidence with RayCrafter's glass absorption: T = 0.787; RayCrafter's own value, uncoated, 0.452), and every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees for these).
+**Extra, not a verdict: with the coatings the paper states (coated) (#99).** Each place times the transmission up to it: MgF₂ on the objective, the vendors' limits for Lens 1 and Lens 2; central ray, normal incidence. Nothing is taken for what the paper does not state: the dichroic, and any window in front of the photocathode. RayCrafter's transmission of the MgF₂-coated objective is **78.8 %** at normal incidence (45.2 % uncoated). At the real angles the collected light passes less: 76.9–77.3 % at 0 µm, 77.2–77.6 % at 400 µm, 77.6–77.9 % at 1000 µm (the range is how s and p mix from face to face); the worst ray 72 % (raycrafter#540 will do this per ray). Evident's curve for the real objective: 78.9 ± 1 %. With MgF₂ on the objective's outer faces only it would pass 47.6 %; that every air–glass face is coated is our reading.
+
+Every check that changes, with the stated coatings and with one thing changed at a time. The window is **our assumption**: bare fused silica, passing 93.1 %, at every PMT. The HC125's is not modelled, so it is given the H7422 window's value.
+
+| Losses in | Failing of 30 | FAIL → PASS | PASS → FAIL |
+|---|---|---|---|
+| No coatings (the verdict) | 15 |  |  |
+| Stated coatings only | 7 | Fig. 5a OBA, l_s 50 µm (+1.5); Fig. 5a OBA, l_s 75 µm (+1.1); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.1); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.8); Fig. 6b Detector (-0.5) | none |
+| + a bare window at every PMT (our assumption, not stated) | 8 | Fig. 5a OBA, l_s 50 µm (+1.5); Fig. 5a OBA, l_s 75 µm (+1.1); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.1); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.8); Fig. 6b Detector (-1.0) | Fig. 6c Optimised (-7.4) |
+| Lens 1 at its vendor's theoretical curve, not the limit | 7 | Fig. 5a OBA, l_s 50 µm (+1.5); Fig. 5a OBA, l_s 75 µm (+1.1); Fig. 5a OBA, l_s 100 µm (+1.1); Fig. 6b OBA (+1.1); Fig. 6b Dichroic (+1.1); Fig. 6b Lens 1 (+1.1); Fig. 6b Lens 2 (+1.9); Fig. 6b Detector (-0.5) | none |
+| MgF₂ a quarter wave thick at 550 nm, not 520 nm | 7 | Fig. 5a OBA, l_s 50 µm (+1.4); Fig. 5a OBA, l_s 75 µm (+1.0); Fig. 5a OBA, l_s 100 µm (+1.0); Fig. 6b OBA (+1.0); Fig. 6b Dichroic (+1.0); Fig. 6b Lens 1 (+0.9); Fig. 6b Lens 2 (+1.7); Fig. 6b Detector (-0.6) | none |
+| MgF₂ on the objective's outer faces only (the front one is in water, so on one face) | 15 | none | none |
+
+| Fig. 6c, worst difference (points, ±6) | No coatings | Stated coatings only | + bare window (our assumption) |
+|---|---|---|---|
+| Optimised | -1.4 PASS | -3.0 PASS | -7.4 FAIL |
+| Lens 2 only | +21.4 FAIL | +20.4 FAIL | +14.7 FAIL |
+| HC125 | +27.4 FAIL | +27.4 FAIL | +21.5 FAIL |
+| Lens 1 only | -10.3 FAIL | -10.6 FAIL | -12.1 FAIL |
+| No lenses | +4.2 PASS | +4.2 PASS | +3.6 PASS |
+
+New wrong pairs in the ordering check. Stated coatings only: Optimised / Lens 2 only at 600 µm. + a bare window at every PMT (our assumption, not stated): Optimised / Lens 2 only at 600 µm.
+
+The checks with the stated coatings (those the coatings do not touch are left out):
 
 | Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
 |---|---|---|---|---|---|---|
-| PASS | Fig. 5a OBA x T (MgF2), l_s 50 µm | ±3 points | +1.5 | 97.9-146.85 | 0.14 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 75 µm | ±3 points | +1.1 | 146.86-220.29 | 0.08 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 100 µm | ±3 points | +1.1 | 195.8-293.7 | 0.08 |  |
-| PASS | Fig. 6b OBA x T (MgF2) | ±3 points | +1.1 | 200 | 0.08 |  |
-| PASS | Fig. 6b Dichroic x T (MgF2) | ±3 points | +1.0 | 0 | 0.05 |  |
-| PASS | Fig. 6b Lens 1 x T (MgF2) | ±3 points | +1.1 | 0 | 0.05 |  |
-| PASS | Fig. 6b Lens 2 x T (MgF2) | ±3 points | +2.1 | 0 | 0.05 |  |
-| PASS | Fig. 6b Detector x T (MgF2) | ±3 points | +0.5 | 200 | 0.07 |  |
+| **FAIL** | Fig. 6c Lens 2 only (coated) | ±6 points | +20.4 | 200 | 0.35 | 1 Lens 2 only |
+| **FAIL** | Fig. 6c HC125 (coated) | ±6 points | +27.4 | 0 | 0.40 | 2 HC125 |
+| **FAIL** | Fig. 6c Lens 1 only (coated) | ±6 points | -10.6 | 0 | 0.41 | 3 Lens 1 only |
+| **FAIL** | Fig. 6c ordering of the five configurations (coated) | same order (paper gaps < 4 points tied) |  |  |  | 0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125; 600 µm: Optimised / Lens 2 only |
+| PASS | Fig. 5a OBA, l_s 50 µm (coated) | ±3 points | +1.5 | 97.9-146.85 | 0.14 |  |
+| PASS | Fig. 5a OBA, l_s 75 µm (coated) | ±3 points | +1.1 | 146.86-220.29 | 0.08 |  |
+| PASS | Fig. 5a OBA, l_s 100 µm (coated) | ±3 points | +1.1 | 195.8-293.7 | 0.08 |  |
+| PASS | Fig. 6b OBA (coated) | ±3 points | +1.1 | 200 | 0.09 |  |
+| PASS | Fig. 6b Dichroic (coated) | ±3 points | +1.1 | 0 | 0.05 |  |
+| PASS | Fig. 6b Lens 1 (coated) | ±3 points | +1.0 | 0 | 0.05 |  |
+| PASS | Fig. 6b Lens 2 (coated) | ±3 points | +1.8 | 0 | 0.05 |  |
+| PASS | Fig. 6b Detector (coated) | ±3 points | -0.5 | 800 | 0.07 |  |
+| PASS | Fig. 6c Optimised (coated) | ±6 points | -3.0 | 0 | 0.49 | 0 Optimised (paper) |
+| PASS | Fig. 6c No lenses (coated) | ±6 points | +4.2 | 400 | 0.28 | 4 No lenses |
+| PASS | Optimised relative fall over 0-1000 µm matches the digitised fall (coated) | ±5 points of the digitised fall | -3.5 | 0-1000 | 0.45 | model 64.0 -> 57.6 %, fall 10.0 ± 0.5 %; digitised 67 -> 58 %, fall 13.4 % |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 2.0 l_s, falls 5.1; digitised peak at 2.5 l_s, falls 4.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 2.7 l_s, falls 6.2; digitised peak at 2.5 l_s, falls 5.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 2.0 l_s, falls 7.3; digitised peak at 2.5 l_s, falls 6.0 |
+| PASS | Fig. 6b detector parallel to the OBA (coated) | OBA - detector varies <= 3 points |  |  |  | model OBA - detector 3.7 to 5.4; digitised 4.0 to 4.5 |
+| PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm (coated) | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.50; digitised 0.42 |
+
+**Extra:** every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees).
+
+| Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
+|---|---|---|---|---|---|---|
 | PASS | Fig. 5b z 0 µm, l_s 50 µm, every point | ±3 points | -2.6 | 0 | 0.23 |  |
 | PASS | Fig. 5b z 0 µm, l_s 75 µm, every point | ±3 points | +1.8 | 10 | 0.26 |  |
 | PASS | Fig. 5b z 0 µm, l_s 100 µm, every point | ±3 points | +1.8 | 10 | 0.14 |  |
@@ -446,18 +631,58 @@ Generated by `reproduce_zinter_levene.py` from `results/zinter_levene_quick_fixe
 | PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 1.0 l_s, falls 9.1; digitised peak at 2.5 l_s, falls 6.0 |
 | PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.48; digitised 0.42 |
 
-**Extra, not a verdict (#45):** each place behind the objective times the objective's estimated transmission (single-layer MgF₂ at normal incidence with RayCrafter's glass absorption: T = 0.787; RayCrafter's own value, uncoated, 0.452), and every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees for these).
+**Extra, not a verdict: with the coatings the paper states (coated) (#99).** Each place times the transmission up to it: MgF₂ on the objective, the vendors' limits for Lens 1 and Lens 2; central ray, normal incidence. Nothing is taken for what the paper does not state: the dichroic, and any window in front of the photocathode. RayCrafter's transmission of the MgF₂-coated objective is **78.8 %** at normal incidence (45.2 % uncoated). At the real angles the collected light passes less: 76.6–77.1 % at 0 µm, 77.8–78.0 % at 400 µm, 78.0–78.1 % at 1000 µm (the range is how s and p mix from face to face); the worst ray 72 % (raycrafter#540 will do this per ray). Evident's curve for the real objective: 78.9 ± 1 %. With MgF₂ on the objective's outer faces only it would pass 47.6 %; that every air–glass face is coated is our reading.
+
+Every check that changes, with the stated coatings and with one thing changed at a time. The window is **our assumption**: bare fused silica, passing 93.1 %, at every PMT. The HC125's is not modelled, so it is given the H7422 window's value.
+
+| Losses in | Failing of 30 | FAIL → PASS | PASS → FAIL |
+|---|---|---|---|
+| No coatings (the verdict) | 26 |  |  |
+| Stated coatings only | 18 | Fig. 5a OBA, l_s 50 µm (+1.4); Fig. 5a OBA, l_s 75 µm (+0.9); Fig. 5a OBA, l_s 100 µm (+0.9); Fig. 6b OBA (-1.1); Fig. 6b Dichroic (+1.2); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.9); Fig. 6b Detector (+1.9) | none |
+| + a bare window at every PMT (our assumption, not stated) | 18 | Fig. 5a OBA, l_s 50 µm (+1.4); Fig. 5a OBA, l_s 75 µm (+0.9); Fig. 5a OBA, l_s 100 µm (+0.9); Fig. 6b OBA (-1.1); Fig. 6b Dichroic (+1.2); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.9); Fig. 6b Detector (-1.6) | none |
+| Lens 1 at its vendor's theoretical curve, not the limit | 18 | Fig. 5a OBA, l_s 50 µm (+1.4); Fig. 5a OBA, l_s 75 µm (+0.9); Fig. 5a OBA, l_s 100 µm (+0.9); Fig. 6b OBA (-1.1); Fig. 6b Dichroic (+1.2); Fig. 6b Lens 1 (+1.2); Fig. 6b Lens 2 (+2.0); Fig. 6b Detector (+2.0) | none |
+| MgF₂ a quarter wave thick at 550 nm, not 520 nm | 18 | Fig. 5a OBA, l_s 50 µm (+1.3); Fig. 5a OBA, l_s 75 µm (+0.9); Fig. 5a OBA, l_s 100 µm (+0.8); Fig. 6b OBA (-1.2); Fig. 6b Dichroic (+1.1); Fig. 6b Lens 1 (+1.0); Fig. 6b Lens 2 (+1.8); Fig. 6b Detector (+1.8) | none |
+| MgF₂ on the objective's outer faces only (the front one is in water, so on one face) | 25 | Fig. 6b detector parallel to the OBA | none |
+
+| Fig. 6c, worst difference (points, ±6) | No coatings | Stated coatings only | + bare window (our assumption) |
+|---|---|---|---|
+| Optimised | +15.8 FAIL | +13.7 FAIL | -13.9 FAIL |
+| Lens 2 only | +20.9 FAIL | +19.9 FAIL | +14.3 FAIL |
+| HC125 | +27.4 FAIL | +27.4 FAIL | +21.5 FAIL |
+| Lens 1 only | -12.9 FAIL | -13.1 FAIL | -14.3 FAIL |
+| No lenses | +22.7 FAIL | +22.7 FAIL | +20.5 FAIL |
+
+New wrong pairs in the ordering check. Stated coatings only: none. + a bare window at every PMT (our assumption, not stated): none.
+
+The checks with the stated coatings (those the coatings do not touch are left out):
 
 | Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
 |---|---|---|---|---|---|---|
-| PASS | Fig. 5a OBA x T (MgF2), l_s 50 µm | ±3 points | +1.4 | 97.9-146.85 | 0.12 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 75 µm | ±3 points | +0.9 | 0 | 0.07 |  |
-| PASS | Fig. 5a OBA x T (MgF2), l_s 100 µm | ±3 points | +0.9 | 0 | 0.05 |  |
-| PASS | Fig. 6b OBA x T (MgF2) | ±3 points | -1.1 | 600 | 0.06 |  |
-| PASS | Fig. 6b Dichroic x T (MgF2) | ±3 points | +1.1 | 0 | 0.03 |  |
-| PASS | Fig. 6b Lens 1 x T (MgF2) | ±3 points | +1.2 | 0 | 0.04 |  |
-| PASS | Fig. 6b Lens 2 x T (MgF2) | ±3 points | +2.2 | 0 | 0.04 |  |
-| PASS | Fig. 6b Detector x T (MgF2) | ±3 points | +2.2 | 200 | 0.06 |  |
+| **FAIL** | Fig. 6c Optimised (coated) | ±6 points | +13.7 | 400 | 0.56 | 0 Optimised (paper) |
+| **FAIL** | Fig. 6c Lens 2 only (coated) | ±6 points | +19.9 | 200 | 0.48 | 1 Lens 2 only |
+| **FAIL** | Fig. 6c HC125 (coated) | ±6 points | +27.4 | 0 | 0.41 | 2 HC125 |
+| **FAIL** | Fig. 6c Lens 1 only (coated) | ±6 points | -13.1 | 400 | 0.37 | 3 Lens 1 only |
+| **FAIL** | Fig. 6c No lenses (coated) | ±6 points | +22.7 | 200 | 0.32 | 4 No lenses |
+| **FAIL** | Fig. 6c ordering of the five configurations (coated) | same order (paper gaps < 4 points tied) |  |  |  | 0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Lens 1 only / No lenses; 400 µm: Lens 1 only / No lenses |
+| **FAIL** | Optimised relative fall over 0-1000 µm matches the digitised fall (coated) | ±5 points of the digitised fall | -31.7 | 0-1000 | 0.70 | model 57.0 -> 67.5 %, fall -18.3 ± 0.7 %; digitised 67 -> 58 %, fall 13.4 % |
+| **FAIL** | Fig. 6b detector parallel to the OBA (coated) | OBA - detector varies <= 3 points |  |  |  | model OBA - detector 2.5 to 6.4; digitised 4.0 to 4.5 |
+| PASS | Fig. 5a OBA, l_s 50 µm (coated) | ±3 points | +1.4 | 97.9-146.85 | 0.12 |  |
+| PASS | Fig. 5a OBA, l_s 75 µm (coated) | ±3 points | +0.9 | 0 | 0.07 |  |
+| PASS | Fig. 5a OBA, l_s 100 µm (coated) | ±3 points | +0.9 | 0 | 0.05 |  |
+| PASS | Fig. 6b OBA (coated) | ±3 points | -1.1 | 600 | 0.06 |  |
+| PASS | Fig. 6b Dichroic (coated) | ±3 points | +1.2 | 0 | 0.03 |  |
+| PASS | Fig. 6b Lens 1 (coated) | ±3 points | +1.0 | 0 | 0.04 |  |
+| PASS | Fig. 6b Lens 2 (coated) | ±3 points | +1.9 | 0 | 0.04 |  |
+| PASS | Fig. 6b Detector (coated) | ±3 points | +1.9 | 200 | 0.06 |  |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 2.0 l_s, falls 5.0; digitised peak at 2.5 l_s, falls 4.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 1.4 l_s, falls 6.3; digitised peak at 2.5 l_s, falls 5.0 |
+| PASS | Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm (coated) | peak at 1-4 l_s, fall to 10 l_s >= 1 points |  |  |  | model peak at 1.0 l_s, falls 7.2; digitised peak at 2.5 l_s, falls 6.0 |
+| PASS | Fig. 6c Lens 2 only roughly halves over 0-1000 µm (coated) | 1000 µm / 0 µm in 0.35-0.65 |  |  |  | model 0.48; digitised 0.42 |
+
+**Extra:** every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees).
+
+| Verdict | Check | Tolerance | Worst difference (points) | at depth (µm) | Model SE (points) | Detail |
+|---|---|---|---|---|---|---|
 | **FAIL** | Fig. 5b z 0 µm, l_s 50 µm, every point | ±3 points | -4.2 | 0 | 0.29 |  |
 | PASS | Fig. 5b z 0 µm, l_s 75 µm, every point | ±3 points | -2.3 | 0 | 0.24 |  |
 | PASS | Fig. 5b z 0 µm, l_s 100 µm, every point | ±3 points | +1.8 | 10 | 0.16 |  |

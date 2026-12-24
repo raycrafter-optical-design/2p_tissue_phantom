@@ -90,10 +90,10 @@ def test_every_figure_draws_from_synthetic_results(tmp_path):
     results = synthetic_results()
     for run in results["runs"]:
         run["photons"] = [1000] * len(run["depths_um"])
-        run.setdefault("objective_transmission_mgf2", 0.8)
         for place in ("OBA", "Dichroic", "Lens 1", "Lens 2"):  # the 6c designs' other places
             if "Detector" in run["places"]:
                 run["places"].setdefault(place, run["places"]["Detector"])
+                run["transmission_to_place"].setdefault(place, 0.5)
     # Fig. 7b and the sensitivity figure read these designs: copies of the primary ones
     by_name = {run["design"]: run for run in results["runs"] if run["l_s_um"] == 97.9}
     for copy_name, source in (

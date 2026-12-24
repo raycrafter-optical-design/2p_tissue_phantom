@@ -66,7 +66,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "MgF2",
+        "design_wavelength_nm": 520.0,
+        "reflectance_percent": null
+      },
       "medium_after": "air",
       "label": "Olympus L1",
       "assembly": 1,
@@ -110,7 +114,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "MgF2",
+        "design_wavelength_nm": 520.0,
+        "reflectance_percent": null
+      },
       "medium_after": "air",
       "label": "Olympus L2",
       "assembly": 1,
@@ -164,7 +172,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "MgF2",
+        "design_wavelength_nm": 520.0,
+        "reflectance_percent": null
+      },
       "medium_after": "air",
       "label": "Olympus L3",
       "assembly": 1,
@@ -228,7 +240,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "MgF2",
+        "design_wavelength_nm": 520.0,
+        "reflectance_percent": null
+      },
       "medium_after": "air",
       "label": "Olympus L4",
       "assembly": 1,
@@ -282,7 +298,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "MgF2",
+        "design_wavelength_nm": 520.0,
+        "reflectance_percent": null
+      },
       "medium_after": "air",
       "label": "Olympus L5",
       "assembly": 1,
@@ -336,7 +356,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "MgF2",
+        "design_wavelength_nm": 520.0,
+        "reflectance_percent": null
+      },
       "medium_after": "air",
       "label": "Olympus L6",
       "assembly": 1,
@@ -380,7 +404,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "MgF2",
+        "design_wavelength_nm": 520.0,
+        "reflectance_percent": null
+      },
       "medium_after": "air",
       "label": "Olympus L7",
       "assembly": 1,
@@ -434,7 +462,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "MgF2",
+        "design_wavelength_nm": 520.0,
+        "reflectance_percent": null
+      },
       "medium_after": "air",
       "label": "Olympus L8",
       "assembly": 1,
@@ -488,7 +520,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "MgF2",
+        "design_wavelength_nm": 520.0,
+        "reflectance_percent": null
+      },
       "medium_after": "air",
       "label": "Olympus L9",
       "assembly": 1,
@@ -556,7 +592,11 @@
       "rectangle_mm": null,
       "tilt_x_deg": 0.0,
       "tilt_y_deg": 0.0,
-      "coating": null,
+      "coating": {
+        "kind": "Fixed reflectance",
+        "design_wavelength_nm": null,
+        "reflectance_percent": 0.6
+      },
       "medium_after": "air",
       "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
       "assembly": null,
@@ -799,7 +839,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -843,7 +887,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -897,7 +945,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -961,7 +1013,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -1015,7 +1071,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -1069,7 +1129,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -1113,7 +1177,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -1167,7 +1235,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -1221,7 +1293,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -1289,7 +1365,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -1532,7 +1612,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -1576,7 +1660,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -1630,7 +1718,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -1694,7 +1786,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -1748,7 +1844,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -1802,7 +1902,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -1846,7 +1950,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -1900,7 +2008,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -1954,7 +2066,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -2221,7 +2337,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -2265,7 +2385,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -2319,7 +2443,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -2383,7 +2511,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -2437,7 +2569,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -2491,7 +2627,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -2535,7 +2675,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -2589,7 +2733,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -2643,7 +2791,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -2825,7 +2977,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -2869,7 +3025,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -2923,7 +3083,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -2987,7 +3151,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -3041,7 +3209,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -3095,7 +3267,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -3139,7 +3315,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -3193,7 +3373,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -3247,7 +3431,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -3315,7 +3503,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -3514,7 +3706,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -3558,7 +3754,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -3612,7 +3812,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -3676,7 +3880,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -3730,7 +3938,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -3784,7 +3996,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -3828,7 +4044,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -3882,7 +4102,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -3936,7 +4160,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -4159,7 +4387,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -4203,7 +4435,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -4257,7 +4493,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -4321,7 +4561,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -4375,7 +4619,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -4429,7 +4677,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -4473,7 +4725,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -4527,7 +4783,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -4581,7 +4841,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -4848,7 +5112,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -4892,7 +5160,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -4946,7 +5218,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -5010,7 +5286,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -5064,7 +5344,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -5118,7 +5402,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -5162,7 +5450,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -5216,7 +5508,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -5270,7 +5566,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -5338,7 +5638,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -5537,7 +5841,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -5581,7 +5889,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -5635,7 +5947,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -5699,7 +6015,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -5753,7 +6073,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -5807,7 +6131,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -5851,7 +6179,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -5905,7 +6237,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -5959,7 +6295,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -6182,7 +6522,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -6226,7 +6570,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -6280,7 +6628,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -6344,7 +6696,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -6398,7 +6754,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -6452,7 +6812,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -6496,7 +6860,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -6550,7 +6918,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -6604,7 +6976,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -6672,7 +7048,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -6874,7 +7254,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -6918,7 +7302,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -6972,7 +7360,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -7036,7 +7428,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -7090,7 +7486,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -7144,7 +7544,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -7188,7 +7592,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -7242,7 +7650,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -7296,7 +7708,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -7522,7 +7938,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -7566,7 +7986,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -7620,7 +8044,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -7684,7 +8112,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -7738,7 +8170,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -7792,7 +8228,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -7836,7 +8276,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -7890,7 +8334,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -7944,7 +8392,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -8012,7 +8464,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -8170,7 +8626,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -8214,7 +8674,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -8268,7 +8732,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -8332,7 +8800,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -8386,7 +8858,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -8440,7 +8916,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -8484,7 +8964,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -8538,7 +9022,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -8592,7 +9080,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -8774,7 +9266,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -8818,7 +9314,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -8872,7 +9372,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -8936,7 +9440,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -8990,7 +9498,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -9044,7 +9556,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -9088,7 +9604,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -9142,7 +9662,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -9196,7 +9720,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -9463,7 +9991,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -9507,7 +10039,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -9561,7 +10097,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -9625,7 +10165,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -9679,7 +10223,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -9733,7 +10281,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -9777,7 +10329,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -9831,7 +10387,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -9885,7 +10445,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -9953,7 +10517,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -10196,7 +10764,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -10240,7 +10812,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -10294,7 +10870,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -10358,7 +10938,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -10412,7 +10996,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -10466,7 +11054,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -10510,7 +11102,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -10564,7 +11160,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -10618,7 +11218,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -10885,7 +11489,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -10929,7 +11537,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -10983,7 +11595,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -11047,7 +11663,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -11101,7 +11721,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -11155,7 +11779,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -11199,7 +11827,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -11253,7 +11885,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -11307,7 +11943,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -11375,7 +12015,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -11574,7 +12218,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -11618,7 +12266,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -11672,7 +12324,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -11736,7 +12392,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -11790,7 +12450,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -11844,7 +12508,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -11888,7 +12556,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -11942,7 +12614,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -11996,7 +12672,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -12219,7 +12899,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -12263,7 +12947,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -12317,7 +13005,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -12381,7 +13073,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -12435,7 +13131,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -12489,7 +13189,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -12533,7 +13237,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -12587,7 +13295,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -12641,7 +13353,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -12908,7 +13624,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -12952,7 +13672,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -13006,7 +13730,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -13070,7 +13798,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -13124,7 +13856,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -13178,7 +13914,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -13222,7 +13962,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -13276,7 +14020,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -13330,7 +14078,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -13597,7 +14349,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -13641,7 +14397,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -13695,7 +14455,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -13759,7 +14523,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -13813,7 +14581,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -13867,7 +14639,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -13911,7 +14687,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -13965,7 +14745,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -14019,7 +14803,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -14286,7 +15074,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -14330,7 +15122,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -14384,7 +15180,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -14448,7 +15248,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -14502,7 +15306,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -14556,7 +15364,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -14600,7 +15412,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -14654,7 +15470,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -14708,7 +15528,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -14902,7 +15726,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -14946,7 +15774,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -15000,7 +15832,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -15064,7 +15900,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -15118,7 +15958,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -15172,7 +16016,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -15216,7 +16064,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -15270,7 +16122,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -15324,7 +16180,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -15518,7 +16378,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -15562,7 +16426,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -15616,7 +16484,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -15680,7 +16552,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -15734,7 +16610,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -15788,7 +16668,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -15832,7 +16716,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -15886,7 +16774,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -15940,7 +16832,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -16146,7 +17042,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -16190,7 +17090,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -16244,7 +17148,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -16308,7 +17216,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -16362,7 +17274,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -16416,7 +17332,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -16460,7 +17380,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -16514,7 +17438,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -16568,7 +17496,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -16636,7 +17568,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -16891,7 +17827,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -16935,7 +17875,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -16989,7 +17933,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -17053,7 +18001,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -17107,7 +18059,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -17161,7 +18117,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -17205,7 +18165,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -17259,7 +18223,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -17313,7 +18281,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -17381,7 +18353,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -17636,7 +18612,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -17680,7 +18660,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -17734,7 +18718,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -17798,7 +18786,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -17852,7 +18844,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -17906,7 +18902,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -17950,7 +18950,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -18004,7 +19008,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -18058,7 +19066,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -18126,7 +19138,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -18381,7 +19397,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -18425,7 +19445,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -18479,7 +19503,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -18543,7 +19571,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -18597,7 +19629,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -18651,7 +19687,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -18695,7 +19735,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -18749,7 +19793,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -18803,7 +19851,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -18871,7 +19923,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -19082,7 +20138,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -19126,7 +20186,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -19180,7 +20244,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -19244,7 +20312,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -19298,7 +20370,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -19352,7 +20428,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -19396,7 +20476,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -19450,7 +20534,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -19504,7 +20592,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -19572,7 +20664,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -19783,7 +20879,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -19827,7 +20927,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -19881,7 +20985,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -19945,7 +21053,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -19999,7 +21111,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -20053,7 +21169,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -20097,7 +21217,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -20151,7 +21275,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -20205,7 +21333,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -20273,7 +21405,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -20484,7 +21620,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -20528,7 +21668,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -20582,7 +21726,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -20646,7 +21794,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -20700,7 +21852,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -20754,7 +21910,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -20798,7 +21958,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -20852,7 +22016,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -20906,7 +22074,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -20974,7 +22146,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -21229,7 +22405,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -21273,7 +22453,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -21327,7 +22511,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -21391,7 +22579,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -21445,7 +22637,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -21499,7 +22695,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -21543,7 +22743,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -21597,7 +22801,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -21651,7 +22859,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -21719,7 +22931,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -21974,7 +23190,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -22018,7 +23238,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -22072,7 +23296,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -22136,7 +23364,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -22190,7 +23422,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -22244,7 +23480,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -22288,7 +23528,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -22342,7 +23586,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -22396,7 +23644,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -22464,7 +23716,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -22719,7 +23975,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -22763,7 +24023,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -22817,7 +24081,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -22881,7 +24149,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -22935,7 +24207,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -22989,7 +24265,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -23033,7 +24313,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -23087,7 +24371,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -23141,7 +24429,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -23209,7 +24501,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -23420,7 +24716,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -23464,7 +24764,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -23518,7 +24822,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -23582,7 +24890,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -23636,7 +24948,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -23690,7 +25006,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -23734,7 +25054,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -23788,7 +25112,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -23842,7 +25170,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -23910,7 +25242,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -24121,7 +25457,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -24165,7 +25505,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -24219,7 +25563,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -24283,7 +25631,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -24337,7 +25689,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -24391,7 +25747,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -24435,7 +25795,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -24489,7 +25853,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -24543,7 +25911,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -24611,7 +25983,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
             "medium_after": "air",
             "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
             "assembly": null,
@@ -24822,7 +26198,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -24866,7 +26246,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -24920,7 +26304,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -24984,7 +26372,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -25038,7 +26430,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -25092,7 +26488,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -25136,7 +26536,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -25190,7 +26594,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -25244,7 +26652,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,
@@ -25426,7 +26838,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L1",
             "assembly": 1,
@@ -25470,7 +26886,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L2",
             "assembly": 1,
@@ -25524,7 +26944,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L3",
             "assembly": 1,
@@ -25588,7 +27012,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L4",
             "assembly": 1,
@@ -25642,7 +27070,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L5",
             "assembly": 1,
@@ -25696,7 +27128,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L6",
             "assembly": 1,
@@ -25740,7 +27176,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L7",
             "assembly": 1,
@@ -25794,7 +27234,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L8",
             "assembly": 1,
@@ -25848,7 +27292,11 @@
             "rectangle_mm": null,
             "tilt_x_deg": 0.0,
             "tilt_y_deg": 0.0,
-            "coating": null,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
             "medium_after": "air",
             "label": "Olympus L9",
             "assembly": 1,

@@ -2,6 +2,7 @@
 replacement of a primary design."""
 
 import copy
+import json
 import math
 
 import numpy as np
@@ -145,6 +146,36 @@ def test_merging_with_the_committed_run():
     new["runs"][0]["photons"] = [2]
     with pytest.raises(ValueError):
         sensitivity.merged(committed, new)
+
+
+def test_replacements_with_the_surface_losses_in():
+    """Made-up losses, 0.8 behind the OBA: "with losses" is the same runs' share times 0.8."""
+    digitised = load_digitised()
+    (row,) = sensitivity.replacement_rows(synthetic_results(), digitised)  # the primary designs
+    assert set(row["with_losses"]) == {"stated", "stated_and_assumed_window"}
+    for losses in row["with_losses"].values():
+        # The paper's Lens 2 only is 67 % at most, and the synthetic runs follow it
+        assert losses["fig_6c"]["Lens 2 only"]["worst"] == pytest.approx(-0.2 * 67.0)
+        assert "Fig. 6c Lens 2 only" in losses["now_fail"]
+    assert row["fig_6c"]["Lens 2 only"]["passed"]
+
+
+def test_the_readme_gives_the_square_cathodes_counts_from_the_summary():
+    """README's sentence on the disc and the square (#99) against the committed summary."""
+    summary = json.loads(sensitivity.results_file("summary").read_text())
+    counts = {}
+    for mode in ("full", "full_patent_wd"):
+        rows = {row["name"]: row for row in summary["modes"][mode]["replacements"]}
+        pair = [rows["Primary designs (as committed)"], rows["H1: 5 x 5 mm cathode"]]
+        cases = [[row["fails"] for row in pair]]
+        cases += [[row["with_losses"][key]["fails"] for row in pair] for key in sensitivity.LOSSES]
+        counts[mode] = [f"{disc} / {square}" for disc, square in cases]
+    readme = " ".join(sensitivity.reproduce.README.read_text().split())
+    (none, stated, window), patent = counts["full"], counts["full_patent_wd"]
+    assert (
+        f"no losses {none} in focus and {patent[0]} with the patent WD; stated coatings {stated} "
+        f"and {patent[1]}; coatings and the assumed window {window} and {patent[2]}." in readme
+    )
 
 
 def test_constant_factor_range():

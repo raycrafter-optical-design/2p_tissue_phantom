@@ -41,6 +41,7 @@ from raycrafter.core.state import OpticalState
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 
 from phantom_tools.paper import load_setup
+from reproduction.objective_transmission import stated_coatings
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 REPRODUCTION_DIRECTORY = Path(__file__).resolve().parent
@@ -582,6 +583,15 @@ def _sample_and_objective(bench: Bench) -> int:
     bench.set_label(window.index, COVERSLIP_LABEL)
     bench.set_gap_medium(window.index, "WATER")
 
+    # The paper's MgF2 coatings (#99): they change the transmission, not where the rays go
+    stated = stated_coatings()["objective"]
+    bench.set_lens_coating(
+        window.index + 1,
+        stated["coating"],
+        design_wavelength_nm=stated["design_wavelength_nm"],
+        whole_assembly=True,
+    )
+
     bench.set_finite_object(True)
     bench.set_source_z(SOURCE_Z_MM)
     bench.set_source_medium(refractive_index=TISSUE_INDEX_D, abbe_number=TISSUE_ABBE_D)
@@ -641,6 +651,10 @@ def _collection_path(
         bench.insert_user_part(LENS_1_PART_NAME, oba_z + positions["lens_1_plano"])
         lens = next(each for each in bench.elements if each.label == LENS_1_LABEL)
         placed(lens, positions["lens_1_plano"], LENS_1_LABEL)
+        stated = stated_coatings()["lens_1"]
+        bench.set_lens_coating(
+            lens.index, stated["coating"], reflectance_percent=stated["reflectance_percent"]
+        )
     if configuration.dichroic_2_mm:
         stop = bench.add_aperture(
             front_z_mm=oba_z + configuration.dichroic_2_mm, diameter_mm=DICHROIC_2_DIAMETER_MM

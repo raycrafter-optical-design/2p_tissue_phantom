@@ -304,10 +304,10 @@ def model_page(context: SiteContext) -> Page:
                 )
                 + callout(
                     "No coating or Fresnel loss inside the objective",
-                    "<p>Shares behind the objective are geometric. RayCrafter cannot coat an "
-                    "imported lens (raycrafter#316); a single-layer MgF₂ estimate is shown beside "
-                    f"them on the reproduction page, never in a verdict ({issue_link(45)}).</p>"
-                    + cite(entries, "WP5 objective transmission"),
+                    "<p>Shares behind the objective are geometric. The same checks with the paper's "
+                    "stated coatings in are shown beside them on the reproduction page, as extra "
+                    f"rows outside the verdict ({issue_link(99)}).</p>"
+                    + cite(entries, "WP5: the paper's stated coatings"),
                     kind="warn",
                 ),
             ),
@@ -418,8 +418,8 @@ KEY_ASSUMPTIONS = (
         "",
     ),
     (
-        "Objective transmission (× T, MgF₂) is shown as an estimate, never counted in a verdict.",
-        "WP5 objective transmission",
+        "The coatings' losses (as the paper states them) are extra rows, not in the verdict.",
+        "WP5: the paper's stated coatings",
         "",
     ),
     (

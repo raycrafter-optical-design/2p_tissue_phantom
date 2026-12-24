@@ -31,15 +31,46 @@
  },
  "wall_seconds": 262.33222249988467,
  "objective_transmission": {
-  "mgf2_single_layer": 0.7866265907491581,
-  "uncoated": 0.45515991210383616,
-  "uncoated_raycrafter": 0.4520422650441976,
-  "glass_raycrafter": 0.9931504357551432,
-  "surfaces": 27,
-  "air_glass_surfaces": 17,
+  "coated": 0.7882641570539504,
+  "uncoated": 0.45204226504419764,
+  "glass": 0.9931504357551432,
+  "coated_faces": 17,
   "wavelength_nm": 520.0,
-  "mgf2_index": 1.38,
-  "assumptions": "Normal incidence at every surface; air-glass faces uncoated or one quarter-wave MgF2 layer (n 1.38) at 520 nm; cemented and water-glass faces bare; glass absorption from RayCrafter. Estimates the paper's model, not the real (multilayer-coated) objective; probably 1-3 % optimistic (no angle dependence). Not part of any verdict."
+  "design_wavelength_nm": 520.0,
+  "real_angle": [
+   {
+    "depth_um": 0.0,
+    "l_s_um": 97.9,
+    "rays": 24841,
+    "ratio_mean": 0.9781810987009016,
+    "ratio_mean_mixed": 0.972168405800719,
+    "ratio_lowest_ray": 0.9112743032740449,
+    "largest_angle_deg": 56.624811324542
+   },
+   {
+    "depth_um": 400.0,
+    "l_s_um": 97.9,
+    "rays": 22965,
+    "ratio_mean": 0.989753382877869,
+    "ratio_mean_mixed": 0.9870602649722658,
+    "ratio_lowest_ray": 0.9129945615605815,
+    "largest_angle_deg": 56.81102205293926
+   },
+   {
+    "depth_um": 1000.0,
+    "l_s_um": 97.9,
+    "rays": 14081,
+    "ratio_mean": 0.9910891885883467,
+    "ratio_mean_mixed": 0.9889912538207303,
+    "ratio_lowest_ray": 0.9196576330835068,
+    "largest_angle_deg": 57.972502175982164
+   }
+  ],
+  "sensitivity": {
+   "outer_faces": 0.4764514200072042,
+   "design_550_nm": 0.7845405725081047
+  },
+  "assumed_window_passes": 0.9309850933324954
  },
  "fig_5b": [
   {
@@ -2901,7 +2932,66 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Lens 2": 0.7685876949885789,
+    "H7422 window": 0.7685876949885789,
+    "Bore stop (window end)": 0.7685876949885789,
+    "Bore stop (PMT end)": 0.7685876949885789,
+    "Image plane": 0.7685876949885789,
+    "Detector": 0.7685876949885789
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Lens 2": 0.7685876949885789,
+    "H7422 window": 0.7155436869531496,
+    "Bore stop (window end)": 0.7155436869531496,
+    "Bore stop (PMT end)": 0.7155436869531496,
+    "Image plane": 0.7155436869531496,
+    "Detector": 0.7155436869531496
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7856939744266775,
+    "Lens 2": 0.7764867456636485,
+    "H7422 window": 0.7764867456636485,
+    "Bore stop (window end)": 0.7764867456636485,
+    "Bore stop (PMT end)": 0.7764867456636485,
+    "Image plane": 0.7764867456636485,
+    "Detector": 0.7764867456636485
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 1": 0.7740275726085979,
+    "Lens 2": 0.7649570576729325,
+    "H7422 window": 0.7649570576729325,
+    "Bore stop (window end)": 0.7649570576729325,
+    "Bore stop (PMT end)": 0.7649570576729325,
+    "Image plane": 0.7649570576729325,
+    "Detector": 0.7649570576729325
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 1": 0.47006687610191894,
+    "Lens 2": 0.464558353187064,
+    "H7422 window": 0.464558353187064,
+    "Bore stop (window end)": 0.464558353187064,
+    "Bore stop (PMT end)": 0.464558353187064,
+    "Image plane": 0.464558353187064,
+    "Detector": 0.464558353187064
+   }
   },
   {
    "design": "0 Optimised (paper)",
@@ -3756,7 +3846,66 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Lens 2": 0.7685876949885789,
+    "H7422 window": 0.7685876949885789,
+    "Bore stop (window end)": 0.7685876949885789,
+    "Bore stop (PMT end)": 0.7685876949885789,
+    "Image plane": 0.7685876949885789,
+    "Detector": 0.7685876949885789
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Lens 2": 0.7685876949885789,
+    "H7422 window": 0.7155436869531496,
+    "Bore stop (window end)": 0.7155436869531496,
+    "Bore stop (PMT end)": 0.7155436869531496,
+    "Image plane": 0.7155436869531496,
+    "Detector": 0.7155436869531496
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7856939744266775,
+    "Lens 2": 0.7764867456636485,
+    "H7422 window": 0.7764867456636485,
+    "Bore stop (window end)": 0.7764867456636485,
+    "Bore stop (PMT end)": 0.7764867456636485,
+    "Image plane": 0.7764867456636485,
+    "Detector": 0.7764867456636485
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 1": 0.7740275726085979,
+    "Lens 2": 0.7649570576729325,
+    "H7422 window": 0.7649570576729325,
+    "Bore stop (window end)": 0.7649570576729325,
+    "Bore stop (PMT end)": 0.7649570576729325,
+    "Image plane": 0.7649570576729325,
+    "Detector": 0.7649570576729325
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 1": 0.47006687610191894,
+    "Lens 2": 0.464558353187064,
+    "H7422 window": 0.464558353187064,
+    "Bore stop (window end)": 0.464558353187064,
+    "Bore stop (PMT end)": 0.464558353187064,
+    "Image plane": 0.464558353187064,
+    "Detector": 0.464558353187064
+   }
   },
   {
    "design": "0 Optimised (paper)",
@@ -4611,7 +4760,66 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Lens 2": 0.7685876949885789,
+    "H7422 window": 0.7685876949885789,
+    "Bore stop (window end)": 0.7685876949885789,
+    "Bore stop (PMT end)": 0.7685876949885789,
+    "Image plane": 0.7685876949885789,
+    "Detector": 0.7685876949885789
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Lens 2": 0.7685876949885789,
+    "H7422 window": 0.7155436869531496,
+    "Bore stop (window end)": 0.7155436869531496,
+    "Bore stop (PMT end)": 0.7155436869531496,
+    "Image plane": 0.7155436869531496,
+    "Detector": 0.7155436869531496
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7856939744266775,
+    "Lens 2": 0.7764867456636485,
+    "H7422 window": 0.7764867456636485,
+    "Bore stop (window end)": 0.7764867456636485,
+    "Bore stop (PMT end)": 0.7764867456636485,
+    "Image plane": 0.7764867456636485,
+    "Detector": 0.7764867456636485
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 1": 0.7740275726085979,
+    "Lens 2": 0.7649570576729325,
+    "H7422 window": 0.7649570576729325,
+    "Bore stop (window end)": 0.7649570576729325,
+    "Bore stop (PMT end)": 0.7649570576729325,
+    "Image plane": 0.7649570576729325,
+    "Detector": 0.7649570576729325
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 1": 0.47006687610191894,
+    "Lens 2": 0.464558353187064,
+    "H7422 window": 0.464558353187064,
+    "Bore stop (window end)": 0.464558353187064,
+    "Bore stop (PMT end)": 0.464558353187064,
+    "Image plane": 0.464558353187064,
+    "Detector": 0.464558353187064
+   }
   },
   {
    "design": "1 Lens 2 only",
@@ -5402,7 +5610,61 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "H7422 window": 0.7790268093639825,
+    "Bore stop (window end)": 0.7790268093639825,
+    "Bore stop (PMT end)": 0.7790268093639825,
+    "Image plane": 0.7790268093639825,
+    "Detector": 0.7790268093639825
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "H7422 window": 0.7252623468242433,
+    "Bore stop (window end)": 0.7252623468242433,
+    "Bore stop (PMT end)": 0.7252623468242433,
+    "Image plane": 0.7252623468242433,
+    "Detector": 0.7252623468242433
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "H7422 window": 0.7790268093639825,
+    "Bore stop (window end)": 0.7790268093639825,
+    "Bore stop (PMT end)": 0.7790268093639825,
+    "Image plane": 0.7790268093639825,
+    "Detector": 0.7790268093639825
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 2": 0.7753468599939788,
+    "H7422 window": 0.7753468599939788,
+    "Bore stop (window end)": 0.7753468599939788,
+    "Bore stop (PMT end)": 0.7753468599939788,
+    "Image plane": 0.7753468599939788,
+    "Detector": 0.7753468599939788
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 2": 0.4708680792138917,
+    "H7422 window": 0.4708680792138917,
+    "Bore stop (window end)": 0.4708680792138917,
+    "Bore stop (PMT end)": 0.4708680792138917,
+    "Image plane": 0.4708680792138917,
+    "Detector": 0.4708680792138917
+   }
   },
   {
    "design": "2 HC125",
@@ -5937,7 +6199,41 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Image plane": 0.7882641570539504,
+    "Detector": 0.7882641570539504
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Image plane": 0.7338621798255327,
+    "Detector": 0.7338621798255327
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Image plane": 0.7882641570539504,
+    "Detector": 0.7882641570539504
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Image plane": 0.7845405725081047,
+    "Detector": 0.7845405725081047
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Image plane": 0.4764514200072042,
+    "Detector": 0.4764514200072042
+   }
   },
   {
    "design": "3 Lens 1 only",
@@ -6728,7 +7024,61 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "H7422 window": 0.7777012603800407,
+    "Bore stop (window end)": 0.7777012603800407,
+    "Bore stop (PMT end)": 0.7777012603800407,
+    "Image plane": 0.7777012603800407,
+    "Detector": 0.7777012603800407
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "H7422 window": 0.7240282804797115,
+    "Bore stop (window end)": 0.7240282804797115,
+    "Bore stop (PMT end)": 0.7240282804797115,
+    "Image plane": 0.7240282804797115,
+    "Detector": 0.7240282804797115
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7856939744266775,
+    "H7422 window": 0.7856939744266775,
+    "Bore stop (window end)": 0.7856939744266775,
+    "Bore stop (PMT end)": 0.7856939744266775,
+    "Image plane": 0.7856939744266775,
+    "Detector": 0.7856939744266775
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 1": 0.7740275726085979,
+    "H7422 window": 0.7740275726085979,
+    "Bore stop (window end)": 0.7740275726085979,
+    "Bore stop (PMT end)": 0.7740275726085979,
+    "Image plane": 0.7740275726085979,
+    "Detector": 0.7740275726085979
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 1": 0.47006687610191894,
+    "H7422 window": 0.47006687610191894,
+    "Bore stop (window end)": 0.47006687610191894,
+    "Bore stop (PMT end)": 0.47006687610191894,
+    "Image plane": 0.47006687610191894,
+    "Detector": 0.47006687610191894
+   }
   },
   {
    "design": "4 No lenses",
@@ -7455,7 +7805,56 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "H7422 window": 0.7882641570539504,
+    "Bore stop (window end)": 0.7882641570539504,
+    "Bore stop (PMT end)": 0.7882641570539504,
+    "Image plane": 0.7882641570539504,
+    "Detector": 0.7882641570539504
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "H7422 window": 0.7338621798255327,
+    "Bore stop (window end)": 0.7338621798255327,
+    "Bore stop (PMT end)": 0.7338621798255327,
+    "Image plane": 0.7338621798255327,
+    "Detector": 0.7338621798255327
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "H7422 window": 0.7882641570539504,
+    "Bore stop (window end)": 0.7882641570539504,
+    "Bore stop (PMT end)": 0.7882641570539504,
+    "Image plane": 0.7882641570539504,
+    "Detector": 0.7882641570539504
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "H7422 window": 0.7845405725081047,
+    "Bore stop (window end)": 0.7845405725081047,
+    "Bore stop (PMT end)": 0.7845405725081047,
+    "Image plane": 0.7845405725081047,
+    "Detector": 0.7845405725081047
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "H7422 window": 0.4764514200072042,
+    "Bore stop (window end)": 0.4764514200072042,
+    "Bore stop (PMT end)": 0.4764514200072042,
+    "Image plane": 0.4764514200072042,
+    "Detector": 0.4764514200072042
+   }
   },
   {
    "design": "5 Lens 2 only, \u00d823 aperture (sensitivity)",
@@ -8246,7 +8645,61 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "H7422 window": 0.7790268093639825,
+    "Bore stop (window end)": 0.7790268093639825,
+    "Bore stop (PMT end)": 0.7790268093639825,
+    "Image plane": 0.7790268093639825,
+    "Detector": 0.7790268093639825
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "H7422 window": 0.7252623468242433,
+    "Bore stop (window end)": 0.7252623468242433,
+    "Bore stop (PMT end)": 0.7252623468242433,
+    "Image plane": 0.7252623468242433,
+    "Detector": 0.7252623468242433
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "H7422 window": 0.7790268093639825,
+    "Bore stop (window end)": 0.7790268093639825,
+    "Bore stop (PMT end)": 0.7790268093639825,
+    "Image plane": 0.7790268093639825,
+    "Detector": 0.7790268093639825
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 2": 0.7753468599939788,
+    "H7422 window": 0.7753468599939788,
+    "Bore stop (window end)": 0.7753468599939788,
+    "Bore stop (PMT end)": 0.7753468599939788,
+    "Image plane": 0.7753468599939788,
+    "Detector": 0.7753468599939788
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 2": 0.4708680792138917,
+    "H7422 window": 0.4708680792138917,
+    "Bore stop (window end)": 0.4708680792138917,
+    "Bore stop (PMT end)": 0.4708680792138917,
+    "Image plane": 0.4708680792138917,
+    "Detector": 0.4708680792138917
+   }
   },
   {
    "design": "6 Lens 1 only, \u00d823 aperture (sensitivity)",
@@ -9037,7 +9490,61 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "H7422 window": 0.7777012603800407,
+    "Bore stop (window end)": 0.7777012603800407,
+    "Bore stop (PMT end)": 0.7777012603800407,
+    "Image plane": 0.7777012603800407,
+    "Detector": 0.7777012603800407
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "H7422 window": 0.7240282804797115,
+    "Bore stop (window end)": 0.7240282804797115,
+    "Bore stop (PMT end)": 0.7240282804797115,
+    "Image plane": 0.7240282804797115,
+    "Detector": 0.7240282804797115
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7856939744266775,
+    "H7422 window": 0.7856939744266775,
+    "Bore stop (window end)": 0.7856939744266775,
+    "Bore stop (PMT end)": 0.7856939744266775,
+    "Image plane": 0.7856939744266775,
+    "Detector": 0.7856939744266775
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 1": 0.7740275726085979,
+    "H7422 window": 0.7740275726085979,
+    "Bore stop (window end)": 0.7740275726085979,
+    "Bore stop (PMT end)": 0.7740275726085979,
+    "Image plane": 0.7740275726085979,
+    "Detector": 0.7740275726085979
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 1": 0.47006687610191894,
+    "H7422 window": 0.47006687610191894,
+    "Bore stop (window end)": 0.47006687610191894,
+    "Bore stop (PMT end)": 0.47006687610191894,
+    "Image plane": 0.47006687610191894,
+    "Detector": 0.47006687610191894
+   }
   },
   {
    "design": "7 No lenses, \u00d823 aperture (sensitivity)",
@@ -9764,7 +10271,56 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "H7422 window": 0.7882641570539504,
+    "Bore stop (window end)": 0.7882641570539504,
+    "Bore stop (PMT end)": 0.7882641570539504,
+    "Image plane": 0.7882641570539504,
+    "Detector": 0.7882641570539504
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "H7422 window": 0.7338621798255327,
+    "Bore stop (window end)": 0.7338621798255327,
+    "Bore stop (PMT end)": 0.7338621798255327,
+    "Image plane": 0.7338621798255327,
+    "Detector": 0.7338621798255327
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "H7422 window": 0.7882641570539504,
+    "Bore stop (window end)": 0.7882641570539504,
+    "Bore stop (PMT end)": 0.7882641570539504,
+    "Image plane": 0.7882641570539504,
+    "Detector": 0.7882641570539504
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "H7422 window": 0.7845405725081047,
+    "Bore stop (window end)": 0.7845405725081047,
+    "Bore stop (PMT end)": 0.7845405725081047,
+    "Image plane": 0.7845405725081047,
+    "Detector": 0.7845405725081047
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "H7422 window": 0.4764514200072042,
+    "Bore stop (window end)": 0.4764514200072042,
+    "Bore stop (PMT end)": 0.4764514200072042,
+    "Image plane": 0.4764514200072042,
+    "Detector": 0.4764514200072042
+   }
   },
   {
    "design": "8 Optimised, bare \u00d85 cathode (sensitivity)",
@@ -10427,7 +10983,51 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Lens 2": 0.7685876949885789,
+    "Image plane": 0.7685876949885789,
+    "Detector": 0.7685876949885789
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Lens 2": 0.7685876949885789,
+    "Image plane": 0.7155436869531496,
+    "Detector": 0.7155436869531496
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7856939744266775,
+    "Lens 2": 0.7764867456636485,
+    "Image plane": 0.7764867456636485,
+    "Detector": 0.7764867456636485
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 1": 0.7740275726085979,
+    "Lens 2": 0.7649570576729325,
+    "Image plane": 0.7649570576729325,
+    "Detector": 0.7649570576729325
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 1": 0.47006687610191894,
+    "Lens 2": 0.464558353187064,
+    "Image plane": 0.464558353187064,
+    "Detector": 0.464558353187064
+   }
   },
   {
    "design": "9 Lens 2 only, bare \u00d85 cathode (sensitivity)",
@@ -11026,7 +11626,46 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "Image plane": 0.7790268093639825,
+    "Detector": 0.7790268093639825
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "Image plane": 0.7252623468242433,
+    "Detector": 0.7252623468242433
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "Image plane": 0.7790268093639825,
+    "Detector": 0.7790268093639825
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 2": 0.7753468599939788,
+    "Image plane": 0.7753468599939788,
+    "Detector": 0.7753468599939788
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 2": 0.4708680792138917,
+    "Image plane": 0.4708680792138917,
+    "Detector": 0.4708680792138917
+   }
   },
   {
    "design": "10 Lens 1 only, bare \u00d85 cathode (sensitivity)",
@@ -11625,7 +12264,46 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Image plane": 0.7777012603800407,
+    "Detector": 0.7777012603800407
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7777012603800407,
+    "Image plane": 0.7240282804797115,
+    "Detector": 0.7240282804797115
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 1": 0.7856939744266775,
+    "Image plane": 0.7856939744266775,
+    "Detector": 0.7856939744266775
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 1": 0.7740275726085979,
+    "Image plane": 0.7740275726085979,
+    "Detector": 0.7740275726085979
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 1": 0.47006687610191894,
+    "Image plane": 0.47006687610191894,
+    "Detector": 0.47006687610191894
+   }
   },
   {
    "design": "11 No lenses, bare \u00d85 cathode (sensitivity)",
@@ -12160,7 +12838,41 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Image plane": 0.7882641570539504,
+    "Detector": 0.7882641570539504
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Image plane": 0.7338621798255327,
+    "Detector": 0.7338621798255327
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Image plane": 0.7882641570539504,
+    "Detector": 0.7882641570539504
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Image plane": 0.7845405725081047,
+    "Detector": 0.7845405725081047
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Image plane": 0.4764514200072042,
+    "Detector": 0.4764514200072042
+   }
   },
   {
    "design": "12 Lens 2 only, plano first (sensitivity)",
@@ -12951,7 +13663,61 @@
     "OFA: still going after the front surface of Olympus L1; OBA: after Olympus back aperture (the back aperture)",
     "Geometric shares: no glass, coating or Fresnel loss at the design's surfaces"
    ],
-   "objective_transmission_mgf2": 0.7866265907491581
+   "transmission_to_place": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "H7422 window": 0.7790268093639825,
+    "Bore stop (window end)": 0.7790268093639825,
+    "Bore stop (PMT end)": 0.7790268093639825,
+    "Image plane": 0.7790268093639825,
+    "Detector": 0.7790268093639825
+   },
+   "transmission_to_place_window": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "H7422 window": 0.7252623468242433,
+    "Bore stop (window end)": 0.7252623468242433,
+    "Bore stop (PMT end)": 0.7252623468242433,
+    "Image plane": 0.7252623468242433,
+    "Detector": 0.7252623468242433
+   },
+   "transmission_to_place_lens_1_curve": {
+    "OFA": 1.0,
+    "OBA": 0.7882641570539504,
+    "Dichroic": 0.7882641570539504,
+    "Lens 2": 0.7790268093639825,
+    "H7422 window": 0.7790268093639825,
+    "Bore stop (window end)": 0.7790268093639825,
+    "Bore stop (PMT end)": 0.7790268093639825,
+    "Image plane": 0.7790268093639825,
+    "Detector": 0.7790268093639825
+   },
+   "transmission_to_place_design_550_nm": {
+    "OFA": 1.0,
+    "OBA": 0.7845405725081047,
+    "Dichroic": 0.7845405725081047,
+    "Lens 2": 0.7753468599939788,
+    "H7422 window": 0.7753468599939788,
+    "Bore stop (window end)": 0.7753468599939788,
+    "Bore stop (PMT end)": 0.7753468599939788,
+    "Image plane": 0.7753468599939788,
+    "Detector": 0.7753468599939788
+   },
+   "transmission_to_place_outer_faces": {
+    "OFA": 1.0,
+    "OBA": 0.4764514200072042,
+    "Dichroic": 0.4764514200072042,
+    "Lens 2": 0.4708680792138917,
+    "H7422 window": 0.4708680792138917,
+    "Bore stop (window end)": 0.4708680792138917,
+    "Bore stop (PMT end)": 0.4708680792138917,
+    "Image plane": 0.4708680792138917,
+    "Detector": 0.4708680792138917
+   }
   }
  ]
 }
