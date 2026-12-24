@@ -175,6 +175,12 @@ def other_runs(all_results: dict[str, dict], digitised: dict) -> tuple[dict, dic
     """
     passing: dict[str, list[str]] = {}
     closest: dict[str, tuple[float, str]] = {}
+
+    def keep_closest(check: str, row: dict, run_name: str) -> None:
+        worst = row["worst_difference_points"]
+        if worst is not None and abs(worst) < abs(closest.get(check, (math.inf,))[0]):
+            closest[check] = (worst, run_name)
+
     for focus in sensitivity.FOCUSES:
         results = all_results[reproduce.mode_name(False, focus)]
         for losses, label in LOSS_LABELS:
@@ -184,16 +190,19 @@ def other_runs(all_results: dict[str, dict], digitised: dict) -> tuple[dict, dic
                 False: check_table(run, digitised),
                 True: check_table(square, digitised),
             }
+            for has_square, table in base.items():
+                cathode = "Square" if has_square else "Disc"
+                for check, row in table.items():  # first, so that a run no closer is not named
+                    keep_closest(check, row, f"{cathode}, {label}, {FOCUS_LABELS[focus]}")
             for name, replacement in other_replacements().items():
                 has_square = replacement.get("No lenses") == sensitivity.H1["No lenses"]
                 replaced = sensitivity.with_primaries(run, replacement)
+                name = name.replace("H1 + ", "Square photocathode + ")
                 run_name = f"{name}, {label}, {FOCUS_LABELS[focus]}"
                 for check, row in check_table(replaced, digitised).items():
                     if row["passed"] and not base[has_square][check]["passed"]:
                         passing.setdefault(check, []).append(run_name)
-                    worst = row["worst_difference_points"]
-                    if worst is not None and abs(worst) < abs(closest.get(check, (math.inf,))[0]):
-                        closest[check] = (worst, run_name)
+                    keep_closest(check, row, run_name)
     return passing, closest
 
 

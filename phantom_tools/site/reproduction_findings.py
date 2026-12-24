@@ -99,6 +99,7 @@ def findings_section(context: SiteContext) -> str:
         "state would make it pass. The verdict run has neither the coatings nor the square cathode. "
         f"Built from {source_link(FINDINGS)} ({issue_link(101)}).</p>"
         + causes_table(content)
+        + "<p>How many of the 30 checks pass in the verdict run, and in runs beside it:</p>"
         + run_counts_table(content)
         + "".join(
             drilldown(

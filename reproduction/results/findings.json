@@ -213,7 +213,7 @@
     "Disc, stated coatings, patent working distance",
     "Square, stated coatings + window (our assumption), in focus on the emitter",
     "Square, stated coatings + window (our assumption), patent working distance",
-    "H1 + H6: Dichroic 2 at 99.8 mm, stated coatings, in focus on the emitter"
+    "Square photocathode + H6: Dichroic 2 at 99.8 mm, stated coatings, in focus on the emitter"
    ]
   },
   {
@@ -221,7 +221,7 @@
    "category": "unexplained",
    "worst_difference_points": 21.04064131245339,
    "detail": "1 Lens 2 only",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +20.4 points. No committed full run passes it. The closest is -6.02 points: H1 + Lens 2 only plano first, no losses, in focus on the emitter.",
+   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +20.4 points. No committed full run passes it. The closest is -6.02 points: Square photocathode + Lens 2 only plano first, no losses, in focus on the emitter.",
    "issues": [
     98
    ],
@@ -232,7 +232,7 @@
    "category": "unexplained",
    "worst_difference_points": 27.52038490757154,
    "detail": "2 HC125",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +27.5 points. No committed full run passes it. The closest is +21.62 points: H1 + Lens 2 only plano first, stated coatings + window (our assumption), in focus on the emitter.",
+   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +27.5 points. No committed full run passes it. The closest is +21.62 points: Disc, stated coatings + window (our assumption), in focus on the emitter.",
    "issues": [
     98
    ],
@@ -251,8 +251,8 @@
     "Square, no losses, patent working distance",
     "Square, stated coatings, patent working distance",
     "Square, stated coatings + window (our assumption), in focus on the emitter",
-    "H1 + H6: Dichroic 2 at 99.8 mm, no losses, in focus on the emitter",
-    "H1 + H6: Dichroic 2 at 99.8 mm, stated coatings, in focus on the emitter"
+    "Square photocathode + H6: Dichroic 2 at 99.8 mm, no losses, in focus on the emitter",
+    "Square photocathode + H6: Dichroic 2 at 99.8 mm, stated coatings, in focus on the emitter"
    ]
   },
   {
@@ -282,9 +282,9 @@
     "Square, stated coatings, patent working distance",
     "Disc, stated coatings + window (our assumption), patent working distance",
     "Square, stated coatings + window (our assumption), patent working distance",
-    "H1 + H6: Dichroic 2 at 99.8 mm, no losses, in focus on the emitter",
-    "H1 + H6: Dichroic 2 at 99.8 mm, stated coatings, in focus on the emitter",
-    "H1 + H6: Dichroic 2 at 99.8 mm, stated coatings + window (our assumption), in focus on the emitter"
+    "Square photocathode + H6: Dichroic 2 at 99.8 mm, no losses, in focus on the emitter",
+    "Square photocathode + H6: Dichroic 2 at 99.8 mm, stated coatings, in focus on the emitter",
+    "Square photocathode + H6: Dichroic 2 at 99.8 mm, stated coatings + window (our assumption), in focus on the emitter"
    ]
   },
   {
