@@ -106,6 +106,13 @@ def test_inline_markdown_code_bold_and_issue_links():
     assert "<a " not in inline_markdown("see #45", link_issues=False)
 
 
+@pytest.mark.parametrize("text", ["raycrafter#357", "RayCrafter #357", "raycrafter PR #357"])
+def test_every_way_of_naming_a_raycrafter_issue_links_to_raycrafter(text):
+    html = inline_markdown(f"includes it ({text}), see #45")
+    assert '/raycrafter/issues/357">raycrafter#357</a>' in html
+    assert html.count("/2p_tissue_phantom/issues/") == 1  # only this repository's own #45
+
+
 def test_callout_heading_is_html():
     assert '<strong class="h"><a href="x">#1</a></strong>' in callout('<a href="x">#1</a>', "")
 

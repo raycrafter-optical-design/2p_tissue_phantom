@@ -204,13 +204,15 @@ def points(fraction: float, signed: bool = False, digits: int = 2) -> str:
 _INLINE_CODE = re.compile(r"`([^`]+)`")
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _ITALIC = re.compile(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])")
-_ISSUE = re.compile(r"(?<![\w/#&])((?:raycrafter)?#)(\d+)\b")
+# "#45", or RayCrafter's as "raycrafter#316", "RayCrafter #357" or "raycrafter PR #306"
+_ISSUE = re.compile(r"(?<![\w/#&])((?:[Rr]ay[Cc]rafter(?: PR)? ?)?#)(\d+)\b")
 
 
 def inline_markdown(text: str, link_issues: bool = True) -> str:
     """Escape ``text`` and turn its inline Markdown (code, bold, italic, issue numbers) into HTML.
 
-    ``#45`` links to this repository's issue 45 and ``raycrafter#316`` to RayCrafter's. Issue
+    ``#45`` links to this repository's issue 45, and ``raycrafter#316`` (also written
+    ``RayCrafter #316`` or ``raycrafter PR #316``) to RayCrafter's. Issue
     numbers inside code spans are left alone. Pass ``link_issues=False`` for text that will sit
     inside a link itself (links cannot nest).
     """
@@ -231,6 +233,6 @@ def inline_markdown(text: str, link_issues: bool = True) -> str:
 
 def _issue_replacement(match: re.Match) -> str:
     prefix, number = match.group(1), int(match.group(2))
-    if prefix == "raycrafter#":
+    if prefix != "#":
         return issue_link(number, "raycrafter")
     return issue_link(number)
