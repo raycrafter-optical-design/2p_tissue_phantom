@@ -4,7 +4,7 @@ committed results JSON, as ``reproduction/README.md``'s tables are."""
 
 from __future__ import annotations
 
-from phantom_tools.paper import load_digitised
+from phantom_tools.paper import load_digitised, load_setup
 from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.decision_log import cite
 from phantom_tools.site.frame import (
@@ -22,6 +22,7 @@ from phantom_tools.site.frame import (
     table,
     tally,
 )
+from phantom_tools.site.reproduction_audit import audit_section
 from reproduction import acceptance, plots
 
 RESULTS = "reproduction/results/zinter_levene_{mode}.json"
@@ -76,8 +77,8 @@ PAPER_FIGURES = (
      "Not reproduced: a bench measurement (it fits the phantoms' l_s), not a model output; "
      "not digitised."),
     ("7b", "Improvement of Optimised over Lens 2 only: simulated and measured",
-     "Simulated curve reproduced (no WP5 check). The measured curve is not digitised (the text "
-     "gives a plateau near 50 % beyond 600 µm, attributed to surface background)."),
+     "Simulated curve reproduced (no WP5 check). The measured curve is not digitised (the text: it "
+     "grows more slowly beyond about 600 µm, to about 50 % at 1000 µm, because of background)."),
     ("8a–e", "In-vivo images of mouse cortex", "Micrographs, no data."),
     ("Table 1", "Phantom scattering properties", "Used as inputs: the l_s 48.95, 73.43, 97.9 µm."),
 )  # fmt: skip
@@ -343,6 +344,7 @@ def reproduction_page(context: SiteContext) -> Page:
                 ),
             ),
             section("figures", "Figures", figures_html),
+            audit_section(load_setup(), digitised, in_focus),
             section(
                 "setup",
                 "Set-up",

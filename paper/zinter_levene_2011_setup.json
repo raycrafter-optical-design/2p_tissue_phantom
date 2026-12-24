@@ -1,14 +1,17 @@
 {
- "source": "Zinter & Levene (2011), Opt. Express 19(16):15348; plan sections 1.2-1.4, 1.7",
+ "source": "Zinter & Levene (2011), Opt. Express 19(16):15348 (PMC3482884); plan sections 1.2-1.4, 1.7; quotes checked against the full text (#97)",
  "provenance_key": {
   "stated": "given by the paper",
   "derived": "computed from stated values",
-  "assumed": "not in the paper; chosen for the reproduction"
+  "assumed": "not in the paper; chosen for the reproduction",
+  "note": "every 'stated' value carries a short verbatim 'quote' and its 'section' (a section, table or figure of the paper); 'X_provenance' goes with 'X_quote' and 'X_section'. A quote on a value that is not 'stated' is related text, not support for the value"
  },
  "monte_carlo": {
   "emitter": {
    "value": "rectangular volume source, constant power",
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "a simulated source of constant power was embedded in a scattering volume",
+   "section": "2.1"
   },
   "emitter_size_um": {
    "value": [
@@ -18,7 +21,9 @@
    ],
    "provenance": "stated",
    "units": "um",
-   "note": "approximates a 100 µm field of view; real use needs about 1 mm or more, so keep configurable"
+   "note": "approximates a 100 µm field of view; real use needs about 1 mm or more, so keep configurable",
+   "quote": "The rectangular volume source, 100 x 100 x 1 μm in dimension, was used to approximate an imaging field of view of 100 μm",
+   "section": "2.1"
   },
   "emitter_depth_um": {
    "value": {
@@ -27,21 +32,30 @@
     "step": 25
    },
    "provenance": "stated",
-   "units": "um"
+   "units": "um",
+   "quote": "over a depth range of 0 – 1200 μm in 25 μm increments",
+   "section": "2.1"
   },
   "rays_per_run": {
    "value": 500000,
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "Simulations used 5 x 10⁵ rays",
+   "section": "2.1"
   },
   "ray_emission": {
    "value": "random, isotropic, Sobol sampling",
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "emitted randomly and isotropically from the source volume",
+   "section": "2.1",
+   "note": "\"The Sobol sampling method was used in Zemax to define the random distribution.\""
   },
   "wavelength_nm": {
    "value": 520,
    "provenance": "stated",
    "units": "nm",
-   "note": "fluorescein emission peak"
+   "note": "fluorescein emission peak",
+   "quote": "at a wavelength of 520 nm",
+   "section": "2.1"
   },
   "emission_scattering_length_um": {
    "value": [
@@ -51,24 +65,34 @@
    ],
    "provenance": "stated",
    "units": "um",
-   "note": "called 50, 75, 100"
+   "note": "called 50, 75, 100",
+   "quote": "Three emission scattering lengths were chosen, 48.95, 73.43, 97.90 μm",
+   "section": "2.1"
   },
   "emission_anisotropy_g": {
    "value": 0.9254,
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "a corresponding emission anisotropy value of gfluor = 0.9254",
+   "section": "2.1"
   },
   "medium_index": {
    "value": 1.335,
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "at a refractive index n = 1.335",
+   "section": "2.1"
   },
   "phase_function": {
    "value": "Henyey-Greenstein",
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "The standard Henyey-Greenstein approximation was employed to define the angle of a scattered ray",
+   "section": "2.1"
   },
   "absorption": {
    "value": "none",
    "provenance": "stated",
-   "note": "brain mu_a over 100x smaller than mu_s"
+   "note": "brain mu_a over 100x smaller than mu_s",
+   "quote": "Absorption was ignored",
+   "section": "2.1"
   },
   "scattering_volume_mm": {
    "value": [
@@ -78,25 +102,50 @@
    ],
    "provenance": "stated",
    "units": "mm",
-   "note": "semi-infinite"
+   "note": "semi-infinite",
+   "quote": "The semi-infinite scattering volume, 10 x 10 x 10 mm",
+   "section": "2.1"
   },
   "coverslip_thickness_um": {
    "value": 100,
    "provenance": "stated",
    "units": "um",
-   "note": "simulation value; experiment used #1 (about 130-160 µm). Coverslip must become optional (water-dip, no coverslip)"
+   "note": "simulation value; experiment used #1 (about 130-160 µm). Coverslip must become optional (water-dip, no coverslip)",
+   "quote": "bounded on its top surface by a 100 μm thick glass volume",
+   "section": "2.1"
   },
   "above_coverslip": {
    "value": "water immersion",
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "and then by a water volume",
+   "section": "2.1"
   },
   "objective": {
    "value": "Olympus XLUMPLFLN 20XW, 20x, NA 0.95 water, from US 6,501,603 B2, with lens data, apertures and MgF2 AR coatings",
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "an optical model of the Olympus 20X 0.95NA objective was constructed using the data available in the U.S. Patent 6,501,603 B2",
+   "section": "2.1",
+   "note": "the part number, XLUMPLFLN 20XW, is in section 1.2; the embodiment is not stated"
+  },
+  "objective_apertures": {
+   "value": "front and rear apertures modelled",
+   "provenance": "stated",
+   "quote": "the objective front and rear apertures",
+   "section": "2.1",
+   "note": "their diameters are not stated"
+  },
+  "objective_coating": {
+   "value": "broadband anti-reflective MgF2",
+   "provenance": "stated",
+   "quote": "broadband anti-reflective magnesium fluoride (MgF2) coatings",
+   "section": "2.1",
+   "note": "layer thickness and which faces are not stated"
   },
   "objective_na": {
    "value": 0.95,
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "Olympus 20X 0.95NA objective",
+   "section": "2.1"
   },
   "objective_efl_mm": {
    "value": 9.0,
@@ -119,7 +168,9 @@
   "non_scattering_reference_fraction": {
    "value": 0.149,
    "provenance": "derived",
-   "note": "(1 - cos theta_NA)/2, NA 0.95 in n = 1.333, theta = 45.4 deg"
+   "note": "(1 - cos theta_NA)/2, NA 0.95 in n = 1.333, theta = 45.4 deg",
+   "quote": "equates to 15% of the total fluorescence, independent of imaging depth",
+   "section": "3.1"
   }
  },
  "collection_path": {
@@ -131,56 +182,80 @@
      57
     ],
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "A custom-made 40 mm x 57 mm 680 LP excitation/emission dichroic mirror",
+    "section": "2.2"
    },
    "angle_deg": {
     "value": 45,
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "is situated at a 45 degree angle directly above the OBA",
+    "section": "2.2"
    },
    "centre_from_oba_mm": {
     "value": 58.45,
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "a center-to-center distance from the OBA of 58.45 mm",
+    "section": "2.2"
    },
    "clear_aperture_diameter_mm": {
     "value": 38,
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "This position allowed for a dichroic mirror with a clear aperture of 38 mm",
+    "section": "3.1"
    },
    "cutoff": {
     "value": "680 LP, reflects fluorescence",
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "680 LP excitation/emission dichroic mirror",
+    "section": "2.2",
+    "note": "section 2.3: \"to separate excitation and emission, and to divert fluorescent signal\""
    }
   },
   "lens_1": {
    "part": {
     "value": "OptoSigma 011-2570-A55, plano-convex, AR coated",
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "(011-2570-A55, OptoSigma, USA)",
+    "section": "2.2"
    },
    "diameter_mm": {
     "value": 40,
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "a large aperture, d = 40 mm, f = 80 mm, anti-reflective coated plano-convex lens (Lens 1)",
+    "section": "2.2"
    },
    "focal_length_mm": {
     "value": 80,
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "d = 40 mm, f = 80 mm",
+    "section": "2.2"
    },
    "back_focal_length_mm": {
     "value": 75.3,
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "(fb = 75.3mm)",
+    "section": "2.2"
    },
    "orientation": {
     "value": "plano face towards the OBA",
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "The plano surface of a large aperture, d = 40 mm, f = 80 mm",
+    "section": "2.2",
+    "note": "the plano face is the one positioned from the dichroic midpoint; drawn so in Fig. 6a"
    },
    "plano_from_oba_mm": {
     "value": 79.96,
     "provenance": "stated",
     "units": "mm",
-    "note": "21.51 mm after the dichroic midpoint"
+    "note": "21.51 mm after the dichroic midpoint",
+    "quote": "is positioned 21.51 mm from the dichroic mirror midpoint, for a total distance of 79.96 mm from the OBA",
+    "section": "2.2"
    },
    "glass": {
     "value": "N-BK7",
@@ -214,6 +289,12 @@
     "provenance": "derived",
     "units": "mm",
     "note": "plano position + t_c"
+   },
+   "coating": {
+    "value": "anti-reflective coated (type not stated)",
+    "provenance": "stated",
+    "quote": "anti-reflective coated plano-convex lens (Lens 1)",
+    "section": "2.2"
    }
   },
   "dichroic_2": {
@@ -223,33 +304,53 @@
      36
     ],
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "A standard size 25.4 mm x 36 mm, dichroic mirror placed after Lens 1",
+    "section": "2.2"
    },
-   "note": "splits two channels; not a Fig 6 aperture; omit in the reproduction"
+   "note": "splits two channels; not a Fig 6 aperture; omitted in the reproduction (our choice), though Fig. 3b shows it in the paper's Zemax model",
+   "in_paper_model": {
+    "value": true,
+    "provenance": "stated",
+    "quote": "Virtual Detectors and System Apertures",
+    "section": "Fig. 3b",
+    "note": "label in the figure, with an arrow to Dichroic 2; some drawn rays end there. Its distance from the OBA is not stated, and Fig. 6b does not list it"
+   }
   },
   "lens_2": {
    "part": {
     "value": "Thorlabs LA1805-A, plano-convex",
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "(LA1805-A, ThorLabs, USA)",
+    "section": "2.2"
    },
    "diameter_mm": {
     "value": 25.4,
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "d = 25.4 mm, f = 30 mm, (Lens 2)",
+    "section": "2.2"
    },
    "focal_length_mm": {
     "value": 30,
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "d = 25.4 mm, f = 30 mm, (Lens 2)",
+    "section": "2.2"
    },
    "back_focal_length_mm": {
     "value": 24.2,
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "(fb = 24.2 mm)",
+    "section": "2.2"
    },
    "orientation": {
     "value": "convex face towards Lens 1",
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "The distance between the convex surfaces of the two lenses is 88.19 mm",
+    "section": "2.2",
+    "note": "for the Optimised path only: the convex faces are the ones measured between, so they face each other; drawn so in Fig. 6a. Not stated for Lens 2 only"
    },
    "catalogue_note": "in the Thorlabs catalogue (f = 29.99, N-BK7)",
    "convex_from_oba_mm": {
@@ -266,26 +367,36 @@
    },
    "centre_thickness_mm": {
     "value": 8.64,
-    "provenance": "stated",
+    "provenance": "assumed",
     "units": "mm",
-    "note": "RayCrafter Thorlabs catalogue, LA1805-A (DISZ 8.64); not given in the paper"
+    "note": "not given in the paper: RayCrafter Thorlabs catalogue, LA1805-A (DISZ 8.64)"
    },
    "radius_of_curvature_mm": {
     "value": 15.45,
-    "provenance": "stated",
+    "provenance": "assumed",
     "units": "mm",
-    "note": "RayCrafter Thorlabs catalogue, LA1805-A"
+    "note": "not given in the paper: RayCrafter Thorlabs catalogue, LA1805-A"
+   },
+   "coating": {
+    "value": "anti-reflective coated (type not stated)",
+    "provenance": "stated",
+    "quote": "A second anti-reflective coated plano-convex lens",
+    "section": "2.2"
    }
   },
   "lens_1_convex_to_lens_2_convex_mm": {
    "value": 88.19,
    "provenance": "stated",
-   "units": "mm"
+   "units": "mm",
+   "quote": "The distance between the convex surfaces of the two lenses is 88.19 mm",
+   "section": "2.2"
   },
   "lens_2_plano_to_photocathode_mm": {
    "value": 23.62,
    "provenance": "stated",
-   "units": "mm"
+   "units": "mm",
+   "quote": "the distance from the plano face of the second lens to the photocathode is 23.62 mm",
+   "section": "2.2"
   },
   "photocathode_from_oba_mm": {
    "value": 207.54,
@@ -296,7 +407,9 @@
   "detector": {
    "part": {
     "value": "Hamamatsu H7422P-40mod GaAsP PMT",
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "the photocathode of the Hamamatsu H7422P-40mod PMT",
+    "section": "2.2"
    },
    "photocathode_mm": {
     "value": [
@@ -305,37 +418,63 @@
     ],
     "provenance": "stated",
     "units": "mm",
-    "note": "treat as diameter 5"
+    "note": "the paper uses this area again: it calls the HC125's Ø21 cathode \"approximately 14 times larger\" (3.1), which is right for 5 x 5 mm (13.9), not for a Ø5 disc (17.6)",
+    "quote": "the relatively small (5 mm x 5 mm) and recessed nature of its photocathode",
+    "section": "2.2"
+   },
+   "photocathode_modelled_diameter_mm": {
+    "value": 5,
+    "provenance": "assumed",
+    "units": "mm",
+    "note": "the reproduction's round cathode, from the Hamamatsu H7422 dimensional outline (Ø5, #30), not from the paper"
    },
    "recessed": {
     "value": true,
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "recessed nature of its photocathode",
+    "section": "2.2",
+    "note": "no recess dimensions or window are given"
    },
    "angular_acceptance_deg": {
     "value": 22,
     "provenance": "stated",
     "units": "deg",
-    "note": "half or full angle not stated by the paper; open point 5 of the plan"
+    "note": "half or full angle not stated by the paper; taken as the half-angle (Rob, #30)",
+    "quote": "results in a low angular acceptance of 22 degrees",
+    "section": "2.2"
    }
   },
   "alternative_detector": {
    "part": {
     "value": "Hamamatsu HC125-02 multialkali PMT",
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "HC125-02 multi-alkali PMT (Hamamatsu, USA)",
+    "section": "1.2"
    },
    "photocathode_diameter_mm": {
     "value": 21,
     "provenance": "stated",
-    "units": "mm"
+    "units": "mm",
+    "quote": "the photocathode of the HC125 PMT is 21 mm in diameter",
+    "section": "3.1"
    },
    "relative_qe": {
     "value": "about 4x lower than the H7422",
-    "provenance": "stated"
+    "provenance": "stated",
+    "quote": "a quantum efficiency which is approximately 4 times higher than the HC125 PMT",
+    "section": "3.1"
    }
   }
  },
  "configurations": {
   "note": "All five keep the same OBA-to-photocathode distance (Fig 6c).",
+  "same_photocathode_distance": {
+   "value": true,
+   "provenance": "stated",
+   "quote": "In all of the above configurations, the distance between the photocathodes and OBA was equal.",
+   "section": "3.1",
+   "note": "the distance itself is not given again; taken as the Optimised path's"
+  },
   "list": [
    {
     "id": 1,
@@ -343,7 +482,11 @@
     "description": "Lens 1 + Lens 2 + H7422",
     "aperture_diameter_mm": 38,
     "aperture_diameter_provenance": "stated",
-    "aperture_position_provenance": "stated"
+    "aperture_position_provenance": "stated",
+    "aperture_diameter_quote": "a dichroic mirror with a clear aperture of 38 mm",
+    "aperture_diameter_section": "3.1",
+    "aperture_position_quote": "an aperture placed 58.45 mm from the OBA",
+    "aperture_position_section": "3.1"
    },
    {
     "id": 2,
@@ -358,7 +501,14 @@
      "assumption": "f (30 mm) is measured from the lens's rear principal plane to the photocathode",
      "principal_plane_from_oba_mm": 177.54,
      "plano_vertex_from_oba_mm": 183.34,
-     "note": "plano vertex = photocathode - back focal length 24.2 mm; the alternative (30 mm from the plano vertex) would put the plano face at 177.54 mm"
+     "note": "plano vertex = photocathode - back focal length 24.2 mm; the alternative (30 mm from the plano vertex) would put the plano face at 177.54 mm",
+     "quote": "placed as close as possible to OBA with a 25.4 mm lens placed f1 away from the detector",
+     "section": "3.1",
+     "ambiguity": "\"f1\" is not defined in the paper. It may mean one focal length of the lens (30 mm) or f₁, Lens 1's focal length (80 mm). Not decided here (#98)",
+     "distance_readings_mm": {
+      "one_focal_length": 30,
+      "f1_of_lens_1": 80
+     }
     }
    },
    {
@@ -367,7 +517,10 @@
     "description": "HC125-02 (diameter 21) with 23 mm clear apertures, no lenses",
     "aperture_diameter_mm": 23,
     "aperture_diameter_provenance": "stated",
-    "aperture_position_provenance": "assumed"
+    "aperture_position_provenance": "assumed",
+    "aperture_diameter_quote": "placed as close as possible to the OBA using 23 mm clear apertures and no collection lenses",
+    "aperture_diameter_section": "3.1",
+    "aperture_note": "\"apertures\" is plural: how many, and where, is not stated"
    },
    {
     "id": 4,
@@ -376,7 +529,9 @@
     "aperture_diameter_mm": 38,
     "sensitivity_aperture_diameter_mm": 23,
     "aperture_diameter_provenance": "assumed",
-    "aperture_position_provenance": "assumed"
+    "aperture_position_provenance": "assumed",
+    "quote": "our large aperture lens with no additional lenses",
+    "section": "3.1"
    },
    {
     "id": 5,
@@ -385,7 +540,9 @@
     "aperture_diameter_mm": 38,
     "sensitivity_aperture_diameter_mm": 23,
     "aperture_diameter_provenance": "assumed",
-    "aperture_position_provenance": "assumed"
+    "aperture_position_provenance": "assumed",
+    "quote": "a scenario with no collection lenses",
+    "section": "3.1"
    }
   ],
   "assumption": "The paper does not say where configurations 2-5 put their apertures. Assumed: the D38 dichroic aperture at 58.45 mm, except HC125 which gets D23. Also run 2, 4 and 5 with D23 as a sensitivity check."
@@ -395,7 +552,9 @@
    "value": 58.45,
    "provenance": "stated",
    "units": "mm",
-   "note": "dichroic 1 centre"
+   "note": "dichroic 1 centre",
+   "quote": "we have evaluated the intensity at an aperture placed 58.45 mm from the OBA",
+   "section": "3.1"
   },
   "oba_radius_offset_mm": {
    "value": 8.55,
@@ -415,19 +574,28 @@
  "phantom_recipe": {
   "beads": {
    "value": "polystyrene, 0.974 µm diameter, n = 1.5794 at 800 nm",
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "Polystyrene microspheres (Polysciences Inc., USA) 0.974 μm in diameter",
+   "section": "2.3",
+   "note": "\"For an excitation wavelength of λ = 800 nm, the refractive index of polystyrene is n = 1.5794\""
   },
   "gel": {
    "value": "0.5 % agarose, n = 1.3350",
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "the refractive index of 0.5% agarose is n = 1.3350",
+   "section": "2.3"
   },
   "dye": {
    "value": "10 uM fluorescein",
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "fluorescein dye (Sigma-Aldrich Co., USA) was added such that the final dye concentration was 10 μM",
+   "section": "2.3"
   },
   "chamber": {
    "value": "wells of a 24-well plate, drilled out and capped with #1 coverslips",
-   "provenance": "stated"
+   "provenance": "stated",
+   "quote": "Holes were drilled through the bottom of a 24-well plastic plate, and #1 coverslips were glued to the top",
+   "section": "2.3"
   },
   "rejected": "Lipid phantoms (Intralipid, milk): irreproducible"
  },
@@ -455,6 +623,479 @@
     "measured_l_s_exc_um": 208
    }
   ],
-  "measured_note": "Measured l_s_exc from fitting P = P0 exp(-z/l_s_exc) to signal against depth (R^2 >= 0.997)."
+  "measured_note": "Measured l_s_exc from fitting P = P0 exp(-z/l_s_exc) to signal against depth (R^2 >= 0.997).",
+  "quote": "Microsphere concentrations and subsequent scattering properties are summarized in Table 1",
+  "section": "2.3",
+  "measured_quote": "Exponential fits reveal excitation scattering lengths of 112, 156, and 208 μm",
+  "measured_section": "3.2"
+ },
+ "not_stated": [
+  {
+   "id": "focus_with_depth",
+   "item": "How the objective is focused as the emitter goes deeper",
+   "reproduction": "In focus on the emitter at every depth (assumed); variant with the patent's working distance"
+  },
+  {
+   "id": "fresnel_splitting",
+   "item": "Fresnel reflection, ray splitting or polarisation settings in Zemax",
+   "reproduction": "Fresnel reflection at the coverslip's faces; none behind the coverslip"
+  },
+  {
+   "id": "virtual_detector_positions",
+   "item": "Where the virtual detectors for the OFA and OBA sit, and their size",
+   "reproduction": "OFA: Ø4.4 mm disc at the front vertex. OBA: Ø17.1 mm at the rear vertex",
+   "note": "Fig. 3 draws them at the objective's two ends, with no dimensions"
+  },
+  {
+   "id": "patent_embodiment",
+   "item": "Which embodiment of US 6,501,603 B2",
+   "reproduction": "Embodiment 4 (NA 0.94), chosen from Fig. 2 (#20)"
+  },
+  {
+   "id": "coverslip_glass",
+   "item": "The coverslip's glass and the immersion water's thickness",
+   "reproduction": "N-BK7; water gap set by the focus"
+  },
+  {
+   "id": "h7422_window",
+   "item": "The H7422's window glass and recess dimensions",
+   "reproduction": "1 mm fused silica (assumed); recess from the Hamamatsu drawing (#30)"
+  },
+  {
+   "id": "hc125_housing",
+   "item": "The HC125's window or housing",
+   "reproduction": "None: a bare Ø21 cathode"
+  },
+  {
+   "id": "other_configurations_apertures",
+   "item": "Clear apertures of Lens 2 only, Lens 1 only and No lenses",
+   "reproduction": "Ø38 at 58.45 mm (assumed); Ø23 as a sensitivity run"
+  },
+  {
+   "id": "lens_2_only_orientation",
+   "item": "Which way round Lens 2 is in Lens 2 only",
+   "reproduction": "Convex face first (assumed); plano first as a sensitivity run"
+  },
+  {
+   "id": "filters_and_reflectivity",
+   "item": "Whether the band-pass filters and the dichroics' reflectivity are in the model",
+   "reproduction": "Neither is modelled",
+   "note": "section 2.2 puts the filters in the tubes with Lens 2, for the real instrument"
+  }
+ ],
+ "text_results": [
+  {
+   "id": "optimised_near_surface",
+   "statement": "Optimised, near the surface: photocathode / OBA",
+   "units": "%",
+   "text_low": 65,
+   "text_high": 75,
+   "text_shown": "~70",
+   "quote": "collection of fluroescence emerging from the OBA onto the H7422P-40mod photocathode for the optimized geometry is ~70%",
+   "section": "3.1"
+  },
+  {
+   "id": "optimised_fall_relative",
+   "statement": "Optimised, fall over 0–1000 µm, relative",
+   "units": "%",
+   "text_low": 0,
+   "text_high": 10,
+   "text_shown": "< 10",
+   "quote": "falling by less than 10% over the entire imaging depth range of 0 – 1000 μm",
+   "section": "3.1"
+  },
+  {
+   "id": "optimised_fall_points",
+   "statement": "Optimised, fall over 0–1000 µm, in points",
+   "units": "points",
+   "text_low": 0,
+   "text_high": 10,
+   "text_shown": "< 10",
+   "quote": "falling by less than 10% over the entire imaging depth range of 0 – 1000 μm",
+   "section": "3.1"
+  },
+  {
+   "id": "gain_23_to_38_surface",
+   "statement": "Gain from Ø23 to Ø38 at the surface",
+   "units": "%",
+   "text_low": 4,
+   "text_high": 6,
+   "text_shown": "~5",
+   "quote": "a small increase in collected fluorescence of approximately 5% for the three scattering lengths",
+   "section": "3.1"
+  },
+  {
+   "id": "gain_23_to_38_deep_lowest",
+   "statement": "Gain from Ø23 to Ø38 at 1000 µm, smallest of the three l_s",
+   "units": "%",
+   "text_low": 20,
+   "text_high": 20,
+   "text_shown": "20",
+   "quote": "an increase in the collected fraction of fluorescence ranging from 20% – 32%, depending on scattering length",
+   "section": "3.1"
+  },
+  {
+   "id": "gain_23_to_38_deep_highest",
+   "statement": "Gain from Ø23 to Ø38 at 1000 µm, largest of the three l_s",
+   "units": "%",
+   "text_low": 32,
+   "text_high": 32,
+   "text_shown": "32",
+   "quote": "an increase in the collected fraction of fluorescence ranging from 20% – 32%, depending on scattering length",
+   "section": "3.1"
+  },
+  {
+   "id": "lens_1_only_over_optimised",
+   "statement": "Lens 1 only / Optimised, mean over depth",
+   "units": "ratio",
+   "text_low": 0.4,
+   "text_high": 0.6,
+   "text_shown": "about half",
+   "quote": "albeit at approximately half that of the optimized case",
+   "section": "3.1"
+  },
+  {
+   "id": "improvement_1000_simulated",
+   "statement": "Fig. 7b, simulated improvement at 1000 µm",
+   "units": "%",
+   "text_low": 90,
+   "text_high": 100,
+   "text_shown": "nearly 100",
+   "quote": "Simulations predict nearly a 100% improvement in fluorescent signal at a depth of 1000 μm",
+   "section": "3.2"
+  },
+  {
+   "id": "design_theta_f",
+   "statement": "θ_f of the Ø38 aperture (from our formula, not digitised)",
+   "units": "degrees",
+   "text_low": 9,
+   "text_high": 11,
+   "text_shown": "~10",
+   "quote": "a well-optimized post-objective fluorescence collection system should have a θf of ~10 degrees",
+   "section": "3.1"
+  }
+ ],
+ "audit": {
+  "note": "The reproduction's default run against each statement of the paper (shown on the reproduction page). 'entry' is the path of the statement in this file. Update 'reproduction' and 'status' when the reproduction changes. What the paper does not state is in 'not_stated'.",
+  "rows": [
+   {
+    "topic": "Emitter",
+    "entry": "monte_carlo.emitter",
+    "reproduction": "Volume source; shares do not depend on its power",
+    "status": "same"
+   },
+   {
+    "topic": "Emitter size",
+    "entry": "monte_carlo.emitter_size_um",
+    "reproduction": "100 × 100 × 1 µm",
+    "status": "same"
+   },
+   {
+    "topic": "Emitter depths",
+    "entry": "monte_carlo.emitter_depth_um",
+    "reproduction": "0–1200 µm every 25 µm",
+    "status": "same"
+   },
+   {
+    "topic": "Rays per run",
+    "entry": "monte_carlo.rays_per_run",
+    "reproduction": "524,288 a depth: 500,000 rounded up to powers of two in 4 replicates",
+    "status": "same"
+   },
+   {
+    "topic": "Emission",
+    "entry": "monte_carlo.ray_emission",
+    "reproduction": "Isotropic, scrambled Sobol",
+    "status": "same"
+   },
+   {
+    "topic": "Wavelength",
+    "entry": "monte_carlo.wavelength_nm",
+    "reproduction": "520 nm",
+    "status": "same"
+   },
+   {
+    "topic": "Scattering lengths",
+    "entry": "monte_carlo.emission_scattering_length_um",
+    "reproduction": "48.95, 73.43 and 97.90 µm",
+    "status": "same"
+   },
+   {
+    "topic": "Anisotropy g",
+    "entry": "monte_carlo.emission_anisotropy_g",
+    "reproduction": "0.9254",
+    "status": "same"
+   },
+   {
+    "topic": "Tissue index",
+    "entry": "monte_carlo.medium_index",
+    "reproduction": "1.335",
+    "status": "same"
+   },
+   {
+    "topic": "Phase function",
+    "entry": "monte_carlo.phase_function",
+    "reproduction": "Henyey-Greenstein",
+    "status": "same"
+   },
+   {
+    "topic": "Absorption in the tissue",
+    "entry": "monte_carlo.absorption",
+    "reproduction": "None",
+    "status": "same"
+   },
+   {
+    "topic": "Scattering volume",
+    "entry": "monte_carlo.scattering_volume_mm",
+    "reproduction": "10 × 10 × 10 mm; light reaching its sides or bottom is lost",
+    "status": "same"
+   },
+   {
+    "topic": "Coverslip",
+    "entry": "monte_carlo.coverslip_thickness_um",
+    "reproduction": "0.1 mm (N-BK7, assumed)",
+    "status": "same"
+   },
+   {
+    "topic": "Immersion",
+    "entry": "monte_carlo.above_coverslip",
+    "reproduction": "Water",
+    "status": "same"
+   },
+   {
+    "topic": "Objective",
+    "entry": "monte_carlo.objective",
+    "reproduction": "Same patent; embodiment 4 is our choice",
+    "status": "same"
+   },
+   {
+    "topic": "Objective apertures",
+    "entry": "monte_carlo.objective_apertures",
+    "reproduction": "Modelled; diameters derived (Ø17.1 mm at the back)",
+    "status": "same"
+   },
+   {
+    "topic": "Objective coatings",
+    "entry": "monte_carlo.objective_coating",
+    "reproduction": "No surface loss in the checks; MgF₂ only as extra rows (#45, #99)",
+    "status": "different"
+   },
+   {
+    "topic": "Objective NA",
+    "entry": "monte_carlo.objective_na",
+    "reproduction": "0.948 traced (the patent says 0.94)",
+    "status": "same"
+   },
+   {
+    "topic": "Dichroic 1 size",
+    "entry": "collection_path.dichroic_1.size_mm",
+    "reproduction": "Modelled as its Ø38 clear aperture only",
+    "status": "different"
+   },
+   {
+    "topic": "Dichroic 1 angle",
+    "entry": "collection_path.dichroic_1.angle_deg",
+    "reproduction": "Unfolded: an aperture square to the axis, not a tilted mirror",
+    "status": "different"
+   },
+   {
+    "topic": "Dichroic 1 from the OBA",
+    "entry": "collection_path.dichroic_1.centre_from_oba_mm",
+    "reproduction": "58.45 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Dichroic 1 clear aperture",
+    "entry": "collection_path.dichroic_1.clear_aperture_diameter_mm",
+    "reproduction": "Ø38 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Dichroic 1 coating",
+    "entry": "collection_path.dichroic_1.cutoff",
+    "reproduction": "Reflects everything: no coating modelled",
+    "status": "different"
+   },
+   {
+    "topic": "Lens 1 part",
+    "entry": "collection_path.lens_1.part",
+    "reproduction": "Not in the catalogue: rebuilt from f and f_b as N-BK7 (assumed)",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 1 diameter",
+    "entry": "collection_path.lens_1.diameter_mm",
+    "reproduction": "40 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 1 focal length",
+    "entry": "collection_path.lens_1.focal_length_mm",
+    "reproduction": "80 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 1 back focal length",
+    "entry": "collection_path.lens_1.back_focal_length_mm",
+    "reproduction": "75.3 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 1 orientation",
+    "entry": "collection_path.lens_1.orientation",
+    "reproduction": "Plano face towards the OBA",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 1 position",
+    "entry": "collection_path.lens_1.plano_from_oba_mm",
+    "reproduction": "79.96 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 1 coating",
+    "entry": "collection_path.lens_1.coating",
+    "reproduction": "No surface loss modelled (#99)",
+    "status": "different"
+   },
+   {
+    "topic": "Dichroic 2 size",
+    "entry": "collection_path.dichroic_2.size_mm",
+    "reproduction": "Left out",
+    "status": "different"
+   },
+   {
+    "topic": "Dichroic 2 in the model",
+    "entry": "collection_path.dichroic_2.in_paper_model",
+    "reproduction": "Left out, so it clips nothing between Lens 1 and Lens 2",
+    "status": "different"
+   },
+   {
+    "topic": "Lens 2 part",
+    "entry": "collection_path.lens_2.part",
+    "reproduction": "LA1805-A from the Thorlabs catalogue",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 2 diameter",
+    "entry": "collection_path.lens_2.diameter_mm",
+    "reproduction": "25.4 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 2 focal length",
+    "entry": "collection_path.lens_2.focal_length_mm",
+    "reproduction": "30 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 2 back focal length",
+    "entry": "collection_path.lens_2.back_focal_length_mm",
+    "reproduction": "24.2 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 2 orientation (Optimised)",
+    "entry": "collection_path.lens_2.orientation",
+    "reproduction": "Convex face towards Lens 1",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 2 coating",
+    "entry": "collection_path.lens_2.coating",
+    "reproduction": "No surface loss modelled (#99)",
+    "status": "different"
+   },
+   {
+    "topic": "Lens 1 to Lens 2",
+    "entry": "collection_path.lens_1_convex_to_lens_2_convex_mm",
+    "reproduction": "88.19 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 2 to photocathode",
+    "entry": "collection_path.lens_2_plano_to_photocathode_mm",
+    "reproduction": "23.62 mm",
+    "status": "same"
+   },
+   {
+    "topic": "Detector",
+    "entry": "collection_path.detector.part",
+    "reproduction": "H7422, from its drawing",
+    "status": "same"
+   },
+   {
+    "topic": "H7422 photocathode",
+    "entry": "collection_path.detector.photocathode_mm",
+    "reproduction": "Ø5 mm disc, as the Hamamatsu drawing has it: 21 % less area (#98)",
+    "status": "different"
+   },
+   {
+    "topic": "H7422 recess",
+    "entry": "collection_path.detector.recessed",
+    "reproduction": "Ø7.2 mm bore behind a 1 mm window, from the drawing (#30)",
+    "status": "same"
+   },
+   {
+    "topic": "H7422 acceptance",
+    "entry": "collection_path.detector.angular_acceptance_deg",
+    "reproduction": "22° half-angle at the cathode centre, from the bore; half or full is not stated",
+    "status": "same"
+   },
+   {
+    "topic": "HC125",
+    "entry": "collection_path.alternative_detector.part",
+    "reproduction": "HC125-02",
+    "status": "same"
+   },
+   {
+    "topic": "HC125 photocathode",
+    "entry": "collection_path.alternative_detector.photocathode_diameter_mm",
+    "reproduction": "Ø21 mm",
+    "status": "same"
+   },
+   {
+    "topic": "HC125 quantum efficiency",
+    "entry": "collection_path.alternative_detector.relative_qe",
+    "reproduction": "Not applied: Fig. 6c does not include it either",
+    "status": "same"
+   },
+   {
+    "topic": "OBA to photocathode, all five",
+    "entry": "configurations.same_photocathode_distance",
+    "reproduction": "207.54 mm in all five",
+    "status": "same"
+   },
+   {
+    "topic": "Lens 2 only: lens to detector",
+    "entry": "configurations.list.1.lens_placement",
+    "reproduction": "\"f1\" read as one focal length (30 mm). It could be f₁ = 80 mm: undecided (#98)",
+    "status": "ambiguous"
+   },
+   {
+    "topic": "HC125 apertures",
+    "entry": "configurations.list.2.aperture_diameter",
+    "reproduction": "One Ø23 aperture at 58.45 mm; the paper has the plural (#98)",
+    "status": "different"
+   },
+   {
+    "topic": "Lens 1 only",
+    "entry": "configurations.list.3",
+    "reproduction": "Lens 1 where the Optimised path has it, no Lens 2",
+    "status": "same"
+   },
+   {
+    "topic": "No lenses",
+    "entry": "configurations.list.4",
+    "reproduction": "H7422 alone",
+    "status": "same"
+   },
+   {
+    "topic": "Fig. 5b plane",
+    "entry": "fig_5b_definition.aperture_position_from_oba_mm",
+    "reproduction": "58.45 mm; the θ_f formula is inferred from the dashed lines",
+    "status": "same"
+   }
+  ]
  }
 }
