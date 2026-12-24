@@ -479,3 +479,37 @@ def test_failed_design_points_at_failed_runs(tmp_path):
     reasons = {each["design"]: each["reasons"][0] for each in report["designs"]}
     assert reasons["zinter_optimised"].startswith("failed in Zemax: see failed_runs")
     assert reasons["paraxial_design1"] == "no output"
+
+
+# ------------------------------------------------------------------ RayCrafter pin moves (#99)
+
+
+def test_the_committed_rays_are_reproduced_at_the_pinned_raycrafter():
+    """The rays Zemax was given come out of the pinned RayCrafter again (one Zinter design): its
+    imports resolve, and Stage A, the launch and ``local_z`` still give the same rays."""
+    from raycrafter import Bench
+    from raycrafter.core.optic_builder import build_optic
+
+    from phantom_tools.zemax import z2_make_inputs as inputs
+
+    design = layout.design_by_key("zinter_lens2_only")
+    bench = Bench.from_project(str(inputs.project_paths([])[design.key]))
+    bench.choose_design(design.design_name)
+    state = bench.state()
+    phantom = inputs.phantom_at(inputs.design_wavelength_nm(state))
+    trace_of_objective = inputs.scattered.objective_trace(
+        state, phantom, inputs.emitter_for(design, state), inputs.PHOTONS, inputs.SEED
+    )
+    optic = build_optic(state)
+    rays = inputs.launched_rays(state, optic, phantom, trace_of_objective.escaped)
+    launched = inputs.transmitted(rays)
+
+    committed = np.load(layout.inputs_folder(design.key) / layout.RAYS_NAME)
+    assert np.array_equal(np.flatnonzero(launched), committed["ray_id"])
+    object_z_mm = float(optic.surfaces.surfaces[0].geometry.cs.z)
+    for name in ("x", "y", "z", "L", "M", "N"):
+        ours = np.asarray(getattr(rays, name), dtype=float)[launched]
+        if name == "z":
+            ours = ours - object_z_mm  # as written: in the object surface's own frame
+        # Identical on the machine that wrote them; the margin is for another platform's rounding
+        np.testing.assert_allclose(ours, committed[name], rtol=0, atol=1e-10, err_msg=name)

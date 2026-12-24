@@ -705,3 +705,22 @@ would not match).
 
 ## 2026-12-14: Aplanatic-objective validation page: what the two fresh reviews changed (#9; agent's choices, Rob away)
 **Review (two fresh sonnet agents, technical and newcomer):** the code checks are out of the tally and the table gains a "where a difference comes from" column; the "model is good for what it was built for" and "when to use" claims were rewritten to what the evidence shows (the aplanat for pupil geometry, a measured field limit needed, absolute light 14 to 46 % high); the 1 % back-aperture claim now rests on the 20x only (0.13 %; the other three are set equal to 2 f NA); the PSF claim was removed; the Cousa front aperture is stated to be the 17.3 mm stop, not the datasheet's 20 mm; the Cousa wavefront is stated at the box's fixed focus (mostly defocus) and the pending rows that already exceed tolerance on the surrogate are said so; delivered-light ranges are min to max; terms are defined on the page.
+
+## 2026-12-24: The RayCrafter pin moves to 597dc855, and Optiland follows RayCrafter (#99)
+**Decision:** (1) **decided (Rob, 2026-12-24):** this repository follows RayCrafter's Optiland pin. It
+lists no Optiland requirement of its own, so a pin move brings the version RayCrafter names (now
+0.7.1, was 0.6.3). (2) The RayCrafter pin moves from b8c2c28e to `dev` commit 597dc855 (agent's
+choice). `z2_make_inputs.py` takes `local_z` and `transmitted` from their new place,
+`core.field_launch`. No verdict changes.
+**Why:** #99 needs a coating on a lens the catalogue does not know (RayCrafter #316). The old cap,
+`optiland<0.7`, came with the repository's set-up (a99d221) with no reason recorded; it equals
+RayCrafter's own requirement of the time.
+**What moved:** in the reproduction's quick runs, only the "Lens 2" place of design 12 (Lens 2 only,
+plano first), by up to 12 points of the OBA's light at 1000 µm. RayCrafter now counts a ray totally
+reflected at a lens's last face as lost at that lens (its #314), not at the next place. Counted
+directly: 1718 such rays of 14139 at the OBA, 12.2 %. Its detector share is unchanged.
+**Z2 inputs:** left as they are. At the new pin the rays are the same bit for bit, and so are the
+places and the first lost surfaces; image positions and directions of `paraxial_design1` differ by
+at most 3e-14 (rounding). The text of `design.zmx` is reproduced only up to b8c2c28e: the glass
+lines now carry n_d and V_d, there are part-name comments, and one parameter is written differently.
+Zemax is expected to read the new text the same; no Zemax run has shown it.

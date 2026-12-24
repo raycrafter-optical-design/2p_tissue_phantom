@@ -42,9 +42,9 @@ from optiland.rays import RealRays
 from raycrafter import Bench
 from raycrafter.core import collection
 from raycrafter.core import scattered_collection as scattered
+from raycrafter.core.field_launch import local_z, transmitted
 from raycrafter.core.model_glass import model_glass_index
 from raycrafter.core.optic_builder import build_optic
-from raycrafter.core.ray_launch import local_z, transmitted
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 from raycrafter.core.zmx_export import save_zmx
 

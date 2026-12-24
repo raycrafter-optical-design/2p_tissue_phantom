@@ -1207,7 +1207,7 @@ wheels = [
 
 [[package]]
 name = "optiland"
-version = "0.6.3"
+version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "matplotlib" },
@@ -1222,9 +1222,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "vtk" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/dd/8d96a723e6ebd623517ed9d8c342f03bef5c14cffb363e756a6662c19eb1/optiland-0.6.3.tar.gz", hash = "sha256:72f4282ae3c147953630a1dc3fefc27c6d66d8d53d490f188509ecc029a0d0b6", size = 52849499, upload-time = "2026-10-11T13:47:51.71Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ab/f9/3e57f4b540e2b8d48f953a3108c7beda0f406222bdd1ba98d94f07960c18/optiland-0.7.1.tar.gz", hash = "sha256:250ec74761007428870f5bcc09d0bcf6a8fed88374abd316e17d5b2ee5feb13b", size = 60847565, upload-time = "2026-12-22T23:07:34.885Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/93/ef7421029e82ddd5f2849a0bebfe98d1c270d84067050d05d90e5e5ba73e/optiland-0.6.3-py3-none-any.whl", hash = "sha256:65f5e284b1d61196160242c5753737760205c45a1f9e176d5ff51009f83c5483", size = 15243068, upload-time = "2026-10-11T13:47:48.675Z" },
+    { url = "https://files.pythonhosted.org/packages/82/d6/2a7692a6f54d14efcc3c2f56ec746d649a31303fc26228deec41160629a5/optiland-0.7.1-py3-none-any.whl", hash = "sha256:2800e87519cf2bc5b60e2e9748e1ce957cab8dc28e65a232a5b39c1e77ec0cd5", size = 16100668, upload-time = "2026-12-22T23:07:31.855Z" },
 ]
 
 [[package]]
@@ -1326,7 +1326,6 @@ source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy" },
-    { name = "optiland" },
     { name = "raycrafter" },
     { name = "scipy" },
 ]
@@ -1342,10 +1341,9 @@ dev = [
 requires-dist = [
     { name = "matplotlib" },
     { name = "numpy" },
-    { name = "optiland", specifier = ">=0.6.3,<0.7" },
     { name = "pre-commit", marker = "extra == 'dev'" },
     { name = "pytest", marker = "extra == 'dev'" },
-    { name = "raycrafter", git = "https://github.com/raycrafter-optical-design/raycrafter.git?rev=b8c2c28e281595c5a20b5f167ec69decac8c13e7" },
+    { name = "raycrafter", git = "https://github.com/raycrafter-optical-design/raycrafter.git?rev=597dc8550cc572b85187752fe08d9357d2cc8e87" },
     { name = "ruff", marker = "extra == 'dev'" },
     { name = "scipy" },
 ]
@@ -1982,8 +1980,8 @@ wheels = [
 
 [[package]]
 name = "raycrafter"
-version = "0.0.16.dev49+gb8c2c28e2"
-source = { git = "https://github.com/raycrafter-optical-design/raycrafter.git?rev=b8c2c28e281595c5a20b5f167ec69decac8c13e7#b8c2c28e281595c5a20b5f167ec69decac8c13e7" }
+version = "0.1.8.dev89+g597dc8550"
+source = { git = "https://github.com/raycrafter-optical-design/raycrafter.git?rev=597dc8550cc572b85187752fe08d9357d2cc8e87#597dc8550cc572b85187752fe08d9357d2cc8e87" }
 dependencies = [
     { name = "ipykernel" },
     { name = "markdown" },
