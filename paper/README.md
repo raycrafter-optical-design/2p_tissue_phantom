@@ -1,8 +1,10 @@
 # paper/
 
 Values from Zinter & Levene (2011), *Maximizing fluorescence collection efficiency in
-multiphoton microscopy*, Opt. Express 19(16):15348 (open access, PMC3482884). Digest:
-`scattering_plan.md` section 1 (outside this repo; the full text is beside it). The paper is CC
+multiphoton microscopy*, Opt. Express 19(16):15348 (open access, PMC3482884). What the paper
+states is recorded in `zinter_levene_2011_setup.json` and `zinter_levene_2011_audit.json`; the
+full text is kept outside this repo
+(`../Claude_collection_path_challenge/zinter_levene_2011_fulltext_PMC3482884.txt`). The paper is CC
 BY-NC-ND: quote short passages, never commit the text.
 
 - `zinter_levene_2011_digitised.json`: Figs 5a, 5b, 6b, 6c and 7b. **All figure values are

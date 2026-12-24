@@ -195,7 +195,6 @@ td.cell-none { color: var(--muted); }
 :root { --rose: #b8466a; --rose-bg: #fbe8ee; --s1: #2c4659; --s2: #4a6f86; --s3: #8fa9b9; --hero-glow: rgba(74,111,134,.10); }
 body.page-index { background:
   radial-gradient(ellipse 900px 520px at 18% 0, var(--hero-glow), transparent 70%) no-repeat,
-  radial-gradient(ellipse 700px 460px at 88% 80px, color-mix(in srgb, var(--rose) 11%, transparent), transparent 70%) no-repeat,
   var(--bg); }
 .page-index header.top { padding-block: 3.6rem 2.2rem; border-bottom: none; }
 .page-index h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.02em; }
