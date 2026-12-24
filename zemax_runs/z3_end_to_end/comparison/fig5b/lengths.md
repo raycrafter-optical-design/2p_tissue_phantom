@@ -58,4 +58,17 @@ Zemax: share of the treatment's own back-aperture light that is inside each circ
 | 100 | 1000 | imaging path only (as RayCrafter traces) | 10° | Ø38 | 10.9 | 99.4 | 0.0 | 92 | +7.4 | no |
 | 100 | 1000 | imaging path only (as RayCrafter traces) | 18° | Ø55.1 | 10.9 | 100.0 | 0.0 | 93 | +7.0 | no |
 
-The other rim variants of #100 (a barrel, black rims, no flat annuli) at Ø17.1, Ø23 and Ø38 are in `lengths.json` (`rim_variants_17_1_23_38`).
+θ_f 2.9° and 10° are the paper's rounded labels for its Ø23 and Ø38 apertures (10° is 10.14°); 18° has no aperture, and is read at the nearest circle traced. A point at the edge of ±3 (l_s 75 at 18°, clear rims) counts as within by less than its standard error.
+
+## Every rim variant of #100, at the three apertures
+
+Points within tolerance over Ø17.1, Ø23 and Ø38, both depths and the three lengths. None has all of them.
+
+| Rims | Within | Worst difference (points) |
+|---|---|---|
+| everything (clear glass rims) | 8 of 18 | -16.7 |
+| without light beside a lens (a barrel at the rims) | 8 of 18 | -16.3 |
+| without the flat annulus on the back of L8 | 7 of 18 | -14.0 |
+| without any flat annulus | 11 of 18 | -11.6 |
+| without any flat annulus or lens cylinder (black rims) | 11 of 18 | +11.9 |
+| imaging path only | 11 of 18 | +12.2 |

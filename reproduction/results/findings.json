@@ -954,7 +954,7 @@
    "category": "unexplained",
    "worst_difference_points": 12.22258283644048,
    "detail": "",
-   "evidence": "Ø38 holds 99.2 % in ours and 87 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
+   "evidence": "Ø38 holds 99.2 % in ours and 87 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
    "not_stated": "whether the rims and edges of the objective's lenses are clear or black",
    "rests_on_every_face_coated": false,
    "issues": [
@@ -967,7 +967,7 @@
    "category": "unexplained",
    "worst_difference_points": 9.343485000455914,
    "detail": "",
-   "evidence": "Ø38 holds 99.3 % in ours and 90 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
+   "evidence": "Ø38 holds 99.3 % in ours and 90 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
    "not_stated": "whether the rims and edges of the objective's lenses are clear or black",
    "rests_on_every_face_coated": false,
    "issues": [

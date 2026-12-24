@@ -142,8 +142,9 @@ def paper_back_aperture(depth_um: int) -> float:
     return next(point["y"] for point in entry["points"] if point["x"] == depth_um)
 
 
-def markdown(rows: list[dict[str, Any]]) -> str:
-    """The criterion's outcome, then the rows as a table; paper values labelled digitised."""
+def markdown(rows: list[dict[str, Any]], variants: list[dict[str, Any]] | None = None) -> str:
+    """The criterion's outcome, then the rows as a table, then (``variants``, from
+    ``variant_counts``) every rim variant's count; paper values labelled digitised."""
     lines = [
         "# Fig. 5b at three scattering lengths and two depths: Zemax's rays, by what the "
         "objective's rims do (#111)",
@@ -185,10 +186,52 @@ def markdown(rows: list[dict[str, Any]]) -> str:
         )
     lines += [
         "",
-        "The other rim variants of #100 (a barrel, black rims, no flat annuli) at Ø17.1, Ø23 and "
-        "Ø38 are in `lengths.json` (`rim_variants_17_1_23_38`).",
+        "θ_f 2.9° and 10° are the paper's rounded labels for its Ø23 and Ø38 apertures (10° is "
+        "10.14°); 18° has no aperture, and is read at the nearest circle traced. A point at the "
+        f"edge of ±{TOLERANCE_POINTS:g} (l_s 75 at 18°, clear rims) counts as within by less than "
+        "its standard error.",
     ]
+    if variants:
+        lines += [
+            "",
+            "## Every rim variant of #100, at the three apertures",
+            "",
+            "Points within tolerance over Ø17.1, Ø23 and Ø38, both depths and the three lengths. "
+            "None has all of them.",
+            "",
+            "| Rims | Within | Worst difference (points) |",
+            "|---|---|---|",
+        ]
+        lines += [
+            f"| {each['label']} | {each['within']} of {each['points']} | "
+            f"{each['worst_difference_points']:+.1f} |"
+            for each in variants
+        ]
     return "\n".join(lines) + "\n"
+
+
+def variant_counts(found: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """#111's criterion for each of #100's rim variants, at the three apertures they are computed
+    for: points within tolerance, and the worst difference from the paper's digitised value."""
+    counts = []
+    for variant, label in z3_fig5b.RIM_VARIANTS.items():
+        differences = []
+        for entry in found:
+            paper = {p["theta_f_deg"]: p["share_percent"] for p in entry["paper_digitised"]}
+            shares = entry["rim_variants_17_1_23_38"][variant]["share_of_oba"]
+            differences += [
+                100.0 * share - paper[angle_deg] for share, angle_deg in zip(shares, APERTURE_MM)
+            ]
+        counts.append(
+            {
+                "variant": variant,
+                "label": label,
+                "within": sum(abs(each) <= TOLERANCE_POINTS for each in differences),
+                "points": len(differences),
+                "worst_difference_points": max(differences, key=abs),
+            }
+        )
+    return counts
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -211,7 +254,9 @@ def main(argv: list[str] | None = None) -> int:
         results_file.write_text(
             json.dumps(content, indent=1, default=float) + "\n", encoding="utf-8"
         )
-    (options.output / "lengths.md").write_text(markdown(table_rows(found)), encoding="utf-8")
+    (options.output / "lengths.md").write_text(
+        markdown(table_rows(found), variant_counts(found)), encoding="utf-8"
+    )
     print(options.output / "lengths.md")
     return 0
 

@@ -328,12 +328,17 @@ def test_lengths_table_compares_each_angle_with_the_paper():
 
 def test_committed_lengths_table_is_what_the_results_give():
     """The committed lengths.md is built from the committed lengths.json, and no treatment of the
-    rims meets #111's criterion (the file's first sentence says so)."""
+    rims, of the two in the table or of #100's six variants, meets #111's criterion (the file's
+    first sentence says so)."""
     from phantom_tools.zemax import z3_fig5b_lengths as lengths
 
     found = json.loads((lengths.OUTPUT_FOLDER / "lengths.json").read_text(encoding="utf-8"))
     rows = lengths.table_rows(found["lengths"])
     committed = (lengths.OUTPUT_FOLDER / "lengths.md").read_text(encoding="utf-8")
-    assert committed == lengths.markdown(rows)
+    variants = lengths.variant_counts(found["lengths"])
+    assert committed == lengths.markdown(rows, variants)
+    # every rim variant of #100, not only the two in the table: none meets the criterion
+    assert len(variants) == len(z3_fig5b.RIM_VARIANTS)
+    assert all(each["points"] == 18 and each["within"] < 18 for each in variants)
     assert len(rows) == 3 * 2 * 2 * 4
     assert not any(each["meets_criterion"] for each in lengths.criterion(rows).values())
