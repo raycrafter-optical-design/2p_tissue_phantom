@@ -75,7 +75,7 @@ PAPER_PLACES = ("OFA", "OBA", "Dichroic", "Lens 1", "Lens 2", "Detector")  # Fig
 
 @dataclass(frozen=True)
 class GridPoint:
-    """One run: a configuration and a source depth (l_s is always 97.9 µm)."""
+    """One run: a configuration and a source depth (l_s is 97.9 µm unless ``use_scattering_length`` changed it)."""
 
     configuration: str
     depth_um: int

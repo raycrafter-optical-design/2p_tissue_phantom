@@ -11,7 +11,8 @@ Run by a person on the Windows PC that has OpticStudio (``RUN_ZEMAX_SCATTERING.m
     uv run --script phantom_tools\\zemax\\z3_end_to_end.py --quick          # a few minutes
     uv run --script phantom_tools\\zemax\\z3_end_to_end.py                  # the grid
 
-The scene (``z3_scene.py``) is Z1's sample (l_s 97.9 µm, g 0.9254, n 1.335, 0.1 mm N-BK7 coverslip,
+The scene (``z3_scene.py``) is Z1's sample (l_s 97.9 µm, or the paper's 48.95 or 73.43 with
+``--scattering-length``; g 0.9254, n 1.335, 0.1 mm N-BK7 coverslip,
 water) with, behind the water, the Olympus 20x objective, the dichroic's clear aperture, Lens 1,
 Lens 2, the H7422 recess and the photocathode, all from ``zemax_runs/z3_end_to_end/geometry.json``
 (written from RayCrafter's WP5 designs by ``z3_geometry.py``). The objective is in focus on the

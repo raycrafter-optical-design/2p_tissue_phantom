@@ -291,22 +291,49 @@ def test_the_committed_report_is_that_of_the_committed_results():
     assert results["t3_text"] == z3_fig5b.text_check(results["t3"])
 
 
-def test_lengths_table_compares_each_circle_with_the_paper():
-    """#111: one row per scattering length, rim variant and circle, against the digitised value."""
+def test_lengths_table_compares_each_angle_with_the_paper():
+    """#111: one row per scattering length, depth, treatment and digitised angle; the criterion
+    is met only if every row of a treatment is within tolerance."""
     from phantom_tools.zemax import z3_fig5b_lengths as lengths
+
+    diameters = [17.1, 23.0, 38.0, 55.1]
+
+    def curve(shares):
+        return {"share_of_oba": shares, "se": [0.001] * 4, "oba_share_of_emitted": 0.138}
 
     found = [
         {
             "nominal_l_s_um": 50,
-            "rim_variants": {
-                "everything": {"share_of_oba": [0.40, 0.63, 0.889], "se": [0.002, 0.002, 0.001]}
+            "l_s_um": 48.95,
+            "depth_um": 1000,
+            "diameters_mm": diameters,
+            "curves": {
+                z3_fig5b.IN_OBA: curve([0.40, 0.63, 0.889, 0.931]),
+                z3_fig5b.SEQUENTIAL: curve([0.56, 0.73, 0.87, 0.89]),  # the paper's own values
             },
             "paper_digitised": z3_fig5b.paper_curve(1000, 50),
         }
     ]
     rows = lengths.table_rows(found)
-    assert [row["diameter_mm"] for row in rows] == [17.1, 23.0, 38.0]
-    widest = rows[-1]
-    assert widest["paper_percent"] == 87 and widest["difference_points"] == pytest.approx(1.9)
-    assert widest["within_tolerance"] and not rows[0]["within_tolerance"]
+    clear = [row for row in rows if row["treatment"] == "clear_rims"]
+    assert [row["diameter_mm"] for row in clear] == diameters
+    assert clear[2]["paper_percent"] == 87 and clear[2]["difference_points"] == pytest.approx(1.9)
+    assert [row["within_tolerance"] for row in clear] == [False, False, True, False]
+
+    summary = lengths.criterion(rows)
+    assert not summary["clear_rims"]["meets_criterion"] and summary["clear_rims"]["within"] == 1
+    assert summary["imaging_path"]["meets_criterion"]
     assert "digitised" in lengths.markdown(rows)
+
+
+def test_committed_lengths_table_is_what_the_results_give():
+    """The committed lengths.md is built from the committed lengths.json, and no treatment of the
+    rims meets #111's criterion (the file's first sentence says so)."""
+    from phantom_tools.zemax import z3_fig5b_lengths as lengths
+
+    found = json.loads((lengths.OUTPUT_FOLDER / "lengths.json").read_text(encoding="utf-8"))
+    rows = lengths.table_rows(found["lengths"])
+    committed = (lengths.OUTPUT_FOLDER / "lengths.md").read_text(encoding="utf-8")
+    assert committed == lengths.markdown(rows)
+    assert len(rows) == 3 * 2 * 2 * 4
+    assert not any(each["meets_criterion"] for each in lengths.criterion(rows).values())
