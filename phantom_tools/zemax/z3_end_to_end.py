@@ -81,8 +81,8 @@ PRINTED_PLACES = ("OFA", "OBA", "Dichroic", "Lens 1", "Lens 2", "Detector")
 
 
 def parse_numbers(text: str, kind: type) -> tuple:
-    """``"0,200"`` as ``(0, 200)``."""
-    return tuple(kind(part) for part in text.split(",") if part.strip())
+    """``"0,200"`` (or ``"0 200"``, as PowerShell passes an unquoted list) as ``(0, 200)``."""
+    return tuple(kind(part) for part in text.replace(",", " ").split())
 
 
 def parse_hg_parameters(text: str | None) -> dict[int, float] | None:
@@ -110,6 +110,14 @@ def build_parser() -> argparse.ArgumentParser:
         f"of Fig. 6c ({', '.join(layout.CONFIGURATIONS)})",
     )
     parser.add_argument("--depths", help="depths in um, e.g. 0,400 (default: 0 to 1000 by 200)")
+    parser.add_argument(
+        "--scattering-length",
+        type=int,
+        choices=sorted(layout.SCATTERING_LENGTHS_UM),
+        default=layout.DEFAULT_NOMINAL_L_S,
+        help="the paper's phantom, by its nominal l_s in um (default 100, which is 97.9); 50 and "
+        "75 write to sets of their own (e.g. full_ls50) and print no RayCrafter values",
+    )
     parser.add_argument("--rays", type=int, help=f"analysis rays (default {layout.FULL_RAY_COUNT})")
     parser.add_argument("--seed", type=int, default=1, help="random seed of the ray trace")
     parser.add_argument("--cores", type=int, help="processor cores (default: Zemax's)")
@@ -162,7 +170,8 @@ def plan(options: argparse.Namespace) -> tuple[list[layout.GridPoint], str, int]
     if options.configs == "all":
         configurations = tuple(layout.CONFIGURATIONS)
     elif options.configs:
-        configurations = tuple(part.strip() for part in options.configs.split(",") if part.strip())
+        # commas or spaces: PowerShell passes an unquoted a,b,c as "a b c"
+        configurations = tuple(options.configs.replace(",", " ").split())
     else:
         configurations = layout.DEFAULT_CONFIGURATIONS
     depths = (
@@ -171,7 +180,8 @@ def plan(options: argparse.Namespace) -> tuple[list[layout.GridPoint], str, int]
         else (layout.QUICK_DEPTHS_UM if options.quick else layout.DEPTHS_UM)
     )
     rays = options.rays or (layout.QUICK_RAY_COUNT if options.quick else layout.FULL_RAY_COUNT)
-    return layout.grid_points(configurations, depths), layout.set_name(rays, options.quick), rays
+    run_set = layout.set_name(rays, options.quick, options.scattering_length)
+    return layout.grid_points(configurations, depths), run_set, rays
 
 
 def zrd_filter_text(options: argparse.Namespace, configuration: dict) -> str | None:
@@ -316,7 +326,10 @@ def _read_rays_with(
 
 def raycrafter_reference(configuration: str, depth_um: float) -> dict[str, float]:
     """RayCrafter's share of the emitted light at each place, in Zemax's mode (WP5 set-up with
-    fresnel=False, ``raycrafter_no_fresnel.json``), or {} if it has no such point."""
+    fresnel=False, ``raycrafter_no_fresnel.json``), or {} if it has no such point. The file is
+    for l_s 97.9 µm only."""
+    if layout.SCATTERING_LENGTH_UM != layout.SCATTERING_LENGTHS_UM[layout.DEFAULT_NOMINAL_L_S]:
+        return {}
     try:
         results = json.loads(layout.RAYCRAFTER_NO_FRESNEL.read_text(encoding="utf-8"))["results"]
         places = results[f"{configuration}/{int(depth_um)}"]["places"]
@@ -614,6 +627,7 @@ def main(argv: list[str] | None = None) -> int:
     """Run the command line; return the exit status (1 if any run failed)."""
     options = build_parser().parse_args(argv)
     options.index_overrides = {}
+    layout.use_scattering_length(options.scattering_length)
     start_logging()
     if options.list:
         list_plan(options)

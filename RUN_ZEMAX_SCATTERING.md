@@ -326,6 +326,30 @@ Fig. 6c configurations (HC125, Lens 1 only, No lenses) were run on 2026-12-24 (#
 must be in quotes, or the names arrive as one argument. `--zrd-dir D:\zrd_scratch` keeps the ZRD files outside Dropbox (by default they
 go to a temporary folder and are deleted after reading).
 
+**The other two phantoms (#111, for Fig. 5b's tail).** `--scattering-length 50` or `75` runs the same
+scene with the paper's l_s 48.95 or 73.43 µm and writes to a set of its own (`full_ls50`,
+`full_ls75`). No RayCrafter values are printed beside these (the reference file is for l_s 97.9).
+Four runs, the Optimised path at 0 and 1000 µm:
+
+```
+.\run_zemax.ps1 z3 --scattering-length 50 --configs optimised --depths "0,1000" --list
+.\run_zemax.ps1 z3 --scattering-length 50 --configs optimised --depths "0,1000"
+.\run_zemax.ps1 z3 --scattering-length 75 --configs optimised --depths "0,1000"
+```
+
+**A good run:** each point completes, and the OFA and OBA shares are within about 1.5 points of
+RayCrafter's WP5 values (`reproduction/results/zinter_levene_full.json`; those have Fresnel loss
+at the tissue surface, which Z3's mode has not, so they are not a strict test):
+
+| l_s | Depth | OFA | OBA |
+|---|---|---|---|
+| 50 | 0 µm | 30.3 | 22.8 |
+| 50 | 1000 µm | 34.3 | 10.1 |
+| 75 | 0 µm | 26.9 | 20.3 |
+| 75 | 1000 µm | 30.3 | 10.5 |
+
+The Fig. 5b analysis is done on the Mac from `rays.npz` and `segments.npz`.
+
 **Output**, in `zemax_runs\z3_end_to_end\Zemax_reference_output\<set>\<configuration>\depth_<d>um\`:
 `meta.json` (each place's share with its standard error, the losses by surface, the geometry and
 every setting read back), `rays.npz` (each saved ray: how far it got, its power, and where it
