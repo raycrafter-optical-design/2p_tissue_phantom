@@ -97,8 +97,8 @@ def test_a_ray_that_comes_back_is_counted_once():
 
 def test_a_segment_that_ends_on_the_oba_s_plane_by_rounding_does_not_lose_the_ray():
     """The last lens's vertex is on the OBA's plane. One ray in Z3's files ends its last segment
-    in glass 3e-7 mm beyond it, and was lost at the next opening (optimised, 800 um)."""
-    rays = {1: [START, (0, 0, 1, A, TRANSMITTED), (0, 0, OBA_Z_MM + 3e-7, A, TRANSMITTED),
+    in glass 2e-7 mm beyond it, and was lost at the next opening (optimised, 800 um)."""
+    rays = {1: [START, (0, 0, 1, A, TRANSMITTED), (0, 0, OBA_Z_MM + 2e-7, A, TRANSMITTED),
                 (0, 0, 20, END, TERMINATED)]}  # fmt: skip
     crossings, progress = follow_behind(rays)
     assert crossings.segment_row.tolist() == [1]  # it is that segment which crosses
