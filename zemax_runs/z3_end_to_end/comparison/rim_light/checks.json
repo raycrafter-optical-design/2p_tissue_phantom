@@ -1,0 +1,5476 @@
+{
+ "controls": {
+  "verdict": {
+   "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+    "passed": false,
+    "worst_difference_points": 12.22258283644048,
+    "worst_at_depth_um": [
+     1000,
+     1000
+    ],
+    "standard_error_points": 0.043304452168018905,
+    "detail": ""
+   },
+   "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+    "passed": false,
+    "worst_difference_points": 9.343485000455914,
+    "worst_at_depth_um": [
+     1000,
+     1000
+    ],
+    "standard_error_points": 0.04370329738081097,
+    "detail": ""
+   },
+   "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+    "passed": false,
+    "worst_difference_points": 7.400988456366463,
+    "worst_at_depth_um": [
+     1000,
+     1000
+    ],
+    "standard_error_points": 0.032589861669291016,
+    "detail": ""
+   },
+   "Fig. 6c Optimised": {
+    "passed": false,
+    "worst_difference_points": 8.417573014591198,
+    "worst_at_depth_um": [
+     1000.0,
+     1000.0
+    ],
+    "standard_error_points": 0.28854591786926026,
+    "detail": "0 Optimised (paper)"
+   },
+   "Fig. 6c Lens 2 only": {
+    "passed": false,
+    "worst_difference_points": 20.36231112699842,
+    "worst_at_depth_um": [
+     200.0,
+     200.0
+    ],
+    "standard_error_points": 0.19781639568179407,
+    "detail": "1 Lens 2 only"
+   },
+   "Fig. 6c HC125": {
+    "passed": false,
+    "worst_difference_points": 27.52038490757154,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.40569714257923245,
+    "detail": "2 HC125"
+   },
+   "Fig. 6c Lens 1 only": {
+    "passed": false,
+    "worst_difference_points": 6.509604773667132,
+    "worst_at_depth_um": [
+     1000.0,
+     1000.0
+    ],
+    "standard_error_points": 0.24846663059211213,
+    "detail": "3 Lens 1 only"
+   },
+   "Fig. 6c ordering of the five configurations": {
+    "passed": false,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only"
+   },
+   "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+    "passed": false,
+    "worst_difference_points": -6.7479631004887,
+    "worst_at_depth_um": [
+     0.0,
+     1000.0
+    ],
+    "standard_error_points": 0.4077290006543399,
+    "detail": "model 71.2 -> 66.4 %, fall 6.7 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+   },
+   "Fig. 5a OFA, l_s 50 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": 2.2835464477539062,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.12948504616918366,
+    "detail": ""
+   },
+   "Fig. 5a OBA, l_s 50 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": 1.5376253638607658,
+    "worst_at_depth_um": [
+     97.9,
+     146.85000000000002
+    ],
+    "standard_error_points": 0.07299430636350979,
+    "detail": ""
+   },
+   "Fig. 5a OFA, l_s 75 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": 2.043670654296875,
+    "worst_at_depth_um": [
+     293.72,
+     734.3000000000001
+    ],
+    "standard_error_points": 0.08291878729749273,
+    "detail": ""
+   },
+   "Fig. 5a OBA, l_s 75 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": 1.2714560752742763,
+    "worst_at_depth_um": [
+     146.86,
+     220.29000000000002
+    ],
+    "standard_error_points": 0.07222960232690112,
+    "detail": ""
+   },
+   "Fig. 5a OFA, l_s 100 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": 2.4766052246093757,
+    "worst_at_depth_um": [
+     195.8,
+     195.8
+    ],
+    "standard_error_points": 0.0939368072095989,
+    "detail": ""
+   },
+   "Fig. 5a OBA, l_s 100 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": 1.1364358087165236,
+    "worst_at_depth_um": [
+     195.8,
+     293.70000000000005
+    ],
+    "standard_error_points": 0.04901730470684209,
+    "detail": ""
+   },
+   "Fig. 6b OFA": {
+    "passed": true,
+    "worst_difference_points": 1.5264968872070312,
+    "worst_at_depth_um": [
+     200.0,
+     200.0
+    ],
+    "standard_error_points": 0.08060927105691147,
+    "detail": ""
+   },
+   "Fig. 6b OBA": {
+    "passed": true,
+    "worst_difference_points": 1.1294896638389211,
+    "worst_at_depth_um": [
+     200.0,
+     200.0
+    ],
+    "standard_error_points": 0.05548601138337457,
+    "detail": ""
+   },
+   "Fig. 6b Dichroic": {
+    "passed": true,
+    "worst_difference_points": 1.1151347175182664,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.018268541662847512,
+    "detail": ""
+   },
+   "Fig. 6b Lens 1": {
+    "passed": true,
+    "worst_difference_points": 1.0046162307246256,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.018201706635374397,
+    "detail": ""
+   },
+   "Fig. 6b Lens 2": {
+    "passed": true,
+    "worst_difference_points": 1.8346425207268169,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.017988408223620987,
+    "detail": ""
+   },
+   "Fig. 6b Detector": {
+    "passed": true,
+    "worst_difference_points": 1.2519059312361591,
+    "worst_at_depth_um": [
+     200.0,
+     200.0
+    ],
+    "standard_error_points": 0.05059334197848761,
+    "detail": ""
+   },
+   "Fig. 6c No lenses": {
+    "passed": true,
+    "worst_difference_points": 3.387910094394737,
+    "worst_at_depth_um": [
+     400.0,
+     400.0
+    ],
+    "standard_error_points": 0.08011401151643974,
+    "detail": "4 No lenses"
+   },
+   "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model rise +5.7, range 2.6; digitised rise +7.0, range 1.5"
+   },
+   "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model peak at 3.1 l_s, falls 5.4; digitised peak at 2.5 l_s, falls 4.0"
+   },
+   "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model rise +4.6, range 1.6; digitised rise +4.0, range 1.0"
+   },
+   "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model peak at 2.0 l_s, falls 6.6; digitised peak at 2.5 l_s, falls 5.0"
+   },
+   "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model rise +4.0, range 1.7; digitised rise +2.0, range 1.5"
+   },
+   "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model peak at 1.5 l_s, falls 7.5; digitised peak at 2.5 l_s, falls 6.0"
+   },
+   "Fig. 6b detector parallel to the OBA": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model OBA - detector 2.9 to 4.4; digitised 4.0 to 4.5"
+   },
+   "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model 0.50; digitised 0.42"
+   }
+  },
+  "raycrafter_at_z3_depths": {
+   "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+    "passed": false,
+    "worst_difference_points": 12.22258283644048,
+    "worst_at_depth_um": [
+     1000,
+     1000
+    ],
+    "standard_error_points": 0.043304452168018905,
+    "detail": ""
+   },
+   "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+    "passed": false,
+    "worst_difference_points": 9.343485000455914,
+    "worst_at_depth_um": [
+     1000,
+     1000
+    ],
+    "standard_error_points": 0.04370329738081097,
+    "detail": ""
+   },
+   "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+    "passed": false,
+    "worst_difference_points": 7.400988456366463,
+    "worst_at_depth_um": [
+     1000,
+     1000
+    ],
+    "standard_error_points": 0.032589861669291016,
+    "detail": ""
+   },
+   "Fig. 6c Optimised": {
+    "passed": false,
+    "worst_difference_points": 8.417573014591198,
+    "worst_at_depth_um": [
+     1000.0,
+     1000.0
+    ],
+    "standard_error_points": 0.28854591786926026,
+    "detail": "0 Optimised (paper)"
+   },
+   "Fig. 6c Lens 2 only": {
+    "passed": false,
+    "worst_difference_points": 20.36231112699842,
+    "worst_at_depth_um": [
+     200.0,
+     200.0
+    ],
+    "standard_error_points": 0.19781639568179407,
+    "detail": "1 Lens 2 only"
+   },
+   "Fig. 6c HC125": {
+    "passed": false,
+    "worst_difference_points": 27.52038490757154,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.40569714257923245,
+    "detail": "2 HC125"
+   },
+   "Fig. 6c Lens 1 only": {
+    "passed": false,
+    "worst_difference_points": 6.509604773667132,
+    "worst_at_depth_um": [
+     1000.0,
+     1000.0
+    ],
+    "standard_error_points": 0.24846663059211213,
+    "detail": "3 Lens 1 only"
+   },
+   "Fig. 6c ordering of the five configurations": {
+    "passed": false,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only"
+   },
+   "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+    "passed": false,
+    "worst_difference_points": -6.7479631004887,
+    "worst_at_depth_um": [
+     0.0,
+     1000.0
+    ],
+    "standard_error_points": 0.4077290006543399,
+    "detail": "model 71.2 -> 66.4 %, fall 6.7 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+   },
+   "Fig. 5a OFA, l_s 100 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": 2.4420263290405266,
+    "worst_at_depth_um": [
+     195.8,
+     195.8
+    ],
+    "standard_error_points": 0.08060927105691147,
+    "detail": ""
+   },
+   "Fig. 5a OBA, l_s 100 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": 1.1294896638389211,
+    "worst_at_depth_um": [
+     195.8,
+     293.70000000000005
+    ],
+    "standard_error_points": 0.04901730470684209,
+    "detail": ""
+   },
+   "Fig. 6b OFA": {
+    "passed": true,
+    "worst_difference_points": 1.5264968872070312,
+    "worst_at_depth_um": [
+     200.0,
+     200.0
+    ],
+    "standard_error_points": 0.08060927105691147,
+    "detail": ""
+   },
+   "Fig. 6b OBA": {
+    "passed": true,
+    "worst_difference_points": 1.1294896638389211,
+    "worst_at_depth_um": [
+     200.0,
+     200.0
+    ],
+    "standard_error_points": 0.05548601138337457,
+    "detail": ""
+   },
+   "Fig. 6b Dichroic": {
+    "passed": true,
+    "worst_difference_points": 1.1151347175182664,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.018268541662847512,
+    "detail": ""
+   },
+   "Fig. 6b Lens 1": {
+    "passed": true,
+    "worst_difference_points": 1.0046162307246256,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.018201706635374397,
+    "detail": ""
+   },
+   "Fig. 6b Lens 2": {
+    "passed": true,
+    "worst_difference_points": 1.8346425207268169,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.017988408223620987,
+    "detail": ""
+   },
+   "Fig. 6b Detector": {
+    "passed": true,
+    "worst_difference_points": 1.2519059312361591,
+    "worst_at_depth_um": [
+     200.0,
+     200.0
+    ],
+    "standard_error_points": 0.05059334197848761,
+    "detail": ""
+   },
+   "Fig. 6c No lenses": {
+    "passed": true,
+    "worst_difference_points": 3.387910094394737,
+    "worst_at_depth_um": [
+     400.0,
+     400.0
+    ],
+    "standard_error_points": 0.08011401151643974,
+    "detail": "4 No lenses"
+   },
+   "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model rise +3.9, range 1.7; digitised rise +2.0, range 1.5"
+   },
+   "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model peak at 2.0 l_s, falls 7.3; digitised peak at 2.5 l_s, falls 6.0"
+   },
+   "Fig. 6b detector parallel to the OBA": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model OBA - detector 2.9 to 4.4; digitised 4.0 to 4.5"
+   },
+   "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+    "passed": true,
+    "worst_difference_points": null,
+    "worst_at_depth_um": null,
+    "standard_error_points": null,
+    "detail": "model 0.50; digitised 0.42"
+   }
+  }
+ },
+ "not_evaluable": [
+  "Fig. 5a OFA, l_s 50 \u00b5m",
+  "Fig. 5a OBA, l_s 50 \u00b5m",
+  "Fig. 5a OFA, l_s 75 \u00b5m",
+  "Fig. 5a OBA, l_s 75 \u00b5m",
+  "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 \u00b5m",
+  "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 \u00b5m",
+  "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 \u00b5m",
+  "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 \u00b5m"
+ ],
+ "coated": {
+  "square": {
+   "everything": {
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 17.566770706747562,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18332287654791513,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 25.638789850086525,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.16992522542912106,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.248953893936534,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.04609010567478625,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.871040101882798,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11963865971059502,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.4308823529411825,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11280799357384352,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": -0.13617576035910872,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.10522703126199347,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 2.248953893936534,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04609010567478625,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.2758943982699211,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04343519102029927,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 1.1754749870499488,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.042682822893929204,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.752984083508771,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04204040769871225,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 1.5125644897256887,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.03947076830254736,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": true,
+     "worst_difference_points": 1.6422783873776012,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.18459475579574028,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": true,
+     "worst_difference_points": -3.0556251279647455,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.16254489762494176,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -3.5576496096233825,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08976251065201585,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": 2.575764831622876,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.3223064281200885,
+     "detail": "model 68.5 -> 57.5 %, fall 16.0 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 6.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 4.5 to 5.2; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.43; digitised 0.42"
+    }
+   },
+   "not_beside": {
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 17.71071940739398,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18447355487457817,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 25.781158951116865,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1709259680465323,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.1915682634478912,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.0460348086340676,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.412676138689122,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11763227663024949,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.9720056434246658,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11044068510041949,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.3513848821392713,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.10275354294164288,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 2.1915682634478912,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.0460348086340676,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.240422511292051,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04342927296703166,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 1.1611652838950857,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04267996356393265,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.747911404734655,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04203969529146463,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 1.5110273143395876,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.03946871059712695,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": true,
+     "worst_difference_points": 1.86580357463383,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.18506848586227448,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": true,
+     "worst_difference_points": -3.008477068780273,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.16378954902732237,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -3.5432807768612307,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08990823012005747,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": 2.007356359516571,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.32297805362439286,
+     "detail": "model 68.6 -> 58.0 %, fall 15.4 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 6.5; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 4.4 to 5.2; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.43; digitised 0.42"
+    }
+   },
+   "not_l8_rear": {
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 8.337530387084712,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.08322756118078399,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.100453326222336,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.07667014397629744,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 4.865989720446294,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.06897172356240888,
+     "detail": ""
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 19.66189950891146,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19063764612099052,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 27.710928068544817,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.17759956763810691,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.804215257649549,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.045656028916357706,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.804215257649549,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.045656028916357706,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.2454674018844596,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.0433766376861935,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 1.146077879481803,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04262464813263979,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.7523692133543332,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04204022959971831,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 1.5125644897256887,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.03947076830254736,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": true,
+     "worst_difference_points": 3.8013850251288233,
+     "worst_at_depth_um": [
+      600.0,
+      600.0
+     ],
+     "standard_error_points": 0.1869748824928529,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": true,
+     "worst_difference_points": -2.3385556524156392,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.17034001120193346,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -3.3477768519112026,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.09188846642183505,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": -0.12424818716742225,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.31984707494231385,
+     "detail": "model 70.2 -> 60.8 %, fall 13.3 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 6.6; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 3.9 to 4.8; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.44; digitised 0.42"
+    }
+   },
+   "no_annuli": {
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 10.446345600708014,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.06773607273937882,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.8910084683291615,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.060925237543869644,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.304520110811097,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.054058768694587825,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": 7.102274348142714,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.1923153963924962,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 20.985913374499418,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.20447054979589596,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.058312520360516,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19296152486408047,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -5.154603356856832,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.3279563898886506,
+     "detail": "model 71.0 -> 65.1 %, fall 8.3 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.3238470815536871,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.0451726556611406,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.3238470815536871,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.0451726556611406,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 0.7655931624063435,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04315134606624608,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 0.6666061233155816,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04245109689988836,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.5005934165638521,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04195362972676412,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 1.3948168551507187,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.03931248814428105,
+     "detail": ""
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": true,
+     "worst_difference_points": 5.279647882295265,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.1867001216435311,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": 3.274139902842334,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.09329262384363082,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 7.1; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 3.1 to 4.4; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.48; digitised 0.42"
+    }
+   },
+   "no_rims": {
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 11.893600236663048,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04645310384533898,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 9.017637018774892,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04295002169565134,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.1100796725385464,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04014630308729911,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": 8.41606127093958,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.19424165705336421,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 21.390104989669396,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.20969671068571547,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.46440300705939,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1991596825960317,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": 6.429419833663623,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.19275027662935354,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -6.677743195142377,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.3307042432846913,
+     "detail": "model 71.2 -> 66.4 %, fall 6.8 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.1937834959681624,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.04503912323928688,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.1937834959681624,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04503912323928688,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 0.7216080225537809,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.043100411736901906,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 0.633320509455352,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0424122898405663,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.467697863301396,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04191527743161798,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 1.3539279898805638,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.039257209505242786,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": 3.3918614055250504,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.09371002463574502,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 2.9 to 4.3; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.49; digitised 0.42"
+    }
+   },
+   "imaging_path": {
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 12.184061472650214,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04003407296725653,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 9.297035738779243,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03646600648655173,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.370584457289652,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03387812180850401,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": 8.695156197649283,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.1941803488696199,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 21.41808203715472,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.2102302504351356,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.492087053327808,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1998001042103327,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": 6.554451888187948,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.19339430951576503,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -7.0399505216416065,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.33092822251233145,
+     "detail": "model 71.3 -> 66.7 %, fall 6.4 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.1827477977972691,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.04502774040864979,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.1827477977972691,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04502774040864979,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 0.7200314942436581,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.043098583349646356,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 0.633320509455352,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0424122898405663,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.467697863301396,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04191527743161798,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 1.3539279898805638,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.039257209505242786,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": 3.4042927328338646,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.09373824323693489,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 2.9 to 4.3; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.49; digitised 0.42"
+    }
+   }
+  },
+  "disc": {
+   "everything": {
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -12.30568327722552,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.187642093160091,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 17.439013889403057,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1825406587865909,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 25.638789850086525,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.16992522542912106,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -9.027163771523725,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.151227351777732,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.248953893936534,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.04609010567478625,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.871040101882798,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11963865971059502,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.4308823529411825,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11280799357384352,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": -0.13617576035910872,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.10522703126199347,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 2.248953893936534,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04609010567478625,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.2758943982699211,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04343519102029927,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 1.1754749870499488,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.042682822893929204,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.752984083508771,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04204040769871225,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": -1.2289204000323757,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.03641909327988067,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.3662034961900495,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08035111533031573,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": -3.0474208729635244,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.4280531077062629,
+     "detail": "model 54.7 -> 49.0 %, fall 10.4 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 6.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 5.4 to 7.3; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.42; digitised 0.42"
+    }
+   },
+   "not_beside": {
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -12.215637828188562,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18846619899302938,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 17.582745123688852,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1837020236725967,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 25.781158951116865,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1709259680465323,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -8.9897428686048,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.15243822608670288,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.1915682634478912,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.0460348086340676,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.412676138689122,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11763227663024949,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.9720056434246658,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11044068510041949,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.3513848821392713,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.10275354294164288,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 2.1915682634478912,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.0460348086340676,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.240422511292051,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04342927296703166,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 1.1611652838950857,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04267996356393265,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.747911404734655,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04203969529146463,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": -1.2293815526482028,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.036416926033593124,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.354912811945286,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0804830056683129,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": -3.6572872299284036,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.42969118916656723,
+     "detail": "model 54.8 -> 49.4 %, fall 9.8 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 6.5; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 5.3 to 7.3; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.42; digitised 0.42"
+    }
+   },
+   "not_l8_rear": {
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 8.337530387084712,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.08322756118078399,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.100453326222336,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.07667014397629744,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 4.865989720446294,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.06897172356240888,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -10.950639950835189,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19259820665813102,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 19.530977535969157,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18992528690705968,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 27.710928068544817,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.17759956763810691,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -8.458033510495195,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.158817452294426,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -5.927795974506246,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.43090192069732536,
+     "detail": "model 56.0 -> 51.8 %, fall 7.5 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.804215257649549,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.045656028916357706,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.804215257649549,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.045656028916357706,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.2454674018844596,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.0433766376861935,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 1.146077879481803,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04262464813263979,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.7523692133543332,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.04204022959971831,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": -1.2289204000323757,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.03641909327988067,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.201290515565241,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0822758468662747,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 6.6; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 4.8 to 6.9; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.43; digitised 0.42"
+    }
+   },
+   "no_annuli": {
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 10.446345600708014,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.06773607273937882,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.8910084683291615,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.060925237543869644,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.304520110811097,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.054058768694587825,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -10.320939329683647,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.20218860038294867,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 20.853913577640583,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.20390289529341374,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.058312520360516,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19296152486408047,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -8.069214547664554,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.17492678045317175,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 600 \u00b5m: Optimised / Lens 2 only"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -11.306644716612462,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.4496410839074972,
+     "detail": "model 56.7 -> 55.5 %, fall 2.1 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.3238470815536871,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.0451726556611406,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.3238470815536871,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.0451726556611406,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 0.7655931624063435,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04315134606624608,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 0.6666061233155816,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04245109689988836,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.5005934165638521,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04195362972676412,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": -1.2711927231500209,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.03625346962161049,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.0955483170466875,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08354091725716346,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 7.1; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 4.0 to 6.5; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.47; digitised 0.42"
+    }
+   },
+   "no_rims": {
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 11.893600236663048,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04645310384533898,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 9.017637018774892,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04295002169565134,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.1100796725385464,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04014630308729911,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -10.129241248405613,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.20575437188425108,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 21.257472925723263,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.20921727160158762,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.46440300705939,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1991596825960317,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -7.9569925114157485,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18095316427862781,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 600 \u00b5m: Optimised / Lens 2 only"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -12.778983934146924,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.4558888920076421,
+     "detail": "model 56.9 -> 56.5 %, fall 0.7 \u00b1 0.5 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.1937834959681624,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.04503912323928688,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.1937834959681624,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04503912323928688,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 0.7216080225537809,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.043100411736901906,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 0.633320509455352,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0424122898405663,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.467697863301396,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04191527743161798,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": -1.28272153854574,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.03619292515834295,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.063085666910298,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0839190662411281,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 3.8 to 6.4; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.48; digitised 0.42"
+    }
+   },
+   "imaging_path": {
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 12.184061472650214,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04003407296725653,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 9.297035738779243,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03646600648655173,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.370584457289652,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03387812180850401,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -10.111240637157266,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.2060199606778302,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 21.28540799279061,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.20976168444789384,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.492087053327808,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1998001042103327,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -7.949644323786206,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18159730184406528,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 600 \u00b5m: Optimised / Lens 2 only"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -13.164891365656,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.456786974495141,
+     "detail": "model 56.9 -> 56.7 %, fall 0.3 \u00b1 0.5 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.1827477977972691,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.04502774040864979,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.1827477977972691,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04502774040864979,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 0.7200314942436581,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.043098583349646356,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 0.633320509455352,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0424122898405663,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.467697863301396,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.04191527743161798,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": -1.28272153854574,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.03619292515834295,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.0608904408555215,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08394463282279453,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 3.7 to 6.4; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.48; digitised 0.42"
+    }
+   }
+  }
+ },
+ "uncoated": {
+  "square": {
+   "everything": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.8821999447527595,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05847038110554575,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 6.8821999447527595,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05847038110554575,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.965199952874901,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.055102329126105985,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.973599953358644,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05488331454300499,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.813199953763615,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05469825756101516,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": false,
+     "worst_difference_points": 5.129399960539562,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05135493133692947,
+     "detail": ""
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 18.56952523925689,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1854966363336415,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 25.638789850086525,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.16992522542912106,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.871040101882798,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11963865971059502,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.4308823529411825,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11280799357384352,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": -0.13617576035910872,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.10522703126199347,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": true,
+     "worst_difference_points": 3.4251766275785798,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.1893205297491411,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": true,
+     "worst_difference_points": -2.662496742246546,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.16475261548005293,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -3.5576496096233825,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08976251065201585,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": 2.5757648316228647,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.3223064281200886,
+     "detail": "model 70.2 -> 59.0 %, fall 16.0 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 8.1; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 5.5 to 6.3; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.43; digitised 0.42"
+    }
+   },
+   "not_beside": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.809399944936562,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05840023071214804,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 6.809399944936562,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05840023071214804,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.958599952891561,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05509482142299066,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.970399953366723,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054879637899874496,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.812399953765635,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054697330656704485,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": false,
+     "worst_difference_points": 5.127399960544604,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.0513522540817069,
+     "detail": ""
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 18.715180818513133,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18666095888365467,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 25.781158951116865,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1709259680465323,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.412676138689122,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11763227663024949,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.9720056434246658,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11044068510041949,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.3513848821392713,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.10275354294164288,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": true,
+     "worst_difference_points": 3.6544242390895647,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.18980638768572078,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": true,
+     "worst_difference_points": -2.614708308534073,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.16601417199089633,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -3.5432807768612307,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08990823012005747,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": 2.0073563595165793,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.32297805362439286,
+     "detail": "model 70.3 -> 59.5 %, fall 15.4 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 8.2; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 5.4 to 6.2; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.43; digitised 0.42"
+    }
+   },
+   "not_l8_rear": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.317999946177224,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05791970687464979,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 8.337530387084712,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.08322756118078399,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.100453326222336,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.07667014397629744,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 4.865989720446294,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.06897172356240888,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 6.317999946177224,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05791970687464979,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.899999953039515,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05502804776549636,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.9085999535227565,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05480851106221729,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.812999953764116,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05469802583860391,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": false,
+     "worst_difference_points": 5.129399960539562,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05135493133692947,
+     "detail": ""
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 20.689497131502193,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19289814113714324,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 27.710928068544817,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.17759956763810691,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": true,
+     "worst_difference_points": 5.562755720130738,
+     "worst_at_depth_um": [
+      600.0,
+      600.0
+     ],
+     "standard_error_points": 0.19176158960062484,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": true,
+     "worst_difference_points": 2.6133049627636282,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.17265360387488268,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -3.3477768519112026,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.09188846642183505,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": -0.12424818716742503,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.31984707494231385,
+     "detail": "model 72.0 -> 62.4 %, fall 13.3 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 8.3; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 4.8 to 5.7; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.44; digitised 0.42"
+    }
+   },
+   "no_annuli": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 5.708599947715815,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.057306494601972485,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 10.446345600708014,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.06773607273937882,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.8910084683291615,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.060925237543869644,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.304520110811097,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.054058768694587825,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 5.708599947715815,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.057306494601972485,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.651199953667675,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05474224050414703,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.715999954009021,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054585351808667124,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.715999954009021,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054585351808667124,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": false,
+     "worst_difference_points": 4.976199960926348,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05114899496909748,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": 8.768944839920053,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.19723882494382117,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 22.02921055489196,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.2068950691296601,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.058312520360516,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19296152486408047,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -5.154603356856819,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.3279563898886506,
+     "detail": "model 72.8 -> 66.8 %, fall 8.3 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": true,
+     "worst_difference_points": 5.6637478108581405,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.18923592066353434,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": 3.274139902842334,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.09329262384363082,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 9.1; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 3.8 to 5.2; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.48; digitised 0.42"
+    }
+   },
+   "no_rims": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 5.543599948132396,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05713709400109678,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 11.893600236663048,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04645310384533898,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 9.017637018774892,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04295002169565134,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.1100796725385464,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04014630308729911,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 5.543599948132396,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05713709400109678,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.595399953808553,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054677624691175736,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.673199954117081,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054535452109002125,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.673199954117081,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054535452109002125,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": false,
+     "worst_difference_points": 4.922999961060672,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05107707261150746,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": 10.116365762736635,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.19921439942413846,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 22.43819489149054,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.2121831994724467,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.46440300705939,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1991596825960317,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": 6.8291361986907155,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.19536825008475006,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -6.677743195142373,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.33070424328469133,
+     "detail": "model 73.1 -> 68.1 %, fall 6.8 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": 3.3918614055250504,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.09371002463574502,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 9.3; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 3.5 to 5.1; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.49; digitised 0.42"
+    }
+   },
+   "imaging_path": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 5.529599948167743,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05712265362532271,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 12.184061472650214,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04003407296725653,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 9.297035738779243,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03646600648655173,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.370584457289652,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03387812180850401,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 5.529599948167743,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05712265362532271,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.593399953813609,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05467530518033767,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.673199954117081,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054535452109002125,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.673199954117081,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054535452109002125,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": false,
+     "worst_difference_points": 4.922999961060672,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05107707261150746,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": 10.402605743646205,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.19915152170166794,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 22.466503678155902,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.2127230656949902,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.492087053327808,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1998001042103327,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": 6.955866464006448,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.19602103035679708,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -7.039950521641608,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.3309282225123314,
+     "detail": "model 73.1 -> 68.4 %, fall 6.4 \u00b1 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": 3.4042927328338646,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.09373824323693489,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 9.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 3.4 to 5.1; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.49; digitised 0.42"
+    }
+   }
+  },
+  "disc": {
+   "everything": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.8821999447527595,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05847038110554575,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 6.8821999447527595,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05847038110554575,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.965199952874901,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.055102329126105985,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.973599953358644,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05488331454300499,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.813199953763615,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05469825756101516,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -10.905464856862864,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19244588139662566,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 18.440253539334037,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18470514338776164,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 25.638789850086525,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.16992522542912106,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -8.715142038050558,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1532813524235797,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 1.871040101882798,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11963865971059502,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.4308823529411825,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11280799357384352,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": -0.13617576035910872,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.10522703126199347,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 2.387199967462948,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04738443448593312,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.3662034961900495,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08035111533031573,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": -3.047420872963523,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.42805310770626287,
+     "detail": "model 56.1 -> 50.3 %, fall 10.4 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 8.1; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 6.7 to 9.0; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.42; digitised 0.42"
+    }
+   },
+   "not_beside": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.809399944936562,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05840023071214804,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 6.809399944936562,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05840023071214804,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.958599952891561,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05509482142299066,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.970399953366723,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054879637899874496,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.812399953765635,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054697330656704485,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -10.813114172036052,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1932910850005346,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 18.58568907361189,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18588027921350664,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 25.781158951116865,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1709259680465323,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -8.677212876818178,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1545086730736617,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.412676138689122,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11763227663024949,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.9720056434246658,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.11044068510041949,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 0.3513848821392713,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.10275354294164288,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 2.3853999674674924,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04738161470843516,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.354912811945286,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0804830056683129,
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": -3.6572872299284103,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.42969118916656734,
+     "detail": "model 56.2 -> 50.7 %, fall 9.8 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 8.2; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 6.6 to 8.9; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.42; digitised 0.42"
+    }
+   },
+   "not_l8_rear": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.317999946177224,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05791970687464979,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 8.337530387084712,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.08322756118078399,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.100453326222336,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.07667014397629744,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 4.865989720446294,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.06897172356240888,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 6.317999946177224,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05791970687464979,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.899999953039515,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05502804776549636,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.9085999535227565,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05480851106221729,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.812999953764116,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05469802583860391,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -9.515731333397433,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19752887537931524,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 20.557022744997496,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19217733508972717,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 27.710928068544817,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.17759956763810691,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -8.138281734076877,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.16097454322903476,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -5.9277959745062505,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.43090192069732525,
+     "detail": "model 57.5 -> 53.2 %, fall 7.5 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 2.387199967462948,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04738443448593312,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.201290515565241,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0822758468662747,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 8.3; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 6.0 to 8.4; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.43; digitised 0.42"
+    }
+   },
+   "no_annuli": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 5.708599947715815,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.057306494601972485,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 10.446345600708014,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.06773607273937882,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.8910084683291615,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.060925237543869644,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 6.304520110811097,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.054058768694587825,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 5.708599947715815,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.057306494601972485,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.651199953667675,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05474224050414703,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.715999954009021,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054585351808667124,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.715999954009021,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054585351808667124,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -8.869909870778585,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.20736479088329846,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 21.89564556412205,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.20632068363673678,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.058312520360516,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19296152486408047,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -7.744181753021795,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.17730267155886908,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -11.30664471661247,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.44964108390749713,
+     "detail": "model 58.1 -> 56.9 %, fall 2.1 \u00b1 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 4.9 to 8.0; digitised 4.0 to 4.5"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 2.2501999678088396,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.04716894358053599,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.0955483170466875,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08354091725716346,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 9.1; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.47; digitised 0.42"
+    }
+   },
+   "no_rims": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 5.543599948132396,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05713709400109678,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 11.893600236663048,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04645310384533898,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 9.017637018774892,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04295002169565134,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.1100796725385464,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04014630308729911,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 5.543599948132396,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05713709400109678,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.595399953808553,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054677624691175736,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.673199954117081,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054535452109002125,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.673199954117081,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054535452109002125,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -8.673304164711787,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.21102184899787435,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 22.303990136496054,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.2116980754164244,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.46440300705939,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1991596825960317,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -7.630435494254879,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1834109069549842,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -12.778983934146934,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.45588889200764215,
+     "detail": "model 58.3 -> 57.9 %, fall 0.7 \u00b1 0.5 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 4.6 to 7.8; digitised 4.0 to 4.5"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 2.2003999679345725,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.047090169923785695,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.063085666910298,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.0839190662411281,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 9.3; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.48; digitised 0.42"
+    }
+   },
+   "imaging_path": {
+    "Fig. 5a OBA, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 5.529599948167743,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.05712265362532271,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 50 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 12.184061472650214,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04003407296725653,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 75 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 9.297035738779243,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03646600648655173,
+     "detail": ""
+    },
+    "Fig. 5b \u00d838 at 1000 \u00b5m, l_s 100 \u00b5m": {
+     "passed": false,
+     "worst_difference_points": 7.370584457289652,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03387812180850401,
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": false,
+     "worst_difference_points": 5.529599948167743,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05712265362532271,
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": false,
+     "worst_difference_points": 4.593399953813609,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.05467530518033767,
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": false,
+     "worst_difference_points": 4.673199954117081,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054535452109002125,
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": false,
+     "worst_difference_points": 5.673199954117081,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.054535452109002125,
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -8.65484272336338,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.21129423707780154,
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 22.33225644495863,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.2122489436641209,
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 29.492087053327808,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.1998001042103327,
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -7.622987502046605,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.18406379332782896,
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "0 \u00b5m: Optimised / HC125; 200 \u00b5m: Optimised / Lens 2 only, Optimised / HC125; 400 \u00b5m: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Optimised relative fall over 0-1000 \u00b5m matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -13.164891365656006,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.45678697449514094,
+     "detail": "model 58.3 -> 58.2 %, fall 0.3 \u00b1 0.5 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model OBA - detector 4.6 to 7.8; digitised 4.0 to 4.5"
+    },
+    "Fig. 5a OFA, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": 2.206647528785062,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.4723999306388507,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.06430469882200214,
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 2.2003999679345725,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.047090169923785695,
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.0608904408555215,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.08394463282279453,
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model rise +5.0, range 1.6; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model peak at 2.0 l_s, falls 9.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 \u00b5m": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "detail": "model 0.48; digitised 0.42"
+    }
+   }
+  }
+ }
+}
