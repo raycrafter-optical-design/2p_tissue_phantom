@@ -901,3 +901,13 @@ for (Optimised, 0 and 1000 µm), not 24: the others would retrace the same rays 
 same `design.zmx` text for designs 0 and 13, and for 1 and 14, and the detector is applied afterwards,
 on the Mac, to where each ray lands.
 **Status:** the scene with the square detector has not been run in Zemax.
+
+## 2026-12-25: Zemax's own square detector: two runs (#111; a result, recorded by the agent)
+**Result, not a decision:** Rob ran set `full_square` (Optimised, 0 and 1000 µm; session
+`full_square_20261225T144556Z`). It passes Z3's test at every place, on the rays that pass every lens
+in order; the detector and the test on the paths agree for every such ray.
+**The detector's own readings,** which count every ray that lands on it: 13.50 and 7.99 % of the
+emitted light, against RayCrafter's 13.37 and 7.46. The second is outside the 0.5-point tolerance.
+The light off the imaging path is #123.
+**Supersedes:** on this point only, "The 5 x 5 mm square photocathode is the primary one" (the square
+"has not been traced in Zemax") and the status line of "How Z3 traces the square photocathode".

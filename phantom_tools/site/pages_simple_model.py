@@ -49,23 +49,6 @@ def set_summary(entry: dict) -> dict:
     }
 
 
-def overview_sentence(comparison: dict) -> str:
-    """The overview's one-sentence verdict (HTML), from the comparison (depths 100 to 1000 µm)."""
-    sets = comparison["sets"]
-    large, small, layouts = (set_summary(sets[name]) for name in (WP7_LARGE, WP7_SMALL, FIG_6C))
-    low = min(each["ratio_low"] for each in (large, small, layouts))
-    high = max(each["ratio_high"] for each in (large, small, layouts))
-    return (
-        "the ballistic light plus a uniform glow from the tissue surface picks a design as good "
-        f"as the full model's best at {large['same_best']} of {large['depths']} depths for a "
-        f"2 mm field and {layouts['same_best']} of {layouts['depths']} for the paper's layouts, "
-        f"but its light levels run from {_ratio(low)} to {_ratio(high)} the full model's and, "
-        f"for a 0.25 mm emitter, it has more light from 1000 µm than from 100 µm in "
-        f"{small['simple_rises']} of {small['rows']} WP7 rows (the full model in "
-        f"{small['full_rises']}), so it cannot replace the full model"
-    )
-
-
 def best_changes(per_depth: list[dict], key: str) -> list[tuple[float, str]]:
     """(depth, best row) where the best row by ``key`` ("full_best" or "simple_best") changes,
     the shallowest depth first."""

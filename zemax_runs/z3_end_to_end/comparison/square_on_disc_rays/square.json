@@ -1,6 +1,6 @@
 {
  "written_by": "phantom_tools/zemax/z3_square_from_disc.py",
- "what": "The square applied to rays Zemax traced with the disc scene; Zemax's own square detector object not yet run.",
+ "what": "The square applied to rays Zemax traced with the disc scene. Zemax's own square detector object is compared in ../full_square.",
  "zemax_set": "full",
  "raycrafter_file": "raycrafter_no_fresnel_square.json",
  "raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",

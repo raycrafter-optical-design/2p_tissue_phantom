@@ -3,7 +3,7 @@ evidence in big numbers, RayCrafter's own window with a phantom, and the angles 
 light leaves at. Every number comes from a committed file:
 
 - the Zemax comparisons (``zemax_runs/*/comparison``), the paper checks
-  (``reproduction/results``) and the user designs (``user_designs/results.json``);
+  (``reproduction/results``);
 - ``showcase/screenshots/shots.json`` and its images, written by ``showcase/make_screenshots.py``
   from RayCrafter ``dev``;
 - ``showcase/angle_histograms.json``, written by ``showcase/angle_histograms.py``.
@@ -20,12 +20,10 @@ from phantom_tools.site.frame import REPOSITORY_URL, escape, issue_link, more_de
 from phantom_tools.site.pages_paths import Z2_COMPARISON, Z2_REFERENCE_SETS, Z3_COMPARISON
 from phantom_tools.site.pages_reproduction import RESULTS
 from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET
-from phantom_tools.site.pages_user_designs import RESULTS_FILE, load_results
 from reproduction import acceptance
 
 SCREENSHOTS = "showcase/screenshots"
 ANGLES = "showcase/angle_histograms.json"
-USER_DESIGN_EMITTER_RADIUS_MM = 2.0  # the user designs' default emitter (field radius)
 
 # A "12.3 ± 0.1%" or "75.0%" value of RayCrafter's phantom panel
 _SHARE = re.compile(r"([\d.]+)\s*(?:±\s*([\d.]+))?\s*%")
@@ -63,23 +61,6 @@ def evidence(context: SiteContext) -> dict:
         context.read_json(RESULTS.format(mode="full")), load_digitised()
     )
     ofa_rows = [row for row in rows if row["check"].startswith("Fig. 5a OFA, l_s")]
-    designs = load_results(context.path(RESULTS_FILE)) or {"designs": []}
-    default_rows = [
-        design
-        for design in designs["designs"]
-        if design.get("emitter_radius_mm") == USER_DESIGN_EMITTER_RADIUS_MM
-    ]
-    # Best over worst delivered at the deepest depth among designs behind the same objective and
-    # detector ("objective" names both), so the spread is the collection path's alone
-    by_objective: dict[str, list[float]] = {}
-    for design in default_rows:
-        by_objective.setdefault(design.get("objective", ""), []).append(
-            design["delivered_over_emitted"][-1]
-        )
-    same_objective_spread = max(
-        (max(values) / min(values) for values in by_objective.values() if min(values) > 0),
-        default=float("nan"),
-    )
     worst_z2 = min(z2_designs, key=lambda design: design["agreement"])
     behind_objective = [
         row["worst_difference_points"]
@@ -116,9 +97,6 @@ def evidence(context: SiteContext) -> dict:
         "paper_behind_objective_points": (min(behind_objective), max(behind_objective)),
         "paper_6c_layouts": len(layouts_6c),
         "paper_6c_failing": sum(not row["passed"] for row in layouts_6c),
-        "design_rows": len(default_rows),
-        "design_same_objective_spread": same_objective_spread,
-        "design_deepest_um": default_rows[0]["depths_um"][-1] if default_rows else None,
     }
 
 
@@ -151,7 +129,7 @@ def hero_stats(numbers: dict) -> str:
         '<div class="stats">'
         + stat(
             f"{numbers['z3_points_passing']}/{numbers['z3_points']}",
-            "end-to-end runs agree with Zemax, tissue to detector, worst gap "
+            "end-to-end runs agree with Zemax on imaging-path rays, tissue to detector, worst gap "
             f"{numbers['z3_worst_points']:.2f} points",
             f"{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison",
         )
@@ -167,13 +145,6 @@ def hero_stats(numbers: dict) -> str:
             f"{numbers['z2_designs']} designs: {numbers['z2_worst_disagreeing']} of "
             f"{numbers['z2_worst_rays']:,} differ)",
             f"{REPOSITORY_URL}/tree/main/zemax_runs/z2_sequential/comparison",
-        )
-        + stat(
-            f"{numbers['design_same_objective_spread']:.1f}×",
-            "between the best and worst user collection paths behind the same objective and "
-            f"detector, {numbers['design_deepest_um']:g} µm deep",
-            f"{REPOSITORY_URL}/tree/main/user_designs",
-            "accent",
         )
         + stat(
             f"{numbers['paper_failing']}/{numbers['paper_checks']}",
@@ -192,8 +163,8 @@ def pipeline() -> str:
         (
             "1",
             "Scattering tissue",
-            "Photons random-walk through brain-like tissue: the validated Monte Carlo of "
-            "Zinter &amp; Levene (2011).",
+            "Photons random-walk through brain-like tissue: the Monte Carlo method of "
+            "Zinter &amp; Levene (2011), checked against Zemax.",
         ),
         (
             "2",
@@ -473,7 +444,8 @@ def evidence_cards(numbers: dict) -> str:
             "ok" if numbers["z3_points_passing"] == numbers["z3_points"] else "bad",
             "Zemax, end to end",
             f"{numbers['z3_points_passing']} of {numbers['z3_points']} pass",
-            f"Every place of {numbers['z3_points']} runs, tissue to detector; the worst differs "
+            f"Every place of {numbers['z3_points']} runs, tissue to detector, on the rays that pass every "
+            f"lens in order; the worst differs "
             f"by {numbers['z3_worst_points']:.2f} points ({numbers['z3_worst_sigmas']:.1f} standard "
             "errors).",
             f"{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison",
@@ -509,8 +481,9 @@ def evidence_cards(numbers: dict) -> str:
             f"{numbers['paper_failing']} of {numbers['paper_checks']} checks fail",
             "The light leaving the objective reads {:.1f}–{:.1f} points high, within ±{:g}, if all "
             "its glass is coated, as the paper is read here; {} of {} Fig. 6c layouts are "
-            "outside ±{:g} points. Zemax agrees with RayCrafter on all five layouts, traced with no "
-            "coatings and, but for HC125, a round photocathode.".format(
+            "outside ±{:g} points. Zemax agrees with RayCrafter on "
+            "imaging-path rays for all five layouts with a round photocathode and, on its saved rays, "
+            "for the four with the square one; it traced no coatings.".format(
                 *numbers["paper_behind_objective_points"],
                 acceptance.FIG_5A_6B_TOLERANCE,
                 numbers["paper_6c_failing"],
@@ -547,9 +520,8 @@ def limits_strip(context: SiteContext) -> str:
             f"Not yet compared with a simple model of scattered light ({issue_link(74)})."
         )
     items = (
-        "The user-design ratio is for a 2 mm emitter; the screenshots are focused at the tissue "
-        "top, as saved.",
-        "No coating or glass loss inside the objective in the screenshots and the user designs: "
+        "The screenshots are focused at the tissue top, as saved.",
+        "No coating or glass loss inside the objective in the screenshots: "
         f"shares behind it read a few points high ({issue_link(45)}, {issue_link(73)}).",
         f"Tissue properties are for 520 nm only ({issue_link(37)}).",
         "Trust differences between designs more than absolute percentages.",
@@ -559,7 +531,7 @@ def limits_strip(context: SiteContext) -> str:
     return (
         '<div class="limits"><strong>Limits</strong><ul>'
         + "".join(f"<li>{item}</li>" for item in items)
-        + '</ul><a href="#where-we-are">Where we are, in plain terms ↓</a></div>'
+        + '</ul><a href="#trust">How far to trust it ↑</a></div>'
     )
 
 
@@ -598,9 +570,9 @@ def showcase_sections(context: SiteContext) -> str:
             "angles</h2>" + angle_section(context) + "</section>",
             '<section id="evidence" class="showcase">'
             "<h2>The evidence</h2>"
-            '<p class="wide">RayCrafter computes what Zemax OpticStudio computes, in every scene '
-            "compared (Z1–Z3). Against the paper itself the light reaching the objective matches; the "
-            "whole path behind it does not yet (red card).</p>"
+            '<p class="wide">On the rays that pass every lens in order, RayCrafter computes what '
+            "Zemax OpticStudio computes, in every scene compared (Z1–Z3). Against the paper itself "
+            "the light reaching the objective matches; the whole path behind it does not yet (red card).</p>"
             + evidence_cards(numbers)
             + limits_strip(context)
             + "</section>",

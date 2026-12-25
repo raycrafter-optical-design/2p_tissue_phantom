@@ -1,0 +1,12 @@
+2026-12-25 14:45:56,907 {'zospy': '2.2.0', 'opticstudio': '24.1.3'}; set 'full_square', 2 runs
+2026-12-25 14:45:56,907 == checking how the indices can be read back
+2026-12-25 14:45:58,844    GetIndex works (N-BK7: GetIndex 1.5201596882462758, Snell 1.520160)
+2026-12-25 14:46:07,964 == optimised/depth_0000um: 500000 rays
+2026-12-25 14:46:38,189    trace 4.06 s, read 23.7 s (block reader): 116265 rays, 5643622 segments
+2026-12-25 14:46:39,389 WARNING 1 saved segments have ray errors (2.00e-06 of the power)
+2026-12-25 14:46:39,418    % of emitted: OFA 23.25±0.06 (RC 23.26); OBA 18.32±0.05 (RC 18.33); Dichroic 18.29±0.05 (RC 18.31); Lens 1 18.17±0.05 (RC 18.18); Lens 2 18.17±0.05 (RC 18.18); Detector 13.39±0.05 (RC 13.37)
+2026-12-25 14:46:39,484 == optimised/depth_1000um: 500000 rays
+2026-12-25 14:47:25,710    trace 8.62 s, read 35.3 s (block reader): 137451 rays, 9937453 segments
+2026-12-25 14:47:26,846 WARNING 2 saved segments have ray errors (4.00e-06 of the power)
+2026-12-25 14:47:26,899    % of emitted: OFA 27.47±0.06 (RC 27.45); OBA 10.90±0.04 (RC 10.90); Dichroic 10.83±0.04 (RC 10.84); Lens 1 10.58±0.04 (RC 10.57); Lens 2 10.58±0.04 (RC 10.57); Detector 7.46±0.04 (RC 7.46)
+2026-12-25 14:47:26,960 Runs: 2. Failed: 0.

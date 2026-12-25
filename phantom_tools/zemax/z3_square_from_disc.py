@@ -43,8 +43,8 @@ from phantom_tools.zemax.compare_report import check_not_reference_output
 
 OUTPUT_FOLDER = layout.Z3_FOLDER / "comparison" / "square_on_disc_rays"
 LABEL = (
-    "The square applied to rays Zemax traced with the disc scene; Zemax's own square detector "
-    "object not yet run."
+    "The square applied to rays Zemax traced with the disc scene. Zemax's own square detector "
+    "object is compared in ../full_square."
 )
 COLUMNS = ("ray_number", "hit_object", "x", "y", "z", "L", "M", "N", "intensity")
 

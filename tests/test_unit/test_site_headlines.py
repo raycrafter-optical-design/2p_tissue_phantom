@@ -6,7 +6,9 @@ import json
 
 import pytest
 
+from phantom_tools.paper import load_digitised
 from phantom_tools.site import reproduction_headlines as headlines
+from phantom_tools.site import rim_light, zemax_square
 from phantom_tools.site.pages_reproduction import Z3_FULL_COMPARISON
 from reproduction import acceptance, findings
 
@@ -24,6 +26,27 @@ def committed():
         "manufacturer_percent": acceptance.independent_transmission()["transmittance_percent"],
         "z3": json.loads((ROOT / Z3_FULL_COMPARISON).read_text(encoding="utf-8")),
     }
+
+
+def fig_5b_file() -> dict:
+    """Z3's saved rays behind the objective, from the committed file."""
+    return json.loads((ROOT / rim_light.FIG_5B).read_text(encoding="utf-8"))
+
+
+def square_files() -> tuple[dict, str, dict, dict[str, dict]]:
+    """What ``square_numbers`` takes, from the committed files."""
+    metas = [
+        json.loads(run.read_text(encoding="utf-8"))
+        for run in sorted((ROOT / zemax_square.OWN_DETECTOR_RUNS).glob("*/*/meta.json"))
+    ]
+    return (
+        json.loads((ROOT / zemax_square.SAVED_RAYS / "square.json").read_text(encoding="utf-8")),
+        (ROOT / zemax_square.SAVED_RAYS / "square.md").read_text(encoding="utf-8"),
+        json.loads(
+            (ROOT / zemax_square.OWN_DETECTOR / "comparison.json").read_text(encoding="utf-8")
+        ),
+        {f"{meta['configuration']}/{meta['depth_um']}": meta for meta in metas},
+    )
 
 
 def _numbers(inputs: dict) -> dict:
@@ -72,7 +95,11 @@ def test_the_headline_counts_are_the_files_counts(committed):
 
 
 def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
-    html = headlines.headline_section(**committed)
+    html = headlines.headline_section(
+        **committed,
+        square=zemax_square.square_numbers(*square_files()),
+        rim_light=rim_light.rim_light_numbers(fig_5b_file()),
+    )
     numbers = _numbers(committed)
 
     assert html.index("FAIL") < html.index("Matches the paper")
@@ -91,8 +118,15 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "neither that distance nor the mirror's aperture",
         "all five layouts",
         "round Ø5 mm photocathode for all but HC125",
-        "was not traced in Zemax",
-        "is an inference",
+        "agree at 24 of 24 points (12 of them can tell the square from the round one)",
+        "On the rays that pass every lens in order",
+        "reads 13.50 and 7.99 % of the emitted light against RayCrafter's 13.37 and 7.46",
+        "The second is just outside the 0.5-point tolerance",
+        "13.50 % of the emitted light at the back aperture from 1000 µm, against 10.90 %; "
+        "with black rims Zemax gives 10.94 %",
+        "clear glass in the scene used here (a choice made here; the paper does not say)",
+        "it does not show that the paper's model had no more light than that",
+        "Zemax traced no coatings",
         "are not eight independent results",
         "which passed there in the earlier verdict run",
         "the paper lies between the two at every depth",
@@ -100,6 +134,7 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "the paper's coatings are in the verdict (25 December 2026",
     ):
         assert caveat in html, caveat
+    assert "not traced in Zemax" not in html and "inference" not in html
 
 
 def _altered(committed: dict, change) -> dict:
@@ -195,6 +230,11 @@ def _optimised_fall(start: float, end: float):
     return change
 
 
+def _ranking_differs_at_800_um(inputs):
+    row = _variant(inputs["content"], findings.VERDICT_VARIANT)["checks"][headlines.ORDERING]
+    row["detail"] += "; 800 µm: Optimised / HC125"
+
+
 BEST_DICHROIC = "square_stated_dichroic_2_99_8mm"
 OTHER_DICHROIC = "square_stated_dichroic_2_131_2mm"
 
@@ -219,6 +259,7 @@ STALE = {
     "HC125's closest run assumes nothing": _closest(headlines.HC125, run="Disc, stated coatings"),
     "HC125 passes in a full run": _closest(headlines.HC125, passed=True),
     "the ranking passes": _pass(headlines.ORDERING, findings.VERDICT_VARIANT),
+    "the ranking differs deep in the tissue too": _ranking_differs_at_800_um,
     "the model's Optimised falls as the paper's": _optimised_fall(67.0, 58.0),
     "the model's Optimised does not fall": _optimised_fall(67.0, 67.5),
     "the second dichroic no longer fixes all three": _fail(headlines.OPTIMISED, BEST_DICHROIC),
@@ -269,18 +310,188 @@ def test_another_place_fixing_all_three_stops_the_build(committed):
         _numbers(_altered(committed, change))
 
 
-def test_the_landing_page_has_the_same_three_findings(committed):
-    items = headlines.landing_items(**committed)
-
-    assert len(items) == 4
-    assert "ranking" in items[0] and "too high" in items[0] and "of their value" not in items[0]
-    assert "how the paper is read here" in items[2] and "outer surfaces coated" in items[2]
-    assert "unexplained" in items[3] and "all five layouts" in items[3]
-
-
 def test_the_ranking_sentence_names_each_layout_with_its_own_depths():
     above = headlines._wrong_pairs(
         "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125"
     )
 
     assert above == {"HC125": [0, 200], "Lens 2 only": [200]}
+
+
+def test_the_square_photocathodes_counts_are_the_files_counts():
+    numbers = zemax_square.square_numbers(*square_files())
+    counts = {key: numbers[key] for key in ("points", "passing", "telling", "own_points")}
+    assert counts == {"points": 24, "passing": 24, "telling": 12, "own_points": 2}
+    assert numbers["own_flux"] == pytest.approx([13.50, 7.99], abs=0.005)
+    assert numbers["own_raycrafter"] == pytest.approx([13.37, 7.46], abs=0.005)
+    assert numbers["own_tolerance"] == pytest.approx(0.5)
+
+
+def _saved_rays_point_fails(files):
+    files[0]["points"]["optimised/0"]["detector"]["verdict"] = "FAIL"
+
+
+def _saved_rays_fail(files):
+    files[0]["status"] = "FAIL"
+
+
+def _report_states_another_count(files):
+    files[1] = files[1].replace("At 12 of the points", "At 13 of the points")
+
+
+def _lens_1_only_cannot_tell(files):
+    for point in files[0]["points"].values():
+        if point["configuration"] == "lens_1_only":
+            point["disc_share"] = point["detector"]["zemax"]
+    files[1] = files[1].replace("At 12 of the points", "At 6 of the points")
+
+
+def _own_detector_fails(files):
+    files[2]["status"] = "FAIL"
+
+
+def _own_detector_incomplete(files):
+    files[2]["status"] = "INCOMPLETE"
+
+
+def _own_detector_disagrees_with_the_paths(files):
+    check = files[3]["optimised/0"]["square_detector_check"]
+    check["on_the_detector_object_but_not_in_the_square"] = 1
+
+
+def _own_run_missing(files):
+    del files[3]["optimised/1000"]
+
+
+def _another_own_run(files):
+    files[2]["points"]["lens_1_only/0"] = files[2]["points"]["optimised/0"]
+    files[3]["lens_1_only/0"] = files[3]["optimised/0"]
+
+
+def _own_detector_place_fails_while_the_point_passes(files):
+    files[2]["points"]["optimised/0"]["places"]["Detector"]["verdict"] = "FAIL"
+
+
+def _saved_point_is_outside_while_its_verdict_passes(files):
+    files[0]["points"]["no_lenses/0"]["detector"]["difference"] = -0.006
+
+
+def _a_layout_is_missing(files):
+    for depth in zemax_square.DEPTHS_UM:
+        del files[0]["points"][f"no_lenses/{depth}"]
+
+
+def _a_depth_is_missing(files):
+    del files[0]["points"]["no_lenses/400"]
+
+
+def _own_reading_from_1000_um_is_the_imaging_path_count(files):
+    files[3]["optimised/1000"]["photocathode_detector_flux_w"]["pixel_0"] = 0.0750
+
+
+def _own_reading_at_the_surface_is_outside(files):
+    files[3]["optimised/0"]["photocathode_detector_flux_w"]["pixel_0"] = 0.1400
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        _saved_rays_point_fails,
+        _saved_rays_fail,
+        _report_states_another_count,
+        _lens_1_only_cannot_tell,
+        _own_detector_fails,
+        _own_detector_incomplete,
+        _own_detector_disagrees_with_the_paths,
+        _own_run_missing,
+        _another_own_run,
+        _own_detector_place_fails_while_the_point_passes,
+        _saved_point_is_outside_while_its_verdict_passes,
+        _a_layout_is_missing,
+        _a_depth_is_missing,
+        _own_reading_from_1000_um_is_the_imaging_path_count,
+        _own_reading_at_the_surface_is_outside,
+    ],
+)
+def test_a_sentence_on_the_square_the_files_no_longer_support_stops_the_build(change):
+    files = copy.deepcopy(list(square_files()))
+    change(files)
+    with pytest.raises(ValueError, match="out of date.*phantom_tools/site/zemax_square.py"):
+        zemax_square.square_numbers(*files)
+
+
+@pytest.mark.parametrize(
+    ("reading", "words"), [(0.0795, "within"), (0.0799, "just outside"), (0.0850, "outside")]
+)
+def test_the_reading_from_1000_um_is_put_in_words_that_stay_true(committed, reading, words):
+    files = copy.deepcopy(list(square_files()))
+    files[3]["optimised/1000"]["photocathode_detector_flux_w"]["pixel_0"] = reading
+    html = headlines.headline_section(
+        **committed,
+        square=zemax_square.square_numbers(*files),
+        rim_light=rim_light.rim_light_numbers(fig_5b_file()),
+    )
+    assert f"The second is {words} the 0.5-point tolerance" in html
+
+
+def test_the_rim_light_is_the_files():
+    numbers = rim_light.rim_light_numbers(fig_5b_file())
+    expected = {"zemax_oba": 13.50, "raycrafter_oba": 10.90, "black_rims_oba": 10.94}
+    assert numbers == pytest.approx(expected, abs=0.005)
+
+
+def _run_from_1000_um(fig_5b: dict) -> dict:
+    return next(run for run in fig_5b["t1"] if run["depth_um"] == 1000)
+
+
+def _extra_light_within_the_tolerance(run):
+    run["curves"]["in_oba"]["oba_share_of_emitted"] = 0.1135
+
+
+def _black_rims_differ(run):
+    run["rim_variants_17_1_23_38"]["no_rims"]["oba_share_of_emitted"] = 0.1150
+
+
+def _imaging_path_disagrees(run):
+    run["sequential_against_raycrafter"]["verdict"] = "FAIL"
+
+
+def _extra_light_beside_the_lenses(run):
+    run["off_path"]["in_oba"]["share_by_first_event"] = {
+        "annulus": 0.4, "edge": 0.2, "beside": 0.4, "other": 0.0,
+    }  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        _extra_light_within_the_tolerance,
+        _black_rims_differ,
+        _imaging_path_disagrees,
+        _extra_light_beside_the_lenses,
+    ],
+)
+def test_a_sentence_on_the_rim_light_the_file_no_longer_supports_stops_the_build(change):
+    fig_5b = fig_5b_file()
+    change(_run_from_1000_um(fig_5b))
+    with pytest.raises(ValueError, match="phantom_tools/site/rim_light.py"):
+        rim_light.rim_light_numbers(fig_5b)
+
+
+@pytest.mark.parametrize(("diameter", "words"), [(17.1, "tighter core"), (38.0, "wider tail")])
+def test_the_core_and_the_tail_are_checked_at_every_length(committed, diameter, words):
+    digitised = load_digitised()
+    rim_light.require_core_and_tail(committed["results"], digitised)
+    for nominal in rim_light.NOMINAL_L_S_UM:
+        results = copy.deepcopy(committed["results"])
+        curve = acceptance.fig_5b_curve(results, nominal, 1000.0)
+        entry = next(
+            each
+            for each in digitised["figures"]
+            if (each["figure"], each.get("z_um"), each["l_s_um"]) == ("5b", 1000, nominal)
+        )
+        theta = 0 if diameter == 17.1 else 10
+        paper = next(point["y"] for point in entry["points"] if point["x"] == theta)
+        curve["fraction_of_oba"][curve["diameters_mm"].index(diameter)] = paper / 100
+        with pytest.raises(ValueError, match=words):
+            rim_light.require_core_and_tail(results, digitised)

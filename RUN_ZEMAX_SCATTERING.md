@@ -5,7 +5,9 @@ ZOSPy 2.2.0), modelled on evaluation's `make_zemax_reference.py`. **Z0 has passe
 `zemax_runs\z0_capability_check\Zemax_reference_output\20261207_160727\`): `failed_probes` is empty, the
 tissue's top face is 2, the sides and bottom absorb, the energy budgets close in both modes, no ray
 reaches the 4000-intersection cap, and the interface energy is what each mode means (see "What a
-clean Z0 shows"). **Z1 has not been run yet.** Nothing needs setting or saving by hand in OpticStudio.
+clean Z0 shows"). **Z1 has passed** (7 to 8 December 2026: 42 of 42 grid points,
+`zemax_runs\z1_sample_only\comparison\rays100000\comparison.md`). Nothing needs setting or saving by
+hand in OpticStudio.
 
 Close any OpticStudio window first (the script uses a licence seat), wait for Dropbox to finish, then
 in PowerShell:
@@ -289,8 +291,10 @@ sample (l_s 97.9 µm only) with the water up to the objective, the Olympus 20x o
 dichroic's clear aperture, Lens 1, Lens 2, the H7422 recess and the photocathode. Everything behind
 the water is read from `zemax_runs\z3_end_to_end\geometry.json`, which is RayCrafter's own WP5
 designs (so both programs trace the same system). The objective is refocused on the emitter at
-each depth, as in WP5. **Z3 has not been run yet.** First the short run (about 5 to 15 minutes: 2
-configurations x depths 0 and 1000 µm x 50 000 rays):
+each depth, as in WP5. **Z3 has passed**, on the rays that pass every lens in order: the short run,
+Optimised and Lens 2 only on 8 December 2026, the other three layouts on 24 December (30 of 30 points,
+`zemax_runs\z3_end_to_end\comparison\full\comparison.md`). To run it again, first the short run
+(about 5 to 15 minutes: 2 configurations x depths 0 and 1000 µm x 50 000 rays):
 
 ```
 & "$R\run_zemax.ps1" z3 --quick --list    # 1. what it will do (no Zemax)
@@ -383,12 +387,17 @@ no verdict).
 
 ### Z3 with the square photocathode (issue #111): two runs, about 5 minutes
 
-**Not run in Zemax yet.** The paper's photocathode is a 5 x 5 mm square, and since #110 the primary
-designs have it; Z3's runs so far had the Ø5 mm disc. The evidence for the square is already there:
-applied on the Mac to the rays Zemax traced with the disc scene, it agrees with RayCrafter at all 24
-points (`zemax_runs\z3_end_to_end\comparison\square_on_disc_rays\square.md`). What Zemax has not
-run is its own square detector. These two runs confirm that, and only that: a Detector Rectangle with
-2.5 mm half-widths catches the same rays as the test on their paths.
+**Run on 2026-12-25: PASS, nothing to do.** Both runs finished and every place agrees with RayCrafter
+(`zemax_runs\z3_end_to_end\comparison\full_square\comparison.md`; session
+`zemax_runs/z3_end_to_end/sessions/full_square_20261225T144556Z.json`). Zemax's square detector and
+the test on the paths agree for every ray in the square. The optional 24-run set below has not been run.
+
+The paper's photocathode is a 5 x 5 mm square, and since #110 the primary designs have it; Z3's
+earlier runs had the Ø5 mm disc. The square applied on the Mac to the rays Zemax traced with the
+disc scene agrees with RayCrafter at all 24 points
+(`zemax_runs\z3_end_to_end\comparison\square_on_disc_rays\square.md`). That does not use Zemax's
+own square detector. These two runs do, and test only that: a Detector Rectangle with 2.5 mm
+half-widths catches the same rays as the test on their paths. To run them again:
 
 Close OpticStudio, wait for Dropbox, then in PowerShell:
 
@@ -454,8 +463,8 @@ and keep their seed. **This writes about 4.5 GB into Dropbox**, unless `--no-seg
 .\run_zemax.ps1 z3 --cathode square
 ```
 
-`--list` ends with `22 of 24 runs to do.` after the two runs above, or `24 of 24 runs to do.` if none
-has been run. The comparison is then the command above without `--configs` and `--depths`.
+`--list` ends with `22 of 24 runs to do.`, as the two runs above are done (`24 of 24 runs to do.` if
+their output is not there). The comparison is then the command above without `--configs` and `--depths`.
 
 ## 5. The virtual objective: the MRC-LMB DLL (issue #5), about a minute
 

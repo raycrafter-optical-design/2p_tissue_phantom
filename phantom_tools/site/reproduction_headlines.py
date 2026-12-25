@@ -1,6 +1,6 @@
 """The headline findings of the paper reproduction, in plain words: what matches the paper, what
 matches only if every glass surface of the objective is coated, and what does not. Shown first on the reproduction
-page and, shorter, on the landing page.
+page; the landing page quotes some of the numbers.
 
 The sentences are written here; every number in them is read from the committed results
 (``reproduction/results/findings.json``, the transmissions and the Z3 comparison). Each sentence
@@ -11,6 +11,7 @@ that states an outcome ("all three pass", "just outside") is checked against the
 from __future__ import annotations
 
 import re
+import sys
 
 from phantom_tools.site.frame import (
     DIGITISED,
@@ -65,6 +66,7 @@ Z3_LAYOUTS = {
     "lens_1_only": "Lens 1 only",
     "no_lenses": "No lenses",
 }
+DEEPEST_UM = 1000  # of Fig. 6c
 NUMBER_WORDS = {
     2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine",
 }  # fmt: skip
@@ -84,12 +86,11 @@ def grouped(content: dict) -> dict[str, list[dict]]:
 
 
 def _require(holds: bool, sentence: str) -> None:
-    """Refuse to build a sentence the files no longer support."""
+    """Refuse to build a sentence the files no longer support; the message names the module that
+    called, which holds the sentence or the numbers in it."""
     if not holds:
-        raise ValueError(
-            f"The headline text is out of date ({sentence}): rewrite it in "
-            "phantom_tools/site/reproduction_headlines.py"
-        )
+        caller = sys._getframe(1).f_globals["__name__"].replace(".", "/")
+        raise ValueError(f"The text is out of date ({sentence}): rewrite it in {caller}.py")
 
 
 def _passing(entries: list[dict]) -> int:
@@ -254,6 +255,10 @@ def numbers(
 
     above_optimised = _wrong_pairs(verdict[ORDERING]["detail"])
     _require(not verdict[ORDERING]["passed"] and above_optimised, "the ranking differs")
+    _require(
+        max(depth for depths in above_optimised.values() for depth in depths) < DEEPEST_UM / 2,
+        "the ranking differs near the surface only",
+    )
     fall = re.search(
         r"model ([\d.]+) -> ([\d.]+) %.*digitised ([\d.]+) -> ([\d.]+) %", verdict[FALL]["detail"]
     )
@@ -432,14 +437,18 @@ def coatings_item(n: dict) -> str:
     )
 
 
-def missing_items(n: dict) -> list[str]:
-    """What does not match, one HTML list item each, the largest miss first."""
-    above = _listed(
+def ranking_text(n: dict) -> str:
+    """The layouts that the model has above Optimised, against the paper's order, with the depths."""
+    return _listed(
         [
             f"{layout} at {_listed([str(depth) for depth in depths])} µm"
             for layout, depths in sorted(n["above_optimised"].items())
         ]
     )
+
+
+def missing_items(n: dict) -> list[str]:
+    """What does not match, one HTML list item each, the largest miss first."""
     model_start, model_end, paper_start, paper_end = n["fall"]
     return [
         "<strong>Two collection layouts, by a wide margin.</strong> Lens 2 only is up to "
@@ -450,7 +459,7 @@ def missing_items(n: dict) -> list[str]:
         f"HC125 is {n['hc125_closest']:+.1f} or more in every full run. "
         "<strong>Unexplained.</strong>",
         "<strong>The ranking of the layouts near the surface.</strong> In the paper no layout "
-        f"collects more than Optimised. In the model these do: {above}.",
+        f"collects more than Optimised. In the model these do: {ranking_text(n)}.",
         "<strong>The paper's best layout, and Lens 1 only.</strong> Optimised is "
         f"{n['optimised']:+.1f} points and Lens 1 only {n['lens_1_only']:+.1f} (limit "
         f"±{LAYOUT_LIMIT_POINTS:g}); the model's Optimised falls less with depth ({model_start:.1f} "
@@ -514,10 +523,13 @@ def headline_section(
     results: dict,
     manufacturer_percent: float,
     z3: dict,
+    square: dict,
+    rim_light: dict,
 ) -> str:
     """The reproduction page's first section: the result in three sentences, then what matches,
     what matches only with the coatings, and what does not, then the same by part of the light
-    path. ``results`` is the verdict run's results file."""
+    path. ``results`` is the verdict run's results file; ``square`` is
+    ``zemax_square.square_numbers`` and ``rim_light`` is ``rim_light.rim_light_numbers``."""
     n = numbers(content, results["objective_transmission"], manufacturer_percent, z3)
     counts = n["counts"]
     summary = (
@@ -564,15 +576,33 @@ def headline_section(
         "Lens 2 only: one lens before it. HC125: a large detector with no lens.</p>"
         "<ul>" + "".join(f"<li>{item}</li>" for item in missing_items(n)) + "</ul>",
     )
+    comparisons = f"{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison"
     reading = (
-        "<p><strong>Is it the ray tracing?</strong> Zemax gives the same answers as RayCrafter for "
-        "all five layouts "
-        f'(<a href="{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison">Z3</a>: '
+        "<p><strong>Is it the ray tracing?</strong> On the rays that pass every lens in order, Zemax "
+        "gives the same answers as RayCrafter for all five layouts "
+        f'(<a href="{comparisons}">Z3</a>: '
         "one scattering length, no loss at the glass surfaces, and the round Ø5 mm photocathode for "
-        "all but HC125). Lens 2 only and HC125 miss the paper by as much as traced there, so for "
-        "them the set-up differs, not the tracing. The square photocathode was not traced in Zemax, "
-        "and Optimised and Lens 1 only read low with the round one. For those two, that the set-up "
-        "is the cause is an inference.</p>"
+        "all but HC125). Lens 2 only and HC125 miss the paper by as much as traced there. With the "
+        "paper's square photocathode applied to "
+        f'<a href="{comparisons}/square_on_disc_rays">the rays Zemax saved</a>, the two agree at '
+        f"{square['passing']} of {square['points']} points ({square['telling']} of them can tell the "
+        "square from the round one). Zemax traced no coatings.</p>"
+        "<p>That comparison leaves out light that Zemax carries through the rims of the objective's "
+        "lenses, which are clear glass in the scene used here (a choice made here; the paper does "
+        f"not say) and which RayCrafter does not trace ({rim_light['zemax_oba']:.2f} % of the emitted "
+        "light at the back aperture from 1000 µm, against "
+        f"{rim_light['raycrafter_oba']:.2f} %; with black rims Zemax gives "
+        f"{rim_light['black_rims_oba']:.2f} %). So the agreement shows that the two programs trace "
+        "the imaging path alike; it does not show that the paper's model had no more light than "
+        "that. What that light does to the layouts is being worked out "
+        f"({issue_link(123)}).</p>"
+        f'<p><a href="{comparisons}/full_square">Zemax\'s own square detector</a>, run at '
+        f"{square['own_points']} points (Optimised at 0 and 1000 µm), catches the same imaging-path "
+        "rays. Counting every ray that lands on it, it reads "
+        f"{square['own_flux'][0]:.2f} and {square['own_flux'][1]:.2f} % of the emitted light against "
+        f"RayCrafter's {square['own_raycrafter'][0]:.2f} and {square['own_raycrafter'][1]:.2f}. The "
+        f"second is {square['own_deep_reading']} the {square['own_tolerance']:g}-point tolerance: the "
+        "extra is light that did not pass every lens in order.</p>"
         "<p><strong>Decided by Rob:</strong> the square photocathode is the primary one and the "
         "RayCrafter commit is pinned (24 December 2026); the paper's coatings are in the verdict "
         f"(25 December 2026, {issue_link(110)}).</p>"
@@ -589,38 +619,3 @@ def headline_section(
         "The findings in brief",
         summary + boxes + matching + coatings + missing + reading + by_part,
     )
-
-
-def landing_items(
-    content: dict,
-    results: dict,
-    manufacturer_percent: float,
-    z3: dict,
-) -> list[str]:
-    """The landing page's sentences: what the model can be used for, then what matches the paper,
-    what matches only with the coatings, and what does not."""
-    n = numbers(content, results["objective_transmission"], manufacturer_percent, z3)
-    return [
-        "<strong>What you can use it for now:</strong> comparing collection paths with the "
-        "scattered light from up to 1 mm deep. The percentages for "
-        "your own designs leave out the loss at the glass surfaces, so they are too high: the "
-        f"paper's objective, coated as read here, passes only about {n['coated_percent']:.0f} % "
-        "of the light. Differences "
-        "between designs are safer, but the model's ranking of the paper's own layouts differs from the "
-        "paper's near the surface.",
-        "<strong>Matches the paper: the light reaching the objective.</strong> It agrees with the "
-        f"paper within {n['reaching_worst']:.1f} points at every depth, and with Zemax at every "
-        "test point (Z1). This is the best-supported part.",
-        "<strong>Matches only if every glass surface of the objective is coated: the light leaving the "
-        f"objective.</strong> That is how the paper is read here, and all {n['offsets']} of those "
-        "checks then pass. With no surface losses each is too high, by "
-        f"{n['offsets_uncoated_span']} points at its worst, and with only the outer surfaces coated "
-        "they fail.",
-        "<strong>Does not match: how the light spreads behind the objective, and the paper's "
-        "collection layouts.</strong> Two of the five layouts "
-        f"(Lens 2 only up to {n['lens_2_only']:+.1f} points, HC125 up to {n['hc125']:+.1f}) are "
-        "far above the paper and unexplained; the paper's best layout misses by less "
-        f"({n['optimised']:+.1f}). Zemax agrees with RayCrafter on all five layouts, traced with no "
-        "coatings and, but for HC125, a round photocathode. So the cause is probably the set-up; for "
-        "the best layout that is an inference.",
-    ]
