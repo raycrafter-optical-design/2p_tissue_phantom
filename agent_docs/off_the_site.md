@@ -57,8 +57,8 @@ a trigger for follow-ups, not a validation. The page builder
 (`phantom_tools/site/pages_user_designs.py`) is kept but no longer built into the site.
 
 The landing page's card with the ratio between the best and worst user collection paths behind the
-same objective and detector (2.4× at 1000 µm, 2 mm emitter) was removed on 2026-12-25 (#112). It was
-worked out from `user_designs/results.json`, whose tables are in `user_designs/report/`.
+same objective and detector (2.4× at 1000 µm, Ø4 mm emitter, radius 2 mm) was removed on 2026-12-25
+(#112). It was worked out from `user_designs/results.json`, whose tables are in `user_designs/report/`.
 
 ## The landing page's "Where we are, in plain terms"
 

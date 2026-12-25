@@ -28,6 +28,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 
 from simple_model import score  # noqa: E402
+from simple_model.labels import emitter_label, set_label, split_row  # noqa: E402
 from user_designs import report as wp7_report  # noqa: E402
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -257,6 +258,49 @@ def compare_set(simple_rows: dict, full_rows: dict, depths_um: list[float]) -> d
     }
 
 
+def fixed_detector_picks(rows: dict, depths_um: list[float]) -> dict[str, dict]:
+    """The simple model's pick among the designs that share a detector, for each detector of a
+    WP7 set, scored as in ``compare_set`` (the same tie rule and noise test).
+
+    A pick that is not right is one of two things, listed apart: "tied", when the designs the simple
+    model cannot tell from its best include one as good as the full model's best, or "wrong", when
+    every one of them is worse.
+    """
+    names_by_detector: dict[str, list[str]] = {}
+    for name in rows:
+        names_by_detector.setdefault(split_row(name)[1], []).append(name)
+
+    picks = {}
+    for detector, names in names_by_detector.items():
+        per_depth = []
+        depths_by_outcome: dict[str, list[float]] = {"right": [], "tied": [], "wrong": []}
+        for index, depth in enumerate(depths_um):
+            full_best = max(names, key=lambda name: rows[name]["full"][index])
+            simple_best, simple_ties = simple_pick(rows, names, index)
+            shortfall = 1.0 - rows[simple_best]["full"][index] / rows[full_best]["full"][index]
+            right = pick_within_noise(rows, full_best, simple_best, index)
+            tied = any(pick_within_noise(rows, full_best, name, index) for name in simple_ties)
+            depths_by_outcome["right" if right else "tied" if tied else "wrong"].append(depth)
+            per_depth.append(
+                {
+                    "depth_um": depth,
+                    "full_best": full_best,
+                    "simple_best": simple_best,
+                    "pick_shortfall": shortfall,
+                    "pick_within_noise": right,
+                    "simple_ties": simple_ties,
+                }
+            )
+        picks[detector] = {
+            "designs": len(names),
+            "right_depths_um": depths_by_outcome["right"],
+            "tied_depths_um": depths_by_outcome["tied"],
+            "wrong_depths_um": depths_by_outcome["wrong"],
+            "per_depth": per_depth,
+        }
+    return picks
+
+
 def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
     """The comparison of every set (see the module's description)."""
     depths = simple["depths_um"]
@@ -268,6 +312,8 @@ def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
             else _wp7_full_rows(wp7_full, entry["radius_um"], depths)
         )
         sets[name] = compare_set(entry["rows"], full_rows, depths)
+        if name != FIG_6C:
+            sets[name]["detector_fixed"] = fixed_detector_picks(sets[name]["rows"], depths)
     return {
         "source": "simple_model/compare.py",
         "simple": f"simple_model/results/simple_{simple['mode']}.json",
@@ -368,15 +414,12 @@ def plot_fig_6c(comparison: dict, path: Path) -> None:
 
 
 def plot_typical_design(comparison: dict, path: Path) -> None:
-    """One WP7 design's delivered light against depth, full and simple model: the 2 mm emitter
-    (left) and the 0.25 mm emitter (right)."""
+    """One WP7 design's delivered light against depth, full and simple model: the Ø4 mm emitter
+    (left) and the Ø0.5 mm emitter (right)."""
     featured = featured_rows(comparison)
     depths = comparison["depths_um"]
     figure, axes = plt.subplots(1, 2, figsize=(8.4, 3.4), sharey=True)
-    for axis, set_name, title in (
-        (axes[0], WP7_LARGE, "2 mm emitter"),
-        (axes[1], WP7_SMALL, "0.25 mm emitter"),
-    ):
+    for axis, set_name in zip(axes, (WP7_LARGE, WP7_SMALL)):
         row = comparison["sets"][set_name]["rows"][featured["typical_design"]]
         axis.errorbar(depths, 100 * np.array(row["full"]), yerr=200 * np.array(row["full_se"]),
                       color=PALETTE[0], linewidth=2, marker="o", markersize=4, capsize=2,
@@ -384,7 +427,7 @@ def plot_typical_design(comparison: dict, path: Path) -> None:
         axis.plot(depths, 100 * np.array(row["simple"]), color=PALETTE[1], linewidth=2,
                   linestyle="--", marker="s", markersize=4, markerfacecolor="white",
                   label="simple model")  # fmt: skip
-        axis.set_title(title, fontsize=10, color=TEXT)
+        axis.set_title(emitter_label(set_name), fontsize=10, color=TEXT)
         _depth_axes(axis, "Detector / emitted (%)")
         axis.legend(fontsize=8, frameon=False, loc="lower left")
     figure.tight_layout()
@@ -403,7 +446,7 @@ def plot_ratio(comparison: dict, path: Path) -> None:
         medians = [each["ratio_median"] for each in entry["per_depth"]]
         axis.plot(depths, medians, color=PALETTE[1], linewidth=2.2, label="median of all rows")
         axis.axhline(1.0, color=TEXT_SECONDARY, linewidth=1, linestyle="--")
-        axis.set_title(name, fontsize=10, color=TEXT)
+        axis.set_title(set_label(name), fontsize=10, color=TEXT)
         axis.set_xlabel("Emitter depth (µm)", fontsize=9, color=TEXT)
         _style(axis)
     np.atleast_1d(axes)[0].set_ylabel("Simple / full (detector / emitted)", fontsize=9, color=TEXT)

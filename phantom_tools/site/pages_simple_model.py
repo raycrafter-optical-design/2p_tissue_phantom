@@ -1,13 +1,20 @@
 """The simple-model page (issue #74): what the full Monte Carlo adds over a simple model of the
-scattered light, from ``simple_model/results/comparison.json`` and ``simple_model/plots/``."""
+scattered light, from ``simple_model/results/comparison.json`` and ``simple_model/plots/``.
+
+The headings and sentences state outcomes. If a new comparison no longer supports one, the site does
+not build (``_require``), as for the reproduction's headline text.
+"""
 
 from __future__ import annotations
 
 import math
+import statistics
+from collections.abc import Iterable
 
 from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.decision_log import cite
 from phantom_tools.site.frame import (
+    callout,
     drilldown,
     escape,
     figure,
@@ -18,12 +25,30 @@ from phantom_tools.site.frame import (
     source_link,
     table,
 )
+from phantom_tools.site.reproduction_headlines import _require
+from simple_model.labels import (
+    emitter_diameter,
+    emitter_label,
+    emitter_radius_mm,
+    set_label,
+    split_row,
+)
 
 COMPARISON_FILE = "simple_model/results/comparison.json"
 PLOTS = "simple_model/plots/{name}.png"
 FIG_6C = "Fig. 6c layouts"
 WP7_LARGE = "WP7, emitter radius 2 mm"
 WP7_SMALL = "WP7, emitter radius 0.25 mm"
+# The names above give the emitter's radius; the page gives its diameter
+LARGE, SMALL = emitter_diameter(WP7_LARGE), emitter_diameter(WP7_SMALL)
+SIZES_NOT_COMPARED_MM = (1.0, 1.5)  # diameters between the two, named as examples (Rob's sizes)
+
+BARE = "bare detector"
+# Two detectors that carry the same light in every row of both models: counted as one
+PDA45, SAME_AS_PDA45 = "PDA45", "3.0 mm square, no opening"
+
+CLEAR_LOSS = 0.05  # a pick that loses this share of the best design's light is plainly not the best
+NO_LOSS = 0.005  # a loss that rounds to 0 %
 
 
 def set_summary(entry: dict) -> dict:
@@ -37,6 +62,7 @@ def set_summary(entry: dict) -> dict:
         "depths": len(per_depth),
         "worst_shortfall": max(d["pick_shortfall"] for d in per_depth),
         "misordered": sum(d["pairs_misordered"] for d in per_depth),
+        "misordered_depths": sum(d["pairs_misordered"] > 0 for d in per_depth),
         "separated": sum(d["pairs_separated"] for d in per_depth),
         "ratio_first": per_depth[0]["ratio_median"],
         "ratio_last": per_depth[-1]["ratio_median"],
@@ -46,6 +72,8 @@ def set_summary(entry: dict) -> dict:
         "simple_rises": entry["follow_ups"]["simple_rises"],
         "full_flags": entry["follow_ups"]["full_flags"],
         "simple_flags": entry["follow_ups"]["simple_flags"],
+        "full_median_fall": statistics.median(r["fall_full"] for r in entry["rows"].values()),
+        "simple_median_fall": statistics.median(r["fall_simple"] for r in entry["rows"].values()),
     }
 
 
@@ -100,11 +128,11 @@ def summary_rows(comparison: dict) -> list[list]:
     rows = []
     for name, entry in comparison["sets"].items():
         s = set_summary(entry)
-        best_style = "cell-ok" if s["worst_shortfall"] < 0.05 else "cell-bad"
+        best_style = "cell-ok" if s["worst_shortfall"] < CLEAR_LOSS else "cell-bad"
         trend_bad = (s["simple_rises"] > s["rows"] / 2) != (s["full_rises"] > s["rows"] / 2)
         rows.append(
             [
-                escape(name),
+                escape(set_label(name)),
                 escape(s["rows"]),
                 f"{s['spearman_low']:.2f}–{s['spearman_high']:.2f}",
                 (
@@ -159,72 +187,378 @@ def _collapsed(section_id: str, summary: str, inner_html: str) -> str:
     return f'<section id="{section_id}">{more_detail(inner_html, summary)}</section>'
 
 
-def _finding_agrees(context: SiteContext, comparison: dict, large: dict, layouts: dict) -> str:
-    """Finding a: both models rank the designs alike (WP7, 2 mm emitter; Fig. 6c layouts)."""
-    per_depth = comparison["sets"][FIG_6C]["per_depth"]
-    misses = "".join(
-        f" (at {each['depth_um']:g} µm it cannot tell "
-        + " from ".join(escape(name.split(" ", 1)[1]) for name in each["simple_ties"][:2])
-        + f" and picks {escape(each['simple_best'].split(' ', 1)[1])}, "
-        f"{100 * each['pick_shortfall']:.0f} % less light)"
-        for each in per_depth
-        if not each["pick_within_noise"] and len(each["simple_ties"]) > 1
+def user_sets(sets: dict) -> list[str]:
+    """The names of the user designs' sets (one an emitter size), the smallest emitter first."""
+    return sorted((name for name in sets if name != FIG_6C), key=emitter_radius_mm)
+
+
+def require_same_detectors(sets: dict) -> None:
+    """Stop the build unless the PDA45 and the bare 3.0 mm square carry the same light in every row
+    of both models: the page counts them as one detector."""
+    values = ("full", "full_se", "simple", "simple_se")
+    for name in user_sets(sets):
+        by_detector: dict[str, dict] = {PDA45: {}, SAME_AS_PDA45: {}}
+        for row_name, row in sets[name]["rows"].items():
+            design, detector = split_row(row_name)
+            if detector in by_detector:
+                by_detector[detector][design] = [row[key] for key in values]
+        _require(
+            by_detector[PDA45] == by_detector[SAME_AS_PDA45],
+            "the PDA45 and the 3.0 mm square carry the same light in every row",
+        )
+
+
+def fixed_detector_facts(detector_fixed: dict) -> dict:
+    """One emitter size with the detector held fixed: the cases (a detector at a depth, the PDA45
+    and the 3.0 mm square counted once), those not right, and the worst loss."""
+    counted = [entry for name, entry in detector_fixed.items() if name != SAME_AS_PDA45]
+    return {
+        "cases": sum(len(entry["per_depth"]) for entry in counted),
+        "not_right": sum(
+            len(entry["tied_depths_um"]) + len(entry["wrong_depths_um"]) for entry in counted
+        ),
+        "worst_shortfall": max(
+            d["pick_shortfall"] for entry in counted for d in entry["per_depth"]
+        ),
+    }
+
+
+def user_design_facts(sets: dict) -> dict:
+    """What the page says about the user designs' rows: how many designs and detectors, the
+    Ø0.5 mm emitter's worst pick, and each emitter's picks with the detector held fixed."""
+    designs = [split_row(name)[0] for name in sets[WP7_SMALL]["rows"]]
+    worst = max(sets[WP7_SMALL]["per_depth"], key=lambda each: each["pick_shortfall"])
+    return {
+        "designs": len(set(designs)),
+        "most_detectors": max(designs.count(design) for design in designs),
+        "worst_depth_um": worst["depth_um"],
+        "worst_pick": split_row(worst["simple_best"]),
+        "worst_best": split_row(worst["full_best"]),
+        "fixed": {
+            name: fixed_detector_facts(sets[name]["detector_fixed"]) for name in user_sets(sets)
+        },
+    }
+
+
+def _pick_result(summary: dict) -> str:
+    """How often the simple model's pick is right in one set, and what the worst pick loses."""
+    return (
+        f"right at {summary['same_best']} of {summary['depths']} depths, worst loss "
+        f"{100 * summary['worst_shortfall']:.0f} % of the light"
+    )
+
+
+def best_design_text(
+    large: dict, small: dict, layouts: dict, designs: dict, separation_se: float
+) -> tuple[str, str, str]:
+    """Finding a, whether the simple model picks the best design: heading, note and caption.
+
+    Parameters
+    ----------
+    large, small, layouts
+        ``set_summary`` of the user designs (WP7) with the Ø4 mm and the Ø0.5 mm emitter, and of
+        the Fig. 6c layouts.
+    designs
+        ``user_design_facts``.
+    separation_se
+        How many standard errors a pick may lie below the best and still be right.
+
+    Raises
+    ------
+    ValueError
+        If a stated outcome no longer holds: the simple model fails for the Ø0.5 mm emitter and
+        succeeds for the others, but for the Ø4 mm one only with the detector chosen freely.
+    """
+    _require(separation_se == 2, "a pick is right within 2 standard errors")
+    _require(
+        small["same_best"] < small["depths"] / 2 and small["worst_shortfall"] >= CLEAR_LOSS,
+        f"the simple model misses the best design for the {SMALL} emitter",
+    )
+    for summary, name in ((large, f"the {LARGE} emitter"), (layouts, "the Fig. 6c layouts")):
+        _require(
+            summary["same_best"] == summary["depths"] and summary["worst_shortfall"] < CLEAR_LOSS,
+            f"the simple model picks the best design at every depth for {name}",
+        )
+    _require(large["worst_shortfall"] < NO_LOSS, f"the {LARGE} emitter's pick loses nothing")
+    _require(
+        layouts["misordered_depths"] > 0,
+        "the simple model puts some of the other Fig. 6c layouts in the wrong order",
+    )
+    picked_design, picked_detector = designs["worst_pick"]
+    best_design, best_detector = designs["worst_best"]
+    _require(
+        picked_design == best_design and picked_detector != BARE and best_detector == BARE,
+        "the worst pick is the right design with the wrong detector, not the bare one",
+    )
+    fixed = designs["fixed"]
+    for name, facts in fixed.items():
+        _require(
+            facts["not_right"] > 0 and facts["worst_shortfall"] >= CLEAR_LOSS,
+            "with the detector held fixed the simple model does not always find the best design "
+            f"for the {emitter_diameter(name)} emitter",
+        )
+
+    heading = (
+        f"Misleads: with the {SMALL} emitter it picks the best design and detector at "
+        f"{small['same_best']} of {small['depths']} depths ({LARGE} emitter: "
+        f"{large['same_best']} of {large['depths']}; Fig. 6c layouts: {layouts['same_best']} of "
+        f"{layouts['depths']})"
+    )
+    cases = " and ".join(
+        f"{facts['not_right']} of {facts['cases']} {'cases ' if index == 0 else ''}"
+        f"with {emitter_diameter(name)}"
+        for index, (name, facts) in enumerate(fixed.items())
+    )
+    fixed_loss = max(facts["worst_shortfall"] for facts in fixed.values())
+    note = (
+        f"The user designs are {designs['designs']} collection paths, each with up to "
+        f"{designs['most_detectors']} detectors ({small['rows']} rows); a pick is right when it is "
+        f"the best within noise. With the {SMALL} emitter the pick loses up to "
+        f"{100 * small['worst_shortfall']:.0f} % of the light: at {designs['worst_depth_um']:g} µm "
+        f"it is the right path ({escape(best_design)}) with the wrong detector "
+        f"({escape(picked_detector)} instead of the bare one). With the {LARGE} emitter it loses "
+        "nothing. If the detector is fixed in advance, it picks a wrong path or cannot tell the "
+        f"best from a worse one in {cases} (losses up to {100 * fixed_loss:.0f} %)."
     )
     caption = (
-        f"The paper's five Fig. 6c layouts: the simple model's best is as good as the full "
-        f"model's at {layouts['same_best']} of {layouts['depths']} depths{misses}. For the 2 mm "
-        f"emitter of the WP7 designs (not shown; {large['rows']} rows) it is as good at "
-        f"{large['same_best']} of {large['depths']} depths, rank correlation "
-        f"{large['spearman_low']:.2f}–{large['spearman_high']:.2f}."
+        f"The paper's {layouts['rows']} Fig. 6c layouts: {_pick_result(layouts)}. At "
+        f"{layouts['misordered_depths']} of {layouts['depths']} depths some of the layouts below "
+        f"the best are in the wrong order (rank correlation {layouts['spearman_low']:.2f}–"
+        f"{layouts['spearman_high']:.2f})."
     )
+    return heading, note, caption
+
+
+def _depth_list(depths_um: list[float], colour: str) -> tuple[str, str]:
+    """A table cell listing depths, coloured when it holds any."""
+    if not depths_um:
+        return "–", "cell-none"
+    return ", ".join(f"{depth:g}" for depth in depths_um), colour
+
+
+def fixed_detector_rows(sets: dict) -> list[list]:
+    """One row per emitter size and detector: at which depths the simple model's pick, with the
+    detector held fixed, is right, tied or wrong, and the pick at the depth where it loses most."""
+    rows = []
+    for name in user_sets(sets):
+        for detector, entry in sets[name]["detector_fixed"].items():
+            worst = max(entry["per_depth"], key=lambda each: each["pick_shortfall"])
+            missed = not worst["pick_within_noise"]
+            rows.append(
+                [
+                    emitter_diameter(name),
+                    escape(detector),
+                    entry["designs"],
+                    _depth_list(entry["right_depths_um"], "cell-ok"),
+                    _depth_list(entry["tied_depths_um"], "cell-warn"),
+                    _depth_list(entry["wrong_depths_um"], "cell-bad"),
+                    f"{100 * worst['pick_shortfall']:.1f}",
+                    f"{worst['depth_um']:g}" if missed else "–",
+                    escape(split_row(worst["simple_best"])[0]) if missed else "–",
+                    escape(split_row(worst["full_best"])[0]) if missed else "–",
+                ]
+            )
+    return rows
+
+
+def _fixed_detector_detail(sets: dict) -> str:
+    """The closed table of the picks with the detector held fixed."""
+    return more_detail(
+        "<p>The simple model's pick among the designs that share a detector. A pick is right when "
+        "the full model gives it as much light as the best design, within 2 standard errors. "
+        "Tied: the simple model cannot tell the right design from a worse one; the loss is that of "
+        "the worst design tied. Wrong: every design tied for its best is worse than the right one. "
+        "The last three columns are for the depth where the pick loses most.</p>"
+        f"<p>The {PDA45} and the {SAME_AS_PDA45}, carry the same light in every row of both models, "
+        "so the note above counts them as one detector.</p>"
+        + table(
+            [
+                "Emitter",
+                "Detector",
+                "Designs",
+                "Right at (µm)",
+                "Tied with the right one at (µm)",
+                "Wrong whichever tied design is taken at (µm)",
+                "Worst loss (%)",
+                "Depth (µm)",
+                "Simple model's pick",
+                "Full model's best",
+            ],
+            fixed_detector_rows(sets),
+            numeric={2, 6, 7},
+        ),
+        "More detail: with the detector held fixed",
+    )
+
+
+def sizes_text(set_names: Iterable[str]) -> tuple[str, str]:
+    """Which emitter sizes were compared, and that nothing is known between them: heading and text.
+
+    Raises
+    ------
+    ValueError
+        If the comparison holds other sets than the two WP7 sizes and the Fig. 6c layouts, or the
+        sizes named as not compared do not lie between the two.
+    """
+    _require(
+        set(set_names) == {WP7_LARGE, WP7_SMALL, FIG_6C},
+        f"the user designs were compared with the {SMALL} and {LARGE} emitters only",
+    )
+    smallest_mm, largest_mm = (2 * emitter_radius_mm(name) for name in (WP7_SMALL, WP7_LARGE))
+    _require(
+        all(smallest_mm < size < largest_mm for size in SIZES_NOT_COMPARED_MM),
+        "the sizes named as not compared lie between the two that were",
+    )
+    examples = " and ".join(f"Ø{size:g} mm" for size in SIZES_NOT_COMPARED_MM)
+    return (
+        "Emitter sizes in between were not compared",
+        f"The user designs were compared with {SMALL} and {LARGE} emitters only. Sizes between them "
+        f"(for example {examples}) were not compared, so how the simple model does there is "
+        "not known.",
+    )
+
+
+def _finding_best_design(
+    context: SiteContext, comparison: dict, large: dict, small: dict, layouts: dict
+) -> str:
+    """Finding a: the best design is missed for the Ø0.5 mm emitter, found for the other sets."""
+    sets = comparison["sets"]
+    require_same_detectors(sets)
+    heading, note, caption = best_design_text(
+        large, small, layouts, user_design_facts(sets), comparison["separation_se"]
+    )
+    sizes_heading, sizes_note = sizes_text(sets)
     return section(
-        "agrees",
-        "Agrees: it picks the best design",
-        figure(
+        "best-design",
+        heading,
+        f"<p>{note}</p>"
+        + callout(sizes_heading, f"<p>{sizes_note}</p>", kind="warn")
+        + figure(
             context.copy_figure(PLOTS.format(name="fig_6c_layouts")),
             caption,
             "Fig. 6c layouts: light on the detector against depth, full and simple model",
-        ),
+        )
+        + _fixed_detector_detail(sets),
     )
+
+
+def depth_text(
+    featured_design: str, depths_um: list[float], glow: dict, large: dict, small: dict
+) -> tuple[str, str]:
+    """Finding b, the trend of the light with depth: heading and caption.
+
+    Parameters
+    ----------
+    featured_design
+        The user design plotted.
+    depths_um
+        The depths compared, the shallowest first.
+    glow
+        ``glow_check`` of the Ø0.5 mm emitter at the deepest depth.
+    large, small
+        ``set_summary`` of the user designs with the Ø4 mm and the Ø0.5 mm emitter.
+
+    Raises
+    ------
+    ValueError
+        If the trends no longer differ as the sentences say.
+    """
+    _require(
+        small["full_rises"] == 0 and small["simple_rises"] > small["rows"] / 2,
+        f"with the {SMALL} emitter the light falls in the full model and mostly rises in the "
+        "simple one",
+    )
+    _require(
+        large["full_rises"] == large["simple_rises"] == 0,
+        f"with the {LARGE} emitter the light falls in every row of both models",
+    )
+    _require(
+        large["simple_median_fall"] > large["full_median_fall"],
+        f"with the {LARGE} emitter the light falls more steeply in the simple model",
+    )
+    full_radius_um = glow["full_median_radius_um"]
+    simple_radius_um = glow["simple_glow_radius_um"] / math.sqrt(2)  # half of a uniform disc
+    _require(simple_radius_um < full_radius_um, "the simple model's glow is narrower")
+
+    heading = (
+        f"Misleads: with the {SMALL} emitter it gets the trend with depth wrong in "
+        f"{small['simple_rises']} of {small['rows']} rows"
+    )
+    caption = (
+        f"Plotted: {escape(featured_design)}. With the {SMALL} emitter, "
+        f"{small['simple_rises']} of {small['rows']} rows have more light at {depths_um[-1]:g} µm "
+        f"than at {depths_um[0]:g} µm in the simple model, and {small['full_rises']} in the full "
+        f"one. The simple model's glow is narrower: its median radius at {glow['depth_um']:g} µm is "
+        f"{simple_radius_um / 1000:.2f} mm, against {full_radius_um / 1000:.2f} mm. With the "
+        f"{LARGE} emitter the light falls in all {large['rows']} rows of both, but the simple "
+        f"model's median fall is {100 * large['simple_median_fall']:.0f} %, against "
+        f"{100 * large['full_median_fall']:.0f} %."
+    )
+    return heading, caption
+
+
+def require_radii(glow_check: dict) -> None:
+    """Stop the build unless the sizes that name the glow checks are the emitters' radii: the glow's
+    radius is the emitter's radius plus its depth."""
+    for size, records in glow_check.items():
+        for each in records:
+            expected_um = 1000 * emitter_radius_mm(size) + each["depth_um"]
+            _require(
+                math.isclose(each["simple_glow_radius_um"], expected_um),
+                "the emitter sizes in the results' names are radii",
+            )
 
 
 def _finding_depth(context: SiteContext, comparison: dict, large: dict, small: dict) -> str:
-    """Finding b: the trend of the light with depth is right for a 2 mm emitter, wrong for 0.25 mm."""
-    featured = comparison["featured"]
-    glow = comparison["glow_check"]["0.25 mm"][-1]
-    caption = (
-        f"{escape(featured['typical_design'])}. With the 2 mm emitter the full model has less "
-        f"light at 1000 µm than at 100 µm in {large['rows'] - large['full_rises']} of "
-        f"{large['rows']} rows, the simple model in {large['rows'] - large['simple_rises']}. With the 0.25 mm emitter "
-        f"the simple model has more light at 1000 µm than at 100 µm in {small['simple_rises']} of "
-        f"{small['rows']} rows (the full model: {small['full_rises']}). Its glow is narrower: "
-        f"at {glow['depth_um']:g} µm the median radius is "
-        f"{glow['full_median_radius_um'] / 1000:.1f} mm in the full model, "
-        f"{glow['simple_glow_radius_um'] / 1000 / math.sqrt(2):.2f} mm in the simple one."
+    """Finding b: the light's trend with depth is wrong for Ø0.5 mm and too steep for Ø4 mm."""
+    require_radii(comparison["glow_check"])
+    heading, caption = depth_text(
+        comparison["featured"]["typical_design"],
+        comparison["depths_um"],
+        comparison["glow_check"]["0.25 mm"][-1],
+        large,
+        small,
     )
     return section(
         "depth",
-        "Misleads: for a 0.25 mm emitter it gets the trend with depth wrong",
+        heading,
         figure(
             context.copy_figure(PLOTS.format(name="typical_design")),
             caption,
-            "One WP7 design: delivered light against depth, 2 mm and 0.25 mm emitters",
+            f"One user design: delivered light against depth, {LARGE} and {SMALL} emitters",
         ),
     )
 
 
-def _finding_absolute(context: SiteContext, comparison: dict, summaries: list[dict]) -> str:
-    """Finding d: the simple model's absolute light levels are off."""
+def absolute_text(summaries: list[dict]) -> tuple[str, str]:
+    """Finding c, the simple model's absolute light levels: heading and caption.
+
+    Raises
+    ------
+    ValueError
+        If the simple model no longer reads both clearly low and clearly high.
+    """
     low = min(each["ratio_low"] for each in summaries)
     high = max(each["ratio_high"] for each in summaries)
+    _require(
+        low < 1 - CLEAR_LOSS and high > 1 + CLEAR_LOSS,
+        "the simple model's light is too low in some rows and too high in others",
+    )
+    heading = f"Misleads: its light is {_ratio(low)} to {_ratio(high)} the full model's"
     caption = (
-        f"Simple / full for every row of the three sets, thin lines, the median bold. Over all "
+        "Simple / full for every row of the three sets, thin lines, the median bold. Over all "
         f"rows and depths the ratio runs from {_ratio(low)} to {_ratio(high)}. So the simple "
         "model's numbers cannot be trusted for how much light reaches the detector."
     )
+    return heading, caption
+
+
+def _finding_absolute(context: SiteContext, summaries: list[dict]) -> str:
+    """Finding c: the simple model's absolute light levels are off."""
+    heading, caption = absolute_text(summaries)
     return section(
         "absolute",
-        f"Misleads: absolute values are off by {_ratio(low)} to {_ratio(high)}",
+        heading,
         figure(
             context.copy_figure(PLOTS.format(name="ratio_vs_depth")),
             caption,
@@ -243,11 +577,12 @@ def simple_model_page(context: SiteContext) -> Page:
     pins = comparison["raycrafter_pins"]
     glow_rows = [
         [
-            escape(size),
+            escape(emitter_label(size)),
             escape(f"{each['depth_um']:g}"),
             f"{each['full_median_radius_um'] / 1000:.2f}",
             f"{each['full_radius_90_um'] / 1000:.2f}",
             f"{each['simple_glow_radius_um'] / 1000:.2f}",
+            f"{each['simple_glow_radius_um'] / 1000 / math.sqrt(2):.2f}",
             f"{each['full_mean_cos_in_air']:.3f}",
             points(each["full_escaped_scattered"]),
             points(each["simple_glow_share"]),
@@ -265,8 +600,8 @@ def simple_model_page(context: SiteContext) -> Page:
         "its depth. Nothing in it comes from the full model.</p>"
         + more_detail(
             "<ul>"
-            "<li>The glow is Lambertian in the medium in front of the objective (air for WP7, "
-            "water for Fig. 6c), so all of it gets out: no Fresnel loss, no total internal "
+            "<li>The glow is Lambertian in the medium in front of the objective (air for the "
+            "user designs, water for Fig. 6c), so all of it gets out: no Fresnel loss, no total internal "
             "reflection. Ballistic light beyond the critical angle is lost at the coverslip's "
             "air face, as it really is; the full model sends it back into the tissue, where it "
             "scatters and leaves later.</li>"
@@ -274,23 +609,25 @@ def simple_model_page(context: SiteContext) -> Page:
             "did; the glow starts from the disc of the same area.</li>"
             f"<li>Simple model: {comparison['photons_per_depth']:,} photons a depth in "
             f"{comparison['replicates']} replicates. Full model: "
-            f"{escape(comparison['full_sampling']['WP7'])} (WP7), "
+            f"{escape(comparison['full_sampling']['WP7'])} (user designs), "
             f"{escape(comparison['full_sampling'][FIG_6C])} (Fig. 6c). Quantity: "
             f"{escape(comparison['quantity'])}; phantom l<sub>s</sub> 97.9 µm, g 0.9254. Two "
             f"rows count as told apart when they differ by more than "
             f"{comparison['separation_se']:g} standard errors of the difference.</li>"
-            "<li>Some WP7 rows carry the same light in both models (the PDA45 and the bare "
+            "<li>Some rows of the user designs carry the same light in both models (the PDA45 and the bare "
             "3.0 mm square always, several Ø12 back-aperture rows too), so they count more than "
             "once in the rank correlation and the pair counts.</li>"
-            f"<li>RayCrafter: simple model at {escape(pins['simple'][:8])}, full model (WP7 and "
-            f"Fig. 6c) at {escape(pins['WP7 full'][:8])} and {escape(pins['Fig. 6c full'][:8])}. "
+            f"<li>RayCrafter: simple model at {escape(pins['simple'][:8])}, full model (user "
+            f"designs and Fig. 6c) at {escape(pins['WP7 full'][:8])} and {escape(pins['Fig. 6c full'][:8])}. "
             "Choices are in the decision log (2026-12-09).</li>"
             "</ul>"
         )
         + more_detail(
-            "<p>The full model's scattered light leaving the tissue into air (Stage A, WP7's "
-            "coverslip), beside the simple model's glow. Its angles are close to Lambertian "
-            "(mean cos θ 2/3); its size is not the simple model's.</p>"
+            "<p>The full model's scattered light leaving the tissue into air (Stage A, the "
+            "user designs' coverslip), beside the simple model's glow. Its angles are close to Lambertian "
+            "(mean cos θ 2/3); its size is not the simple model's. Half the light of a "
+            "uniform disc lies within its radius / √2, which gives the simple model's median "
+            "radius.</p>"
             + table(
                 [
                     "Emitter",
@@ -298,12 +635,13 @@ def simple_model_page(context: SiteContext) -> Page:
                     "Full: median radius (mm)",
                     "Full: 90 % radius (mm)",
                     "Simple: glow radius (mm)",
+                    "Simple: median radius (mm)",
                     "Full: mean cos θ in air",
                     "Full: scattered out, % of emitted",
                     "Simple: glow, % of emitted",
                 ],
                 glow_rows,
-                numeric={1, 2, 3, 4, 5, 6, 7},
+                numeric={1, 2, 3, 4, 5, 6, 7, 8},
             ),
             "Check of the glow against the full model",
         ),
@@ -311,9 +649,9 @@ def simple_model_page(context: SiteContext) -> Page:
 
     findings = "".join(
         [
-            _finding_agrees(context, comparison, large, layouts),
+            _finding_best_design(context, comparison, large, small, layouts),
             _finding_depth(context, comparison, large, small),
-            _finding_absolute(context, comparison, [large, small, layouts]),
+            _finding_absolute(context, [large, small, layouts]),
             '<p class="note">Both models use the paper\'s 520 nm tissue values and the same '
             "geometric optics (no glass or coating loss), so the percentages are not absolute "
             "predictions.</p>"
@@ -332,8 +670,8 @@ def simple_model_page(context: SiteContext) -> Page:
                 "Rank correlation (by depth)",
                 "Best pick as good as the full model's (within 2 SE)",
                 "Pairs misordered (summed over depths)",
-                "Simple / full (100 / 1000 µm, median)",
-                "Rows with less light at 1000 µm than at 100 µm",
+                f"Simple / full ({depths[0]:g} / {depths[-1]:g} µm, median)",
+                f"Rows with less light at {depths[-1]:g} µm than at {depths[0]:g} µm",
             ],
             summary_rows(comparison),
             numeric={1, 2, 5},
@@ -344,7 +682,9 @@ def simple_model_page(context: SiteContext) -> Page:
     every_row = _collapsed(
         "rows",
         "More detail: every row",
-        "".join(drilldown(row_table(entry, depths), name) for name, entry in sets.items())
+        "".join(
+            drilldown(row_table(entry, depths), set_label(name)) for name, entry in sets.items()
+        )
         + f'<p class="cites">Source: {source_link(COMPARISON_FILE)} '
         f"({source_link('simple_model/compare.py')}, {source_link('simple_model/score.py')}); "
         f"issue {issue_link(74)}.</p>",
@@ -359,7 +699,7 @@ def simple_model_page(context: SiteContext) -> Page:
         lede=(
             "The simple model is the ballistic light plus a uniform Lambertian glow of radius "
             "emitter radius + depth. Both models go through the same RayCrafter optics, so only "
-            "the light leaving the tissue differs. Depths shown: 100–1000 µm, where the light "
+            f"the light leaving the tissue differs. Depths shown: {depths[0]:g}–{depths[-1]:g} µm, where the light "
             "passes through scattering tissue."
         ),
         body="\n".join([findings, summary, method, every_row]),
