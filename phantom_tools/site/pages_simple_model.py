@@ -43,7 +43,12 @@ WP7_SMALL = "WP7, emitter radius 0.25 mm"
 LARGE, SMALL = emitter_diameter(WP7_LARGE), emitter_diameter(WP7_SMALL)
 SIZES_NOT_COMPARED_MM = (1.0, 1.5)  # diameters between the two, named as examples (Rob's sizes)
 
+BARE = "bare detector"
+# Two detectors that carry the same light in every row of both models: counted as one
+PDA45, SAME_AS_PDA45 = "PDA45", "3.0 mm square, no opening"
+
 CLEAR_LOSS = 0.05  # a pick that loses this share of the best design's light is plainly not the best
+NO_LOSS = 0.005  # a loss that rounds to 0 %
 
 
 def set_summary(entry: dict) -> dict:
@@ -182,35 +187,56 @@ def _collapsed(section_id: str, summary: str, inner_html: str) -> str:
     return f'<section id="{section_id}">{more_detail(inner_html, summary)}</section>'
 
 
+def user_sets(sets: dict) -> list[str]:
+    """The names of the user designs' sets (one an emitter size), the smallest emitter first."""
+    return sorted((name for name in sets if name != FIG_6C), key=emitter_radius_mm)
+
+
+def require_same_detectors(sets: dict) -> None:
+    """Stop the build unless the PDA45 and the bare 3.0 mm square carry the same light in every row
+    of both models: the page counts them as one detector."""
+    values = ("full", "full_se", "simple", "simple_se")
+    for name in user_sets(sets):
+        by_detector: dict[str, dict] = {PDA45: {}, SAME_AS_PDA45: {}}
+        for row_name, row in sets[name]["rows"].items():
+            design, detector = split_row(row_name)
+            if detector in by_detector:
+                by_detector[detector][design] = [row[key] for key in values]
+        _require(
+            by_detector[PDA45] == by_detector[SAME_AS_PDA45],
+            "the PDA45 and the 3.0 mm square carry the same light in every row",
+        )
+
+
+def fixed_detector_facts(detector_fixed: dict) -> dict:
+    """One emitter size with the detector held fixed: the cases (a detector at a depth, the PDA45
+    and the 3.0 mm square counted once), those not right, and the worst loss."""
+    counted = [entry for name, entry in detector_fixed.items() if name != SAME_AS_PDA45]
+    return {
+        "cases": sum(len(entry["per_depth"]) for entry in counted),
+        "not_right": sum(
+            len(entry["tied_depths_um"]) + len(entry["wrong_depths_um"]) for entry in counted
+        ),
+        "worst_shortfall": max(
+            d["pick_shortfall"] for entry in counted for d in entry["per_depth"]
+        ),
+    }
+
+
 def user_design_facts(sets: dict) -> dict:
     """What the page says about the user designs' rows: how many designs and detectors, the
-    Ø0.5 mm emitter's worst pick, and both emitters' picks with the detector held fixed."""
-    rows = [split_row(name) for name in sets[WP7_SMALL]["rows"]]
-    designs = [design for design, _ in rows]
+    Ø0.5 mm emitter's worst pick, and each emitter's picks with the detector held fixed."""
+    designs = [split_row(name)[0] for name in sets[WP7_SMALL]["rows"]]
     worst = max(sets[WP7_SMALL]["per_depth"], key=lambda each: each["pick_shortfall"])
-    fixed = {
-        name: [each["per_depth"] for each in sets[name]["detector_fixed"].values()]
-        for name in (WP7_SMALL, WP7_LARGE)
-    }
-    failing = {
-        name: sum(not all(d["pick_within_noise"] for d in each) for each in by_detector)
-        for name, by_detector in fixed.items()
-    }
     return {
         "designs": len(set(designs)),
         "most_detectors": max(designs.count(design) for design in designs),
         "worst_depth_um": worst["depth_um"],
         "worst_pick": split_row(worst["simple_best"]),
         "worst_best": split_row(worst["full_best"]),
-        "fixed_detectors": len(fixed[WP7_LARGE]),
-        "fixed_failing_small": failing[WP7_SMALL],
-        "fixed_failing_large": failing[WP7_LARGE],
-        "fixed_worst_shortfall": max(
-            d["pick_shortfall"]
-            for by_detector in fixed.values()
-            for each in by_detector
-            for d in each
-        ),
+        "fixed": {
+            name: fixed_detector_facts(sets[name]["detector_fixed"]) for name in user_sets(sets)
+        },
     }
 
 
@@ -253,6 +279,7 @@ def best_design_text(
             summary["same_best"] == summary["depths"] and summary["worst_shortfall"] < CLEAR_LOSS,
             f"the simple model picks the best design at every depth for {name}",
         )
+    _require(large["worst_shortfall"] < NO_LOSS, f"the {LARGE} emitter's pick loses nothing")
     _require(
         layouts["misordered_depths"] > 0,
         "the simple model puts some of the other Fig. 6c layouts in the wrong order",
@@ -260,14 +287,16 @@ def best_design_text(
     picked_design, picked_detector = designs["worst_pick"]
     best_design, best_detector = designs["worst_best"]
     _require(
-        picked_design == best_design and picked_detector != best_detector,
-        "the worst pick is the right design with the wrong detector",
+        picked_design == best_design and picked_detector != BARE and best_detector == BARE,
+        "the worst pick is the right design with the wrong detector, not the bare one",
     )
-    _require(
-        min(designs["fixed_failing_small"], designs["fixed_failing_large"]) > 0
-        and designs["fixed_worst_shortfall"] >= CLEAR_LOSS,
-        "with the detector held fixed the simple model fails at both emitter sizes",
-    )
+    fixed = designs["fixed"]
+    for name, facts in fixed.items():
+        _require(
+            facts["not_right"] > 0 and facts["worst_shortfall"] >= CLEAR_LOSS,
+            "with the detector held fixed the simple model does not always find the best design "
+            f"for the {emitter_diameter(name)} emitter",
+        )
 
     heading = (
         f"Misleads: with the {SMALL} emitter it picks the best design and detector at "
@@ -275,16 +304,21 @@ def best_design_text(
         f"{large['same_best']} of {large['depths']}; Fig. 6c layouts: {layouts['same_best']} of "
         f"{layouts['depths']})"
     )
+    cases = " and ".join(
+        f"{facts['not_right']} of {facts['cases']} {'cases ' if index == 0 else ''}"
+        f"with {emitter_diameter(name)}"
+        for index, (name, facts) in enumerate(fixed.items())
+    )
+    fixed_loss = max(facts["worst_shortfall"] for facts in fixed.values())
     note = (
-        f"The user designs are {small['rows']} rows: {designs['designs']} collection paths, each "
-        f"with up to {designs['most_detectors']} detectors. {emitter_label(WP7_SMALL)}: "
-        f"{_pick_result(small)}; that pick, at {designs['worst_depth_um']:g} µm, is the right "
-        f"design ({escape(best_design)}) with the wrong detector ({escape(picked_detector)}, not "
-        f"{escape(best_detector)}). {emitter_label(WP7_LARGE)}, the detector "
-        f"chosen freely too: {_pick_result(large)}. With the detector held fixed it fails at both "
-        f"sizes, for {designs['fixed_failing_small']} of the {designs['fixed_detectors']} detectors "
-        f"at {SMALL} and {designs['fixed_failing_large']} at {LARGE}, losing up to "
-        f"{100 * designs['fixed_worst_shortfall']:.0f} %."
+        f"The user designs are {designs['designs']} collection paths, each with up to "
+        f"{designs['most_detectors']} detectors ({small['rows']} rows); a pick is right when it is "
+        f"the best within noise. With the {SMALL} emitter the pick loses up to "
+        f"{100 * small['worst_shortfall']:.0f} % of the light: at {designs['worst_depth_um']:g} µm "
+        f"it is the right path ({escape(best_design)}) with the wrong detector "
+        f"({escape(picked_detector)} instead of the bare one). With the {LARGE} emitter it loses "
+        "nothing. If the detector is fixed in advance, it picks a wrong path or cannot tell the "
+        f"best from a worse one in {cases} (losses up to {100 * fixed_loss:.0f} %)."
     )
     caption = (
         f"The paper's {layouts['rows']} Fig. 6c layouts: {_pick_result(layouts)}. At "
@@ -295,29 +329,32 @@ def best_design_text(
     return heading, note, caption
 
 
+def _depth_list(depths_um: list[float], colour: str) -> tuple[str, str]:
+    """A table cell listing depths, coloured when it holds any."""
+    if not depths_um:
+        return "–", "cell-none"
+    return ", ".join(f"{depth:g}" for depth in depths_um), colour
+
+
 def fixed_detector_rows(sets: dict) -> list[list]:
-    """One row per emitter size and detector: the simple model's pick with the detector held
-    fixed, and what it picks at the depth where it loses most."""
+    """One row per emitter size and detector: at which depths the simple model's pick, with the
+    detector held fixed, is right, tied or wrong, and the pick at the depth where it loses most."""
     rows = []
-    for name in (WP7_SMALL, WP7_LARGE):
+    for name in user_sets(sets):
         for detector, entry in sets[name]["detector_fixed"].items():
-            per_depth = entry["per_depth"]
-            right = sum(each["pick_within_noise"] for each in per_depth)
-            worst = max(per_depth, key=lambda each: each["pick_shortfall"])
+            worst = max(entry["per_depth"], key=lambda each: each["pick_shortfall"])
             missed = not worst["pick_within_noise"]
             rows.append(
                 [
                     emitter_diameter(name),
                     escape(detector),
                     entry["designs"],
-                    (
-                        f"{right} of {len(per_depth)}",
-                        "cell-ok" if right == len(per_depth) else "cell-bad",
-                    ),
+                    _depth_list(entry["right_depths_um"], "cell-ok"),
+                    _depth_list(entry["tied_depths_um"], "cell-warn"),
+                    _depth_list(entry["wrong_depths_um"], "cell-bad"),
                     f"{100 * worst['pick_shortfall']:.1f}",
                     f"{worst['depth_um']:g}" if missed else "–",
                     escape(split_row(worst["simple_best"])[0]) if missed else "–",
-                    len(worst["simple_ties"]) if missed else "–",
                     escape(split_row(worst["full_best"])[0]) if missed else "–",
                 ]
             )
@@ -329,23 +366,26 @@ def _fixed_detector_detail(sets: dict) -> str:
     return more_detail(
         "<p>The simple model's pick among the designs that share a detector. A pick is right when "
         "the full model gives it as much light as the best design, within 2 standard errors. "
-        "Designs the simple model cannot tell apart are tied, and a tie is scored by the one with "
-        "the least light in the full model. The last four columns are for the depth where the pick "
-        "loses most.</p>"
+        "Tied: the simple model cannot tell the right design from a worse one; the loss is that of "
+        "the worst design tied. Wrong: every design tied for its best is worse than the right one. "
+        "The last three columns are for the depth where the pick loses most.</p>"
+        f"<p>The {PDA45} and the {SAME_AS_PDA45}, carry the same light in every row of both models, "
+        "so the note above counts them as one detector.</p>"
         + table(
             [
                 "Emitter",
                 "Detector",
                 "Designs",
-                "Right at (depths)",
+                "Right at (µm)",
+                "Tied with the right one at (µm)",
+                "Wrong whichever tied design is taken at (µm)",
                 "Worst loss (%)",
                 "Depth (µm)",
                 "Simple model's pick",
-                "Designs tied",
                 "Full model's best",
             ],
             fixed_detector_rows(sets),
-            numeric={2, 4, 5, 7},
+            numeric={2, 6, 7},
         ),
         "More detail: with the detector held fixed",
     )
@@ -383,6 +423,7 @@ def _finding_best_design(
 ) -> str:
     """Finding a: the best design is missed for the Ø0.5 mm emitter, found for the other sets."""
     sets = comparison["sets"]
+    require_same_detectors(sets)
     heading, note, caption = best_design_text(
         large, small, layouts, user_design_facts(sets), comparison["separation_se"]
     )
@@ -456,19 +497,21 @@ def depth_text(
     return heading, caption
 
 
+def require_radii(glow_check: dict) -> None:
+    """Stop the build unless the sizes that name the glow checks are the emitters' radii: the glow's
+    radius is the emitter's radius plus its depth."""
+    for size, records in glow_check.items():
+        for each in records:
+            expected_um = 1000 * emitter_radius_mm(size) + each["depth_um"]
+            _require(
+                math.isclose(each["simple_glow_radius_um"], expected_um),
+                "the emitter sizes in the results' names are radii",
+            )
+
+
 def _finding_depth(context: SiteContext, comparison: dict, large: dict, small: dict) -> str:
     """Finding b: the light's trend with depth is wrong for Ø0.5 mm and too steep for Ø4 mm."""
-    for size, records in comparison["glow_check"].items():
-        _require(
-            all(
-                math.isclose(
-                    each["simple_glow_radius_um"],
-                    1000 * emitter_radius_mm(size) + each["depth_um"],
-                )
-                for each in records
-            ),
-            "the emitter sizes in the results' names are radii",
-        )
+    require_radii(comparison["glow_check"])
     heading, caption = depth_text(
         comparison["featured"]["typical_design"],
         comparison["depths_um"],

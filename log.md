@@ -914,9 +914,9 @@ The light off the imaging path is #123.
 
 ## 2026-12-25: The objective's lens rims: the site stays as it is, RayCrafter does not model that light (#123; Rob, 2026-12-25)
 **Decision (Rob):** he agreed to two proposals of the coordinating agent.
-1. The site is left as it is: it does not name clear rims as a candidate cause of the three checks
-   they bring within tolerance (Optimised, Lens 1 only, the fall with depth). It already says that
-   Zemax carries this light with clear rims and that the paper's treatment is unknown.
+1. The site is left as it is: it does not name clear rims as a candidate cause of the three Fig. 6c
+   checks they bring within tolerance (Optimised, Lens 1 only, the fall with depth). It already says
+   that Zemax carries this light with clear rims and that the paper's treatment is unknown.
 2. RayCrafter will not model light outside the imaging path.
 
 **Why:** for both, the light is probably not real in a mounted objective. This is an inference: the

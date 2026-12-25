@@ -3429,6 +3429,16 @@
    "detector_fixed": {
     "H7422 bore": {
      "designs": 12,
+     "right_depths_um": [
+      100.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0,
+      1000.0
+     ],
+     "tied_depths_um": [],
+     "wrong_depths_um": [],
      "per_depth": [
       {
        "depth_um": 100.0,
@@ -3494,6 +3504,16 @@
     },
     "bare detector": {
      "designs": 17,
+     "right_depths_um": [
+      100.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0,
+      1000.0
+     ],
+     "tied_depths_um": [],
+     "wrong_depths_um": [],
      "per_depth": [
       {
        "depth_um": 100.0,
@@ -3565,6 +3585,17 @@
     },
     "PDA45": {
      "designs": 17,
+     "right_depths_um": [
+      100.0,
+      200.0,
+      400.0,
+      600.0
+     ],
+     "tied_depths_um": [
+      800.0,
+      1000.0
+     ],
+     "wrong_depths_um": [],
      "per_depth": [
       {
        "depth_um": 100.0,
@@ -3638,6 +3669,17 @@
     },
     "3.0 mm square, no opening": {
      "designs": 17,
+     "right_depths_um": [
+      100.0,
+      200.0,
+      400.0,
+      600.0
+     ],
+     "tied_depths_um": [
+      800.0,
+      1000.0
+     ],
+     "wrong_depths_um": [],
      "per_depth": [
       {
        "depth_um": 100.0,
@@ -7107,6 +7149,16 @@
    "detector_fixed": {
     "H7422 bore": {
      "designs": 12,
+     "right_depths_um": [],
+     "tied_depths_um": [],
+     "wrong_depths_um": [
+      100.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0,
+      1000.0
+     ],
      "per_depth": [
       {
        "depth_um": 100.0,
@@ -7179,6 +7231,17 @@
     },
     "bare detector": {
      "designs": 17,
+     "right_depths_um": [
+      1000.0
+     ],
+     "tied_depths_um": [
+      100.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+     ],
+     "wrong_depths_um": [],
      "per_depth": [
       {
        "depth_um": 100.0,
@@ -7253,6 +7316,17 @@
     },
     "PDA45": {
      "designs": 17,
+     "right_depths_um": [],
+     "tied_depths_um": [
+      800.0,
+      1000.0
+     ],
+     "wrong_depths_um": [
+      100.0,
+      200.0,
+      400.0,
+      600.0
+     ],
      "per_depth": [
       {
        "depth_um": 100.0,
@@ -7320,6 +7394,17 @@
     },
     "3.0 mm square, no opening": {
      "designs": 17,
+     "right_depths_um": [],
+     "tied_depths_um": [
+      800.0,
+      1000.0
+     ],
+     "wrong_depths_um": [
+      100.0,
+      200.0,
+      400.0,
+      600.0
+     ],
      "per_depth": [
       {
        "depth_um": 100.0,

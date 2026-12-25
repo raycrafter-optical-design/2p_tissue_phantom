@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import math
 from pathlib import Path
@@ -18,7 +19,10 @@ from phantom_tools.site.pages_simple_model import (
     absolute_text,
     best_design_text,
     depth_text,
+    fixed_detector_facts,
     fixed_detector_rows,
+    require_radii,
+    require_same_detectors,
     set_summary,
     sizes_text,
     summary_rows,
@@ -260,17 +264,20 @@ def _absolute(inputs: dict) -> tuple[str, str]:
 def test_the_page_states_the_missed_best_design_in_its_heading(committed):
     """#124: the Ø0.5 mm emitter's failure stood only in a closed table, under "Agrees"."""
     committed["small"].update(same_best=1, depths=7, worst_shortfall=0.41)
-    committed["large"].update(same_best=7, depths=7, worst_shortfall=0.02)
+    committed["large"].update(same_best=7, depths=7, worst_shortfall=0.002)
     committed["layouts"].update(misordered_depths=3, depths=7, same_best=7, rows=8)
+    committed["designs"]["fixed"] = {
+        WP7_SMALL: {"cases": 9, "not_right": 5, "worst_shortfall": 0.07},
+        WP7_LARGE: {"cases": 8, "not_right": 1, "worst_shortfall": 0.23},
+    }
     heading, note, caption = _best_design(committed)
     assert heading.startswith(
         "Misleads: with the Ø0.5 mm emitter it picks the best design and detector at 1 of 7"
     )
     assert "The paper's 8 Fig. 6c layouts" in caption and "At 3 of 7 depths" in caption
     assert "(Ø4 mm emitter: 7 of 7" in heading
-    assert "Ø0.5 mm emitter (radius 0.25 mm)" in note and "Ø4 mm emitter (radius 2 mm)" in note
-    assert "right at 1 of 7 depths, worst loss 41 % of the light" in note
-    assert "right at 7 of 7 depths, worst loss 2 % of the light" in note
+    assert "With the Ø0.5 mm emitter the pick loses up to 41 % of the light" in note
+    assert "in 5 of 9 cases with Ø0.5 mm and 1 of 8 with Ø4 mm (losses up to 23 %)" in note
 
 
 def test_the_depth_and_absolute_sentences_quote_the_comparison(committed):
@@ -302,7 +309,7 @@ def test_the_depth_and_absolute_sentences_quote_the_comparison(committed):
             {"worst_pick": ("another design", "bare detector")},
             "the right design with the wrong detector",
         ),
-        (_best_design, "designs", {"fixed_failing_large": 0}, "with the detector held fixed"),
+        (_best_design, "large", {"worst_shortfall": 0.01}, "pick loses nothing"),
         (_depth, "small", {"simple_rises": 10}, "mostly rises in the simple one"),
         (_depth, "small", {"full_rises": 3}, "mostly rises in the simple one"),
         (_depth, "large", {"simple_rises": 1}, "falls in every row of both models"),
@@ -360,6 +367,7 @@ def test_with_the_detector_held_fixed_each_detector_has_its_own_pick():
     assert (wide["designs"], narrow["designs"]) == (2, 3)
     assert wide["per_depth"][0]["pick_within_noise"]
     assert wide["per_depth"][0]["pick_shortfall"] == 0.0
+    assert wide["right_depths_um"] == [100.0] and narrow["wrong_depths_um"] == [100.0]
     missed = narrow["per_depth"][0]
     assert not missed["pick_within_noise"]
     assert missed["full_best"] == "a (one) (narrow)"
@@ -377,9 +385,59 @@ def test_with_the_detector_held_fixed_each_detector_has_its_own_pick():
     facts = user_design_facts(sets)
     assert (facts["designs"], facts["most_detectors"]) == (3, 2)
     assert facts["worst_pick"] == ("b", "wide") and facts["worst_best"] == ("a (one)", "wide")
-    assert facts["fixed_detectors"] == 2
-    assert (facts["fixed_failing_small"], facts["fixed_failing_large"]) == (1, 1)
-    assert facts["fixed_worst_shortfall"] == pytest.approx(0.2)
+    for name in (WP7_SMALL, WP7_LARGE):
+        assert facts["fixed"][name]["cases"] == 2 and facts["fixed"][name]["not_right"] == 1
+        assert facts["fixed"][name]["worst_shortfall"] == pytest.approx(0.2)
     table_rows = fixed_detector_rows(sets)
-    assert table_rows[0][3] == ("1 of 1", "cell-ok")
-    assert table_rows[1][3:] == [("0 of 1", "cell-bad"), "20.0", "100", "c", 2, "a (one)"]
+    empty = ("–", "cell-none")
+    assert table_rows[0][3:6] == [("100", "cell-ok"), empty, empty]
+    assert table_rows[1][3:] == [empty, empty, ("100", "cell-bad"), "20.0", "100", "c", "a (one)"]
+
+
+def test_a_tie_with_the_right_design_is_not_counted_as_a_wrong_pick():
+    """Four depths for one detector: right, tied with the right design and a worse one, wrong, and
+    a tie between two designs that are both worse."""
+    errors = [0.001] * 4
+    rows = {
+        name: {"full": full, "full_se": errors, "simple": simple, "simple_se": errors}
+        for name, full, simple in (
+            ("a (x)", [1.0, 1.0, 1.0, 1.0], [2.0, 2.0, 1.0, 1.0]),
+            ("b (x)", [0.9, 0.9, 0.9, 0.9], [1.0, 2.0, 2.0, 2.0]),
+            ("c (x)", [0.8, 0.8, 0.8, 0.8], [1.0, 1.0, 1.0, 2.0]),
+        )
+    }
+    entry = fixed_detector_picks(rows, [100.0, 200.0, 400.0, 600.0])["x"]
+    assert entry["right_depths_um"] == [100.0]
+    assert entry["tied_depths_um"] == [200.0]
+    assert entry["wrong_depths_um"] == [400.0, 600.0]
+
+    # The bare 3.0 mm square is the PDA45 again, so it adds no cases
+    facts = fixed_detector_facts({"PDA45": entry, "3.0 mm square, no opening": entry})
+    assert (facts["cases"], facts["not_right"]) == (4, 3)
+    assert facts["worst_shortfall"] == pytest.approx(0.2)
+
+
+@pytest.mark.parametrize("size", [WP7_SMALL, WP7_LARGE])
+@pytest.mark.parametrize("change", [{"not_right": 0}, {"worst_shortfall": 0.01}])
+def test_each_emitter_size_must_support_the_fixed_detector_sentence(committed, size, change):
+    committed["designs"]["fixed"][size].update(change)
+    sentence = f"held fixed.*{emitter_diameter(size)} emitter.*pages_simple_model.py"
+    with pytest.raises(ValueError, match=sentence):
+        _best_design(committed)
+
+
+def test_the_build_stops_if_the_pda45_and_the_square_differ():
+    sets = json.loads((ROOT / COMPARISON_FILE).read_text(encoding="utf-8"))["sets"]
+    require_same_detectors(sets)
+    changed = copy.deepcopy(sets)
+    row = next(name for name in changed[WP7_LARGE]["rows"] if name.endswith("(PDA45)"))
+    changed[WP7_LARGE]["rows"][row]["simple"][2] *= 1.001
+    with pytest.raises(ValueError, match="same light in every row"):
+        require_same_detectors(changed)
+
+
+def test_the_build_stops_if_the_sizes_in_the_names_are_not_radii():
+    records = [{"depth_um": 100.0, "simple_glow_radius_um": 350.0}]
+    require_radii({"0.25 mm": records})
+    with pytest.raises(ValueError, match="are radii"):
+        require_radii({"0.5 mm": records})  # the diameter

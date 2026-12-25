@@ -260,7 +260,12 @@ def compare_set(simple_rows: dict, full_rows: dict, depths_um: list[float]) -> d
 
 def fixed_detector_picks(rows: dict, depths_um: list[float]) -> dict[str, dict]:
     """The simple model's pick among the designs that share a detector, for each detector of a
-    WP7 set, scored as in ``compare_set`` (the same tie rule and noise test)."""
+    WP7 set, scored as in ``compare_set`` (the same tie rule and noise test).
+
+    A pick that is not right is one of two things, listed apart: "tied", when the designs the simple
+    model cannot tell from its best include one as good as the full model's best, or "wrong", when
+    every one of them is worse.
+    """
     names_by_detector: dict[str, list[str]] = {}
     for name in rows:
         names_by_detector.setdefault(split_row(name)[1], []).append(name)
@@ -268,21 +273,31 @@ def fixed_detector_picks(rows: dict, depths_um: list[float]) -> dict[str, dict]:
     picks = {}
     for detector, names in names_by_detector.items():
         per_depth = []
+        depths_by_outcome: dict[str, list[float]] = {"right": [], "tied": [], "wrong": []}
         for index, depth in enumerate(depths_um):
             full_best = max(names, key=lambda name: rows[name]["full"][index])
             simple_best, simple_ties = simple_pick(rows, names, index)
             shortfall = 1.0 - rows[simple_best]["full"][index] / rows[full_best]["full"][index]
+            right = pick_within_noise(rows, full_best, simple_best, index)
+            tied = any(pick_within_noise(rows, full_best, name, index) for name in simple_ties)
+            depths_by_outcome["right" if right else "tied" if tied else "wrong"].append(depth)
             per_depth.append(
                 {
                     "depth_um": depth,
                     "full_best": full_best,
                     "simple_best": simple_best,
                     "pick_shortfall": shortfall,
-                    "pick_within_noise": pick_within_noise(rows, full_best, simple_best, index),
+                    "pick_within_noise": right,
                     "simple_ties": simple_ties,
                 }
             )
-        picks[detector] = {"designs": len(names), "per_depth": per_depth}
+        picks[detector] = {
+            "designs": len(names),
+            "right_depths_um": depths_by_outcome["right"],
+            "tied_depths_um": depths_by_outcome["tied"],
+            "wrong_depths_um": depths_by_outcome["wrong"],
+            "per_depth": per_depth,
+        }
     return picks
 
 
