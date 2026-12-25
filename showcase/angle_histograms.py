@@ -7,8 +7,8 @@ angle to the axis of every photon leaving the tissue top (in the tissue, 1 degre
 the photons the objective collects, after its last surface (0.25 degree bins), plus the
 objective's acceptance angle. Writes ``angle_histograms.json``.
 
-``scattered_paths`` is on RayCrafter ``dev``, not yet at this repository's pinned commit, so
-RayCrafter's own environment runs it, from a RayCrafter checkout, which it only reads::
+RayCrafter's own environment runs it, from a RayCrafter checkout at the pinned commit, which it
+only reads::
 
     PYTHONPATH=. uv run python <this file> <design.raycrafter> <output.json> 30 100 1000
 """

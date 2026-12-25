@@ -1,6 +1,6 @@
 {
  "made_by": "showcase/angle_histograms.py",
- "raycrafter_commit": "b04551ed",
+ "raycrafter_commit": "85336285",
  "function": "raycrafter.core.scattered_paths.compute_scattered_paths",
  "design": "zinter_levene_2011.raycrafter",
  "phantom_preset": "ZINTER_2011_LS100",

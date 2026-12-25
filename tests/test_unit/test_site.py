@@ -380,7 +380,7 @@ def test_showcase_share_parsing_and_kept_behind_objective():
     assert parse_share("75.0%") == (75.0, None)
     with pytest.raises(ValueError):
         parse_share("-")
-    shot = {"panel_shares": {"Objective back": "20.0 ± 0.1%", "Detector": "15.0 ± 0.1%"}}
+    shot = {"panel_shares": {"Ballistic at objective": "2.3 ± 0.1%", "Detector": "75.0 ± 0.1%"}}
     assert kept_behind_objective(shot) == pytest.approx(75.0)
 
 

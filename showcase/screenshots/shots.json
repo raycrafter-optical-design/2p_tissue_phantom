@@ -1,7 +1,7 @@
 {
  "made_by": "showcase/make_screenshots.py",
  "raycrafter_branch": "dev",
- "raycrafter_commit": "b04551ed",
+ "raycrafter_commit": "85336285",
  "design": "zinter_levene_2011.raycrafter",
  "phantom_preset": "ZINTER_2011_LS100",
  "emitter": {
@@ -11,7 +11,7 @@
  },
  "window_px": [
   1440,
-  900
+  790
  ],
  "shots": [
   {
@@ -19,14 +19,14 @@
    "anisotropy_g": 0.9254,
    "still_busy": false,
    "band_drawn": true,
-   "light_delivered": "Detector: 19.5 \u00b1 0.1% of emitted",
+   "light_delivered": "Detector: 80.7% of collected light",
    "panel_status": "",
    "panel_shares": {
-    "Leave the tissue": "86.2%",
-    "Objective front": "39.7 \u00b1 0.1%",
-    "Objective back": "26.7 \u00b1 0.2%",
-    "Detector": "19.5 \u00b1 0.1%"
+    "Ballistic at objective": "0.00%",
+    "Detector": "80.67 \u00b1 0.09%"
    },
+   "detector_of_emitted_percent": 21.576690673828125,
+   "detector_of_emitted_se_percent": 0.16953686600127368,
    "images": {
     "window": "ls0030_window.png",
     "side_view": "ls0030_side_view.png",
@@ -40,14 +40,14 @@
    "anisotropy_g": 0.9254,
    "still_busy": false,
    "band_drawn": true,
-   "light_delivered": "Detector: 15.89 \u00b1 0.08% of emitted",
+   "light_delivered": "Detector: 89.5% of collected light",
    "panel_status": "",
    "panel_shares": {
-    "Leave the tissue": "75.0%",
-    "Objective front": "25.0 \u00b1 0.1%",
-    "Objective back": "18.5 \u00b1 0.1%",
-    "Detector": "15.89 \u00b1 0.08%"
+    "Ballistic at objective": "2.3 \u00b1 0.1%",
+    "Detector": "89.5 \u00b1 0.2%"
    },
+   "detector_of_emitted_percent": 16.59393310546875,
+   "detector_of_emitted_se_percent": 0.1117300452455604,
    "images": {
     "window": "ls0100_window.png",
     "side_view": "ls0100_side_view.png",
@@ -61,14 +61,14 @@
    "anisotropy_g": 0.9254,
    "still_busy": false,
    "band_drawn": true,
-   "light_delivered": "Detector: 13.07 \u00b1 0.02% of emitted",
+   "light_delivered": "Detector: 99.0% of collected light",
    "panel_status": "",
    "panel_shares": {
-    "Leave the tissue": "48.2%",
-    "Objective front": "14.31 \u00b1 0.04%",
-    "Objective back": "13.29 \u00b1 0.03%",
-    "Detector": "13.07 \u00b1 0.02%"
+    "Ballistic at objective": "68.3 \u00b1 0.4%",
+    "Detector": "98.95 \u00b1 0.09%"
    },
+   "detector_of_emitted_percent": 13.14697265625,
+   "detector_of_emitted_se_percent": 0.020622899304924818,
    "images": {
     "window": "ls1000_window.png",
     "side_view": "ls1000_side_view.png",
