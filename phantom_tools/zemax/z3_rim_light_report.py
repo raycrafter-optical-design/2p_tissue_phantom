@@ -11,10 +11,11 @@ from pathlib import Path
 from typing import Any
 
 from phantom_tools.paper import load_digitised
-from phantom_tools.zemax import compare_z3, z3_fig5b
+from phantom_tools.zemax import compare_z3, z3_fig5b, z3_fig5b_lengths
 from phantom_tools.zemax import z3_layout as layout
 from phantom_tools.zemax import z3_rim_light_checks as checks
 from phantom_tools.zemax.z3_rim_light_layouts import DISC, EVERYTHING, IMAGING_PATH, SQUARE
+from reproduction import acceptance
 
 VARIANT_HEADINGS = {
     "imaging_path": "Imaging path",
@@ -24,6 +25,7 @@ VARIANT_HEADINGS = {
     "not_beside": "Barrel",
     "everything": "Clear rims (all)",
 }
+OPTIMISED, LENS_1_ONLY = "Fig. 6c Optimised", "Fig. 6c Lens 1 only"
 
 
 def cell(row: dict[str, Any]) -> str:
@@ -48,8 +50,8 @@ def _names(found: list[str]) -> str:
     return "; ".join(found) if found else "none"
 
 
-def headline(evaluated: dict[str, Any]) -> list[str]:
-    """The result in plain words, counted from the checks."""
+def headline(results: dict[str, Any], evaluated: dict[str, Any]) -> list[str]:
+    """The result, the evidence against it and its weak points, all from the kept numbers."""
     rows = evaluated["coated"][SQUARE]
     turned = checks.changed_by_rim_light(rows, EVERYTHING)["now_pass"]
     black = checks.changed_by_rim_light(rows, "no_rims")["now_pass"]
@@ -60,25 +62,127 @@ def headline(evaluated: dict[str, Any]) -> list[str]:
         for each in checks.fig_5b_and_6c(rows)
         if each["within"] == each["points"] and each["fig_6c_passed"] == each["fig_6c_checks"]
     ]
-    disc = checks.changed_by_rim_light(evaluated["coated"][DISC], EVERYTHING)["now_pass"]
+    before, after = (fig_5b_differences(variant) for variant in (IMAGING_PATH, EVERYTHING))
+    disc = evaluated["coated"][DISC][EVERYTHING]
+    margin = (
+        rows[IMAGING_PATH][LENS_1_ONLY]["worst_difference_points"] - acceptance.FIG_6C_TOLERANCE
+    )
     return [
+        "Rob decided on 2026-12-25 that the site and the cause table stay as they are and that "
+        "RayCrafter will not model this light.",
+        "",
         f"**With clear glass rims on the objective's lenses, {len(turned)} checks that fail on the "
-        f"imaging path pass:** {_names(turned)}.",
+        f"imaging path pass:** {_names(turned)}. **With black rims these pass:** {_names(black)}.",
         "",
+        "**What it does not show.** The clear rims are this project's choice; the paper does not say "
+        "how its rims were treated, and a real objective probably does not pass this light. This is "
+        "not a verdict: `acceptance.py` and `findings.json` are unchanged.",
+        "",
+        "Against it, and weak points:",
+        "",
+        f"- **Fig. 6b moves away from the paper.** {fig_6b_distance(results)}",
+        f"- **Fig. 5b gets worse in the two narrower circles** (1000 µm, l_s 100): Ø17.1 from "
+        f"{before[0]:+.1f} to {after[0]:+.1f} points, Ø23 from {before[1]:+.1f} to {after[1]:+.1f}. "
+        f"Rim variants that meet all of Fig. 5b and all of Fig. 6c: {_names(met)}.",
+        f"- **Lens 1 only is weak evidence:** on the imaging path it misses its tolerance by only "
+        f"{margin:.2f} points.",
+        f"- **The worst cases are at different depths.** {distance_sentence(evaluated)}",
+        "- **It needs the square photocathode.** With the round Ø5 mm one and clear rims, Optimised "
+        f"({disc[OPTIMISED]['worst_difference_points']:+.1f} points) and Lens 1 only "
+        f"({disc[LENS_1_ONLY]['worst_difference_points']:+.1f}) fail.",
+        "- **The coating factors are an assumption for rim light:** they are the imaging path's, at "
+        "normal incidence.",
         f"- **Still failing with clear rims:** {_names(still)}.",
-        f"- **Passing on the imaging path but failing in any rim variant:** {_names(sorted(broken))}.",
-        f"- **Turned to a pass with black rims:** {_names(black)}. The result rests on the rims "
-        "being clear, which is this project's choice; the paper does not say.",
-        f"- **Rim variants that meet all of Fig. 5b and all of Fig. 6c:** {_names(met)}.",
-        f"- **Turned to a pass with the Ø5 mm disc instead of the paper's square:** {_names(disc)}.",
-        f"- {len(rows[EVERYTHING])} of the 30 checks can be evaluated from Zemax's rays.",
+        f"- **Passing on the imaging path but failing in any rim variant:** {_names(sorted(broken))}, "
+        f"of the {len(rows[EVERYTHING])} checks (of 30) that Zemax's rays can evaluate.",
         "",
-        "**What does not follow.** This does not show that the paper's model had clear rims, nor "
-        "that a real objective passes this light. It is not a verdict: `acceptance.py` and "
-        "`findings.json` are unchanged. The Fig. 6c checks pass mainly because rim light raises the "
-        "back-aperture light that Fig. 6c divides by, not because more light reaches the detector.",
+        denominator_sentence(results),
         "",
     ]
+
+
+def denominator_sentence(results: dict[str, Any]) -> str:
+    """Why Fig. 6c's ratio falls: its three values for Optimised at 1000 um."""
+    shares = _shares(results["points"]["optimised/1000"])
+    imaging, clear = (shares[v]["places"] for v in (IMAGING_PATH, EVERYTHING))
+    only_oba = imaging["Detector"]["fraction_of_emitted"] / clear["OBA"]["fraction_of_emitted"]
+    return (
+        "**Why Fig. 6c moves.** The fall in detector / back aperture is entirely the larger "
+        "back-aperture light, partly cancelled by the rim light that does reach the detector. For "
+        f"Optimised at 1000 µm (no coating factors): {100 * imaging['Detector']['fraction_of_oba']:.1f} "
+        f"% on the imaging path, {100 * only_oba:.1f} % if only the back aperture's light grew, "
+        f"{100 * clear['Detector']['fraction_of_oba']:.1f} % with the rim light at the detector too."
+    )
+
+
+def distance_sentence(evaluated: dict[str, Any]) -> str:
+    """Optimised and Lens 1 only: worst case, its depth, and the mean over the depths."""
+    parts = []
+    for check in (OPTIMISED, LENS_1_ONLY):
+        name = check.removeprefix("Fig. 6c ")
+        texts = []
+        for variant, label in ((IMAGING_PATH, "imaging path"), (EVERYTHING, "clear rims")):
+            row = evaluated["coated"][SQUARE][variant][check]
+            mean = evaluated["fig_6c_distances"][name][variant]["mean_points"]
+            texts.append(
+                f"{label} {row['worst_difference_points']:+.1f} at {row['worst_at_depth_um'][0]:g} µm, "
+                f"mean distance {mean:.1f}"
+            )
+        parts.append(f"{name}: {'; '.join(texts)}")
+    return ". ".join(parts) + " (points)."
+
+
+def distance_table(evaluated: dict[str, Any]) -> list[str]:
+    """Fig. 6c minus the paper at every digitised depth, on the imaging path and with clear rims."""
+    body, depths = [], []
+    for name, variants in evaluated["fig_6c_distances"].items():
+        for variant, found in variants.items():
+            depths = list(found["differences_points"])
+            differences = [f"{value:+.1f}" for value in found["differences_points"].values()]
+            body.append(
+                [name, VARIANT_HEADINGS[variant], *differences, f"{found['mean_points']:.1f}"]
+            )
+    return _table(["Layout", "Rims", *(f"{d} µm" for d in depths), "Mean distance"], body)
+
+
+def robustness_table(evaluated: dict[str, Any]) -> list[str]:
+    """How much of the clear rims' light each check needs to pass."""
+    body = [
+        [check, f"{100 * found['fraction']:.0f} %", "yes" if found["passes_above"] else "no"]
+        for check, found in evaluated["rim_fraction_needed"].items()
+    ]
+    return _table(["Check", "Smallest share that passes", "Passes at every larger share"], body)
+
+
+def fig_5b_differences(variant: str) -> list[float]:
+    """Zemax minus the paper in Ø17.1, Ø23 and Ø38 at 1000 um, l_s 100 (points)."""
+    deep = next(
+        entry
+        for entry in checks.kept_lengths()
+        if entry["nominal_l_s_um"] == 100 and entry["depth_um"] == 1000
+    )
+    paper = [point["share_percent"] for point in deep["paper_digitised"]][:3]
+    shares = deep["rim_variants_17_1_23_38"][variant]["share_of_oba"]
+    return [100 * share - y for share, y in zip(shares, paper, strict=True)]
+
+
+def four_circle_sentence() -> str:
+    """This report's Fig. 5b tally beside ``fig5b/lengths.md``'s, which has a fourth circle."""
+    lengths = checks.kept_lengths()
+    three = {each["variant"]: each for each in z3_fig5b_lengths.variant_counts(lengths)}
+    four = z3_fig5b_lengths.criterion(z3_fig5b_lengths.table_rows(lengths))
+    parts = [
+        f"{label} {three[variant]['within']} of {three[variant]['points']} here, "
+        f"{four[treatment]['within']} of {four[treatment]['rows']} there"
+        for variant, treatment, label in (
+            (EVERYTHING, "clear_rims", "clear rims"),
+            (IMAGING_PATH, "imaging_path", "imaging path"),
+        )
+    ]
+    return (
+        "The count here has three circles; `../fig5b/lengths.md`'s main table has a fourth, at 18°: "
+        f"{'; '.join(parts)}."
+    )
 
 
 def check_table(evaluated: dict[str, Any], cathode: str, losses: str) -> list[str]:
@@ -194,30 +298,49 @@ def fig_6b_table(results: dict[str, Any], transmission: dict[str, float]) -> lis
     return _table(header, body)
 
 
-def fig_6b_distance(results: dict[str, Any], transmission: dict[str, float]) -> str:
-    """The mean distance from the paper over the six depths, with and without rim light."""
-    found = []
+def verdict_transmission() -> dict[str, float]:
+    """The verdict's coating factor up to each place of the Optimised layout."""
+    committed = json.loads(layout.RAYCRAFTER_RESULTS.read_text(encoding="utf-8"))
+    return checks.transmission_factors(committed, "optimised")
+
+
+def fig_6b_means(results: dict[str, Any]) -> dict[str, tuple[float, float]]:
+    """Fig. 6b's OBA and Detector: the mean distance from the paper over the six depths (points,
+    coated), on the imaging path and with clear rims."""
+    transmission = verdict_transmission()
+    paper = {d: compare_z3.paper_values("optimised", "Optimised", d) for d in layout.DEPTHS_UM}
+    means = {}
     for place in ("OBA", "Detector"):
-        means = []
-        for variant in (IMAGING_PATH, EVERYTHING):
-            distances = [
+        distances = [
+            [
                 abs(
-                    results["points"][f"optimised/{depth}"]["shares"][SQUARE][variant]["places"][
-                        place
-                    ]["fraction_of_emitted"]
+                    _shares(results["points"][f"optimised/{depth}"])[variant]["places"][place][
+                        "fraction_of_emitted"
+                    ]
                     * transmission[place]
-                    - compare_z3.paper_values("optimised", "Optimised", depth)[place]
+                    - paper[depth][place]
                 )
                 for depth in layout.DEPTHS_UM
             ]
-            means.append(100 * sum(distances) / len(distances))
-        found.append(f"{place} {means[0]:.1f} points on the imaging path, {means[1]:.1f} with rims")
-    return f"Mean distance from the paper: {'; '.join(found)}."
+            for variant in (IMAGING_PATH, EVERYTHING)
+        ]
+        means[place] = tuple(100 * sum(each) / len(each) for each in distances)
+    return means
+
+
+def fig_6b_distance(results: dict[str, Any]) -> str:
+    """``fig_6b_means`` as a sentence."""
+    found = [
+        f"{'back aperture' if place == 'OBA' else 'detector'} {imaging:.1f} points on the imaging "
+        f"path, {clear:.1f} with clear rims"
+        for place, (imaging, clear) in fig_6b_means(results).items()
+    ]
+    return f"Mean distance over the six depths: {'; '.join(found)}."
 
 
 def surface_sentence(transmission: dict[str, float]) -> str:
     """The one depth of Fig. 5a's OBA that Zemax does have at l_s 50 and 75: the surface."""
-    lengths = json.loads(checks.LENGTHS_RESULTS.read_text(encoding="utf-8"))["lengths"]
+    lengths = checks.kept_lengths()
     parts = []
     for nominal in (50, 75):
         entry = next(e for e in lengths if (e["nominal_l_s_um"], e["depth_um"]) == (nominal, 0))
@@ -236,16 +359,12 @@ def surface_sentence(transmission: dict[str, float]) -> str:
 
 def both_figures_table(evaluated: dict[str, Any]) -> list[str]:
     """Each rim variant against Fig. 5b's three apertures and Fig. 6c's checks."""
-    lengths = json.loads(checks.LENGTHS_RESULTS.read_text(encoding="utf-8"))["lengths"]
-    deep = next(e for e in lengths if e["nominal_l_s_um"] == 100 and e["depth_um"] == 1000)
-    paper = [point["share_percent"] for point in deep["paper_digitised"]][:3]
     body = []
     for each in checks.fig_5b_and_6c(evaluated["coated"][SQUARE]):
-        shares = deep["rim_variants_17_1_23_38"][each["variant"]]["share_of_oba"]
         body.append(
             [
                 VARIANT_HEADINGS[each["variant"]],
-                *(f"{100 * share - y:+.1f}" for share, y in zip(shares, paper, strict=True)),
+                *(f"{value:+.1f}" for value in fig_5b_differences(each["variant"])),
                 f"{each['within']} of {each['points']}",
                 f"{each['fig_6c_passed']} of {each['fig_6c_checks']}",
             ]
@@ -293,11 +412,26 @@ def ratio_table(results: dict[str, Any]) -> list[str]:
     return _table(["Layout", "Depth (µm)", *VARIANT_HEADINGS.values()], body)
 
 
-def which_light(results: dict[str, Any]) -> list[str]:
+def which_light(results: dict[str, Any], evaluated: dict[str, Any]) -> list[str]:
     """How the off-path light got out, and whether a real objective would pass it."""
-    deep = results["points"]["optimised/1000"]["off_path"]
+    surface, deep = (results["points"][f"optimised/{d}"]["off_path"] for d in (0, 1000))
     at_oba, at_detector = (deep[p]["share_by_first_event"] for p in ("at_oba", "at_detector"))
     gap = next(each for each in results["rim_gaps"] if "L8" in each["between"])
+    l8_rear = "Olympus L8 face 3 of 3"
+    shares = [
+        100 * each[place]["annulus_share_by_face"].get(l8_rear, 0.0)
+        for each, place in ((deep, "at_oba"), (surface, "at_oba"), (deep, "at_detector"))
+    ]
+    middle = 100 * sum(deep["first_missed_element"][f"Olympus L{n}"] for n in (4, 5, 6, 7))
+    rows = evaluated["coated"][SQUARE]
+    all_clear = checks.changed_by_rim_light(rows, EVERYTHING)["now_pass"]
+    without_l8 = checks.changed_by_rim_light(rows, "not_l8_rear")["now_pass"]
+    lost = [name for name in all_clear if name not in without_l8]
+    imaging = _shares(results["points"]["optimised/1000"])[IMAGING_PATH]["places"]["OBA"]
+    black = _shares(results["points"]["optimised/1000"])["no_rims"]["places"]["OBA"]
+    left_over = [
+        entry["off_path"]["past_black_rims_and_barrel_rays"] for entry in results["points"].values()
+    ]
     return [
         f"For Optimised at 1000 µm, {100 * at_oba['annulus']:.0f} % of it first meets a flat "
         f"annulus, {100 * at_oba['edge']:.0f} % is first totally reflected at a polished lens "
@@ -307,22 +441,36 @@ def which_light(results: dict[str, Any]) -> list[str]:
         f"rims nearly all. Its median angle at the back aperture is {deep['median_angle_deg']:.0f}°, "
         f"against {deep['imaging_path_median_angle_deg']:.0f}° on the imaging path.",
         "",
-        f"The annuli of L8 and L9 face each other across {gap['gap_mm']:.2f} mm of air "
-        f"(Ø{gap['inner_diameter_mm']:.1f} to Ø{gap['outer_diameter_mm']:.1f}), where a mounted "
-        "pair would need a seat or spacer. That, and the usual ground or blackened edges, make this "
-        "light unlikely in a real objective. This is inference: the patent gives no mounts.",
+        "Black rims are not quite the imaging path: rays that pass beside an element and touch no "
+        f"rim stay ({deep['past_black_rims_rays']} rays there, which raise the back aperture's light "
+        f"from {100 * imaging['fraction_of_emitted']:.2f} to {100 * black['fraction_of_emitted']:.2f} "
+        f"% of the emitted light). Black rims and a barrel together leave the imaging "
+        f"path and at most {max(left_over)} other ray in a run (in {sum(map(bool, left_over))} of "
+        f"{len(left_over)} runs).",
+        "",
+        "**Would a real objective pass this light?** Probably not; this is inference, as the patent "
+        "gives no mounts.",
+        "",
+        f"- The rear annulus of L8 faces L9's across {gap['gap_mm']:.2f} mm of air in our model "
+        f"(Ø{gap['inner_diameter_mm']:.1f} to Ø{gap['outer_diameter_mm']:.1f}), where a mounted pair "
+        f"would need a seat or spacer. That covers only the light that first leaves there: "
+        f"{shares[0]:.0f} % of the off-path light at 1000 µm, {shares[1]:.0f} % at 0 µm, and "
+        f"{shares[2]:.2f} % of what reaches the detector from 1000 µm.",
+        f"- Closing that annulus alone removes these passes: {_names(lost)}. These stay: "
+        f"{_names(without_l8)}.",
+        f"- For the rest ({middle:.0f} % at 1000 µm first leaves at L4 to L7) there is only the "
+        "general point that lens edges are normally ground or blackened and seated in mounts.",
         "",
     ]
 
 
 def markdown(results: dict[str, Any], evaluated: dict[str, Any]) -> str:
     """The whole report."""
-    committed = json.loads(layout.RAYCRAFTER_RESULTS.read_text(encoding="utf-8"))
-    transmission = checks.transmission_factors(committed, "optimised")
+    transmission = verdict_transmission()
     lines = [
         "# Figs 6b and 6c with the light through the objective's lens rims (#123)",
         "",
-        *headline(evaluated),
+        *headline(results, evaluated),
         "Written by `uv run z3-rim-light` from Zemax's saved rays (set "
         f"`{results['zemax_set']}`, l_s {results['l_s_um']:g} µm, one seed, 500 000 rays a run, no "
         "Fresnel loss). The checks, tolerances, digitised values and coating factors are "
@@ -354,21 +502,28 @@ def markdown(results: dict[str, Any], evaluated: dict[str, Any]) -> str:
         "(Optimised, percent of the emitted light):",
         "",
         *fig_6b_table(results, transmission),
-        fig_6b_distance(results, transmission),
+        "Fig. 6c minus the paper, in points, with the coating factors:",
         "",
+        *distance_table(evaluated),
+        "How much of the clear rims' light is needed, scaled together at every place, depth and "
+        "layout (steps of 1 %):",
+        "",
+        *robustness_table(evaluated),
         "## Can one treatment of the rims fit both figures?",
         "",
         "Fig. 5b columns: Zemax minus the paper at 1000 µm, l_s 100, in points of the back "
         "aperture's light. The count is over three apertures, two depths and three l_s.",
         "",
         *both_figures_table(evaluated),
+        four_circle_sentence(),
+        "",
         "## Which light it is",
         "",
         "Share (percent) of the off-path light inside the back aperture by the element where the "
         "ray first leaves the imaging path. The objective is the same in every layout.",
         "",
         *leaving_table(results),
-        *which_light(results),
+        *which_light(results, evaluated),
         "## Sensitivities",
         "",
         "Only the checks whose outcome differs from the main table's.",
@@ -383,8 +538,7 @@ def markdown(results: dict[str, Any], evaluated: dict[str, Any]) -> str:
         "## Limits",
         "",
         "- One seed and one scattering length for Fig. 6. All variants share the same rays.",
-        "- The coating factors are for the imaging path at normal incidence; applying them to rim "
-        "light is an assumption. Its Fresnel losses at steep faces are not in the trace.",
+        "- Rim light's Fresnel losses at steep faces are not in the trace.",
         '- Light through the collecting lenses\' rims is not in the variants ("any route" has it).',
         "- Paper values are **digitised** (±1-2 points).",
     ]

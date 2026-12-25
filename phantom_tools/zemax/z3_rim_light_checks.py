@@ -23,13 +23,15 @@ from typing import Any
 from phantom_tools.paper import load_digitised
 from phantom_tools.zemax import z3_fig5b, z3_fig5b_lengths
 from phantom_tools.zemax import z3_layout as layout
-from phantom_tools.zemax.z3_rim_light_layouts import DISC, IMAGING_PATH, SQUARE
+from phantom_tools.zemax.z3_rim_light_layouts import DISC, EVERYTHING, IMAGING_PATH, SQUARE
 from reproduction import acceptance
 
 NOMINAL_L_S_UM = layout.DEFAULT_NOMINAL_L_S
 LENGTHS_RESULTS = z3_fig5b.OUTPUT_FOLDER / "lengths.json"
 THREE_APERTURES_MM = tuple(z3_fig5b_lengths.APERTURE_MM.values())  # Ø17.1, Ø23, Ø38
 VERDICT, COARSE = "verdict", "raycrafter_at_z3_depths"
+SCALED = "scaled"
+ROBUSTNESS_STEPS = 100  # the rim light is scaled in steps of 1 %
 PLACE_KEYS = ("fraction_of_emitted", "se_of_emitted", "fraction_of_oba", "se_of_oba")
 
 
@@ -52,6 +54,11 @@ def evaluable(digitised: dict) -> dict:
         if entry["figure"] != "5a" or entry["l_s_um"] == NOMINAL_L_S_UM
     ]
     return {**digitised, "figures": figures}
+
+
+def kept_lengths() -> list[dict[str, Any]]:
+    """``z3_fig5b_lengths``'s kept Fig. 5b shares, at three scattering lengths and two depths."""
+    return json.loads(LENGTHS_RESULTS.read_text(encoding="utf-8"))["lengths"]
 
 
 def fig_5b_entries(lengths: list[dict[str, Any]], variant: str) -> list[dict[str, Any]]:
@@ -153,11 +160,12 @@ def evaluate(results: dict[str, Any]) -> dict[str, Any]:
     -------
     dict
         ``coated`` and ``uncoated``, each ``{photocathode: {variant: {check: row}}}``; ``controls``
-        (the verdict, and RayCrafter at Z3's depths); ``not_evaluable`` (names of checks).
+        (the verdict, and RayCrafter at Z3's depths); ``not_evaluable`` (names of checks);
+        ``fig_6c_distances`` and ``rim_fraction_needed`` (the functions of those names).
     """
     digitised = load_digitised()
     committed = json.loads(layout.RAYCRAFTER_RESULTS.read_text(encoding="utf-8"))
-    lengths = json.loads(LENGTHS_RESULTS.read_text(encoding="utf-8"))["lengths"]
+    lengths = kept_lengths()
     some = evaluable(digitised)
 
     verdict = by_name(acceptance.acceptance_rows(committed, digitised))
@@ -181,7 +189,92 @@ def evaluate(results: dict[str, Any]) -> dict[str, Any]:
         found["uncoated"][cathode] = {
             variant: by_name(acceptance.every_check(each, some)) for variant, each in sets.items()
         }
+    found["fig_6c_distances"] = fig_6c_distances(results["points"], committed, digitised)
+    found["rim_fraction_needed"] = rim_fraction_needed(results["points"], committed, digitised)
     return found
+
+
+def fig_6c_distances(
+    points: dict[str, dict], committed: dict, digitised: dict
+) -> dict[str, dict[str, dict[str, Any]]]:
+    """Every layout's distance from the paper's Fig. 6c, depth by depth (square, coated).
+
+    Returns
+    -------
+    dict
+        ``{paper curve: {variant: {"differences_points": {depth: model - paper}, "mean_points":
+        mean absolute difference}}}`` for the imaging path and clear rims.
+    """
+    found: dict[str, dict[str, dict[str, Any]]] = {}
+    for variant in (IMAGING_PATH, EVERYTHING):
+        coated = acceptance.primary_results(as_results(points, variant, SQUARE, committed, []))
+        for entry in digitised["figures"]:
+            if entry["figure"] != "6c":
+                continue
+            name = entry["configuration"]
+            design = acceptance.design_for_curve(coated, name)
+            run = acceptance.find_run(coated, design, entry["l_s_um"])
+            compared = acceptance.compare_curve(
+                *acceptance.curve(run, "Detector", "oba"),
+                entry["points"],
+                acceptance.FIG_6C_TOLERANCE,
+            )["points"]
+            differences = {
+                f"{each['depth_um'][0]:g}": each["difference_points"] for each in compared
+            }
+            found.setdefault(name, {})[variant] = {
+                "differences_points": differences,
+                "mean_points": sum(map(abs, differences.values())) / len(differences),
+            }
+    return found
+
+
+def with_scaled_rim_light(points: dict[str, dict], fraction: float) -> dict[str, dict]:
+    """The points with one variant, ``SCALED``: the imaging path plus this fraction of all the rim
+    light, the same at every place, depth and layout (its errors are the imaging path's)."""
+    scaled = {}
+    for key, point in points.items():
+        shares = point["shares"].get(SQUARE, point["shares"][DISC])
+        imaging, clear = (shares[name]["places"] for name in (IMAGING_PATH, EVERYTHING))
+        emitted = {
+            place: entry["fraction_of_emitted"]
+            + fraction * (clear[place]["fraction_of_emitted"] - entry["fraction_of_emitted"])
+            for place, entry in imaging.items()
+        }
+        places = {}
+        for place, entry in imaging.items():
+            places[place] = {**entry, "fraction_of_emitted": emitted[place]}
+            if place != "OFA":
+                places[place]["fraction_of_oba"] = emitted[place] / emitted["OBA"]
+        scaled[key] = {**point, "shares": {DISC: {SCALED: {"places": places}}}}
+    return scaled
+
+
+def rim_fraction_needed(
+    points: dict[str, dict], committed: dict, digitised: dict
+) -> dict[str, dict[str, Any]]:
+    """The smallest fraction of the clear rims' light with which each check it turns passes.
+
+    Returns
+    -------
+    dict
+        ``{check: {"fraction": smallest passing step, "passes_above": whether every larger step up
+        to 1 passes too}}``, for the Fig. 6c and fall checks that fail at 0 and pass at 1.
+    """
+    passed: dict[str, list[bool]] = {}
+    for step in range(ROBUSTNESS_STEPS + 1):
+        scaled = with_scaled_rim_light(points, step / ROBUSTNESS_STEPS)
+        coated = acceptance.primary_results(as_results(scaled, SCALED, SQUARE, committed, []))
+        rows = acceptance.fig_6c_rows(coated, digitised)
+        rows.append(acceptance.optimised_fall_row(coated, digitised))
+        for row in rows:
+            passed.setdefault(row["check"], []).append(row["passed"])
+    return {
+        check: {"fraction": steps.index(True) / ROBUSTNESS_STEPS,
+                "passes_above": all(steps[steps.index(True) :])}
+        for check, steps in passed.items()
+        if steps[-1] and not steps[0]
+    }  # fmt: skip
 
 
 def changed_by_rim_light(rows: dict[str, dict[str, dict]], variant: str) -> dict[str, list[str]]:
@@ -196,7 +289,7 @@ def changed_by_rim_light(rows: dict[str, dict[str, dict]], variant: str) -> dict
 def fig_5b_and_6c(rows: dict[str, dict[str, dict]]) -> list[dict[str, Any]]:
     """For each rim variant, how much of Fig. 5b (Ø17.1, Ø23 and Ø38, two depths, three lengths)
     and how many of Fig. 6c's seven checks it meets: can one treatment do both?"""
-    lengths = json.loads(LENGTHS_RESULTS.read_text(encoding="utf-8"))["lengths"]
+    lengths = kept_lengths()
     found = []
     for counts in z3_fig5b_lengths.variant_counts(lengths):
         checks = [

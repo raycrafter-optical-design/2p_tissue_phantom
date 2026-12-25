@@ -1,15 +1,23 @@
 # Figs 6b and 6c with the light through the objective's lens rims (#123)
 
-**With clear glass rims on the objective's lenses, 6 checks that fail on the imaging path pass:** Fig. 5b Ø38 at 1000 µm, l_s 50 µm; Fig. 5b Ø38 at 1000 µm, l_s 75 µm; Fig. 5b Ø38 at 1000 µm, l_s 100 µm; Fig. 6c Optimised; Fig. 6c Lens 1 only; Optimised relative fall over 0-1000 µm matches the digitised fall.
+Rob decided on 2026-12-25 that the site and the cause table stay as they are and that RayCrafter will not model this light.
 
+**With clear glass rims on the objective's lenses, 6 checks that fail on the imaging path pass:** Fig. 5b Ø38 at 1000 µm, l_s 50 µm; Fig. 5b Ø38 at 1000 µm, l_s 75 µm; Fig. 5b Ø38 at 1000 µm, l_s 100 µm; Fig. 6c Optimised; Fig. 6c Lens 1 only; Optimised relative fall over 0-1000 µm matches the digitised fall. **With black rims these pass:** none.
+
+**What it does not show.** The clear rims are this project's choice; the paper does not say how its rims were treated, and a real objective probably does not pass this light. This is not a verdict: `acceptance.py` and `findings.json` are unchanged.
+
+Against it, and weak points:
+
+- **Fig. 6b moves away from the paper.** Mean distance over the six depths: back aperture 0.6 points on the imaging path, 1.7 with clear rims; detector 0.8 points on the imaging path, 1.1 with clear rims.
+- **Fig. 5b gets worse in the two narrower circles** (1000 µm, l_s 100): Ø17.1 from -10.4 to -16.7 points, Ø23 from -0.5 to -9.5. Rim variants that meet all of Fig. 5b and all of Fig. 6c: none.
+- **Lens 1 only is weak evidence:** on the imaging path it misses its tolerance by only 0.55 points.
+- **The worst cases are at different depths.** Optimised: imaging path +8.7 at 1000 µm, mean distance 6.6; clear rims +1.6 at 200 µm, mean distance 1.0. Lens 1 only: imaging path +6.6 at 1000 µm, mean distance 2.6; clear rims -3.1 at 0 µm, mean distance 1.7 (points).
+- **It needs the square photocathode.** With the round Ø5 mm one and clear rims, Optimised (-12.3 points) and Lens 1 only (-9.0) fail.
+- **The coating factors are an assumption for rim light:** they are the imaging path's, at normal incidence.
 - **Still failing with clear rims:** Fig. 6c Lens 2 only; Fig. 6c HC125; Fig. 6c ordering of the five configurations.
-- **Passing on the imaging path but failing in any rim variant:** none.
-- **Turned to a pass with black rims:** none. The result rests on the rims being clear, which is this project's choice; the paper does not say.
-- **Rim variants that meet all of Fig. 5b and all of Fig. 6c:** none.
-- **Turned to a pass with the Ø5 mm disc instead of the paper's square:** Fig. 5b Ø38 at 1000 µm, l_s 50 µm; Fig. 5b Ø38 at 1000 µm, l_s 75 µm; Fig. 5b Ø38 at 1000 µm, l_s 100 µm; Optimised relative fall over 0-1000 µm matches the digitised fall.
-- 22 of the 30 checks can be evaluated from Zemax's rays.
+- **Passing on the imaging path but failing in any rim variant:** none, of the 22 checks (of 30) that Zemax's rays can evaluate.
 
-**What does not follow.** This does not show that the paper's model had clear rims, nor that a real objective passes this light. It is not a verdict: `acceptance.py` and `findings.json` are unchanged. The Fig. 6c checks pass mainly because rim light raises the back-aperture light that Fig. 6c divides by, not because more light reaches the detector.
+**Why Fig. 6c moves.** The fall in detector / back aperture is entirely the larger back-aperture light, partly cancelled by the rim light that does reach the detector. For Optimised at 1000 µm (no coating factors): 68.4 % on the imaging path, 55.2 % if only the back aperture's light grew, 59.0 % with the rim light at the detector too.
 
 Written by `uv run z3-rim-light` from Zemax's saved rays (set `full`, l_s 97.9 µm, one seed, 500 000 rays a run, no Fresnel loss). The checks, tolerances, digitised values and coating factors are `reproduction/acceptance.py`'s. The imaging path gives the committed Z3 ray counts at every place of all 30 runs, or the script stops.
 
@@ -76,7 +84,28 @@ Against the paper's **digitised** Fig. 6b (±1-2 points), with the coating facto
 | 800 | 11 | 10.54 | 12.46 | 7 | 7.37 | 7.74 |
 | 1000 | 9 | 8.59 | 10.64 | 5 | 5.73 | 6.12 |
 
-Mean distance from the paper: OBA 0.6 points on the imaging path, 1.7 with rims; Detector 0.8 points on the imaging path, 1.1 with rims.
+Fig. 6c minus the paper, in points, with the coating factors:
+
+| Layout | Rims | 0 µm | 200 µm | 400 µm | 600 µm | 800 µm | 1000 µm | Mean distance |
+|---|---|---|---|---|---|---|---|---|
+| Optimised | Imaging path | +4.3 | +5.3 | +6.1 | +7.3 | +8.0 | +8.7 | 6.6 |
+| Optimised | Clear rims (all) | +1.5 | +1.6 | +1.2 | +1.1 | +0.1 | -0.5 | 1.0 |
+| Lens 2 only | Imaging path | +21.4 | +21.0 | +19.4 | +18.5 | +15.8 | +15.6 | 18.6 |
+| Lens 2 only | Clear rims (all) | +17.6 | +16.2 | +13.5 | +11.7 | +8.6 | +8.3 | 12.6 |
+| HC125 | Imaging path | +29.5 | +22.6 | +18.8 | +15.0 | +8.1 | +7.0 | 16.8 |
+| HC125 | Clear rims (all) | +25.6 | +17.8 | +13.2 | +9.1 | +2.2 | +1.4 | 11.6 |
+| Lens 1 only | Imaging path | -1.7 | -0.4 | +0.1 | +2.4 | +4.3 | +6.6 | 2.6 |
+| Lens 1 only | Clear rims (all) | -3.1 | -2.2 | -2.5 | -1.2 | -0.4 | +0.9 | 1.7 |
+| No lenses | Imaging path | -3.2 | +1.5 | +3.4 | +3.1 | +2.2 | +1.9 | 2.5 |
+| No lenses | Clear rims (all) | -3.6 | +0.9 | +2.7 | +2.4 | +1.6 | +1.4 | 2.1 |
+
+How much of the clear rims' light is needed, scaled together at every place, depth and layout (steps of 1 %):
+
+| Check | Smallest share that passes | Passes at every larger share |
+|---|---|---|
+| Fig. 6c Optimised | 26 % | yes |
+| Fig. 6c Lens 1 only | 9 % | yes |
+| Optimised relative fall over 0-1000 µm matches the digitised fall | 18 % | yes |
 
 ## Can one treatment of the rims fit both figures?
 
@@ -90,6 +119,8 @@ Fig. 5b columns: Zemax minus the paper at 1000 µm, l_s 100, in points of the ba
 | No annuli | -11.6 | -2.3 | +6.3 | 11 of 18 | 2 of 7 |
 | Black rims | -10.6 | -0.9 | +7.1 | 11 of 18 | 1 of 7 |
 | Imaging path | -10.4 | -0.5 | +7.4 | 11 of 18 | 1 of 7 |
+
+The count here has three circles; `../fig5b/lengths.md`'s main table has a fourth, at 18°: clear rims 8 of 18 here, 13 of 24 there; imaging path 11 of 18 here, 14 of 24 there.
 
 ## Which light it is
 
@@ -110,7 +141,13 @@ Share (percent) of the off-path light inside the back aperture by the element wh
 
 For Optimised at 1000 µm, 73 % of it first meets a flat annulus, 24 % is first totally reflected at a polished lens cylinder and 3 % first travels beside a lens (at the detector: 58, 42 and 0.2 %). So a barrel removes almost none of it, and black rims nearly all. Its median angle at the back aperture is 14°, against 3° on the imaging path.
 
-The annuli of L8 and L9 face each other across 0.05 mm of air (Ø13.0 to Ø16.1), where a mounted pair would need a seat or spacer. That, and the usual ground or blackened edges, make this light unlikely in a real objective. This is inference: the patent gives no mounts.
+Black rims are not quite the imaging path: rays that pass beside an element and touch no rim stay (229 rays there, which raise the back aperture's light from 10.90 to 10.94 % of the emitted light). Black rims and a barrel together leave the imaging path and at most 1 other ray in a run (in 5 of 30 runs).
+
+**Would a real objective pass this light?** Probably not; this is inference, as the patent gives no mounts.
+
+- The rear annulus of L8 faces L9's across 0.05 mm of air in our model (Ø13.0 to Ø16.1), where a mounted pair would need a seat or spacer. That covers only the light that first leaves there: 26 % of the off-path light at 1000 µm, 53 % at 0 µm, and 0.04 % of what reaches the detector from 1000 µm.
+- Closing that annulus alone removes these passes: Fig. 5b Ø38 at 1000 µm, l_s 50 µm; Fig. 5b Ø38 at 1000 µm, l_s 75 µm; Fig. 5b Ø38 at 1000 µm, l_s 100 µm. These stay: Fig. 6c Optimised; Fig. 6c Lens 1 only; Optimised relative fall over 0-1000 µm matches the digitised fall.
+- For the rest (69 % at 1000 µm first leaves at L4 to L7) there is only the general point that lens edges are normally ground or blackened and seated in mounts.
 
 ## Sensitivities
 
@@ -175,6 +212,6 @@ Only the checks whose outcome differs from the main table's.
 ## Limits
 
 - One seed and one scattering length for Fig. 6. All variants share the same rays.
-- The coating factors are for the imaging path at normal incidence; applying them to rim light is an assumption. Its Fresnel losses at steep faces are not in the trace.
+- Rim light's Fresnel losses at steep faces are not in the trace.
 - Light through the collecting lenses' rims is not in the variants ("any route" has it).
 - Paper values are **digitised** (±1-2 points).

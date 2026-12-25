@@ -1007,6 +1007,8 @@
      "H7422 bore stop (PMT end)": 0.022587268993839837,
      "detector": 0.050308008213552365
     },
+    "past_black_rims_rays": 29,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 18.68067829845984,
     "imaging_path_median_angle_deg": 0.2818552568026587
    }
@@ -1994,6 +1996,8 @@
      "H7422 bore stop (PMT end)": 0.024428546501483163,
      "detector": 0.058628511603559585
     },
+    "past_black_rims_rays": 70,
+    "past_black_rims_and_barrel_rays": 1,
     "median_angle_deg": 14.892776105388274,
     "imaging_path_median_angle_deg": 0.45542488819021215
    }
@@ -2983,6 +2987,8 @@
      "H7422 bore stop (PMT end)": 0.03250034139014065,
      "detector": 0.0705994810869862
     },
+    "past_black_rims_rays": 141,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 14.044292248729256,
     "imaging_path_median_angle_deg": 1.1360831602837962
    }
@@ -3972,6 +3978,8 @@
      "H7422 bore stop (PMT end)": 0.03260617312601532,
      "detector": 0.07809236481782317
     },
+    "past_black_rims_rays": 194,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.756969879785693,
     "imaging_path_median_angle_deg": 1.8657155555456697
    }
@@ -4961,6 +4969,8 @@
      "H7422 bore stop (PMT end)": 0.03945216680294358,
      "detector": 0.08728536385936222
     },
+    "past_black_rims_rays": 235,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.691041745301286,
     "imaging_path_median_angle_deg": 2.5198707665877547
    }
@@ -5951,6 +5961,8 @@
      "H7422 bore stop (PMT end)": 0.04421736223856365,
      "detector": 0.09387833062744723
     },
+    "past_black_rims_rays": 229,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.526397535793173,
     "imaging_path_median_angle_deg": 3.072942226738855
    }
@@ -6850,6 +6862,8 @@
      "H7422 bore stop (window end)": 0.0021474588403722263,
      "detector": 0.0007158196134574087
     },
+    "past_black_rims_rays": 29,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 18.68067829845984,
     "imaging_path_median_angle_deg": 0.2818552568026587
    }
@@ -7749,6 +7763,8 @@
      "H7422 bore stop (window end)": 0.005305039787798408,
      "detector": 0.0024964893119051334
     },
+    "past_black_rims_rays": 70,
+    "past_black_rims_and_barrel_rays": 1,
     "median_angle_deg": 14.892776105388274,
     "imaging_path_median_angle_deg": 0.45542488819021215
    }
@@ -8648,6 +8664,8 @@
      "H7422 bore stop (window end)": 0.006452383797347353,
      "detector": 0.0019118174214362528
     },
+    "past_black_rims_rays": 141,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 14.044292248729256,
     "imaging_path_median_angle_deg": 1.1360831602837962
    }
@@ -9547,6 +9565,8 @@
      "H7422 bore stop (window end)": 0.004657615697155881,
      "detector": 0.0014864730948369834
     },
+    "past_black_rims_rays": 194,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.756969879785693,
     "imaging_path_median_angle_deg": 1.8657155555456697
    }
@@ -10446,6 +10466,8 @@
      "H7422 bore stop (window end)": 0.004271269177126918,
      "detector": 0.0016562064156206415
     },
+    "past_black_rims_rays": 235,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.691041745301286,
     "imaging_path_median_angle_deg": 2.5198707665877547
    }
@@ -11346,6 +11368,8 @@
      "H7422 bore stop (window end)": 0.003492243969788029,
      "detector": 0.0014618695687484773
     },
+    "past_black_rims_rays": 229,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.526397535793173,
     "imaging_path_median_angle_deg": 3.072942226738855
    }
@@ -11658,6 +11682,8 @@
      "Dichroic 1 clear aperture (\u00d823)": 0.7359470949456779,
      "detector": 0.26405290505432216
     },
+    "past_black_rims_rays": 29,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 18.68067829845984,
     "imaging_path_median_angle_deg": 0.2818552568026587
    }
@@ -11971,6 +11997,8 @@
      "Dichroic 1 clear aperture (\u00d823)": 0.6822444041137327,
      "detector": 0.3177555958862674
     },
+    "past_black_rims_rays": 70,
+    "past_black_rims_and_barrel_rays": 1,
     "median_angle_deg": 14.892776105388274,
     "imaging_path_median_angle_deg": 0.45542488819021215
    }
@@ -12284,6 +12312,8 @@
      "Dichroic 1 clear aperture (\u00d823)": 0.6630111948823395,
      "detector": 0.3369888051176605
     },
+    "past_black_rims_rays": 141,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 14.044292248729256,
     "imaging_path_median_angle_deg": 1.1360831602837962
    }
@@ -12597,6 +12627,8 @@
      "Dichroic 1 clear aperture (\u00d823)": 0.6501340482573726,
      "detector": 0.34986595174262736
     },
+    "past_black_rims_rays": 194,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.756969879785693,
     "imaging_path_median_angle_deg": 1.8657155555456697
    }
@@ -12910,6 +12942,8 @@
      "Dichroic 1 clear aperture (\u00d823)": 0.6661582782579224,
      "detector": 0.3338417217420776
     },
+    "past_black_rims_rays": 235,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.691041745301286,
     "imaging_path_median_angle_deg": 2.5198707665877547
    }
@@ -13222,6 +13256,8 @@
      "Dichroic 1 clear aperture (\u00d823)": 0.6689130262427654,
      "detector": 0.3310869737572346
     },
+    "past_black_rims_rays": 229,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.526397535793173,
     "imaging_path_median_angle_deg": 3.072942226738855
    }
@@ -14117,6 +14153,8 @@
      "H7422 bore stop (window end)": 0.0009289363678588017,
      "H7422 bore stop (PMT end)": 0.00023223409196470042
     },
+    "past_black_rims_rays": 28,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 18.620832347994906,
     "imaging_path_median_angle_deg": 0.2818552568026587
    }
@@ -15012,6 +15050,8 @@
      "H7422 bore stop (window end)": 0.0017817371937639199,
      "H7422 bore stop (PMT end)": 0.00014847809948032666
     },
+    "past_black_rims_rays": 59,
+    "past_black_rims_and_barrel_rays": 1,
     "median_angle_deg": 14.923718411209924,
     "imaging_path_median_angle_deg": 0.45542488819021215
    }
@@ -15908,6 +15948,8 @@
      "H7422 bore stop (PMT end)": 0.00022204951704230043,
      "detector": 0.00033307427556345063
     },
+    "past_black_rims_rays": 137,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 14.049181758273248,
     "imaging_path_median_angle_deg": 1.1371161537703147
    }
@@ -16806,6 +16848,8 @@
      "H7422 bore stop (window end)": 0.0023032983231988206,
      "detector": 9.213193292795283e-05
     },
+    "past_black_rims_rays": 197,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.814375263111929,
     "imaging_path_median_angle_deg": 1.8596216703467858
    }
@@ -17702,6 +17746,8 @@
      "H7422 bore stop (PMT end)": 0.00024519820187985286,
      "detector": 0.00032693093583980383
     },
+    "past_black_rims_rays": 243,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.625547323195066,
     "imaging_path_median_angle_deg": 2.5112729044772464
    }
@@ -18598,6 +18644,8 @@
      "H7422 bore stop (PMT end)": 0.0001539882968894364,
      "detector": 0.0009239297813366184
     },
+    "past_black_rims_rays": 232,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.546751021135371,
     "imaging_path_median_angle_deg": 3.069819055314775
    }
@@ -19412,6 +19460,8 @@
      "H7422 bore stop (PMT end)": 0.0002332089552238806,
      "detector": 0.0011660447761194029
     },
+    "past_black_rims_rays": 29,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 19.033395679527203,
     "imaging_path_median_angle_deg": 0.2818552568026587
    }
@@ -20226,6 +20276,8 @@
      "H7422 bore stop (PMT end)": 0.00014863258026159333,
      "detector": 0.00044589774078478004
     },
+    "past_black_rims_rays": 68,
+    "past_black_rims_and_barrel_rays": 1,
     "median_angle_deg": 14.887818972156156,
     "imaging_path_median_angle_deg": 0.4549950369545849
    }
@@ -21040,6 +21092,8 @@
      "H7422 bore stop (PMT end)": 0.00011081560283687943,
      "detector": 0.0009973404255319148
     },
+    "past_black_rims_rays": 139,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 14.0402598017582,
     "imaging_path_median_angle_deg": 1.1348768129926887
    }
@@ -21854,6 +21908,8 @@
      "H7422 bore stop (PMT end)": 0.0003691739732348869,
      "detector": 0.0022150438394093214
     },
+    "past_black_rims_rays": 195,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.756969879785693,
     "imaging_path_median_angle_deg": 1.8651910045354991
    }
@@ -22667,6 +22723,8 @@
      "H7422 bore stop (PMT end)": 0.0004926108374384236,
      "detector": 0.0018883415435139573
     },
+    "past_black_rims_rays": 235,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.691041745301286,
     "imaging_path_median_angle_deg": 2.5198707665877547
    }
@@ -23482,6 +23540,8 @@
      "H7422 bore stop (PMT end)": 0.0008475229216426535,
      "detector": 0.0018491409199476077
     },
+    "past_black_rims_rays": 229,
+    "past_black_rims_and_barrel_rays": 0,
     "median_angle_deg": 13.526397535793173,
     "imaging_path_median_angle_deg": 3.072942226738855
    }

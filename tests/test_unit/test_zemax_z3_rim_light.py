@@ -129,18 +129,28 @@ def test_the_share_is_of_the_variant_s_own_back_aperture_light():
     assert alone["Detector"]["se_of_oba"] == pytest.approx((0.5 * 0.5 / 2) ** 0.5)  # binomial
 
 
-def write_run(folder, detector_rays=1):
+MIRROR = 4  # an object that is no lens, to turn ray 9 round
+# Ray 9 crosses the OBA's plane at 3.3 mm, just outside its 3.0, and still lands on the detector
+JUST_OUTSIDE = [START, (1.0, 0, 1, A, TRANSMITTED), (2, 0, 1.4, A, TRANSMITTED),
+                (3.3, 0, OBA_Z_MM - 1, MIRROR, TRANSMITTED), (3.3, 0, OBA_Z_MM + 1, MIRROR, TRANSMITTED),
+                (0, 0, 20, END, TERMINATED)]  # fmt: skip
+RUN_RAYS = {**LENS_RAYS, 9: JUST_OUTSIDE}
+
+
+def write_run(folder, detector_rays=1, rays=RUN_RAYS):
     """A whole run in Z3's files, from the hand-made rays (ray 1 is the only imaging-path one)."""
-    segments = segments_of(LENS_RAYS)
+    segments = segments_of(rays)
     surfaces = [Surface.from_dict(each) for each in SURFACES]
     found = follow_all(segments["ray_number"], segments, surfaces)
     sequential = {place: int((found.progress > last).sum()) for place, last in PLACES.items()}
     sequential["Detector"] = detector_rays
+    disc = {"lenses": LENSES, "surfaces": SURFACES, "places": PLACES,
+            "photocathode": {"z_mm": 20.0, "diameter_mm": 3.1}}  # fmt: skip
     meta = {
         "rays_launched": 100,
         "source_power_w": 2e-4,  # 2e-6 a ray
-        "places": {place: {"rays": rays} for place, rays in sequential.items()},
-        "configuration_at_depth": {"lenses": LENSES, "surfaces": SURFACES, "places": PLACES},
+        "places": {place: {"rays": count} for place, count in sequential.items()},
+        "configuration_at_depth": disc,
     }
     folder.mkdir(parents=True)
     (folder / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
@@ -151,9 +161,13 @@ def write_run(folder, detector_rays=1):
         progress=found.progress,
         power_w=found.power,
     )
+    return disc
 
 
-def test_a_whole_run_gives_the_shares_counted_by_hand(tmp_path):
+def test_a_whole_run_gives_the_shares_counted_by_hand(tmp_path, monkeypatch):
+    """A's back annulus (surface 1, rays 2 and 7) stands in for the back of L8. Ray 9 is outside
+    the OBA, so no variant has it."""
+    monkeypatch.setattr(z3_fig5b, "L8_REAR_SURFACE", 1)
     write_run(tmp_path / "run")
     point = layout.GridPoint("hc125", 0)
     found = rim_light.rim_light_point(tmp_path / "run", point, {}, None)
@@ -162,15 +176,17 @@ def test_a_whole_run_gives_the_shares_counted_by_hand(tmp_path):
     assert rays == {
         "everything": (8, 4),
         "not_beside": (5, 4),  # without 4, 5 and 8
-        "not_l8_rear": (8, 4),
+        "not_l8_rear": (6, 3),  # without 2 and 7
         "no_annuli": (6, 3),  # without 2 and 7
         "no_rims": (4, 2),  # 1, 5, 6, 8
         "imaging_path": (1, 1),
     }
     assert places["everything"]["OBA"]["fraction_of_emitted"] == pytest.approx(0.08)
-    assert {each["OFA"]["rays"] for each in places.values()} == {8}
+    assert {each["OFA"]["rays"] for each in places.values()} == {9}
     assert found["off_path"]["at_oba"]["rays"] == 7
     assert found["off_path"]["at_detector"]["rays"] == 3
+    assert found["off_path"]["past_black_rims_rays"] == 3  # 5, 6 and 8
+    assert found["off_path"]["past_black_rims_and_barrel_rays"] == 1  # 6: reflected at clear faces
     assert sum(found["off_path"]["first_missed_element"].values()) == pytest.approx(1.0)
     assert found["off_path"]["stopped_behind_oba_at"] == pytest.approx({"later aperture": 1.0})
 
@@ -179,6 +195,52 @@ def test_a_run_whose_imaging_path_is_not_the_committed_one_is_refused(tmp_path):
     write_run(tmp_path / "run", detector_rays=2)
     with pytest.raises(RuntimeError, match="imaging-path rays"):
         rim_light.rim_light_point(tmp_path / "run", layout.GridPoint("hc125", 0), {}, None)
+
+
+def test_the_square_photocathode_has_its_own_opening_and_its_own_rays(tmp_path):
+    """The square (half-width 1.4) against the disc (radius 1.55): ray 2, at x 1.5, is only on the
+    disc, and rays 3 and 4, at (1.15, 1.15), only in the square's corner. Both ways of counting
+    must see that: through every opening, and by any route."""
+
+    def straight_up(x, y):
+        faces = [(x, y, z, lens, TRANSMITTED) for z, lens in ((1, A), (2, A), (3, 6), (4, 6),
+                                                              (5, 7), (6, 7))]  # fmt: skip
+        return [START, *faces, (x, y, 20, END, TERMINATED)]
+
+    rays = {
+        1: straight_up(0.5, 0.0),
+        2: straight_up(1.5, 0.0),
+        3: straight_up(1.15, 1.15),
+        4: straight_up(1.15, 1.15),
+    }
+    disc = write_run(tmp_path / "run", rays=rays)
+    opening = {
+        **SURFACES[-1],
+        "semi_aperture_mm": None,
+        "half_width_mm": 1.4,
+        "half_height_mm": 1.4,
+    }
+    square = {**disc, "surfaces": [*SURFACES[:-1], opening],
+              "photocathode": {"z_mm": 20.0, "width_mm": 2.8, "height_mm": 2.8}}  # fmt: skip
+    geometry = {"refocus_mm_per_mm_depth": 1.0, "configurations": {"optimised": square}}
+    point = layout.GridPoint("optimised", 0)
+    shares = rim_light.rim_light_point(tmp_path / "run", point, geometry, 1)["shares"]
+    counted = {
+        name: each["everything"]["places"]["Detector"]["rays"] for name, each in shares.items()
+    }
+    any_route = {
+        name: each["everything"]["any_route"]["fraction_of_oba"] for name, each in shares.items()
+    }
+    assert counted == {"disc": 2, "square": 3}
+    assert any_route == pytest.approx({"disc": 2 / 4, "square": 3 / 4})
+
+
+def test_the_surface_called_l8_s_rear_is_the_one_with_that_annulus():
+    optimised = layout.load_geometry()["configurations"]["optimised"]
+    number = z3_fig5b.L8_REAR_SURFACE
+    assert z3_fig5b.paths.surface_label(number, optimised["surfaces"]) == "Olympus L8 face 3 of 3"
+    lens = next(each for each in optimised["lenses"] if each["label"] == "Olympus L8: SSL2")
+    assert lens["clear_2_mm"] < lens["edge_mm"]
 
 
 def test_the_gap_between_two_flat_rims():
@@ -246,6 +308,34 @@ def test_which_checks_a_variant_turns():
     assert found == {"now_pass": ["b"], "now_fail": ["a"]}
 
 
+def test_scaled_rim_light_runs_from_the_imaging_path_to_clear_rims(committed):
+    """At 0 and 1 the scaled ratio is the traced one; half of it is worked out by hand here."""
+    shares = committed["points"]["optimised/1000"]["shares"]["square"]
+    imaging, clear = (shares[name]["places"] for name in ("imaging_path", "everything"))
+
+    def ratio(fraction):
+        points = checks.with_scaled_rim_light(committed["points"], fraction)
+        places = points["optimised/1000"]["shares"]["disc"][checks.SCALED]["places"]
+        return places["Detector"]["fraction_of_oba"]
+
+    assert ratio(0.0) == pytest.approx(imaging["Detector"]["fraction_of_oba"])
+    assert ratio(1.0) == pytest.approx(clear["Detector"]["fraction_of_oba"])
+    detector, oba = (
+        imaging[place]["fraction_of_emitted"] + clear[place]["fraction_of_emitted"]
+        for place in ("Detector", "OBA")
+    )
+    assert ratio(0.5) == pytest.approx(detector / oba)
+
+
+def test_the_distances_agree_with_the_checks(evaluated):
+    """The largest of a layout's per-depth differences is its check's worst difference."""
+    for name, variants in evaluated["fig_6c_distances"].items():
+        for variant, found in variants.items():
+            row = evaluated["coated"]["square"][variant][f"Fig. 6c {name}"]
+            worst = max(found["differences_points"].values(), key=abs)
+            assert worst == pytest.approx(row["worst_difference_points"])
+
+
 def test_the_committed_report_is_that_of_the_committed_shares(committed, evaluated):
     again = json.loads(json.dumps(checks.evaluate(committed)))
     assert again == evaluated
@@ -253,9 +343,11 @@ def test_the_committed_report_is_that_of_the_committed_shares(committed, evaluat
     assert text == report.markdown(committed, evaluated)
 
 
-def test_what_the_report_says_in_words_holds_in_its_numbers(committed):
-    """The sentences that are not built from the numbers: the ratio falls mainly because the OBA's
-    light grows, a barrel removes almost none of the rim light, and black rims nearly all."""
+def test_what_the_report_says_in_words_holds_in_its_numbers(committed, evaluated):
+    """The sentences that are not built from the numbers: rim light only ever adds to the
+    detector (so the ratio's fall is all the OBA's), a barrel removes almost none of the rim light,
+    black rims nearly all, and the two together all but a ray. Fig. 6b and the narrow circles of
+    Fig. 5b get worse, and each worst case is at another depth."""
     for entry in committed["points"].values():
         shares = entry["shares"].get("square", entry["shares"]["disc"])
         oba = {name: each["places"]["OBA"]["fraction_of_emitted"] for name, each in shares.items()}
@@ -266,7 +358,19 @@ def test_what_the_report_says_in_words_holds_in_its_numbers(committed):
             shares[name]["places"]["Detector"]["fraction_of_emitted"]
             for name in ("imaging_path", "everything")
         ]
-        assert gained[1] - gained[0] < 0.25 * extra
+        assert gained[1] >= gained[0]
+        assert entry["off_path"]["past_black_rims_and_barrel_rays"] <= 1
+    before, after = (report.fig_5b_differences(name) for name in ("imaging_path", "everything"))
+    assert abs(after[0]) > abs(before[0]) and abs(after[1]) > abs(before[1])
+    for imaging, clear in report.fig_6b_means(committed).values():
+        assert clear > imaging
+    for check in (report.OPTIMISED, report.LENS_1_ONLY):
+        depths = [
+            evaluated["coated"]["square"][name][check]["worst_at_depth_um"]
+            for name in ("imaging_path", "everything")
+        ]
+        assert depths[0] != depths[1]
+        assert not evaluated["coated"]["disc"]["everything"][check]["passed"]
 
 
 def test_missing_ray_files_and_reference_output(tmp_path):

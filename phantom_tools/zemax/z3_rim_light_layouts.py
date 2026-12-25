@@ -298,6 +298,9 @@ def rim_light_point(
     power = crossings.power_w
     angles = np.degrees(np.arccos(np.clip(crossings.N, -1.0, 1.0)))
     lost = off_path & (progress[main] < len(surfaces))
+    # past black rims without a barrel: beside an element, touching no rim
+    past_black_rims = variants["no_rims"] & ~sequential
+    past_both = past_black_rims & ~events.ever_beside
     return {
         "configuration": point.configuration,
         "depth_um": point.depth_um,
@@ -310,6 +313,8 @@ def rim_light_point(
                 saved_progress[off_path], power[off_path], surfaces
             ),
             "stopped_behind_oba_at": leaving_shares(progress[main][lost], power[lost], surfaces),
+            "past_black_rims_rays": int(past_black_rims.sum()),
+            "past_black_rims_and_barrel_rays": int(past_both.sum()),
             "median_angle_deg": float(np.median(angles[off_path])),
             "imaging_path_median_angle_deg": float(np.median(angles[sequential])),
         },
