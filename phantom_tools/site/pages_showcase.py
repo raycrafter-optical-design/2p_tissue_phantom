@@ -504,28 +504,14 @@ def evidence_cards(numbers: dict) -> str:
     )
 
 
-# Written by #74's work; until it is on main, the simple model is listed as not yet compared
-SIMPLE_MODEL_COMPARISON = "simple_model/results/comparison.json"
-
-
-def limits_strip(context: SiteContext) -> str:
+def limits_strip() -> str:
     """What the model does not yet do, in a few words each."""
-    if context.path(SIMPLE_MODEL_COMPARISON).exists():
-        simple_model = (
-            "How a simple model of the scattered light (ballistic light plus a uniform glow) "
-            f'compares: <a href="simple_model.html">Simple model</a> ({issue_link(74)}).'
-        )
-    else:
-        simple_model = (
-            f"Not yet compared with a simple model of scattered light ({issue_link(74)})."
-        )
     items = (
         "The screenshots are focused at the tissue top, as saved.",
         "No coating or glass loss inside the objective in the screenshots: "
         f"shares behind it read a few points high ({issue_link(45)}, {issue_link(73)}).",
         f"Tissue properties are for 520 nm only ({issue_link(37)}).",
         "Trust differences between designs more than absolute percentages.",
-        simple_model,
         "In RayCrafter the phantom is a beta, on the <code>dev</code> branch.",
     )
     return (
@@ -574,7 +560,7 @@ def showcase_sections(context: SiteContext) -> str:
             "Zemax OpticStudio computes, in every scene compared (Z1–Z3). Against the paper itself "
             "the light reaching the objective matches; the whole path behind it does not yet (red card).</p>"
             + evidence_cards(numbers)
-            + limits_strip(context)
+            + limits_strip()
             + "</section>",
         ]
     )

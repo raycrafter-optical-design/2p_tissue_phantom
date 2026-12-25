@@ -318,7 +318,7 @@ def run_all(
     """Every task, in parallel processes.
 
     With ``depths_um`` only those depths run, for the l_s 97.90 µm phantom alone (the one the
-    simple-model page reads), with the same photons, replicates and seed as the full run."""
+    simple model's comparison reads), with the same photons, replicates and seed as the full run."""
     started = time.perf_counter()
     photons = PHOTONS_QUICK if quick else PHOTONS_FULL
     reference = replace(NON_SCATTERING, wavelength_nm=designs.WAVELENGTH_NM)

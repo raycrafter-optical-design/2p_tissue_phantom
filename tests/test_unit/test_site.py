@@ -272,6 +272,10 @@ def test_site_builds_from_the_repository_with_no_broken_links(tmp_path):
     # removed from the site (#112): they are not to come back
     assert 'id="where-we-are"' not in landing and 'id="at-a-glance"' not in landing
     assert "user collection paths" not in landing and "user-design" not in landing
+    # nor is the simple model, on any page (#127)
+    assert not (tmp_path / "docs" / "simple_model.html").exists()
+    for page in written:
+        assert "simple model" not in page.read_text(encoding="utf-8").lower(), page.name
 
 
 def test_committed_site_has_every_page_in_the_bar():

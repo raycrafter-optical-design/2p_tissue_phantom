@@ -12,6 +12,7 @@ import pytest
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 from scipy.special import expn
 
+from phantom_tools.site.context import SiteContext
 from phantom_tools.site.pages_simple_model import (
     COMPARISON_FILE,
     FIG_6C,
@@ -25,6 +26,7 @@ from phantom_tools.site.pages_simple_model import (
     require_radii,
     require_same_detectors,
     set_summary,
+    simple_model_page,
     size_rows,
     sizes_text,
     summary_rows,
@@ -504,3 +506,28 @@ def test_table_headers_are_not_put_in_capitals():
     css = (ROOT / "phantom_tools/site/style.css").read_text(encoding="utf-8")
     rules = [line for line in css.splitlines() if line.startswith("th {")]
     assert "text-transform: none" in rules[-1]
+
+
+def test_the_page_kept_off_the_site_still_builds(tmp_path):
+    """Every sentence's guard runs against the committed comparison."""
+    page = simple_model_page(SiteContext.for_repository(ROOT, tmp_path))
+    assert "at the emitter sizes in use" in page.body
+
+
+def test_the_table_in_the_agent_docs_matches_the_comparison():
+    sets = json.loads((ROOT / COMPARISON_FILE).read_text(encoding="utf-8"))["sets"]
+    text = (ROOT / "agent_docs/off_the_site.md").read_text(encoding="utf-8")
+    section = text.split("## The simple model\n")[1].split("\n## ")[0]
+    written = [line for line in section.splitlines() if line.startswith("| Ø")]
+    expected = []
+    for name, row in zip(user_sets(sets), size_rows(sets), strict=True):
+        summary = set_summary(sets[name])
+        cells = (
+            row[0].replace("\u00a0", " "),
+            f"{summary['same_best']} of {summary['depths']}",
+            row[3],
+            f"{summary['simple_rises']} of {summary['rows']}",
+            f"{summary['ratio_low']:.2f}–{summary['ratio_high']:.2f}",
+        )
+        expected.append(f"| {' | '.join(cells)} |")
+    assert written == expected

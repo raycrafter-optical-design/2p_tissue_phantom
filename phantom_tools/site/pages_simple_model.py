@@ -1,6 +1,9 @@
 """The simple-model page (issue #74): what the full Monte Carlo adds over a simple model of the
 scattered light, from ``simple_model/results/comparison.json`` and ``simple_model/plots/``.
 
+Not built into the site (Rob, 2026-12-25): the result is in ``agent_docs/off_the_site.md``. The
+builder and its tests are kept, so the sentences are still checked against the numbers.
+
 The headings and sentences state outcomes. If a new comparison no longer supports one, the site does
 not build (``_require``), as for the reproduction's headline text.
 """
