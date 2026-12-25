@@ -3,7 +3,8 @@
 Reads the simple model's ``simple_model/results/simple_<mode>.json`` and the full model's
 results for the same rows (``user_designs/results/wp7_full.json`` for WP7,
 ``reproduction/results/zinter_levene_full.json`` for Fig. 6c, at l_s 97.90 µm), with the 100 µm
-depth from the extra runs (``*_extra_100um.json``). Only the depths of ``PAGE_DEPTHS_UM`` are
+depth from the extra runs (``*_extra_100um.json``) and the emitters of Ø1.0 and Ø1.5 mm from
+``simple_model.score_sizes`` (``*_typical_sizes.json``, #127). Only the depths of ``PAGE_DEPTHS_UM`` are
 compared: the page is about scattering tissue above the emitter, so 0 µm stays in the JSON files
 and out of the comparison. The quantity compared is the light on the detector per light emitted. Writes
 ``simple_model/results/comparison.json`` and the figures in ``simple_model/plots/``.
@@ -27,7 +28,7 @@ import numpy as np  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 
-from simple_model import score  # noqa: E402
+from simple_model import score, score_sizes  # noqa: E402
 from simple_model.labels import emitter_label, set_label, split_row  # noqa: E402
 from user_designs import report as wp7_report  # noqa: E402
 
@@ -87,6 +88,33 @@ def merge_wp7(base: dict, extra: dict) -> dict:
                         run["designs"][design][variant].sort(key=lambda each: each["depth_um"])
     merged["depths_um"] = sorted(base["depths_um"] + extra["depths_um"])
     return merged
+
+
+def add_sizes(simple: dict, wp7_full: dict, simple_sizes: dict, full_sizes: dict) -> tuple:
+    """The simple and the full WP7 results with the emitter sizes of ``score_sizes`` added, the
+    WP7 sets from the largest emitter to the smallest and the Fig. 6c layouts last.
+
+    Raises
+    ------
+    ValueError
+        If the added sizes were not run as the others were (RayCrafter commit, photons,
+        replicates, seed, phantom, depths), or a size is there twice.
+    """
+    for base, added in ((simple, simple_sizes), (wp7_full, full_sizes)):
+        for key in ("raycrafter_pin", "photons_per_depth", "replicates", "seed", "depths_um"):
+            if base[key] != added[key]:
+                raise ValueError(f"the added sizes differ in {key}: {added[key]}, not {base[key]}")
+    phantoms = [run["phantom"] for run in wp7_full["runs"]]
+    if simple["phantom"] != simple_sizes["phantom"] or full_sizes["phantom"] not in phantoms:
+        raise ValueError("the added sizes have another phantom")
+    if set(simple["sets"]) & set(simple_sizes["sets"]):
+        raise ValueError("an added size is already in the results")
+
+    sets = {**simple["sets"], **simple_sizes["sets"]}
+    by_size = sorted(sets, key=lambda name: -(sets[name]["radius_um"] or 0.0))
+    checks = {**simple["glow_check"], **simple_sizes["glow_check"]}
+    merged = {**simple, "sets": {name: sets[name] for name in by_size}, "glow_check": checks}
+    return merged, {**wp7_full, "runs": wp7_full["runs"] + full_sizes["runs"]}
 
 
 def page_depths_only(simple: dict) -> dict:
@@ -184,6 +212,18 @@ def pick_within_noise(rows: dict, full_best: str, simple_best: str, index: int) 
     return bool(difference <= SEPARATION_SE * error)
 
 
+def shortfall_error(rows: dict, full_best: str, simple_best: str, index: int) -> float:
+    """The standard error of the light lost by the simple model's pick (``pick_shortfall``), from
+    the full model's errors of the two rows, taken as independent."""
+    if full_best == simple_best:
+        return 0.0
+    best, pick = rows[full_best], rows[simple_best]
+    kept = pick["full"][index] / best["full"][index]
+    return kept * math.hypot(
+        best["full_se"][index] / best["full"][index], pick["full_se"][index] / pick["full"][index]
+    )
+
+
 def relative_fall(values: list[float]) -> float:
     """The relative fall from the first depth (100 µm) to the last (1000 µm)."""
     return (values[0] - values[-1]) / values[0] if values[0] else math.nan
@@ -228,6 +268,7 @@ def compare_set(simple_rows: dict, full_rows: dict, depths_um: list[float]) -> d
                 "simple_best": simple_best,
                 # What picking the simple model's best costs, by the full model
                 "pick_shortfall": 1.0 - rows[simple_best]["full"][index] / max(full_values),
+                "pick_shortfall_se": shortfall_error(rows, full_best, simple_best, index),
                 # The simple model's pick is as good as the full model's best, within noise
                 "pick_within_noise": pick_within_noise(rows, full_best, simple_best, index),
                 # Rows the simple model cannot tell from its best (``simple_pick``)
@@ -324,6 +365,12 @@ def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
             "simple": f"simple_model/results/simple_{simple['mode']}_extra_100um.json",
             "WP7 full": "user_designs/results/wp7_full_extra_100um.json",
             "Fig. 6c full": "100 µm is in the full run itself",
+        },
+        "typical_sizes": {
+            "note": "The emitters of radius 0.5 and 0.75 mm were run on their own (#127), with the "
+            "same settings, project files and RayCrafter commit as the other two sizes.",
+            "simple": f"simple_model/results/simple_{simple['mode']}_typical_sizes.json",
+            "WP7 full": "user_designs/results/wp7_full_typical_sizes.json",
         },
         "full": {"WP7": WP7_FULL, FIG_6C: FIG_6C_FULL},
         "raycrafter_pins": {
@@ -461,13 +508,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--quick", action="store_true", help="compare the quick simple run")
     options = parser.parse_args(argv)
     simple = json.loads(score.results_path(options.quick).read_text())
-    simple = page_depths_only(
-        merge_simple(simple, json.loads(extra_path(score.results_path(options.quick)).read_text()))
+    simple = merge_simple(
+        simple, json.loads(extra_path(score.results_path(options.quick)).read_text())
     )
     wp7_path = REPOSITORY / WP7_FULL
     wp7_full = merge_wp7(
         json.loads(wp7_path.read_text()), json.loads(extra_path(wp7_path).read_text())
     )
+    simple_sizes = json.loads(score_sizes.results_paths(options.quick)[1].read_text())
+    full_sizes = json.loads(score_sizes.results_paths(quick=False)[0].read_text())
+    simple, wp7_full = add_sizes(simple, wp7_full, simple_sizes, full_sizes)
+    simple = page_depths_only(simple)
     fig_6c_full = json.loads((REPOSITORY / FIG_6C_FULL).read_text())
     comparison = compare(simple, wp7_full, fig_6c_full)
     COMPARISON.write_text(json.dumps(comparison, indent=1) + "\n", encoding="utf-8")
