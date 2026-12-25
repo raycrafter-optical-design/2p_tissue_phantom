@@ -881,3 +881,23 @@ lenses" as every air-glass face of the objective, and confirmed it.
 it ended on 14 December (2026-12-08, Z2 and Z3 cuts); what they cut for that reason can be run. Z3 of
 the other three layouts and at l_s 50 and 75 was run the same day (#111).
 **What it opens:** repeating Z2 and Z3 with the square photocathode, which no Zemax run has yet.
+
+## 2026-12-25: How Z3 traces the square photocathode (#111; agent's choice)
+**Decision (agent):** `--cathode square` makes the detector on the image plane the 5 x 5 mm square
+itself (half-widths 2.5 mm, sides along x and y, as RayCrafter's rectangle), with the wide absorbing
+plane 1 mm behind it. The square is also applied to the ray paths, as every other opening is, and a run
+fails if the two disagree for more than 0.1 % of the rays in the square. It has its own geometry,
+RayCrafter values and sets (`full_square`). The test is Z3's, max(4 x combined SE, 0.5 points). The
+disc's scene is unchanged.
+**Why:** for the disc the detector is only the wide plane, and the opening is applied to the paths
+alone. Doing the same for the square would trace the same scene with the same seed again and test
+nothing new in Zemax. The plane is not coincident with the square, so nothing rests on which object
+governs a shared face. The 0.1 % is for rays within rounding of an edge.
+**Evidence without a new run:** the square applied to the rays Zemax traced with the disc scene
+(`z3_square_from_disc.py`, `comparison/square_on_disc_rays/`) agrees with RayCrafter's square at all 24
+points, to within 0.1 points. Zemax's own square detector object is not in that, so two runs are asked
+for (Optimised, 0 and 1000 µm), not 24: the others would retrace the same rays with the same seed.
+**Z2 is not repeated for the square:** Zemax never sees the photocathode there. RayCrafter writes the
+same `design.zmx` text for designs 0 and 13, and for 1 and 14, and the detector is applied afterwards,
+on the Mac, to where each ray lands.
+**Status:** the scene with the square detector has not been run in Zemax.

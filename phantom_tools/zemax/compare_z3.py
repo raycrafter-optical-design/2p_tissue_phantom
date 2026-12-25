@@ -10,6 +10,11 @@ and kept in ``zemax_runs/z3_end_to_end/raycrafter_no_fresnel.json`` (committed, 
 script can print it beside its own numbers; ``--rerun-raycrafter`` runs it again).
 WP5's own results (``fresnel=True``) are shown beside it, not tested.
 
+**The photocathode** follows the set's name: a set with ``square`` in it (``full_square``, #111) is
+compared with RayCrafter's designs with the 5 x 5 mm photocathode, whose values are in
+``raycrafter_no_fresnel_square.json`` (``--write-raycrafter --cathode square`` makes it), and all
+four layouts that have it are expected. Any other set has the round one.
+
 **The test** is Z1's (log.md, 2026-12-07), applied to each place's share of the emitted light:
 ``|RayCrafter - Zemax| <= max(4 x combined SE, 0.5 points)`` (``compare_stats.fraction_verdict``).
 A point passes when every place passes; the set passes when every expected point is there and
@@ -91,7 +96,9 @@ def zemax_set(set_folder: Path, recompute: bool = False) -> dict[tuple[str, int]
 # --- RayCrafter -----------------------------------------------------------------------------------
 
 
-def raycrafter_side(points: list[tuple[str, int]]) -> dict[str, Any]:
+def raycrafter_side(
+    points: list[tuple[str, int]], cathode: str = layout.DEFAULT_CATHODE
+) -> dict[str, Any]:
     """RayCrafter's WP5 set-up with ``fresnel=False`` at each (configuration, depth)."""
     from raycrafter import Bench  # noqa: PLC0415
     from raycrafter.core import scattered_collection  # noqa: PLC0415
@@ -108,7 +115,7 @@ def raycrafter_side(points: list[tuple[str, int]]) -> dict[str, Any]:
     bench = Bench.from_project(design.PROJECT_FILE)
     results: dict[str, Any] = {}
     for configuration, depth in points:
-        bench.choose_design(layout.CONFIGURATIONS[configuration])
+        bench.choose_design(layout.configurations_with(cathode)[configuration])
         state = reproduce.state_at(bench.state(), float(depth), "in_focus")
         result = scattered_collection.compute_scattered_collection(
             state,
@@ -147,12 +154,15 @@ def write_raycrafter(raycrafter: dict[str, Any], path: Path = layout.RAYCRAFTER_
     path.write_text(json.dumps(raycrafter, indent=1) + "\n", encoding="utf-8")
 
 
-def all_points() -> list[tuple[str, int]]:
-    """Every configuration at every depth of the grid."""
-    return [(p.configuration, p.depth_um) for p in layout.grid_points(layout.CONFIGURATIONS)]
+def all_points(cathode: str = layout.DEFAULT_CATHODE) -> list[tuple[str, int]]:
+    """Every configuration with this photocathode at every depth of the grid."""
+    points = layout.grid_points(layout.configurations_with(cathode), cathode=cathode)
+    return [(point.configuration, point.depth_um) for point in points]
 
 
-def wp5_values(configuration: str, depth: int) -> dict[str, float]:
+def wp5_values(
+    configuration: str, depth: int, cathode: str = layout.DEFAULT_CATHODE
+) -> dict[str, float]:
     """WP5's own share of the emitted light at each place (fresnel=True), or {}."""
     try:
         runs = [
@@ -162,7 +172,7 @@ def wp5_values(configuration: str, depth: int) -> dict[str, float]:
         ]
     except OSError:
         return {}
-    design = layout.CONFIGURATIONS[configuration]
+    design = layout.configurations_with(cathode)[configuration]
     for run in runs:
         if run["design"] == design and abs(run["l_s_um"] - layout.SCATTERING_LENGTH_UM) < 0.01:
             if float(depth) in run["depths_um"]:
@@ -231,6 +241,7 @@ def compare_set(
     zemax: dict[tuple[str, int], dict],
     raycrafter: dict[str, Any],
     expected: list[tuple[str, int]],
+    cathode: str = layout.DEFAULT_CATHODE,
 ) -> dict[str, Any]:
     """Every expected point: its verdict, the WP5 and paper values beside it, and the set's."""
     points = {}
@@ -249,6 +260,9 @@ def compare_set(
                 error=f"run with --water-top {found['meta'].get('water_top')}, not "
                 f"{WATER_TOP_COMPARED}: a diagnostic, not comparable with RayCrafter (no verdict)",
             )
+        elif found["meta"].get("photocathode", layout.DEFAULT_CATHODE) != cathode:
+            # runs from before #111 do not say: they all had the round one
+            entry.update(status="ERROR", error=f"not run with the {cathode} photocathode")
         else:
             ours = raycrafter["results"][key]
             entry.update(compare_point(found, ours))
@@ -258,7 +272,7 @@ def compare_set(
                 "raycrafter_no_fresnel": ratio(ours["places"]),
                 "paper_digitised": paper_values(configuration, curve, depth).get("Detector / OBA"),
             }
-            entry["wp5_fresnel"] = wp5_values(configuration, depth)
+            entry["wp5_fresnel"] = wp5_values(configuration, depth, cathode)
             entry["paper_digitised"] = paper_values(configuration, curve, depth)
             entry["rays_launched"] = found["meta"]["rays_launched"]
         points[key] = entry
@@ -394,19 +408,21 @@ def plot(report: dict[str, Any], folder: Path) -> list[Path]:
     return written
 
 
-def raycrafter_for(wanted: list[tuple[str, int]], rerun: bool = False) -> dict[str, Any]:
+def raycrafter_for(
+    wanted: list[tuple[str, int]], rerun: bool = False, cathode: str = layout.DEFAULT_CATHODE
+) -> dict[str, Any]:
     """RayCrafter's side for ``wanted``, from the kept file, running (and keeping) what it lacks."""
-    cache = layout.RAYCRAFTER_NO_FRESNEL
+    cache = layout.raycrafter_file(cathode)
     raycrafter = None if rerun or not cache.exists() else json.loads(cache.read_text())
     missing = [
         (c, d) for c, d in wanted if raycrafter is None or f"{c}/{d}" not in raycrafter["results"]
     ]
     if missing:
-        found = raycrafter_side(missing)
+        found = raycrafter_side(missing, cathode)
         if raycrafter is not None:
             found["results"] = {**raycrafter["results"], **found["results"]}
         raycrafter = found
-        write_raycrafter(raycrafter)
+        write_raycrafter(raycrafter, cache)
     return raycrafter
 
 
@@ -414,7 +430,10 @@ def main(argv: list[str] | None = None) -> int:
     """Command line; the exit status is 0 PASS, 1 FAIL, 2 ERROR, 3 INCOMPLETE."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("set_folder", type=Path, nargs="?", help=".../Zemax_reference_output/<set>")
-    parser.add_argument("--configs", help="expected configurations (default optimised,lens_2_only)")
+    parser.add_argument(
+        "--configs",
+        help="expected configurations (default optimised,lens_2_only; all four for a square set)",
+    )
     parser.add_argument("--depths", help="expected depths in um (default: those of the set name)")
     parser.add_argument("--recompute", action="store_true", help="places from segments.npz")
     parser.add_argument("--rerun-raycrafter", action="store_true")
@@ -424,33 +443,39 @@ def main(argv: list[str] | None = None) -> int:
         help="only run RayCrafter's side at every configuration and depth and keep it",
     )
     parser.add_argument(
+        "--cathode",
+        choices=layout.CATHODES,
+        default=layout.DEFAULT_CATHODE,
+        help="with --write-raycrafter: which photocathode (a set's own is in its name)",
+    )
+    parser.add_argument(
         "--output", type=Path, help="default: zemax_runs/z3_end_to_end/comparison/<set>"
     )
     options = parser.parse_args(argv)
     if options.write_raycrafter:
-        raycrafter_for(all_points(), options.rerun_raycrafter)
-        print(layout.RAYCRAFTER_NO_FRESNEL)
+        raycrafter_for(all_points(options.cathode), options.rerun_raycrafter, options.cathode)
+        print(layout.raycrafter_file(options.cathode))
         return 0
     if options.set_folder is None:
         parser.error("give the set folder (or --write-raycrafter)")
 
     set_name = options.set_folder.name
-    configurations = (
-        tuple(options.configs.split(",")) if options.configs else layout.DEFAULT_CONFIGURATIONS
-    )
+    cathode = layout.cathode_of_set(set_name)
+    configurations = tuple(options.configs.split(",")) if options.configs else None
     if options.depths:
         depths = tuple(int(d) for d in options.depths.split(","))
     else:
-        depths = layout.QUICK_DEPTHS_UM if set_name == "quick" else layout.DEPTHS_UM
-    expected = [(p.configuration, p.depth_um) for p in layout.grid_points(configurations, depths)]
+        depths = layout.QUICK_DEPTHS_UM if set_name.split("_")[0] == "quick" else layout.DEPTHS_UM
+    points = layout.grid_points(configurations, depths, cathode)
+    expected = [(point.configuration, point.depth_um) for point in points]
     output = options.output or (layout.Z3_FOLDER / "comparison" / set_name)
     check_not_reference_output(output)
     output.mkdir(parents=True, exist_ok=True)
 
     zemax = zemax_set(options.set_folder, options.recompute)
     wanted = sorted({*expected, *(k for k, v in zemax.items() if "error" not in v)})
-    raycrafter = raycrafter_for(wanted, options.rerun_raycrafter)
-    report = compare_set(zemax, raycrafter, expected)
+    raycrafter = raycrafter_for(wanted, options.rerun_raycrafter, cathode)
+    report = compare_set(zemax, raycrafter, expected, cathode)
     (output / "comparison.json").write_text(json.dumps(report, indent=1, default=str) + "\n")
     (output / "comparison.md").write_text(markdown(report, set_name))
     for path in plot(report, output):

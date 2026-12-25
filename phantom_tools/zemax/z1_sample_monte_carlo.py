@@ -585,8 +585,9 @@ def trace_and_read(
 
 def copy_output(source: Path, destination: Path, names: set[str], attempts: int = 20) -> None:
     """Copy the files named in ``names`` (relative to ``source``) into the repository, waiting for
-    any that Dropbox holds open. Nothing else in the folder is copied (never a ZRD)."""
-    for name in sorted(names):
+    any that Dropbox holds open. Nothing else in the folder is copied (never a ZRD). ``run.json``
+    goes last: a folder without it is not done (``is_done``), so an interrupted copy is run again."""
+    for name in sorted(names, key=lambda name: (name == "run.json", name)):
         path = source / name
         if not path.is_file():
             continue
