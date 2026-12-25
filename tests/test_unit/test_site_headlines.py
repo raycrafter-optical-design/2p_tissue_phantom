@@ -6,8 +6,9 @@ import json
 
 import pytest
 
+from phantom_tools.paper import load_digitised
 from phantom_tools.site import reproduction_headlines as headlines
-from phantom_tools.site import zemax_square
+from phantom_tools.site import rim_light, zemax_square
 from phantom_tools.site.pages_reproduction import Z3_FULL_COMPARISON
 from reproduction import acceptance, findings
 
@@ -27,16 +28,24 @@ def committed():
     }
 
 
-def square_files() -> tuple[dict, str, dict, list[dict]]:
+def fig_5b_file() -> dict:
+    """Z3's saved rays behind the objective, from the committed file."""
+    return json.loads((ROOT / rim_light.FIG_5B).read_text(encoding="utf-8"))
+
+
+def square_files() -> tuple[dict, str, dict, dict[str, dict]]:
     """What ``square_numbers`` takes, from the committed files."""
-    runs = sorted((ROOT / zemax_square.OWN_DETECTOR_RUNS).glob("*/*/meta.json"))
+    metas = [
+        json.loads(run.read_text(encoding="utf-8"))
+        for run in sorted((ROOT / zemax_square.OWN_DETECTOR_RUNS).glob("*/*/meta.json"))
+    ]
     return (
         json.loads((ROOT / zemax_square.SAVED_RAYS / "square.json").read_text(encoding="utf-8")),
         (ROOT / zemax_square.SAVED_RAYS / "square.md").read_text(encoding="utf-8"),
         json.loads(
             (ROOT / zemax_square.OWN_DETECTOR / "comparison.json").read_text(encoding="utf-8")
         ),
-        [json.loads(run.read_text(encoding="utf-8"))["square_detector_check"] for run in runs],
+        {f"{meta['configuration']}/{meta['depth_um']}": meta for meta in metas},
     )
 
 
@@ -87,7 +96,9 @@ def test_the_headline_counts_are_the_files_counts(committed):
 
 def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
     html = headlines.headline_section(
-        **committed, square=zemax_square.square_numbers(*square_files())
+        **committed,
+        square=zemax_square.square_numbers(*square_files()),
+        rim_light=rim_light.rim_light_numbers(fig_5b_file()),
     )
     numbers = _numbers(committed)
 
@@ -108,7 +119,11 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "all five layouts",
         "round Ø5 mm photocathode for all but HC125",
         "agree at 24 of 24 points (12 of them can tell the square from the round one)",
-        "agrees at the 2 points run",
+        "On the rays that pass every lens in order",
+        "reads 13.50 and 7.99 % of the emitted light against RayCrafter's 13.37 and 7.46",
+        "The second is outside the 0.5-point tolerance",
+        "13.50 % of the emitted light at the back aperture from 1000 µm, against 10.90 %",
+        "it does not show that the paper's model had no more light than that",
         "Zemax traced no coatings",
         "are not eight independent results",
         "which passed there in the earlier verdict run",
@@ -213,6 +228,11 @@ def _optimised_fall(start: float, end: float):
     return change
 
 
+def _ranking_differs_at_800_um(inputs):
+    row = _variant(inputs["content"], findings.VERDICT_VARIANT)["checks"][headlines.ORDERING]
+    row["detail"] += "; 800 µm: Optimised / HC125"
+
+
 BEST_DICHROIC = "square_stated_dichroic_2_99_8mm"
 OTHER_DICHROIC = "square_stated_dichroic_2_131_2mm"
 
@@ -237,6 +257,7 @@ STALE = {
     "HC125's closest run assumes nothing": _closest(headlines.HC125, run="Disc, stated coatings"),
     "HC125 passes in a full run": _closest(headlines.HC125, passed=True),
     "the ranking passes": _pass(headlines.ORDERING, findings.VERDICT_VARIANT),
+    "the ranking differs deep in the tissue too": _ranking_differs_at_800_um,
     "the model's Optimised falls as the paper's": _optimised_fall(67.0, 58.0),
     "the model's Optimised does not fall": _optimised_fall(67.0, 67.5),
     "the second dichroic no longer fixes all three": _fail(headlines.OPTIMISED, BEST_DICHROIC),
@@ -296,9 +317,12 @@ def test_the_ranking_sentence_names_each_layout_with_its_own_depths():
 
 
 def test_the_square_photocathodes_counts_are_the_files_counts():
-    assert zemax_square.square_numbers(*square_files()) == {
-        "points": 24, "passing": 24, "telling": 12, "own_points": 2,
-    }  # fmt: skip
+    numbers = zemax_square.square_numbers(*square_files())
+    counts = {key: numbers[key] for key in ("points", "passing", "telling", "own_points")}
+    assert counts == {"points": 24, "passing": 24, "telling": 12, "own_points": 2}
+    assert numbers["own_flux"] == pytest.approx([13.50, 7.99], abs=0.005)
+    assert numbers["own_raycrafter"] == pytest.approx([13.37, 7.46], abs=0.005)
+    assert numbers["own_tolerance"] == pytest.approx(0.5)
 
 
 def _saved_rays_point_fails(files):
@@ -329,11 +353,42 @@ def _own_detector_incomplete(files):
 
 
 def _own_detector_disagrees_with_the_paths(files):
-    files[3][0]["on_the_detector_object_but_not_in_the_square"] = 1
+    check = files[3]["optimised/0"]["square_detector_check"]
+    check["on_the_detector_object_but_not_in_the_square"] = 1
 
 
-def _own_detector_check_missing(files):
-    files[3].pop()
+def _own_run_missing(files):
+    del files[3]["optimised/1000"]
+
+
+def _another_own_run(files):
+    files[2]["points"]["lens_1_only/0"] = files[2]["points"]["optimised/0"]
+    files[3]["lens_1_only/0"] = files[3]["optimised/0"]
+
+
+def _own_detector_place_fails_while_the_point_passes(files):
+    files[2]["points"]["optimised/0"]["places"]["Detector"]["verdict"] = "FAIL"
+
+
+def _saved_point_is_outside_while_its_verdict_passes(files):
+    files[0]["points"]["no_lenses/0"]["detector"]["difference"] = -0.006
+
+
+def _a_layout_is_missing(files):
+    for depth in zemax_square.DEPTHS_UM:
+        del files[0]["points"][f"no_lenses/{depth}"]
+
+
+def _a_depth_is_missing(files):
+    del files[0]["points"]["no_lenses/400"]
+
+
+def _own_reading_from_1000_um_is_within(files):
+    files[3]["optimised/1000"]["photocathode_detector_flux_w"]["pixel_0"] = 0.0750
+
+
+def _own_reading_at_the_surface_is_outside(files):
+    files[3]["optimised/0"]["photocathode_detector_flux_w"]["pixel_0"] = 0.1400
 
 
 @pytest.mark.parametrize(
@@ -346,11 +401,70 @@ def _own_detector_check_missing(files):
         _own_detector_fails,
         _own_detector_incomplete,
         _own_detector_disagrees_with_the_paths,
-        _own_detector_check_missing,
+        _own_run_missing,
+        _another_own_run,
+        _own_detector_place_fails_while_the_point_passes,
+        _saved_point_is_outside_while_its_verdict_passes,
+        _a_layout_is_missing,
+        _a_depth_is_missing,
+        _own_reading_from_1000_um_is_within,
+        _own_reading_at_the_surface_is_outside,
     ],
 )
 def test_a_sentence_on_the_square_the_files_no_longer_support_stops_the_build(change):
     files = copy.deepcopy(list(square_files()))
     change(files)
-    with pytest.raises(ValueError, match="out of date"):
+    with pytest.raises(ValueError, match="out of date.*phantom_tools/site/zemax_square.py"):
         zemax_square.square_numbers(*files)
+
+
+def test_the_rim_light_is_the_files():
+    numbers = rim_light.rim_light_numbers(fig_5b_file())
+    assert numbers == pytest.approx({"zemax_oba": 13.50, "raycrafter_oba": 10.90}, abs=0.005)
+
+
+def _run_from_1000_um(fig_5b: dict) -> dict:
+    return next(run for run in fig_5b["t1"] if run["depth_um"] == 1000)
+
+
+def _no_extra_light(run):
+    run["curves"]["in_oba"]["oba_share_of_emitted"] = 0.10
+
+
+def _imaging_path_disagrees(run):
+    run["sequential_against_raycrafter"]["verdict"] = "FAIL"
+
+
+def _extra_light_beside_the_lenses(run):
+    run["off_path"]["in_oba"]["share_by_first_event"] = {
+        "annulus": 0.4, "edge": 0.2, "beside": 0.4, "other": 0.0,
+    }  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "change", [_no_extra_light, _imaging_path_disagrees, _extra_light_beside_the_lenses]
+)
+def test_a_sentence_on_the_rim_light_the_file_no_longer_supports_stops_the_build(change):
+    fig_5b = fig_5b_file()
+    change(_run_from_1000_um(fig_5b))
+    with pytest.raises(ValueError, match="phantom_tools/site/rim_light.py"):
+        rim_light.rim_light_numbers(fig_5b)
+
+
+@pytest.mark.parametrize(("diameter", "words"), [(17.1, "tighter core"), (38.0, "wider tail")])
+def test_the_core_and_the_tail_are_checked_at_every_length(committed, diameter, words):
+    digitised = load_digitised()
+    rim_light.require_core_and_tail(committed["results"], digitised)
+    for nominal in rim_light.NOMINAL_L_S_UM:
+        results = copy.deepcopy(committed["results"])
+        curve = acceptance.fig_5b_curve(results, nominal, 1000.0)
+        entry = next(
+            each
+            for each in digitised["figures"]
+            if (each["figure"], each.get("z_um"), each["l_s_um"]) == ("5b", 1000, nominal)
+        )
+        theta = 0 if diameter == 17.1 else 10
+        paper = next(point["y"] for point in entry["points"] if point["x"] == theta)
+        curve["fraction_of_oba"][curve["diameters_mm"].index(diameter)] = paper / 100
+        with pytest.raises(ValueError, match=words):
+            rim_light.require_core_and_tail(results, digitised)

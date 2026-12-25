@@ -69,7 +69,7 @@ Removed on 2026-12-25 (#112): it repeated "How far to trust it". What it said, a
 | What the model can be used for, and its limits | Landing page, "How far to trust it" and the Limits box |
 | What matches the paper, what matches only with every glass surface coated, what does not | `reproduction.html`, "The findings in brief" (`reproduction_headlines.py`) |
 | The objective, coated as read here, passes only about 79 % of the light | `reproduction.html`, same section |
-| The ranking of the paper's layouts differs near the surface | `reproduction.html`, "Does not match" |
+| The ranking of the paper's layouts differs near the surface | Landing page again, "How far to trust it", fourth point (put back after the review of PR #122); `reproduction.html`, "Does not match" |
 | The simple model's verdict in one sentence | `simple_model.html`; `simple_model/results/comparison.json` |
 
 ## The Zemax checks Z0 to Z3

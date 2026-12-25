@@ -21,12 +21,22 @@ SAVED_RAYS = f"{COMPARISONS}/square_on_disc_rays"
 OWN_DETECTOR = f"{COMPARISONS}/full_square"
 OWN_DETECTOR_RUNS = "zemax_runs/z3_end_to_end/Zemax_reference_output/full_square"
 
+# What the pages name: every point of the square's grid, and the runs with Zemax's own detector
+LAYOUTS = ("optimised", "lens_2_only", "lens_1_only", "no_lenses")
+DEPTHS_UM = (0, 200, 400, 600, 800, 1000)
+OWN_RUNS = ("optimised/0", "optimised/1000")
+
 # The layouts that the square moves by more than the tolerance: the pages draw a conclusion on these
 TELLING_LAYOUTS = {"optimised", "lens_1_only"}
 
 
+def _place_passes(place: dict) -> bool:
+    """Whether a place's verdict is PASS and its difference really is within its tolerance."""
+    return place["verdict"] == "PASS" and abs(place["difference"]) <= place["tolerance"]
+
+
 def square_numbers(
-    saved_rays: dict, saved_rays_report: str, own_detector: dict, own_checks: list[dict]
+    saved_rays: dict, saved_rays_report: str, own_detector: dict, own_runs: dict[str, dict]
 ) -> dict:
     """The counts the pages quote, with each stated outcome checked.
 
@@ -38,8 +48,9 @@ def square_numbers(
         ``square.md``, whose count of telling points must be the one computed here.
     own_detector
         ``comparison.json`` of the runs with Zemax's own square detector.
-    own_checks
-        Those runs' ``square_detector_check``: Zemax's detector against the test on the ray paths.
+    own_runs
+        Those runs' ``meta.json`` by point: what Zemax's detector read, and the check of it against
+        the test on the ray paths.
 
     Raises
     ------
@@ -47,9 +58,13 @@ def square_numbers(
         If the files no longer support a sentence.
     """
     points = saved_rays["points"]
-    passing = sum(point["detector"]["verdict"] == "PASS" for point in points.values())
     _require(
-        saved_rays["status"] == "PASS" and passing == len(points) > 0,
+        set(points) == {f"{layout}/{depth}" for layout in LAYOUTS for depth in DEPTHS_UM},
+        "the square was applied to four layouts at six depths",
+    )
+    passing = sum(_place_passes(point["detector"]) for point in points.values())
+    _require(
+        saved_rays["status"] == "PASS" and passing == len(points),
         "the square on Zemax's saved rays agrees with RayCrafter at every point",
     )
 
@@ -72,22 +87,41 @@ def square_numbers(
     own_points = own_detector["points"]
     _require(
         own_detector["status"] == "PASS"
-        and all(point["status"] == "PASS" for point in own_points.values()),
+        and all(
+            point["status"] == "PASS" and all(map(_place_passes, point["places"].values()))
+            for point in own_points.values()
+        ),
         "the runs with Zemax's own square detector agree with RayCrafter",
     )
     _require(
-        bool(own_points) and set(own_points) <= set(points),
-        "Zemax's own square detector was run at some of the same points",
+        set(own_points) == set(own_runs) == set(OWN_RUNS),
+        "Zemax's own square detector was run for Optimised at 0 and 1000 µm",
     )
+    checks = [own_runs[key]["square_detector_check"] for key in OWN_RUNS]
     _require(
-        len(own_checks) == len(own_points)
-        and all(
+        all(
             check["rays_in_the_square"] > 0
             and check["in_the_square_but_not_on_the_detector_object"] == 0
             and check["on_the_detector_object_but_not_in_the_square"] == 0
-            for check in own_checks
+            for check in checks
         ),
         "Zemax's own square detector catches the same rays as the test on their paths",
+    )
+
+    # What the detector itself read: every ray landing on it, on the imaging path or not
+    flux = [
+        own_runs[key]["photocathode_detector_flux_w"]["pixel_0"] / own_runs[key]["source_power_w"]
+        for key in OWN_RUNS
+    ]
+    detectors = [own_points[key]["places"]["Detector"] for key in OWN_RUNS]
+    tolerance = detectors[1]["tolerance"]
+    outside = [
+        abs(read - place["raycrafter"]) > place["tolerance"] for read, place in zip(flux, detectors)
+    ]
+    _require(
+        outside == [False, True] and flux[1] > detectors[1]["zemax"],
+        "of the detector's own readings only the one from 1000 µm is outside the tolerance, and "
+        "it is above the count on the imaging path",
     )
 
     return {
@@ -95,24 +129,27 @@ def square_numbers(
         "passing": passing,
         "telling": telling,
         "own_points": len(own_points),
+        "own_flux": [100 * read for read in flux],
+        "own_raycrafter": [100 * place["raycrafter"] for place in detectors],
+        "own_tolerance": 100 * tolerance,
     }
 
 
 def read_square_numbers(context: SiteContext) -> dict:
     """``square_numbers`` of the committed files."""
     own_detector = context.read_json(f"{OWN_DETECTOR}/comparison.json")
-    folders = [
-        GridPoint(point["configuration"], point["depth_um"]).folder
-        for point in own_detector["points"].values()
-    ]
+    own_runs = {
+        key: context.read_json(
+            f"{OWN_DETECTOR_RUNS}/"
+            f"{GridPoint(point['configuration'], point['depth_um']).folder}/meta.json"
+        )
+        for key, point in own_detector["points"].items()
+    }
     return square_numbers(
         context.read_json(f"{SAVED_RAYS}/square.json"),
         context.path(f"{SAVED_RAYS}/square.md").read_text(encoding="utf-8"),
         own_detector,
-        [
-            context.read_json(f"{OWN_DETECTOR_RUNS}/{folder}/meta.json")["square_detector_check"]
-            for folder in folders
-        ],
+        own_runs,
     )
 
 
@@ -127,8 +164,3 @@ def square_comparison_commits(context: SiteContext) -> tuple[str, ...]:
 def saved_rays_link(text: str) -> str:
     """A link to the comparison of the square on Zemax's saved rays."""
     return f'<a href="{REPOSITORY_URL}/tree/main/{SAVED_RAYS}">{text}</a>'
-
-
-def own_detector_link(text: str) -> str:
-    """A link to the comparison of the runs with Zemax's own square detector."""
-    return f'<a href="{REPOSITORY_URL}/tree/main/{OWN_DETECTOR}">{text}</a>'

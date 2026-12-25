@@ -30,6 +30,7 @@ from phantom_tools.site.reproduction_findings import (
     fig_5b_note,
 )
 from phantom_tools.site.reproduction_headlines import _listed, headline_section
+from phantom_tools.site.rim_light import read_rim_light_numbers
 from phantom_tools.site.zemax_square import read_square_numbers
 from reproduction import acceptance, plots, site_figures
 from reproduction.findings import coatings_condition
@@ -237,7 +238,8 @@ def reproduction_page(context: SiteContext) -> Page:
                 "figures fail.</strong> Blue line: the RayCrafter model (commit <code>"
                 f"{escape(in_focus['raycrafter_pin'][:7])}</code>, {photons_per_depth(in_focus)} "
                 "photons a depth), with the paper's square photocathode and its coatings. "
-                "Circles: Zinter &amp; Levene (2011). Nothing is fitted to the paper.</p>"
+                "Black dots: Zinter &amp; Levene (2011), with bars for the reading "
+                "uncertainty. Nothing is fitted to the paper.</p>"
                 f"<p>{escape(coatings_condition(findings))}</p>" + figures_section(context, rows),
             ),
             headline_section(
@@ -246,6 +248,7 @@ def reproduction_page(context: SiteContext) -> Page:
                 acceptance.independent_transmission()["transmittance_percent"],
                 context.read_json(Z3_FULL_COMPARISON),
                 read_square_numbers(context),
+                read_rim_light_numbers(context),
             ),
             section(
                 "details",

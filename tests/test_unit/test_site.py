@@ -453,6 +453,7 @@ def _trust_inputs():
     from phantom_tools.site.pages_showcase import evidence
     from phantom_tools.site.reproduction_findings import FINDINGS
     from phantom_tools.site.reproduction_headlines import numbers
+    from phantom_tools.site.rim_light import read_rim_light_numbers
     from phantom_tools.site.zemax_square import read_square_numbers
     from reproduction import acceptance
 
@@ -465,7 +466,7 @@ def _trust_inputs():
         acceptance.independent_transmission()["transmittance_percent"],
         context.read_json(Z3_FULL_COMPARISON),
     )
-    return evidence(context), paper, read_square_numbers(context)
+    return evidence(context), paper, read_square_numbers(context), read_rim_light_numbers(context)
 
 
 def test_landing_trust_section_states_the_failures_and_stops_when_untrue():
@@ -473,17 +474,36 @@ def test_landing_trust_section_states_the_failures_and_stops_when_untrue():
     build that stops if Zemax no longer agrees everywhere."""
     from phantom_tools.site.landing_trust import trust_items
 
-    evidence, paper, square = _trust_inputs()
-    text = " ".join(trust_items(evidence, paper, square))
+    evidence, paper, square, rim_light = _trust_inputs()
+    text = " ".join(trust_items(evidence, paper, square, rim_light))
     assert f"{paper['failing']} fail" in text and "not explained" in text
     assert "inference" not in text and "too high" in text
-    assert "at 24 of 24 points when the square is applied" in text
-    assert "was run at 2 of them and agrees" in text and "Zemax traced no coatings" in text
+    assert "24 of 24 points; 12 of them can tell the square" in text
+    assert "Zemax traced no coatings" in text
+    # the review of PR #122: agreement is on the imaging path, and says nothing on the cause
+    assert "tracing is not the cause" not in text and "trustworthy" not in text
+    assert "13.50 % of the emitted light leaves the back aperture in Zemax" in text
+    assert "10.90 % in RayCrafter" in text and "is not known" in text
+    assert "it is not proven" in text and "HC125 at 0 and 200 µm" in text
     assert "not independent results" in text
 
     evidence["z3_points_passing"] -= 1
     with pytest.raises(ValueError, match="out of date"):
-        trust_items(evidence, paper, square)
+        trust_items(evidence, paper, square, rim_light)
+
+
+def test_no_page_says_more_of_the_zemax_agreement_than_it_shows(tmp_path):
+    """Zemax and RayCrafter agree on the rays that pass every lens in order. That does not rule
+    the tracing out as a cause of the differences from the paper (#123)."""
+    from phantom_tools.site.build_site import REPOSITORY_ROOT, build
+
+    for page in build(REPOSITORY_ROOT, tmp_path / "docs"):
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", page.read_text(encoding="utf-8")))
+        for claim in ("not the tracing", "tracing is not the cause", "probably the set-up",
+                      "most trustworthy", "one factor on the light leaving"):  # fmt: skip
+            assert claim not in text, (page.name, claim)
+        for match in re.finditer("RayCrafter computes what", text):
+            assert "every lens in order, " in text[max(0, match.start() - 40) : match.start()]
 
 
 def _curve(check: str, passed: bool) -> dict:

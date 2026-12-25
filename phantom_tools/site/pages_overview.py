@@ -10,6 +10,7 @@ from raycrafter.core.tissue_scattering import (
     ZINTER_2011_LS100,
 )
 
+from phantom_tools.paper import load_digitised
 from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.decision_log import (
     cite,
@@ -30,6 +31,7 @@ from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON
 from phantom_tools.site.pages_showcase import evidence, showcase_commits, showcase_sections
 from phantom_tools.site.reproduction_findings import FINDINGS
 from phantom_tools.site.reproduction_headlines import numbers
+from phantom_tools.site.rim_light import read_rim_light_numbers, require_core_and_tail
 from phantom_tools.site.zemax_square import read_square_numbers
 from reproduction import acceptance
 from reproduction.reproduce_zinter_levene import raycrafter_pin
@@ -52,9 +54,15 @@ def landing_page(context: SiteContext) -> Page:
     manufacturer_percent = acceptance.independent_transmission()["transmittance_percent"]
     z3 = context.read_json(Z3_FULL_COMPARISON)
     paper_numbers = numbers(content, in_focus["objective_transmission"], manufacturer_percent, z3)
+    require_core_and_tail(in_focus, load_digitised())
     body = "\n".join(
         [
-            trust_section(evidence(context), paper_numbers, read_square_numbers(context)),
+            trust_section(
+                evidence(context),
+                paper_numbers,
+                read_square_numbers(context),
+                read_rim_light_numbers(context),
+            ),
             showcase_sections(context),
             section(
                 "about",
@@ -81,8 +89,10 @@ def landing_page(context: SiteContext) -> Page:
                 "it, which is the source for everything else. Z2 sends "
                 "the same scattered rays through the lenses in both programs and checks that "
                 "each ray ends in the same place. Z3 runs the whole "
-                "experiment, tissue to detector, in both. All four pass: RayCrafter computes "
-                "what Zemax computes. They do not show that the set-up matches the paper's; "
+                "experiment, tissue to detector, in both. All four pass: on the rays that "
+                "pass every lens in order, RayCrafter computes what Zemax computes. The light that "
+                "Zemax also carries through the rims of the objective's lenses is not compared "
+                f"({issue_link(123)}). They do not show that the set-up matches the paper's; "
                 'that is the <a href="reproduction.html">paper reproduction</a>. The '
                 f'comparisons are in <a href="{REPOSITORY_URL}/tree/main/zemax_runs">'
                 "<code>zemax_runs</code></a> in the repository.</p>",

@@ -565,7 +565,7 @@ def patent_objectives_page(context: SiteContext) -> Page:
                 "Zemax below fails because of a RayCrafter bug in how it aims its test rays "
                 f"through these lenses ({issue_link(325, 'raycrafter')}). Light from the phantom "
                 "does not use that aiming, and Z2 and Z3, which trace it through the 20×, "
-                "pass.</p>",
+                "pass on the rays that go through every lens in order.</p>",
             ),
             section(
                 "status",
@@ -610,7 +610,8 @@ def patent_objectives_page(context: SiteContext) -> Page:
                 "How they are used here",
                 "<p>The Olympus 20× is the objective of the paper reproduction and of Z3, which "
                 "passes against Zemax NSC end to end (scattered light through the whole "
-                "objective). The Nikon 16× and Olympus 40× are available for the user designs. "
+                "objective, on the rays that pass every lens in order). The Nikon 16× and Olympus 40× "
+                "are available for the user designs. "
                 "Rebuild the snapshot with <code>python -m phantom_tools.site.evaluation_snapshot "
                 "&lt;evaluation checkout&gt;</code>.</p>",
             ),

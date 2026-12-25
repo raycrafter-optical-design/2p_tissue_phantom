@@ -383,7 +383,7 @@
   {
    "id": "objective_lens_rims",
    "item": "Whether the rims and edges of the objective's lenses are clear or black",
-   "reproduction": "Only the imaging path is traced, as with black rims; clear rims tested in Zemax for l_s 100 µm (#100)"
+   "reproduction": "Only the imaging path is traced, as with black rims; clear rims tested in Zemax at all three scattering lengths (#100, #111): no treatment of the rims matches the paper's Fig. 5b throughout"
   },
   {
    "id": "filters_and_reflectivity",

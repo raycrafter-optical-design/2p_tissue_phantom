@@ -129,7 +129,7 @@ def hero_stats(numbers: dict) -> str:
         '<div class="stats">'
         + stat(
             f"{numbers['z3_points_passing']}/{numbers['z3_points']}",
-            "end-to-end runs agree with Zemax, tissue to detector, worst gap "
+            "end-to-end runs agree with Zemax on imaging-path rays, tissue to detector, worst gap "
             f"{numbers['z3_worst_points']:.2f} points",
             f"{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison",
         )
@@ -444,7 +444,8 @@ def evidence_cards(numbers: dict) -> str:
             "ok" if numbers["z3_points_passing"] == numbers["z3_points"] else "bad",
             "Zemax, end to end",
             f"{numbers['z3_points_passing']} of {numbers['z3_points']} pass",
-            f"Every place of {numbers['z3_points']} runs, tissue to detector; the worst differs "
+            f"Every place of {numbers['z3_points']} runs, tissue to detector, on the rays that pass every "
+            f"lens in order; the worst differs "
             f"by {numbers['z3_worst_points']:.2f} points ({numbers['z3_worst_sigmas']:.1f} standard "
             "errors).",
             f"{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison",
@@ -480,8 +481,9 @@ def evidence_cards(numbers: dict) -> str:
             f"{numbers['paper_failing']} of {numbers['paper_checks']} checks fail",
             "The light leaving the objective reads {:.1f}–{:.1f} points high, within ±{:g}, if all "
             "its glass is coated, as the paper is read here; {} of {} Fig. 6c layouts are "
-            "outside ±{:g} points. Zemax agrees with RayCrafter on all five layouts with a round "
-            "photocathode and, on its saved rays, with the square one; it traced no coatings.".format(
+            "outside ±{:g} points. Zemax agrees with RayCrafter on "
+            "imaging-path rays for all five layouts with a round photocathode and, on its saved rays, "
+            "for the four with the square one; it traced no coatings.".format(
                 *numbers["paper_behind_objective_points"],
                 acceptance.FIG_5A_6B_TOLERANCE,
                 numbers["paper_6c_failing"],
@@ -568,9 +570,9 @@ def showcase_sections(context: SiteContext) -> str:
             "angles</h2>" + angle_section(context) + "</section>",
             '<section id="evidence" class="showcase">'
             "<h2>The evidence</h2>"
-            '<p class="wide">RayCrafter computes what Zemax OpticStudio computes, in every scene '
-            "compared (Z1–Z3). Against the paper itself the light reaching the objective matches; the "
-            "whole path behind it does not yet (red card).</p>"
+            '<p class="wide">On the rays that pass every lens in order, RayCrafter computes what '
+            "Zemax OpticStudio computes, in every scene compared (Z1–Z3). Against the paper itself "
+            "the light reaching the objective matches; the whole path behind it does not yet (red card).</p>"
             + evidence_cards(numbers)
             + limits_strip(context)
             + "</section>",

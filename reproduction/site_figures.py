@@ -3,8 +3,8 @@ drawn to be read at a glance (#112).
 
 Each figure is a row or grid of small panels that share their axes. A panel holds one model
 curve (blue line, with a band of ±1 standard error that is usually thinner than the line), the
-paper's values read by eye from its figures (open black markers, with the ±2 point reading
-uncertainty as a bar), a name, one line saying what the panel is, and one line saying whether
+paper's values read by eye from its figures (black dots, with the ±2 point reading uncertainty as
+a bar), a name, one line saying what the panel is, and one line saying whether
 the model is within the check's tolerance of the paper, with the largest difference. Nothing
 else is drawn: no residual strips, no extra curves.
 
@@ -41,6 +41,11 @@ INK = "#191919"
 SECONDARY_INK = "#5c5c5c"
 GRID = {"color": "#ececec", "linewidth": 0.8}
 READING_UNCERTAINTY_POINTS = 2.0  # the digitised values' stated uncertainty
+# The paper's values: dots small enough for the bars to show on a 0 to 100 % axis
+PAPER_STYLE = {
+    "color": PAPER, "marker": "o", "markersize": 3.6, "linestyle": "none", "elinewidth": 1.2,
+    "capsize": 2.6, "capthick": 1.2, "zorder": 4,
+}  # fmt: skip
 
 # The paper's five collection layouts, the best first and then each simpler one, with what each is
 LAYOUTS = (
@@ -85,7 +90,7 @@ def _model(axes, x, values, errors) -> None:
 
 
 def _paper(axes, points: list[dict]) -> None:
-    """The digitised values: open markers, the reading uncertainty (or a digitised range, if
+    """The digitised values: dots, the reading uncertainty (or a digitised range, if
     wider) as a bar."""
     for point in points:
         x_low, x_high, y_low, y_high = point_ranges(point)
@@ -94,15 +99,7 @@ def _paper(axes, points: list[dict]) -> None:
             (y_low + y_high) / 2,
             xerr=(x_high - x_low) / 2 or None,
             yerr=max((y_high - y_low) / 2, READING_UNCERTAINTY_POINTS),
-            color=PAPER,
-            marker="o",
-            markersize=7,
-            markerfacecolor="white",
-            markeredgewidth=1.5,
-            linestyle="none",
-            elinewidth=1.1,
-            capsize=0,
-            zorder=4,
+            **PAPER_STYLE,
         )
 
 
@@ -153,20 +150,14 @@ def _figure(rows: int, columns: int, height: float, heading_lines: int):
 
 
 def _legend(figure) -> None:
+    paper = figure.axes[0].errorbar(
+        [np.nan], [np.nan], yerr=[READING_UNCERTAINTY_POINTS], **PAPER_STYLE,
+        label="Zinter & Levene (2011), read from the figure (bars: ±2 points)",
+    )  # fmt: skip
     figure.legend(
         handles=[
             Line2D([], [], color=MODEL, linewidth=2.2, label="RayCrafter model"),
-            Line2D(
-                [],
-                [],
-                color=PAPER,
-                marker="o",
-                markersize=7,
-                markerfacecolor="white",
-                markeredgewidth=1.5,
-                linestyle="none",
-                label="Zinter & Levene (2011), read from the figure (±2 points)",
-            ),
+            paper,
         ],  # fmt: skip
         loc="outside lower center",
         ncol=2,
@@ -208,7 +199,8 @@ def layouts(results: dict, digitised: dict, rows: list[dict], path: Path) -> Pat
         axes.set_xlim(-40, 1040)
         axes.set_xticks((0, 500, 1000))
         axes.set_xlabel("depth in tissue (µm)", fontsize=10.5, color=INK)
-    panels[0].set_ylim(0, 100)
+    panels[0].set_ylim(-3, 100)  # room for the values near 0 and their bars
+    panels[0].set_yticks(range(0, 101, 20))
     panels[0].set_ylabel(
         "light reaching the detector\n(% of the light leaving the objective)",
         fontsize=10.5,

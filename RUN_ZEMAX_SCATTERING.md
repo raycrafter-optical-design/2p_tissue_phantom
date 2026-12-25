@@ -5,7 +5,9 @@ ZOSPy 2.2.0), modelled on evaluation's `make_zemax_reference.py`. **Z0 has passe
 `zemax_runs\z0_capability_check\Zemax_reference_output\20261207_160727\`): `failed_probes` is empty, the
 tissue's top face is 2, the sides and bottom absorb, the energy budgets close in both modes, no ray
 reaches the 4000-intersection cap, and the interface energy is what each mode means (see "What a
-clean Z0 shows"). **Z1 has not been run yet.** Nothing needs setting or saving by hand in OpticStudio.
+clean Z0 shows"). **Z1 has passed** (7 to 8 December 2026: 42 of 42 grid points,
+`zemax_runs\z1_sample_only\comparison\rays100000\comparison.md`). Nothing needs setting or saving by
+hand in OpticStudio.
 
 Close any OpticStudio window first (the script uses a licence seat), wait for Dropbox to finish, then
 in PowerShell:
@@ -289,8 +291,10 @@ sample (l_s 97.9 µm only) with the water up to the objective, the Olympus 20x o
 dichroic's clear aperture, Lens 1, Lens 2, the H7422 recess and the photocathode. Everything behind
 the water is read from `zemax_runs\z3_end_to_end\geometry.json`, which is RayCrafter's own WP5
 designs (so both programs trace the same system). The objective is refocused on the emitter at
-each depth, as in WP5. **Z3 has not been run yet.** First the short run (about 5 to 15 minutes: 2
-configurations x depths 0 and 1000 µm x 50 000 rays):
+each depth, as in WP5. **Z3 has passed**, on the rays that pass every lens in order: the short run,
+Optimised and Lens 2 only on 8 December 2026, the other three layouts on 24 December (30 of 30 points,
+`zemax_runs\z3_end_to_end\comparison\full\comparison.md`). To run it again, first the short run
+(about 5 to 15 minutes: 2 configurations x depths 0 and 1000 µm x 50 000 rays):
 
 ```
 & "$R\run_zemax.ps1" z3 --quick --list    # 1. what it will do (no Zemax)
