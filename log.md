@@ -921,3 +921,18 @@ The light off the imaging path is #123.
 
 **Why:** for both, the light is probably not real in a mounted objective. This is an inference: the
 patent gives no mounts. The evidence, for and against, is on #123.
+
+## 2026-12-25: The simple model at the emitter sizes in use, Ø1.0 and Ø1.5 mm (#127; sizes from Rob, the rest agent's choices)
+**Decision:** (1) The user designs were run with both models at emitter radius 0.5 and 0.75 mm, because
+Rob's typical emitters are Ø0.5, 1.0 and 1.5 mm. Settings as the committed runs of Ø0.5 and Ø4 mm: l_s
+97.90 µm, 0 to 1000 µm by 200 and 100 µm, 2^20 photons a depth in 8 replicates, seeds 17 and 1017, the
+same project files, RayCrafter 85336285. (2) The sizes are a list of their own
+(`simple_model/score_sizes.py`) with their own result files, so `score_designs.EMITTER_RADII_UM`, the
+committed results and the user-design verdicts are unchanged. (3) No rule of the comparison changed.
+Two numbers were added to it: the standard error of the light a pick loses, and how many rows rise
+with depth by more than 2 standard errors. (4) The page leads with the three sizes in use; Ø4 mm is last.
+**Result:** the simple model picks the best design and detector at 0, 1, 3 and 6 of 6 depths for Ø0.5,
+1.0, 1.5 and 4 mm. Every wrong pick has the H7422 where the bare detector is best, and loses 24 to
+32 % of the light. The trend with depth is wrong in 47, 38, 32 and 0 of 63 rows. No size in use is large
+enough to trust it; nothing was run between Ø1.5 and Ø4 mm.
+**Why:** the two sizes compared until now were the smallest he uses and one larger than any he uses.

@@ -77,20 +77,20 @@ def committed_and_added() -> tuple[dict, dict, dict, dict]:
     return simple, full, simple_sizes, full_sizes
 
 
-def test_the_sizes_are_added_largest_first_and_the_committed_ones_kept(committed_and_added):
+def test_the_sizes_are_added_smallest_first_and_the_committed_ones_kept(committed_and_added):
     simple, full, _, _ = committed_and_added
     merged, merged_full = add_sizes(*committed_and_added)
     assert list(merged["sets"]) == [
-        "WP7, emitter radius 2 mm",
-        "WP7, emitter radius 0.75 mm",
-        "WP7, emitter radius 0.5 mm",
         "WP7, emitter radius 0.25 mm",
+        "WP7, emitter radius 0.5 mm",
+        "WP7, emitter radius 0.75 mm",
+        "WP7, emitter radius 2 mm",
         "Fig. 6c layouts",
     ]
     assert all(merged["sets"][name] == entry for name, entry in simple["sets"].items())
     assert merged_full["runs"][: len(full["runs"])] == full["runs"]
     assert len(merged_full["runs"]) == 8
-    assert set(merged["glow_check"]) == {"2 mm", "0.25 mm", "0.5 mm", "0.75 mm"}
+    assert list(merged["glow_check"]) == ["0.25 mm", "0.5 mm", "0.75 mm", "2 mm"]
 
 
 @pytest.mark.parametrize("which", [2, 3])

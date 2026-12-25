@@ -29,7 +29,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 
 from simple_model import score, score_sizes  # noqa: E402
-from simple_model.labels import emitter_label, set_label, split_row  # noqa: E402
+from simple_model.labels import emitter_label, emitter_radius_mm, set_label, split_row  # noqa: E402
 from user_designs import report as wp7_report  # noqa: E402
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -92,7 +92,7 @@ def merge_wp7(base: dict, extra: dict) -> dict:
 
 def add_sizes(simple: dict, wp7_full: dict, simple_sizes: dict, full_sizes: dict) -> tuple:
     """The simple and the full WP7 results with the emitter sizes of ``score_sizes`` added, the
-    WP7 sets from the largest emitter to the smallest and the Fig. 6c layouts last.
+    WP7 sets from the smallest emitter to the largest and the Fig. 6c layouts last.
 
     Raises
     ------
@@ -111,9 +111,13 @@ def add_sizes(simple: dict, wp7_full: dict, simple_sizes: dict, full_sizes: dict
         raise ValueError("an added size is already in the results")
 
     sets = {**simple["sets"], **simple_sizes["sets"]}
-    by_size = sorted(sets, key=lambda name: -(sets[name]["radius_um"] or 0.0))
+    by_size = sorted(sets, key=lambda name: sets[name]["radius_um"] or math.inf)
     checks = {**simple["glow_check"], **simple_sizes["glow_check"]}
-    merged = {**simple, "sets": {name: sets[name] for name in by_size}, "glow_check": checks}
+    merged = {
+        **simple,
+        "sets": {name: sets[name] for name in by_size},
+        "glow_check": {size: checks[size] for size in sorted(checks, key=emitter_radius_mm)},
+    }
     return merged, {**wp7_full, "runs": wp7_full["runs"] + full_sizes["runs"]}
 
 
@@ -288,6 +292,12 @@ def compare_set(simple_rows: dict, full_rows: dict, depths_um: list[float]) -> d
             for row in rows.values()
         ),
         "simple_rises": sum(row["fall_simple"] < 0 for row in rows.values()),
+        # Of those, the rises larger than SEPARATION_SE standard errors
+        "simple_rises_clear": sum(
+            row["simple"][-1] - row["simple"][0]
+            > SEPARATION_SE * math.hypot(row["simple_se"][0], row["simple_se"][-1])
+            for row in rows.values()
+        ),
         "full_rises": sum(row["fall_full"] < 0 for row in rows.values()),
     }
     return {
@@ -461,12 +471,13 @@ def plot_fig_6c(comparison: dict, path: Path) -> None:
 
 
 def plot_typical_design(comparison: dict, path: Path) -> None:
-    """One WP7 design's delivered light against depth, full and simple model: the Ø4 mm emitter
-    (left) and the Ø0.5 mm emitter (right)."""
+    """One WP7 design's delivered light against depth, full and simple model: one panel an emitter
+    size, the smallest first."""
     featured = featured_rows(comparison)
     depths = comparison["depths_um"]
-    figure, axes = plt.subplots(1, 2, figsize=(8.4, 3.4), sharey=True)
-    for axis, set_name in zip(axes, (WP7_LARGE, WP7_SMALL)):
+    set_names = [name for name in comparison["sets"] if name != FIG_6C]
+    figure, axes = plt.subplots(2, 2, figsize=(8.4, 6.2), sharex=True, sharey=True)
+    for axis, set_name in zip(axes.flat, set_names, strict=True):
         row = comparison["sets"][set_name]["rows"][featured["typical_design"]]
         axis.errorbar(depths, 100 * np.array(row["full"]), yerr=200 * np.array(row["full_se"]),
                       color=PALETTE[0], linewidth=2, marker="o", markersize=4, capsize=2,
@@ -476,7 +487,15 @@ def plot_typical_design(comparison: dict, path: Path) -> None:
                   label="simple model")  # fmt: skip
         axis.set_title(emitter_label(set_name), fontsize=10, color=TEXT)
         _depth_axes(axis, "Detector / emitted (%)")
-        axis.legend(fontsize=8, frameon=False, loc="lower left")
+        axis.label_outer()
+    # The panels share one scale, and ``_depth_axes`` fixed its top at the first panel's data
+    highest = max(
+        max(comparison["sets"][name]["rows"][featured["typical_design"]][model])
+        for name in set_names
+        for model in ("full", "simple")
+    )
+    axes[0, 0].set_ylim(0, 108 * highest)
+    axes[0, 0].legend(fontsize=8, frameon=False, loc="lower left")
     figure.tight_layout()
     figure.savefig(path, dpi=150)
     plt.close(figure)
@@ -486,8 +505,9 @@ def plot_ratio(comparison: dict, path: Path) -> None:
     """Simple / full against depth for every row (thin lines), the median bold, one panel a set."""
     sets = comparison["sets"]
     depths = comparison["depths_um"]
-    figure, axes = plt.subplots(1, len(sets), figsize=(4.2 * len(sets), 3.4), sharey=True)
-    for axis, (name, entry) in zip(np.atleast_1d(axes), sets.items()):
+    columns = math.ceil(len(sets) / 2)
+    figure, axes = plt.subplots(2, columns, figsize=(4.0 * columns, 6.4), sharex=True, sharey=True)
+    for axis, (name, entry) in zip(axes.flat, sets.items()):
         for row in entry["rows"].values():
             axis.plot(depths, row["ratio"], color=PALETTE[0], linewidth=0.6, alpha=0.35)
         medians = [each["ratio_median"] for each in entry["per_depth"]]
@@ -495,9 +515,13 @@ def plot_ratio(comparison: dict, path: Path) -> None:
         axis.axhline(1.0, color=TEXT_SECONDARY, linewidth=1, linestyle="--")
         axis.set_title(set_label(name), fontsize=10, color=TEXT)
         axis.set_xlabel("Emitter depth (µm)", fontsize=9, color=TEXT)
+        axis.tick_params(labelbottom=True)
         _style(axis)
-    np.atleast_1d(axes)[0].set_ylabel("Simple / full (detector / emitted)", fontsize=9, color=TEXT)
-    np.atleast_1d(axes)[0].legend(fontsize=8, frameon=False)
+    for axis in axes.flat[len(sets) :]:
+        axis.set_visible(False)
+    for axis in axes[:, 0]:
+        axis.set_ylabel("Simple / full (detector / emitted)", fontsize=9, color=TEXT)
+    axes[0, 0].legend(fontsize=8, frameon=False)
     figure.tight_layout()
     figure.savefig(path, dpi=150)
     plt.close(figure)
