@@ -19,11 +19,12 @@ from phantom_tools.site.frame import (
     chip,
     escape,
     issue_link,
+    more_detail,
     section,
     table,
     tally,
 )
-from reproduction import findings
+from reproduction import acceptance, findings
 
 # The 30 checks, grouped by where along the light path they look. Each check belongs to exactly
 # one group: the first whose test accepts its name.
@@ -54,7 +55,9 @@ OPTIMISED, LENS_2_ONLY, HC125, LENS_1_ONLY = (f"Fig. 6c {name}" for name in LAYO
 ORDERING = "Fig. 6c ordering of the five configurations"
 FALL = "Optimised relative fall over 0-1000 µm matches the digitised fall"
 LENS_2_TURNED = "12 Lens 2 only, plano first"  # the primary Lens 2 only with the lens turned
-LAYOUT_LIMIT_POINTS = 6.0  # the Fig. 6c tolerance of ``reproduction/acceptance.py``
+NO_LENSES = "Fig. 6c No lenses"
+LAYOUT_LIMIT_POINTS = acceptance.FIG_6C_TOLERANCE
+EARLIER_VERDICT = "disc"  # the variant that was the verdict until #110: round, no surface losses
 Z3_LAYOUTS = {
     "optimised": "Optimised",
     "lens_2_only": "Lens 2 only",
@@ -62,7 +65,9 @@ Z3_LAYOUTS = {
     "lens_1_only": "Lens 1 only",
     "no_lenses": "No lenses",
 }
-NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five"}
+NUMBER_WORDS = {
+    2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine",
+}  # fmt: skip
 
 
 def group_of(check: str) -> str:
@@ -300,6 +305,44 @@ def numbers(
         "the verdict run has the square photocathode and the stated coatings",
     )
 
+    # What the photocathode's shape changes, and what got worse with the new verdict run (#110)
+    disc = _variant(content, "disc_stated")["checks"]
+    _require(
+        all(disc[check]["worst_difference_points"] < 0 for check in (OPTIMISED, LENS_1_ONLY)),
+        "with the round photocathode Optimised and Lens 1 only read below the paper",
+    )
+    traced = _variant(content, "disc")["checks"]  # as Zemax traced it: round, no surface losses
+    _require(
+        min(each[LENS_2_ONLY]["worst_difference_points"] for each in (disc, traced)) > wide_margin,
+        "Lens 2 only is above the paper by a wide margin with the round photocathode too",
+    )
+    between = content["between_cathodes"]
+    _require(
+        between["Optimised"]["between_um"] == between["Optimised"]["depths_um"],
+        "for Optimised the paper lies between the two photocathodes at every depth",
+    )
+    lens_1_between, lens_1_depths = (
+        between["Lens 1 only"][key] for key in ("between_um", "depths_um")
+    )
+    _require(
+        bool(lens_1_between)
+        and [d for d in lens_1_depths if lens_1_between[0] <= d <= lens_1_between[-1]]
+        == lens_1_between
+        and lens_1_between != lens_1_depths,
+        "for Lens 1 only the paper lies between them over part of the depths",
+    )
+    patent = _variant(content, findings.VERDICT_VARIANT, "patent_wd")["checks"]
+    earlier_patent = _variant(content, EARLIER_VERDICT, "patent_wd")["checks"]
+    newly_failing = {
+        check
+        for check, row in patent.items()
+        if not row["passed"] and earlier_patent[check]["passed"]
+    }
+    _require(
+        newly_failing == {OPTIMISED, NO_LENSES},
+        "at the patent's working distance Optimised and No lenses go from pass to fail",
+    )
+
     return {
         "total": total,
         "passing": content["counts"][findings.PASSES],
@@ -308,6 +351,7 @@ def numbers(
         "groups": groups,
         "fails_patent_wd": _variant(content, findings.VERDICT_VARIANT, "patent_wd")["fails"],
         "fails_disc": _variant(content, "disc_stated")["fails"],
+        "fails_disc_patent_wd": _variant(content, "disc_stated", "patent_wd")["fails"],
         "fails_no_losses": _variant(content, "square")["fails"],
         "fails_outer_faces": content["outer_faces"]["fails_square"],
         "reaching_total": len(reaching),
@@ -318,6 +362,7 @@ def numbers(
         "offsets_uncoated_span": _span(uncoated),
         "offsets_span": _span(_differences(offsets), True),
         "coated_percent": 100 * transmission["coated"],
+        "glass_factor": transmission["glass"],
         "real_angle_percent": _real_angle_percent(transmission),
         "manufacturer_percent": manufacturer_percent,
         "paper_38": f"{min(paper_38.values()):g}–{max(paper_38.values()):g}",
@@ -336,6 +381,15 @@ def numbers(
         "above_optimised": above_optimised,
         "fall": fall_values,
         "dichroic_2_mm": best["dichroic_2_mm"],
+        "disc_optimised": disc[OPTIMISED]["worst_difference_points"],
+        "disc_lens_1_only": disc[LENS_1_ONLY]["worst_difference_points"],
+        "lens_1_between_um": (lens_1_between[0], lens_1_between[-1]),
+        "patent_wd_change": {
+            check: tuple(
+                checks[check]["worst_difference_points"] for checks in (earlier_patent, patent)
+            )
+            for check in (OPTIMISED, NO_LENSES)
+        },
     }
 
 
@@ -359,9 +413,11 @@ def coatings_item(n: dict) -> str:
         f"With the paper's coatings in, the light leaving the objective matches: {n['offsets']} checks "
         f"pass ({n['offsets_span']} points). They rest on every glass surface in the objective being "
         "coated, which is how the paper is read here. With only the outer surfaces coated they fail, "
-        f"and with no surface losses the light is up to {n['offsets_uncoated_span']} points too high. "
-        f"The model's objective passes {n['coated_percent']:.0f} % at normal incidence "
-        f"({n['real_angle_percent']} % at the rays' real angles, {issue_link(540, 'raycrafter')}); the "
+        "and with no surface losses each is too high, by "
+        f"{n['offsets_uncoated_span']} points at its worst. "
+        f"The model's objective passes {n['coated_percent']:.0f} % at normal incidence, absorption in "
+        f"its glass included (a factor {n['glass_factor']:.3f}), and {n['real_angle_percent']} % at "
+        f"the rays' real angles ({issue_link(540, 'raycrafter')}); the "
         f"manufacturer's curve, read by eye, gives about {n['manufacturer_percent']:.0f} %."
     )
 
@@ -400,6 +456,25 @@ def missing_items(n: dict) -> list[str]:
         f"would give {n['rim_clear']:.1f} % at scattering length 100 µm (a Zemax model), but make "
         "a narrower circle worse. <strong>Not demonstrated.</strong>",
     ]
+
+
+def photocathode_detail(n: dict) -> str:
+    """What the photocathode's shape changes, and what got worse with the new verdict run (HTML)."""
+    first, last = n["lens_1_between_um"]
+    changes = " and ".join(
+        f"{check.removeprefix('Fig. 6c ')} from {old:+.1f} to {new:+.1f}"
+        for check, (old, new) in n["patent_wd_change"].items()
+    )
+    return (
+        "<p>In focus and with the coatings in, the square photocathode gives Optimised "
+        f"{n['optimised']:+.1f} and Lens 1 only {n['lens_1_only']:+.1f} points at the worst depth; "
+        f"the round one gives {n['disc_optimised']:+.1f} and {n['disc_lens_1_only']:+.1f}. For "
+        "Optimised the paper lies between the two at every depth; for Lens 1 only it does so from "
+        f"{first:g} to {last:g} µm.</p>"
+        "<p>The earlier verdict run had the round photocathode and no surface losses. At the "
+        f"patent's working distance the change took {changes} points (limit "
+        f"±{LAYOUT_LIMIT_POINTS:g}), from pass to fail.</p>"
+    )
 
 
 def group_rows(n: dict) -> list[list[str]]:
@@ -444,11 +519,16 @@ def headline_section(
         f"<p>The paper's values are {DIGITISED} by eye (±1–2 points; a point is one percent of "
         "the light). The verdict run has the paper's 5 × 5 mm square photocathode and its "
         "coatings, at normal incidence. The objective is focused on the emitter, which the paper "
-        f"does not specify; at the patent's working distance {n['fails_patent_wd']} fail. Nothing is "
-        "tuned to the paper.</p>"
+        "does not specify. Nothing is tuned to the paper.</p>"
         f"<p>With one thing changed, {n['fails_no_losses']} fail with no surface losses, "
         f"{n['fails_outer_faces']} with only the objective's outer surfaces coated, and "
-        f"{n['fails_disc']} with the detector datasheet's round Ø5 mm photocathode.</p>"
+        f"{n['fails_disc']} with the detector datasheet's round Ø5 mm photocathode. "
+        f"The {n['offsets']} passes that need the coatings share one factor for the objective "
+        f"({n['coated_percent'] / 100:.3f}), so they are not {NUMBER_WORDS[n['offsets']]} independent "
+        f"results. At the patent's working distance {n['fails_patent_wd']} fail "
+        f"({n['fails_disc_patent_wd']} with the round photocathode), among them Optimised and No "
+        "lenses, which passed there in the earlier verdict run.</p>"
+        + more_detail(photocathode_detail(n), "More detail: the photocathode's shape")
     )
     boxes = tally(
         [
@@ -479,8 +559,10 @@ def headline_section(
         "all five layouts "
         f'(<a href="{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison">Z3</a>: '
         "one scattering length, no loss at the glass surfaces, and the round Ø5 mm photocathode for "
-        "all but HC125), so the tracing of the imaged light is not the cause. The square "
-        "photocathode was not traced in Zemax. What differs from the paper is the set-up.</p>"
+        "all but HC125). Lens 2 only and HC125 miss the paper by as much as traced there, so for "
+        "them the set-up differs, not the tracing. The square photocathode was not traced in Zemax, "
+        "and Optimised and Lens 1 only read low with the round one. For those two, that the set-up "
+        "is the cause is an inference.</p>"
         "<p><strong>Decided by Rob (24 December 2026):</strong> the square photocathode is the "
         "primary one, and the RayCrafter commit is pinned. That the coatings are in the verdict was "
         f"decided by the coordinating agent; Rob had no opinion ({issue_link(110)}).</p>"
@@ -521,12 +603,14 @@ def landing_items(
         "test point (Z1). This is the best-supported part.",
         "<strong>Matches only if every glass surface of the objective is coated: the light leaving the "
         f"objective.</strong> That is how the paper is read here, and all {n['offsets']} of those "
-        f"checks then pass. With no surface losses the light is up to {n['offsets_uncoated_span']} "
-        "points above the paper, and with only the outer surfaces coated the checks fail.",
+        "checks then pass. With no surface losses each is too high, by "
+        f"{n['offsets_uncoated_span']} points at its worst, and with only the outer surfaces coated "
+        "they fail.",
         "<strong>Does not match: how the light spreads behind the objective, and the paper's "
         "collection layouts.</strong> Two of the five layouts "
         f"(Lens 2 only up to {n['lens_2_only']:+.1f} points, HC125 up to {n['hc125']:+.1f}) are "
         "far above the paper and unexplained; the paper's best layout misses by less "
-        f"({n['optimised']:+.1f}). Zemax agrees with RayCrafter on all five layouts (with a round "
-        "photocathode where the paper's is square), so the cause is probably the set-up.",
+        f"({n['optimised']:+.1f}). Zemax agrees with RayCrafter on all five layouts, traced with no "
+        "coatings and, but for HC125, a round photocathode. So the cause is probably the set-up; for "
+        "the best layout that is an inference.",
     ]

@@ -349,6 +349,26 @@ def test_commit_dates_come_from_the_file_or_stop_the_build():
     assert results_text(()) == ""
 
 
+def test_the_pages_that_quote_zemax_name_the_commit_it_was_compared_with(tmp_path):
+    from phantom_tools.site.build_site import PAGE_BUILDERS, REPOSITORY_ROOT
+    from phantom_tools.site.context import SiteContext
+
+    context = SiteContext.for_repository(REPOSITORY_ROOT, tmp_path)
+    pages = {page.file_name: page for page in (builder(context) for builder in PAGE_BUILDERS)}
+    for name in ("index.html", "reproduction.html"):
+        text = results_text(pages[name].raycrafter_commits, pages[name].zemax_comparison_commits)
+        assert re.search(r"Results from RayCrafter commit 85336285 \(", text)
+        assert re.search(r"Zemax \(Z1 to Z3\) were made with RayCrafter commit fad9b4a1 \(", text)
+
+
+def test_a_range_in_words_says_above_or_below():
+    from phantom_tools.site.pages_aplanatic_objective import above_or_below
+
+    assert above_or_below((0.13, 0.47)) == "13 to 47 % above"
+    assert above_or_below((-0.2, -0.1)) == "10 to 20 % below"
+    assert above_or_below((-0.24, 0.08)) == "from 24 % below to 8 % above"
+
+
 def test_the_pin_and_the_cathode_are_robs_decisions_and_the_coatings_are_not():
     entries = load_log(Path(__file__).resolve().parents[2] / "log.md")
     status = {
@@ -449,7 +469,8 @@ def test_landing_trust_section_states_the_failures_and_stops_when_untrue():
     evidence, paper = _trust_inputs()
     text = " ".join(trust_items(evidence, paper))
     assert f"{paper['failing']} fail" in text and "not explained" in text
-    assert "all five layouts" in text and "too high" in text
+    assert "that is an inference" in text and "too high" in text
+    assert "not independent results" in text
 
     evidence["z3_points_passing"] -= 1
     with pytest.raises(ValueError, match="out of date"):

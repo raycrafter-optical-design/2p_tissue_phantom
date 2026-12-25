@@ -15,8 +15,10 @@ from phantom_tools.site.frame import (
     table,
     tally,
 )
+from phantom_tools.zemax import z3_fig5b_lengths
 from reproduction import findings
 
+FIG_5B_LENGTHS = "zemax_runs/z3_end_to_end/comparison/fig5b/lengths.json"
 FINDINGS = "reproduction/results/findings.json"
 CATEGORY_COLOURS = {
     findings.PASSES: "ok",
@@ -63,6 +65,23 @@ def causes_table(content: dict) -> str:
             ]
         )
     return table(["Check", "Worst Δ (points)", "Cause", "Evidence", "Issues"], rows, numeric={1})
+
+
+def fig_5b_note(context: SiteContext) -> str:
+    """That the three Fig. 5b checks rest on the same evidence, and that no treatment of the lens
+    rims meets #111's test (HTML); it stops the build if one does."""
+    found = context.read_json(FIG_5B_LENGTHS)["lengths"]
+    treatments = z3_fig5b_lengths.criterion(z3_fig5b_lengths.table_rows(found))
+    variants = z3_fig5b_lengths.variant_counts(found)
+    if any(each["meets_criterion"] for each in treatments.values()) or any(
+        each["within"] == each["points"] for each in variants
+    ):
+        raise ValueError("a treatment of the rims meets #111's test: rewrite fig_5b_note")
+    return (
+        "<p>The three Fig. 5b checks rest on the same evidence, whatever their category: no treatment "
+        "of the objective's lens rims meets the test of "
+        f"{issue_link(111)}, to match the paper at every circle, depth and scattering length.</p>"
+    )
 
 
 def _variants_table(all_rows: list[list[str]]) -> str:

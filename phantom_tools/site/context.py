@@ -28,6 +28,8 @@ class Page:
     raycrafter_commits : tuple of str
         The RayCrafter commits that made the page's results, read from the results' files; empty if
         it shows none. The footer gives them with their dates.
+    zemax_comparison_commits : tuple of str
+        The RayCrafter commits compared with Zemax in the Z1-Z3 results the page quotes, if any.
     """
 
     file_name: str
@@ -37,6 +39,7 @@ class Page:
     lede: str
     body: str
     raycrafter_commits: tuple[str, ...] = ()
+    zemax_comparison_commits: tuple[str, ...] = ()
 
 
 @dataclass

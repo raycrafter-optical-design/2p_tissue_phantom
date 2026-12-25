@@ -108,7 +108,7 @@ def build(repository_root: Path, output_folder: Path) -> list[Path]:
             lede=page.lede,
             body=page.body,
             commit=commit,
-            results_from=results_text(page.raycrafter_commits),
+            results_from=results_text(page.raycrafter_commits, page.zemax_comparison_commits),
         )
         path = output_folder / page.file_name
         path.write_text(html, encoding="utf-8")

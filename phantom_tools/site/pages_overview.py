@@ -25,6 +25,7 @@ from phantom_tools.site.frame import (
     table,
 )
 from phantom_tools.site.landing_trust import trust_section
+from phantom_tools.site.pages_paths import zemax_comparison_commits
 from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON
 from phantom_tools.site.pages_showcase import evidence, showcase_commits, showcase_sections
 from phantom_tools.site.pages_simple_model import COMPARISON_FILE, overview_sentence
@@ -104,6 +105,7 @@ def landing_page(context: SiteContext) -> Page:
     return Page(
         file_name="index.html",
         raycrafter_commits=(in_focus["raycrafter_pin"], *showcase_commits(context)),
+        zemax_comparison_commits=zemax_comparison_commits(context),
         title="2p_tissue_phantom: scattering tissue phantoms for two-photon collection",
         eyebrow="RayCrafter · scattering tissue phantom",
         heading="How much of the scattered light does your design collect?",

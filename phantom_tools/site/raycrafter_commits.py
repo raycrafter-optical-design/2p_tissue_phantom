@@ -53,14 +53,26 @@ def commit_date(commit: str, dates: dict[str, str]) -> str:
     return found[0]
 
 
-def results_text(commits: tuple[str, ...]) -> str:
-    """The footer's sentence on a page's results: each commit once, with its date; "" for none."""
+def _listed_with_dates(commits: tuple[str, ...]) -> str:
+    """ "commit X (date)" or "commits X (date); Y (date)", each commit once."""
     dates = json.loads(DATES_FILE.read_text(encoding="utf-8"))
     short = dict.fromkeys(commit[:SHORT_HASH_LENGTH] for commit in commits)
     listed = "; ".join(f"{each} ({long_date(commit_date(each, dates))})" for each in short)
-    return (
-        f"Results from RayCrafter commit{'s' if len(short) > 1 else ''} {listed}." if short else ""
-    )
+    return f"commit{'s' if len(short) > 1 else ''} {listed}"
+
+
+def results_text(commits: tuple[str, ...], zemax_commits: tuple[str, ...] = ()) -> str:
+    """The footer's sentences on a page's results, and on the comparisons with Zemax it quotes (often
+    made at an earlier commit), each commit once with its date; "" for neither."""
+    sentences = []
+    if commits:
+        sentences.append(f"Results from RayCrafter {_listed_with_dates(commits)}.")
+    if zemax_commits:
+        sentences.append(
+            "The comparisons with Zemax (Z1 to Z3) were made with RayCrafter "
+            f"{_listed_with_dates(zemax_commits)}."
+        )
+    return " ".join(sentences)
 
 
 def main() -> None:
@@ -70,7 +82,8 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as folder:
         context = SiteContext.for_repository(REPOSITORY_ROOT, Path(folder))
-        named = {c for builder in PAGE_BUILDERS for c in builder(context).raycrafter_commits}
+        pages = [builder(context) for builder in PAGE_BUILDERS]
+    named = {c for p in pages for c in (*p.raycrafter_commits, *p.zemax_comparison_commits)}
     dates = {}
     for commit in sorted(named):
         answer = subprocess.run(

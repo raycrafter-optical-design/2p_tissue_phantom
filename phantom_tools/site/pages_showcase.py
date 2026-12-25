@@ -507,12 +507,15 @@ def evidence_cards(numbers: dict) -> str:
             paper_kind,
             "The paper: the whole collection path",
             f"{numbers['paper_failing']} of {numbers['paper_checks']} checks fail",
-            "The light leaving the objective reads {:.1f}–{:.1f} points high, within ±3, if all its "
-            "glass is coated, as the paper is read here; {} of {} Fig. 6c layouts are "
-            "outside ±6 points. Zemax agrees with RayCrafter on all five layouts.".format(
+            "The light leaving the objective reads {:.1f}–{:.1f} points high, within ±{:g}, if all "
+            "its glass is coated, as the paper is read here; {} of {} Fig. 6c layouts are "
+            "outside ±{:g} points. Zemax agrees with RayCrafter on all five layouts, traced with no "
+            "coatings and, but for HC125, a round photocathode.".format(
                 *numbers["paper_behind_objective_points"],
+                acceptance.FIG_5A_6B_TOLERANCE,
                 numbers["paper_6c_failing"],
                 numbers["paper_6c_layouts"],
+                acceptance.FIG_6C_TOLERANCE,
             ),
             "reproduction.html",
         ),

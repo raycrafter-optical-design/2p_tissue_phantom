@@ -35,6 +35,7 @@ def trust_items(evidence: dict, n: dict) -> list[str]:
     _require(n["failing"] > 0, "some checks against the paper fail")
     _require(n["optimised"] > 0, "the paper's best layout reads above the paper")
     _require(n["lens_2_only"] > 0 and n["hc125"] > 0, "Lens 2 only and HC125 read above the paper")
+    _require(n["disc_optimised"] < 0, "with a round photocathode the best layout reads low")
 
     return [
         "<strong>The scattering matches Zemax.</strong> The same tissue, lenses and detectors were "
@@ -50,16 +51,17 @@ def trust_items(evidence: dict, n: dict) -> list[str]:
         f"text allows. {n['passing']} of {n['total']} checks against its figures pass and "
         f"{n['failing']} fail. The light entering the objective is within {n['reaching_worst']:.1f} "
         "points of the paper. So is the light leaving it and passing along the paper's best layout "
-        f"({n['offsets']} checks, within {n['offsets_worst']:.1f} points), but only if every glass "
-        "surface of the objective is coated, as the paper is read here "
+        f"({n['offsets']} checks, within {n['offsets_worst']:.1f} points; they share one factor for "
+        "the objective, so they are not independent results), but only if every glass surface of the "
+        "objective is coated, as the paper is read here "
         '(<a href="reproduction.html">the figures</a>).',
         "<strong>Where it differs, and the likely reasons.</strong> The paper's best layout reads "
-        f"up to {n['optimised']:.0f} points high as a share of the light leaving the objective. Two "
-        f"simpler layouts read up to {n['lens_2_only']:.0f} and {n['hc125']:.0f} points high, and "
-        "the paper's light spreads wider behind the objective. Zemax gives RayCrafter's numbers for "
-        "all five layouts (with a round photocathode where the paper's is square), so these "
-        "differences are in the set-up, which the paper does not describe in full, and are not "
-        "explained.",
+        f"up to {n['optimised']:.0f} points high as a share of the light leaving the objective, two "
+        f"simpler layouts up to {n['lens_2_only']:.0f} and {n['hc125']:.0f}, and the paper's light "
+        "spreads wider behind the objective. These differences are not explained. For the two simpler "
+        "layouts Zemax gives RayCrafter's numbers, so the difference is in the set-up, which the "
+        "paper does not describe in full. For the best layout that is an inference: Zemax traced it "
+        "only with a round photocathode, and that reads low.",
         "<strong>Use it to compare designs.</strong> The scattering model behaves as intended. It "
         "is most trustworthy for comparing collection paths behind the same objective. Absolute "
         "percentages for your own designs are too high, because surface losses are left out of them.",

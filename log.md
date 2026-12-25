@@ -859,6 +859,12 @@ site can show one final model.
 the paper states and the verdict run leaves out. That is now only Dichroic 2, at all three places.
 **Rejected:** keeping the coated rows as extras. It compares a model with no losses with one that has
 them.
+**How the choice was made:** (a) Item 3 of issue #110 first recorded that `COATED_IS_PRIMARY` stays off;
+the coordinating agent reversed that later the same day (noted on #110). (b) The outcome was known when
+the choice was made: #99 and #101 had already given 9 of 30 fails with the coatings in. (c) The square
+photocathode alone gives 17 fails in focus and 16 with the patent WD (the disc 17 and 15), so the whole
+drop from 17 to 9 comes from the coatings. (d) Rob had no opinion, and had not confirmed the choice when
+this was written.
 **Supersedes:** the open questions of "the paper's stated coatings as extra rows", and questions (1) and
 (4) of "every design at one RayCrafter commit".
 

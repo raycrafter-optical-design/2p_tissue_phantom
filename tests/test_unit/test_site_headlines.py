@@ -92,6 +92,11 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "all five layouts",
         "round Ø5 mm photocathode for all but HC125",
         "was not traced in Zemax",
+        "is an inference",
+        "are not eight independent results",
+        "which passed there in the earlier verdict run",
+        "the paper lies between the two at every depth",
+        "absorption in its glass included",
         "decided by the coordinating agent; Rob had no opinion",
     ):
         assert caveat in html, caveat
@@ -165,6 +170,20 @@ def _verdict_difference(check: str, points: float):
     return change
 
 
+def _variant_difference(check: str, key: str, points: float):
+    def change(inputs):
+        _variant(inputs["content"], key)["checks"][check]["worst_difference_points"] = points
+
+    return change
+
+
+def _paper_not_between(layout: str):
+    def change(inputs):
+        inputs["content"]["between_cathodes"][layout]["between_um"] = []
+
+    return change
+
+
 def _optimised_fall(start: float, end: float):
     def change(inputs):
         row = _variant(inputs["content"], findings.VERDICT_VARIANT)["checks"][headlines.FALL]
@@ -212,6 +231,20 @@ STALE = {
     "Optimised is below the paper": _verdict_difference(headlines.OPTIMISED, -10.0),
     "Lens 1 only is below the paper": _verdict_difference(headlines.LENS_1_ONLY, -7.0),
     "clear rims miss the paper's Ø38 value": _clear_rims_miss,
+    "the round photocathode reads high too": _variant_difference(
+        headlines.OPTIMISED, "disc_stated", 7.0
+    ),
+    "Lens 2 only matches as Zemax traced it": _variant_difference(
+        headlines.LENS_2_ONLY, "disc", 3.0
+    ),
+    "Optimised's paper curve leaves the two photocathodes": _paper_not_between("Optimised"),
+    "Lens 1 only's paper curve is never between them": _paper_not_between("Lens 1 only"),
+    "Optimised passes at the patent working distance": _pass(
+        headlines.OPTIMISED, findings.VERDICT_VARIANT, "patent_wd"
+    ),
+    "HC125 newly fails at the patent working distance": _pass(
+        headlines.HC125, headlines.EARLIER_VERDICT, "patent_wd"
+    ),
     "Z3 fails": _z3_fails,
     "Z3 traces another layout": _z3_traces_another_layout,
 }

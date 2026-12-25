@@ -21,8 +21,14 @@ from phantom_tools.site.frame import (
     source_link,
     table,
 )
+from phantom_tools.site.pages_paths import zemax_comparison_commits
 from phantom_tools.site.reproduction_audit import audit_section
-from phantom_tools.site.reproduction_findings import FINDINGS, category_tally, causes_table
+from phantom_tools.site.reproduction_findings import (
+    FINDINGS,
+    category_tally,
+    causes_table,
+    fig_5b_note,
+)
 from phantom_tools.site.reproduction_headlines import headline_section
 from reproduction import acceptance, plots, site_figures
 from reproduction.findings import coatings_condition
@@ -155,16 +161,16 @@ def _listed(names: list[str]) -> str:
     return " and ".join(["; ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
 
 
-def _outcome(rows: list[dict], prefix: str, tolerance: str, plain_places: bool = False) -> str:
+def _outcome(rows: list[dict], prefix: str, tolerance: float, plain_places: bool = False) -> str:
     """Which of a figure's curves are within the tolerance of the paper and which are not."""
     passing, failing = _curves(rows, prefix, True), _curves(rows, prefix, False)
     if not failing:
-        return f"All {len(passing)} curves are within {tolerance} points of the paper."
+        return f"All {len(passing)} curves are within {tolerance:g} points of the paper."
     names = _listed([_name(row, prefix, plain_places) for row in failing])
     if passing:
         within = _listed([_name(row, prefix, plain_places) for row in passing])
-        return f"Within {tolerance} points of the paper: {within}. Not: {names}."
-    return f"None of the {len(failing)} curves is within {tolerance} points of the paper."
+        return f"Within {tolerance:g} points of the paper: {within}. Not: {names}."
+    return f"None of the {len(failing)} curves is within {tolerance:g} points of the paper."
 
 
 def figures_section(context: SiteContext, rows: list[dict]) -> str:
@@ -175,23 +181,23 @@ def figures_section(context: SiteContext, rows: list[dict]) -> str:
         "layouts": (
             "The paper's five collection layouts, the best first (its Fig. 6c)",
             "How much of the light leaving the objective reaches the detector, from the tissue "
-            "surface to 1000 µm deep. " + _outcome(rows, "Fig. 6c ", "6"),
+            "surface to 1000 µm deep. " + _outcome(rows, "Fig. 6c ", acceptance.FIG_6C_TOLERANCE),
         ),
         "stages": (
             "Along the Optimised layout, from the tissue to the detector (Fig. 6b)",
             "The light left at each place, as a share of all the light emitted. "
-            + _outcome(rows, "Fig. 6b ", "3", plain_places=True),
+            + _outcome(rows, "Fig. 6b ", acceptance.FIG_5A_6B_TOLERANCE, plain_places=True),
         ),
         "objective": (
             "The objective alone, for three scattering lengths (Fig. 5a)",
             "The light entering and leaving the objective. "
-            + _outcome(rows, "Fig. 5a ", "3", plain_places=True),
+            + _outcome(rows, "Fig. 5a ", acceptance.FIG_5A_6B_TOLERANCE, plain_places=True),
         ),
         "spread": (
             "How widely the light spreads behind the objective, from 1000 µm deep (Fig. 5b)",
             "The share of the light leaving the objective that is inside a circle behind it, "
             "against the circle's angular radius. The check is at the Ø38 mm circle: "
-            + _outcome(rows, "Fig. 5b ", "3")
+            + _outcome(rows, "Fig. 5b ", acceptance.FIG_5A_6B_TOLERANCE)
             + " The paper's curves level off below 100 %; the model's do not.",
         ),
     }
@@ -249,7 +255,8 @@ def reproduction_page(context: SiteContext) -> Page:
                 "Tables",
                 drilldown(
                     acceptance_table(rows)
-                    + "<p>Tolerances: ±3 points for Figs 5a, 5b and 6b, ±6 for Fig. 6c; the trend "
+                    + f"<p>Tolerances: ±{acceptance.FIG_5A_6B_TOLERANCE:g} points for Figs 5a, 5b "
+                    f"and 6b, ±{acceptance.FIG_6C_TOLERANCE:g} for Fig. 6c; the trend "
                     "tolerances are about the paper's own spread plus the digitising uncertainty."
                     "</p>"
                     + cite(
@@ -261,7 +268,7 @@ def reproduction_page(context: SiteContext) -> Page:
                     f"All {total} checks, failures first",
                 )
                 + drilldown(
-                    category_tally(findings) + causes_table(findings),
+                    category_tally(findings) + fig_5b_note(context) + causes_table(findings),
                     "Every check by cause",
                 )
                 + drilldown(
@@ -280,6 +287,7 @@ def reproduction_page(context: SiteContext) -> Page:
     return Page(
         file_name="reproduction.html",
         raycrafter_commits=tuple(findings["raycrafter_pins"]),
+        zemax_comparison_commits=zemax_comparison_commits(context),
         title="Paper reproduction: Zinter & Levene (2011)",
         eyebrow="WP5",
         heading="Reproducing Zinter & Levene (2011)",

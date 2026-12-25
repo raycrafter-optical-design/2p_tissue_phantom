@@ -25,6 +25,7 @@ from phantom_tools.site.frame import (
     table,
     tally,
 )
+from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET
 
 Z2_COMPARISON = "zemax_runs/z2_sequential/comparison"
 Z2_INPUTS = "zemax_runs/z2_sequential/inputs"
@@ -100,6 +101,21 @@ def z2_raycrafter_commit(context: SiteContext, comparison: dict) -> str:
     if len(commits) != 1:
         raise ValueError(f"Z2's designs were traced at different RayCrafter commits: {commits}")
     return commits.pop()
+
+
+def zemax_comparison_commits(context: SiteContext) -> tuple[str, ...]:
+    """The RayCrafter commits compared with Zemax in the Z1, Z2 and Z3 results that the landing and
+    reproduction pages quote."""
+    z1 = context.read_json(f"{Z1_COMPARISON}/{Z1_REFERENCE_SET}/comparison.json")
+    z2 = [
+        context.read_json(f"{Z2_COMPARISON}/{name}/comparison.json") for name in Z2_REFERENCE_SETS
+    ]
+    z3 = context.read_json(f"{Z3_COMPARISON}/full/comparison.json")
+    return (
+        z1["settings"]["raycrafter_commit"],
+        *(z2_raycrafter_commit(context, each) for each in z2),
+        z3["raycrafter"]["raycrafter_pin"],
+    )
 
 
 def z2_page(context: SiteContext) -> Page:

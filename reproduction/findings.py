@@ -40,6 +40,8 @@ import json
 import math
 from dataclasses import dataclass
 
+import numpy as np
+
 from phantom_tools.paper import load_audit, load_digitised
 from phantom_tools.zemax.z3_fig5b import OUTPUT_FOLDER
 from reproduction import acceptance, coating_effects
@@ -291,6 +293,46 @@ def lens_2_turned_row(results: dict, digitised: dict) -> dict:
     return check_table(replaced, digitised)["Fig. 6c Lens 2 only"]
 
 
+def between_cathodes(results: dict, digitised: dict) -> dict[str, dict]:
+    """Where the paper lies between the square and the round photocathode, with the stated coatings.
+
+    Returns
+    -------
+    dict
+        For Optimised and Lens 1 only (the layouts where the two miss on opposite sides), at the
+        paper's digitised depths: ``depths_um``, the paper's value and each model's (percent of the
+        OBA's light), and ``between_um``, the depths at which the paper's is between the two.
+    """
+    square = acceptance.primary_results(results)
+    disc = sensitivity.with_primaries(square, sensitivity.DISC_DESIGNS)
+    found = {}
+    for layout in ("Optimised", "Lens 1 only"):
+        entry = next(
+            each
+            for each in digitised["figures"]
+            if each["figure"] == "6c" and each["configuration"] == layout
+        )
+        depths = [point["x"] for point in entry["points"]]
+        paper = [point["y"] for point in entry["points"]]
+        model = {}
+        for name, run_set in (("square", square), ("disc", disc)):
+            design_name = acceptance.design_for_curve(run_set, layout)
+            run = acceptance.find_run(run_set, design_name, entry["l_s_um"])
+            model_depths, values, _ = acceptance.curve(run, "Detector", "oba")
+            model[name] = np.interp(depths, model_depths, values).tolist()
+        found[layout] = {
+            "depths_um": depths,
+            "paper": paper,
+            **model,
+            "between_um": [
+                depth
+                for depth, value, one, other in zip(depths, paper, model["square"], model["disc"])
+                if min(one, other) < value < max(one, other)
+            ],
+        }
+    return found
+
+
 def outer_faces_test(all_results: dict[str, dict], digitised: dict) -> dict:
     """The verdict's focus with MgF2 on the objective's outer faces only, the other reading of the
     paper's sentence on its coatings (#99): how many checks fail with each cathode, and every check
@@ -522,6 +564,7 @@ def build(all_results: dict[str, dict], fig5b: dict) -> dict:
         "worse_runs": worse_runs(all_results, digitised),
         "closest_runs": closest,
         "lens_2_turned": lens_2_turned_row(full, digitised),
+        "between_cathodes": between_cathodes(full, digitised),
         "fig_5b_rim_test": rims,
         "findings": entries,
         "variants": tables,
