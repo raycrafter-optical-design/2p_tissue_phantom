@@ -28,6 +28,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 
 from simple_model import score  # noqa: E402
+from simple_model.labels import emitter_label, set_label  # noqa: E402
 from user_designs import report as wp7_report  # noqa: E402
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -368,15 +369,12 @@ def plot_fig_6c(comparison: dict, path: Path) -> None:
 
 
 def plot_typical_design(comparison: dict, path: Path) -> None:
-    """One WP7 design's delivered light against depth, full and simple model: the 2 mm emitter
-    (left) and the 0.25 mm emitter (right)."""
+    """One WP7 design's delivered light against depth, full and simple model: the Ø4 mm emitter
+    (left) and the Ø0.5 mm emitter (right)."""
     featured = featured_rows(comparison)
     depths = comparison["depths_um"]
     figure, axes = plt.subplots(1, 2, figsize=(8.4, 3.4), sharey=True)
-    for axis, set_name, title in (
-        (axes[0], WP7_LARGE, "2 mm emitter"),
-        (axes[1], WP7_SMALL, "0.25 mm emitter"),
-    ):
+    for axis, set_name in zip(axes, (WP7_LARGE, WP7_SMALL)):
         row = comparison["sets"][set_name]["rows"][featured["typical_design"]]
         axis.errorbar(depths, 100 * np.array(row["full"]), yerr=200 * np.array(row["full_se"]),
                       color=PALETTE[0], linewidth=2, marker="o", markersize=4, capsize=2,
@@ -384,7 +382,7 @@ def plot_typical_design(comparison: dict, path: Path) -> None:
         axis.plot(depths, 100 * np.array(row["simple"]), color=PALETTE[1], linewidth=2,
                   linestyle="--", marker="s", markersize=4, markerfacecolor="white",
                   label="simple model")  # fmt: skip
-        axis.set_title(title, fontsize=10, color=TEXT)
+        axis.set_title(emitter_label(set_name), fontsize=10, color=TEXT)
         _depth_axes(axis, "Detector / emitted (%)")
         axis.legend(fontsize=8, frameon=False, loc="lower left")
     figure.tight_layout()
@@ -403,7 +401,7 @@ def plot_ratio(comparison: dict, path: Path) -> None:
         medians = [each["ratio_median"] for each in entry["per_depth"]]
         axis.plot(depths, medians, color=PALETTE[1], linewidth=2.2, label="median of all rows")
         axis.axhline(1.0, color=TEXT_SECONDARY, linewidth=1, linestyle="--")
-        axis.set_title(name, fontsize=10, color=TEXT)
+        axis.set_title(set_label(name), fontsize=10, color=TEXT)
         axis.set_xlabel("Emitter depth (µm)", fontsize=9, color=TEXT)
         _style(axis)
     np.atleast_1d(axes)[0].set_ylabel("Simple / full (detector / emitted)", fontsize=9, color=TEXT)

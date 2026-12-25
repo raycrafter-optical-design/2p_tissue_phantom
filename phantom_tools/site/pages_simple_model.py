@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import math
 import statistics
+from collections.abc import Iterable
 
 from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.decision_log import cite
 from phantom_tools.site.frame import (
+    callout,
     drilldown,
     escape,
     figure,
@@ -24,12 +26,21 @@ from phantom_tools.site.frame import (
     table,
 )
 from phantom_tools.site.reproduction_headlines import _require
+from simple_model.labels import (
+    emitter_diameter,
+    emitter_label,
+    emitter_radius_mm,
+    set_label,
+)
 
 COMPARISON_FILE = "simple_model/results/comparison.json"
 PLOTS = "simple_model/plots/{name}.png"
 FIG_6C = "Fig. 6c layouts"
 WP7_LARGE = "WP7, emitter radius 2 mm"
 WP7_SMALL = "WP7, emitter radius 0.25 mm"
+# The names above give the emitter's radius; the page gives its diameter
+LARGE, SMALL = emitter_diameter(WP7_LARGE), emitter_diameter(WP7_SMALL)
+SIZES_NOT_COMPARED_MM = (1.0, 1.5)  # diameters between the two, named as examples (Rob's sizes)
 
 CLEAR_LOSS = 0.05  # a pick that loses this share of the best design's light is plainly not the best
 
@@ -114,7 +125,7 @@ def summary_rows(comparison: dict) -> list[list]:
         trend_bad = (s["simple_rises"] > s["rows"] / 2) != (s["full_rises"] > s["rows"] / 2)
         rows.append(
             [
-                escape(name),
+                escape(set_label(name)),
                 escape(s["rows"]),
                 f"{s['spearman_low']:.2f}–{s['spearman_high']:.2f}",
                 (
@@ -184,19 +195,19 @@ def best_design_text(large: dict, small: dict, layouts: dict) -> tuple[str, str,
     Parameters
     ----------
     large, small, layouts
-        ``set_summary`` of the WP7 designs with the 2 mm and the 0.25 mm emitter, and of the
-        Fig. 6c layouts.
+        ``set_summary`` of the WP7 designs with the Ø4 mm and the Ø0.5 mm emitter, and of
+        the Fig. 6c layouts.
 
     Raises
     ------
     ValueError
-        If the simple model no longer fails for the 0.25 mm emitter and succeeds for the others.
+        If the simple model no longer fails for the Ø0.5 mm emitter and succeeds for the others.
     """
     _require(
         small["same_best"] < small["depths"] / 2 and small["worst_shortfall"] >= CLEAR_LOSS,
-        "the simple model misses the best design for the 0.25 mm emitter",
+        f"the simple model misses the best design for the {SMALL} emitter",
     )
-    for summary, name in ((large, "the 2 mm emitter"), (layouts, "the Fig. 6c layouts")):
+    for summary, name in ((large, f"the {LARGE} emitter"), (layouts, "the Fig. 6c layouts")):
         _require(
             summary["same_best"] == summary["depths"] and summary["worst_shortfall"] < CLEAR_LOSS,
             f"the simple model picks the best design at every depth for {name}",
@@ -207,14 +218,14 @@ def best_design_text(large: dict, small: dict, layouts: dict) -> tuple[str, str,
     )
 
     heading = (
-        f"Misleads: with the 0.25 mm emitter it picks the best design at {small['same_best']} of "
-        f"{small['depths']} depths (2 mm emitter: {large['same_best']} of {large['depths']}; "
+        f"Misleads: with the {SMALL} emitter it picks the best design at {small['same_best']} of "
+        f"{small['depths']} depths ({LARGE} emitter: {large['same_best']} of {large['depths']}; "
         f"Fig. 6c layouts: {layouts['same_best']} of {layouts['depths']})"
     )
     note = (
         "A pick is right when the full model gives it as much light as the best design, within "
-        f"2 standard errors. WP7 designs, 0.25 mm emitter ({small['rows']} rows): "
-        f"{_pick_result(small)}. The same designs, 2 mm emitter: {_pick_result(large)}. "
+        f"2 standard errors. WP7 designs, {emitter_label(WP7_SMALL)}, {small['rows']} rows: "
+        f"{_pick_result(small)}. The same designs, {emitter_label(WP7_LARGE)}: {_pick_result(large)}. "
         "Neither is plotted here."
     )
     caption = (
@@ -224,16 +235,45 @@ def best_design_text(large: dict, small: dict, layouts: dict) -> tuple[str, str,
     return heading, note, caption
 
 
+def sizes_text(set_names: Iterable[str]) -> tuple[str, str]:
+    """Which emitter sizes were compared, and that nothing is known between them: heading and text.
+
+    Raises
+    ------
+    ValueError
+        If the comparison holds other sets than the two WP7 sizes and the Fig. 6c layouts, or the
+        sizes named as not compared do not lie between the two.
+    """
+    _require(
+        set(set_names) == {WP7_LARGE, WP7_SMALL, FIG_6C},
+        f"the WP7 designs were compared with the {SMALL} and {LARGE} emitters only",
+    )
+    smallest_mm, largest_mm = (2 * emitter_radius_mm(name) for name in (WP7_SMALL, WP7_LARGE))
+    _require(
+        all(smallest_mm < size < largest_mm for size in SIZES_NOT_COMPARED_MM),
+        "the sizes named as not compared lie between the two that were",
+    )
+    examples = " and ".join(f"Ø{size:g} mm" for size in SIZES_NOT_COMPARED_MM)
+    return (
+        "Emitter sizes in between were not compared",
+        f"The WP7 designs were compared with {SMALL} and {LARGE} emitters only. Sizes between them "
+        f"(for example {examples}) were not compared, so where between them the simple model starts "
+        "to fail is not known.",
+    )
+
+
 def _finding_best_design(
     context: SiteContext, comparison: dict, large: dict, small: dict, layouts: dict
 ) -> str:
-    """Finding a: the best design is missed for the 0.25 mm emitter, found for the other sets."""
+    """Finding a: the best design is missed for the Ø0.5 mm emitter, found for the other sets."""
     _require(comparison["separation_se"] == 2, "a pick is right within 2 standard errors")
     heading, note, caption = best_design_text(large, small, layouts)
+    sizes_heading, sizes_note = sizes_text(comparison["sets"])
     return section(
         "best-design",
         heading,
         f"<p>{note}</p>"
+        + callout(sizes_heading, f"<p>{sizes_note}</p>", kind="warn")
         + figure(
             context.copy_figure(PLOTS.format(name="fig_6c_layouts")),
             caption,
@@ -250,9 +290,9 @@ def depth_text(featured_design: str, glow: dict, large: dict, small: dict) -> tu
     featured_design
         The WP7 design plotted.
     glow
-        ``glow_check`` of the 0.25 mm emitter at the deepest depth.
+        ``glow_check`` of the Ø0.5 mm emitter at the deepest depth.
     large, small
-        ``set_summary`` of the WP7 designs with the 2 mm and the 0.25 mm emitter.
+        ``set_summary`` of the WP7 designs with the Ø4 mm and the Ø0.5 mm emitter.
 
     Raises
     ------
@@ -261,31 +301,31 @@ def depth_text(featured_design: str, glow: dict, large: dict, small: dict) -> tu
     """
     _require(
         small["full_rises"] == 0 and small["simple_rises"] > small["rows"] / 2,
-        "with the 0.25 mm emitter the light falls in the full model and mostly rises in the "
+        f"with the {SMALL} emitter the light falls in the full model and mostly rises in the "
         "simple one",
     )
     _require(
         large["full_rises"] == large["simple_rises"] == 0,
-        "with the 2 mm emitter the light falls in every row of both models",
+        f"with the {LARGE} emitter the light falls in every row of both models",
     )
     _require(
         large["simple_median_fall"] > large["full_median_fall"],
-        "with the 2 mm emitter the light falls more steeply in the simple model",
+        f"with the {LARGE} emitter the light falls more steeply in the simple model",
     )
     full_radius_um = glow["full_median_radius_um"]
     simple_radius_um = glow["simple_glow_radius_um"] / math.sqrt(2)  # half of a uniform disc
     _require(simple_radius_um < full_radius_um, "the simple model's glow is narrower")
 
     heading = (
-        "Misleads: with the 0.25 mm emitter it gets the trend with depth wrong in "
+        f"Misleads: with the {SMALL} emitter it gets the trend with depth wrong in "
         f"{small['simple_rises']} of {small['rows']} rows"
     )
     caption = (
-        f"Plotted: {escape(featured_design)}. With the 0.25 mm emitter the light is higher at "
+        f"Plotted: {escape(featured_design)}. With the {SMALL} emitter the light is higher at "
         f"1000 µm than at 100 µm in {small['simple_rises']} of {small['rows']} rows of the simple "
         f"model and {small['full_rises']} of the full one; the simple model's glow is narrower "
         f"(median radius at {glow['depth_um']:g} µm {simple_radius_um / 1000:.2f} mm, against "
-        f"{full_radius_um / 1000:.2f} mm). With the 2 mm emitter the light falls in all "
+        f"{full_radius_um / 1000:.2f} mm). With the {LARGE} emitter the light falls in all "
         f"{large['rows']} rows of both, but the simple model's median fall is "
         f"{100 * large['simple_median_fall']:.0f} %, against {100 * large['full_median_fall']:.0f} %."
     )
@@ -293,7 +333,18 @@ def depth_text(featured_design: str, glow: dict, large: dict, small: dict) -> tu
 
 
 def _finding_depth(context: SiteContext, comparison: dict, large: dict, small: dict) -> str:
-    """Finding b: the light's trend with depth is wrong for 0.25 mm and too steep for 2 mm."""
+    """Finding b: the light's trend with depth is wrong for Ø0.5 mm and too steep for Ø4 mm."""
+    for size, records in comparison["glow_check"].items():
+        _require(
+            all(
+                math.isclose(
+                    each["simple_glow_radius_um"],
+                    1000 * emitter_radius_mm(size) + each["depth_um"],
+                )
+                for each in records
+            ),
+            "the emitter sizes in the results' names are radii",
+        )
     heading, caption = depth_text(
         comparison["featured"]["typical_design"],
         comparison["glow_check"]["0.25 mm"][-1],
@@ -306,7 +357,7 @@ def _finding_depth(context: SiteContext, comparison: dict, large: dict, small: d
         figure(
             context.copy_figure(PLOTS.format(name="typical_design")),
             caption,
-            "One WP7 design: delivered light against depth, 2 mm and 0.25 mm emitters",
+            f"One WP7 design: delivered light against depth, {LARGE} and {SMALL} emitters",
         ),
     )
 
@@ -358,7 +409,7 @@ def simple_model_page(context: SiteContext) -> Page:
     pins = comparison["raycrafter_pins"]
     glow_rows = [
         [
-            escape(size),
+            escape(emitter_label(size)),
             escape(f"{each['depth_um']:g}"),
             f"{each['full_median_radius_um'] / 1000:.2f}",
             f"{each['full_radius_90_um'] / 1000:.2f}",
@@ -459,7 +510,9 @@ def simple_model_page(context: SiteContext) -> Page:
     every_row = _collapsed(
         "rows",
         "More detail: every row",
-        "".join(drilldown(row_table(entry, depths), name) for name, entry in sets.items())
+        "".join(
+            drilldown(row_table(entry, depths), set_label(name)) for name, entry in sets.items()
+        )
         + f'<p class="cites">Source: {source_link(COMPARISON_FILE)} '
         f"({source_link('simple_model/compare.py')}, {source_link('simple_model/score.py')}); "
         f"issue {issue_link(74)}.</p>",

@@ -19,6 +19,7 @@ from phantom_tools.site.pages_simple_model import (
     best_design_text,
     depth_text,
     set_summary,
+    sizes_text,
     summary_rows,
 )
 from simple_model import model
@@ -35,6 +36,7 @@ from simple_model.compare import (
     relative_fall,
     simple_pick,
 )
+from simple_model.labels import emitter_diameter, emitter_label, set_label
 
 ROOT = Path(__file__).resolve().parents[2]
 PHANTOM = TissuePhantom("test", 97.9, 0.9254, 1.335)
@@ -242,14 +244,15 @@ def _absolute(inputs: dict) -> tuple[str, str]:
 
 
 def test_the_page_states_the_missed_best_design_in_its_heading(committed):
-    """#124: the 0.25 mm emitter's failure stood only in a closed table, under "Agrees"."""
+    """#124: the Ø0.5 mm emitter's failure stood only in a closed table, under "Agrees"."""
     committed["small"].update(same_best=1, depths=7, worst_shortfall=0.41)
     committed["large"].update(same_best=7, depths=7, worst_shortfall=0.02)
     heading, note, _ = _best_design(committed)
     assert heading.startswith(
-        "Misleads: with the 0.25 mm emitter it picks the best design at 1 of 7"
+        "Misleads: with the Ø0.5 mm emitter it picks the best design at 1 of 7"
     )
-    assert "2 mm emitter: 7 of 7" in heading
+    assert "(Ø4 mm emitter: 7 of 7" in heading
+    assert "Ø0.5 mm emitter (radius 0.25 mm)" in note and "Ø4 mm emitter (radius 2 mm)" in note
     assert "right at 1 of 7 depths, worst loss 41 % of the light" in note
     assert "right at 7 of 7 depths, worst loss 2 % of the light" in note
 
@@ -268,10 +271,10 @@ def test_the_depth_and_absolute_sentences_quote_the_comparison(committed):
 @pytest.mark.parametrize(
     ("write", "which", "change", "sentence"),
     [
-        (_best_design, "small", {"same_best": 6}, "misses the best design for the 0.25 mm"),
-        (_best_design, "small", {"worst_shortfall": 0.01}, "misses the best design for the 0.25"),
-        (_best_design, "large", {"same_best": 5}, "at every depth for the 2 mm emitter"),
-        (_best_design, "large", {"worst_shortfall": 0.2}, "at every depth for the 2 mm emitter"),
+        (_best_design, "small", {"same_best": 6}, "misses the best design for the Ø0.5 mm"),
+        (_best_design, "small", {"worst_shortfall": 0.01}, "misses the best design for the Ø0.5"),
+        (_best_design, "large", {"same_best": 5}, "at every depth for the Ø4 mm emitter"),
+        (_best_design, "large", {"worst_shortfall": 0.2}, "at every depth for the Ø4 mm emitter"),
         (_best_design, "layouts", {"same_best": 5}, "at every depth for the Fig. 6c layouts"),
         (_best_design, "layouts", {"spearman_low": 1.0, "misordered": 0}, "in the wrong order"),
         (_depth, "small", {"simple_rises": 10}, "mostly rises in the simple one"),
@@ -291,3 +294,21 @@ def test_a_sentence_the_comparison_no_longer_supports_stops_the_build(
     committed[which].update(change)
     with pytest.raises(ValueError, match=f"{sentence}.*pages_simple_model.py"):
         write(committed)
+
+
+def test_emitter_sizes_are_given_as_diameters_worked_out_from_the_radius_in_the_name():
+    """#124: "0.25 mm emitter" was read as a diameter; the results name the disc's radius."""
+    assert emitter_diameter("WP7, emitter radius 0.75 mm") == "Ø1.5 mm"
+    assert emitter_label("0.25 mm") == "Ø0.5 mm emitter (radius 0.25 mm)"
+    assert set_label(WP7_LARGE) == "WP7, Ø4 mm emitter (radius 2 mm)"
+    assert set_label(FIG_6C) == FIG_6C  # a box emitter: no radius
+    with pytest.raises(ValueError, match="No emitter radius"):
+        emitter_diameter(FIG_6C)
+
+
+def test_the_sizes_not_compared_are_stated_until_another_size_is_compared():
+    _, text = sizes_text([WP7_LARGE, WP7_SMALL, FIG_6C])
+    assert "Ø0.5 mm and Ø4 mm emitters only" in text
+    assert "(for example Ø1 mm and Ø1.5 mm) were not compared" in text
+    with pytest.raises(ValueError, match="emitters only.*pages_simple_model.py"):
+        sizes_text([WP7_LARGE, WP7_SMALL, FIG_6C, "WP7, emitter radius 0.5 mm"])
