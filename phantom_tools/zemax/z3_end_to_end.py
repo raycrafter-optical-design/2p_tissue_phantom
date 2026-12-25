@@ -82,6 +82,11 @@ ERROR_POWER_LIMIT = 1e-3  # rays with errors, as a share of the emitted power
 # Rays on which Zemax's square detector and the test on the paths may disagree, as a share of those
 # in the square: only rays within rounding of its edge can (the ZRD may hold single precision)
 SQUARE_DISAGREEMENT_LIMIT = 1e-3
+SQUARE_FLUX_NOTE = (
+    "photocathode_detector_flux_w counts every ray landing in the square, including rays that did "
+    "not pass every surface in order (up to about 0.5 points of the emitted light, Optimised at "
+    "1000 um), so it reads above the Detector share and is a lower-bound check only"
+)
 PRINTED_PLACES = ("OFA", "OBA", "Dichroic", "Lens 1", "Lens 2", "Detector")
 
 
@@ -506,6 +511,7 @@ def trace_and_read(
             "the water's sides and top are absorbing beyond the objective's front face"
             if options.water_top == "absorbing"
             else "the water's top and sides are open (light can be reflected back)",
+            *([SQUARE_FLUX_NOTE] if square_check else []),
         ],
     }
     check_run(run, meta)

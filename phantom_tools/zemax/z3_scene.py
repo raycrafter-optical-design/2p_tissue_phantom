@@ -20,7 +20,8 @@ OFA and the run fails saying so.
 the detector on the image plane is the 5 x 5 mm square itself (2.5 mm half-widths, sides along x
 and y, as RayCrafter's), and the wide plane lies ``BACKSTOP_GAP_MM`` behind it, absorbing, so that
 no ray leaves the scene. The opening is applied to the paths too, and the two are compared ray by
-ray (``z3_sequence.square_detector_check``). This scene has not been run in Zemax.
+ray (``z3_sequence.square_detector_check``). This scene has not been run in Zemax;
+``z3_square_from_disc`` applies the square to the rays of the round scene, which has.
 
 Objects: 1 tissue, 2 coverslip, 3 water, 4 source, then the lenses from the front, then the
 photocathode, then (square only) the plane behind it. ZOSPy is not imported here (duck-typed, as ``scatter_scene``).

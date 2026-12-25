@@ -381,38 +381,50 @@ writes `zemax_runs/z3_end_to_end/comparison/full/` (Z1's test per place: `|RayCr
 max(4 x combined SE, 0.5 points)`; the paper's digitised Figs 6b and 6c are reported beside, with
 no verdict).
 
-### Z3 with the square photocathode (issue #111), about 30 to 40 minutes
+### Z3 with the square photocathode (issue #111): two runs, about 5 minutes
 
 **Not run in Zemax yet.** The paper's photocathode is a 5 x 5 mm square, and since #110 the primary
-designs have it; Z3's runs so far had the Ø5 mm disc. `--cathode square` traces the four layouts that
-have it (`optimised`, `lens_2_only`, `lens_1_only`, `no_lenses`) at the six depths into a set of its
-own, `full_square`. HC125 has its own round photocathode: it is not in this set, and is refused. As
-in the other Z3 runs there are no coatings and no Fresnel losses (`no_fresnel`): this tests the
-tracing with the square, not the coatings.
+designs have it; Z3's runs so far had the Ø5 mm disc. The evidence for the square is already there:
+applied on the Mac to the rays Zemax traced with the disc scene, it agrees with RayCrafter at all 24
+points (`zemax_runs\z3_end_to_end\comparison\square_on_disc_rays\square.md`). What Zemax has not
+run is its own square detector. These two runs confirm that, and only that: a Detector Rectangle with
+2.5 mm half-widths catches the same rays as the test on their paths.
 
 Close OpticStudio, wait for Dropbox, then in PowerShell:
 
 ```
 cd "C:\Users\Rob Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom"
-.\run_zemax.ps1 z3 --cathode square --check     # 1. connects, stops
-.\run_zemax.ps1 z3 --cathode square --list      # 2. the plan (no Zemax)
-.\run_zemax.ps1 z3 --cathode square             # 3. the 24 runs
+.\run_zemax.ps1 z3 --cathode square --configs optimised --depths "0,1000" --no-segments --check
+.\run_zemax.ps1 z3 --cathode square --configs optimised --depths "0,1000" --no-segments --list
+.\run_zemax.ps1 z3 --cathode square --configs optimised --depths "0,1000" --no-segments
 ```
 
-- **Step 1** ends with a line that has `Non-sequential mode: ok. Nothing was written.`
-- **Step 2** starts with `Set 'full_square': 500000 rays per run, 24 runs` and its last line is
-  `24 of 24 runs to do.` If it says anything else, stop and send it.
-- **Step 3** is 24 runs of 5 x 10^5 rays. The same points with the disc took 0.7 to 1.8 minutes each,
-  30 minutes in all. After the first run (a minute or so), check that it printed a `% of emitted`
-  line and not `FAILED`; if it failed, press Ctrl+C and send the printout.
-- **If it is interrupted**, give the same command again: runs that are done are skipped. `--list`
-  then says how many are left.
-- To run only some, put the lists in quotes: `--configs "optimised,lens_2_only" --depths "0,1000"`.
+- **`--check`** ends with a line that has `Non-sequential mode: ok. Nothing was written.`
+- **`--list`** (no Zemax) starts with `Set 'full_square': 500000 rays per run, 2 runs` and its last
+  line is `2 of 2 runs to do.` If it says anything else, stop and send it.
+- **The runs** take a minute or two each. If they are interrupted, give the same command again: a
+  finished run is skipped.
+- `--no-segments` keeps the output small (about 10 MB a run instead of 130 to 240 MB), but
+  `compare-z3 --recompute` cannot be used on these runs.
 
 Each run prints Zemax's shares (percent of all the emitted light, ± standard error) with RayCrafter's
-in brackets, `(RC ...)`. RayCrafter expects
-(`zemax_runs\z3_end_to_end\raycrafter_no_fresnel_square.json`, 524 288 photons a point in 4
-replicates; the standard error at the detector is at most 0.08 points):
+in brackets, `(RC ...)`. **A pass:** it ends with `Runs: 2. Failed: 0.`, there is no warning that
+Zemax's square detector and the test on the paths disagree, and every number is within about 0.5 of
+the one in brackets (table below). A run fails by itself if the two disagree for more than 0.1 % of
+the rays in the square. **Send the printout back and wait for Dropbox.** The verdict comes from the
+Mac (without the two options it reports INCOMPLETE):
+
+```
+uv run compare-z3 zemax_runs/z3_end_to_end/Zemax_reference_output/full_square --configs optimised --depths 0,1000
+```
+
+It writes `zemax_runs/z3_end_to_end/comparison/full_square/` and leaves `comparison/full/` as it is.
+The test is Z3's: max(4 x combined standard error, 0.5 points) at every place. The runs are in
+`zemax_runs\z3_end_to_end\Zemax_reference_output\full_square\`, a failed one in
+`failed_runs\full_square\`.
+
+RayCrafter expects (`zemax_runs\z3_end_to_end\raycrafter_no_fresnel_square.json`, 524 288 photons a
+point in 4 replicates; the standard error at the detector is at most 0.08 points):
 
 | Layout | Depth | OFA | OBA | Dichroic | Lens 1 | Lens 2 | Detector |
 |---|---|---|---|---|---|---|---|
@@ -425,22 +437,25 @@ replicates; the standard error at the detector is at most 0.08 points):
 | no_lenses | 0 µm | 23.26 | 18.33 | 18.31 | — | — | 1.62 |
 | no_lenses | 1000 µm | 27.45 | 10.90 | 10.84 | — | — | 0.32 |
 
-**A pass:** the session ends with `Runs: 24. Failed: 0.`, and at every place of every run Zemax and
-RayCrafter differ by at most max(4 x combined standard error, 0.5 points), Z3's rule so far. By eye:
-every number within about 0.5 of the one in brackets. The verdict itself comes from the Mac:
-`uv run compare-z3 zemax_runs/z3_end_to_end/Zemax_reference_output/full_square`, which writes
-`zemax_runs/z3_end_to_end/comparison/full_square/` and leaves `comparison/full/` as it is.
-
-**Output:** `zemax_runs\z3_end_to_end\Zemax_reference_output\full_square\<layout>\depth_<d>um\`, the
-same files as before; a failed run goes to `failed_runs\full_square\`, and the session's log to
-`sessions\full_square_<time>.log`. Send the printout back and wait for Dropbox (about 5 GB).
-
 **What is new in the scene:** the detector on the image plane is the 5 x 5 mm square itself (Detector
-Rectangle, half-widths 2.5 mm, sides along x and y as in RayCrafter), and the 1000 mm wide absorbing
-plane is 1 mm behind it instead of on the image plane. Every ray that reaches the image plane in
-sequence is checked: Zemax must have ended it on the square exactly when its path says so. If they
-disagree for more than 0.1 % of the rays in the square, the run fails. Everything in front of the
-photocathode is as in the set `full`, with the same seed, so only `Detector` tests something new.
+Rectangle, sides along x and y as in RayCrafter), and the 1000 mm wide absorbing plane is 1 mm behind
+it instead of on the image plane. As in the other Z3 runs there are no coatings and no Fresnel losses
+(`no_fresnel`). `photocathode_detector_flux_w` in `meta.json` counts every ray landing in the square,
+including rays that did not pass every surface in order (up to about 0.5 points, Optimised at
+1000 µm), so it reads above the `Detector` share and is a lower-bound check only.
+
+**Optional: all 24 runs** (four layouts at six depths, about 30 minutes; HC125 has its own round
+photocathode and is refused). They retrace the rays of the set `full`, as the seed is the same, so
+they add little to the two runs above. `--seed 2` makes new rays, but runs already done are skipped
+and keep their seed. **This writes about 4.5 GB into Dropbox**, unless `--no-segments` is added:
+
+```
+.\run_zemax.ps1 z3 --cathode square --list
+.\run_zemax.ps1 z3 --cathode square
+```
+
+`--list` ends with `22 of 24 runs to do.` after the two runs above, or `24 of 24 runs to do.` if none
+has been run. The comparison is then the command above without `--configs` and `--depths`.
 
 ## 5. The virtual objective: the MRC-LMB DLL (issue #5), about a minute
 

@@ -11,6 +11,7 @@ import pytest
 from phantom_tools.zemax import compare_z3, z3_geometry, z3_layout, z3_scene, z3_sequence
 from phantom_tools.zemax import scatter_scene as scene
 from phantom_tools.zemax import z3_end_to_end as script
+from phantom_tools.zemax import z3_square_from_disc as from_disc
 from phantom_tools.zemax.z3_sequence import RayPath, Surface, follow
 
 ROUND = z3_layout.load_geometry()
@@ -132,7 +133,7 @@ class Recorder:
         raise RuntimeError(message)
 
 
-def square_meta(differing=0, flux=0.13):
+def square_meta(differing=0, flux=0.13, extra=0):
     places = {"OBA": 0.18, "Image plane": 0.18, "Detector": 0.13}
     return {
         "places": {key: {"fraction_of_emitted": value} for key, value in places.items()},
@@ -142,7 +143,7 @@ def square_meta(differing=0, flux=0.13):
         "square_detector_check": {
             "rays_in_the_square": 65_000,
             "in_the_square_but_not_on_the_detector_object": differing,
-            "on_the_detector_object_but_not_in_the_square": 0,
+            "on_the_detector_object_but_not_in_the_square": extra,
         },
         "zrd": {"filter": "H5|H6", "segments_with_errors": 0, "power_of_rays_with_errors_w": 0.0,
                 "rays_at_intersection_cap": 0},
@@ -157,8 +158,59 @@ def test_check_run_with_the_square():
     assert len(run.warnings) == 1
     with pytest.raises(RuntimeError, match="disagree for 500 rays"):
         script.check_run(Recorder(), square_meta(differing=500))
+    with pytest.raises(RuntimeError, match="disagree for 500 rays"):  # the other direction
+        script.check_run(Recorder(), square_meta(extra=500))
     with pytest.raises(RuntimeError, match="the photocathode counted"):
         script.check_run(Recorder(), square_meta(flux=0.12))
+
+
+def test_check_run_with_the_round_one_still_needs_the_whole_image_planes_flux():
+    """The round detector object is the whole plane: 0.15 W is enough for the square, not for it."""
+    meta = square_meta(flux=0.15)  # between the detector's 0.13 and the image plane's 0.18
+    script.check_run(Recorder(), meta)
+    with pytest.raises(RuntimeError, match="the photocathode counted"):
+        script.check_run(Recorder(), {**meta, "square_detector_check": None})
+
+
+@pytest.mark.parametrize(
+    ("progress", "last_object", "missing", "extra"),
+    [
+        (3, 9, 0, 0),  # in the square, on the detector: agree
+        (3, 10, 1, 0),  # in the square, but Zemax ended it on the plane behind
+        (2, 9, 0, 1),  # beside the square, but Zemax ended it on the detector
+        (2, 10, 0, 0),  # beside the square, on the plane behind: agree
+        (1, 9, 0, 0),  # out of sequence before the image plane: not judged, wherever it lands
+    ],
+)
+def test_each_direction_of_the_ray_by_ray_check(progress, last_object, missing, extra):
+    found = z3_sequence.square_detector_check(
+        np.array([1, 1]), np.array([5, last_object]), np.array([progress]), 3, 9
+    )
+    assert found == {
+        "rays_in_the_square": int(progress == 3),
+        "in_the_square_but_not_on_the_detector_object": missing,
+        "on_the_detector_object_but_not_in_the_square": extra,
+    }
+
+
+def test_each_photocathode_has_its_own_files():
+    assert z3_layout.geometry_file("square").name == "geometry_square.json"
+    assert z3_layout.geometry_file("round").name == "geometry.json"
+    assert z3_layout.raycrafter_file("square").name == "raycrafter_no_fresnel_square.json"
+    assert z3_layout.raycrafter_file("round").name == "raycrafter_no_fresnel.json"
+
+
+def test_run_json_is_copied_last(tmp_path, monkeypatch):
+    """A run counts as done once ``run.json`` is there, so an interrupted copy must lack it."""
+    from phantom_tools.zemax import z1_sample_monte_carlo as z1
+
+    names = {"meta.json", "rays.npz", "run.json", "run.log", "scene.zmx", "segments.npz"}
+    for name in names:
+        (tmp_path / name).write_text(name)
+    copied = []
+    monkeypatch.setattr(z1.shutil, "copyfile", lambda source, _target: copied.append(source.name))
+    z1.copy_output(tmp_path, tmp_path / "out", names)
+    assert set(copied) == names and copied[-1] == "run.json"
 
 
 # --- the scene ---------------------------------------------------------------------------------------
@@ -270,6 +322,7 @@ def test_a_square_run_from_scene_to_meta(tmp_path, monkeypatch):
     expected = script.raycrafter_reference("no_lenses", 0, "square")
     assert expected and meta["raycrafter_no_fresnel_fraction_of_emitted"] == expected
     assert json.loads((output / "meta.json").read_text())["photocathode"] == "square"
+    assert script.SQUARE_FLUX_NOTE in meta["notes"]
 
 
 # --- the plan ----------------------------------------------------------------------------------------
@@ -320,13 +373,16 @@ def list_lines(capsys, monkeypatch, *arguments):
 
 
 def test_list_prints_the_square_plan(capsys, monkeypatch):
-    """The last line is the one RUN_ZEMAX_SCATTERING.md tells the user to look for."""
+    """The last lines are the ones RUN_ZEMAX_SCATTERING.md tells the user to look for."""
     lines = list_lines(capsys, monkeypatch, "--cathode", "square")
+    two = list_lines(capsys, monkeypatch, "--cathode", "square", "--configs", "optimised",
+                     "--depths", "0,1000", "--no-segments")  # fmt: skip
     assert lines[0].startswith("Set 'full_square': 500000 rays per run, 24 runs, l_s 97.9 µm")
     assert "5 x 5 mm square" in lines[2] and len(lines) == 3 + 24 + 1
     assert lines[-1] == "24 of 24 runs to do."
     guide = (z3_layout.REPOSITORY_ROOT / "RUN_ZEMAX_SCATTERING.md").read_text(encoding="utf-8")
     assert "24 of 24 runs to do." in guide
+    assert two[-1] == "2 of 2 runs to do." and two[-1] in guide
 
 
 def test_list_without_the_option_does_not_mention_it(capsys, monkeypatch):
@@ -339,7 +395,10 @@ def test_list_without_the_option_does_not_mention_it(capsys, monkeypatch):
 
 
 def test_raycrafters_square_values():
-    """All 24 points; only the detector differs from the disc's, as the same photons are traced."""
+    """All 24 points. The same photons are traced as for the disc, so at every place but the detector
+    the share and its replicate error are the disc's (``fraction_of_oba`` is not compared: the files
+    were made at different RayCrafter pins, which changed it by up to 1.1e-4 of its value, and
+    at the OFA it is now NaN)."""
     square = json.loads(z3_layout.RAYCRAFTER_NO_FRESNEL_SQUARE.read_text())["results"]
     disc = json.loads(z3_layout.RAYCRAFTER_NO_FRESNEL.read_text())["results"]
     assert set(square) == {f"{name}/{depth}" for name in LAYOUTS for depth in z3_layout.DEPTHS_UM}
@@ -353,6 +412,7 @@ def test_raycrafters_square_values():
                 assert then < now <= places["Image plane"]["fraction_of_emitted"]
             else:
                 assert now == then
+                assert places[place]["replicate_error"] == before[place]["replicate_error"]
     assert (
         script.raycrafter_reference("optimised", 0, "square")["Detector"]
         == (square["optimised/0"]["places"]["Detector"]["fraction_of_emitted"])
@@ -414,3 +474,116 @@ def test_a_round_set_is_not_compared_with_the_square():
         {("optimised", 0): point}, {"results": {}}, [("optimised", 0)], "square"
     )
     assert report["points"]["optimised/0"]["error"] == "not run with the square photocathode"
+
+
+def test_the_guides_comparison_of_two_runs(tmp_path):
+    """The two runs asked for pass with the guide's options, and are INCOMPLETE without them."""
+    results = json.loads(z3_layout.RAYCRAFTER_NO_FRESNEL_SQUARE.read_text())["results"]
+    for depth in (0, 1000):
+        places = {
+            place: {"fraction_of_emitted": value["fraction_of_emitted"], "standard_error": 5e-4}
+            for place, value in results[f"optimised/{depth}"]["places"].items()
+        }
+        run = tmp_path / "full_square" / "optimised" / f"depth_{depth:04d}um"
+        run.mkdir(parents=True)
+        meta = {"places": places, "water_top": "absorbing", "photocathode": "square",
+                "rays_launched": 500_000, "paper_curve": "Optimised"}  # fmt: skip
+        (run / "meta.json").write_text(json.dumps(meta))
+    options = ["--configs", "optimised", "--depths", "0,1000"]
+    guide = (z3_layout.REPOSITORY_ROOT / "RUN_ZEMAX_SCATTERING.md").read_text(encoding="utf-8")
+    assert "Zemax_reference_output/full_square " + " ".join(options) in guide
+    command = [str(tmp_path / "full_square"), "--output", str(tmp_path / "comparison")]
+    assert compare_z3.main([*command, *options]) == compare_z3.EXIT_STATUS["PASS"]
+    assert compare_z3.main(command) == compare_z3.EXIT_STATUS["INCOMPLETE"]
+
+
+# --- the square on the disc's saved rays -----------------------------------------------------------
+
+
+def saved_run(folder, landings, disc_rays):
+    """A run of the disc scene as Zemax saved it: rays going straight up to the image plane at
+    each (x, y, in sequence), through one face, the image plane and the Ø5 opening. Returns the
+    square's geometry."""
+    z_mm = 20.0
+    face = {"kind": "face", "z_mm": 1.0, "radius_mm": None, "semi_aperture_mm": 9.0}
+    plane = {"kind": "plane", "z_mm": z_mm, "radius_mm": None, "semi_aperture_mm": None}
+    disc = {
+        "lenses": [{"front_z_mm": 1.0}],
+        "surfaces": [face, plane, {**plane, "semi_aperture_mm": 2.5}],
+        "places": {"OFA": 0, "Image plane": 1, "Detector": 2},
+        "photocathode": {"z_mm": z_mm, "diameter_mm": 5.0},
+    }
+    square = {
+        **disc,
+        "surfaces": [
+            dict(face),
+            dict(plane),
+            {**plane, "half_width_mm": 2.5, "half_height_mm": 2.5},
+        ],
+        "photocathode": {"z_mm": z_mm, "width_mm": 5.0, "height_mm": 5.0},
+    }
+    detector = z3_scene.photocathode_object(disc)
+    rows = [
+        (number, hit_object, x, y, z, 0.0, 0.0, 1.0, 0.1)
+        for number, (x, y, _) in enumerate(landings, start=1)
+        for hit_object, z in ((5, 1.0), (detector, z_mm))
+    ]
+    folder.mkdir()
+    np.savez(folder / "segments.npz", **dict(zip(from_disc.COLUMNS, np.array(rows).T)))
+    progress = [2 if in_sequence else 1 for _, _, in_sequence in landings]
+    np.savez(folder / "rays.npz", ray_number=np.arange(1, len(landings) + 1), progress=progress)
+    meta = {
+        "configuration_at_depth": disc,
+        "rays_launched": 10,
+        "source_power_w": 1.0,
+        "places": {"Detector": {"rays": disc_rays}},
+    }
+    (folder / "meta.json").write_text(json.dumps(meta))
+    return {"refocus_mm_per_mm_depth": 1.0, "configurations": {"optimised": square}}
+
+
+LANDINGS = [
+    (0.0, 0.0, True),  # the centre
+    (2.4, -2.4, True),  # a corner, outside the disc
+    (2.6, 0.0, True),  # beyond a side
+    (2.4, 2.4, False),  # a corner, reached out of sequence
+    (2.5 + 8.8e-8, 0.0, True),  # past both edges, within the margin (as one ray of lens_1_only)
+]
+
+
+def test_the_square_on_saved_rays_known_values(tmp_path):
+    geometry = saved_run(tmp_path / "run", LANDINGS, disc_rays=2)
+    point = z3_layout.GridPoint("optimised", 0)
+    found = from_disc.square_point(tmp_path / "run", geometry, point)
+    assert (found["disc"]["rays"], found["square"]["rays"]) == (2, 3)
+    assert found["square"]["fraction_of_emitted"] == pytest.approx(0.3)
+    # whatever the sequence: the centre and both corners (the edge ray is outside, with no margin)
+    assert found["landing_in_the_square"] == pytest.approx(0.3)
+
+
+def test_the_square_on_saved_rays_stops_on_another_scene_or_count(tmp_path):
+    point = z3_layout.GridPoint("optimised", 0)
+    geometry = saved_run(tmp_path / "run", LANDINGS, disc_rays=1)
+    with pytest.raises(ValueError, match="2 rays in the disc, meta.json has 1"):
+        from_disc.square_point(tmp_path / "run", geometry, point)
+    geometry["configurations"]["optimised"]["surfaces"][1]["semi_aperture_mm"] = 3.6
+    with pytest.raises(ValueError, match="not the scene traced"):
+        from_disc.square_point(tmp_path / "run", geometry, point)
+
+
+def test_the_committed_square_report_is_that_of_its_results():
+    """square.md is built from square.json, whose RayCrafter values and disc counts are those of
+    the committed files."""
+    results = json.loads((from_disc.OUTPUT_FOLDER / "square.json").read_text(encoding="utf-8"))
+    report = (from_disc.OUTPUT_FOLDER / "square.md").read_text(encoding="utf-8")
+    assert report == from_disc.markdown(results)
+    assert "Zemax's own square detector object not yet run" in report
+    raycrafter = json.loads(z3_layout.RAYCRAFTER_NO_FRESNEL_SQUARE.read_text())["results"]
+    assert set(results["points"]) == set(raycrafter)
+    for key, point in results["points"].items():
+        value = raycrafter[key]["places"]["Detector"]["fraction_of_emitted"]
+        assert point["detector"]["raycrafter"] == value
+        assert point["detector"]["verdict"] == "PASS"
+        saved = z3_layout.GridPoint(point["configuration"], point["depth_um"])
+        meta = json.loads((z3_layout.run_folder(saved, "full") / "meta.json").read_text())
+        assert point["rays_in_the_disc"] == meta["places"]["Detector"]["rays"]

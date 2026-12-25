@@ -893,7 +893,11 @@ disc's scene is unchanged.
 alone. Doing the same for the square would trace the same scene with the same seed again and test
 nothing new in Zemax. The plane is not coincident with the square, so nothing rests on which object
 governs a shared face. The 0.1 % is for rays within rounding of an edge.
+**Evidence without a new run:** the square applied to the rays Zemax traced with the disc scene
+(`z3_square_from_disc.py`, `comparison/square_on_disc_rays/`) agrees with RayCrafter's square at all 24
+points, to within 0.1 points. Zemax's own square detector object is not in that, so two runs are asked
+for (Optimised, 0 and 1000 µm), not 24: the others would retrace the same rays with the same seed.
 **Z2 is not repeated for the square:** Zemax never sees the photocathode there. RayCrafter writes the
 same `design.zmx` text for designs 0 and 13, and for 1 and 14, and the detector is applied afterwards,
 on the Mac, to where each ray lands.
-**Status:** not run in Zemax.
+**Status:** the scene with the square detector has not been run in Zemax.
