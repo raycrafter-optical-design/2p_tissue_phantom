@@ -89,7 +89,7 @@
   {
    "topic": "Objective",
    "entry": "monte_carlo.objective",
-   "reproduction": "Same patent; embodiment 4 is our choice",
+   "reproduction": "Same patent; embodiment 4 is this reproduction's choice",
    "status": "same"
   },
   {
@@ -305,7 +305,7 @@
   {
    "topic": "Lens 2 only: lens to detector",
    "entry": "configurations.list.1.lens_placement",
-   "reproduction": "\"f1\" read as one focal length (30 mm). Read as f₁ = 80 mm almost no light reaches the photocathode, so that reading is ruled out by our runs (#98)",
+   "reproduction": "\"f1\" read as one focal length (30 mm). Read as f₁ = 80 mm almost no light reaches the photocathode, so that reading is ruled out by the sensitivity runs (#98)",
    "status": "ambiguous"
   },
   {
@@ -503,7 +503,7 @@
    "text_shown": "~10",
    "quote": "a well-optimized post-objective fluorescence collection system should have a θf of ~10 degrees",
    "section": "3.1",
-   "source": "our formula"
+   "source": "this reproduction's formula"
   }
  ]
 }

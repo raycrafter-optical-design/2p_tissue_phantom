@@ -383,12 +383,17 @@ no verdict).
 
 ### Z3 with the square photocathode (issue #111): two runs, about 5 minutes
 
-**Not run in Zemax yet.** The paper's photocathode is a 5 x 5 mm square, and since #110 the primary
-designs have it; Z3's runs so far had the Ø5 mm disc. The evidence for the square is already there:
-applied on the Mac to the rays Zemax traced with the disc scene, it agrees with RayCrafter at all 24
-points (`zemax_runs\z3_end_to_end\comparison\square_on_disc_rays\square.md`). What Zemax has not
-run is its own square detector. These two runs confirm that, and only that: a Detector Rectangle with
-2.5 mm half-widths catches the same rays as the test on their paths.
+**Run on 2026-12-25: PASS, nothing to do.** Both runs finished and every place agrees with RayCrafter
+(`zemax_runs\z3_end_to_end\comparison\full_square\comparison.md`; session
+`zemax_runs/z3_end_to_end/sessions/full_square_20261225T144556Z.json`). Zemax's square detector and
+the test on the paths agree for every ray in the square. The optional 24-run set below has not been run.
+
+The paper's photocathode is a 5 x 5 mm square, and since #110 the primary designs have it; Z3's
+earlier runs had the Ø5 mm disc. The square applied on the Mac to the rays Zemax traced with the
+disc scene agrees with RayCrafter at all 24 points
+(`zemax_runs\z3_end_to_end\comparison\square_on_disc_rays\square.md`). That does not use Zemax's
+own square detector. These two runs do, and test only that: a Detector Rectangle with 2.5 mm
+half-widths catches the same rays as the test on their paths. To run them again:
 
 Close OpticStudio, wait for Dropbox, then in PowerShell:
 
@@ -454,8 +459,8 @@ and keep their seed. **This writes about 4.5 GB into Dropbox**, unless `--no-seg
 .\run_zemax.ps1 z3 --cathode square
 ```
 
-`--list` ends with `22 of 24 runs to do.` after the two runs above, or `24 of 24 runs to do.` if none
-has been run. The comparison is then the command above without `--configs` and `--depths`.
+`--list` ends with `22 of 24 runs to do.`, as the two runs above are done (`24 of 24 runs to do.` if
+their output is not there). The comparison is then the command above without `--configs` and `--depths`.
 
 ## 5. The virtual objective: the MRC-LMB DLL (issue #5), about a minute
 

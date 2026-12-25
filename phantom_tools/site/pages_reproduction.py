@@ -29,7 +29,8 @@ from phantom_tools.site.reproduction_findings import (
     causes_table,
     fig_5b_note,
 )
-from phantom_tools.site.reproduction_headlines import headline_section
+from phantom_tools.site.reproduction_headlines import _listed, headline_section
+from phantom_tools.site.zemax_square import read_square_numbers
 from reproduction import acceptance, plots, site_figures
 from reproduction.findings import coatings_condition
 
@@ -133,7 +134,7 @@ PLACE_WORDS = (
     ("Lens 1", "after lens 1"),
     ("Lens 2", "after lens 2"),
     ("Detector", "on the detector"),
-    ("l_s ", "scattering length "),
+    (", l_s ", " at scattering length "),
 )
 
 
@@ -156,11 +157,6 @@ def _name(row: dict, prefix: str, plain_places: bool) -> str:
     return name
 
 
-def _listed(names: list[str]) -> str:
-    """Names as a sentence has them: "A; B and C"."""
-    return " and ".join(["; ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
-
-
 def _outcome(rows: list[dict], prefix: str, tolerance: float, plain_places: bool = False) -> str:
     """Which of a figure's curves are within the tolerance of the paper and which are not."""
     passing, failing = _curves(rows, prefix, True), _curves(rows, prefix, False)
@@ -169,7 +165,7 @@ def _outcome(rows: list[dict], prefix: str, tolerance: float, plain_places: bool
     names = _listed([_name(row, prefix, plain_places) for row in failing])
     if passing:
         within = _listed([_name(row, prefix, plain_places) for row in passing])
-        return f"Within {tolerance:g} points of the paper: {within}. Not: {names}."
+        return f"Within {tolerance:g} points of the paper: {within}. Outside: {names}."
     return f"None of the {len(failing)} curves is within {tolerance:g} points of the paper."
 
 
@@ -249,6 +245,7 @@ def reproduction_page(context: SiteContext) -> Page:
                 in_focus,
                 acceptance.independent_transmission()["transmittance_percent"],
                 context.read_json(Z3_FULL_COMPARISON),
+                read_square_numbers(context),
             ),
             section(
                 "details",

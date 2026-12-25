@@ -7,6 +7,7 @@ import json
 import pytest
 
 from phantom_tools.site import reproduction_headlines as headlines
+from phantom_tools.site import zemax_square
 from phantom_tools.site.pages_reproduction import Z3_FULL_COMPARISON
 from reproduction import acceptance, findings
 
@@ -24,6 +25,19 @@ def committed():
         "manufacturer_percent": acceptance.independent_transmission()["transmittance_percent"],
         "z3": json.loads((ROOT / Z3_FULL_COMPARISON).read_text(encoding="utf-8")),
     }
+
+
+def square_files() -> tuple[dict, str, dict, list[dict]]:
+    """What ``square_numbers`` takes, from the committed files."""
+    runs = sorted((ROOT / zemax_square.OWN_DETECTOR_RUNS).glob("*/*/meta.json"))
+    return (
+        json.loads((ROOT / zemax_square.SAVED_RAYS / "square.json").read_text(encoding="utf-8")),
+        (ROOT / zemax_square.SAVED_RAYS / "square.md").read_text(encoding="utf-8"),
+        json.loads(
+            (ROOT / zemax_square.OWN_DETECTOR / "comparison.json").read_text(encoding="utf-8")
+        ),
+        [json.loads(run.read_text(encoding="utf-8"))["square_detector_check"] for run in runs],
+    )
 
 
 def _numbers(inputs: dict) -> dict:
@@ -72,7 +86,9 @@ def test_the_headline_counts_are_the_files_counts(committed):
 
 
 def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
-    html = headlines.headline_section(**committed)
+    html = headlines.headline_section(
+        **committed, square=zemax_square.square_numbers(*square_files())
+    )
     numbers = _numbers(committed)
 
     assert html.index("FAIL") < html.index("Matches the paper")
@@ -91,8 +107,9 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "neither that distance nor the mirror's aperture",
         "all five layouts",
         "round Ø5 mm photocathode for all but HC125",
-        "was not traced in Zemax",
-        "is an inference",
+        "agree at 24 of 24 points (12 of them can tell the square from the round one)",
+        "agrees at the 2 points run",
+        "Zemax traced no coatings",
         "are not eight independent results",
         "which passed there in the earlier verdict run",
         "the paper lies between the two at every depth",
@@ -100,6 +117,7 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "the paper's coatings are in the verdict (25 December 2026",
     ):
         assert caveat in html, caveat
+    assert "not traced in Zemax" not in html and "inference" not in html
 
 
 def _altered(committed: dict, change) -> dict:
@@ -269,18 +287,70 @@ def test_another_place_fixing_all_three_stops_the_build(committed):
         _numbers(_altered(committed, change))
 
 
-def test_the_landing_page_has_the_same_three_findings(committed):
-    items = headlines.landing_items(**committed)
-
-    assert len(items) == 4
-    assert "ranking" in items[0] and "too high" in items[0] and "of their value" not in items[0]
-    assert "how the paper is read here" in items[2] and "outer surfaces coated" in items[2]
-    assert "unexplained" in items[3] and "all five layouts" in items[3]
-
-
 def test_the_ranking_sentence_names_each_layout_with_its_own_depths():
     above = headlines._wrong_pairs(
         "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125"
     )
 
     assert above == {"HC125": [0, 200], "Lens 2 only": [200]}
+
+
+def test_the_square_photocathodes_counts_are_the_files_counts():
+    assert zemax_square.square_numbers(*square_files()) == {
+        "points": 24, "passing": 24, "telling": 12, "own_points": 2,
+    }  # fmt: skip
+
+
+def _saved_rays_point_fails(files):
+    files[0]["points"]["optimised/0"]["detector"]["verdict"] = "FAIL"
+
+
+def _saved_rays_fail(files):
+    files[0]["status"] = "FAIL"
+
+
+def _report_states_another_count(files):
+    files[1] = files[1].replace("At 12 of the points", "At 13 of the points")
+
+
+def _lens_1_only_cannot_tell(files):
+    for point in files[0]["points"].values():
+        if point["configuration"] == "lens_1_only":
+            point["disc_share"] = point["detector"]["zemax"]
+    files[1] = files[1].replace("At 12 of the points", "At 6 of the points")
+
+
+def _own_detector_fails(files):
+    files[2]["status"] = "FAIL"
+
+
+def _own_detector_incomplete(files):
+    files[2]["status"] = "INCOMPLETE"
+
+
+def _own_detector_disagrees_with_the_paths(files):
+    files[3][0]["on_the_detector_object_but_not_in_the_square"] = 1
+
+
+def _own_detector_check_missing(files):
+    files[3].pop()
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        _saved_rays_point_fails,
+        _saved_rays_fail,
+        _report_states_another_count,
+        _lens_1_only_cannot_tell,
+        _own_detector_fails,
+        _own_detector_incomplete,
+        _own_detector_disagrees_with_the_paths,
+        _own_detector_check_missing,
+    ],
+)
+def test_a_sentence_on_the_square_the_files_no_longer_support_stops_the_build(change):
+    files = copy.deepcopy(list(square_files()))
+    change(files)
+    with pytest.raises(ValueError, match="out of date"):
+        zemax_square.square_numbers(*files)

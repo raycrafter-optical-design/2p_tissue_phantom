@@ -26,6 +26,7 @@ from phantom_tools.site.frame import (
     tally,
 )
 from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET
+from phantom_tools.site.zemax_square import square_comparison_commits
 
 Z2_COMPARISON = "zemax_runs/z2_sequential/comparison"
 Z2_INPUTS = "zemax_runs/z2_sequential/inputs"
@@ -35,7 +36,7 @@ Z2_QUICK_SETS = ("quick", "quick_model_glass")
 DISC_NOTE = (
     "<p><strong>The paper's designs here have the round Ø5 mm photocathode</strong>, which was the "
     "primary one when Zemax was run. Since 24 December 2026 the primary one is the paper's 5 × 5 mm "
-    "square, which has not been traced in Zemax; "
+    "square, which Zemax has traced since (#111: comparison/square_on_disc_rays and full_square); "
 )
 Z3_COMPARISON = "zemax_runs/z3_end_to_end/comparison"
 DLL_REFERENCE = "zemax_runs/objective_dll/Zemax_reference_output/20261208_174139"
@@ -115,6 +116,7 @@ def zemax_comparison_commits(context: SiteContext) -> tuple[str, ...]:
         z1["settings"]["raycrafter_commit"],
         *(z2_raycrafter_commit(context, each) for each in z2),
         z3["raycrafter"]["raycrafter_pin"],
+        *square_comparison_commits(context),
     )
 
 
@@ -444,7 +446,7 @@ def dll_page(context: SiteContext) -> Page:
                 "objective in the user designs is one. To check such designs in Zemax, Zemax "
                 "needs the same perfect objective, and it has none built in. A free plug-in "
                 "from MRC-LMB (a DLL) provides one. This page checks that the plug-in really "
-                "behaves as a perfect objective for each objective we use. It does for where "
+                "behaves as a perfect objective for each objective used here. It does for where "
                 "rays go, which is all the phantom work needs; its wavefront output is not "
                 "usable, so it is ignored.</p>",
             ),
@@ -556,7 +558,7 @@ def patent_objectives_page(context: SiteContext) -> Page:
                 "purpose",
                 "What this is for",
                 "<p>The paper used a real objective, the Olympus 20× water-dipping lens. Its "
-                "maker does not publish the lens design, but its patent does, so we built it "
+                "maker does not publish the lens design, but its patent does, so it was built "
                 "from the patent. The paper reproduction therefore traces the scattered light "
                 "through the real lenses, not an idealised one. The Nikon 16× and Olympus 40× "
                 "were built the same way, for comparing designs. The lens-by-lens check against "

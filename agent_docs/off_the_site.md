@@ -54,13 +54,29 @@ were listed on the old "Assumptions and log" page:
 `user_designs/` scores Rob's own collection paths under scattering (#35, #36). Its "fails" only flag
 a design that loses more than 10 % of its delivered light between the shallowest and deepest depth:
 a trigger for follow-ups, not a validation. The page builder
-(`phantom_tools/site/pages_user_designs.py`) is kept but no longer built into the site; the
-landing page still uses its results for one number.
+(`phantom_tools/site/pages_user_designs.py`) is kept but no longer built into the site.
+
+The landing page's card with the ratio between the best and worst user collection paths behind the
+same objective and detector (2.4× at 1000 µm, 2 mm emitter) was removed on 2026-12-25 (#112). It was
+worked out from `user_designs/results.json`, whose tables are in `user_designs/report/`.
+
+## The landing page's "Where we are, in plain terms"
+
+Removed on 2026-12-25 (#112): it repeated "How far to trust it". What it said, and where that is now:
+
+| It said | Where it is |
+|---|---|
+| What the model can be used for, and its limits | Landing page, "How far to trust it" and the Limits box |
+| What matches the paper, what matches only with every glass surface coated, what does not | `reproduction.html`, "The findings in brief" (`reproduction_headlines.py`) |
+| The objective, coated as read here, passes only about 79 % of the light | `reproduction.html`, same section |
+| The ranking of the paper's layouts differs near the surface | `reproduction.html`, "Does not match" |
+| The simple model's verdict in one sentence | `simple_model.html`; `simple_model/results/comparison.json` |
 
 ## The Zemax checks Z0 to Z3
 
 Rob, 2026-12-24: of historical interest only, so their pages are off the site. The landing page
-keeps one paragraph and the headline numbers, which link to the comparison folders.
+keeps one paragraph and the headline numbers, which link to the comparison folders. The square
+photocathode in Zemax (#111) is in `comparison/square_on_disc_rays/` and `comparison/full_square/`.
 
 | Check | Question | Comparison output | Page builder (kept, not built) |
 |---|---|---|---|

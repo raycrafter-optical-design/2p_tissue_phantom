@@ -28,9 +28,9 @@ from phantom_tools.site.landing_trust import trust_section
 from phantom_tools.site.pages_paths import zemax_comparison_commits
 from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON
 from phantom_tools.site.pages_showcase import evidence, showcase_commits, showcase_sections
-from phantom_tools.site.pages_simple_model import COMPARISON_FILE, overview_sentence
 from phantom_tools.site.reproduction_findings import FINDINGS
-from phantom_tools.site.reproduction_headlines import landing_items, numbers
+from phantom_tools.site.reproduction_headlines import numbers
+from phantom_tools.site.zemax_square import read_square_numbers
 from reproduction import acceptance
 from reproduction.reproduce_zinter_levene import raycrafter_pin
 
@@ -51,23 +51,10 @@ def landing_page(context: SiteContext) -> Page:
     content = context.read_json(FINDINGS)
     manufacturer_percent = acceptance.independent_transmission()["transmittance_percent"]
     z3 = context.read_json(Z3_FULL_COMPARISON)
-    paper_items = landing_items(content, in_focus, manufacturer_percent, z3)
     paper_numbers = numbers(content, in_focus["objective_transmission"], manufacturer_percent, z3)
     body = "\n".join(
         [
-            trust_section(evidence(context), paper_numbers),
-            section(
-                "where-we-are",
-                "Where we are, in plain terms",
-                "<ul>"
-                + "".join(f"<li>{item}</li>" for item in paper_items)
-                + '<li>The full account, with what was tried: <a href="reproduction.html">Paper '
-                "reproduction</a>.</li>"
-                "<li><strong>Against a simple model:</strong> "
-                + overview_sentence(context.read_json(COMPARISON_FILE))
-                + f' (<a href="simple_model.html">Simple model</a>, {issue_link(74)}).</li>'
-                "</ul>",
-            ),
+            trust_section(evidence(context), paper_numbers, read_square_numbers(context)),
             showcase_sections(context),
             section(
                 "about",

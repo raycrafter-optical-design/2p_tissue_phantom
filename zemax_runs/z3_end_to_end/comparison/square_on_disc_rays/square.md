@@ -1,6 +1,6 @@
 # Z3: the square photocathode on the disc's saved rays
 
-**The square applied to rays Zemax traced with the disc scene; Zemax's own square detector object not yet run.**
+**The square applied to rays Zemax traced with the disc scene. Zemax's own square detector object is compared in ../full_square.**
 
 PASS: 24 of 24 points agree at the detector; largest difference -0.092 points (optimised/600 µm, tolerance 0.50).
 

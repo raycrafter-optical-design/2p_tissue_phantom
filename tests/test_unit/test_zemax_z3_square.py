@@ -577,7 +577,7 @@ def test_the_committed_square_report_is_that_of_its_results():
     results = json.loads((from_disc.OUTPUT_FOLDER / "square.json").read_text(encoding="utf-8"))
     report = (from_disc.OUTPUT_FOLDER / "square.md").read_text(encoding="utf-8")
     assert report == from_disc.markdown(results)
-    assert "Zemax's own square detector object not yet run" in report
+    assert "Zemax's own square detector object is compared in ../full_square" in report
     raycrafter = json.loads(z3_layout.RAYCRAFTER_NO_FRESNEL_SQUARE.read_text())["results"]
     assert set(results["points"]) == set(raycrafter)
     for key, point in results["points"].items():

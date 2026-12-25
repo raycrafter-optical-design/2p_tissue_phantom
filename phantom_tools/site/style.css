@@ -202,13 +202,11 @@ body.page-index { background:
 .page-index .eyebrow { color: var(--rose); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .9rem; margin: .4rem 0 1rem; }
 .stat { display: block; background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--ok); border-radius: 8px; padding: 1rem 1.1rem 1.05rem; text-decoration: none; color: var(--ink); transition: transform .15s ease, border-color .15s ease; }
-.stat.accent { border-top-color: var(--rose); }
 .stat.bad { border-top-color: var(--bad); background: linear-gradient(var(--bad-bg), var(--surface) 70%); }
 .stat.bad b { color: var(--bad); }
 @media (max-width: 600px) { .stats { grid-template-columns: 1fr 1fr; gap: .6rem; } .stat { padding: .8rem .8rem .85rem; } .stat b { font-size: 1.7rem; } .stat span { font-size: 12.5px; } }
 .stat:hover { transform: translateY(-2px); border-color: var(--accent); }
 .stat b { display: block; font: 700 2.3rem/1 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ok); }
-.stat.accent b { color: var(--rose); }
 .stat span { display: block; margin-top: .45rem; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 section.showcase { padding-block: 3rem 1.6rem; }
 section.showcase h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); letter-spacing: -.01em; margin-bottom: .6rem; }

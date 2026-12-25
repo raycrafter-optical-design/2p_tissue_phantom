@@ -1,6 +1,6 @@
 """The headline findings of the paper reproduction, in plain words: what matches the paper, what
 matches only if every glass surface of the objective is coated, and what does not. Shown first on the reproduction
-page and, shorter, on the landing page.
+page; the landing page quotes some of the numbers.
 
 The sentences are written here; every number in them is read from the committed results
 (``reproduction/results/findings.json``, the transmissions and the Z3 comparison). Each sentence
@@ -514,10 +514,12 @@ def headline_section(
     results: dict,
     manufacturer_percent: float,
     z3: dict,
+    square: dict,
 ) -> str:
     """The reproduction page's first section: the result in three sentences, then what matches,
     what matches only with the coatings, and what does not, then the same by part of the light
-    path. ``results`` is the verdict run's results file."""
+    path. ``results`` is the verdict run's results file; ``square`` is
+    ``zemax_square.square_numbers``."""
     n = numbers(content, results["objective_transmission"], manufacturer_percent, z3)
     counts = n["counts"]
     summary = (
@@ -564,15 +566,19 @@ def headline_section(
         "Lens 2 only: one lens before it. HC125: a large detector with no lens.</p>"
         "<ul>" + "".join(f"<li>{item}</li>" for item in missing_items(n)) + "</ul>",
     )
+    comparisons = f"{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison"
     reading = (
         "<p><strong>Is it the ray tracing?</strong> Zemax gives the same answers as RayCrafter for "
         "all five layouts "
-        f'(<a href="{REPOSITORY_URL}/tree/main/zemax_runs/z3_end_to_end/comparison">Z3</a>: '
+        f'(<a href="{comparisons}">Z3</a>: '
         "one scattering length, no loss at the glass surfaces, and the round Ø5 mm photocathode for "
         "all but HC125). Lens 2 only and HC125 miss the paper by as much as traced there, so for "
-        "them the set-up differs, not the tracing. The square photocathode was not traced in Zemax, "
-        "and Optimised and Lens 1 only read low with the round one. For those two, that the set-up "
-        "is the cause is an inference.</p>"
+        "them the set-up differs, not the tracing. With the paper's square photocathode applied to "
+        f'<a href="{comparisons}/square_on_disc_rays">the rays Zemax saved</a>, Zemax and RayCrafter '
+        f"agree at {square['passing']} of {square['points']} points ({square['telling']} of them can "
+        f'tell the square from the round one), and <a href="{comparisons}/full_square">Zemax\'s own '
+        f"square detector</a> agrees at the {square['own_points']} points run. So for Optimised and "
+        "Lens 1 only too the tracing is not the cause. Zemax traced no coatings.</p>"
         "<p><strong>Decided by Rob:</strong> the square photocathode is the primary one and the "
         "RayCrafter commit is pinned (24 December 2026); the paper's coatings are in the verdict "
         f"(25 December 2026, {issue_link(110)}).</p>"
@@ -589,38 +595,3 @@ def headline_section(
         "The findings in brief",
         summary + boxes + matching + coatings + missing + reading + by_part,
     )
-
-
-def landing_items(
-    content: dict,
-    results: dict,
-    manufacturer_percent: float,
-    z3: dict,
-) -> list[str]:
-    """The landing page's sentences: what the model can be used for, then what matches the paper,
-    what matches only with the coatings, and what does not."""
-    n = numbers(content, results["objective_transmission"], manufacturer_percent, z3)
-    return [
-        "<strong>What you can use it for now:</strong> comparing collection paths with the "
-        "scattered light from up to 1 mm deep. The percentages for "
-        "your own designs leave out the loss at the glass surfaces, so they are too high: the "
-        f"paper's objective, coated as read here, passes only about {n['coated_percent']:.0f} % "
-        "of the light. Differences "
-        "between designs are safer, but the model's ranking of the paper's own layouts differs from the "
-        "paper's near the surface.",
-        "<strong>Matches the paper: the light reaching the objective.</strong> It agrees with the "
-        f"paper within {n['reaching_worst']:.1f} points at every depth, and with Zemax at every "
-        "test point (Z1). This is the best-supported part.",
-        "<strong>Matches only if every glass surface of the objective is coated: the light leaving the "
-        f"objective.</strong> That is how the paper is read here, and all {n['offsets']} of those "
-        "checks then pass. With no surface losses each is too high, by "
-        f"{n['offsets_uncoated_span']} points at its worst, and with only the outer surfaces coated "
-        "they fail.",
-        "<strong>Does not match: how the light spreads behind the objective, and the paper's "
-        "collection layouts.</strong> Two of the five layouts "
-        f"(Lens 2 only up to {n['lens_2_only']:+.1f} points, HC125 up to {n['hc125']:+.1f}) are "
-        "far above the paper and unexplained; the paper's best layout misses by less "
-        f"({n['optimised']:+.1f}). Zemax agrees with RayCrafter on all five layouts, traced with no "
-        "coatings and, but for HC125, a round photocathode. So the cause is probably the set-up; for "
-        "the best layout that is an inference.",
-    ]

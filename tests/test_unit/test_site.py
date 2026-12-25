@@ -268,7 +268,10 @@ def test_site_builds_from_the_repository_with_no_broken_links(tmp_path):
     landing = (tmp_path / "docs" / "index.html").read_text(encoding="utf-8")
     # the failing paper comparison is on the landing page: in the headline numbers and in words
     assert "checks against the paper's figures fail" in landing
-    assert 'id="where-we-are"' in landing and 'id="at-a-glance"' not in landing
+    assert 'id="trust"' in landing and 'href="#trust"' in landing
+    # removed from the site (#112): they are not to come back
+    assert 'id="where-we-are"' not in landing and 'id="at-a-glance"' not in landing
+    assert "user collection paths" not in landing and "user-design" not in landing
 
 
 def test_committed_site_has_every_page_in_the_bar():
@@ -358,7 +361,11 @@ def test_the_pages_that_quote_zemax_name_the_commit_it_was_compared_with(tmp_pat
     for name in ("index.html", "reproduction.html"):
         text = results_text(pages[name].raycrafter_commits, pages[name].zemax_comparison_commits)
         assert re.search(r"Results from RayCrafter commit 85336285 \(", text)
-        assert re.search(r"Zemax \(Z1 to Z3\) were made with RayCrafter commit fad9b4a1 \(", text)
+        assert re.search(
+            r"Zemax \(Z1 to Z3\) were made with RayCrafter commits [^.]*fad9b4a1 \(", text
+        )
+        # the square photocathode in Zemax (#111) was compared at a later commit
+        assert re.search(r"Zemax \(Z1 to Z3\)[^.]*85336285 \(", text)
 
 
 def test_a_range_in_words_says_above_or_below():
@@ -436,7 +443,6 @@ def test_showcase_evidence_reads_the_committed_reports():
     assert (numbers["paper_failing"], numbers["paper_checks"]) == (9, 30)
     assert (numbers["paper_6c_failing"], numbers["paper_6c_layouts"]) == (4, 5)
     assert (numbers["z2_worst_disagreeing"], numbers["z2_worst_rays"]) == (2, 35343)
-    assert numbers["design_same_objective_spread"] == pytest.approx(2.36, abs=0.01)
 
 
 def _trust_inputs():
@@ -447,6 +453,7 @@ def _trust_inputs():
     from phantom_tools.site.pages_showcase import evidence
     from phantom_tools.site.reproduction_findings import FINDINGS
     from phantom_tools.site.reproduction_headlines import numbers
+    from phantom_tools.site.zemax_square import read_square_numbers
     from reproduction import acceptance
 
     root = Path(__file__).resolve().parents[2]
@@ -458,7 +465,7 @@ def _trust_inputs():
         acceptance.independent_transmission()["transmittance_percent"],
         context.read_json(Z3_FULL_COMPARISON),
     )
-    return evidence(context), paper
+    return evidence(context), paper, read_square_numbers(context)
 
 
 def test_landing_trust_section_states_the_failures_and_stops_when_untrue():
@@ -466,12 +473,37 @@ def test_landing_trust_section_states_the_failures_and_stops_when_untrue():
     build that stops if Zemax no longer agrees everywhere."""
     from phantom_tools.site.landing_trust import trust_items
 
-    evidence, paper = _trust_inputs()
-    text = " ".join(trust_items(evidence, paper))
+    evidence, paper, square = _trust_inputs()
+    text = " ".join(trust_items(evidence, paper, square))
     assert f"{paper['failing']} fail" in text and "not explained" in text
-    assert "that is an inference" in text and "too high" in text
+    assert "inference" not in text and "too high" in text
+    assert "at 24 of 24 points when the square is applied" in text
+    assert "was run at 2 of them and agrees" in text and "Zemax traced no coatings" in text
     assert "not independent results" in text
 
     evidence["z3_points_passing"] -= 1
     with pytest.raises(ValueError, match="out of date"):
-        trust_items(evidence, paper)
+        trust_items(evidence, paper, square)
+
+
+def _curve(check: str, passed: bool) -> dict:
+    return {"check": check, "passed": passed, "worst_difference_points": 1.0}
+
+
+def test_a_figure_caption_lists_its_curves_plainly():
+    from phantom_tools.site.pages_reproduction import _outcome
+
+    rows = [_curve("Fig. 6c No lenses", True)]
+    rows += [_curve(f"Fig. 6c {name}", False) for name in ("Optimised", "Lens 2 only", "HC125")]
+    assert _outcome(rows, "Fig. 6c ", 6.0) == (
+        "Within 6 points of the paper: No lenses. Outside: Optimised, Lens 2 only and HC125."
+    )
+    assert _outcome(rows[:1], "Fig. 6c ", 6.0) == "All 1 curves are within 6 points of the paper."
+    assert _outcome(rows[1:], "Fig. 6c ", 6.0) == (
+        "None of the 3 curves is within 6 points of the paper."
+    )
+    objective = [_curve("Fig. 5a OFA, l_s 50 µm", True), _curve("Fig. 5a OBA, l_s 50 µm", False)]
+    assert _outcome(objective, "Fig. 5a ", 3.0, plain_places=True) == (
+        "Within 3 points of the paper: into the objective at scattering length 50 µm. "
+        "Outside: out of the objective at scattering length 50 µm."
+    )

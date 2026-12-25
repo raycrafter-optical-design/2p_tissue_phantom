@@ -65,7 +65,7 @@ def z0_page(context: SiteContext) -> Page:
     ]
     failures = callout(
         f"{len(failed_runs)} of {len(runs)} runs failed before the one that passed",
-        "<p>Each failure was in our script or in how we read OpticStudio, not in OpticStudio's "
+        "<p>Each failure was in the script or in how OpticStudio's output was read, not in OpticStudio's "
         "physics: face numbering, the ZRD's 0-based parent index, a too-strict placement check. "
         "Each fix is in the decision log; the failed runs are kept.</p>"
         + table(["Run", "Verdict", "Failed steps"], failure_rows),
