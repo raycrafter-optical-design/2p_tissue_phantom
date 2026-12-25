@@ -101,8 +101,8 @@
   {
    "topic": "Objective coatings",
    "entry": "monte_carlo.objective_coating",
-   "reproduction": "No surface loss in the verdict. Extra rows have one MgF₂ layer on each of the 17 air–glass faces, our reading of \"all lenses\" (#99)",
-   "status": "different"
+   "reproduction": "One MgF₂ layer on each of the 17 air–glass faces, which is how \"all lenses\" is read here; the loss is at normal incidence (#99, #110). A sensitivity run has no surface losses",
+   "status": "ambiguous"
   },
   {
    "topic": "Objective NA",
@@ -185,8 +185,8 @@
   {
    "topic": "Lens 1 coating",
    "entry": "collection_path.lens_1.coating",
-   "reproduction": "No surface loss in the verdict. The extra rows have it, at the vendor's limit (#99)",
-   "status": "different"
+   "reproduction": "In, at the vendor's limit, at normal incidence (#99)",
+   "status": "same"
   },
   {
    "topic": "Dichroic 2 size",
@@ -233,8 +233,8 @@
   {
    "topic": "Lens 2 coating",
    "entry": "collection_path.lens_2.coating",
-   "reproduction": "No surface loss in the verdict. The extra rows have it, at the vendor's limit (#99)",
-   "status": "different"
+   "reproduction": "In, at the vendor's limit, at normal incidence (#99)",
+   "status": "same"
   },
   {
    "topic": "Lens 1 to Lens 2",
@@ -257,8 +257,8 @@
   {
    "topic": "H7422 photocathode",
    "entry": "collection_path.detector.photocathode_mm",
-   "reproduction": "Ø{h7422_cathode_mm} mm disc, as the Hamamatsu drawing has it: {cathode_area_lost_percent} % less area. The 5 × 5 mm square is a sensitivity run (#98, #101)",
-   "status": "different"
+   "reproduction": "{h7422_cathode_mm} mm square, centred. The Hamamatsu drawing has a Ø{h7422_disc_mm} mm disc instead, {cathode_area_lost_percent} % less area: a sensitivity run (#98, #110)",
+   "status": "same"
   },
   {
    "topic": "H7422 recess",
@@ -342,7 +342,7 @@
   {
    "id": "fresnel_splitting",
    "item": "Fresnel reflection, ray splitting or polarisation settings in Zemax",
-   "reproduction": "Fresnel reflection at the coverslip's faces; none behind the coverslip in the verdict (the extra coated rows take each face's loss, with no reflected rays)"
+   "reproduction": "Fresnel reflection at the coverslip's faces; behind it each coated face's loss is taken off, with no reflected rays"
   },
   {
    "id": "virtual_detector_positions",

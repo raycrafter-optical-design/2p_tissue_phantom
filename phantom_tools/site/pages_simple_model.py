@@ -369,6 +369,7 @@ def simple_model_page(context: SiteContext) -> Page:
 
     return Page(
         file_name="simple_model.html",
+        raycrafter_commits=tuple(pins.values()),
         title="Full model versus a simple model",
         eyebrow="#74",
         heading="What the full model adds over a simple one",

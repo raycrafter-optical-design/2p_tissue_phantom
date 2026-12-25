@@ -96,9 +96,9 @@ def _with_substitute(results: dict, curve: str, number: int, factor: float) -> d
 def test_replacing_a_primary_changes_only_its_curve():
     digitised = load_digitised()
     results = _with_substitute(synthetic_results(), "HC125", 22, 0.5)
-    before = {r["check"]: r for r in acceptance.acceptance_rows(results, digitised)}
+    before = {r["check"]: r for r in acceptance.every_check(results, digitised)}
     replaced = sensitivity.with_primaries(results, {"HC125": 22})
-    after = {r["check"]: r for r in acceptance.acceptance_rows(replaced, digitised)}
+    after = {r["check"]: r for r in acceptance.every_check(replaced, digitised)}
     assert before["Fig. 6c HC125"]["passed"] and not after["Fig. 6c HC125"]["passed"]
     assert after["Fig. 6c HC125"]["worst_difference_points"] == pytest.approx(-29.0)  # half of 58
     changed = {check for check in before if before[check] != after[check]}
@@ -166,10 +166,10 @@ def test_the_readme_gives_the_square_cathodes_counts_from_the_summary():
     counts = {}
     for mode in ("full", "full_patent_wd"):
         rows = {row["name"]: row for row in summary["modes"][mode]["replacements"]}
-        pair = [rows["Primary designs (as committed)"], rows["H1: 5 x 5 mm cathode"]]
+        pair = [rows["Primary designs (as committed)"], rows["H1: Ø5 disc cathode"]]
         cases = [[row["fails"] for row in pair]]
         cases += [[row["with_losses"][key]["fails"] for row in pair] for key in sensitivity.LOSSES]
-        counts[mode] = [f"{disc} / {square}" for disc, square in cases]
+        counts[mode] = [f"{disc} / {square}" for square, disc in cases]
     readme = " ".join(sensitivity.reproduce.README.read_text().split())
     (none, stated, window), patent = counts["full"], counts["full_patent_wd"]
     assert (

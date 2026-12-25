@@ -3,9 +3,10 @@ verdict: the primary designs 0-4 and ``acceptance`` are used as they are.
 
 Hypotheses (designs 13-36 of ``zinter_levene_design``):
 
-- **H1** the photocathode is the paper's 5 x 5 mm square, not the datasheet's Ø5 disc. These runs
-  have no surface loss behind the OBA (the paper's lenses are AR coated, and the H7422 has a
-  window); the summary's ``with_losses`` applies those of #99 to every replacement afterwards;
+- **H1** the photocathode is the datasheet's Ø5 disc, not the paper's 5 x 5 mm square. The square is
+  the primary one since 2026-12-24 (Rob, #110); before that the disc was, and designs 13-16, 19 and
+  23-34 had the other cathode. These runs have no surface loss behind the OBA; the summary's
+  ``with_losses`` applies those of #99 to every replacement afterwards;
 - **H2** "f1" is Lens 1's focal length, 80 mm: "Lens 2 only" has its lens there, either way round;
 - **H3** HC125 has further Ø23 apertures along its path;
 - **H4** each of them under both focus settings (in focus, patent WD behind the coverslip);
@@ -71,18 +72,18 @@ LOSSES = {
     "stated": coating_effects.STATED,
     "stated_and_assumed_window": coating_effects.SENSITIVITIES[coating_effects.WINDOW],
 }
-H1 = {"Optimised": 13, "Lens 2 only": 14, "Lens 1 only": 15, "No lenses": 16}
+DISC_DESIGNS = {"Optimised": 13, "Lens 2 only": 14, "Lens 1 only": 15, "No lenses": 16}  # H1
 # The primary design of a Fig. 6c curve replaced by another design, for the count of the 30 checks
 REPLACEMENTS = {
     "Primary designs (as committed)": {},
-    "H1: 5 x 5 mm cathode": H1,
-    "H1 + Lens 2 only plano first": {**H1, "Lens 2 only": 19},
+    "H1: Ø5 disc cathode": DISC_DESIGNS,
+    "H1 + Lens 2 only plano first": {**DISC_DESIGNS, "Lens 2 only": 19},
     "H2: Lens 2 only at f1 = 80 mm": {"Lens 2 only": 17},
     "H2: the same, plano first": {"Lens 2 only": 18},
     "H3a: HC125, second Ø23 at Lens 2's place": {"HC125": 20},
     "H3b: HC125, second Ø23 at the cathode": {"HC125": 21},
     "H3a + H3b: HC125, three Ø23": {"HC125": 22},
-    "H1 + H3a + H3b": {**H1, "HC125": 22},
+    "H1 + H3a + H3b": {**DISC_DESIGNS, "HC125": 22},
 }
 for _index, _place in enumerate(design.DICHROIC_2_PLACES_MM):
     REPLACEMENTS[f"H6: Dichroic 2 at {_place:g} mm"] = {
@@ -91,7 +92,7 @@ for _index, _place in enumerate(design.DICHROIC_2_PLACES_MM):
     }
 for _index, _place in enumerate(design.DICHROIC_2_PLACES_MM):
     REPLACEMENTS[f"H1 + H6: Dichroic 2 at {_place:g} mm"] = {
-        **H1,
+        **DISC_DESIGNS,
         "Optimised": 29 + _index,
         "Lens 1 only": 32 + _index,
     }
@@ -455,14 +456,14 @@ def _with_losses(results: dict, digitised: dict, coating_set: coating_effects.Co
 
 def replacement_rows(results: dict, digitised: dict) -> list[dict]:
     """For each of REPLACEMENTS: the 30 checks' count, which change verdict, and Fig. 6c's rows."""
-    base = {row["check"]: row["passed"] for row in acceptance.acceptance_rows(results, digitised)}
+    base = {row["check"]: row["passed"] for row in acceptance.every_check(results, digitised)}
     rows = []
     present = {run["design"] for run in results["runs"]}
     for name, replacement in REPLACEMENTS.items():
         if any(design.CONFIGURATIONS[n].name not in present for n in replacement.values()):
             continue  # not run in this mode
         replaced = with_primaries(results, replacement)
-        checks = acceptance.acceptance_rows(replaced, digitised)
+        checks = acceptance.every_check(replaced, digitised)
         differences = {
             row["paper_curve"]: row
             for row in acceptance.sensitivity_rows(replaced, digitised)
@@ -474,7 +475,7 @@ def replacement_rows(results: dict, digitised: dict) -> list[dict]:
                 "designs": {c: design.CONFIGURATIONS[n].name for c, n in replacement.items()},
                 "fails": sum(not row["passed"] for row in checks),
                 "checks": len(checks),
-                # Extra, in no verdict (#99): the same checks with the surface losses in
+                # The same checks with the surface losses in (#99); the verdict has "stated"
                 "with_losses": {
                     key: _with_losses(replaced, digitised, coating_set)
                     for key, coating_set in LOSSES.items()
@@ -642,8 +643,8 @@ def markdown(summary: dict, footprints: list[dict], scan: dict) -> str:
     """The tables as Markdown."""
     lines = [
         "The runs have no surface loss behind the OBA. The second table of each mode applies the "
-        "losses of #99 to them afterwards: the coatings the paper states, and with them a bare window "
-        "at every PMT, which is our assumption. Neither is a verdict.",
+        "losses of #99 to them afterwards: the coatings the paper states, which the primary model "
+        "has, and with them a bare window at every PMT, which is assumed here.",
         "",
         "RayCrafter commits: "
         + "; ".join(f"{name} {pin[:8]}" for name, pin in summary["raycrafter_pins"].items())
@@ -754,7 +755,7 @@ def markdown(summary: dict, footprints: list[dict], scan: dict) -> str:
     ]
     for mode, shares in plane["committed_runs"].items():
         cells = [f"{value:.1f} ± {error:.1f}" for value, error in shares]
-        lines.append(f"| Ours, {mode} | {' | '.join(cells)} |")
+        lines.append(f"| Model, {mode} | {' | '.join(cells)} |")
     for point in plane["focus_scan"]:
         cells = [f"{100 * value:.1f} ± {100 * error:.1f}" for value, error in point["inside"]]
         lines.append(f"| Focal plane {point['offset_um']:+g} µm | {' | '.join(cells)} |")

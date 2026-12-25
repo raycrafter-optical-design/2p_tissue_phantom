@@ -43,7 +43,9 @@ def reproduction_values(results: dict) -> dict[str, str]:
     depths_um = results["depths_um"]
     photons = {count for run in results["runs"] for count in run["photons"]}
     width_mm, height_mm = load_setup()["collection_path"]["detector"]["photocathode_mm"]["value"]
-    disc_mm2 = math.pi / 4 * optimised.photocathode_diameter_mm**2
+    disc_mm = design.DATASHEET_CATHODE_DIAMETER_MM
+    disc_mm2 = math.pi / 4 * disc_mm**2
+    side_mm = optimised.photocathode_side_mm
     lens_1 = design.lens_1_part()["lenses"][0]["part"]
 
     lengths = {
@@ -59,7 +61,7 @@ def reproduction_values(results: dict) -> dict[str, str]:
         "tissue_index": tissue[0].refractive_index,
         "dichroic_mm": optimised.aperture_diameter_mm,
         "lens_1_diameter_mm": lens_1["clear_diameter_mm"],
-        "h7422_cathode_mm": optimised.photocathode_diameter_mm,
+        "h7422_disc_mm": disc_mm,
         "bore_mm": design.H7422_RECESS["bore_diameter_mm"],
         "window_mm": design.H7422_RECESS["window_thickness_mm"],
         "hc125_cathode_mm": hc125.photocathode_diameter_mm,
@@ -69,6 +71,7 @@ def reproduction_values(results: dict) -> dict[str, str]:
     return {
         **{name: f"{value:.2f}" for name, value in lengths.items()},
         **{name: f"{value:g}" for name, value in plain.items()},
+        "h7422_cathode_mm": f"{side_mm:g} × {side_mm:g}",
         "emitter_um": f"{source.size_x_um:g} × {source.size_y_um:g} × {source.thickness_um:g}",
         "box_mm": " × ".join(f"{size:g}" for size in tissue[0].box_mm),
         "scattering_lengths_um": ", ".join(f"{each.scattering_length_um:.2f}" for each in tissue),
@@ -199,14 +202,14 @@ def audit_section(
         "<p>The text says that at 1000 µm the Ø38 aperture collects "
         f"{lowest['text_shown']}–{highest['text_shown']} % more than Ø23. Its Fig. 5b "
         f"({DIGITISED}) gives {_span(lowest['figure_value'], highest['figure_value'])} % "
-        f"({figure_points} points of the OBA's light); ours gives {_span(min(ours), max(ours))} % "
+        f"({figure_points} points of the OBA's light); the model gives {_span(min(ours), max(ours))} % "
         f"({_span(min(ours_points), max(ours_points))} points). The failing Fig. 5b checks "
         f"({fig_5b_fails}) compare with the figure, and stay as fails ({issue_link(100)}).</p>",
         kind="warn",
     )
     return section(
         "audit",
-        "What the paper says, and what we do",
+        "What the paper says, and what the reproduction does",
         f"<p>Each statement of the paper about its model against the default run: {len(same)} the "
         f"same, {different} different, {len(other) - different} ambiguous; "
         f"{len(audit['not_stated'])} things are not stated. Built from "
@@ -219,7 +222,7 @@ def audit_section(
             f"Not stated by the paper ({len(audit['not_stated'])})",
         )
         + drilldown(
-            "<p>How we read the text's “about” and “~” is our choice (in brackets). The figure's "
+            "<p>How the text's “about” and “~” are read is chosen here (in brackets). The figure's "
             f"range moves every reading by its ±{reading_error} points the worst way. Not WP5 "
             "checks.</p>" + text_against_figures_table(text_rows),
             f"Numbers in the text against the paper's own figures ({len(text_rows)})",

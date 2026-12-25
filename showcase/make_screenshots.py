@@ -1,7 +1,7 @@
 """Native screenshots of RayCrafter with a tissue phantom, for the site's showcase (#76).
 
 Opens the paper's set-up (``reproduction/zinter_levene_2011.raycrafter``: the Olympus 20x and the
-Optimised collection path to the H7422's Ø5 mm photocathode), gives it the Zinter & Levene l_s 100
+Optimised collection path to the paper's 5 × 5 mm photocathode), gives it the Zinter & Levene l_s 100
 phantom with a 25 µm disc emitter 300 µm deep (a small emitter shows the scattering halo; the
 default 2 mm disc hides it), shows the Detector and Footprint diagram tabs, and for each
 scattering length saves the window and crops of its parts once every background job (live
@@ -18,6 +18,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import traceback
 from pathlib import Path
@@ -45,6 +46,7 @@ def main() -> None:
 
 def make_shots(design_path: Path, output: Path, scattering_lengths_um: list[float], log) -> Path:
     """Open the window, take the shots, write ``shots.json``; return its path."""
+    from PyQt6.QtCore import QSettings
     from PyQt6.QtWidgets import QApplication
 
     app = QApplication([])
@@ -54,6 +56,7 @@ def make_shots(design_path: Path, output: Path, scattering_lengths_um: list[floa
     from raycrafter.core import phantom_settings
     from raycrafter.core.model import OpticalModel
     from raycrafter.core.project_file import load_project
+    from raycrafter.gui import analysis_modes
     from raycrafter.gui.main_window import MainWindow
     from raycrafter.gui.tool_palette import Tool
 
@@ -70,12 +73,25 @@ def make_shots(design_path: Path, output: Path, scattering_lengths_um: list[floa
     model = OpticalModel(empty=True)
     model.state = state
     model.clear_undo_history()
+    # The window keeps its analysis mode in the user's settings: use a file of its own instead
+    with tempfile.NamedTemporaryFile(suffix=".ini", delete=False) as settings_file:
+        settings = QSettings(settings_file.name, QSettings.Format.IniFormat)
+    analysis_modes.window_settings = lambda: settings
     window = MainWindow(model)
+    followed = []  # every result behind the live numbers, the last one in the window
+
+    def follow(state, photons, compute=window.phantom_results.compute):
+        followed.append(compute(state, photons))
+        return followed[-1]
+
+    window.phantom_results.compute = follow
     window.resize(*WINDOW_PX)
     window.show()
     window.tool_palette.tool_actions[Tool.ADD_FIELD].trigger()  # the phantom's panel
-    window.spot_tabs.setCurrentWidget(window.detector_panel)
-    window.mtf_tabs.setCurrentWidget(window.footprint_diagram_panel)
+    # Summary: one pane each for the rays (left), the field (middle) and the phantom's panel
+    window.set_analysis_mode(analysis_modes.Mode.SUMMARY)
+    window.show_tab(window.detector_panel)
+    window.show_tab(window.footprint_diagram_panel)
     for _ in range(10):
         app.processEvents()
 
@@ -113,6 +129,7 @@ def make_shots(design_path: Path, output: Path, scattering_lengths_um: list[floa
         for name, widget in parts.items():
             widget.grab().save(str(output / f"{tag}_{name}.png"))
         phantom = window.model.state.tissue_phantom
+        detector = followed[-1].depths[0].places[-1]
         shot = {
             "scattering_length_um": phantom.scattering_length_um,
             "anisotropy_g": phantom.anisotropy_g,
@@ -126,6 +143,8 @@ def make_shots(design_path: Path, output: Path, scattering_lengths_um: list[floa
                     window.phantom_editor.results.row_labels, window.phantom_editor.results.values
                 )
             },
+            "detector_of_emitted_percent": 100 * detector.fraction_of_emitted,
+            "detector_of_emitted_se_percent": 100 * detector.standard_error_of_emitted,
             "images": {name: f"{tag}_{name}.png" for name in parts},
         }
         shots.append(shot)
@@ -145,7 +164,7 @@ def make_shots(design_path: Path, output: Path, scattering_lengths_um: list[floa
                     "radius_um": EMITTER_RADIUS_UM,
                     "depth_um": EMITTER_DEPTH_UM,
                 },
-                "window_px": list(WINDOW_PX),
+                "window_px": [window.width(), window.height()],  # the screen may be smaller
                 "shots": shots,
             },
             indent=1,

@@ -54,10 +54,11 @@ PRIMARY_DESIGN = "0 Optimised (paper)"
 # Other sets (an assumed window, ...) are sensitivities, in coating_effects.py.
 COATED_SUFFIX = " (coated)"
 TRANSMISSION_KEY = "transmission_to_place"
-# The verdict (``acceptance_rows``) is computed from the geometric shares. True computes it from the
-# coated ones instead: the stated coatings only. Rob decides (log.md, #99), and some labels would
-# need changing with it (the README's More detail lists them).
-COATED_IS_PRIMARY = False
+# The verdict (``acceptance_rows``) is computed from the coated shares: the primary model has what the
+# paper states, its coatings included, and no window. (Decided by Rob, 2026-12-25: log.md,
+# 2026-12-24.) False computes it from the geometric shares.
+COATED_IS_PRIMARY = True
+NO_LOSS_SUFFIX = " (no surface losses)"  # the geometric share, a sensitivity
 # The manufacturer's transmission of the objective (#73): a place's light times its value at the
 # reading, or at the low / high end of its uncertainty.
 INDEPENDENT_FILE = Path(__file__).with_name("objective_transmission_independent.json")
@@ -93,9 +94,11 @@ def curve(run: dict, place: str, normalisation: str) -> tuple[np.ndarray, np.nda
     ``normalisation`` is "emitted" (share of all light emitted) or "oba" (of the OBA's light).
     A place ending in COATED_SUFFIX is that place times the transmission up to it, and one ending
     in INDEPENDENT_SUFFIX times the manufacturer's transmission of the objective; both start from
-    the geometric share, also in a run of ``coated_results``.
+    the geometric share, also in a run of ``coated_results``. NO_LOSS_SUFFIX is that share itself.
     """
     depths = np.asarray(run["depths_um"], dtype=float)
+    if place.endswith(NO_LOSS_SUFFIX):
+        return curve(run.get("geometric", run), place[: -len(NO_LOSS_SUFFIX)], normalisation)
     for suffix in (INDEPENDENT_SUFFIX, *INDEPENDENT_END_SUFFIXES.values()):
         if place.endswith(suffix):
             factor = independent_transmission_factor(suffix)
@@ -500,19 +503,42 @@ def every_check(results: dict, digitised: dict) -> list[dict]:
     return sorted(rows, key=lambda row: row["passed"])  # stable: figure order kept
 
 
+def _untouched_by_losses(check: str) -> bool:
+    """Whether no surface loss changes a check: the OFA's, and Fig. 5b (a ratio behind the OBA)."""
+    return " OFA" in check or check.startswith("Fig. 5b")
+
+
+def no_loss_rows(results: dict, digitised: dict) -> list[dict]:
+    """Extra, labelled rows: the checks with no surface loss behind the coverslip (the geometric
+    shares), a sensitivity. The ones the losses do not touch are left out.
+
+    Parameters
+    ----------
+    results : dict
+        A run's results, as in its file (not ``coated_results``).
+    digitised : dict
+        The paper's digitised values.
+    """
+    return [
+        {**row, "check": row["check"] + NO_LOSS_SUFFIX, "extra": True}
+        for row in every_check(results, digitised)
+        if not _untouched_by_losses(row["check"])
+    ]
+
+
 def coated_rows(
     results: dict, digitised: dict, transmission_key: str = TRANSMISSION_KEY
 ) -> list[dict]:
     """Extra, labelled rows: the checks with the paper's stated coatings in (#99), failures first.
 
-    The same checks and tolerances as the verdict, on ``coated_results``. The ones the coatings do
-    not touch (the OFA's, and Fig. 5b) are left out: they are the same in both.
+    The same checks and tolerances as the verdict, on ``coated_results`` with any set of
+    losses. The ones the coatings do not touch (the OFA's, and Fig. 5b) are left out: they are the same in both.
     """
     rows = every_check(coated_results(results, transmission_key), digitised)
     return [
         {**row, "check": row["check"] + COATED_SUFFIX, "extra": True}
         for row in rows
-        if " OFA" not in row["check"] and not row["check"].startswith("Fig. 5b")
+        if not _untouched_by_losses(row["check"])
     ]
 
 
@@ -524,7 +550,7 @@ def extra_rows(results: dict, digitised: dict) -> list[dict]:
 def independent_rows(results: dict, digitised: dict) -> list[dict]:
     """Extra, labelled rows: the eight OBA-offset checks (Fig. 5a OBA at each l_s; Fig. 6b OBA,
     Dichroic, Lens 1, Lens 2, Detector) with the places times the manufacturer's transmission
-    of the objective (#73). Not the verdict: the uncorrected rows stay the main ones.
+    of the objective (#73) in the place of the model's own. Not the verdict.
 
     Each check is evaluated at the transmission's reading and at its low and high ends
     (reading minus / plus its uncertainty). It passes only if it passes at all three; the row's
@@ -572,9 +598,8 @@ def independent_rows(results: dict, digitised: dict) -> list[dict]:
 
 
 def sensitivity_rows(results: dict, digitised: dict) -> list[dict]:
-    """Every design against its Fig. 6c curve: worst and RMS difference (points), on
-    ``primary_results``."""
-    results = primary_results(results)
+    """Every design against its Fig. 6c curve: worst and RMS difference (points), on these results
+    as they are (``primary_results`` for the verdict's losses)."""
     entries = {entry["configuration"]: entry for entry in _figure(digitised, "6c")}
     rows = []
     for run in results["runs"]:

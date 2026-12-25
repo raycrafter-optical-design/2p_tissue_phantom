@@ -25,12 +25,18 @@ from phantom_tools.site.frame import (
     table,
     tally,
 )
+from phantom_tools.site.pages_sample import Z1_COMPARISON, Z1_REFERENCE_SET
 
 Z2_COMPARISON = "zemax_runs/z2_sequential/comparison"
 Z2_INPUTS = "zemax_runs/z2_sequential/inputs"
 Z2_REFERENCE_SETS = ("rays50000", "rays50000_model_glass")
 Z2_FIRST_FULL_SETS = ("full", "full_model_glass")
 Z2_QUICK_SETS = ("quick", "quick_model_glass")
+DISC_NOTE = (
+    "<p><strong>The paper's designs here have the round Ø5 mm photocathode</strong>, which was the "
+    "primary one when Zemax was run. Since 24 December 2026 the primary one is the paper's 5 × 5 mm "
+    "square, which has not been traced in Zemax; "
+)
 Z3_COMPARISON = "zemax_runs/z3_end_to_end/comparison"
 DLL_REFERENCE = "zemax_runs/objective_dll/Zemax_reference_output/20261208_174139"
 DLL_FAILED = "zemax_runs/objective_dll/failed_runs/20261208_150126"
@@ -97,6 +103,21 @@ def z2_raycrafter_commit(context: SiteContext, comparison: dict) -> str:
     return commits.pop()
 
 
+def zemax_comparison_commits(context: SiteContext) -> tuple[str, ...]:
+    """The RayCrafter commits compared with Zemax in the Z1, Z2 and Z3 results that the landing and
+    reproduction pages quote."""
+    z1 = context.read_json(f"{Z1_COMPARISON}/{Z1_REFERENCE_SET}/comparison.json")
+    z2 = [
+        context.read_json(f"{Z2_COMPARISON}/{name}/comparison.json") for name in Z2_REFERENCE_SETS
+    ]
+    z3 = context.read_json(f"{Z3_COMPARISON}/full/comparison.json")
+    return (
+        z1["settings"]["raycrafter_commit"],
+        *(z2_raycrafter_commit(context, each) for each in z2),
+        z3["raycrafter"]["raycrafter_pin"],
+    )
+
+
 def z2_page(context: SiteContext) -> Page:
     """Z2: every escaping ray of three designs traced by both tracers, place by place."""
     entries = context.log_entries
@@ -161,7 +182,10 @@ def z2_page(context: SiteContext) -> Page:
                 "through each design by RayCrafter and by Zemax's sequential batch trace, and each "
                 "ray's place (the element that stops it, or the detector) is compared. The rays are "
                 "identical on both sides, so there is no sampling error. Pass: at least 99.5 % in "
-                "the same place and the detector share within 0.5 points.</p>" + first_failure,
+                "the same place and the detector share within 0.5 points.</p>"
+                + DISC_NOTE
+                + "“0 Optimised (paper)” and “1 Lens 2 only” in the tables are now designs 13 and 14 "
+                f"({issue_link(110)}).</p>" + first_failure,
             ),
             section(
                 "reference",
@@ -193,6 +217,7 @@ def z2_page(context: SiteContext) -> Page:
     )
     return Page(
         file_name="z2.html",
+        raycrafter_commits=(commit,),
         title="Z2: sequential trace of the same rays",
         eyebrow="Zemax run Z2",
         heading="Z2: the same rays through the collection path",
@@ -287,6 +312,9 @@ def z3_page(context: SiteContext) -> Page:
             f"<code>fresnel=False</code> at commit <code>{escape(commit[:7])}</code>. "
             f"Test: {escape(full['test'])}. The paper's values are "
             f"shown beside them, {DIGITISED}, not tested.</p>"
+            + DISC_NOTE
+            + f"the designs compared are now 13 and 14 ({issue_link(110)}). The WP5 columns are of "
+            "the disc designs too.</p>"
             + status
             + caveats
             + cite(entries, "Z3 end-to-end runs: PASS"),
@@ -351,6 +379,7 @@ def z3_page(context: SiteContext) -> Page:
     )
     return Page(
         file_name="z3.html",
+        raycrafter_commits=(commit,),
         title="Z3: end to end in Zemax NSC",
         eyebrow="Zemax run Z3",
         heading="Z3: sample to photocathode, end to end",

@@ -804,3 +804,80 @@ pass from being called an explanation.
 **For Rob to decide (nothing here is changed):** (1) whether the rows with the stated coatings become
 the verdict; (2) whether the paper's 5 x 5 mm photocathode replaces the disc of Ø5 mm in the primary
 designs; (3) whether the pin stays at 597dc855; (4) whether this rule for causes is the right one.
+
+## 2026-12-24: The RayCrafter pin moves to 85336285, the head of dev (#110; decided, Rob)
+**Decision (Rob, 2026-12-24):** "Pin the current dev version of raycrafter". The pin moves from
+597dc855 to `dev` commit 85336285, and Optiland follows RayCrafter's own pin.
+**Done:** every pipeline was run again in full at the new pin, with the same seeds, photons and focus
+settings: all 37 designs and their scans, the WP7 user designs, the simple model, the virtual
+objective's validation and the Fig. 5b comparison.
+**What moved:** nothing. Every number is identical to the 597dc855 results; only commit names, run dates
+and timings differ. No verdict changes.
+**Z2 inputs:** made again in a scratch folder, the rays, places and first lost surfaces of all three designs are
+the same bit for bit. `paraxial_design1`'s image positions and directions differ by at most 3e-14, and
+the text of `design.zmx` differs, both as at the last pin move. The committed inputs are unchanged.
+**Found on the way:** `reproduce_zinter_levene` ran every design in the list, so since #98 a full run
+would have made designs 13-36 too, and counted them twice in the merged runs. It now runs 0-12.
+**Supersedes:** "The RayCrafter pin moves to 597dc855", proposed the same day, and with it question (3)
+of "every design at one RayCrafter commit".
+
+## 2026-12-24: The 5 x 5 mm square photocathode is the primary one (#110; decided, Rob)
+**Decision (Rob, 2026-12-24):** "square cathode, even though that's weird". The primary designs of the
+H7422 paths have the paper's 5 x 5 mm photocathode. The disc of Ø5 mm is a sensitivity run.
+**Why it was open:** the paper states 5 x 5 mm (section 2.2), and calls the HC125's cathode "approximately
+14 times larger", which fits the square (13.9), not a Ø5 disc (17.6). Hamamatsu's drawing has a Ø5
+disc, which is what the module has and what the designs had until now.
+**The design numbers keep their places, but the cathodes are exchanged:** 0 and 13, 1 and 14, 3 and
+15, 4 and 16, 12 and 19, and 23-28 and 29-34. Designs 5-11, 17, 18 and 36 are now square too; they had
+only the disc before. Older entries and issues, and the inputs and output of Z2 and Z3, use the old
+numbers: their "0 Optimised (paper)" is design 13 now. The Zemax results are not changed, and the
+square has not been traced in Zemax.
+**What it changes:** with no surface losses 17 of 30 checks fail in focus, as with the disc, and 16
+with the patent WD (15 with the disc). Optimised goes from -8.4 to +10.1 points, and Lens 1 only from
+-7.9 to +6.9. "Fig. 6b Detector" now fails and "detector parallel to the OBA" now passes. It is
+primary because the paper states it, not because it fits better.
+**User designs:** they keep the Ø5 disc, the real module's (2026-12-08, WP7 review fixes).
+**Supersedes:** question (2) of "every design at one RayCrafter commit".
+
+## 2026-12-24: The stated coatings go into the primary model; the rule for causes stays (#110; decided, Rob, 2026-12-25)
+**Decision (Rob, 2026-12-25):** the paper's stated coatings are in the verdict model. The coordinating
+agent chose this on 2026-12-24, when Rob had no opinion; Rob confirmed it when asked directly. `acceptance.COATED_IS_PRIMARY`
+is on: the verdict run is now what the paper states, its square photocathode and its coatings. The
+window (not stated) and Dichroic 2 (its place is not stated) stay out. The run with no surface losses,
+the verdict until now, is a sensitivity, as are the disc, the window and "outer faces only". No
+tolerance and no check changed.
+**What it gives:** 9 of 30 checks fail in focus and 8 with the patent WD. By cause: 21 pass, none is
+explained by Dichroic 2 at every place tried, 3 are tested, 6 unexplained. The drop from 17 is the
+coatings alone: 8 checks on the light behind the objective (Figs 5a and 6b).
+**Caveats that go with the result:** (1) that every air-glass face of the objective is coated is our
+reading of the paper; with only its outer faces coated these 8 checks fail, and 17 of 30 fail. (2) The
+losses are at normal incidence, 78.8 % for the objective; at the rays' real angles it is 76.6 to
+77.8 % (raycrafter#540 is open).
+**Why:** the paper's model had its coatings in, so they belong in the model compared with it, and the
+site can show one final model.
+**The rule for causes** (`findings.py`) stays: a failing check is explained only if it passes with what
+the paper states and the verdict run leaves out. That is now only Dichroic 2, at all three places.
+The rule is the agents' (Rob had no opinion on it, 2026-12-24), but for Fig. 5b.
+**Fig. 5b (Rob, 2026-12-25):** all three checks are unexplained. Until then the one at l_s 100 counted as
+"tested, not demonstrated", for #100's test of the objective's lens rims, and the other two as
+unexplained, on the same evidence. Clear rims match the paper inside Ø38 at all three scattering lengths
+but not inside the narrower circles, and no treatment of the rims meets #111's test (every circle, depth
+and scattering length). So the rim test counts for none of them. The alternative was "tested" for all
+three.
+**Rejected:** keeping the coated rows as extras. It compares a model with no losses with one that has
+them.
+**How the choice was made:** (a) Item 3 of issue #110 first recorded that `COATED_IS_PRIMARY` stays off;
+the coordinating agent reversed that later the same day (noted on #110). (b) The outcome was known when
+the choice was made: #99 and #101 had already given 9 of 30 fails with the coatings in. (c) The square
+photocathode alone gives 17 fails in focus and 16 with the patent WD (the disc 17 and 15), so the whole
+drop from 17 to 9 comes from the coatings. (d) Rob had no opinion on 2026-12-24. On 2026-12-25 he was
+asked directly, was told that the whole drop comes from this choice and that it rests on reading "all
+lenses" as every air-glass face of the objective, and confirmed it.
+**Supersedes:** the open questions of "the paper's stated coatings as extra rows", and questions (1) and
+(4) of "every design at one RayCrafter commit".
+
+## 2026-12-24: The Zemax licence is available again (#110; Rob, 2026-12-24)
+**Fact (Rob):** there is a Zemax licence, and runs can be asked for as needed. Earlier entries say that
+it ended on 14 December (2026-12-08, Z2 and Z3 cuts); what they cut for that reason can be run. Z3 of
+the other three layouts and at l_s 50 and 75 was run the same day (#111).
+**What it opens:** repeating Z2 and Z3 with the square photocathode, which no Zemax run has yet.

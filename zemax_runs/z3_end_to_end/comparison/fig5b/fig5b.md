@@ -1,6 +1,6 @@
 # Fig. 5b's wide-angle tail (#100)
 
-Written by `python -m phantom_tools.zemax.z3_fig5b` from `fig5b.json` (RayCrafter 597dc85). Paper values are **digitised** (±1-2 points). Not a verdict on any WP5 check.
+Written by `python -m phantom_tools.zemax.z3_fig5b` from `fig5b.json` (RayCrafter 8533628). Paper values are **digitised** (±1-2 points). Not a verdict on any WP5 check.
 
 **Result (l_s 97.9 µm, 1000 µm).** Clear, unblackened lens rims in our model of the objective can make a tail of the paper's size: 91.9 % of all the light through the OBA is inside Ø38 (paper 92 %). With the rims blocked it is 99.1 %, and 99.4 % on the imaging path alone. A real objective's rims are blackened or mounted, and whether the paper's model had clear rims is unknown, so the cause of the three failing checks is **not demonstrated**.
 

@@ -155,11 +155,15 @@ def all_points() -> list[tuple[str, int]]:
 def wp5_values(configuration: str, depth: int) -> dict[str, float]:
     """WP5's own share of the emitted light at each place (fresnel=True), or {}."""
     try:
-        results = json.loads(layout.RAYCRAFTER_RESULTS.read_text(encoding="utf-8"))
+        runs = [
+            run
+            for path in (layout.RAYCRAFTER_RESULTS, layout.RAYCRAFTER_DISC_RESULTS)
+            for run in json.loads(path.read_text(encoding="utf-8"))["runs"]
+        ]
     except OSError:
         return {}
     design = layout.CONFIGURATIONS[configuration]
-    for run in results["runs"]:
+    for run in runs:
         if run["design"] == design and abs(run["l_s_um"] - layout.SCATTERING_LENGTH_UM) < 0.01:
             if float(depth) in run["depths_um"]:
                 index = run["depths_um"].index(float(depth))

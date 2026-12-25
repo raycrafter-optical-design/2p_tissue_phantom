@@ -1,14 +1,14 @@
 """Reproduce Zinter & Levene (2011) Figs 5a, 6b, 6c and 7b (simulated) in RayCrafter (#29).
 
 Runs RayCrafter's scattered collection (``core.scattered_collection``, Stage A Monte Carlo then
-the sequential trace) on every named design of ``zinter_levene_2011.raycrafter``, writes the
+the sequential trace) on designs DESIGN_NUMBERS of ``zinter_levene_2011.raycrafter``, writes the
 results as JSON in ``results/``, draws the figures with the paper's **digitised** values in
 ``plots/``, and writes the WP5 acceptance table (``acceptance``) into ``README.md``.
 
 - l_s 48.95, 73.43 and 97.90 µm (the paper's "50, 75, 100"); depths 0-1200 µm every 25 µm
   (``--quick``: every 100 µm and PHOTONS_QUICK photons); PHOTONS_FULL photons a depth in
   REPLICATES replicates (RayCrafter rounds each replicate up to a power of two).
-- The Optimised design runs at all three l_s (Fig. 5a); every design runs at l_s 97.90 µm.
+- The Optimised design runs at all three l_s (Fig. 5a); all of DESIGN_NUMBERS run at l_s 97.90 µm.
 - Fig. 5b: the Optimised design's rays leaving the OBA, carried straight to the dichroic's plane
   (OBA + 58.45 mm) by RayCrafter's ``scattered_rays_at`` (#19), the share inside each centred
   circle against the paper's theta_f, at FIG_5B_DEPTHS_UM, for the three l_s.
@@ -65,6 +65,10 @@ README = design.REPRODUCTION_DIRECTORY / "README.md"
 PHOTONS_FULL = 500_000
 PHOTONS_QUICK = 131_072
 REPLICATES = 4
+MAX_WORKERS = 4  # each holds a few hundred MB of rays
+# The designs run here: the primary ones and the first sensitivity ones; ``sensitivity_fig6c`` runs
+# the others
+DESIGN_NUMBERS = tuple(range(13))
 DEPTH_STEP_FULL_UM = 25.0
 DEPTH_STEP_QUICK_UM = 100.0
 DEPTH_MAX_UM = 1200.0
@@ -286,8 +290,17 @@ def run_all(quick: bool, focus: str = "in_focus") -> dict:
     started = time.perf_counter()
     depths = depth_grid(quick)
     photons = PHOTONS_QUICK if quick else PHOTONS_FULL
-    with ProcessPoolExecutor(max_workers=3) as pool:
-        outputs = list(pool.map(run_phantom, phantoms(), [depths] * 3, [photons] * 3, [focus] * 3))
+    with ProcessPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        outputs = list(
+            pool.map(
+                run_phantom,
+                phantoms(),
+                [depths] * 3,
+                [photons] * 3,
+                [focus] * 3,
+                [DESIGN_NUMBERS] * 3,
+            )
+        )
 
     bench = Bench.from_project(design.PROJECT_FILE)
     bench.choose_design(design.CONFIGURATIONS[0].name)
@@ -450,7 +463,7 @@ def transmission_text(results: dict) -> str:
         f"{record['transmittance_percent']:g} ± {record['uncertainty_percent']:g} %. With MgF₂ on "
         "the objective's outer faces only it would pass "
         f"{100 * transmission['sensitivity'][coating_effects.OUTER_FACES]:.1f} %; that every "
-        "air–glass face is coated is our reading."
+        "air–glass face is coated is this reproduction's reading of the paper."
     )
 
 
@@ -470,22 +483,27 @@ def readme_block(results: dict, source: str) -> str:
             f"{results['water_gap_in_focus_mm']:.3f} mm. **{failures} of {len(rows)} checks "
             f"fail{acceptance.primary_label()}.**",
             acceptance.markdown_table(rows),
-            "**Extra, not a verdict: with the coatings the paper states (coated) (#99).** Each place "
-            "times the transmission up to it: MgF₂ on the objective, the vendors' limits for Lens 1 "
-            "and Lens 2; central ray, normal incidence. Nothing is taken for what the paper does not "
+            "**The coatings, part of the primary model (#99, #110).** Each place's share is multiplied by "
+            "the transmission up to it: MgF₂ on the objective, the vendors' limits for Lens 1 and "
+            "Lens 2; central ray, normal incidence. Nothing is taken for what the paper does not "
             "state: the dichroic, and any window in front of the photocathode. "
             f"{transmission_text(results)}",
-            "Every check that changes, with the stated coatings and with one thing changed at a "
-            "time. The window is **our assumption**: bare fused silica, passing "
+            "**Sensitivity: the surface losses.** Every check that changes against no surface losses, "
+            "with the stated coatings and with one thing changed at a time. The window is **assumed "
+            "here**: bare fused silica, passing "
             f"{100 * results['objective_transmission']['assumed_window_passes']:.1f} %, at every "
             "PMT. The HC125's is not modelled, so it is given the H7422 window's value.",
             coating_effects.markdown_tables(results, digitised),
-            "The checks with the stated coatings (those the coatings do not touch are left out):",
-            acceptance.markdown_table(acceptance.coated_rows(results, digitised)),
+            "**Sensitivity: no surface losses.** The checks on the geometric shares (those the losses "
+            "do not touch are left out):",
+            acceptance.markdown_table(acceptance.no_loss_rows(results, digitised)),
             "**Extra:** every digitised Fig. 5b point (the 'at depth' column is theta_f in degrees).",
             acceptance.markdown_table(acceptance.extra_rows(results, digitised)),
-            "**Sensitivity:** every design against its Fig. 6c curve (detector / OBA).",
-            acceptance.sensitivity_table(acceptance.sensitivity_rows(results, digitised)),
+            "**Sensitivity:** every design against its Fig. 6c curve (detector / OBA), "
+            "with the primary model's losses in.",
+            acceptance.sensitivity_table(
+                acceptance.sensitivity_rows(acceptance.primary_results(results), digitised)
+            ),
         ]
     )
 

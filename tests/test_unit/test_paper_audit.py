@@ -198,6 +198,7 @@ def test_audit_section_shows_differences_and_the_conflict(setup, audit):
         {"check": "Fig. 6b OBA", "passed": False},
     ]
     html = audit_section(setup, audit, paper.load_digitised(), results, checks)
-    assert "5 mm x 5 mm" in html.split("<details")[0]  # not collapsed
+    assert "25.4 mm x 36 mm" in html.split("<details")[0]  # Dichroic 2, left out: not collapsed
+    assert "5 mm x 5 mm" in html.split("<details")[1]  # the square photocathode: the same
     assert "20–32 %" in html and "12–19 %" in html and "10–14 points" in html
     assert "failing Fig. 5b checks (1)" in html

@@ -1,8 +1,9 @@
 """What the coatings change, check by check, and how much it rests on our choices (#99).
 
 The set "as the paper states (coated)" has only what the paper states: MgF2 on the objective, and
-anti-reflective coatings on Lens 1 and Lens 2. ``acceptance.COATED_IS_PRIMARY`` can select only that
-set. The others here are sensitivities, each with one thing changed (``SENSITIVITIES``). The bare
+anti-reflective coatings on Lens 1 and Lens 2. It is the primary model's
+(``acceptance.COATED_IS_PRIMARY``). The others here are sensitivities, each with one thing changed
+(``SENSITIVITIES``). The bare
 window in front of the photocathode is one of them: the paper does not mention a window.
 
 Every run's results file holds the transmission up to each place for each set
@@ -45,7 +46,7 @@ STATED = CoatingSet(acceptance.TRANSMISSION_KEY, "Stated coatings only", accepta
 SENSITIVITIES = {
     WINDOW: CoatingSet(
         f"{acceptance.TRANSMISSION_KEY}_{WINDOW}",
-        "+ a bare window at every PMT (our assumption, not stated)",
+        "+ a bare window at every PMT (assumed here, not stated)",
         " (coated + assumed window)",
     ),
     LENS_1_CURVE: CoatingSet(
@@ -157,13 +158,13 @@ def _names(rows: tuple[dict, ...]) -> str:
 
 
 def effect_cells(results: dict, digitised: dict) -> list[tuple[str, str, str, str]]:
-    """(set, failing, FAIL to PASS, PASS to FAIL) for no coatings and then every set."""
-    cells = [("No coatings (the verdict)", str(geometric_failing(results, digitised)), "", "")]
+    """(set, failing, FAIL to PASS, PASS to FAIL) for no losses and then every set, each against no
+    losses."""
+    cells = [("No surface losses", str(geometric_failing(results, digitised)), "", "")]
     for coating_set in ALL_SETS:
         found = effect(results, digitised, coating_set)
-        cells.append(
-            (coating_set.label, str(found.failing), _names(found.fixed), _names(found.broken))
-        )
+        label = coating_set.label + (" (the verdict's)" if coating_set is STATED else "")
+        cells.append((label, str(found.failing), _names(found.fixed), _names(found.broken)))
     return cells
 
 
@@ -191,13 +192,13 @@ def pair_text(found: Effect) -> str:
 def markdown_tables(results: dict, digitised: dict) -> str:
     """Both tables, in Markdown."""
     effects = [
-        "| Losses in | Failing of 30 | FAIL → PASS | PASS → FAIL |",
+        "| Losses in | Failing of 30 | FAIL → PASS, against none | PASS → FAIL, against none |",
         "|---|---|---|---|",
         *("| " + " | ".join(cells) + " |" for cells in effect_cells(results, digitised)),
     ]
     fig_6c = [
-        "| Fig. 6c, worst difference (points, ±6) | No coatings | Stated coatings only | "
-        "+ bare window (our assumption) |",
+        "| Fig. 6c, worst difference (points, ±6) | No surface losses | Stated coatings only (primary) | "
+        "+ bare window (assumed here) |",
         "|---|---|---|---|",
         *("| " + " | ".join(cells) + " |" for cells in fig_6c_cells(results, digitised)),
     ]
@@ -206,5 +207,9 @@ def markdown_tables(results: dict, digitised: dict) -> str:
         for coating_set in (STATED, SENSITIVITIES[WINDOW])
     )
     return "\n\n".join(
-        ["\n".join(effects), "\n".join(fig_6c), f"New wrong pairs in the ordering check. {pairs}"]
+        [
+            "\n".join(effects),
+            "\n".join(fig_6c),
+            f"Pairs in the wrong order only with the losses in. {pairs}",
+        ]
     )

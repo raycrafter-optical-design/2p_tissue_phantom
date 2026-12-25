@@ -1,6 +1,6 @@
 {
- "source": "user_designs/score_designs.py (wp7_full.json), commit 3b2f5a7",
- "date": "2026-12-24",
+ "source": "user_designs/score_designs.py (wp7_full.json), commit 713958a",
+ "date": "2026-12-25",
  "phantom": "Zinter 2011 l_s 97.9 \u00b5m (520 nm)",
  "assumptions": [
   "Phantom: Zinter & Levene 2011 presets at 520 nm (l_s 97.9 \u00b5m, g 0.9254, n 1.335); Rob's fields are at 555 nm.",

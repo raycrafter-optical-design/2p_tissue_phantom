@@ -1,31 +1,28 @@
-"""Why each of the 30 checks passes or fails, and the paper's square photocathode beside the disc
-(#101). Everything is worked out from committed results; no photons are traced.
+"""Why each of the 30 checks passes or fails, and the primary square photocathode beside the disc
+(#101, #110). Everything is worked out from committed results; no photons are traced.
 
-The verdict run is the primary set-up in focus: Ø5 disc, no surface losses. It is compared with
-VARIANTS (the cathode's shape crossed with the surface losses of #99, and Dichroic 2 at three places,
-under both focus settings) and with the replacement designs of #98.
+The verdict run is the primary set-up in focus, with what the paper states: its 5 x 5 mm photocathode
+(Rob, 2026-12-24; the datasheet's Ø5 disc before that) and its coatings (Rob, 2026-12-25; no surface
+losses before that). It is compared with VARIANTS (the cathode's
+shape crossed with the surface losses of #99, and Dichroic 2 at three places, under both focus
+settings) and with the replacement designs of #98.
 
-The paper states three things that the verdict run leaves out: the coatings, the 5 x 5 mm
-photocathode, and Dichroic 2 between the lenses. It does not state where Dichroic 2 is, so each of
-the three places tried is our assumption. Each check gets one of CATEGORIES, by a rule that is the
-same for every check (``category_of``; proposed, awaiting Rob):
+The paper states one thing that the verdict run leaves out: Dichroic 2 between the lenses, as it does
+not state where. Each of the three places tried is an assumption of this reproduction. Each check
+gets one of CATEGORIES, by a rule that is the same for every check (``category_of``; the agents' rule,
+but for Fig. 5b, which Rob decided: log.md, 2026-12-24):
 
-- **passes** in the verdict run;
-- **stated difference**: it fails there, and passes with the coatings and the square photocathode in
-  (STATED_VARIANT), and also with Dichroic 2 at every place tried. It is not enough that it passes
-  with one of them alone, as the paper's model had them all. "The coatings" are our reading: every
-  air-glass face of the objective. ``outer_faces`` in the JSON says which checks rest on that;
+- **passes** in the verdict run. "The coatings" are this reproduction's reading of the paper: every
+  air-glass face of the objective. ``outer_faces`` in the JSON says which passes rest on that;
+- **stated difference**: it fails there, and passes with Dichroic 2 at every place tried;
 - **tested, not demonstrated**: it passes only in a run with something the paper does not state
-  (the focus, the window, an aperture's place), or a test outside the checks can make the difference
-  (Fig. 5b's lens rims, #100, counted for l_s 100 only: see the note below). That shows what could
-  cause it, not what did;
-- **unexplained**: no committed full run passes it, or no test was made.
+  (the focus, the window, an aperture's place). That shows what could cause it, not what did;
+- **unexplained**: no committed full run passes it.
 
-Since #111 the rim test exists for l_s 50 and 75 too, with the same outcome as at l_s 100 (Ø38
-matched, the narrower circles not). ``category_of`` still counts it for l_s 100 only, so the three
-Fig. 5b checks are split 1 "tested" and 2 "unexplained" on the same evidence. Whether all three
-are "tested" (6 and 3) or, by #111's stricter criterion, all "unexplained" (3 and 6) is Rob's to
-decide with the rule itself (#110).
+The three Fig. 5b checks are unexplained (Rob, 2026-12-25). Clear rims on the objective's lenses match
+the paper inside Ø38, the circle the checks look at, but not inside the narrower circles, at all three
+scattering lengths (#100, #111). No treatment of the rims meets #111's test, to match the paper at every
+circle, depth and scattering length, so the rim test does not count as "tested".
 
 Only full runs count: at quick settings a check near its limit can pass by chance.
 
@@ -40,7 +37,10 @@ import json
 import math
 from dataclasses import dataclass
 
+import numpy as np
+
 from phantom_tools.paper import load_audit, load_digitised
+from phantom_tools.zemax import z3_fig5b_lengths
 from phantom_tools.zemax.z3_fig5b import OUTPUT_FOLDER
 from reproduction import acceptance, coating_effects
 from reproduction import reproduce_zinter_levene as reproduce
@@ -55,13 +55,13 @@ DISC, SQUARE = "Ø5 disc", "5 x 5 mm square"
 PASSES, STATED, TESTED, UNEXPLAINED = "passes", "stated_difference", "tested", "unexplained"
 SHORT_LABELS = {
     PASSES: "passes",
-    STATED: "fails: explained, with our reading of the coatings",
+    STATED: "fails: explained by what the paper states",
     TESTED: "fails: a cause tested, not demonstrated",
     UNEXPLAINED: "fails: unexplained",
 }
 CATEGORIES = {
     PASSES: "Passes",
-    STATED: "Fails; explained by what the paper states, with our reading of its coatings",
+    STATED: "Fails; explained by what the paper states",
     TESTED: "Fails; a possible cause was tested, but it is not demonstrated",
     UNEXPLAINED: "Fails; unexplained",
 }
@@ -76,7 +76,7 @@ class Variant:
     key : str
         Its name in the JSON.
     cathode : str
-        DISC (the primary designs) or SQUARE (the paper's 5 x 5 mm, #98's H1).
+        SQUARE (the primary designs, the paper's 5 x 5 mm) or DISC (the datasheet's, #98's H1).
     losses : coating_effects.CoatingSet or None
         The surface losses put in; None for none.
     label : str
@@ -97,16 +97,16 @@ class Variant:
 
 
 _WINDOW = coating_effects.SENSITIVITIES[coating_effects.WINDOW]
-VERDICT_VARIANT, STATED_VARIANT = "disc", "square_stated"
+VERDICT_VARIANT = "square_stated"
 VARIANTS = (
-    Variant(VERDICT_VARIANT, DISC, None, "Disc, no losses"),
+    Variant(VERDICT_VARIANT, SQUARE, coating_effects.STATED, "Square, stated coatings"),
+    Variant("square", SQUARE, None, "Square, no surface losses"),
     Variant("disc_stated", DISC, coating_effects.STATED, "Disc, stated coatings"),
-    Variant("square", SQUARE, None, "Square, no losses"),
-    Variant(STATED_VARIANT, SQUARE, coating_effects.STATED, "Square, stated coatings"),
-    Variant("disc_window", DISC, _WINDOW, "Disc, stated coatings + window (our assumption)", True),
+    Variant("disc", DISC, None, "Disc, no surface losses"),
     Variant(
-        "square_window", SQUARE, _WINDOW, "Square, stated coatings + window (our assumption)", True
+        "square_window", SQUARE, _WINDOW, "Square, stated coatings + window (assumed here)", True
     ),
+    Variant("disc_window", DISC, _WINDOW, "Disc, stated coatings + window (assumed here)", True),
     *(
         Variant(
             f"square_stated_dichroic_2_{place:g}mm".replace(".", "_"), SQUARE,
@@ -118,24 +118,16 @@ VARIANTS = (
 )  # fmt: skip
 DICHROIC_2_VARIANTS = tuple(each.key for each in VARIANTS if each.dichroic_2_mm is not None)
 LOSS_LABELS = (
-    (None, "no losses"),
+    (None, "no surface losses"),
     (coating_effects.STATED, "stated coatings"),
-    (_WINDOW, "stated coatings + window (our assumption)"),
+    (_WINDOW, "stated coatings + window (assumed here)"),
 )
-ALL_STATED = "the stated coatings and the 5 x 5 mm photocathode in"
+LENS_2_TURNED = 12  # Lens 2 only, plano first: the paper does not say which way round it is
 FIRST_SENSITIVITY_DESIGNS = range(5, 13)  # those of #29, in the committed runs of the primary ones
-# What each paper-stated difference is called when it brings a check within tolerance by itself
-STATED_ALONE = {
-    "disc_stated": ("the stated coatings", 99),
-    "square": ("the 5 x 5 mm photocathode", 98),
-}
 OUTER_FACES = coating_effects.SENSITIVITIES[coating_effects.OUTER_FACES]
 DICHROIC_2_APERTURE = (
     f"Dichroic 2's Ø{design.DICHROIC_2_DIAMETER_MM:g} clear aperture is inferred (the paper states "
     "25.4 × 36 mm)"
-)
-FIG_5B_TRACED = (
-    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm"  # the rim test of #100; l_s 50 and 75 are in #111
 )
 FIG_5B_L_S_UM = (50, 75, 100)
 # What the paper does not state that bears on a check: ids of the audit's "not_stated" list
@@ -151,16 +143,16 @@ NOT_STATED = {
 
 
 def dichroic_2_replacement(place_mm: float) -> dict[str, int]:
-    """The designs with the square photocathode and Dichroic 2 at ``place_mm`` (#98's H1 + H6)."""
-    return sensitivity.REPLACEMENTS[f"H1 + H6: Dichroic 2 at {place_mm:g} mm"]
+    """The primary (square) designs with Dichroic 2 at ``place_mm`` (#98's H6)."""
+    return sensitivity.REPLACEMENTS[f"H6: Dichroic 2 at {place_mm:g} mm"]
 
 
 def variant_results(results: dict, variant: Variant) -> dict:
     """A mode's results with the variant's cathode, losses and Dichroic 2 in."""
     if variant.dichroic_2_mm is not None:
         results = sensitivity.with_primaries(results, dichroic_2_replacement(variant.dichroic_2_mm))
-    elif variant.cathode == SQUARE:
-        results = sensitivity.with_primaries(results, sensitivity.H1)
+    elif variant.cathode == DISC:
+        results = sensitivity.with_primaries(results, sensitivity.DISC_DESIGNS)
     return acceptance.coated_results(results, variant.losses.key) if variant.losses else results
 
 
@@ -203,12 +195,12 @@ def variant_tables(all_results: dict[str, dict], digitised: dict) -> list[dict]:
 
 
 def other_replacements() -> dict[str, dict[str, int]]:
-    """Every other design in the place of its curve's primary one: #98's replacements (but not H1,
-    which is a variant) and designs 5-12."""
+    """Every other design in the place of its curve's primary one: #98's replacements (but not the
+    disc, which is a variant) and designs 5-12."""
     others = {
         name: replacement
         for name, replacement in sensitivity.REPLACEMENTS.items()
-        if replacement not in ({}, sensitivity.H1)
+        if replacement not in ({}, sensitivity.DISC_DESIGNS)
     }
     for number in FIRST_SENSITIVITY_DESIGNS:
         configuration = design.CONFIGURATIONS[number]
@@ -219,7 +211,7 @@ def other_replacements() -> dict[str, dict[str, int]]:
 def other_runs(all_results: dict[str, dict], digitised: dict) -> tuple[dict, dict]:
     """For each check, the full runs of the other replacement designs that pass it, under both focus
     settings, with no losses, the stated coatings, and those and the assumed window. A run is left
-    out if the check already passes without the replacement (or with only the square of it).
+    out if the check already passes without the replacement (or with only the disc of it).
 
     Also, for each check, the run that comes closest: its name, its worst difference and standard
     error in points, and the same run's at quick settings.
@@ -234,33 +226,35 @@ def other_runs(all_results: dict[str, dict], digitised: dict) -> tuple[dict, dic
             closest[check] = {"run": run_name, **row, "made_by": made_by}
 
     dichroic_2 = [dichroic_2_replacement(place) for place in design.DICHROIC_2_PLACES_MM]
+    # The verdict's losses first, so that a run no closer than one with them is not named
+    in_order = sorted(LOSS_LABELS, key=lambda each: each[0] is not coating_effects.STATED)
     for focus in sensitivity.FOCUSES:
         results = all_results[reproduce.mode_name(False, focus)]
-        for losses, label in LOSS_LABELS:
+        for losses, label in in_order:
             run = acceptance.coated_results(results, losses.key) if losses else results
-            square = sensitivity.with_primaries(run, sensitivity.H1)
+            disc = sensitivity.with_primaries(run, sensitivity.DISC_DESIGNS)
             base = {
                 False: check_table(run, digitised),
-                True: check_table(square, digitised),
+                True: check_table(disc, digitised),
             }
-            for has_square, table in base.items():
-                cathode = "Square" if has_square else "Disc"
+            for has_disc, table in base.items():
+                cathode = "Disc" if has_disc else "Square"
                 for check, row in table.items():  # first, so that a run no closer is not named
                     keep_closest(
                         check,
                         row,
                         f"{cathode}, {label}, {FOCUS_LABELS[focus]}",
-                        (focus, losses, sensitivity.H1 if has_square else {}),
+                        (focus, losses, sensitivity.DISC_DESIGNS if has_disc else {}),
                     )
             for name, replacement in other_replacements().items():
                 if losses is coating_effects.STATED and replacement in dichroic_2:
                     continue  # one of VARIANTS
-                has_square = replacement.get("No lenses") == sensitivity.H1["No lenses"]
+                has_disc = replacement.get("No lenses") == sensitivity.DISC_DESIGNS["No lenses"]
                 replaced = sensitivity.with_primaries(run, replacement)
-                name = name.replace("H1 + ", "Square photocathode + ")
+                name = name.replace("H1 + ", "Disc photocathode + ")
                 run_name = f"{name}, {label}, {FOCUS_LABELS[focus]}"
                 for check, row in check_table(replaced, digitised).items():
-                    if row["passed"] and not base[has_square][check]["passed"]:
+                    if row["passed"] and not base[has_disc][check]["passed"]:
                         passing.setdefault(check, []).append(run_name)
                     keep_closest(check, row, run_name, (focus, losses, replacement))
     for check, best in closest.items():
@@ -286,15 +280,63 @@ def error_at_worst(results: dict, check: str, row: dict) -> float:
     return 100 * max(e for z, e in zip(run["depths_um"], errors) if low <= z <= high)
 
 
+def lens_2_turned_row(results: dict, digitised: dict) -> dict:
+    """The verdict's Fig. 6c check on Lens 2 only with that lens turned plano first."""
+    replaced = sensitivity.with_primaries(
+        acceptance.primary_results(results), {"Lens 2 only": LENS_2_TURNED}
+    )
+    return check_table(replaced, digitised)["Fig. 6c Lens 2 only"]
+
+
+def between_cathodes(results: dict, digitised: dict) -> dict[str, dict]:
+    """Where the paper lies between the square and the round photocathode, with the stated coatings.
+
+    Returns
+    -------
+    dict
+        For Optimised and Lens 1 only (the layouts where the two miss on opposite sides), at the
+        paper's digitised depths: ``depths_um``, the paper's value and each model's (percent of the
+        OBA's light), and ``between_um``, the depths at which the paper's is between the two.
+    """
+    square = acceptance.primary_results(results)
+    disc = sensitivity.with_primaries(square, sensitivity.DISC_DESIGNS)
+    found = {}
+    for layout in ("Optimised", "Lens 1 only"):
+        entry = next(
+            each
+            for each in digitised["figures"]
+            if each["figure"] == "6c" and each["configuration"] == layout
+        )
+        depths = [point["x"] for point in entry["points"]]
+        paper = [point["y"] for point in entry["points"]]
+        model = {}
+        for name, run_set in (("square", square), ("disc", disc)):
+            design_name = acceptance.design_for_curve(run_set, layout)
+            run = acceptance.find_run(run_set, design_name, entry["l_s_um"])
+            model_depths, values, _ = acceptance.curve(run, "Detector", "oba")
+            model[name] = np.interp(depths, model_depths, values).tolist()
+        found[layout] = {
+            "depths_um": depths,
+            "paper": paper,
+            **model,
+            "between_um": [
+                depth
+                for depth, value, one, other in zip(depths, paper, model["square"], model["disc"])
+                if min(one, other) < value < max(one, other)
+            ],
+        }
+    return found
+
+
 def outer_faces_test(all_results: dict[str, dict], digitised: dict) -> dict:
     """The verdict's focus with MgF2 on the objective's outer faces only, the other reading of the
     paper's sentence on its coatings (#99): how many checks fail with each cathode, and every check
     with the square one."""
     results = all_results[reproduce.mode_name(False, "in_focus")]
-    square = sensitivity.with_primaries(results, sensitivity.H1)
-    disc_table, square_table = (
+    disc = sensitivity.with_primaries(results, sensitivity.DISC_DESIGNS)
+    square_table, disc_table = (
         check_table(acceptance.coated_results(run, OUTER_FACES.key), digitised)
-        for run in (results, square)
+        for run in (results, disc)
     )
     return {
         "label": OUTER_FACES.label,
@@ -320,7 +362,7 @@ def fig_5b_paper_percent(digitised: dict) -> dict[str, float]:
 def fig_5b_rim_test(fig5b: dict, digitised: dict) -> dict:
     """#100's test on Z3's saved Zemax rays (l_s 97.9 µm, 1000 µm): the percent of the OBA's light
     inside Ø38, and inside Ø23 (``*_23``), with clear lens rims, with black ones and on the imaging
-    path alone, beside the paper's. ``within_tolerance`` is for Ø38, the check."""
+    path alone, beside the paper's."""
     entry = next(each for each in fig5b["t1"] if each["depth_um"] == 1000)
     paper = {each["theta_f_deg"]: each["share_percent"] for each in entry["paper_digitised"]}
     shares = {}
@@ -331,16 +373,64 @@ def fig_5b_rim_test(fig5b: dict, digitised: dict) -> dict:
             rays = entry["rim_variants_17_1_23_38"][variant]
             shares[name + suffix] = 100 * rays["share_of_oba"][index]
         shares["paper_digitised" + suffix] = paper[theta_f_deg]
-    difference = shares["clear_rims"] - shares["paper_digitised"]
     return {
         **shares,
         "paper_digitised_by_l_s_um": fig_5b_paper_percent(digitised),
         "l_s_traced_um": entry["l_s_um"],
-        "within_tolerance": abs(difference) <= acceptance.FIG_5A_6B_TOLERANCE,
     }
 
 
-def category_of(check: str, in_focus: dict[str, dict], elsewhere: list[str], rims: dict) -> str:
+def fig_5b_rims_by_length(lengths: list[dict]) -> dict[str, dict[str, dict]]:
+    """The rim test at 1000 µm for each scattering length (#111), with the objective's rims clear.
+
+    Parameters
+    ----------
+    lengths : list of dict
+        The ``lengths`` of ``comparison/fig5b/lengths.json``.
+
+    Returns
+    -------
+    dict
+        By nominal l_s ("50"), then by circle ("Ø38"): Zemax's percent of the back aperture's light
+        inside it, the paper's, and whether they agree within the tolerance.
+
+    Raises
+    ------
+    ValueError
+        If a treatment of the rims meets #111's test, or clear rims no longer match Ø38 only: the
+        checks' category and evidence would then have to be decided again.
+    """
+    rows = z3_fig5b_lengths.table_rows(lengths)
+    met = [
+        name for name, each in z3_fig5b_lengths.criterion(rows).items() if each["meets_criterion"]
+    ] + [
+        each["label"]
+        for each in z3_fig5b_lengths.variant_counts(lengths)
+        if each["within"] == each["points"]
+    ]
+    circles = {0.0: "Ø17.1", 2.9: "Ø23", 10.0: "Ø38"}
+    found: dict[str, dict[str, dict]] = {str(l_s): {} for l_s in FIG_5B_L_S_UM}
+    for row in rows:
+        if (row["treatment"], row["depth_um"]) != ("clear_rims", 1000):
+            continue
+        if row["theta_f_deg"] in circles:
+            found[str(row["nominal_l_s_um"])][circles[row["theta_f_deg"]]] = {
+                "zemax": row["zemax_percent"],
+                "paper": row["paper_percent"],
+                "within_tolerance": row["within_tolerance"],
+            }
+    only_38 = all(
+        each["Ø38"]["within_tolerance"]
+        and not each["Ø23"]["within_tolerance"]
+        and not each["Ø17.1"]["within_tolerance"]
+        for each in found.values()
+    )
+    if met or not only_38:
+        raise ValueError(f"Fig. 5b's rim test has another outcome (meets #111's test: {met})")
+    return found
+
+
+def category_of(check: str, in_focus: dict[str, dict], elsewhere: list[str]) -> str:
     """The check's category (see the module's description).
 
     Parameters
@@ -351,16 +441,12 @@ def category_of(check: str, in_focus: dict[str, dict], elsewhere: list[str], rim
         Every variant's ``check_table`` in the verdict's focus, by key.
     elsewhere : list of str
         The other full runs that pass it.
-    rims : dict
-        ``fig_5b_rim_test``.
     """
     if in_focus[VERDICT_VARIANT][check]["passed"]:
         return PASSES
-    if all(in_focus[key][check]["passed"] for key in (STATED_VARIANT, *DICHROIC_2_VARIANTS)):
+    if all(in_focus[key][check]["passed"] for key in DICHROIC_2_VARIANTS):
         return STATED
-    if elsewhere or (check == FIG_5B_TRACED and rims["within_tolerance"]):
-        return TESTED
-    return UNEXPLAINED
+    return TESTED if elsewhere else UNEXPLAINED
 
 
 def _worst(row: dict) -> str:
@@ -369,34 +455,8 @@ def _worst(row: dict) -> str:
     return row["detail"] if worst is None else f"{worst:+.1f} points"
 
 
-def _stated_evidence(
-    check: str, in_focus: dict[str, dict], outer_faces: dict
-) -> tuple[str, list[int]]:
-    """Its value with the stated coatings and photocathode in, which of them is enough alone, whether
-    it rests on our reading of the coatings, and the issues."""
-    alone = [each for key, each in STATED_ALONE.items() if in_focus[key][check]["passed"]]
-    names = " or ".join(name for name, _issue in alone)
-    outer = outer_faces["checks_square"][check]
-    reading = (
-        "It passes on the other reading too (only the objective's outer faces coated)."
-        if outer["passed"]
-        else "This rests on our reading that every air–glass face of the objective is coated: with "
-        f"only the outer faces coated it fails ({_worst(outer)})."
-    )
-    text = " ".join(
-        [
-            f"With {ALL_STATED}: {_worst(in_focus[STATED_VARIANT][check])}.",
-            f"It passes with {names} alone." if alone else "Neither alone is enough.",
-            reading,
-        ]
-    )
-    return text, [issue for _name, issue in alone] or [98, 99]
-
-
-def _tested_evidence(check: str, in_focus: dict[str, dict], elsewhere: list[str]) -> str:
-    """Its value with the stated coatings and photocathode in, then with Dichroic 2 as well at each
-    place tried, or if no place helps the first other run that passes it."""
-    text = f"With {ALL_STATED} it still fails: {_worst(in_focus[STATED_VARIANT][check])}. "
+def _dichroic_2_evidence(check: str, in_focus: dict[str, dict]) -> str:
+    """The check with Dichroic 2 in the verdict's set-up, at each place tried."""
     places = [
         f"{variant.dichroic_2_mm:g} mm from the OBA it {'passes' if row['passed'] else 'fails'} "
         f"({_worst(row)})"
@@ -404,37 +464,39 @@ def _tested_evidence(check: str, in_focus: dict[str, dict], elsewhere: list[str]
         if variant.key in DICHROIC_2_VARIANTS
         for row in [in_focus[variant.key][check]]
     ]
-    if any(in_focus[key][check]["passed"] for key in DICHROIC_2_VARIANTS):
-        return (
-            text + "Dichroic 2 is stated too, but not its place. With it in as well, at "
-            f"{'; at '.join(places)}. The places are our assumption, and {DICHROIC_2_APERTURE}."
-        )
-    return text + f"It passes only with something the paper does not state: {elsewhere[0]}."
-
-
-def _rims_evidence(check: str, worst: float, rims: dict) -> str:
-    """Fig. 5b's evidence: the rim test, with what it gets wrong, for the l_s that was traced."""
-    if check != FIG_5B_TRACED:
-        l_s = check.split("l_s ")[1].removesuffix(" µm")
-        paper = rims["paper_digitised_by_l_s_um"][l_s]
-        return (
-            f"Ø38 holds {paper + worst:.1f} % in ours and {paper:g} % in the paper. Zemax rays at "
-            "this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower "
-            "circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md)."
-        )
     return (
-        "Clear lens-rim annuli and edges inside the objective can make such a tail: in our Zemax "
-        f"model Ø38 holds {rims['clear_rims']:.1f} % with clear rims and "
-        f"{rims['black_rims']:.1f} % with black ones (paper {rims['paper_digitised']:g} %). But "
-        f"clear rims then miss at Ø23: {rims['clear_rims_23']:.1f} %, where the paper has "
-        f"{rims['paper_digitised_23']:g} % and black rims give {rims['black_rims_23']:.1f} %."
+        "The paper has Dichroic 2 too, but does not state its place, so the verdict run leaves it "
+        f"out. With it in, at {'; at '.join(places)}. The places are assumed here, and "
+        f"{DICHROIC_2_APERTURE}."
     )
 
 
-def _unexplained_evidence(check: str, stated: dict, best: dict | None) -> str:
-    """Its value with what the paper states in, and the full run that comes closest, with the quick
-    run's value if that one passes."""
-    text = f"With {ALL_STATED}: {_worst(stated)}. No committed full run passes it."
+def _tested_evidence(check: str, in_focus: dict[str, dict], elsewhere: list[str]) -> str:
+    """The check with Dichroic 2 in, or if no place helps the first other run that passes it."""
+    if any(in_focus[key][check]["passed"] for key in DICHROIC_2_VARIANTS):
+        return _dichroic_2_evidence(check, in_focus)
+    return f"It passes only with something the paper does not state: {elsewhere[0]}."
+
+
+def _rims_evidence(check: str, worst: float, rims: dict) -> str:
+    """Fig. 5b's evidence: the rim test at the check's own l_s, and what it gets wrong."""
+    clear = rims["clear_rims_by_l_s_um"][check.split("l_s ")[1].removesuffix(" µm")]
+    paper = clear["Ø38"]["paper"]
+    return (
+        f"Ø38 holds {paper + worst:.1f} % in the model and {paper:g} % in the paper. In Zemax, clear "
+        f"rims on the objective's lenses match that circle ({clear['Ø38']['zemax']:.1f} %) but not the "
+        f"narrower ones: Ø23 holds {clear['Ø23']['zemax']:.1f} % (paper {clear['Ø23']['paper']:g} %) "
+        f"and Ø17.1 {clear['Ø17.1']['zemax']:.1f} % ({clear['Ø17.1']['paper']:g} %). So the rims do "
+        "not count as a cause: tested at all three scattering lengths, no treatment of them matches the paper "
+        "at every circle and depth (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md)."
+    )
+
+
+def _unexplained_evidence(row: dict, best: dict | None) -> str:
+    """Which pairs are in the wrong order, if it is the ordering check, and the full run that comes
+    closest, with the quick run's value if that one passes."""
+    detail = f"In the wrong order: {row['detail']}. " if best is None else ""
+    text = detail + "No committed full run passes it."
     if best is None:
         return text
     worst = best["worst_difference_points"]
@@ -476,20 +538,19 @@ def findings(
             for table in sorted(tables, key=lambda table: table["assumed"])
             if table["checks"][check]["passed"]
         ] + others.get(check, [])
-        category = category_of(check, in_focus, elsewhere, rims)
+        category = category_of(check, in_focus, elsewhere)
         evidence, issues = "", [98]
         if category == PASSES:
             issues = []
         elif category == STATED:
-            evidence, issues = _stated_evidence(check, in_focus, outer_faces)
+            evidence = _dichroic_2_evidence(check, in_focus)
         elif check.startswith("Fig. 5b"):
             evidence = _rims_evidence(check, row["worst_difference_points"], rims)
-            issues = [100]
+            issues = [100, 111]
         elif category == TESTED:
             evidence = _tested_evidence(check, in_focus, elsewhere)
         else:
-            stated = in_focus[STATED_VARIANT][check]
-            evidence = _unexplained_evidence(check, stated, closest.get(check))
+            evidence = _unexplained_evidence(row, closest.get(check))
         not_stated = "" if category == PASSES else not_stated_text(check, audit)
         if not_stated:
             evidence += f" Not stated in the paper: {not_stated}."
@@ -501,7 +562,7 @@ def findings(
                 "detail": row["detail"],
                 "evidence": evidence,
                 "not_stated": not_stated,
-                "rests_on_every_face_coated": category == STATED
+                "rests_on_every_face_coated": category == PASSES
                 and not outer_faces["checks_square"][check]["passed"],
                 "issues": issues,
                 "passes_in": [] if category == PASSES else elsewhere,
@@ -510,11 +571,14 @@ def findings(
     return entries
 
 
-def build(all_results: dict[str, dict], fig5b: dict) -> dict:
-    """``findings.json``'s content, from every mode's merged results and #100's results."""
+def build(all_results: dict[str, dict], fig5b: dict, lengths: list[dict]) -> dict:
+    """``findings.json``'s content, from every mode's merged results, #100's results and #111's
+    (``lengths``)."""
     digitised = load_digitised()
     tables = variant_tables(all_results, digitised)
-    rims = fig_5b_rim_test(fig5b, digitised)
+    rims = fig_5b_rim_test(fig5b, digitised) | {
+        "clear_rims_by_l_s_um": fig_5b_rims_by_length(lengths)
+    }
     outer_faces = outer_faces_test(all_results, digitised)
     others, closest = other_runs(all_results, digitised)
     entries = findings(tables, others, closest, rims, outer_faces)
@@ -524,17 +588,20 @@ def build(all_results: dict[str, dict], fig5b: dict) -> dict:
         "raycrafter_pins": sorted({r[k] for r in all_results.values()
                                    for k in ("raycrafter_pin", "sensitivity_pin")}
                                   | {fig5b["raycrafter_pin"]}),
-        "verdict_run": f"{DISC}, no surface losses, {FOCUS_LABELS['in_focus']}, full run",
+        "verdict_run": f"{SQUARE} photocathode, the paper's stated coatings, "
+        f"{FOCUS_LABELS['in_focus']}, full run",
         "photons_per_depth": full["runs"][0]["photons"][0],
         "replicates": full["replicates"],
         "categories": CATEGORIES,
         "counts": {key: sum(e["category"] == key for e in entries) for key in CATEGORIES},
-        "explained_resting_on_every_face_coated": sum(
+        "passing_resting_on_every_face_coated": sum(
             e["rests_on_every_face_coated"] for e in entries
         ),
         "outer_faces": outer_faces,
         "worse_runs": worse_runs(all_results, digitised),
         "closest_runs": closest,
+        "lens_2_turned": lens_2_turned_row(full, digitised),
+        "between_cathodes": between_cathodes(full, digitised),
         "fig_5b_rim_test": rims,
         "findings": entries,
         "variants": tables,
@@ -578,14 +645,14 @@ def variant_rows(tables: list[dict], focus: str, keys: tuple[str, ...]) -> list[
 
 
 def cathode_rows(tables: list[dict], focus: str) -> list[list[str]]:
-    """The disc beside the square photocathode, with each set of surface losses."""
+    """The square photocathode beside the disc, with each set of surface losses."""
     keys = tuple(each.key for each in VARIANTS if each.dichroic_2_mm is None)
     return variant_rows(tables, focus, keys)
 
 
 def dichroic_2_rows(tables: list[dict], focus: str) -> list[list[str]]:
-    """All that the paper states, with Dichroic 2 left out and at each place tried."""
-    return variant_rows(tables, focus, (VERDICT_VARIANT, STATED_VARIANT, *DICHROIC_2_VARIANTS))
+    """The primary set-up, with Dichroic 2 left out and at each place tried."""
+    return variant_rows(tables, focus, (VERDICT_VARIANT, *DICHROIC_2_VARIANTS))
 
 
 def count_rows(tables: list[dict]) -> list[list[str]]:
@@ -600,9 +667,9 @@ def count_rows(tables: list[dict]) -> list[list[str]]:
 
 
 def worse_runs(all_results: dict[str, dict], digitised: dict) -> list[dict]:
-    """The other designs' full runs in the verdict's set-up (in focus, no losses) that fail more
+    """The other designs' full runs in the verdict's set-up (in focus, stated coatings) that fail more
     checks than the verdict run: each one's designs and count. The count table leaves them out."""
-    results = all_results[reproduce.mode_name(False, "in_focus")]
+    results = acceptance.primary_results(all_results[reproduce.mode_name(False, "in_focus")])
 
     def failing(run: dict) -> int:
         return sum(not row["passed"] for row in check_table(run, digitised).values())
@@ -626,18 +693,18 @@ def count_table_note(content: dict) -> str:
     )
     return (
         f"The table lists {len(VARIANTS)} variants, not every committed run. These, left out, do "
-        f"worse than the verdict run (in focus, no losses): {left_out}."
+        f"worse than the verdict run (in focus, stated coatings): {left_out}."
     )
 
 
 def coatings_condition(content: dict) -> str:
-    """How far "explained" rests on our reading of the coatings, in one sentence or two."""
+    """How far the passes rest on this reproduction's reading of the coatings."""
     outer = content["outer_faces"]
     return (
-        f"{content['explained_resting_on_every_face_coated']} of the {content['counts'][STATED]} "
-        "explained checks rest on our reading that every air–glass face of the objective is coated. "
-        f"With only its outer faces coated they fail again, and {outer['fails_disc']} of "
-        f"{outer['of']} fail with the disc ({outer['fails_square']} with the square)."
+        f"{content['passing_resting_on_every_face_coated']} of the {content['counts'][PASSES]} "
+        "passing checks rest on this reproduction's reading of the paper, that every air–glass face "
+        "of the objective is coated. With only its outer faces coated they fail, and "
+        f"{outer['fails_square']} of {outer['of']} fail ({outer['fails_disc']} with the disc)."
     )
 
 
@@ -673,11 +740,11 @@ def markdown(content: dict) -> str:
         _markdown_table(failing),
         "**Failing checks in the verdict run and beside it.** "
         + count_table_note(content)
-        + f" {DICHROIC_2_APERTURE}, and its place is our assumption.",
+        + f" {DICHROIC_2_APERTURE}, and its place is assumed here.",
         _markdown_table(count_rows(content["variants"])),
         "**The photocathode's shape and the surface losses.** Worst difference in points and "
         "verdict, for the checks on the photocathode's light. Only the first column in focus is "
-        "the verdict. The window is **our assumption**: the paper mentions none.",
+        "the verdict. The window is **assumed here**: the paper mentions none.",
     ]
     for focus, label in FOCUS_LABELS.items():
         parts += [
@@ -686,7 +753,7 @@ def markdown(content: dict) -> str:
         ]
     parts += [
         "**Dichroic 2.** The paper states that it is in the model, not where. "
-        f"{DICHROIC_2_APERTURE}, and the three places are **our assumption**.",
+        f"{DICHROIC_2_APERTURE}, and the three places are **assumed here**.",
     ]
     for focus, label in FOCUS_LABELS.items():
         parts += [
@@ -709,7 +776,8 @@ def by_category(content: dict) -> list[dict]:
 def main() -> None:
     """Write ``findings.json`` and the README's block."""
     fig5b = json.loads((OUTPUT_FOLDER / "fig5b.json").read_text(encoding="utf-8"))
-    content = build(sensitivity.every_design_results(), fig5b)
+    lengths = json.loads((OUTPUT_FOLDER / "lengths.json").read_text(encoding="utf-8"))["lengths"]
+    content = build(sensitivity.every_design_results(), fig5b, lengths)
     FINDINGS_FILE.write_text(json.dumps(content, indent=1, ensure_ascii=False) + "\n")
     print(FINDINGS_FILE)
     reproduce.replace_readme_block(BLOCK_NAME, markdown(content))

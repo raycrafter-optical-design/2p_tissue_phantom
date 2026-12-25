@@ -1,7 +1,7 @@
 {
  "mode": "full",
  "folder": "/Users/rob/UCL Dropbox/Rob Campbell/work/Projects/2026_RayCrafter/Claude_collection_path_challenge/ballistic_collection",
- "raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+ "raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
  "photons_per_depth": 1048576,
  "replicates": 8,
  "seed": 17,
@@ -14271,7 +14271,7 @@
    "cumulative": {}
   }
  ],
- "seconds": 68.59836670896038,
- "extra_run_note": "Extra run (2026-12-24, #99): the 100 µm depth only, added to the full run's 0 to 1000 µm by 200; same photons per depth, replicates, seed, project files and RayCrafter (597dc85) as the full run. It replaces the run of 2026-12-14 (#74), whose shares it reproduces within their standard errors.",
+ "seconds": 49.95043308311142,
+ "extra_run_note": "Extra run (2026-12-24, #110): the 100 µm depth only, added to the full run's 0 to 1000 µm by 200; same photons per depth, replicates, seed, project files and RayCrafter (8533628) as the full run. It replaces the run of 2026-12-14 (#74), whose shares it reproduces within their standard errors.",
  "run_date": "2026-12-24"
 }

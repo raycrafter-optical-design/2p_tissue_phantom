@@ -45,6 +45,12 @@ def place_differences(points: list[dict], key: str) -> list[dict]:
     ]
 
 
+def showcase_commits(context: SiteContext) -> tuple[str, ...]:
+    """The RayCrafter commits of the screenshots and of the histograms."""
+    files = (f"{SCREENSHOTS}/shots.json", ANGLES)
+    return tuple(context.read_json(each)["raycrafter_commit"] for each in files)
+
+
 def evidence(context: SiteContext) -> dict:
     """The headline numbers of every validation, read from the committed reports."""
     z1 = context.read_json(f"{Z1_COMPARISON}/{Z1_REFERENCE_SET}/comparison.json")
@@ -126,10 +132,9 @@ def parse_share(text: str) -> tuple[float, float | None]:
 
 
 def kept_behind_objective(shot: dict) -> float:
-    """The share of the light leaving the objective's back aperture that reaches the detector,
-    from one screenshot's live numbers (percent)."""
-    shares = shot["panel_shares"]
-    return 100 * parse_share(shares["Detector"])[0] / parse_share(shares["Objective back"])[0]
+    """The share of the light leaving the objective's back aperture that reaches the detector
+    (percent): the phantom panel's "% of collected light", from one screenshot's live numbers."""
+    return parse_share(shot["panel_shares"]["Detector"])[0]
 
 
 # ---------------------------------------------------------------- pieces
@@ -172,7 +177,8 @@ def hero_stats(numbers: dict) -> str:
         )
         + stat(
             f"{numbers['paper_failing']}/{numbers['paper_checks']}",
-            "checks against the paper's figures fail: the path behind the objective reads high",
+            f"checks against the paper's figures fail, {numbers['paper_6c_failing']} of its "
+            f"{numbers['paper_6c_layouts']} collection layouts among them",
             "reproduction.html",
             "bad",
         )
@@ -212,17 +218,17 @@ def pipeline() -> str:
     )
 
 
-# Where the parts of RayCrafter's window are in the 1440 × 900 screenshot (percent of its width
+# Where the parts of RayCrafter's window are in the 1440 × 790 screenshot (percent of its width
 # and height): a marker on each, explained under the picture.
 WINDOW_MARKERS = (
     ("1", 50, 21, "<b>Side view:</b> the rose band is where 90 % of the collected scattered "
      "photons go, from the tissue top through the objective to the detector."),
     ("2", 33, 62, "<b>Detector tab:</b> the phantom's photons on the detector (log scale), "
-     "against the photocathode's circle."),
-    ("3", 52, 55, "<b>Footprint diagram:</b> the same photons at any surface, here the "
+     "against the photocathode's outline."),
+    ("3", 64, 62, "<b>Footprint diagram:</b> the same photons at any surface, here the "
      "objective's back aperture."),
-    ("4", 80, 88, "<b>Live numbers:</b> the share of the emitted light reaching each place; "
-     "the detector's share also shows in the status bar, as the light delivered."),
+    ("4", 80, 88, "<b>Live numbers:</b> how much of the light the objective collects was never "
+     "scattered, and how much of it reaches the detector (also in the status bar)."),
 )  # fmt: skip
 
 
@@ -244,7 +250,7 @@ def window_figure(context: SiteContext, shots: dict, shot: dict) -> str:
         'Detector tab, footprint diagram and the phantom panel" '
         f'loading="lazy"></a>{markers}</div>'
         f'<figcaption><ul class="keys">{keys}</ul>'
-        f"The paper's Optimised path on the Olympus 20×, l_s "
+        f"The paper's Optimised path on the Olympus 20×, with its 5 × 5 mm photocathode, l_s "
         f"{shot['scattering_length_um']:g} µm, a Ø{2 * shots['emitter']['radius_um']:g} µm "
         f"emitter {shots['emitter']['depth_um']:g} µm deep; the design as saved, focused at the "
         "tissue top. Native screenshot of RayCrafter "
@@ -260,7 +266,8 @@ def halo_strip(context: SiteContext, shots: dict) -> str:
     cards = []
     for shot in ordered:
         source = context.copy_figure(f"{SCREENSHOTS}/{shot['images']['detector']}")
-        detector, error = parse_share(shot["panel_shares"]["Detector"])
+        detector = shot["detector_of_emitted_percent"]
+        error = shot["detector_of_emitted_se_percent"]
         cards.append(
             '<figure class="halo">'
             f'<img src="{escape(source)}" alt="Detector tab at l_s '
@@ -268,7 +275,7 @@ def halo_strip(context: SiteContext, shots: dict) -> str:
             f'<figcaption><span class="ls">l_s {shot["scattering_length_um"]:g} µm</span>'
             f"<b>{kept_behind_objective(shot):.0f}%</b>"
             "<span>of the light out of the objective reaches the detector</span>"
-            f'<span class="small">{detector:g} ± {error:g} % of all emitted</span>'
+            f'<span class="small">{detector:.1f} ± {error:.1f} % of all emitted</span>'
             "</figcaption></figure>"
         )
     return '<div class="halos">' + "".join(cards) + "</div>"
@@ -500,11 +507,15 @@ def evidence_cards(numbers: dict) -> str:
             paper_kind,
             "The paper: the whole collection path",
             f"{numbers['paper_failing']} of {numbers['paper_checks']} checks fail",
-            "Behind the objective we read {:.1f}–{:.1f} points high; {} of {} Fig. 6c layouts are "
-            "outside ±6 points. Zemax agrees with RayCrafter on all five layouts.".format(
+            "The light leaving the objective reads {:.1f}–{:.1f} points high, within ±{:g}, if all "
+            "its glass is coated, as the paper is read here; {} of {} Fig. 6c layouts are "
+            "outside ±{:g} points. Zemax agrees with RayCrafter on all five layouts, traced with no "
+            "coatings and, but for HC125, a round photocathode.".format(
                 *numbers["paper_behind_objective_points"],
+                acceptance.FIG_5A_6B_TOLERANCE,
                 numbers["paper_6c_failing"],
                 numbers["paper_6c_layouts"],
+                acceptance.FIG_6C_TOLERANCE,
             ),
             "reproduction.html",
         ),
@@ -538,8 +549,8 @@ def limits_strip(context: SiteContext) -> str:
     items = (
         "The user-design ratio is for a 2 mm emitter; the screenshots are focused at the tissue "
         "top, as saved.",
-        "No coating or glass loss inside the objective yet: shares behind it read a few points "
-        f"high ({issue_link(45)}, {issue_link(73)}).",
+        "No coating or glass loss inside the objective in the screenshots and the user designs: "
+        f"shares behind it read a few points high ({issue_link(45)}, {issue_link(73)}).",
         f"Tissue properties are for 520 nm only ({issue_link(37)}).",
         "Trust differences between designs more than absolute percentages.",
         simple_model,
@@ -588,8 +599,8 @@ def showcase_sections(context: SiteContext) -> str:
             '<section id="evidence" class="showcase">'
             "<h2>The evidence</h2>"
             '<p class="wide">RayCrafter computes what Zemax OpticStudio computes, in every scene '
-            "compared (Z1–Z3). Against the paper itself the light reaching the objective matches; the rest "
-            "of the path does not yet (red card).</p>"
+            "compared (Z1–Z3). Against the paper itself the light reaching the objective matches; the "
+            "whole path behind it does not yet (red card).</p>"
             + evidence_cards(numbers)
             + limits_strip(context)
             + "</section>",

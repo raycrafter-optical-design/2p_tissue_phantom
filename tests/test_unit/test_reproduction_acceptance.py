@@ -127,7 +127,7 @@ def test_ordering_ties_and_swaps():
 
 def test_synthetic_results_that_follow_the_paper():
     """Every check passes when the model is the digitised curves."""
-    rows = acceptance.acceptance_rows(synthetic_results(), load_digitised())
+    rows = acceptance.every_check(synthetic_results(), load_digitised())
     assert [row["check"] for row in rows if not row["passed"]] == []
     for row in rows:
         if row["worst_difference_points"] is not None:
@@ -140,7 +140,7 @@ def test_a_shifted_curve_fails_and_comes_first():
     shifted = copy.deepcopy(run["places"]["OBA"])
     shifted["fraction_of_emitted"] = [value + 0.04 for value in shifted["fraction_of_emitted"]]
     run["places"]["OBA"] = shifted
-    rows = acceptance.acceptance_rows(results, load_digitised())
+    rows = acceptance.every_check(results, load_digitised())
     failing = [row["check"] for row in rows if not row["passed"]]
     assert "Fig. 6b OBA" in failing and "Fig. 5a OBA, l_s 100 µm" in failing
     assert all(not row["passed"] for row in rows[: len(failing)])
@@ -189,32 +189,48 @@ def test_coatings_are_applied_once_and_the_geometric_shares_kept(synthetic_trans
         assert np.allclose(acceptance.curve(second, place, "emitted")[1], expected)
 
 
-def test_the_switch_is_off_and_selects_the_stated_coatings_only(monkeypatch):
+def test_the_switch_is_on_and_selects_the_stated_coatings_only(monkeypatch):
     results, digitised = synthetic_results(), load_digitised()
     window = coating_effects.SENSITIVITIES[coating_effects.WINDOW]
     for run in results["runs"]:  # a window that would fail everything behind the OBA
         run[window.key] = {place: 1e-6 for place in run[window.key]}
-    assert acceptance.COATED_IS_PRIMARY is False and acceptance.primary_label() == ""
+    assert acceptance.COATED_IS_PRIMARY is True and "coated" in acceptance.primary_label()
 
     def failing():
         rows = acceptance.acceptance_rows(results, digitised)
         return sum(not row["passed"] for row in rows)
 
     stated = coating_effects.effect(results, digitised, coating_effects.STATED).failing
-    assert failing() == coating_effects.geometric_failing(results, digitised) < stated
-    monkeypatch.setattr(acceptance, "COATED_IS_PRIMARY", True)
-    assert failing() == stated
+    assert failing() == stated > coating_effects.geometric_failing(results, digitised)
+    monkeypatch.setattr(acceptance, "COATED_IS_PRIMARY", False)
+    assert failing() == coating_effects.geometric_failing(results, digitised)
 
 
-def test_with_the_switch_on_the_readme_count_says_coated(monkeypatch):
+def test_no_loss_rows_are_the_geometric_shares_of_any_run():
+    results, digitised = synthetic_results(), load_digitised()
+    rows = {row["check"]: row for row in acceptance.no_loss_rows(results, digitised)}
+    oba = rows["Fig. 6b OBA (no surface losses)"]
+    assert oba["passed"] and oba["extra"]  # the made-up losses would take 7.5 points off
+    assert not any(" OFA" in check or check.startswith("Fig. 5b") for check in rows)
+    raw = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 97.9)
+    coated = acceptance.find_run(
+        acceptance.coated_results(results), acceptance.PRIMARY_DESIGN, 97.9
+    )
+    place = "Detector" + acceptance.NO_LOSS_SUFFIX
+    assert np.allclose(
+        acceptance.curve(coated, place, "oba")[1], acceptance.curve(raw, "Detector", "oba")[1]
+    )
+
+
+def test_the_readme_count_says_coated_unless_the_switch_is_off(monkeypatch):
     """The verdict's count must never be read as the geometric one."""
     path = reproduce_zinter_levene.RESULTS_DIRECTORY / "zinter_levene_quick.json"
     results = json.loads(path.read_text(encoding="utf-8"))
     count = re.compile(r"\*\*\d+ of 30 checks fail(.*?)\.\*\*")
-    assert count.findall(reproduce_zinter_levene.readme_block(results, "x.json")) == [""]
-    monkeypatch.setattr(acceptance, "COATED_IS_PRIMARY", True)
     labels = count.findall(reproduce_zinter_levene.readme_block(results, "x.json"))
     assert labels and all("coated" in label for label in labels)
+    monkeypatch.setattr(acceptance, "COATED_IS_PRIMARY", False)
+    assert count.findall(reproduce_zinter_levene.readme_block(results, "x.json")) == [""]
 
 
 def test_effects_list_every_check_that_flips():

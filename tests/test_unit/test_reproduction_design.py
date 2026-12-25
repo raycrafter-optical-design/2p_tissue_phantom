@@ -106,6 +106,24 @@ def bench():
     return Bench.from_project(design.PROJECT_FILE)
 
 
+@pytest.mark.parametrize("number", (0, 1, 3, 4))
+def test_the_primary_h7422_photocathodes_are_the_papers_square(bench, number):
+    """Written out, not read from the configuration, so that a changed primary design is caught."""
+    configuration = design.CONFIGURATIONS[number]
+    assert (configuration.photocathode_side_mm, configuration.photocathode_diameter_mm) == (5.0, 0)
+    bench.choose_design(configuration.name)
+    detector = bench.detector
+    assert (detector.shape, detector.width_mm, detector.height_mm) == ("rectangle", 5.0, 5.0)
+
+
+def test_the_primary_hc125_photocathode_is_a_round_21_mm(bench):
+    configuration = design.CONFIGURATIONS[2]
+    assert configuration.name.startswith("2 HC125")
+    assert (configuration.photocathode_side_mm, configuration.photocathode_diameter_mm) == (0, 21.0)
+    bench.choose_design(configuration.name)
+    assert (bench.detector.shape, bench.detector.diameter_mm) == ("round", 21.0)
+
+
 def test_project_file_has_every_design(bench):
     assert [each.name for each in bench.designs] == [c.name for c in design.CONFIGURATIONS]
 

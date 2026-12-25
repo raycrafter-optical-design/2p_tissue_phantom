@@ -1,6 +1,6 @@
 {
  "written_by": "phantom_tools/zemax/z3_fig5b.py",
- "raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+ "raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
  "populations": {
   "sequential": "rays that follow the imaging path (RayCrafter's sequential rule)",
   "in_oba": "every ray crossing the OBA's plane inside \u00d817.1 (a rear aperture)",

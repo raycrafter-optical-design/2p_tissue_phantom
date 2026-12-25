@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.1.8.dev89+g597dc8550",
+  "written_by": "RayCrafter 0.1.8.dev95+g853362851",
   "elements": [
     {
       "type": "window",
@@ -722,10 +722,10 @@
   "colour_rule": "wavelength",
   "colour_rule_automatic": true,
   "detector": {
-    "shape": "round",
-    "diameter_mm": 5.0,
-    "width_mm": 10.0,
-    "height_mm": 10.0,
+    "shape": "rectangle",
+    "diameter_mm": 10.0,
+    "width_mm": 5.0,
+    "height_mm": 5.0,
     "acceptance_na": null,
     "acceptance_half_angle_deg": null
   },
@@ -1495,10 +1495,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 10.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -2220,10 +2220,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 10.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -2862,8 +2862,8 @@
         "detector": {
           "shape": "round",
           "diameter_mm": 21.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -3589,10 +3589,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -4270,10 +4270,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -4995,10 +4995,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -5724,10 +5724,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -6405,10 +6405,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -6455,7 +6455,7 @@
       }
     },
     {
-      "name": "8 Optimised, bare Ø5 cathode (sensitivity)",
+      "name": "8 Optimised, bare cathode (sensitivity)",
       "note": "Detector sensitivity: as 0 with no recess",
       "design": {
         "elements": [
@@ -7137,10 +7137,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -7187,7 +7187,7 @@
       }
     },
     {
-      "name": "9 Lens 2 only, bare Ø5 cathode (sensitivity)",
+      "name": "9 Lens 2 only, bare cathode (sensitivity)",
       "note": "Detector sensitivity: as 1 with no recess",
       "design": {
         "elements": [
@@ -7821,10 +7821,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -7871,7 +7871,7 @@
       }
     },
     {
-      "name": "10 Lens 1 only, bare Ø5 cathode (sensitivity)",
+      "name": "10 Lens 1 only, bare cathode (sensitivity)",
       "note": "Detector sensitivity: as 3 with no recess",
       "design": {
         "elements": [
@@ -8509,10 +8509,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -8559,7 +8559,7 @@
       }
     },
     {
-      "name": "11 No lenses, bare Ø5 cathode (sensitivity)",
+      "name": "11 No lenses, bare cathode (sensitivity)",
       "note": "Detector sensitivity: as 4 with no recess",
       "design": {
         "elements": [
@@ -9149,10 +9149,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -9874,10 +9874,10 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
-          "width_mm": 10.0,
-          "height_mm": 10.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
           "acceptance_na": null,
           "acceptance_half_angle_deg": null
         },
@@ -9924,8 +9924,8 @@
       }
     },
     {
-      "name": "13 Optimised, 5 x 5 mm cathode (sensitivity)",
-      "note": "H1 (#98): as 0 with the paper's square cathode",
+      "name": "13 Optimised, Ø5 disc cathode (sensitivity)",
+      "note": "H1 (#98): as 0 with the datasheet's round cathode",
       "design": {
         "elements": [
           {
@@ -10647,7 +10647,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -10697,8 +10697,8 @@
       }
     },
     {
-      "name": "14 Lens 2 only, 5 x 5 mm cathode (sensitivity)",
-      "note": "H1 (#98): as 1 with the paper's square cathode",
+      "name": "14 Lens 2 only, Ø5 disc cathode (sensitivity)",
+      "note": "H1 (#98): as 1 with the datasheet's round cathode",
       "design": {
         "elements": [
           {
@@ -11372,7 +11372,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -11422,8 +11422,8 @@
       }
     },
     {
-      "name": "15 Lens 1 only, 5 x 5 mm cathode (sensitivity)",
-      "note": "H1 (#98): as 3 with the paper's square cathode",
+      "name": "15 Lens 1 only, Ø5 disc cathode (sensitivity)",
+      "note": "H1 (#98): as 3 with the datasheet's round cathode",
       "design": {
         "elements": [
           {
@@ -12101,7 +12101,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -12151,8 +12151,8 @@
       }
     },
     {
-      "name": "16 No lenses, 5 x 5 mm cathode (sensitivity)",
-      "note": "H1 (#98): as 4 with the paper's square cathode",
+      "name": "16 No lenses, Ø5 disc cathode (sensitivity)",
+      "note": "H1 (#98): as 4 with the datasheet's round cathode",
       "design": {
         "elements": [
           {
@@ -12782,7 +12782,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -13507,7 +13507,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
+          "shape": "rectangle",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -14232,7 +14232,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
+          "shape": "rectangle",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -14282,8 +14282,8 @@
       }
     },
     {
-      "name": "19 Lens 2 only, plano first, 5 x 5 mm cathode (sensitivity)",
-      "note": "H1 (#98): as 12 with the paper's square cathode",
+      "name": "19 Lens 2 only, plano first, Ø5 disc cathode (sensitivity)",
+      "note": "H1 (#98): as 12 with the datasheet's round cathode",
       "design": {
         "elements": [
           {
@@ -14957,7 +14957,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -17710,8 +17710,8 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
           "acceptance_na": null,
@@ -18495,8 +18495,8 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
           "acceptance_na": null,
@@ -19280,8 +19280,8 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
           "acceptance_na": null,
@@ -20021,8 +20021,8 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
           "acceptance_na": null,
@@ -20762,8 +20762,8 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
           "acceptance_na": null,
@@ -21503,6 +21503,791 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
+          "width_mm": 5.0,
+          "height_mm": 5.0,
+          "acceptance_na": null,
+          "acceptance_half_angle_deg": null
+        },
+        "fields_fill_stop": false,
+        "stop_fill_fraction": 1.0,
+        "beam_profile": "uniform",
+        "gaussian_fill_factor": 1.0,
+        "source_medium": "MODEL nd=1.3325 Vd=55.8",
+        "evaluation_plane_separate": false,
+        "evaluation_z_mm": null,
+        "tolerances": {
+          "decentre_mm": 0.05,
+          "tilt_deg": 0.05,
+          "gap_mm": 0.05,
+          "elements": [],
+          "compensator_gaps": [],
+          "auto_pick_gap": true,
+          "included": [
+            "decentre_mm",
+            "tilt_deg",
+            "gap_mm",
+            "focal_length_percent",
+            "centre_thickness_mm",
+            "wedge_deg",
+            "turn_deg",
+            "source"
+          ],
+          "monte_carlo_builds": 500,
+          "seed": 1,
+          "wavelengths_nm": [],
+          "strehl_drop": 0.02,
+          "source_decentre_mm": 0.1,
+          "source_tilt_deg": 0.08333333333333333,
+          "source_gap_mm": 0.5
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null,
+        "scan_pattern": "lines_and_corners",
+        "fast_scanner": null,
+        "instruments": []
+      }
+    },
+    {
+      "name": "29 Optimised, Dichroic 2 at 99.8 mm, disc (sensitivity)",
+      "note": "H6 (#98): Dichroic 2 as a Ø23 clear aperture 99.8 mm from the OBA (inferred from the paper's Fig. 3b; its place is not stated)",
+      "design": {
+        "elements": [
+          {
+            "type": "window",
+            "front_z_mm": 10.005,
+            "diameter_mm": 25.0,
+            "thickness_mm": 0.1,
+            "material": "N-BK7",
+            "coating": "Uncoated",
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "rectangle_mm": null,
+            "medium_after": "WATER",
+            "label": "Coverslip (0.1 mm N-BK7)",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": null,
+              "part_number": "Imported lens 1",
+              "mount_type": null,
+              "clear_diameter_mm": 12.8
+            },
+            "front_z_mm": 12.074386704528377,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": null,
+                "thickness_after_mm": 1.65,
+                "material_after": "LITHOSIL-Q",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 2.201,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -2.339,
+                "thickness_after_mm": 5.6698,
+                "material_after": "S-YGH51",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 2.201,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -6.4851,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 6.4,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
+            "medium_after": "air",
+            "label": "Olympus L1",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": null,
+              "part_number": "Imported lens 2",
+              "mount_type": null,
+              "clear_diameter_mm": 17.1
+            },
+            "front_z_mm": 19.544186704528386,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": -27.7022,
+                "thickness_after_mm": 3.0,
+                "material_after": "S-FPL51Y",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 8.35,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -11.0264,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 8.55,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
+            "medium_after": "air",
+            "label": "Olympus L2",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": null,
+              "part_number": "Imported lens 3",
+              "mount_type": null,
+              "clear_diameter_mm": 19.8
+            },
+            "front_z_mm": 22.69418670452839,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 45.4018,
+                "thickness_after_mm": 1.9,
+                "material_after": "SSL2",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 9.55,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": 16.3243,
+                "thickness_after_mm": 7.0,
+                "material_after": "FPL53",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 9.8,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -18.5578,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 9.9,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
+            "medium_after": "air",
+            "label": "Olympus L3",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": null,
+              "part_number": "Imported lens 4",
+              "mount_type": null,
+              "clear_diameter_mm": 19.3
+            },
+            "front_z_mm": 31.744186704528403,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 51.9571,
+                "thickness_after_mm": 1.9,
+                "material_after": "SSL2",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 9.65,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": 13.6959,
+                "thickness_after_mm": 8.8687,
+                "material_after": "FPL53",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 9.25,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -13.040199999999999,
+                "thickness_after_mm": 1.9,
+                "material_after": "SSL2",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 9.15,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -45.0735,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 9.25,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
+            "medium_after": "air",
+            "label": "Olympus L4",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": null,
+              "part_number": "Imported lens 5",
+              "mount_type": null,
+              "clear_diameter_mm": 17.5
+            },
+            "front_z_mm": 44.56288670452845,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 10.3689,
+                "thickness_after_mm": 8.0809,
+                "material_after": "S-FPL51Y",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 8.75,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": null,
+                "thickness_after_mm": 1.5,
+                "material_after": "BPM4",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 7.15,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": 6.3851,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 5.4,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
+            "medium_after": "air",
+            "label": "Olympus L5",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": null,
+              "part_number": "Imported lens 6",
+              "mount_type": null,
+              "clear_diameter_mm": 15.8
+            },
+            "front_z_mm": 60.643786704528466,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": -6.6718,
+                "thickness_after_mm": 1.5,
+                "material_after": "SSL2",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 5.5,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": 96.0772,
+                "thickness_after_mm": 4.8455,
+                "material_after": "FPL53",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 7.45,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -9.8547,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 7.9,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
+            "medium_after": "air",
+            "label": "Olympus L6",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": null,
+              "part_number": "Imported lens 7",
+              "mount_type": null,
+              "clear_diameter_mm": 17.5
+            },
+            "front_z_mm": 67.18928670452844,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": -26.396,
+                "thickness_after_mm": 3.0,
+                "material_after": "S-FPL51Y",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 8.45,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -12.9282,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 8.75,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
+            "medium_after": "air",
+            "label": "Olympus L7",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": null,
+              "part_number": "Imported lens 8",
+              "mount_type": null,
+              "clear_diameter_mm": 17.2
+            },
+            "front_z_mm": 70.33928670452845,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 11.4024,
+                "thickness_after_mm": 6.5186,
+                "material_after": "FPL53",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 8.6,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -31.5209,
+                "thickness_after_mm": 1.5,
+                "material_after": "SSL2",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 8.05,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": 9.6596,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 6.52,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
+            "medium_after": "air",
+            "label": "Olympus L8",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": null,
+              "part_number": "Imported lens 9",
+              "mount_type": null,
+              "clear_diameter_mm": 17.5
+            },
+            "front_z_mm": 83.85788670452844,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": -8.7467,
+                "thickness_after_mm": 2.7692,
+                "material_after": "S-BSL7",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 6.52,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -57.32800000000001,
+                "thickness_after_mm": 3.6452,
+                "material_after": "PBM2Y",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 8.5,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -12.2264,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 8.75,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "MgF2",
+              "design_wavelength_nm": 520.0,
+              "reflectance_percent": null
+            },
+            "medium_after": "air",
+            "label": "Olympus L9",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "aperture",
+            "front_z_mm": 90.27228670452844,
+            "diameter_mm": 17.1,
+            "rectangle_mm": null,
+            "medium_after": "air",
+            "label": "Olympus back aperture",
+            "assembly": 1,
+            "locked_to_next": false,
+            "is_stop": true,
+            "is_back_aperture": true
+          },
+          {
+            "type": "aperture",
+            "front_z_mm": 148.72228670452844,
+            "diameter_mm": 38.0,
+            "rectangle_mm": null,
+            "medium_after": "air",
+            "label": "Dichroic 1 clear aperture (Ø38)",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "OptoSigma",
+              "part_number": "011-2570-A55 (derived)",
+              "mount_type": null,
+              "clear_diameter_mm": 40.0
+            },
+            "front_z_mm": 170.23228670452843,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": null,
+                "thickness_after_mm": 7.13,
+                "material_after": "N-BK7",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 20.0,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -41.34,
+                "thickness_after_mm": 0.0,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": 20.0,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": {
+              "kind": "Fixed reflectance",
+              "design_wavelength_nm": null,
+              "reflectance_percent": 0.6
+            },
+            "medium_after": "air",
+            "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "aperture",
+            "front_z_mm": 190.07228670452844,
+            "diameter_mm": 23.0,
+            "rectangle_mm": null,
+            "medium_after": "air",
+            "label": "Dichroic 2 clear aperture (Ø23, inferred)",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "LA1805-A",
+              "mount_type": null,
+              "clear_diameter_mm": 25.4
+            },
+            "front_z_mm": 265.5522867045284,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 15.449999999999998,
+                "thickness_after_mm": 8.64,
+                "material_after": "N-BK7",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": null,
+                "thickness_after_mm": 20.535646438154487,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "Lens 2 (LA1805-A)",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "window",
+            "front_z_mm": 287.9122867045284,
+            "diameter_mm": 10.2,
+            "thickness_mm": 1.0,
+            "material": "SILICA",
+            "coating": "Uncoated",
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "rectangle_mm": null,
+            "medium_after": "air",
+            "label": "H7422 window (fused silica, assumed)",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "aperture",
+            "front_z_mm": 288.9122867045284,
+            "diameter_mm": 7.2,
+            "rectangle_mm": null,
+            "medium_after": "air",
+            "label": "H7422 bore stop (window end)",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "aperture",
+            "front_z_mm": 296.3122867045284,
+            "diameter_mm": 7.2,
+            "rectangle_mm": null,
+            "medium_after": "air",
+            "label": "H7422 bore stop (PMT end)",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          }
+        ],
+        "assemblies": [
+          {
+            "id": 1,
+            "name": "Olympus XLUMPLFLN20XW (US6501603)"
+          }
+        ],
+        "next_assembly": 2,
+        "fields": [
+          {
+            "kind": "object_point",
+            "height_x_mm": 0.0,
+            "height_y_mm": 0.0,
+            "numerical_aperture": 0.95,
+            "wavelength_nm": 520.0,
+            "colour": null,
+            "scan_angles_deg": []
+          }
+        ],
+        "selected_field": 0,
+        "image_z_mm": 297.8122867045284,
+        "image_tangential_radius_mm": null,
+        "image_sagittal_radius_mm": null,
+        "image_conic": 0.0,
+        "image_aspheric_coefficients": [],
+        "image_semi_aperture_mm": null,
+        "image_gap_locked": false,
+        "source_z_mm": 10.0,
+        "source_gap_locked": false,
+        "rays_per_field": 5,
+        "colour_rule": "wavelength",
+        "colour_rule_automatic": true,
+        "detector": {
           "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
@@ -21553,792 +22338,7 @@
       }
     },
     {
-      "name": "29 Optimised, Dichroic 2 at 99.8 mm, square (sensitivity)",
-      "note": "H6 (#98): Dichroic 2 as a Ø23 clear aperture 99.8 mm from the OBA (inferred from the paper's Fig. 3b; its place is not stated)",
-      "design": {
-        "elements": [
-          {
-            "type": "window",
-            "front_z_mm": 10.005,
-            "diameter_mm": 25.0,
-            "thickness_mm": 0.1,
-            "material": "N-BK7",
-            "coating": "Uncoated",
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "rectangle_mm": null,
-            "medium_after": "WATER",
-            "label": "Coverslip (0.1 mm N-BK7)",
-            "assembly": null,
-            "locked_to_next": false,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": null,
-              "part_number": "Imported lens 1",
-              "mount_type": null,
-              "clear_diameter_mm": 12.8
-            },
-            "front_z_mm": 12.074386704528377,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": null,
-                "thickness_after_mm": 1.65,
-                "material_after": "LITHOSIL-Q",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 2.201,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -2.339,
-                "thickness_after_mm": 5.6698,
-                "material_after": "S-YGH51",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 2.201,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -6.4851,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 6.4,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "MgF2",
-              "design_wavelength_nm": 520.0,
-              "reflectance_percent": null
-            },
-            "medium_after": "air",
-            "label": "Olympus L1",
-            "assembly": 1,
-            "locked_to_next": true,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": null,
-              "part_number": "Imported lens 2",
-              "mount_type": null,
-              "clear_diameter_mm": 17.1
-            },
-            "front_z_mm": 19.544186704528386,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": -27.7022,
-                "thickness_after_mm": 3.0,
-                "material_after": "S-FPL51Y",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 8.35,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -11.0264,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 8.55,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "MgF2",
-              "design_wavelength_nm": 520.0,
-              "reflectance_percent": null
-            },
-            "medium_after": "air",
-            "label": "Olympus L2",
-            "assembly": 1,
-            "locked_to_next": true,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": null,
-              "part_number": "Imported lens 3",
-              "mount_type": null,
-              "clear_diameter_mm": 19.8
-            },
-            "front_z_mm": 22.69418670452839,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": 45.4018,
-                "thickness_after_mm": 1.9,
-                "material_after": "SSL2",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 9.55,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": 16.3243,
-                "thickness_after_mm": 7.0,
-                "material_after": "FPL53",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 9.8,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -18.5578,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 9.9,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "MgF2",
-              "design_wavelength_nm": 520.0,
-              "reflectance_percent": null
-            },
-            "medium_after": "air",
-            "label": "Olympus L3",
-            "assembly": 1,
-            "locked_to_next": true,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": null,
-              "part_number": "Imported lens 4",
-              "mount_type": null,
-              "clear_diameter_mm": 19.3
-            },
-            "front_z_mm": 31.744186704528403,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": 51.9571,
-                "thickness_after_mm": 1.9,
-                "material_after": "SSL2",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 9.65,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": 13.6959,
-                "thickness_after_mm": 8.8687,
-                "material_after": "FPL53",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 9.25,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -13.040199999999999,
-                "thickness_after_mm": 1.9,
-                "material_after": "SSL2",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 9.15,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -45.0735,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 9.25,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "MgF2",
-              "design_wavelength_nm": 520.0,
-              "reflectance_percent": null
-            },
-            "medium_after": "air",
-            "label": "Olympus L4",
-            "assembly": 1,
-            "locked_to_next": true,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": null,
-              "part_number": "Imported lens 5",
-              "mount_type": null,
-              "clear_diameter_mm": 17.5
-            },
-            "front_z_mm": 44.56288670452845,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": 10.3689,
-                "thickness_after_mm": 8.0809,
-                "material_after": "S-FPL51Y",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 8.75,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": null,
-                "thickness_after_mm": 1.5,
-                "material_after": "BPM4",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 7.15,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": 6.3851,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 5.4,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "MgF2",
-              "design_wavelength_nm": 520.0,
-              "reflectance_percent": null
-            },
-            "medium_after": "air",
-            "label": "Olympus L5",
-            "assembly": 1,
-            "locked_to_next": true,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": null,
-              "part_number": "Imported lens 6",
-              "mount_type": null,
-              "clear_diameter_mm": 15.8
-            },
-            "front_z_mm": 60.643786704528466,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": -6.6718,
-                "thickness_after_mm": 1.5,
-                "material_after": "SSL2",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 5.5,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": 96.0772,
-                "thickness_after_mm": 4.8455,
-                "material_after": "FPL53",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 7.45,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -9.8547,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 7.9,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "MgF2",
-              "design_wavelength_nm": 520.0,
-              "reflectance_percent": null
-            },
-            "medium_after": "air",
-            "label": "Olympus L6",
-            "assembly": 1,
-            "locked_to_next": true,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": null,
-              "part_number": "Imported lens 7",
-              "mount_type": null,
-              "clear_diameter_mm": 17.5
-            },
-            "front_z_mm": 67.18928670452844,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": -26.396,
-                "thickness_after_mm": 3.0,
-                "material_after": "S-FPL51Y",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 8.45,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -12.9282,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 8.75,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "MgF2",
-              "design_wavelength_nm": 520.0,
-              "reflectance_percent": null
-            },
-            "medium_after": "air",
-            "label": "Olympus L7",
-            "assembly": 1,
-            "locked_to_next": true,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": null,
-              "part_number": "Imported lens 8",
-              "mount_type": null,
-              "clear_diameter_mm": 17.2
-            },
-            "front_z_mm": 70.33928670452845,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": 11.4024,
-                "thickness_after_mm": 6.5186,
-                "material_after": "FPL53",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 8.6,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -31.5209,
-                "thickness_after_mm": 1.5,
-                "material_after": "SSL2",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 8.05,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": 9.6596,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 6.52,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "MgF2",
-              "design_wavelength_nm": 520.0,
-              "reflectance_percent": null
-            },
-            "medium_after": "air",
-            "label": "Olympus L8",
-            "assembly": 1,
-            "locked_to_next": true,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": null,
-              "part_number": "Imported lens 9",
-              "mount_type": null,
-              "clear_diameter_mm": 17.5
-            },
-            "front_z_mm": 83.85788670452844,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": -8.7467,
-                "thickness_after_mm": 2.7692,
-                "material_after": "S-BSL7",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 6.52,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -57.32800000000001,
-                "thickness_after_mm": 3.6452,
-                "material_after": "PBM2Y",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 8.5,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -12.2264,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 8.75,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "MgF2",
-              "design_wavelength_nm": 520.0,
-              "reflectance_percent": null
-            },
-            "medium_after": "air",
-            "label": "Olympus L9",
-            "assembly": 1,
-            "locked_to_next": true,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "aperture",
-            "front_z_mm": 90.27228670452844,
-            "diameter_mm": 17.1,
-            "rectangle_mm": null,
-            "medium_after": "air",
-            "label": "Olympus back aperture",
-            "assembly": 1,
-            "locked_to_next": false,
-            "is_stop": true,
-            "is_back_aperture": true
-          },
-          {
-            "type": "aperture",
-            "front_z_mm": 148.72228670452844,
-            "diameter_mm": 38.0,
-            "rectangle_mm": null,
-            "medium_after": "air",
-            "label": "Dichroic 1 clear aperture (Ø38)",
-            "assembly": null,
-            "locked_to_next": false,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": "OptoSigma",
-              "part_number": "011-2570-A55 (derived)",
-              "mount_type": null,
-              "clear_diameter_mm": 40.0
-            },
-            "front_z_mm": 170.23228670452843,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": null,
-                "thickness_after_mm": 7.13,
-                "material_after": "N-BK7",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 20.0,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": -41.34,
-                "thickness_after_mm": 0.0,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": 20.0,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": {
-              "kind": "Fixed reflectance",
-              "design_wavelength_nm": null,
-              "reflectance_percent": 0.6
-            },
-            "medium_after": "air",
-            "label": "Lens 1 (OptoSigma 011-2570-A55, derived)",
-            "assembly": null,
-            "locked_to_next": false,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "aperture",
-            "front_z_mm": 190.07228670452844,
-            "diameter_mm": 23.0,
-            "rectangle_mm": null,
-            "medium_after": "air",
-            "label": "Dichroic 2 clear aperture (Ø23, inferred)",
-            "assembly": null,
-            "locked_to_next": false,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "lens",
-            "part": {
-              "vendor": "Thorlabs",
-              "part_number": "LA1805-A",
-              "mount_type": null,
-              "clear_diameter_mm": 25.4
-            },
-            "front_z_mm": 265.5522867045284,
-            "flipped": false,
-            "surfaces": [
-              {
-                "radius_mm": 15.449999999999998,
-                "thickness_after_mm": 8.64,
-                "material_after": "N-BK7",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": null,
-                "is_own_stop": false,
-                "cylinder": false
-              },
-              {
-                "radius_mm": null,
-                "thickness_after_mm": 20.535646438154487,
-                "material_after": "air",
-                "conic": 0.0,
-                "aspheric_coefficients": [],
-                "semi_aperture_mm": null,
-                "is_own_stop": false,
-                "cylinder": false
-              }
-            ],
-            "rotation_deg": 0.0,
-            "rectangle_mm": null,
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "coating": null,
-            "medium_after": "air",
-            "label": "Lens 2 (LA1805-A)",
-            "assembly": null,
-            "locked_to_next": false,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "window",
-            "front_z_mm": 287.9122867045284,
-            "diameter_mm": 10.2,
-            "thickness_mm": 1.0,
-            "material": "SILICA",
-            "coating": "Uncoated",
-            "tilt_x_deg": 0.0,
-            "tilt_y_deg": 0.0,
-            "rectangle_mm": null,
-            "medium_after": "air",
-            "label": "H7422 window (fused silica, assumed)",
-            "assembly": null,
-            "locked_to_next": false,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "aperture",
-            "front_z_mm": 288.9122867045284,
-            "diameter_mm": 7.2,
-            "rectangle_mm": null,
-            "medium_after": "air",
-            "label": "H7422 bore stop (window end)",
-            "assembly": null,
-            "locked_to_next": false,
-            "is_stop": false,
-            "is_back_aperture": false
-          },
-          {
-            "type": "aperture",
-            "front_z_mm": 296.3122867045284,
-            "diameter_mm": 7.2,
-            "rectangle_mm": null,
-            "medium_after": "air",
-            "label": "H7422 bore stop (PMT end)",
-            "assembly": null,
-            "locked_to_next": false,
-            "is_stop": false,
-            "is_back_aperture": false
-          }
-        ],
-        "assemblies": [
-          {
-            "id": 1,
-            "name": "Olympus XLUMPLFLN20XW (US6501603)"
-          }
-        ],
-        "next_assembly": 2,
-        "fields": [
-          {
-            "kind": "object_point",
-            "height_x_mm": 0.0,
-            "height_y_mm": 0.0,
-            "numerical_aperture": 0.95,
-            "wavelength_nm": 520.0,
-            "colour": null,
-            "scan_angles_deg": []
-          }
-        ],
-        "selected_field": 0,
-        "image_z_mm": 297.8122867045284,
-        "image_tangential_radius_mm": null,
-        "image_sagittal_radius_mm": null,
-        "image_conic": 0.0,
-        "image_aspheric_coefficients": [],
-        "image_semi_aperture_mm": null,
-        "image_gap_locked": false,
-        "source_z_mm": 10.0,
-        "source_gap_locked": false,
-        "rays_per_field": 5,
-        "colour_rule": "wavelength",
-        "colour_rule_automatic": true,
-        "detector": {
-          "shape": "rectangle",
-          "diameter_mm": 5.0,
-          "width_mm": 5.0,
-          "height_mm": 5.0,
-          "acceptance_na": null,
-          "acceptance_half_angle_deg": null
-        },
-        "fields_fill_stop": false,
-        "stop_fill_fraction": 1.0,
-        "beam_profile": "uniform",
-        "gaussian_fill_factor": 1.0,
-        "source_medium": "MODEL nd=1.3325 Vd=55.8",
-        "evaluation_plane_separate": false,
-        "evaluation_z_mm": null,
-        "tolerances": {
-          "decentre_mm": 0.05,
-          "tilt_deg": 0.05,
-          "gap_mm": 0.05,
-          "elements": [],
-          "compensator_gaps": [],
-          "auto_pick_gap": true,
-          "included": [
-            "decentre_mm",
-            "tilt_deg",
-            "gap_mm",
-            "focal_length_percent",
-            "centre_thickness_mm",
-            "wedge_deg",
-            "turn_deg",
-            "source"
-          ],
-          "monte_carlo_builds": 500,
-          "seed": 1,
-          "wavelengths_nm": [],
-          "strehl_drop": 0.02,
-          "source_decentre_mm": 0.1,
-          "source_tilt_deg": 0.08333333333333333,
-          "source_gap_mm": 0.5
-        },
-        "tissue_phantom": null,
-        "emitter": null,
-        "source_medium_before_phantom": null,
-        "source_gap_tissue": null,
-        "light_guide": null,
-        "scan_pattern": "lines_and_corners",
-        "fast_scanner": null,
-        "instruments": []
-      }
-    },
-    {
-      "name": "30 Optimised, Dichroic 2 at 131.2 mm, square (sensitivity)",
+      "name": "30 Optimised, Dichroic 2 at 131.2 mm, disc (sensitivity)",
       "note": "H6 (#98): Dichroic 2 as a Ø23 clear aperture 131.2 mm from the OBA (inferred from the paper's Fig. 3b; its place is not stated)",
       "design": {
         "elements": [
@@ -23073,7 +23073,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -23123,7 +23123,7 @@
       }
     },
     {
-      "name": "31 Optimised, Dichroic 2 at 162.6 mm, square (sensitivity)",
+      "name": "31 Optimised, Dichroic 2 at 162.6 mm, disc (sensitivity)",
       "note": "H6 (#98): Dichroic 2 as a Ø23 clear aperture 162.6 mm from the OBA (inferred from the paper's Fig. 3b; its place is not stated)",
       "design": {
         "elements": [
@@ -23858,7 +23858,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -23908,7 +23908,7 @@
       }
     },
     {
-      "name": "32 Lens 1 only, Dichroic 2 at 99.8 mm, square (sensitivity)",
+      "name": "32 Lens 1 only, Dichroic 2 at 99.8 mm, disc (sensitivity)",
       "note": "H6 (#98): Dichroic 2 as a Ø23 clear aperture 99.8 mm from the OBA (inferred from the paper's Fig. 3b; its place is not stated)",
       "design": {
         "elements": [
@@ -24599,7 +24599,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -24649,7 +24649,7 @@
       }
     },
     {
-      "name": "33 Lens 1 only, Dichroic 2 at 131.2 mm, square (sensitivity)",
+      "name": "33 Lens 1 only, Dichroic 2 at 131.2 mm, disc (sensitivity)",
       "note": "H6 (#98): Dichroic 2 as a Ø23 clear aperture 131.2 mm from the OBA (inferred from the paper's Fig. 3b; its place is not stated)",
       "design": {
         "elements": [
@@ -25340,7 +25340,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -25390,7 +25390,7 @@
       }
     },
     {
-      "name": "34 Lens 1 only, Dichroic 2 at 162.6 mm, square (sensitivity)",
+      "name": "34 Lens 1 only, Dichroic 2 at 162.6 mm, disc (sensitivity)",
       "note": "H6 (#98): Dichroic 2 as a Ø23 clear aperture 162.6 mm from the OBA (inferred from the paper's Fig. 3b; its place is not stated)",
       "design": {
         "elements": [
@@ -26081,7 +26081,7 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "rectangle",
+          "shape": "round",
           "diameter_mm": 5.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
@@ -27446,8 +27446,8 @@
         "colour_rule": "wavelength",
         "colour_rule_automatic": true,
         "detector": {
-          "shape": "round",
-          "diameter_mm": 5.0,
+          "shape": "rectangle",
+          "diameter_mm": 21.0,
           "width_mm": 5.0,
           "height_mm": 5.0,
           "acceptance_na": null,

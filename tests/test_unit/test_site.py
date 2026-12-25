@@ -4,6 +4,8 @@ the evaluation snapshot reader, the link checker and the small calculations behi
 from __future__ import annotations
 
 import json
+import re
+from pathlib import Path
 
 import pytest
 
@@ -11,6 +13,7 @@ from phantom_tools.site.decision_log import (
     cite,
     find_entry,
     first_sentence,
+    load_log,
     markdown_blocks_to_html,
     parse_log,
 )
@@ -25,6 +28,7 @@ from phantom_tools.site.pages_user_designs import (
     relative_fall,
     summary_rows,
 )
+from phantom_tools.site.raycrafter_commits import commit_date, long_date, results_text
 
 LOG = """# Decision log
 
@@ -305,6 +309,79 @@ def test_status_reads_robs_decisions_in_the_body_and_via_the_coordinator():
     assert entries[3].display_title == "A reference run"
 
 
+def test_every_page_has_a_date_and_no_clock_is_read(tmp_path):
+    """The footer's dates are the commits' own, so that a rebuild gives the same bytes."""
+    from phantom_tools.site.build_site import PAGE_BUILDERS, REPOSITORY_ROOT, source_commit
+    from phantom_tools.site.context import SiteContext
+    from phantom_tools.site.frame import render_page
+
+    a_date = r"\d{1,2} [A-Z][a-z]+ 20\d\d"
+    commit = source_commit(REPOSITORY_ROOT)
+    assert re.match(rf"[0-9a-f]{{8}}, {a_date}", commit)
+    context = SiteContext.for_repository(REPOSITORY_ROOT, tmp_path)
+    without_results = set()
+    for builder in PAGE_BUILDERS:
+        page = builder(context)
+        results_from = results_text(page.raycrafter_commits)
+        html = render_page(
+            file_name=page.file_name, title=page.title, eyebrow=page.eyebrow,
+            heading=page.heading, lede=page.lede, body="", commit=commit,
+            results_from=results_from,
+        )  # fmt: skip
+        assert re.search(rf"Built from commit [0-9a-f]{{8}}, {a_date}", html)
+        if not results_from:
+            without_results.add(page.file_name)
+        else:
+            assert re.search(rf"RayCrafter commits? [0-9a-f]{{8}} \({a_date}\)", html)
+    # Zemax alone, and another repository's snapshot (dated there)
+    assert without_results == {
+        "objective_dll.html", "patent_objectives.html",
+    }  # fmt: skip
+
+
+def test_commit_dates_come_from_the_file_or_stop_the_build():
+    dates = {"a" * 40: "2026-12-24", "ab" * 20: "2026-12-05"}
+    assert commit_date("aaaaaaaa", dates) == "2026-12-24"
+    assert long_date("2026-12-05") == "5 December 2026"
+    for commit in ("a", "ffffffff"):  # two of them, and none
+        with pytest.raises(KeyError):
+            commit_date(commit, dates)
+    assert results_text(()) == ""
+
+
+def test_the_pages_that_quote_zemax_name_the_commit_it_was_compared_with(tmp_path):
+    from phantom_tools.site.build_site import PAGE_BUILDERS, REPOSITORY_ROOT
+    from phantom_tools.site.context import SiteContext
+
+    context = SiteContext.for_repository(REPOSITORY_ROOT, tmp_path)
+    pages = {page.file_name: page for page in (builder(context) for builder in PAGE_BUILDERS)}
+    for name in ("index.html", "reproduction.html"):
+        text = results_text(pages[name].raycrafter_commits, pages[name].zemax_comparison_commits)
+        assert re.search(r"Results from RayCrafter commit 85336285 \(", text)
+        assert re.search(r"Zemax \(Z1 to Z3\) were made with RayCrafter commit fad9b4a1 \(", text)
+
+
+def test_a_range_in_words_says_above_or_below():
+    from phantom_tools.site.pages_aplanatic_objective import above_or_below
+
+    assert above_or_below((0.13, 0.47)) == "13 to 47 % above"
+    assert above_or_below((-0.2, -0.1)) == "10 to 20 % below"
+    assert above_or_below((-0.24, 0.08)) == "from 24 % below to 8 % above"
+
+
+def test_the_pin_the_cathode_and_the_coatings_are_robs_decisions():
+    entries = load_log(Path(__file__).resolve().parents[2] / "log.md")
+    status = {
+        title: find_entry(entries, title).status
+        for title in (
+            "The RayCrafter pin moves to 85336285",
+            "The 5 x 5 mm square photocathode is the primary one",
+            "The stated coatings go into the primary model",
+        )
+    }
+    assert list(status.values()) == ["decided (Rob)"] * 3
+
+
 def test_status_separates_robs_decisions_from_the_agents_choices():
     log = """## 2026-12-08: Set-up (agent's choices, logged as Rob asked)
 **Decision (Rob, 2026-12-08):** 520 nm.
@@ -323,7 +400,7 @@ def test_showcase_share_parsing_and_kept_behind_objective():
     assert parse_share("75.0%") == (75.0, None)
     with pytest.raises(ValueError):
         parse_share("-")
-    shot = {"panel_shares": {"Objective back": "20.0 ± 0.1%", "Detector": "15.0 ± 0.1%"}}
+    shot = {"panel_shares": {"Ballistic at objective": "2.3 ± 0.1%", "Detector": "75.0 ± 0.1%"}}
     assert kept_behind_objective(shot) == pytest.approx(75.0)
 
 
@@ -356,7 +433,7 @@ def test_showcase_evidence_reads_the_committed_reports():
     # report changes them
     assert (numbers["z3_points_passing"], numbers["z3_points"]) == (30, 30)
     assert (numbers["z1_points_passing"], numbers["z1_points"]) == (42, 42)
-    assert (numbers["paper_failing"], numbers["paper_checks"]) == (17, 30)
+    assert (numbers["paper_failing"], numbers["paper_checks"]) == (9, 30)
     assert (numbers["paper_6c_failing"], numbers["paper_6c_layouts"]) == (4, 5)
     assert (numbers["z2_worst_disagreeing"], numbers["z2_worst_rays"]) == (2, 35343)
     assert numbers["design_same_objective_spread"] == pytest.approx(2.36, abs=0.01)
@@ -365,7 +442,6 @@ def test_showcase_evidence_reads_the_committed_reports():
 def _trust_inputs():
     from pathlib import Path
 
-    from phantom_tools.paper import load_digitised
     from phantom_tools.site.context import SiteContext
     from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON
     from phantom_tools.site.pages_showcase import evidence
@@ -378,7 +454,6 @@ def _trust_inputs():
     results = context.read_json(RESULTS.format(mode="full"))
     paper = numbers(
         context.read_json(FINDINGS),
-        acceptance.coated_rows(results, load_digitised()),
         results["objective_transmission"],
         acceptance.independent_transmission()["transmittance_percent"],
         context.read_json(Z3_FULL_COMPARISON),
@@ -394,7 +469,8 @@ def test_landing_trust_section_states_the_failures_and_stops_when_untrue():
     evidence, paper = _trust_inputs()
     text = " ".join(trust_items(evidence, paper))
     assert f"{paper['failing']} fail" in text and "not explained" in text
-    assert "all five layouts" in text and "too high" in text
+    assert "that is an inference" in text and "too high" in text
+    assert "not independent results" in text
 
     evidence["z3_points_passing"] -= 1
     with pytest.raises(ValueError, match="out of date"):

@@ -28,6 +28,8 @@ REPOSITORY_ROOT = z1_layout.REPOSITORY_ROOT
 Z3_FOLDER = z1_layout.RUNS_FOLDER / "z3_end_to_end"
 GEOMETRY_FILE = Z3_FOLDER / "geometry.json"
 RAYCRAFTER_RESULTS = REPOSITORY_ROOT / "reproduction" / "results" / "zinter_levene_full.json"
+# The runs of the designs with the disc photocathode, but for HC125
+RAYCRAFTER_DISC_RESULTS = RAYCRAFTER_RESULTS.with_name("sensitivity_fig6c_full.json")
 # RayCrafter's WP5 set-up run in Zemax's mode (fresnel=False) by ``compare_z3`` at every point
 RAYCRAFTER_NO_FRESNEL = Z3_FOLDER / "raycrafter_no_fresnel.json"
 OUTPUT_FOLDER = z1_layout.OUTPUT_FOLDER
@@ -38,13 +40,15 @@ SCATTERING_LENGTH_UM = 97.90  # the paper's "100"; ``use_scattering_length`` cha
 SCATTERING_LENGTHS_UM = {50: 48.95, 75: 73.43, 100: 97.90}
 DEFAULT_NOMINAL_L_S = 100
 DEPTHS_UM = (0, 200, 400, 600, 800, 1000)
-# Configuration key -> the WP5 design it reproduces (reproduction/zinter_levene_design.py)
+# Configuration key -> the WP5 design it reproduces (reproduction/zinter_levene_design.py): the ones
+# with the Ø5 disc photocathode, as Zemax traced them. geometry.json and the reference output have
+# their names from before the square one became primary (#110): "0 Optimised (paper)" and so on
 CONFIGURATIONS = {
-    "optimised": "0 Optimised (paper)",
-    "lens_2_only": "1 Lens 2 only",
+    "optimised": "13 Optimised, Ø5 disc cathode (sensitivity)",
+    "lens_2_only": "14 Lens 2 only, Ø5 disc cathode (sensitivity)",
     "hc125": "2 HC125",
-    "lens_1_only": "3 Lens 1 only",
-    "no_lenses": "4 No lenses",
+    "lens_1_only": "15 Lens 1 only, Ø5 disc cathode (sensitivity)",
+    "no_lenses": "16 No lenses, Ø5 disc cathode (sensitivity)",
 }
 DEFAULT_CONFIGURATIONS = ("optimised", "lens_2_only")  # the plan's minimum
 FULL_RAY_COUNT = z1_layout.FULL_RAY_COUNT

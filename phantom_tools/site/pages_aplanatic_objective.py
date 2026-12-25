@@ -103,6 +103,15 @@ def span(low_high: tuple[float, float]) -> str:
     return f"{100 * low:+.0f} % to {100 * high:+.0f} %"
 
 
+def above_or_below(low_high: tuple[float, float]) -> str:
+    """A range of fractions in words: "13 to 47 % above", or "from 24 % below to 8 % above"."""
+    low, high = low_high
+    if low >= 0 or high <= 0:
+        near, far = sorted((abs(low), abs(high)))
+        return f"{100 * near:.0f} to {100 * far:.0f} % {'above' if low >= 0 else 'below'}"
+    return f"from {-100 * low:.0f} % below to {100 * high:.0f} % above"
+
+
 def aplanatic_objective_page(context: SiteContext) -> Page:
     """The page."""
     entries = context.log_entries
@@ -142,6 +151,13 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
             "ideal_same_cone",
         )
     }
+    no_limit = delivered_range(delivery, "aplanatic", "detector")
+    same_aperture = delivered_range(delivery, "ideal_same_aperture", "detector")
+    if not (
+        no_limit[0] > 0
+        and delivered_range(delivery, "aplanatic_calibrated_falloff", "detector")[1] < 0
+    ):
+        raise ValueError("the vignetting no longer more than accounts for the excess: rewrite it")
     back = {
         kind: span(delivered_range(delivery, kind, "objective back"))
         for kind in (
@@ -289,14 +305,16 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "0.3 % of f NA and, for the 20x, the back aperture to 0.13 %, and the paraxial lens does not "
         "(section 5). It is also only a first-order model of the field: off axis, through focus and in absolute light it is weaker: without a field "  # noqa: E501
         "limit it passes light the real objective cuts off, a datasheet front aperture does not "
-        "follow the real vignetting, and the light delivered from the phantom is 14 to 46 % above "
-        "the patent model's (section 6). Use it with a field limit measured or taken from a design.</li>"
+        "follow the real vignetting, and the light delivered from the phantom is "
+        f"{above_or_below(no_limit)} the patent model's "
+        "(section 6). Use it with a field limit measured or taken from a design.</li>"
         "<li><b>Paraxial ideal lens</b>, at a low NA or when the ideal lens is the question. "
         f"Below an NA of {dry['back_aperture']['0.05']:.2f} in air "
         f"({water['back_aperture']['0.05']:.2f} in water) its back aperture is within 5 % of "
         "the aplanat's. Above that its pupil is too wide and the light is spread unlike a real "
-        "objective. At the objective's own back aperture it delivered a detector number near the "
-        "patent model's here, but by a cancellation (section 5), tested for one objective only.</li>"
+        "objective. At the objective's own back aperture the light it delivered to the "
+        f"detector was {above_or_below(same_aperture)} the patent model's here, but by a "
+        "cancellation (section 5), tested for one objective only.</li>"
         "<li><b>Patent design or black box</b>, when the design exists: it carries the real "
         "residuals (wavefront, vignetting, distortion) that the aplanat lacks. Section 6 says how "
         "large those are.</li></ul>",
@@ -471,8 +489,8 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "<b>real design's residual</b> is what the patent model has beyond that (its vignetting "
         "and distortion). The two are not separated numerically here: the FieldFalloff row removes "
         "the vignetting and leaves "
-        f"{detector['aplanatic_calibrated_falloff']} at the detector, so the vignetting accounts for "
-        "most of the excess and what remains is of either sign. The uncalibrated variants fail "
+        f"{detector['aplanatic_calibrated_falloff']} at the detector, so the vignetting more than "
+        "accounts for the excess there. The uncalibrated variants fail "
         f"the {percent(vd.DELIVERED_LIGHT_RELATIVE)} tolerance. The patent model's light falls "
         "with depth faster than any uncalibrated stand-in's, and the datasheet model has no "
         "means to reproduce that. This is one objective (the Olympus 20x) in one phantom.</p>"
@@ -595,6 +613,7 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
     )
     return Page(
         file_name=FILE_NAME,
+        raycrafter_commits=(context.read_json(RESULTS.format(name="run"))["raycrafter_pin"],),
         title="Aplanatic objective",
         eyebrow="Objectives in RayCrafter",
         heading="The aplanatic objective, validated",

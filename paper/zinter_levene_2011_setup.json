@@ -435,7 +435,7 @@
     "value": 5,
     "provenance": "assumed",
     "units": "mm",
-    "note": "the reproduction's round cathode, from the Hamamatsu H7422 dimensional outline (Ø5, #30), not from the paper"
+    "note": "the round cathode of the reproduction's sensitivity runs (primary until 2026-12-24, #110), from the Hamamatsu H7422 dimensional outline (Ø5, #30), not from the paper"
    },
    "recessed": {
     "value": true,

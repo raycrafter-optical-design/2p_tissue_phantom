@@ -6,7 +6,6 @@ import json
 
 import pytest
 
-from phantom_tools.paper import load_digitised
 from phantom_tools.site import reproduction_headlines as headlines
 from phantom_tools.site.pages_reproduction import Z3_FULL_COMPARISON
 from reproduction import acceptance, findings
@@ -21,7 +20,6 @@ def committed():
     results = json.loads(results_file.read_text(encoding="utf-8"))
     return {
         "content": json.loads(findings.FINDINGS_FILE.read_text(encoding="utf-8")),
-        "coated_rows": acceptance.coated_rows(results, load_digitised()),
         "results": results,
         "manufacturer_percent": acceptance.independent_transmission()["transmittance_percent"],
         "z3": json.loads((ROOT / Z3_FULL_COMPARISON).read_text(encoding="utf-8")),
@@ -31,7 +29,6 @@ def committed():
 def _numbers(inputs: dict) -> dict:
     return headlines.numbers(
         inputs["content"],
-        inputs["coated_rows"],
         inputs["results"]["objective_transmission"],
         inputs["manufacturer_percent"],
         inputs["z3"],
@@ -66,7 +63,12 @@ def test_the_headline_counts_are_the_files_counts(committed):
 
     assert numbers["passing"] + numbers["failing"] == numbers["total"] == 30
     assert numbers["passing"] == sum(e["category"] == findings.PASSES for e in content["findings"])
-    assert numbers["fails_patent_wd"] == _variant(content, "disc", "patent_wd")["fails"]
+    assert (
+        numbers["fails_patent_wd"]
+        == _variant(content, findings.VERDICT_VARIANT, "patent_wd")["fails"]
+    )
+    assert numbers["fails_disc"] == _variant(content, "disc_stated")["fails"]
+    assert numbers["fails_no_losses"] == _variant(content, "square")["fails"]
 
 
 def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
@@ -76,19 +78,26 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
     assert html.index("FAIL") < html.index("Matches the paper")
     assert f"{numbers['passing']} of 30 checks pass and {numbers['failing']} fail" in html
     assert html.index("Matches the paper") < html.index("Does not match")
-    # The coated checks are never shown as passes of the verdict
-    assert "these checks fail in the verdict" in html
+    # The passes that need the coatings are never shown without that condition
+    assert "Matches only if every glass surface of the objective is coated" in html
     for caveat in (
-        "which is how we read the paper",
-        "With only the outer surfaces coated they fail again",
+        "which is how the paper is read here",
+        "With only the outer surfaces coated they fail",
+        "at the rays' real angles",
         "digitised",
         "or more in every full run",
         "not all three do",
         "at normal incidence",
-        "of them rest on it",
         "neither that distance nor the mirror's aperture",
         "all five layouts",
-        "Waiting for Rob",
+        "round Ø5 mm photocathode for all but HC125",
+        "was not traced in Zemax",
+        "is an inference",
+        "are not eight independent results",
+        "which passed there in the earlier verdict run",
+        "the paper lies between the two at every depth",
+        "absorption in its glass included",
+        "the paper's coatings are in the verdict (25 December 2026",
     ):
         assert caveat in html, caveat
 
@@ -128,9 +137,12 @@ def _closest(check: str, **values):
     return change
 
 
-def _coated_row_fails(inputs):
-    row = next(r for r in inputs["coated_rows"] if r["check"].startswith("Fig. 6b OBA ("))
-    row["passed"] = False
+def _outer_faces_pass(inputs):
+    inputs["content"]["outer_faces"]["checks_square"]["Fig. 6b OBA"]["passed"] = True
+
+
+def _turned_lens_passes(inputs):
+    inputs["content"]["lens_2_turned"]["passed"] = True
 
 
 def _z3_fails(inputs):
@@ -147,19 +159,40 @@ def _clear_rims_fit_the_narrow_circle(inputs):
 
 
 def _clear_rims_miss(inputs):
-    inputs["content"]["fig_5b_rim_test"]["within_tolerance"] = False
+    by_length = inputs["content"]["fig_5b_rim_test"]["clear_rims_by_l_s_um"]
+    by_length["50"]["Ø38"]["within_tolerance"] = False
 
 
 def _verdict_difference(check: str, points: float):
     def change(inputs):
-        _variant(inputs["content"], "disc")["checks"][check]["worst_difference_points"] = points
+        verdict = _variant(inputs["content"], findings.VERDICT_VARIANT)["checks"]
+        verdict[check]["worst_difference_points"] = points
 
     return change
 
 
-def _optimised_falls(inputs):
-    row = _variant(inputs["content"], "disc")["checks"][headlines.FALL]
-    row["detail"] = "model 67.0 -> 58.0 %, fall 13.4 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+def _variant_difference(check: str, key: str, points: float):
+    def change(inputs):
+        _variant(inputs["content"], key)["checks"][check]["worst_difference_points"] = points
+
+    return change
+
+
+def _paper_not_between(layout: str):
+    def change(inputs):
+        inputs["content"]["between_cathodes"][layout]["between_um"] = []
+
+    return change
+
+
+def _optimised_fall(start: float, end: float):
+    def change(inputs):
+        row = _variant(inputs["content"], findings.VERDICT_VARIANT)["checks"][headlines.FALL]
+        row["detail"] = (
+            f"model {start} -> {end} %, fall 0.0 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+        )
+
+    return change
 
 
 BEST_DICHROIC = "square_stated_dichroic_2_99_8mm"
@@ -168,19 +201,26 @@ OTHER_DICHROIC = "square_stated_dichroic_2_131_2mm"
 STALE = {
     "the light reaching the objective stops matching": _set_category("OFA", findings.UNEXPLAINED),
     "the shape with depth stops matching": _set_category("OBA peaks", findings.UNEXPLAINED),
-    "a coated offset fails": _coated_row_fails,
+    "a check that needs the coatings fails": _set_category("Fig. 6b OBA", findings.TESTED),
+    "one of them passes with only the outer faces coated": _outer_faces_pass,
+    "Lens 2 only passes with the lens turned": _turned_lens_passes,
+    "a Fig. 5b check is no longer unexplained": _set_category("Fig. 5b", findings.TESTED),
     "a Fig. 5b check passes": _set_category("Fig. 5b", findings.PASSES),
     "clear rims fit the narrower circle": _clear_rims_fit_the_narrow_circle,
-    "a fifth layout fails": _fail("Fig. 6c No lenses", "disc"),
+    "a fifth layout fails": _fail("Fig. 6c No lenses", findings.VERDICT_VARIANT),
     "Lens 2 only's closest run passes": _closest(headlines.LENS_2_ONLY, passed=True),
     "Lens 2 only's closest run is far out": _closest(
         headlines.LENS_2_ONLY, worst_difference_points=-9.0
     ),
     "Lens 2 only's closest run is another design": _closest(headlines.LENS_2_ONLY, run="Disc"),
+    "Lens 2 only's closest run has the coatings in too": _closest(
+        headlines.LENS_2_ONLY, run=f"{headlines.LENS_2_TURNED}, stated coatings, in focus"
+    ),
     "HC125's closest run assumes nothing": _closest(headlines.HC125, run="Disc, stated coatings"),
     "HC125 passes in a full run": _closest(headlines.HC125, passed=True),
-    "the ranking passes": _pass(headlines.ORDERING, "disc"),
-    "our Optimised falls": _optimised_falls,
+    "the ranking passes": _pass(headlines.ORDERING, findings.VERDICT_VARIANT),
+    "the model's Optimised falls as the paper's": _optimised_fall(67.0, 58.0),
+    "the model's Optimised does not fall": _optimised_fall(67.0, 67.5),
     "the second dichroic no longer fixes all three": _fail(headlines.OPTIMISED, BEST_DICHROIC),
     "the patent working distance passes all three": _pass(
         headlines.OPTIMISED, BEST_DICHROIC, "patent_wd"
@@ -189,8 +229,24 @@ STALE = {
     "Optimised is no longer only tested": _set_category("Fig. 6c Optimised", findings.STATED),
     "Lens 2 only misses narrowly": _verdict_difference(headlines.LENS_2_ONLY, 7.0),
     "Lens 2 only is below the paper": _verdict_difference(headlines.LENS_2_ONLY, -20.0),
-    "Optimised misses by a wide margin": _verdict_difference(headlines.OPTIMISED, -30.0),
+    "Optimised misses by a wide margin": _verdict_difference(headlines.OPTIMISED, 30.0),
+    "Optimised is below the paper": _verdict_difference(headlines.OPTIMISED, -10.0),
+    "Lens 1 only is below the paper": _verdict_difference(headlines.LENS_1_ONLY, -7.0),
     "clear rims miss the paper's Ø38 value": _clear_rims_miss,
+    "the round photocathode reads high too": _variant_difference(
+        headlines.OPTIMISED, "disc_stated", 7.0
+    ),
+    "Lens 2 only matches as Zemax traced it": _variant_difference(
+        headlines.LENS_2_ONLY, "disc", 3.0
+    ),
+    "Optimised's paper curve leaves the two photocathodes": _paper_not_between("Optimised"),
+    "Lens 1 only's paper curve is never between them": _paper_not_between("Lens 1 only"),
+    "Optimised passes at the patent working distance": _pass(
+        headlines.OPTIMISED, findings.VERDICT_VARIANT, "patent_wd"
+    ),
+    "HC125 newly fails at the patent working distance": _pass(
+        headlines.HC125, headlines.EARLIER_VERDICT, "patent_wd"
+    ),
     "Z3 fails": _z3_fails,
     "Z3 traces another layout": _z3_traces_another_layout,
 }
@@ -213,17 +269,12 @@ def test_another_place_fixing_all_three_stops_the_build(committed):
         _numbers(_altered(committed, change))
 
 
-def test_coated_rows_that_do_not_match_the_checks_are_refused(committed):
-    with pytest.raises(ValueError, match="coated rows"):
-        _numbers(_altered(committed, lambda inputs: inputs["coated_rows"].clear()))
-
-
 def test_the_landing_page_has_the_same_three_findings(committed):
     items = headlines.landing_items(**committed)
 
     assert len(items) == 4
     assert "ranking" in items[0] and "too high" in items[0] and "of their value" not in items[0]
-    assert "not in the verdict" in items[2] and "our reading" in items[2]
+    assert "how the paper is read here" in items[2] and "outer surfaces coated" in items[2]
     assert "unexplained" in items[3] and "all five layouts" in items[3]
 
 
