@@ -2,14 +2,25 @@
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 from scipy.special import expn
 
-from phantom_tools.site.pages_simple_model import set_summary, summary_rows
+from phantom_tools.site.pages_simple_model import (
+    COMPARISON_FILE,
+    FIG_6C,
+    WP7_SMALL,
+    absolute_text,
+    best_design_text,
+    depth_text,
+    set_summary,
+    summary_rows,
+)
 from simple_model import model
 from simple_model.compare import (
     PAGE_DEPTHS_UM,
@@ -25,6 +36,7 @@ from simple_model.compare import (
     simple_pick,
 )
 
+ROOT = Path(__file__).resolve().parents[2]
 PHANTOM = TissuePhantom("test", 97.9, 0.9254, 1.335)
 AIR_ABOVE = ((1.335, 0.0), (1.52, 0.17), (1.0, 2.0))  # tissue, coverslip, air
 
@@ -202,3 +214,80 @@ def test_the_glow_alone_can_be_traced_through_an_objective():
     assert 0 < count < photons.escaped.escaped_top
     arrays = {name: value for name, value in vars(glow).items() if isinstance(value, np.ndarray)}
     assert {name: value.size for name, value in arrays.items()} == dict.fromkeys(arrays, count)
+
+
+@pytest.fixture
+def committed() -> dict:
+    """What the page's sentences are written from: each set's summary and the deepest glow check."""
+    comparison = json.loads((ROOT / COMPARISON_FILE).read_text(encoding="utf-8"))
+    sets = comparison["sets"]
+    return {
+        "large": set_summary(sets[WP7_LARGE]),
+        "small": set_summary(sets[WP7_SMALL]),
+        "layouts": set_summary(sets[FIG_6C]),
+        "glow": comparison["glow_check"]["0.25 mm"][-1],
+    }
+
+
+def _best_design(inputs: dict) -> tuple[str, str, str]:
+    return best_design_text(inputs["large"], inputs["small"], inputs["layouts"])
+
+
+def _depth(inputs: dict) -> tuple[str, str]:
+    return depth_text("a design", inputs["glow"], inputs["large"], inputs["small"])
+
+
+def _absolute(inputs: dict) -> tuple[str, str]:
+    return absolute_text([inputs["large"], inputs["small"], inputs["layouts"]])
+
+
+def test_the_page_states_the_missed_best_design_in_its_heading(committed):
+    """#124: the 0.25 mm emitter's failure stood only in a closed table, under "Agrees"."""
+    committed["small"].update(same_best=1, depths=7, worst_shortfall=0.41)
+    committed["large"].update(same_best=7, depths=7, worst_shortfall=0.02)
+    heading, note, _ = _best_design(committed)
+    assert heading.startswith(
+        "Misleads: with the 0.25 mm emitter it picks the best design at 1 of 7"
+    )
+    assert "2 mm emitter: 7 of 7" in heading
+    assert "right at 1 of 7 depths, worst loss 41 % of the light" in note
+    assert "right at 7 of 7 depths, worst loss 2 % of the light" in note
+
+
+def test_the_depth_and_absolute_sentences_quote_the_comparison(committed):
+    committed["small"].update(simple_rises=40, rows=60)
+    committed["large"].update(simple_median_fall=0.44, full_median_fall=0.11)
+    heading, caption = _depth(committed)
+    assert heading.endswith("wrong in 40 of 60 rows")
+    assert "median fall is 44 %, against 11 %" in caption
+    committed["layouts"]["ratio_low"] = 0.2
+    committed["small"]["ratio_high"] = 3.0
+    assert _absolute(committed)[0] == "Misleads: its light is 0.20× to 3.00× the full model's"
+
+
+@pytest.mark.parametrize(
+    ("write", "which", "change", "sentence"),
+    [
+        (_best_design, "small", {"same_best": 6}, "misses the best design for the 0.25 mm"),
+        (_best_design, "small", {"worst_shortfall": 0.01}, "misses the best design for the 0.25"),
+        (_best_design, "large", {"same_best": 5}, "at every depth for the 2 mm emitter"),
+        (_best_design, "large", {"worst_shortfall": 0.2}, "at every depth for the 2 mm emitter"),
+        (_best_design, "layouts", {"same_best": 5}, "at every depth for the Fig. 6c layouts"),
+        (_best_design, "layouts", {"spearman_low": 1.0, "misordered": 0}, "in the wrong order"),
+        (_depth, "small", {"simple_rises": 10}, "mostly rises in the simple one"),
+        (_depth, "small", {"full_rises": 3}, "mostly rises in the simple one"),
+        (_depth, "large", {"simple_rises": 1}, "falls in every row of both models"),
+        (_depth, "large", {"simple_median_fall": 0.1}, "falls more steeply in the simple model"),
+        (_depth, "glow", {"simple_glow_radius_um": 4000.0}, "glow is narrower"),
+        (_absolute, "layouts", {"ratio_low": 1.0}, "too low in some rows and too high in others"),
+    ],
+)
+def test_a_sentence_the_comparison_no_longer_supports_stops_the_build(
+    committed, write, which, change, sentence
+):
+    if write is _absolute:  # the lowest ratio of every set must change
+        for name in ("large", "small", "layouts"):
+            committed[name].update(change)
+    committed[which].update(change)
+    with pytest.raises(ValueError, match=f"{sentence}.*pages_simple_model.py"):
+        write(committed)

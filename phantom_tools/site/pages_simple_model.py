@@ -1,9 +1,14 @@
 """The simple-model page (issue #74): what the full Monte Carlo adds over a simple model of the
-scattered light, from ``simple_model/results/comparison.json`` and ``simple_model/plots/``."""
+scattered light, from ``simple_model/results/comparison.json`` and ``simple_model/plots/``.
+
+The headings and sentences state outcomes. If a new comparison no longer supports one, the site does
+not build (``_require``), as for the reproduction's headline text.
+"""
 
 from __future__ import annotations
 
 import math
+import statistics
 
 from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.decision_log import cite
@@ -18,12 +23,15 @@ from phantom_tools.site.frame import (
     source_link,
     table,
 )
+from phantom_tools.site.reproduction_headlines import _require
 
 COMPARISON_FILE = "simple_model/results/comparison.json"
 PLOTS = "simple_model/plots/{name}.png"
 FIG_6C = "Fig. 6c layouts"
 WP7_LARGE = "WP7, emitter radius 2 mm"
 WP7_SMALL = "WP7, emitter radius 0.25 mm"
+
+CLEAR_LOSS = 0.05  # a pick that loses this share of the best design's light is plainly not the best
 
 
 def set_summary(entry: dict) -> dict:
@@ -46,6 +54,8 @@ def set_summary(entry: dict) -> dict:
         "simple_rises": entry["follow_ups"]["simple_rises"],
         "full_flags": entry["follow_ups"]["full_flags"],
         "simple_flags": entry["follow_ups"]["simple_flags"],
+        "full_median_fall": statistics.median(r["fall_full"] for r in entry["rows"].values()),
+        "simple_median_fall": statistics.median(r["fall_simple"] for r in entry["rows"].values()),
     }
 
 
@@ -100,7 +110,7 @@ def summary_rows(comparison: dict) -> list[list]:
     rows = []
     for name, entry in comparison["sets"].items():
         s = set_summary(entry)
-        best_style = "cell-ok" if s["worst_shortfall"] < 0.05 else "cell-bad"
+        best_style = "cell-ok" if s["worst_shortfall"] < CLEAR_LOSS else "cell-bad"
         trend_bad = (s["simple_rises"] > s["rows"] / 2) != (s["full_rises"] > s["rows"] / 2)
         rows.append(
             [
@@ -159,28 +169,72 @@ def _collapsed(section_id: str, summary: str, inner_html: str) -> str:
     return f'<section id="{section_id}">{more_detail(inner_html, summary)}</section>'
 
 
-def _finding_agrees(context: SiteContext, comparison: dict, large: dict, layouts: dict) -> str:
-    """Finding a: both models rank the designs alike (WP7, 2 mm emitter; Fig. 6c layouts)."""
-    per_depth = comparison["sets"][FIG_6C]["per_depth"]
-    misses = "".join(
-        f" (at {each['depth_um']:g} µm it cannot tell "
-        + " from ".join(escape(name.split(" ", 1)[1]) for name in each["simple_ties"][:2])
-        + f" and picks {escape(each['simple_best'].split(' ', 1)[1])}, "
-        f"{100 * each['pick_shortfall']:.0f} % less light)"
-        for each in per_depth
-        if not each["pick_within_noise"] and len(each["simple_ties"]) > 1
+def _pick_result(summary: dict) -> str:
+    """How often the simple model's pick is right in one set, and what the worst pick loses."""
+    return (
+        f"right at {summary['same_best']} of {summary['depths']} depths, worst loss "
+        f"{100 * summary['worst_shortfall']:.0f} % of the light, rank correlation "
+        f"{summary['spearman_low']:.2f}–{summary['spearman_high']:.2f}"
+    )
+
+
+def best_design_text(large: dict, small: dict, layouts: dict) -> tuple[str, str, str]:
+    """Finding a, whether the simple model picks the best design: heading, note and caption.
+
+    Parameters
+    ----------
+    large, small, layouts
+        ``set_summary`` of the WP7 designs with the 2 mm and the 0.25 mm emitter, and of the
+        Fig. 6c layouts.
+
+    Raises
+    ------
+    ValueError
+        If the simple model no longer fails for the 0.25 mm emitter and succeeds for the others.
+    """
+    _require(
+        small["same_best"] < small["depths"] / 2 and small["worst_shortfall"] >= CLEAR_LOSS,
+        "the simple model misses the best design for the 0.25 mm emitter",
+    )
+    for summary, name in ((large, "the 2 mm emitter"), (layouts, "the Fig. 6c layouts")):
+        _require(
+            summary["same_best"] == summary["depths"] and summary["worst_shortfall"] < CLEAR_LOSS,
+            f"the simple model picks the best design at every depth for {name}",
+        )
+    _require(
+        layouts["spearman_low"] < 1 and layouts["misordered"] > 0,
+        "the simple model puts some of the other Fig. 6c layouts in the wrong order",
+    )
+
+    heading = (
+        f"Misleads: with the 0.25 mm emitter it picks the best design at {small['same_best']} of "
+        f"{small['depths']} depths (2 mm emitter: {large['same_best']} of {large['depths']}; "
+        f"Fig. 6c layouts: {layouts['same_best']} of {layouts['depths']})"
+    )
+    note = (
+        "A pick is right when the full model gives it as much light as the best design, within "
+        f"2 standard errors. WP7 designs, 0.25 mm emitter ({small['rows']} rows): "
+        f"{_pick_result(small)}. The same designs, 2 mm emitter: {_pick_result(large)}. "
+        "Neither is plotted here."
     )
     caption = (
-        f"The paper's five Fig. 6c layouts: the simple model's best is as good as the full "
-        f"model's at {layouts['same_best']} of {layouts['depths']} depths{misses}. For the 2 mm "
-        f"emitter of the WP7 designs (not shown; {large['rows']} rows) it is as good at "
-        f"{large['same_best']} of {large['depths']} depths, rank correlation "
-        f"{large['spearman_low']:.2f}–{large['spearman_high']:.2f}."
+        f"The paper's five Fig. 6c layouts: {_pick_result(layouts)}. At some depths the "
+        "layouts below the best are in the wrong order."
     )
+    return heading, note, caption
+
+
+def _finding_best_design(
+    context: SiteContext, comparison: dict, large: dict, small: dict, layouts: dict
+) -> str:
+    """Finding a: the best design is missed for the 0.25 mm emitter, found for the other sets."""
+    _require(comparison["separation_se"] == 2, "a pick is right within 2 standard errors")
+    heading, note, caption = best_design_text(large, small, layouts)
     return section(
-        "agrees",
-        "Agrees: it picks the best design",
-        figure(
+        "best-design",
+        heading,
+        f"<p>{note}</p>"
+        + figure(
             context.copy_figure(PLOTS.format(name="fig_6c_layouts")),
             caption,
             "Fig. 6c layouts: light on the detector against depth, full and simple model",
@@ -188,23 +242,67 @@ def _finding_agrees(context: SiteContext, comparison: dict, large: dict, layouts
     )
 
 
-def _finding_depth(context: SiteContext, comparison: dict, large: dict, small: dict) -> str:
-    """Finding b: the trend of the light with depth is right for a 2 mm emitter, wrong for 0.25 mm."""
-    featured = comparison["featured"]
-    glow = comparison["glow_check"]["0.25 mm"][-1]
+def depth_text(featured_design: str, glow: dict, large: dict, small: dict) -> tuple[str, str]:
+    """Finding b, the trend of the light with depth: heading and caption.
+
+    Parameters
+    ----------
+    featured_design
+        The WP7 design plotted.
+    glow
+        ``glow_check`` of the 0.25 mm emitter at the deepest depth.
+    large, small
+        ``set_summary`` of the WP7 designs with the 2 mm and the 0.25 mm emitter.
+
+    Raises
+    ------
+    ValueError
+        If the trends no longer differ as the sentences say.
+    """
+    _require(
+        small["full_rises"] == 0 and small["simple_rises"] > small["rows"] / 2,
+        "with the 0.25 mm emitter the light falls in the full model and mostly rises in the "
+        "simple one",
+    )
+    _require(
+        large["full_rises"] == large["simple_rises"] == 0,
+        "with the 2 mm emitter the light falls in every row of both models",
+    )
+    _require(
+        large["simple_median_fall"] > large["full_median_fall"],
+        "with the 2 mm emitter the light falls more steeply in the simple model",
+    )
+    full_radius_um = glow["full_median_radius_um"]
+    simple_radius_um = glow["simple_glow_radius_um"] / math.sqrt(2)  # half of a uniform disc
+    _require(simple_radius_um < full_radius_um, "the simple model's glow is narrower")
+
+    heading = (
+        "Misleads: with the 0.25 mm emitter it gets the trend with depth wrong in "
+        f"{small['simple_rises']} of {small['rows']} rows"
+    )
     caption = (
-        f"{escape(featured['typical_design'])}. With the 2 mm emitter the full model has less "
-        f"light at 1000 µm than at 100 µm in {large['rows'] - large['full_rises']} of "
-        f"{large['rows']} rows, the simple model in {large['rows'] - large['simple_rises']}. With the 0.25 mm emitter "
-        f"the simple model has more light at 1000 µm than at 100 µm in {small['simple_rises']} of "
-        f"{small['rows']} rows (the full model: {small['full_rises']}). Its glow is narrower: "
-        f"at {glow['depth_um']:g} µm the median radius is "
-        f"{glow['full_median_radius_um'] / 1000:.1f} mm in the full model, "
-        f"{glow['simple_glow_radius_um'] / 1000 / math.sqrt(2):.2f} mm in the simple one."
+        f"Plotted: {escape(featured_design)}. With the 0.25 mm emitter the light is higher at "
+        f"1000 µm than at 100 µm in {small['simple_rises']} of {small['rows']} rows of the simple "
+        f"model and {small['full_rises']} of the full one; the simple model's glow is narrower "
+        f"(median radius at {glow['depth_um']:g} µm {simple_radius_um / 1000:.2f} mm, against "
+        f"{full_radius_um / 1000:.2f} mm). With the 2 mm emitter the light falls in all "
+        f"{large['rows']} rows of both, but the simple model's median fall is "
+        f"{100 * large['simple_median_fall']:.0f} %, against {100 * large['full_median_fall']:.0f} %."
+    )
+    return heading, caption
+
+
+def _finding_depth(context: SiteContext, comparison: dict, large: dict, small: dict) -> str:
+    """Finding b: the light's trend with depth is wrong for 0.25 mm and too steep for 2 mm."""
+    heading, caption = depth_text(
+        comparison["featured"]["typical_design"],
+        comparison["glow_check"]["0.25 mm"][-1],
+        large,
+        small,
     )
     return section(
         "depth",
-        "Misleads: for a 0.25 mm emitter it gets the trend with depth wrong",
+        heading,
         figure(
             context.copy_figure(PLOTS.format(name="typical_design")),
             caption,
@@ -213,18 +311,35 @@ def _finding_depth(context: SiteContext, comparison: dict, large: dict, small: d
     )
 
 
-def _finding_absolute(context: SiteContext, comparison: dict, summaries: list[dict]) -> str:
-    """Finding d: the simple model's absolute light levels are off."""
+def absolute_text(summaries: list[dict]) -> tuple[str, str]:
+    """Finding c, the simple model's absolute light levels: heading and caption.
+
+    Raises
+    ------
+    ValueError
+        If the simple model no longer reads both clearly low and clearly high.
+    """
     low = min(each["ratio_low"] for each in summaries)
     high = max(each["ratio_high"] for each in summaries)
+    _require(
+        low < 1 - CLEAR_LOSS and high > 1 + CLEAR_LOSS,
+        "the simple model's light is too low in some rows and too high in others",
+    )
+    heading = f"Misleads: its light is {_ratio(low)} to {_ratio(high)} the full model's"
     caption = (
-        f"Simple / full for every row of the three sets, thin lines, the median bold. Over all "
+        "Simple / full for every row of the three sets, thin lines, the median bold. Over all "
         f"rows and depths the ratio runs from {_ratio(low)} to {_ratio(high)}. So the simple "
         "model's numbers cannot be trusted for how much light reaches the detector."
     )
+    return heading, caption
+
+
+def _finding_absolute(context: SiteContext, summaries: list[dict]) -> str:
+    """Finding c: the simple model's absolute light levels are off."""
+    heading, caption = absolute_text(summaries)
     return section(
         "absolute",
-        f"Misleads: absolute values are off by {_ratio(low)} to {_ratio(high)}",
+        heading,
         figure(
             context.copy_figure(PLOTS.format(name="ratio_vs_depth")),
             caption,
@@ -311,9 +426,9 @@ def simple_model_page(context: SiteContext) -> Page:
 
     findings = "".join(
         [
-            _finding_agrees(context, comparison, large, layouts),
+            _finding_best_design(context, comparison, large, small, layouts),
             _finding_depth(context, comparison, large, small),
-            _finding_absolute(context, comparison, [large, small, layouts]),
+            _finding_absolute(context, [large, small, layouts]),
             '<p class="note">Both models use the paper\'s 520 nm tissue values and the same '
             "geometric optics (no glass or coating loss), so the percentages are not absolute "
             "predictions.</p>"
