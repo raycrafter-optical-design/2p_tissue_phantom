@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 
 from objective_validation import (
+    common,
     cousa,
     dll,
     model_checks,
@@ -20,6 +21,7 @@ from objective_validation import (
     plots_objectives,
     through_focus,
 )
+from reproduction.reproduce_zinter_levene import raycrafter_pin
 
 
 def main() -> None:
@@ -33,6 +35,8 @@ def main() -> None:
         module.main()
     if not arguments.skip_phantom:
         phantom_delivery.main()
+        # Which RayCrafter made every result: only written when all of them were run
+        common.write_result("run", {"raycrafter_pin": raycrafter_pin()})
     plots.main()
     plots_objectives.main()
 

@@ -622,8 +622,8 @@
  "source": "reproduction/sensitivity_fig6c.py",
  "modes": {
   "quick": {
-   "committed_run_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
-   "new_runs_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "committed_run_raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
+   "new_runs_raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
    "design_0_change_points": 0.0,
    "photons_per_depth": 131072,
    "replicates": 4,
@@ -4580,8 +4580,8 @@
    ]
   },
   "quick_patent_wd": {
-   "committed_run_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
-   "new_runs_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "committed_run_raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
+   "new_runs_raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
    "design_0_change_points": 0.0,
    "photons_per_depth": 131072,
    "replicates": 4,
@@ -8546,8 +8546,8 @@
    ]
   },
   "full": {
-   "committed_run_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
-   "new_runs_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "committed_run_raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
+   "new_runs_raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
    "design_0_change_points": 0.0,
    "photons_per_depth": 524288,
    "replicates": 4,
@@ -12493,8 +12493,8 @@
    ]
   },
   "full_patent_wd": {
-   "committed_run_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
-   "new_runs_raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+   "committed_run_raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
+   "new_runs_raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
    "design_0_change_points": 0.0,
    "photons_per_depth": 524288,
    "replicates": 4,
@@ -16460,9 +16460,9 @@
   }
  },
  "raycrafter_pins": {
-  "footprint": "597dc8550cc572b85187752fe08d9357d2cc8e87",
-  "focus_scan": "597dc8550cc572b85187752fe08d9357d2cc8e87",
-  "dichroic_plane": "597dc8550cc572b85187752fe08d9357d2cc8e87",
-  "acceptance_angle": "597dc8550cc572b85187752fe08d9357d2cc8e87"
+  "footprint": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
+  "focus_scan": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
+  "dichroic_plane": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
+  "acceptance_angle": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec"
  }
 }

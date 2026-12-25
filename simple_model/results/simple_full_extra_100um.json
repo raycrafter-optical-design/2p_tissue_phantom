@@ -1,7 +1,7 @@
 {
  "source": "simple_model/score.py",
  "mode": "full",
- "raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+ "raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
  "phantom": {
   "name": "Zinter 2011 l_s 97.9",
   "scattering_length_um": 97.9,
@@ -1506,7 +1506,7 @@
    }
   ]
  },
- "seconds": 129.19631433300674,
- "extra_run_note": "Extra run (2026-12-24, #99): the 100 µm depth only, added to the full run's 0 to 1000 µm by 200; same photons per depth, replicates, seed, project files and RayCrafter (597dc85) as the full run. It replaces the run of 2026-12-14 (#74), whose shares it reproduces within their standard errors.",
- "run_date": "2026-12-24"
+ "seconds": 83.90539600001648,
+ "extra_run_note": "Extra run (2026-12-25, #110): the 100 µm depth only, added to the full run's 0 to 1000 µm by 200; same photons per depth, replicates, seed, project files and RayCrafter (8533628) as the full run. It replaces the run of 2026-12-14 (#74), whose shares it reproduces within their standard errors.",
+ "run_date": "2026-12-25"
 }

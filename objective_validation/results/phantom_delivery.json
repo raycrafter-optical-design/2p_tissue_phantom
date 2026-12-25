@@ -497,7 +497,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 1.6440745829604566
+   "seconds": 1.6438248751219362
   },
   "aplanatic_calibrated_falloff": {
    "depths": [
@@ -977,7 +977,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 1.9140717082191259
+   "seconds": 1.4263104579877108
   },
   "aplanatic_datasheet_front_aperture": {
    "depths": [
@@ -1457,7 +1457,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 2.0671598331537098
+   "seconds": 1.481786624994129
   },
   "ideal_same_aperture": {
    "depths": [
@@ -1937,7 +1937,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 1.2283974590245634
+   "seconds": 1.2956033749505877
   },
   "ideal_same_cone": {
    "depths": [
@@ -2417,7 +2417,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 1.3902417921926826
+   "seconds": 1.3180715420749038
   },
   "patent": {
    "depths": [
@@ -2897,7 +2897,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 14.483728958060965
+   "seconds": 9.888933541020378
   }
  },
  "objective": "Olympus XLUMPLFLN20XW (US 6,501,603, Embodiment 4, Gauss-stop variant)",

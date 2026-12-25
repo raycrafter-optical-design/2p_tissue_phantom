@@ -1,6 +1,6 @@
 {
  "source": "reproduction/sensitivity_fig6c.py",
- "raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+ "raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
  "photons_requested_per_depth": 131072,
  "replicates": 4,
  "diameters_mm": [

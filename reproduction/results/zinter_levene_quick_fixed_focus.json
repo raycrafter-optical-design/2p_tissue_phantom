@@ -4,8 +4,8 @@
  "focus": "Sensitivity: in focus on the tissue top at every depth (no refocusing)",
  "water_gap_in_focus_mm": 1.969386704528377,
  "patent_wd_baseline_mm": -0.08061329547162277,
- "raycrafter_version": "0.1.8.dev89+g597dc8550",
- "raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+ "raycrafter_version": "0.1.8.dev95+g853362851",
+ "raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
  "project_file": "zinter_levene_2011.raycrafter",
  "photons_requested_per_depth": 131072,
  "replicates": 4,
@@ -25,53 +25,11 @@
   1200.0
  ],
  "seconds_per_phantom": {
-  "48.95": 184.8198581249453,
-  "73.43": 128.64473970909603,
-  "97.9": 248.8249752910342
+  "48.95": 60.377621999941766,
+  "73.43": 35.482294250046834,
+  "97.9": 85.68197620799765
  },
- "wall_seconds": 262.33222249988467,
- "objective_transmission": {
-  "coated": 0.7882641570539504,
-  "uncoated": 0.45204226504419764,
-  "glass": 0.9931504357551432,
-  "coated_faces": 17,
-  "wavelength_nm": 520.0,
-  "design_wavelength_nm": 520.0,
-  "real_angle": [
-   {
-    "depth_um": 0.0,
-    "l_s_um": 97.9,
-    "rays": 24841,
-    "ratio_mean": 0.9781810987009016,
-    "ratio_mean_mixed": 0.972168405800719,
-    "ratio_lowest_ray": 0.9112743032740449,
-    "largest_angle_deg": 56.624811324542
-   },
-   {
-    "depth_um": 400.0,
-    "l_s_um": 97.9,
-    "rays": 22965,
-    "ratio_mean": 0.989753382877869,
-    "ratio_mean_mixed": 0.9870602649722658,
-    "ratio_lowest_ray": 0.9129945615605815,
-    "largest_angle_deg": 56.81102205293926
-   },
-   {
-    "depth_um": 1000.0,
-    "l_s_um": 97.9,
-    "rays": 14081,
-    "ratio_mean": 0.9910891885883467,
-    "ratio_mean_mixed": 0.9889912538207303,
-    "ratio_lowest_ray": 0.9196576330835068,
-    "largest_angle_deg": 57.972502175982164
-   }
-  ],
-  "sensitivity": {
-   "outer_faces": 0.4764514200072042,
-   "design_550_nm": 0.7845405725081047
-  },
-  "assumed_window_passes": 0.9309850933324954
- },
+ "wall_seconds": 123.8314319581259,
  "fig_5b": [
   {
    "l_s_um": 48.95,
@@ -13719,5 +13677,47 @@
     "Detector": 0.4708680792138917
    }
   }
- ]
+ ],
+ "objective_transmission": {
+  "coated": 0.7882641570539504,
+  "uncoated": 0.45204226504419764,
+  "glass": 0.9931504357551432,
+  "coated_faces": 17,
+  "wavelength_nm": 520.0,
+  "design_wavelength_nm": 520.0,
+  "real_angle": [
+   {
+    "depth_um": 0.0,
+    "l_s_um": 97.9,
+    "rays": 24841,
+    "ratio_mean": 0.9781810987009016,
+    "ratio_mean_mixed": 0.972168405800719,
+    "ratio_lowest_ray": 0.9112743032740449,
+    "largest_angle_deg": 56.624811324542
+   },
+   {
+    "depth_um": 400.0,
+    "l_s_um": 97.9,
+    "rays": 22965,
+    "ratio_mean": 0.989753382877869,
+    "ratio_mean_mixed": 0.9870602649722658,
+    "ratio_lowest_ray": 0.9129945615605815,
+    "largest_angle_deg": 56.81102205293926
+   },
+   {
+    "depth_um": 1000.0,
+    "l_s_um": 97.9,
+    "rays": 14081,
+    "ratio_mean": 0.9910891885883467,
+    "ratio_mean_mixed": 0.9889912538207303,
+    "ratio_lowest_ray": 0.9196576330835068,
+    "largest_angle_deg": 57.972502175982164
+   }
+  ],
+  "sensitivity": {
+   "outer_faces": 0.4764514200072042,
+   "design_550_nm": 0.7845405725081047
+  },
+  "assumed_window_passes": 0.9309850933324954
+ }
 }

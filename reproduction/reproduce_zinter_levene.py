@@ -1,14 +1,14 @@
 """Reproduce Zinter & Levene (2011) Figs 5a, 6b, 6c and 7b (simulated) in RayCrafter (#29).
 
 Runs RayCrafter's scattered collection (``core.scattered_collection``, Stage A Monte Carlo then
-the sequential trace) on every named design of ``zinter_levene_2011.raycrafter``, writes the
+the sequential trace) on designs DESIGN_NUMBERS of ``zinter_levene_2011.raycrafter``, writes the
 results as JSON in ``results/``, draws the figures with the paper's **digitised** values in
 ``plots/``, and writes the WP5 acceptance table (``acceptance``) into ``README.md``.
 
 - l_s 48.95, 73.43 and 97.90 µm (the paper's "50, 75, 100"); depths 0-1200 µm every 25 µm
   (``--quick``: every 100 µm and PHOTONS_QUICK photons); PHOTONS_FULL photons a depth in
   REPLICATES replicates (RayCrafter rounds each replicate up to a power of two).
-- The Optimised design runs at all three l_s (Fig. 5a); every design runs at l_s 97.90 µm.
+- The Optimised design runs at all three l_s (Fig. 5a); all of DESIGN_NUMBERS run at l_s 97.90 µm.
 - Fig. 5b: the Optimised design's rays leaving the OBA, carried straight to the dichroic's plane
   (OBA + 58.45 mm) by RayCrafter's ``scattered_rays_at`` (#19), the share inside each centred
   circle against the paper's theta_f, at FIG_5B_DEPTHS_UM, for the three l_s.
@@ -65,6 +65,10 @@ README = design.REPRODUCTION_DIRECTORY / "README.md"
 PHOTONS_FULL = 500_000
 PHOTONS_QUICK = 131_072
 REPLICATES = 4
+MAX_WORKERS = 2  # each holds a few hundred MB of rays
+# The designs run here: the primary ones and the first sensitivity ones; ``sensitivity_fig6c`` runs
+# the others
+DESIGN_NUMBERS = tuple(range(13))
 DEPTH_STEP_FULL_UM = 25.0
 DEPTH_STEP_QUICK_UM = 100.0
 DEPTH_MAX_UM = 1200.0
@@ -286,8 +290,17 @@ def run_all(quick: bool, focus: str = "in_focus") -> dict:
     started = time.perf_counter()
     depths = depth_grid(quick)
     photons = PHOTONS_QUICK if quick else PHOTONS_FULL
-    with ProcessPoolExecutor(max_workers=3) as pool:
-        outputs = list(pool.map(run_phantom, phantoms(), [depths] * 3, [photons] * 3, [focus] * 3))
+    with ProcessPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        outputs = list(
+            pool.map(
+                run_phantom,
+                phantoms(),
+                [depths] * 3,
+                [photons] * 3,
+                [focus] * 3,
+                [DESIGN_NUMBERS] * 3,
+            )
+        )
 
     bench = Bench.from_project(design.PROJECT_FILE)
     bench.choose_design(design.CONFIGURATIONS[0].name)

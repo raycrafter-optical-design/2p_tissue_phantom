@@ -1,7 +1,7 @@
 {
  "source": "simple_model/score.py",
  "mode": "full",
- "raycrafter_pin": "597dc8550cc572b85187752fe08d9357d2cc8e87",
+ "raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
  "phantom": {
   "name": "Zinter 2011 l_s 97.9",
   "scattering_length_um": 97.9,
@@ -7506,5 +7506,5 @@
    }
   ]
  },
- "seconds": 728.8889928329736
+ "seconds": 437.0318179160822
 }
