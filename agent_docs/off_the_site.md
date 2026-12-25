@@ -70,7 +70,29 @@ Removed on 2026-12-25 (#112): it repeated "How far to trust it". What it said, a
 | What matches the paper, what matches only with every glass surface coated, what does not | `reproduction.html`, "The findings in brief" (`reproduction_headlines.py`) |
 | The objective, coated as read here, passes only about 79 % of the light | `reproduction.html`, same section |
 | The ranking of the paper's layouts differs near the surface | Landing page again, "How far to trust it", fourth point (put back after the review of PR #122); `reproduction.html`, "Does not match" |
-| The simple model's verdict in one sentence | `simple_model.html`; `simple_model/results/comparison.json` |
+| The simple model's verdict in one sentence | "The simple model" below; `simple_model/results/comparison.json` |
+
+## The simple model
+
+Rob, 2026-12-25: its page is off the site (#74, #127). The results were not independently reviewed, at
+Rob's request.
+
+A cheap estimate of the scattered light: the ballistic light plus a uniform Lambertian glow, a disc of
+radius emitter radius + depth, through the same optics as the full Monte Carlo. The question was
+whether it can replace the full model. **It cannot: do not use it to choose designs.** At the emitter
+sizes in use (Ø0.5, 1.0 and 1.5 mm) it often picks the wrong detector. Against the full model, on the
+user designs (63 rows), at six depths from 100 to 1000 µm, l_s 97.9 µm only:
+
+| Emitter | Best design and detector picked (depths) | Worst loss (% of the light ± SE) | Rows with the wrong trend with depth | Simple / full |
+|---|---|---|---|---|
+| Ø0.5 mm | 0 of 6 | 32.3 ± 0.3 | 47 of 63 | 0.95–2.51 |
+| Ø1 mm | 1 of 6 | 29.1 ± 0.3 | 38 of 63 | 0.96–2.22 |
+| Ø1.5 mm | 3 of 6 | 25.1 ± 0.3 | 32 of 63 | 0.97–2.07 |
+| Ø4 mm | 6 of 6 | – | 0 of 63 | 0.84–1.57 |
+
+The numbers come from `simple_model/results/comparison.json` (a test checks the table against it); the
+code is in `simple_model/`. The page builder (`pages_simple_model.simple_model_page`) is kept and
+tested, but not built.
 
 ## The Zemax checks Z0 to Z3
 

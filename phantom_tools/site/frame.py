@@ -23,7 +23,6 @@ SITE_PAGES = (
     ("objective_dll.html", "Objective DLL"),
     ("patent_objectives.html", "Patent objectives"),
     ("aplanatic_objective.html", "Aplanatic objective"),
-    ("simple_model.html", "Simple model"),
 )
 
 FRAME = """<!doctype html>

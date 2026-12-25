@@ -12,9 +12,11 @@ import pytest
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom
 from scipy.special import expn
 
+from phantom_tools.site.context import SiteContext
 from phantom_tools.site.pages_simple_model import (
     COMPARISON_FILE,
     FIG_6C,
+    SIZES_IN_USE,
     WP7_SMALL,
     absolute_text,
     best_design_text,
@@ -24,9 +26,12 @@ from phantom_tools.site.pages_simple_model import (
     require_radii,
     require_same_detectors,
     set_summary,
+    simple_model_page,
+    size_rows,
     sizes_text,
     summary_rows,
     user_design_facts,
+    user_sets,
 )
 from simple_model import model
 from simple_model.compare import (
@@ -159,7 +164,8 @@ def test_relative_fall_and_set_summary():
     assert entry["per_depth"][0]["ratio_median"] == pytest.approx(0.5)
     assert entry["per_depth"][0]["pick_shortfall"] == 0.0
     assert entry["follow_ups"] == {
-        "full_flags": 2, "simple_flags": 0, "agree": 0, "simple_rises": 2, "full_rises": 0
+        "full_flags": 2, "simple_flags": 0, "agree": 0, "simple_rises": 2,
+        "simple_rises_clear": 2, "full_rises": 0
     }  # fmt: skip
     summary = set_summary(entry)
     assert summary["same_best"] == 2
@@ -230,9 +236,10 @@ def committed() -> dict:
     """What the page's sentences are written from: each set's summary and the deepest glow check."""
     comparison = json.loads((ROOT / COMPARISON_FILE).read_text(encoding="utf-8"))
     sets = comparison["sets"]
+    users = {name: set_summary(sets[name]) for name in user_sets(sets)}
     return {
-        "large": set_summary(sets[WP7_LARGE]),
-        "small": set_summary(sets[WP7_SMALL]),
+        "users": users,
+        **users,  # the same summaries by name, to change one
         "layouts": set_summary(sets[FIG_6C]),
         "glow": comparison["glow_check"]["0.25 mm"][-1],
         "designs": user_design_facts(sets),
@@ -243,90 +250,125 @@ def committed() -> dict:
 
 def _best_design(inputs: dict) -> tuple[str, str, str]:
     return best_design_text(
-        inputs["large"],
-        inputs["small"],
-        inputs["layouts"],
-        inputs["designs"],
-        inputs["separation"]["se"],
+        inputs["users"], inputs["layouts"], inputs["designs"], inputs["separation"]["se"]
     )
 
 
 def _depth(inputs: dict) -> tuple[str, str]:
-    return depth_text(
-        "a design", inputs["depths_um"], inputs["glow"], inputs["large"], inputs["small"]
-    )
+    return depth_text("a design", inputs["depths_um"], inputs["glow"], inputs["users"])
 
 
 def _absolute(inputs: dict) -> tuple[str, str]:
-    return absolute_text([inputs["large"], inputs["small"], inputs["layouts"]])
+    return absolute_text([*inputs["users"].values(), inputs["layouts"]])
 
 
-def test_the_page_states_the_missed_best_design_in_its_heading(committed):
-    """#124: the Ø0.5 mm emitter's failure stood only in a closed table, under "Agrees"."""
-    committed["small"].update(same_best=1, depths=7, worst_shortfall=0.41)
-    committed["large"].update(same_best=7, depths=7, worst_shortfall=0.002)
+def _sizes(inputs: dict) -> tuple[str, str]:
+    return sizes_text(inputs["users"])
+
+
+MIDDLE, LARGEST_IN_USE = SIZES_IN_USE[1:]
+
+
+def test_the_page_leads_with_the_sizes_in_use(committed):
+    """#127: the heading gives Ø0.5, Ø1 and Ø1.5 mm, each with its own count."""
+    for name, right, depths in zip(SIZES_IN_USE, (1, 2, 5), (7, 8, 9)):
+        committed[name].update(same_best=right, depths=depths)
     committed["layouts"].update(misordered_depths=3, depths=7, same_best=7, rows=8)
-    committed["designs"]["fixed"] = {
-        WP7_SMALL: {"cases": 9, "not_right": 5, "worst_shortfall": 0.07},
-        WP7_LARGE: {"cases": 8, "not_right": 1, "worst_shortfall": 0.23},
+    miss = committed["designs"]["missed"][MIDDLE][0]
+    committed["designs"]["missed"] = {
+        WP7_SMALL: [{**miss, "shortfall": 0.41}],
+        MIDDLE: [{**miss, "shortfall": 0.17}],
+        LARGEST_IN_USE: [],
     }
+    committed["designs"]["fixed"][WP7_LARGE]["worst_shortfall"] = 0.23
     heading, note, caption = _best_design(committed)
-    assert heading.startswith(
-        "Misleads: with the Ø0.5 mm emitter it picks the best design and detector at 1 of 7"
+    assert heading == (
+        "Misleads: at the emitter sizes in use it picks the best design and detector at "
+        "1 of 7 depths (Ø0.5 mm), 2 of 8 (Ø1 mm) and 5 of 9 (Ø1.5 mm)"
     )
+    assert "loses 17 to 41 % of the light" in note and "(losses up to 23 %)" in note
+    assert "With the Ø4 mm emitter every pick is right" in note
     assert "The paper's 8 Fig. 6c layouts" in caption and "At 3 of 7 depths" in caption
-    assert "(Ø4 mm emitter: 7 of 7" in heading
-    assert "With the Ø0.5 mm emitter the pick loses up to 41 % of the light" in note
-    assert "in 5 of 9 cases with Ø0.5 mm and 1 of 8 with Ø4 mm (losses up to 23 %)" in note
 
 
 def test_the_depth_and_absolute_sentences_quote_the_comparison(committed):
-    committed["small"].update(simple_rises=40, rows=60)
+    for name, rises in zip(SIZES_IN_USE, (60, 50, 40)):
+        committed[name].update(simple_rises=rises, simple_rises_clear=rises - 1)
     committed["depths_um"] = [150.0, 900.0]
-    committed["large"].update(simple_median_fall=0.44, full_median_fall=0.11)
+    committed[WP7_LARGE].update(rows=70, simple_median_fall=0.44, full_median_fall=0.11)
     heading, caption = _depth(committed)
-    assert heading.endswith("wrong in 40 of 60 rows")
+    assert heading.endswith("wrong in 60 (Ø0.5 mm), 50 (Ø1 mm) and 40 (Ø1.5 mm) of 70 rows")
     assert "median fall is 44 %, against 11 %" in caption
-    assert "more light at 900 µm than at 150 µm" in caption
+    assert "more light at 900 µm than at 150 µm (beyond 2 standard errors in 59, 49 and 39)" in (
+        caption
+    )
     committed["layouts"]["ratio_low"] = 0.2
-    committed["small"]["ratio_high"] = 3.0
+    committed[WP7_SMALL]["ratio_high"] = 3.0
     assert _absolute(committed)[0] == "Misleads: its light is 0.20× to 3.00× the full model's"
 
 
 @pytest.mark.parametrize(
     ("write", "which", "change", "sentence"),
     [
-        (_best_design, "small", {"same_best": 6}, "misses the best design for the Ø0.5 mm"),
-        (_best_design, "small", {"worst_shortfall": 0.01}, "misses the best design for the Ø0.5"),
-        (_best_design, "large", {"same_best": 5}, "at every depth for the Ø4 mm emitter"),
-        (_best_design, "large", {"worst_shortfall": 0.2}, "at every depth for the Ø4 mm emitter"),
+        *(
+            (_best_design, name, change, f"misses the best design for the {emitter_diameter(name)}")
+            for name in SIZES_IN_USE
+            for change in ({"same_best": 6}, {"worst_shortfall": 0.01})
+        ),
+        (_best_design, WP7_LARGE, {"same_best": 5}, "at every depth for the Ø4 mm emitter"),
+        (_best_design, WP7_LARGE, {"worst_shortfall": 0.2}, "at every depth for the Ø4 mm emitter"),
+        (_best_design, WP7_LARGE, {"worst_shortfall": 0.01}, "pick loses nothing"),
         (_best_design, "layouts", {"same_best": 5}, "at every depth for the Fig. 6c layouts"),
         (_best_design, "layouts", {"misordered_depths": 0}, "in the wrong order"),
         (_best_design, "separation", {"se": 3.0}, "within 2 standard errors"),
-        (
-            _best_design,
-            "designs",
-            {"worst_pick": ("another design", "bare detector")},
-            "the right design with the wrong detector",
-        ),
-        (_best_design, "large", {"worst_shortfall": 0.01}, "pick loses nothing"),
-        (_depth, "small", {"simple_rises": 10}, "mostly rises in the simple one"),
-        (_depth, "small", {"full_rises": 3}, "mostly rises in the simple one"),
-        (_depth, "large", {"simple_rises": 1}, "falls in every row of both models"),
-        (_depth, "large", {"simple_median_fall": 0.1}, "falls more steeply in the simple model"),
+        (_sizes, LARGEST_IN_USE, {"same_best": 6}, "at more depths the larger the emitter"),
+        (_sizes, MIDDLE, {"same_best": 0}, "at more depths the larger the emitter"),
+        (_depth, MIDDLE, {"simple_rises_clear": 10}, "rises in many rows of the simple model"),
+        (_depth, LARGEST_IN_USE, {"full_rises": 3}, "falls in every row of the full model"),
+        (_depth, WP7_LARGE, {"simple_rises": 1}, "falls in every row of the simple model"),
+        (_depth, WP7_LARGE, {"simple_median_fall": 0.1}, "falls more steeply in the simple model"),
         (_depth, "glow", {"simple_glow_radius_um": 4000.0}, "glow is narrower"),
-        (_absolute, "layouts", {"ratio_low": 1.0}, "too low in some rows and too high in others"),
     ],
 )
 def test_a_sentence_the_comparison_no_longer_supports_stops_the_build(
     committed, write, which, change, sentence
 ):
-    if write is _absolute:  # the lowest ratio of every set must change
-        for name in ("large", "small", "layouts"):
-            committed[name].update(change)
     committed[which].update(change)
     with pytest.raises(ValueError, match=f"{sentence}.*pages_simple_model.py"):
         write(committed)
+
+
+def test_the_absolute_sentence_needs_light_both_too_low_and_too_high(committed):
+    for summary in (*committed["users"].values(), committed["layouts"]):
+        summary["ratio_low"] = 1.0
+    with pytest.raises(ValueError, match="too low in some rows and too high in others"):
+        _absolute(committed)
+
+
+@pytest.mark.parametrize("name", SIZES_IN_USE)
+@pytest.mark.parametrize(
+    "change", [{"picked_detectors": ["H7422 bore", "PDA45"]}, {"best_detector": "PDA45"}]
+)
+def test_every_wrong_pick_must_be_the_wrong_detector_the_page_names(committed, name, change):
+    committed["designs"]["missed"][name][-1].update(change)
+    with pytest.raises(ValueError, match="every wrong pick has the H7422"):
+        _best_design(committed)
+
+
+@pytest.mark.parametrize("write", [_best_design, _depth, _sizes])
+def test_another_emitter_size_stops_the_build(committed, write):
+    committed["users"]["WP7, emitter radius 1 mm"] = committed[WP7_LARGE]
+    with pytest.raises(ValueError, match="sizes in use and one larger.*pages_simple_model.py"):
+        write(committed)
+
+
+def test_the_text_on_trust_quotes_the_largest_size_in_use(committed):
+    for right, summary in enumerate(committed["users"].values(), start=2):
+        summary.update(same_best=right, depths=9)
+    heading, text = _sizes(committed)
+    assert heading == "None of the sizes in use is large enough to trust it"
+    assert "with Ø1.5 mm it is still wrong at 5 of 9 depths" in text
+    assert "No size between Ø1.5 mm and Ø4 mm was run" in text
 
 
 def test_emitter_sizes_are_given_as_diameters_worked_out_from_the_radius_in_the_name():
@@ -337,14 +379,6 @@ def test_emitter_sizes_are_given_as_diameters_worked_out_from_the_radius_in_the_
     assert set_label(FIG_6C) == FIG_6C  # a box emitter: no radius
     with pytest.raises(ValueError, match="No emitter radius"):
         emitter_diameter(FIG_6C)
-
-
-def test_the_sizes_not_compared_are_stated_until_another_size_is_compared():
-    _, text = sizes_text([WP7_LARGE, WP7_SMALL, FIG_6C])
-    assert "Ø0.5 mm and Ø4 mm emitters only" in text
-    assert "(for example Ø1 mm and Ø1.5 mm) were not compared" in text
-    with pytest.raises(ValueError, match="emitters only.*pages_simple_model.py"):
-        sizes_text([WP7_LARGE, WP7_SMALL, FIG_6C, "WP7, emitter radius 0.5 mm"])
 
 
 def test_with_the_detector_held_fixed_each_detector_has_its_own_pick():
@@ -376,17 +410,24 @@ def test_with_the_detector_held_fixed_each_detector_has_its_own_pick():
     assert missed["pick_shortfall"] == pytest.approx(0.2)
 
     per_depth = [
-        dict(missed, pick_shortfall=0.5, simple_best="b (wide)", full_best="a (one) (wide)")
-    ]
+        dict(
+            missed, pick_shortfall=0.5, pick_shortfall_se=0.01, full_best="a (one) (wide)",
+            simple_best="b (wide)", simple_ties=["b (wide)", "a (one) (narrow)"],
+        )
+    ]  # fmt: skip
     sets = {
         name: {"rows": rows, "per_depth": per_depth, "detector_fixed": picks}
         for name in (WP7_SMALL, WP7_LARGE)
     }
     facts = user_design_facts(sets)
     assert (facts["designs"], facts["most_detectors"]) == (3, 2)
-    assert facts["worst_pick"] == ("b", "wide") and facts["worst_best"] == ("a (one)", "wide")
+    assert facts["missed"][WP7_SMALL] == [
+        {"depth_um": 100.0, "picked_detectors": ["narrow", "wide"], "best_detector": "wide",
+         "shortfall": 0.5, "shortfall_se": 0.01}
+    ]  # fmt: skip
     for name in (WP7_SMALL, WP7_LARGE):
-        assert facts["fixed"][name]["cases"] == 2 and facts["fixed"][name]["not_right"] == 1
+        assert facts["fixed"][name]["cases"] == 2
+        assert (facts["fixed"][name]["tied"], facts["fixed"][name]["wrong"]) == (0, 1)
         assert facts["fixed"][name]["worst_shortfall"] == pytest.approx(0.2)
     table_rows = fixed_detector_rows(sets)
     empty = ("–", "cell-none")
@@ -413,12 +454,12 @@ def test_a_tie_with_the_right_design_is_not_counted_as_a_wrong_pick():
 
     # The bare 3.0 mm square is the PDA45 again, so it adds no cases
     facts = fixed_detector_facts({"PDA45": entry, "3.0 mm square, no opening": entry})
-    assert (facts["cases"], facts["not_right"]) == (4, 3)
+    assert (facts["cases"], facts["tied"], facts["wrong"]) == (4, 1, 2)
     assert facts["worst_shortfall"] == pytest.approx(0.2)
 
 
-@pytest.mark.parametrize("size", [WP7_SMALL, WP7_LARGE])
-@pytest.mark.parametrize("change", [{"not_right": 0}, {"worst_shortfall": 0.01}])
+@pytest.mark.parametrize("size", [*SIZES_IN_USE, WP7_LARGE])
+@pytest.mark.parametrize("change", [{"tied": 0, "wrong": 0}, {"worst_shortfall": 0.01}])
 def test_each_emitter_size_must_support_the_fixed_detector_sentence(committed, size, change):
     committed["designs"]["fixed"][size].update(change)
     sentence = f"held fixed.*{emitter_diameter(size)} emitter.*pages_simple_model.py"
@@ -441,3 +482,52 @@ def test_the_build_stops_if_the_sizes_in_the_names_are_not_radii():
     require_radii({"0.25 mm": records})
     with pytest.raises(ValueError, match="are radii"):
         require_radii({"0.5 mm": records})  # the diameter
+
+
+def test_the_visible_table_has_one_row_a_size_with_the_wrong_depths_apart():
+    sets = json.loads((ROOT / COMPARISON_FILE).read_text(encoding="utf-8"))["sets"]
+    rows = size_rows(sets)
+    assert [row[0].replace("\u00a0", " ") for row in rows] == [
+        "Ø0.5 mm",
+        "Ø1 mm",
+        "Ø1.5 mm",
+        "Ø4 mm",
+    ]
+    for row, name in zip(rows, user_sets(sets)):
+        per_depth = sets[name]["per_depth"]
+        for cell, right in ((row[1], True), (row[2], False)):
+            depths = [f"{d['depth_um']:g}" for d in per_depth if d["pick_within_noise"] is right]
+            assert cell[0] == (", ".join(depths) or "–")
+    assert rows[-1][3] == "–"  # no wrong pick, so no loss
+
+
+def test_table_headers_are_not_put_in_capitals():
+    """In capitals "µm" reads "MM"."""
+    css = (ROOT / "phantom_tools/site/style.css").read_text(encoding="utf-8")
+    rules = [line for line in css.splitlines() if line.startswith("th {")]
+    assert "text-transform: none" in rules[-1]
+
+
+def test_the_page_kept_off_the_site_still_builds(tmp_path):
+    """Every sentence's guard runs against the committed comparison."""
+    page = simple_model_page(SiteContext.for_repository(ROOT, tmp_path))
+    assert "at the emitter sizes in use" in page.body
+
+
+def test_the_table_in_the_agent_docs_matches_the_comparison():
+    sets = json.loads((ROOT / COMPARISON_FILE).read_text(encoding="utf-8"))["sets"]
+    text = (ROOT / "agent_docs/off_the_site.md").read_text(encoding="utf-8")
+    section = text.split("## The simple model\n")[1].split("\n## ")[0]
+    written = [line for line in section.splitlines() if line.startswith("| Ø")]
+    expected = []
+    for name, row in zip(user_sets(sets), size_rows(sets), strict=True):
+        summary = set_summary(sets[name])
+        cells = (
+            row[0].replace("\u00a0", " "),
+            f"{summary['same_best']} of {summary['depths']}",
+            row[3],
+            f"{summary['simple_rises']} of {summary['rows']}",
+            f"{summary['ratio_low']:.2f}–{summary['ratio_high']:.2f}",
+        )
+        expected.append(f"| {' | '.join(cells)} |")
+    assert written == expected

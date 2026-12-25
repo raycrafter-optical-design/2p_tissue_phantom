@@ -24,7 +24,6 @@ from phantom_tools.site.pages_aplanatic_objective import aplanatic_objective_pag
 from phantom_tools.site.pages_overview import landing_page, model_page
 from phantom_tools.site.pages_paths import dll_page, patent_objectives_page
 from phantom_tools.site.pages_reproduction import reproduction_page
-from phantom_tools.site.pages_simple_model import simple_model_page
 from phantom_tools.site.raycrafter_commits import long_date, results_text
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
@@ -41,7 +40,6 @@ SOURCE_PATHS = (
     "user_designs",
     "objective_validation",
     "showcase",
-    "simple_model",
     "log.md",
     "pyproject.toml",
 )
@@ -54,7 +52,6 @@ PAGE_BUILDERS = (
     dll_page,
     patent_objectives_page,
     aplanatic_objective_page,
-    simple_model_page,
 )
 
 

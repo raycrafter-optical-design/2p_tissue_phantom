@@ -93,8 +93,6 @@ def trust_section(evidence: dict, n: dict, square: dict, rim_light: dict) -> str
     """The section, first on the landing page, with where to read more."""
     items = "".join(f"<li>{item}</li>" for item in trust_items(evidence, n, square, rim_light))
     read_more = (
-        '<p>The figures and every check: <a href="reproduction.html">Paper reproduction</a>. A '
-        'simpler estimate compared with the full model: <a href="simple_model.html">Simple model'
-        "</a>.</p>"
+        '<p>The figures and every check: <a href="reproduction.html">Paper reproduction</a>.</p>'
     )
     return section("trust", "How far to trust it", f"<ul>{items}</ul>{read_more}")

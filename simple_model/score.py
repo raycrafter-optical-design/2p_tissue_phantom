@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 from raycrafter import Bench
 from raycrafter.core import scattered_collection as scattered
+from raycrafter.core.state import OpticalState
 from raycrafter.core.tissue_scattering import Emitter, TissuePhantom, escaping_photons
 
 from reproduction import reproduce_zinter_levene as wp5
@@ -100,30 +101,38 @@ def score_states(
     return rows
 
 
+def wp7_design_rows(
+    name: str, state: OpticalState, radius_um: float, photons: int, depths_um: list[float]
+) -> dict[str, list[dict]]:
+    """One WP7 design's rows, one for each detector variant, for one emitter size."""
+    tissue_index = phantom().refractive_index
+    variants = [v for v in wp7.VARIANTS if v != wp7.H7422 or designs.has_h7422(state)]
+    scored = score_states(
+        {
+            variant: (lambda focused, v=variant: wp7.variant_state(focused, v))
+            for variant in variants
+        },
+        lambda depth_um: designs.focused_on(state, depth_um, tissue_index),
+        wp7.emitter(radius_um),
+        photons,
+        depths_um,
+    )
+    return {f"{name} ({variant})": record for variant, record in scored.items()}
+
+
+def wp7_set_name(radius_um: float) -> str:
+    """The name of the WP7 set of one emitter size (it gives the disc's radius)."""
+    return f"WP7, emitter radius {radius_um / 1000:g} mm"
+
+
 def wp7_task(
     project: str, radius_um: float, photons: int, depths_um: list[float], folder: Path
 ) -> dict:
     """Every design and detector variant of one WP7 project, for one emitter size."""
-    tissue_index = phantom().refractive_index
     rows: dict[str, list[dict]] = {}
     for name, state in designs.scattering_states(project, folder).items():
-        variants = [v for v in wp7.VARIANTS if v != wp7.H7422 or designs.has_h7422(state)]
-        scored = score_states(
-            {
-                variant: (lambda focused, v=variant: wp7.variant_state(focused, v))
-                for variant in variants
-            },
-            lambda depth_um, s=state: designs.focused_on(s, depth_um, tissue_index),
-            wp7.emitter(radius_um),
-            photons,
-            depths_um,
-        )
-        rows.update({f"{name} ({variant})": record for variant, record in scored.items()})
-    return {
-        "set": f"WP7, emitter radius {radius_um / 1000:g} mm",
-        "radius_um": radius_um,
-        "rows": rows,
-    }
+        rows.update(wp7_design_rows(name, state, radius_um, photons, depths_um))
+    return {"set": wp7_set_name(radius_um), "radius_um": radius_um, "rows": rows}
 
 
 def fig_6c_task(photons: int, depths_um: list[float]) -> dict:
