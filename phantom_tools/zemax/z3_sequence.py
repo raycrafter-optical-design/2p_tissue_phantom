@@ -15,8 +15,9 @@ stops at all, and the rule is applied here to each ray's path, read from the ZRD
    twice; the ZRD may store the two ends in single precision), is skipped.
 3. A **plane** (an aperture, the image plane, the detector) has no object: the ray's crossing is
    found from the segment that spans it (its end must be at or beyond the plane), and its radius
-   there is tested. If that segment ends on the plane (the photocathode), it is used up, unless the
-   next surface is another plane at the same z (the detector's opening on the image plane).
+   there is tested (x and y separately, for the square photocathode). If that segment ends on the
+   plane (the photocathode), it is used up, unless the next surface is another plane at the same z
+   (the detector's opening on the image plane).
 4. The first surface that fails stops the ray: it is "lost at" that surface.
 
 A ray's ``progress`` is the number of surfaces it met; it reaches the place that ends at surface
@@ -47,6 +48,8 @@ class Surface:
     radius_mm: float | None  # None: flat
     semi_aperture_mm: float | None  # None: no limit
     element: str = ""
+    half_width_mm: float | None = None  # a rectangular opening instead: along x
+    half_height_mm: float | None = None  # and along y
 
     @classmethod
     def from_dict(cls, entry: dict) -> Surface:
@@ -57,6 +60,8 @@ class Surface:
             entry["radius_mm"],
             entry["semi_aperture_mm"],
             entry.get("element", ""),
+            entry.get("half_width_mm"),
+            entry.get("half_height_mm"),
         )
 
 
@@ -65,7 +70,13 @@ def surfaces_from(configuration: dict) -> list[Surface]:
     return [Surface.from_dict(entry) for entry in configuration["surfaces"]]
 
 
-def _inside(surface: Surface, radius: float) -> bool:
+def _inside(surface: Surface, x: float, y: float) -> bool:
+    if surface.half_width_mm is not None and surface.half_height_mm is not None:
+        return (
+            abs(x) <= surface.half_width_mm + RADIUS_TOLERANCE_MM
+            and abs(y) <= surface.half_height_mm + RADIUS_TOLERANCE_MM
+        )
+    radius = math.hypot(x, y)
     return surface.semi_aperture_mm is None or radius <= surface.semi_aperture_mm + (
         RADIUS_TOLERANCE_MM
     )
@@ -74,7 +85,7 @@ def _inside(surface: Surface, radius: float) -> bool:
 def on_face(surface: Surface, x: float, y: float, z: float) -> bool:
     """Whether the point is on the face, inside its clear semi-diameter."""
     radius = math.hypot(x, y)
-    if not _inside(surface, radius):
+    if not _inside(surface, x, y):
         return False
     if surface.radius_mm is not None and radius > abs(surface.radius_mm):
         return False
@@ -163,7 +174,7 @@ def follow(path: RayPath, surfaces: list[Surface], record: tuple[int, ...] = ())
             run = (surface.z_mm - position[2]) / direction_z
             x = position[0] + run * path.L[k]
             y = position[1] + run * path.M[k]
-            if not _inside(surface, math.hypot(x, y)):
+            if not _inside(surface, x, y):
                 return result
             if number in record:
                 result.crossings[number] = (x, y, path.L[k], path.M[k], path.N[k])
@@ -188,6 +199,41 @@ def split_rays(ray_index: np.ndarray) -> list[slice]:
     starts = np.flatnonzero(np.diff(ray_index)) + 1
     edges = np.concatenate(([0], starts, [ray_index.size]))
     return [slice(int(a), int(b)) for a, b in zip(edges[:-1], edges[1:])]
+
+
+def square_detector_check(
+    segment_ray: np.ndarray,
+    hit_object: np.ndarray,
+    progress: np.ndarray,
+    surface_count: int,
+    detector_object: int,
+) -> dict[str, int]:
+    """Whether Zemax's own square detector agrees, ray by ray, with the test on the paths.
+
+    Only rays that reach the image plane in sequence are looked at (others may reach the detector
+    beside the lenses, as the scene has no stops): those inside the square must end on the detector
+    object, and those outside it must not.
+
+    Parameters
+    ----------
+    segment_ray, hit_object : ndarray
+        Every kept segment's ray number and the object it ends on, in ray order.
+    progress : ndarray
+        Each ray's progress (``follow_all``), in the same order.
+    surface_count : int
+        The number of surfaces; the last two are the image plane and the detector's opening.
+    detector_object : int
+        The square detector's number in the editor.
+    """
+    last_segments = [part.stop - 1 for part in split_rays(segment_ray)]
+    on_object = np.asarray(hit_object)[last_segments] == detector_object
+    in_square = progress == surface_count
+    beside = progress == surface_count - 1
+    return {
+        "rays_in_the_square": int(in_square.sum()),
+        "in_the_square_but_not_on_the_detector_object": int((in_square & ~on_object).sum()),
+        "on_the_detector_object_but_not_in_the_square": int((beside & on_object).sum()),
+    }
 
 
 @dataclass

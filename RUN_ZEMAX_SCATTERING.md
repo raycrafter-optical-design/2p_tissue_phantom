@@ -381,6 +381,67 @@ writes `zemax_runs/z3_end_to_end/comparison/full/` (Z1's test per place: `|RayCr
 max(4 x combined SE, 0.5 points)`; the paper's digitised Figs 6b and 6c are reported beside, with
 no verdict).
 
+### Z3 with the square photocathode (issue #111), about 30 to 40 minutes
+
+**Not run in Zemax yet.** The paper's photocathode is a 5 x 5 mm square, and since #110 the primary
+designs have it; Z3's runs so far had the Ø5 mm disc. `--cathode square` traces the four layouts that
+have it (`optimised`, `lens_2_only`, `lens_1_only`, `no_lenses`) at the six depths into a set of its
+own, `full_square`. HC125 has its own round photocathode: it is not in this set, and is refused. As
+in the other Z3 runs there are no coatings and no Fresnel losses (`no_fresnel`): this tests the
+tracing with the square, not the coatings.
+
+Close OpticStudio, wait for Dropbox, then in PowerShell:
+
+```
+cd "C:\Users\Rob Campbell\UCL Dropbox\Rob Campbell\work\Projects\2026_RayCrafter\2p_tissue_phantom"
+.\run_zemax.ps1 z3 --cathode square --check     # 1. connects, stops
+.\run_zemax.ps1 z3 --cathode square --list      # 2. the plan (no Zemax)
+.\run_zemax.ps1 z3 --cathode square             # 3. the 24 runs
+```
+
+- **Step 1** ends with a line that has `Non-sequential mode: ok. Nothing was written.`
+- **Step 2** starts with `Set 'full_square': 500000 rays per run, 24 runs` and its last line is
+  `24 of 24 runs to do.` If it says anything else, stop and send it.
+- **Step 3** is 24 runs of 5 x 10^5 rays. The same points with the disc took 0.7 to 1.8 minutes each,
+  30 minutes in all. After the first run (a minute or so), check that it printed a `% of emitted`
+  line and not `FAILED`; if it failed, press Ctrl+C and send the printout.
+- **If it is interrupted**, give the same command again: runs that are done are skipped. `--list`
+  then says how many are left.
+- To run only some, put the lists in quotes: `--configs "optimised,lens_2_only" --depths "0,1000"`.
+
+Each run prints Zemax's shares (percent of all the emitted light, ± standard error) with RayCrafter's
+in brackets, `(RC ...)`. RayCrafter expects
+(`zemax_runs\z3_end_to_end\raycrafter_no_fresnel_square.json`, 524 288 photons a point in 4
+replicates; the standard error at the detector is at most 0.08 points):
+
+| Layout | Depth | OFA | OBA | Dichroic | Lens 1 | Lens 2 | Detector |
+|---|---|---|---|---|---|---|---|
+| optimised | 0 µm | 23.26 | 18.33 | 18.31 | 18.18 | 18.18 | 13.37 |
+| optimised | 1000 µm | 27.45 | 10.90 | 10.84 | 10.57 | 10.57 | 7.46 |
+| lens_2_only | 0 µm | 23.26 | 18.33 | 18.31 | — | 16.46 | 16.38 |
+| lens_2_only | 1000 µm | 27.45 | 10.90 | 10.84 | — | 5.15 | 4.82 |
+| lens_1_only | 0 µm | 23.26 | 18.33 | 18.31 | 18.18 | — | 5.64 |
+| lens_1_only | 1000 µm | 27.45 | 10.90 | 10.84 | 10.57 | — | 3.29 |
+| no_lenses | 0 µm | 23.26 | 18.33 | 18.31 | — | — | 1.62 |
+| no_lenses | 1000 µm | 27.45 | 10.90 | 10.84 | — | — | 0.32 |
+
+**A pass:** the session ends with `Runs: 24. Failed: 0.`, and at every place of every run Zemax and
+RayCrafter differ by at most max(4 x combined standard error, 0.5 points), Z3's rule so far. By eye:
+every number within about 0.5 of the one in brackets. The verdict itself comes from the Mac:
+`uv run compare-z3 zemax_runs/z3_end_to_end/Zemax_reference_output/full_square`, which writes
+`zemax_runs/z3_end_to_end/comparison/full_square/` and leaves `comparison/full/` as it is.
+
+**Output:** `zemax_runs\z3_end_to_end\Zemax_reference_output\full_square\<layout>\depth_<d>um\`, the
+same files as before; a failed run goes to `failed_runs\full_square\`, and the session's log to
+`sessions\full_square_<time>.log`. Send the printout back and wait for Dropbox (about 5 GB).
+
+**What is new in the scene:** the detector on the image plane is the 5 x 5 mm square itself (Detector
+Rectangle, half-widths 2.5 mm, sides along x and y as in RayCrafter), and the 1000 mm wide absorbing
+plane is 1 mm behind it instead of on the image plane. Every ray that reaches the image plane in
+sequence is checked: Zemax must have ended it on the square exactly when its path says so. If they
+disagree for more than 0.1 % of the rays in the square, the run fails. Everything in front of the
+photocathode is as in the set `full`, with the same seed, so only `Detector` tests something new.
+
 ## 5. The virtual objective: the MRC-LMB DLL (issue #5), about a minute
 
 **Before the first run, install the DLL** (once). It is `ImmersionObjective.dll`, a 64-bit sequential

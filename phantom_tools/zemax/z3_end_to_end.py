@@ -10,6 +10,7 @@ Run by a person on the Windows PC that has OpticStudio (``RUN_ZEMAX_SCATTERING.m
     uv run --script phantom_tools\\zemax\\z3_end_to_end.py --quick --list   # the plan, no Zemax
     uv run --script phantom_tools\\zemax\\z3_end_to_end.py --quick          # a few minutes
     uv run --script phantom_tools\\zemax\\z3_end_to_end.py                  # the grid
+    uv run --script phantom_tools\\zemax\\z3_end_to_end.py --cathode square # the 5 x 5 mm cathode
 
 The scene (``z3_scene.py``) is Z1's sample (l_s 97.9 µm, or the paper's 48.95 or 73.43 with
 ``--scattering-length``; g 0.9254, n 1.335, 0.1 mm N-BK7 coverslip,
@@ -78,6 +79,9 @@ from phantom_tools.zemax.zemax_session import (  # noqa: E402
 OBA_MISSING_LIMIT = 1e-3  # an OBA share below this means the scene is broken (it is 0.1 to 0.2)
 UNACCOUNTED_POWER_LIMIT = 1e-3  # with no ZRD filter: emitted power not at any ray's end
 ERROR_POWER_LIMIT = 1e-3  # rays with errors, as a share of the emitted power
+# Rays on which Zemax's square detector and the test on the paths may disagree, as a share of those
+# in the square: only rays within rounding of its edge can (the ZRD may hold single precision)
+SQUARE_DISAGREEMENT_LIMIT = 1e-3
 PRINTED_PLACES = ("OFA", "OBA", "Dichroic", "Lens 1", "Lens 2", "Detector")
 
 
@@ -109,6 +113,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--configs",
         help="configurations, e.g. optimised,lens_2_only (the default), or 'all' for the five "
         f"of Fig. 6c ({', '.join(layout.CONFIGURATIONS)})",
+    )
+    parser.add_argument(
+        "--cathode",
+        choices=layout.CATHODES,
+        default=layout.DEFAULT_CATHODE,
+        help="the photocathode: round (default; Ø5, and Ø21 for HC125) or square, the paper's 5 x 5 "
+        "mm, for the four layouts with the H7422 (all four unless --configs names some), in sets "
+        "of their own (e.g. full_square)",
     )
     parser.add_argument("--depths", help="depths in um, e.g. 0,400 (default: 0 to 1000 by 200)")
     parser.add_argument(
@@ -162,27 +174,29 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="run points that already have output again (the old output goes to superseded/)",
     )
-    parser.add_argument("--geometry", type=Path, default=layout.GEOMETRY_FILE)
+    parser.add_argument(
+        "--geometry", type=Path, help="default: geometry.json, or geometry_square.json"
+    )
     return parser
 
 
 def plan(options: argparse.Namespace) -> tuple[list[layout.GridPoint], str, int]:
     """The grid points, the set name and the ray count the options ask for."""
     if options.configs == "all":
-        configurations = tuple(layout.CONFIGURATIONS)
+        configurations = tuple(layout.configurations_with(options.cathode))
     elif options.configs:
         # commas or spaces: PowerShell passes an unquoted a,b,c as "a b c"
         configurations = tuple(options.configs.replace(",", " ").split())
     else:
-        configurations = layout.DEFAULT_CONFIGURATIONS
+        configurations = layout.default_configurations(options.cathode)
     depths = (
         parse_numbers(options.depths, int)
         if options.depths
         else (layout.QUICK_DEPTHS_UM if options.quick else layout.DEPTHS_UM)
     )
     rays = options.rays or (layout.QUICK_RAY_COUNT if options.quick else layout.FULL_RAY_COUNT)
-    run_set = layout.set_name(rays, options.quick, options.scattering_length)
-    return layout.grid_points(configurations, depths), run_set, rays
+    run_set = layout.set_name(rays, options.quick, options.scattering_length, options.cathode)
+    return layout.grid_points(configurations, depths, options.cathode), run_set, rays
 
 
 def zrd_filter_text(options: argparse.Namespace, configuration: dict) -> str | None:
@@ -200,6 +214,8 @@ def list_plan(options: argparse.Namespace, root: Path = layout.Z3_FOLDER) -> int
     print(f"Set '{run_set}': {rays} rays per run, {len(points)} runs, l_s "
           f"{layout.SCATTERING_LENGTH_UM} µm, mode {layout.MODE}, in")  # fmt: skip
     print(f"  {layout.set_folder(run_set, root)}")
+    if options.cathode == "square":
+        print("  Photocathode: the 5 x 5 mm square (HC125 has its own round one: not in this set)")
     todo = 0
     for point in points:
         done = layout.is_done(point, run_set, root)
@@ -218,7 +234,7 @@ def settings_of(options: argparse.Namespace, point: layout.GridPoint, rays: int)
         "script": "z3_end_to_end.py",
         "point": {
             "configuration": point.configuration,
-            "design": layout.CONFIGURATIONS[point.configuration],
+            "design": layout.configurations_with(options.cathode)[point.configuration],
             "depth_um": point.depth_um,
             "scattering_length_um": layout.SCATTERING_LENGTH_UM,
         },
@@ -325,14 +341,16 @@ def _read_rays_with(
     }
 
 
-def raycrafter_reference(configuration: str, depth_um: float) -> dict[str, float]:
+def raycrafter_reference(
+    configuration: str, depth_um: float, cathode: str = layout.DEFAULT_CATHODE
+) -> dict[str, float]:
     """RayCrafter's share of the emitted light at each place, in Zemax's mode (WP5 set-up with
-    fresnel=False, ``raycrafter_no_fresnel.json``), or {} if it has no such point. The file is
+    fresnel=False, ``z3_layout.raycrafter_file``), or {} if it has no such point. The file is
     for l_s 97.9 µm only."""
     if layout.SCATTERING_LENGTH_UM != layout.SCATTERING_LENGTHS_UM[layout.DEFAULT_NOMINAL_L_S]:
         return {}
     try:
-        results = json.loads(layout.RAYCRAFTER_NO_FRESNEL.read_text(encoding="utf-8"))["results"]
+        results = json.loads(layout.raycrafter_file(cathode).read_text(encoding="utf-8"))["results"]
         places = results[f"{configuration}/{int(depth_um)}"]["places"]
         return {key: value["fraction_of_emitted"] for key, value in places.items()}
     except Exception as error:  # noqa: BLE001
@@ -417,6 +435,16 @@ def trace_and_read(
         found["counts"]["rays_read"], found["counts"]["segments_read"],
     )  # fmt: skip
 
+    square_check = None
+    if z3_scene.has_square_photocathode(configuration):
+        square_check = z3_sequence.square_detector_check(
+            found["segments"]["ray_number"],
+            found["segments"]["hit_object"],
+            found["rays"]["progress"],
+            len(surfaces),
+            photocathode,
+        )
+
     power = z1_layout.SOURCE_POWER_W
     progress, ray_power = found["rays"]["progress"], found["rays"]["power_w"]
     fractions = z3_sequence.place_fractions(progress, ray_power, places, rays, power)
@@ -427,7 +455,7 @@ def trace_and_read(
     if not options.no_segments:
         np.savez_compressed(run.path("segments.npz"), **found["segments"])
 
-    reference = raycrafter_reference(point.configuration, point.depth_um)
+    reference = raycrafter_reference(point.configuration, point.depth_um, options.cathode)
     meta = {
         "schema": "z3 meta 1",
         "configuration": point.configuration,
@@ -451,7 +479,9 @@ def trace_and_read(
         },
         "losses_w": z3_sequence.losses(progress, ray_power, surfaces),
         "raycrafter_no_fresnel_fraction_of_emitted": reference,
+        "photocathode": options.cathode,
         "photocathode_detector_flux_w": flux,
+        "square_detector_check": square_check,
         "zrd": {
             "reader": found["reader"],
             **found["counts"],
@@ -516,9 +546,25 @@ def check_run(run: Run, meta: dict[str, Any]) -> None:
         (run.fatal if error_share > ERROR_POWER_LIMIT else run.warn)(message)
     if zrd["rays_at_intersection_cap"]:
         run.warn(f"{zrd['rays_at_intersection_cap']} saved rays reached the intersection cap")
+    square = meta.get("square_detector_check")
+    if square:
+        differing = (
+            square["in_the_square_but_not_on_the_detector_object"]
+            + square["on_the_detector_object_but_not_in_the_square"]
+        )
+        if differing:
+            message = (
+                f"Zemax's square detector and the test on the paths disagree for {differing} rays "
+                f"({square['rays_in_the_square']} in the square)"
+            )
+            allowed = SQUARE_DISAGREEMENT_LIMIT * square["rays_in_the_square"]
+            (run.fatal if differing > max(allowed, 1) else run.warn)(message)
     flux = meta["photocathode_detector_flux_w"].get("pixel_0")
-    image = meta["places"]["Image plane"]["fraction_of_emitted"] * meta["source_power_w"]
-    if isinstance(flux, float) and flux < image * (1 - 1e-6) - 1e-12:
+    # what the detector object must have counted at least: it is the whole image plane, or the square
+    reached = "Detector" if square else "Image plane"
+    image = meta["places"][reached]["fraction_of_emitted"] * meta["source_power_w"]
+    rounding = SQUARE_DISAGREEMENT_LIMIT if square else 1e-6  # rays at the square's edge
+    if isinstance(flux, float) and flux < image * (1 - rounding) - 1e-12:
         run.fatal(
             f"the photocathode counted {flux:.6g} W, less than the {image:.6g} W of the rays that "
             "reached it in sequence: the ZRD reading is not as assumed"
@@ -626,10 +672,16 @@ def projected_hours(measurements: list[dict[str, Any]], runs: int) -> float | No
 
 def main(argv: list[str] | None = None) -> int:
     """Run the command line; return the exit status (1 if any run failed)."""
-    options = build_parser().parse_args(argv)
+    parser = build_parser()
+    options = parser.parse_args(argv)
     options.index_overrides = {}
+    options.geometry = options.geometry or layout.geometry_file(options.cathode)
     layout.use_scattering_length(options.scattering_length)
     start_logging()
+    try:
+        points, run_set, rays = plan(options)
+    except ValueError as error:
+        parser.error(str(error))
     if options.list:
         list_plan(options)
         return 0
@@ -645,7 +697,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     geometry = layout.load_geometry(options.geometry)
-    points, run_set, rays = plan(options)
+    for name in dict.fromkeys(point.configuration for point in points):
+        square = z3_scene.has_square_photocathode(geometry["configurations"][name])
+        if square != (options.cathode == "square"):
+            parser.error(f"{options.geometry} does not have the {options.cathode} photocathode")
     todo = [p for p in points if options.overwrite or not layout.is_done(p, run_set)]
     if not todo:
         LOG.info("Everything in set '%s' has been run (use --overwrite to redo).", run_set)

@@ -15,8 +15,15 @@ the later object in the editor (the lens) governs a shared face (Z0's fourth run
 tissue and the coverslip), so light enters the lens there. If it did not, no light would reach the
 OFA and the run fails saying so.
 
+**The round and the square photocathode.** For the round one the detector is one wide plane and the
+Ø5 (or Ø21) opening is applied to the ray paths. For the square one (#111, ``--cathode square``)
+the detector on the image plane is the 5 x 5 mm square itself (2.5 mm half-widths, sides along x
+and y, as RayCrafter's), and the wide plane lies ``BACKSTOP_GAP_MM`` behind it, absorbing, so that
+no ray leaves the scene. The opening is applied to the paths too, and the two are compared ray by
+ray (``z3_sequence.square_detector_check``). This scene has not been run in Zemax.
+
 Objects: 1 tissue, 2 coverslip, 3 water, 4 source, then the lenses from the front, then the
-photocathode. ZOSPy is not imported here (duck-typed, as ``scatter_scene``).
+photocathode, then (square only) the plane behind it. ZOSPy is not imported here (duck-typed, as ``scatter_scene``).
 
 **ASSUMPTIONS** (each is read back or shows in the first run): a Standard Lens's parameter headers
 are ``Radius 1, Conic 1, Clear 1, Edge 1, Thickness, Radius 2, Conic 2, Clear 2, Edge 2``; a radius
@@ -58,20 +65,56 @@ def lens_parameters(lens: dict) -> list[tuple[tuple[str, ...], float, int, str]]
     ]
 
 
-def object_count(configuration: dict) -> int:
-    """Rows in the editor: the sample (4), the lenses and the photocathode."""
-    return FIRST_LENS - 1 + len(configuration["lenses"]) + 1
+def has_square_photocathode(configuration: dict) -> bool:
+    """Whether the photocathode has a width and a height instead of a diameter."""
+    return "width_mm" in configuration["photocathode"]
 
 
 def photocathode_object(configuration: dict) -> int:
-    """The photocathode's object number."""
-    return object_count(configuration)
+    """The photocathode's object number: after the sample (4) and the lenses."""
+    return FIRST_LENS + len(configuration["lenses"])
+
+
+def object_count(configuration: dict) -> int:
+    """Rows in the editor: up to the photocathode, and the plane behind a square one."""
+    return photocathode_object(configuration) + has_square_photocathode(configuration)
 
 
 def zrd_filter_objects(configuration: dict) -> tuple[int, ...]:
     """The objects a ray that enters the objective must hit: its first two pieces of glass (the
     front face may be recorded on the water, the face behind it on either glass)."""
     return tuple(range(FIRST_LENS, FIRST_LENS + min(2, len(configuration["lenses"]))))
+
+
+def _absorbing_detector(
+    zos: Any,
+    run: Run,
+    number: int,
+    z_mm: float,
+    half_widths_mm: tuple[float, float],
+    comment: str,
+) -> dict[str, Any]:
+    """An absorbing one-pixel Detector Rectangle on the axis (half-widths along x and y)."""
+    detector = scene.make_row(zos, run.oss, number, "DetectorRectangle")
+    scene.place(detector, 0.0, 0.0, z_mm, 0, comment)
+    detector.Material = "ABSORB"
+    if str(detector.Material).upper() != "ABSORB":
+        raise RuntimeError(f"the material of {comment!r} reads back {detector.Material!r}")
+    return {
+        "object": number,
+        "z_mm": z_mm,
+        "parameters": scene.set_parameters(
+            zos,
+            run,
+            detector,
+            [
+                (("xhalfwidth",), half_widths_mm[0], 1, "double"),
+                (("yhalfwidth",), half_widths_mm[1], 2, "double"),
+                (("xpixels", "numberxpixels"), 1, 3, "int"),
+                (("ypixels", "numberypixels"), 1, 4, "int"),
+            ],
+        ),
+    }
 
 
 def build_scene(
@@ -209,27 +252,25 @@ def build_scene(
         )  # fmt: skip
 
     number = photocathode_object(configuration)
-    detector = scene.make_row(zos, oss, number, "DetectorRectangle")
-    plane_z = configuration["photocathode"]["z_mm"]
-    scene.place(detector, 0.0, 0.0, plane_z, 0, "photocathode (image plane, absorbing)")
-    detector.Material = "ABSORB"
-    if str(detector.Material).upper() != "ABSORB":
-        raise RuntimeError(f"the photocathode's material reads back {detector.Material!r}")
-    width = layout.PHOTOCATHODE_HALF_WIDTH_MM
-    description["photocathode"] = {
-        "object": number,
-        "z_mm": plane_z,
-        "parameters": scene.set_parameters(
+    cathode = configuration["photocathode"]
+    wide = (layout.PHOTOCATHODE_HALF_WIDTH_MM, layout.PHOTOCATHODE_HALF_WIDTH_MM)
+    square = has_square_photocathode(configuration)
+    description["photocathode"] = _absorbing_detector(
+        zos,
+        run,
+        number,
+        cathode["z_mm"],
+        (cathode["width_mm"] / 2.0, cathode["height_mm"] / 2.0) if square else wide,
+        "photocathode (image plane, absorbing)",
+    )
+    if square:
+        description["backstop"] = _absorbing_detector(
             zos,
             run,
-            detector,
-            [
-                (("xhalfwidth",), width, 1, "double"),
-                (("yhalfwidth",), width, 2, "double"),
-                (("xpixels", "numberxpixels"), 1, 3, "int"),
-                (("ypixels", "numberypixels"), 1, 4, "int"),
-            ],
-        ),
-    }
+            number + 1,
+            cathode["z_mm"] + layout.BACKSTOP_GAP_MM,
+            wide,
+            "plane behind the photocathode (absorbing)",
+        )
     oss.update_status()
     return description

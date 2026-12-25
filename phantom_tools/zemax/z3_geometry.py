@@ -2,7 +2,8 @@
 
 Run on the Mac (it needs RayCrafter)::
 
-    uv run python -m phantom_tools.zemax.z3_geometry
+    uv run python -m phantom_tools.zemax.z3_geometry                    # geometry.json
+    uv run python -m phantom_tools.zemax.z3_geometry --cathode square   # geometry_square.json (#111)
 
 Z3 must trace the same system as RayCrafter's WP5 reproduction, so nothing here is typed: every
 surface, clear semi-diameter, glass index, aperture and the photocathode are read from the named
@@ -16,7 +17,10 @@ which are in focus on the tissue top. For each configuration the file holds:
   each with its vertex z, radius and clear semi-diameter (``kind`` "face" for a lens face, "plane"
   for an aperture, the image plane or the detector), and ``places``: which surface each place of
   Figs 6b and 6c ends at;
-- ``photocathode``: the image plane and the detector's diameter.
+- ``photocathode``: the image plane and the detector's diameter, or the width (along x) and height
+  (along y) of a square one, whose surface has ``half_width_mm`` and ``half_height_mm`` instead of a
+  clear semi-diameter. RayCrafter's rectangular detector is centred on the axis with its sides along
+  x and y (``raycrafter.core.detector.contains``), and so is this one.
 
 The frame is Z1's: z = 0 at the tissue top (RayCrafter's coverslip front), +z towards the objective.
 The refocus with depth (RayCrafter's ``refocus_mm``) is ``refocus_mm_per_mm_depth``.
@@ -26,6 +30,7 @@ overlapping solids), taking each lens as a cylinder of its edge radius with flat
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from importlib.metadata import version
@@ -42,6 +47,26 @@ MIN_CLEARANCE_MM = 1e-6  # air between two separate lenses, at every radius both
 def _radius(value: float) -> float | None:
     """A radius for JSON: None for a flat face."""
     return None if value is None or math.isinf(value) else float(value)
+
+
+def _detector(detector, image_z_mm: float) -> tuple[dict, dict]:
+    """The detector's opening as the last surface, and the ``photocathode`` entry (from
+    RayCrafter's ``Detector``)."""
+    surface = {"kind": "plane", "element": "detector", "z_mm": image_z_mm, "radius_mm": None}
+    # the shape decides: a rectangle may still carry the diameter of an earlier round detector
+    if detector.shape.value == "round":
+        surface["semi_aperture_mm"] = detector.diameter_mm / 2.0
+        return surface, {"z_mm": image_z_mm, "diameter_mm": detector.diameter_mm}
+    surface.update(
+        semi_aperture_mm=None,
+        half_width_mm=detector.width_mm / 2.0,
+        half_height_mm=detector.height_mm / 2.0,
+    )
+    return surface, {
+        "z_mm": image_z_mm,
+        "width_mm": detector.width_mm,
+        "height_mm": detector.height_mm,
+    }
 
 
 def _configuration(state, design_name: str, medium_index) -> dict:
@@ -118,11 +143,8 @@ def _configuration(state, design_name: str, medium_index) -> dict:
          "semi_aperture_mm": state.image_semi_aperture_mm}
     )  # fmt: skip
     places["Image plane"] = len(surfaces) - 1
-    detector_diameter = state.detector.diameter_mm
-    surfaces.append(
-        {"kind": "plane", "element": "detector", "z_mm": image_z, "radius_mm": None,
-         "semi_aperture_mm": detector_diameter / 2.0}
-    )  # fmt: skip
+    detector_surface, photocathode = _detector(state.detector, image_z)
+    surfaces.append(detector_surface)
     places["Detector"] = len(surfaces) - 1
     if "OBA" not in places:
         raise ValueError(f"{design_name}: no back aperture")
@@ -135,12 +157,12 @@ def _configuration(state, design_name: str, medium_index) -> dict:
         "lenses": lenses,
         "surfaces": surfaces,
         "places": places,
-        "photocathode": {"z_mm": image_z, "diameter_mm": detector_diameter},
+        "photocathode": photocathode,
     }
 
 
-def build_geometry() -> dict:
-    """Every configuration of ``z3_layout.CONFIGURATIONS`` from the WP5 project file."""
+def build_geometry(cathode: str = layout.DEFAULT_CATHODE) -> dict:
+    """Every configuration with this photocathode (``z3_layout``) from the WP5 project file."""
     from raycrafter import Bench  # noqa: PLC0415
     from raycrafter.core.media import medium_index  # noqa: PLC0415
 
@@ -150,7 +172,7 @@ def build_geometry() -> dict:
     bench = Bench.from_project(design.PROJECT_FILE)
     configurations = {}
     refocus = None
-    for key, name in layout.CONFIGURATIONS.items():
+    for key, name in layout.configurations_with(cathode).items():
         bench.choose_design(name)
         state = bench.state()
         configurations[key] = _configuration(state, name, medium_index)
@@ -235,13 +257,16 @@ def check_clearances(lenses: list[dict], name: str = "") -> dict:
     return {"thinnest_glass_mm": thinnest, "narrowest_air_mm": narrowest}
 
 
-def write_geometry(path: Path = layout.GEOMETRY_FILE) -> Path:
-    """Build and write ``geometry.json``; return its path."""
-    geometry = build_geometry()
+def write_geometry(path: Path | None = None, cathode: str = layout.DEFAULT_CATHODE) -> Path:
+    """Build and write the geometry of a photocathode; return its path (default: its own file)."""
+    path = path or layout.geometry_file(cathode)
+    geometry = build_geometry(cathode)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(geometry, indent=1) + "\n", encoding="utf-8")
     return path
 
 
 if __name__ == "__main__":
-    print(write_geometry())
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--cathode", choices=layout.CATHODES, default=layout.DEFAULT_CATHODE)
+    print(write_geometry(cathode=parser.parse_args().cathode))

@@ -1,0 +1,1231 @@
+{
+ "source": "phantom_tools/zemax/compare_z3.py (reproduction/ set-up, fresnel=False)",
+ "raycrafter_pin": "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
+ "focus": "in_focus",
+ "results": {
+  "optimised/0": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2325725555419922,
+     "replicate_error": 0.0003699453338848699,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.1833209991455078,
+     "replicate_error": 0.000409914323343732,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.18305206298828125,
+     "replicate_error": 0.00038497585114199946,
+     "fraction_of_oba": 0.9985329768085482
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.18182373046875,
+     "replicate_error": 0.0004190961903983236,
+     "fraction_of_oba": 0.9918325304589389
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.18182373046875,
+     "replicate_error": 0.0004190961903983236,
+     "fraction_of_oba": 0.9918325304589389
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.18182373046875,
+     "replicate_error": 0.0004190961903983236,
+     "fraction_of_oba": 0.9918325304589389
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.18182373046875,
+     "replicate_error": 0.0004190961903983236,
+     "fraction_of_oba": 0.9918325304589389
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.18117904663085938,
+     "replicate_error": 0.0004417314017558307,
+     "fraction_of_oba": 0.9883158365673739
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.18117904663085938,
+     "replicate_error": 0.0004417314017558307,
+     "fraction_of_oba": 0.9883158365673739
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.1337451934814453,
+     "replicate_error": 0.00026619873001976316,
+     "fraction_of_oba": 0.7295683206226005
+    }
+   }
+  },
+  "optimised/200": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2840156555175781,
+     "replicate_error": 0.0005596175190517922,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.2059040069580078,
+     "replicate_error": 0.0006154355267148132,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.20546722412109375,
+     "replicate_error": 0.0006444016239556481,
+     "fraction_of_oba": 0.9978787064741137
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.2036914825439453,
+     "replicate_error": 0.0006797684562704922,
+     "fraction_of_oba": 0.9892545830129779
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.2036914825439453,
+     "replicate_error": 0.0006797684562704922,
+     "fraction_of_oba": 0.9892545830129779
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.2036914825439453,
+     "replicate_error": 0.0006797684562704922,
+     "fraction_of_oba": 0.9892545830129779
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.2036914825439453,
+     "replicate_error": 0.0006797684562704922,
+     "fraction_of_oba": 0.9892545830129779
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.20264625549316406,
+     "replicate_error": 0.0006868388645468482,
+     "fraction_of_oba": 0.9841782998156605
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.20264625549316406,
+     "replicate_error": 0.0006868388645468482,
+     "fraction_of_oba": 0.9841782998156605
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.1545257568359375,
+     "replicate_error": 0.0007993710028711488,
+     "fraction_of_oba": 0.7504747436384352
+    }
+   }
+  },
+  "optimised/400": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2914924621582031,
+     "replicate_error": 0.00037589126915776145,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.18716812133789062,
+     "replicate_error": 0.00039631871307898437,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.18662071228027344,
+     "replicate_error": 0.00037644413725364815,
+     "fraction_of_oba": 0.997075308264547
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.18459510803222656,
+     "replicate_error": 0.00034286150147480035,
+     "fraction_of_oba": 0.9862529297870172
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.18459510803222656,
+     "replicate_error": 0.00034286150147480035,
+     "fraction_of_oba": 0.9862529297870172
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.18459510803222656,
+     "replicate_error": 0.00034286150147480035,
+     "fraction_of_oba": 0.9862529297870172
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.18459510803222656,
+     "replicate_error": 0.00034286150147480035,
+     "fraction_of_oba": 0.9862529297870172
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.18340492248535156,
+     "replicate_error": 0.00033685274476066374,
+     "fraction_of_oba": 0.9798940181392031
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.18340492248535156,
+     "replicate_error": 0.00033685274476066374,
+     "fraction_of_oba": 0.9798940181392031
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.14226150512695312,
+     "replicate_error": 0.00012197093097045861,
+     "fraction_of_oba": 0.7600733720574748
+    }
+   }
+  },
+  "optimised/600": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2897529602050781,
+     "replicate_error": 0.00017211289541038305,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.1594562530517578,
+     "replicate_error": 0.0003769720690213253,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.15888023376464844,
+     "replicate_error": 0.00037533435582986157,
+     "fraction_of_oba": 0.9963876030191027
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.1565876007080078,
+     "replicate_error": 0.00038796771492511446,
+     "fraction_of_oba": 0.9820097845719549
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.1565876007080078,
+     "replicate_error": 0.00038796771492511446,
+     "fraction_of_oba": 0.9820097845719549
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.1565876007080078,
+     "replicate_error": 0.00038796771492511446,
+     "fraction_of_oba": 0.9820097845719549
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.1565876007080078,
+     "replicate_error": 0.00038796771492511446,
+     "fraction_of_oba": 0.9820097845719549
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.1551532745361328,
+     "replicate_error": 0.00031898374450048096,
+     "fraction_of_oba": 0.9730146768579323
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.1551532745361328,
+     "replicate_error": 0.00031898374450048096,
+     "fraction_of_oba": 0.9730146768579323
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.11812400817871094,
+     "replicate_error": 0.0005388892820200602,
+     "fraction_of_oba": 0.7407925742515041
+    }
+   }
+  },
+  "optimised/800": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.28372955322265625,
+     "replicate_error": 0.00019662041634418656,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.13319969177246094,
+     "replicate_error": 0.0003489197053468379,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.1325664520263672,
+     "replicate_error": 0.0003298389853035533,
+     "fraction_of_oba": 0.9952459368511491
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.13004493713378906,
+     "replicate_error": 0.0002883799279951956,
+     "fraction_of_oba": 0.9763156010596405
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.13004493713378906,
+     "replicate_error": 0.0002883799279951956,
+     "fraction_of_oba": 0.9763156010596405
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.13004493713378906,
+     "replicate_error": 0.0002883799279951956,
+     "fraction_of_oba": 0.9763156010596405
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.13004493713378906,
+     "replicate_error": 0.0002883799279951956,
+     "fraction_of_oba": 0.9763156010596405
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.1285572052001953,
+     "replicate_error": 0.00029727524034515475,
+     "fraction_of_oba": 0.9651464165533042
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.1285572052001953,
+     "replicate_error": 0.00029727524034515475,
+     "fraction_of_oba": 0.9651464165533042
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.09500503540039062,
+     "replicate_error": 0.000313107414306189,
+     "fraction_of_oba": 0.7132526670007876
+    }
+   }
+  },
+  "optimised/1000": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.27448272705078125,
+     "replicate_error": 0.0010023439186212007,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.10903167724609375,
+     "replicate_error": 0.000469781168581087,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.108367919921875,
+     "replicate_error": 0.0004912919368914083,
+     "fraction_of_oba": 0.9939122524665873
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.10567283630371094,
+     "replicate_error": 0.00043931860763485444,
+     "fraction_of_oba": 0.9691938982576447
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.10567283630371094,
+     "replicate_error": 0.00043931860763485444,
+     "fraction_of_oba": 0.9691938982576447
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.10567283630371094,
+     "replicate_error": 0.00043931860763485444,
+     "fraction_of_oba": 0.9691938982576447
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.10567283630371094,
+     "replicate_error": 0.00043931860763485444,
+     "fraction_of_oba": 0.9691938982576447
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.104034423828125,
+     "replicate_error": 0.0003964472042317626,
+     "fraction_of_oba": 0.9541669582254566
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.104034423828125,
+     "replicate_error": 0.0003964472042317626,
+     "fraction_of_oba": 0.9541669582254566
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.07464218139648438,
+     "replicate_error": 0.0002827768982429008,
+     "fraction_of_oba": 0.6845917010706039
+    }
+   }
+  },
+  "lens_2_only/0": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2325725555419922,
+     "replicate_error": 0.0003699453338848699,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.1833209991455078,
+     "replicate_error": 0.000409914323343732,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.18305206298828125,
+     "replicate_error": 0.00038497585114199946,
+     "fraction_of_oba": 0.9985329768085482
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.16457176208496094,
+     "replicate_error": 0.00015633666967683715,
+     "fraction_of_oba": 0.8977245533902802
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.16457176208496094,
+     "replicate_error": 0.00015633666967683715,
+     "fraction_of_oba": 0.8977245533902802
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.16457176208496094,
+     "replicate_error": 0.00015633666967683715,
+     "fraction_of_oba": 0.8977245533902802
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.16457176208496094,
+     "replicate_error": 0.00015633666967683715,
+     "fraction_of_oba": 0.8977245533902802
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.16457176208496094,
+     "replicate_error": 0.00015633666967683715,
+     "fraction_of_oba": 0.8977245533902802
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.1637897491455078,
+     "replicate_error": 0.00013466745840533335,
+     "fraction_of_oba": 0.893458741273293
+    }
+   }
+  },
+  "lens_2_only/200": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2840156555175781,
+     "replicate_error": 0.0005596175190517922,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.2059040069580078,
+     "replicate_error": 0.0006154355267148132,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.20546722412109375,
+     "replicate_error": 0.0006444016239556481,
+     "fraction_of_oba": 0.9978787064741137
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.1742420196533203,
+     "replicate_error": 0.0004679124418392781,
+     "fraction_of_oba": 0.8462293775995109
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.1742420196533203,
+     "replicate_error": 0.0004679124418392781,
+     "fraction_of_oba": 0.8462293775995109
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.1742420196533203,
+     "replicate_error": 0.0004679124418392781,
+     "fraction_of_oba": 0.8462293775995109
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.1742420196533203,
+     "replicate_error": 0.0004679124418392781,
+     "fraction_of_oba": 0.8462293775995109
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.1742420196533203,
+     "replicate_error": 0.0004679124418392781,
+     "fraction_of_oba": 0.8462293775995109
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.17252540588378906,
+     "replicate_error": 0.0004368050471049234,
+     "fraction_of_oba": 0.8378924161440627
+    }
+   }
+  },
+  "lens_2_only/400": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2914924621582031,
+     "replicate_error": 0.00037589126915776145,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.18716812133789062,
+     "replicate_error": 0.00039631871307898437,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.18662071228027344,
+     "replicate_error": 0.00037644413725364815,
+     "fraction_of_oba": 0.997075308264547
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.1445789337158203,
+     "replicate_error": 0.00026319337846122444,
+     "fraction_of_oba": 0.7724549067563437
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.1445789337158203,
+     "replicate_error": 0.00026319337846122444,
+     "fraction_of_oba": 0.7724549067563437
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.1445789337158203,
+     "replicate_error": 0.00026319337846122444,
+     "fraction_of_oba": 0.7724549067563437
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.1445789337158203,
+     "replicate_error": 0.00026319337846122444,
+     "fraction_of_oba": 0.7724549067563437
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.1445789337158203,
+     "replicate_error": 0.00026319337846122444,
+     "fraction_of_oba": 0.7724549067563437
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.14103126525878906,
+     "replicate_error": 0.00023425212841417053,
+     "fraction_of_oba": 0.7535004585753592
+    }
+   }
+  },
+  "lens_2_only/600": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2897529602050781,
+     "replicate_error": 0.00017211289541038305,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.1594562530517578,
+     "replicate_error": 0.0003769720690213253,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.15888023376464844,
+     "replicate_error": 0.00037533435582986157,
+     "fraction_of_oba": 0.9963876030191027
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.1068115234375,
+     "replicate_error": 0.0003303771564281803,
+     "fraction_of_oba": 0.669848446788914
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.1068115234375,
+     "replicate_error": 0.0003303771564281803,
+     "fraction_of_oba": 0.669848446788914
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.1068115234375,
+     "replicate_error": 0.0003303771564281803,
+     "fraction_of_oba": 0.669848446788914
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.1068115234375,
+     "replicate_error": 0.0003303771564281803,
+     "fraction_of_oba": 0.669848446788914
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.1068115234375,
+     "replicate_error": 0.0003303771564281803,
+     "fraction_of_oba": 0.669848446788914
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.10244369506835938,
+     "replicate_error": 0.00028474272776324007,
+     "fraction_of_oba": 0.6424564299470102
+    }
+   }
+  },
+  "lens_2_only/800": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.28372955322265625,
+     "replicate_error": 0.00019662041634418656,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.13319969177246094,
+     "replicate_error": 0.0003489197053468379,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.1325664520263672,
+     "replicate_error": 0.0003298389853035533,
+     "fraction_of_oba": 0.9952459368511491
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.07573699951171875,
+     "replicate_error": 0.00015539137042406848,
+     "fraction_of_oba": 0.5685974081764158
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.07573699951171875,
+     "replicate_error": 0.00015539137042406848,
+     "fraction_of_oba": 0.5685974081764158
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.07573699951171875,
+     "replicate_error": 0.00015539137042406848,
+     "fraction_of_oba": 0.5685974081764158
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.07573699951171875,
+     "replicate_error": 0.00015539137042406848,
+     "fraction_of_oba": 0.5685974081764158
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.07573699951171875,
+     "replicate_error": 0.00015539137042406848,
+     "fraction_of_oba": 0.5685974081764158
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.07167625427246094,
+     "replicate_error": 0.00013941052846570194,
+     "fraction_of_oba": 0.5381112622610439
+    }
+   }
+  },
+  "lens_2_only/1000": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.27448272705078125,
+     "replicate_error": 0.0010023439186212007,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.10903167724609375,
+     "replicate_error": 0.000469781168581087,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.108367919921875,
+     "replicate_error": 0.0004912919368914083,
+     "fraction_of_oba": 0.9939122524665873
+    },
+    "Lens 2": {
+     "fraction_of_emitted": 0.05148506164550781,
+     "replicate_error": 0.0001324886702485066,
+     "fraction_of_oba": 0.47220278496956125
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.05148506164550781,
+     "replicate_error": 0.0001324886702485066,
+     "fraction_of_oba": 0.47220278496956125
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.05148506164550781,
+     "replicate_error": 0.0001324886702485066,
+     "fraction_of_oba": 0.47220278496956125
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.05148506164550781,
+     "replicate_error": 0.0001324886702485066,
+     "fraction_of_oba": 0.47220278496956125
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.05148506164550781,
+     "replicate_error": 0.0001324886702485066,
+     "fraction_of_oba": 0.47220278496956125
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.04818153381347656,
+     "replicate_error": 0.00011279189637735381,
+     "fraction_of_oba": 0.441903995521657
+    }
+   }
+  },
+  "lens_1_only/0": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2325725555419922,
+     "replicate_error": 0.0003699453338848699,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.1833209991455078,
+     "replicate_error": 0.000409914323343732,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.18305206298828125,
+     "replicate_error": 0.00038497585114199946,
+     "fraction_of_oba": 0.9985329768085482
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.18182373046875,
+     "replicate_error": 0.0004190961903983236,
+     "fraction_of_oba": 0.9918325304589389
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.1701812744140625,
+     "replicate_error": 0.00027113884954707123,
+     "fraction_of_oba": 0.9283239520148159
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.13513565063476562,
+     "replicate_error": 0.00023774879470858797,
+     "fraction_of_oba": 0.7371531426549999
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.09565162658691406,
+     "replicate_error": 0.000102424207197567,
+     "fraction_of_oba": 0.5217712484263315
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.09565162658691406,
+     "replicate_error": 0.000102424207197567,
+     "fraction_of_oba": 0.5217712484263315
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.05639839172363281,
+     "replicate_error": 0.0001233107406272503,
+     "fraction_of_oba": 0.3076482889931643
+    }
+   }
+  },
+  "lens_1_only/200": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2840156555175781,
+     "replicate_error": 0.0005596175190517922,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.2059040069580078,
+     "replicate_error": 0.0006154355267148132,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.20546722412109375,
+     "replicate_error": 0.0006444016239556481,
+     "fraction_of_oba": 0.9978787064741137
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.2036914825439453,
+     "replicate_error": 0.0006797684562704922,
+     "fraction_of_oba": 0.9892545830129779
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.184051513671875,
+     "replicate_error": 0.0005793402058409825,
+     "fraction_of_oba": 0.8938704806721444
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.13954925537109375,
+     "replicate_error": 0.0005840516205837947,
+     "fraction_of_oba": 0.6777393865849027
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.1032562255859375,
+     "replicate_error": 0.0006499405330688739,
+     "fraction_of_oba": 0.5014774948357156
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.1032562255859375,
+     "replicate_error": 0.0006499405330688739,
+     "fraction_of_oba": 0.5014774948357156
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.06154632568359375,
+     "replicate_error": 0.000379033255020264,
+     "fraction_of_oba": 0.2989078580493363
+    }
+   }
+  },
+  "lens_1_only/400": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2914924621582031,
+     "replicate_error": 0.00037589126915776145,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.18716812133789062,
+     "replicate_error": 0.00039631871307898437,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.18662071228027344,
+     "replicate_error": 0.00037644413725364815,
+     "fraction_of_oba": 0.997075308264547
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.18459510803222656,
+     "replicate_error": 0.00034286150147480035,
+     "fraction_of_oba": 0.9862529297870172
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.1601123809814453,
+     "replicate_error": 0.0003527495066731668,
+     "fraction_of_oba": 0.8554468562111485
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.1175537109375,
+     "replicate_error": 0.0003410262548618623,
+     "fraction_of_oba": 0.6280648119841027
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.09314537048339844,
+     "replicate_error": 0.0003651813099428295,
+     "fraction_of_oba": 0.49765617038622234
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.09314537048339844,
+     "replicate_error": 0.0003651813099428295,
+     "fraction_of_oba": 0.49765617038622234
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.05748176574707031,
+     "replicate_error": 0.0001888275146484375,
+     "fraction_of_oba": 0.30711301334963825
+    }
+   }
+  },
+  "lens_1_only/600": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2897529602050781,
+     "replicate_error": 0.00017211289541038305,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.1594562530517578,
+     "replicate_error": 0.0003769720690213253,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.15888023376464844,
+     "replicate_error": 0.00037533435582986157,
+     "fraction_of_oba": 0.9963876030191027
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.1565876007080078,
+     "replicate_error": 0.00038796771492511446,
+     "fraction_of_oba": 0.9820097845719549
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.1298046112060547,
+     "replicate_error": 0.00038279462254796944,
+     "fraction_of_oba": 0.8140452865396347
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.09224128723144531,
+     "replicate_error": 0.000287756903702091,
+     "fraction_of_oba": 0.5784739416992619
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.07740020751953125,
+     "replicate_error": 0.00031549183850304157,
+     "fraction_of_oba": 0.4854008923338238
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.07740020751953125,
+     "replicate_error": 0.00031549183850304157,
+     "fraction_of_oba": 0.4854008923338238
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.04918861389160156,
+     "replicate_error": 0.00026792421533323806,
+     "fraction_of_oba": 0.30847717132570185
+    }
+   }
+  },
+  "lens_1_only/800": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.28372955322265625,
+     "replicate_error": 0.00019662041634418656,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.13319969177246094,
+     "replicate_error": 0.0003489197053468379,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.1325664520263672,
+     "replicate_error": 0.0003298389853035533,
+     "fraction_of_oba": 0.9952459368511491
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.13004493713378906,
+     "replicate_error": 0.0002883799279951956,
+     "fraction_of_oba": 0.9763156010596405
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.10295295715332031,
+     "replicate_error": 7.125591733391458e-05,
+     "fraction_of_oba": 0.7729218873057923
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.07070159912109375,
+     "replicate_error": 0.00026386751169730225,
+     "fraction_of_oba": 0.530794014462662
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.06152915954589844,
+     "replicate_error": 0.00020659030641634085,
+     "fraction_of_oba": 0.46193169614090357
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.06152915954589844,
+     "replicate_error": 0.00020659030641634085,
+     "fraction_of_oba": 0.46193169614090357
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.04067420959472656,
+     "replicate_error": 0.00010504279947673312,
+     "fraction_of_oba": 0.305362640509773
+    }
+   }
+  },
+  "lens_1_only/1000": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.27448272705078125,
+     "replicate_error": 0.0010023439186212007,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.10903167724609375,
+     "replicate_error": 0.000469781168581087,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.108367919921875,
+     "replicate_error": 0.0004912919368914083,
+     "fraction_of_oba": 0.9939122524665873
+    },
+    "Lens 1": {
+     "fraction_of_emitted": 0.10567283630371094,
+     "replicate_error": 0.00043931860763485444,
+     "fraction_of_oba": 0.9691938982576447
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.08051681518554688,
+     "replicate_error": 0.00033066333390253456,
+     "fraction_of_oba": 0.7384717654467847
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.05368804931640625,
+     "replicate_error": 0.00027308188315406545,
+     "fraction_of_oba": 0.4924078091106291
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.04803657531738281,
+     "replicate_error": 0.0002319840953455812,
+     "fraction_of_oba": 0.44057448743964733
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.04803657531738281,
+     "replicate_error": 0.0002319840953455812,
+     "fraction_of_oba": 0.44057448743964733
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.03292274475097656,
+     "replicate_error": 0.00027409911649703596,
+     "fraction_of_oba": 0.3019557763627458
+    }
+   }
+  },
+  "no_lenses/0": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2325725555419922,
+     "replicate_error": 0.0003699453338848699,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.1833209991455078,
+     "replicate_error": 0.000409914323343732,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.18305206298828125,
+     "replicate_error": 0.00038497585114199946,
+     "fraction_of_oba": 0.9985329768085482
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.05391120910644531,
+     "replicate_error": 0.00013499124358536146,
+     "fraction_of_oba": 0.2940809255771852
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.026422500610351562,
+     "replicate_error": 0.00014827923405001778,
+     "fraction_of_oba": 0.14413242745518295
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.02625274658203125,
+     "replicate_error": 0.00014908261197110024,
+     "fraction_of_oba": 0.1432064340932028
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.02625274658203125,
+     "replicate_error": 0.00014908261197110024,
+     "fraction_of_oba": 0.1432064340932028
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.016170501708984375,
+     "replicate_error": 9.398410793117462e-05,
+     "fraction_of_oba": 0.08820867104345927
+    }
+   }
+  },
+  "no_lenses/200": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2840156555175781,
+     "replicate_error": 0.0005596175190517922,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.2059040069580078,
+     "replicate_error": 0.0006154355267148132,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.20546722412109375,
+     "replicate_error": 0.0006444016239556481,
+     "fraction_of_oba": 0.9978787064741137
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.06154823303222656,
+     "replicate_error": 0.00034541271009877076,
+     "fraction_of_oba": 0.29891712133984233
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.03132820129394531,
+     "replicate_error": 0.00012436829671645262,
+     "fraction_of_oba": 0.15214954656192972
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.03090667724609375,
+     "replicate_error": 9.670589875199149e-05,
+     "fraction_of_oba": 0.1501023593600919
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.03090667724609375,
+     "replicate_error": 9.670589875199149e-05,
+     "fraction_of_oba": 0.1501023593600919
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.019451141357421875,
+     "replicate_error": 8.406771177198077e-05,
+     "fraction_of_oba": 0.09446703658073421
+    }
+   }
+  },
+  "no_lenses/400": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2914924621582031,
+     "replicate_error": 0.00037589126915776145,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.18716812133789062,
+     "replicate_error": 0.00039631871307898437,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.18662071228027344,
+     "replicate_error": 0.00037644413725364815,
+     "fraction_of_oba": 0.997075308264547
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.04825782775878906,
+     "replicate_error": 0.0001391667579178085,
+     "fraction_of_oba": 0.25783144807907876
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.025726318359375,
+     "replicate_error": 0.00017266158711338843,
+     "fraction_of_oba": 0.13745032100275145
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.02513885498046875,
+     "replicate_error": 0.0001677888712891305,
+     "fraction_of_oba": 0.13431162743299704
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.02513885498046875,
+     "replicate_error": 0.0001677888712891305,
+     "fraction_of_oba": 0.13431162743299704
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.015811920166015625,
+     "replicate_error": 0.00018627027820571922,
+     "fraction_of_oba": 0.08447977173137675
+    }
+   }
+  },
+  "no_lenses/600": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.2897529602050781,
+     "replicate_error": 0.00017211289541038305,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.1594562530517578,
+     "replicate_error": 0.0003769720690213253,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.15888023376464844,
+     "replicate_error": 0.00037533435582986157,
+     "fraction_of_oba": 0.9963876030191027
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.0303802490234375,
+     "replicate_error": 0.00035369190629679434,
+     "fraction_of_oba": 0.19052403679381827
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.0160980224609375,
+     "replicate_error": 0.00017127948242678565,
+     "fraction_of_oba": 0.1009557301946149
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.015611648559570312,
+     "replicate_error": 0.00015673950007668883,
+     "fraction_of_oba": 0.09790552744584395
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.015611648559570312,
+     "replicate_error": 0.00015673950007668883,
+     "fraction_of_oba": 0.09790552744584395
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.009969711303710938,
+     "replicate_error": 0.00015294906468887634,
+     "fraction_of_oba": 0.06252317556010095
+    }
+   }
+  },
+  "no_lenses/800": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.28372955322265625,
+     "replicate_error": 0.00019662041634418656,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.13319969177246094,
+     "replicate_error": 0.0003489197053468379,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.1325664520263672,
+     "replicate_error": 0.0003298389853035533,
+     "fraction_of_oba": 0.9952459368511491
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.018024444580078125,
+     "replicate_error": 9.24752697528926e-05,
+     "fraction_of_oba": 0.1353189661344598
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.00946044921875,
+     "replicate_error": 5.294968366917169e-05,
+     "fraction_of_oba": 0.07102455788644663
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.009065628051757812,
+     "replicate_error": 6.995056465489292e-05,
+     "fraction_of_oba": 0.06806042815207275
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.009065628051757812,
+     "replicate_error": 6.995056465489292e-05,
+     "fraction_of_oba": 0.06806042815207275
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.0056781768798828125,
+     "replicate_error": 9.53610735999072e-05,
+     "fraction_of_oba": 0.04262905419918379
+    }
+   }
+  },
+  "no_lenses/1000": {
+   "photons": 524288,
+   "replicates": 4,
+   "places": {
+    "OFA": {
+     "fraction_of_emitted": 0.27448272705078125,
+     "replicate_error": 0.0010023439186212007,
+     "fraction_of_oba": NaN
+    },
+    "OBA": {
+     "fraction_of_emitted": 0.10903167724609375,
+     "replicate_error": 0.000469781168581087,
+     "fraction_of_oba": 1.0
+    },
+    "Dichroic": {
+     "fraction_of_emitted": 0.108367919921875,
+     "replicate_error": 0.0004912919368914083,
+     "fraction_of_oba": 0.9939122524665873
+    },
+    "H7422 window": {
+     "fraction_of_emitted": 0.010509490966796875,
+     "replicate_error": 0.00010481744128443974,
+     "fraction_of_oba": 0.0963893359457001
+    },
+    "Bore stop (window end)": {
+     "fraction_of_emitted": 0.0054225921630859375,
+     "replicate_error": 8.324872147672728e-05,
+     "fraction_of_oba": 0.04973409838359807
+    },
+    "Bore stop (PMT end)": {
+     "fraction_of_emitted": 0.0051727294921875,
+     "replicate_error": 8.398111839781885e-05,
+     "fraction_of_oba": 0.0474424462948709
+    },
+    "Image plane": {
+     "fraction_of_emitted": 0.0051727294921875,
+     "replicate_error": 8.398111839781885e-05,
+     "fraction_of_oba": 0.0474424462948709
+    },
+    "Detector": {
+     "fraction_of_emitted": 0.00321197509765625,
+     "replicate_error": 8.546965218508941e-05,
+     "fraction_of_oba": 0.02945910013295081
+    }
+   }
+  }
+ }
+}

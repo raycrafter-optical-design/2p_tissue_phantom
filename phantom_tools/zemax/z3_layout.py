@@ -27,11 +27,13 @@ from phantom_tools.zemax import scatter_layout as z1_layout
 REPOSITORY_ROOT = z1_layout.REPOSITORY_ROOT
 Z3_FOLDER = z1_layout.RUNS_FOLDER / "z3_end_to_end"
 GEOMETRY_FILE = Z3_FOLDER / "geometry.json"
+SQUARE_GEOMETRY_FILE = Z3_FOLDER / "geometry_square.json"  # the designs with the square cathode
 RAYCRAFTER_RESULTS = REPOSITORY_ROOT / "reproduction" / "results" / "zinter_levene_full.json"
 # The runs of the designs with the disc photocathode, but for HC125
 RAYCRAFTER_DISC_RESULTS = RAYCRAFTER_RESULTS.with_name("sensitivity_fig6c_full.json")
 # RayCrafter's WP5 set-up run in Zemax's mode (fresnel=False) by ``compare_z3`` at every point
 RAYCRAFTER_NO_FRESNEL = Z3_FOLDER / "raycrafter_no_fresnel.json"
+RAYCRAFTER_NO_FRESNEL_SQUARE = Z3_FOLDER / "raycrafter_no_fresnel_square.json"
 OUTPUT_FOLDER = z1_layout.OUTPUT_FOLDER
 
 # --- the grid (plan WP6 Z3) ----------------------------------------------------------------------
@@ -51,6 +53,16 @@ CONFIGURATIONS = {
     "no_lenses": "16 No lenses, Ø5 disc cathode (sensitivity)",
 }
 DEFAULT_CONFIGURATIONS = ("optimised", "lens_2_only")  # the plan's minimum
+# The same layouts with the paper's 5 x 5 mm photocathode, the primary designs since #110
+# (``--cathode square``). HC125 is not here: its module has its own round Ø21 photocathode
+SQUARE_CONFIGURATIONS = {
+    "optimised": "0 Optimised (paper)",
+    "lens_2_only": "1 Lens 2 only",
+    "lens_1_only": "3 Lens 1 only",
+    "no_lenses": "4 No lenses",
+}
+CATHODES = ("round", "square")
+DEFAULT_CATHODE = "round"  # what every set without "square" in its name was traced with
 FULL_RAY_COUNT = z1_layout.FULL_RAY_COUNT
 QUICK_RAY_COUNT = 50_000
 QUICK_DEPTHS_UM = (0, 1000)
@@ -60,6 +72,9 @@ MODE = "no_fresnel"  # see log.md (2026-12-08, Z3): the objective is geometric i
 # The absorbing plane at the image plane: wide enough to end every ray going forwards (at 207 mm
 # behind the OBA it catches rays up to about 68 degrees off the axis), so no ray leaves the scene
 PHOTOCATHODE_HALF_WIDTH_MM = 500.0
+# With the square photocathode the detector on the image plane is the 5 x 5 mm square itself, and
+# this plane lies behind it, clear of it so that the two are not coincident
+BACKSTOP_GAP_MM = 1.0
 
 # The places, in the order of the light, with the RayCrafter WP5 key of each (results JSON)
 PLACES = (
@@ -90,19 +105,47 @@ class GridPoint:
         return f"{self.configuration}/depth_{self.depth_um:04d}um"
 
 
-def grid_points(configurations=DEFAULT_CONFIGURATIONS, depths_um=DEPTHS_UM) -> list[GridPoint]:
-    """Every run, configuration by configuration, shallow first.
+def configurations_with(cathode: str) -> dict[str, str]:
+    """The configurations that have this photocathode ("round" or "square"), with their designs."""
+    return SQUARE_CONFIGURATIONS if cathode == "square" else CONFIGURATIONS
+
+
+def default_configurations(cathode: str) -> tuple[str, ...]:
+    """What is run when no configuration is named: the plan's minimum, or all four squares."""
+    return tuple(SQUARE_CONFIGURATIONS) if cathode == "square" else DEFAULT_CONFIGURATIONS
+
+
+def geometry_file(cathode: str) -> Path:
+    """The scene's geometry for this photocathode."""
+    return SQUARE_GEOMETRY_FILE if cathode == "square" else GEOMETRY_FILE
+
+
+def raycrafter_file(cathode: str) -> Path:
+    """RayCrafter's values in Zemax's mode for this photocathode."""
+    return RAYCRAFTER_NO_FRESNEL_SQUARE if cathode == "square" else RAYCRAFTER_NO_FRESNEL
+
+
+def grid_points(
+    configurations=None, depths_um=DEPTHS_UM, cathode: str = DEFAULT_CATHODE
+) -> list[GridPoint]:
+    """Every run, configuration by configuration, shallow first (default: ``default_configurations``).
 
     Raises
     ------
     ValueError
-        If a configuration is unknown or a depth is negative.
+        If a configuration is unknown or has no such photocathode, or a depth is negative.
     """
+    if configurations is None:
+        configurations = default_configurations(cathode)
+    available = configurations_with(cathode)
     for name in configurations:
-        if name not in CONFIGURATIONS:
+        if name in CONFIGURATIONS and name not in available:
             raise ValueError(
-                f"unknown configuration {name!r}; choose from {sorted(CONFIGURATIONS)}"
+                f"{name} has no {cathode} photocathode (its module has its own round one, already "
+                f"traced in the set 'full'); choose from {sorted(available)}"
             )
+        if name not in available:
+            raise ValueError(f"unknown configuration {name!r}; choose from {sorted(available)}")
     if any(depth < 0 for depth in depths_um):
         raise ValueError("depths must not be negative")
     return [GridPoint(name, int(depth)) for name in configurations for depth in depths_um]
@@ -117,11 +160,24 @@ def use_scattering_length(nominal_um: int) -> None:
     SCATTERING_LENGTH_UM = SCATTERING_LENGTHS_UM[nominal_um]
 
 
-def set_name(ray_count: int, quick: bool, nominal_l_s_um: int = DEFAULT_NOMINAL_L_S) -> str:
-    """``quick``, ``full`` (5e5 rays) or ``rays<N>``; for another phantom than l_s 100, with
-    ``_ls50`` or ``_ls75`` added, so that its output has a set of its own."""
+def set_name(
+    ray_count: int,
+    quick: bool,
+    nominal_l_s_um: int = DEFAULT_NOMINAL_L_S,
+    cathode: str = DEFAULT_CATHODE,
+) -> str:
+    """``quick``, ``full`` (5e5 rays) or ``rays<N>``; with ``_square`` added for the square
+    photocathode and ``_ls50`` or ``_ls75`` for another phantom than l_s 100, so that each has a
+    set of its own."""
     name = z1_layout.set_name(ray_count, quick)
+    if cathode != DEFAULT_CATHODE:
+        name = f"{name}_{cathode}"
     return name if nominal_l_s_um == DEFAULT_NOMINAL_L_S else f"{name}_ls{nominal_l_s_um}"
+
+
+def cathode_of_set(run_set: str) -> str:
+    """The photocathode of a set, from its name (``set_name``)."""
+    return "square" if "square" in run_set.split("_") else DEFAULT_CATHODE
 
 
 def set_folder(run_set: str, root: Path = Z3_FOLDER) -> Path:
