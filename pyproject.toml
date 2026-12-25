@@ -31,6 +31,7 @@ dev = [
 compare-sample = "phantom_tools.zemax.compare_sample:main"
 compare-sequential = "phantom_tools.zemax.compare_sequential:main"
 compare-z3 = "phantom_tools.zemax.compare_z3:main"
+z3-rim-light = "phantom_tools.zemax.z3_rim_light_layouts:main"
 
 [build-system]
 requires = ["setuptools>=77"]
