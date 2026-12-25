@@ -19,7 +19,8 @@ Layout along the axis (mm, light left to right), the path unfolded as in the pap
 - the Olympus part (PR #44: Ø17.1 back aperture at the rear vertex, the stop and the OBA);
 - behind the OBA, per configuration (``CONFIGURATIONS``): the dichroic as a clear aperture
   (Ø38, or Ø23), Lens 1, Lens 2, the H7422 recess (window and bore stops) and the photocathode
-  as a round detector on the image plane (square in some sensitivity designs, #98).
+  as a detector on the image plane: the paper's 5 x 5 mm square (Rob, 2026-12-24, #110), or in
+  designs 13-16, 19 and 29-34 the datasheet's Ø5 disc; the HC125's is round.
 """
 
 from __future__ import annotations
@@ -94,8 +95,10 @@ COVERSLIP_LABEL = "Coverslip (0.1 mm N-BK7)"
 SECOND_APERTURE_LABEL = "Second aperture (Lens 2 position, assumed)"
 CATHODE_APERTURE_LABEL = "Second aperture (at the photocathode, assumed)"
 
-# The paper's H7422P-40mod photocathode is "(5 mm x 5 mm)" (section 2.2); the datasheet's is Ø5
+# The paper's H7422P-40mod photocathode is "(5 mm x 5 mm)" (section 2.2), the primary designs'
+# (Rob, 2026-12-24); the datasheet's is Ø5, the disc of the sensitivity designs
 PAPER_CATHODE_SIDE_MM = 5.0
+DATASHEET_CATHODE_DIAMETER_MM = 5.0
 # HC125 "using 23 mm clear apertures" (section 3.1): where the further ones sit is not stated
 HC125_APERTURE_DIAMETER_MM = 23.0
 CATHODE_APERTURE_GAP_MM = 1.0  # assumed: "just in front of" the photocathode
@@ -121,10 +124,10 @@ class Configuration:
     # first, rear principal plane f = 30 mm in front of the cathode), "alone_plano_first" (plano
     # first, the same), "alone_f1" and "alone_f1_plano_first" (the same two with Lens 1's 80 mm)
     lens_2: str
-    photocathode_diameter_mm: float
+    photocathode_diameter_mm: float  # a round photocathode's; 0 with a square one
     recess: bool  # the H7422 window and bore stops in front of the photocathode
     note: str
-    photocathode_side_mm: float = 0.0  # a square photocathode of this side; 0: round
+    photocathode_side_mm: float = 0.0  # a square photocathode's; 0 with a round one
     second_aperture: bool = False  # a further Ø23 aperture at the Optimised path's Lens 2 position
     cathode_aperture: bool = False  # a further Ø23 aperture just in front of the photocathode
     dichroic_2_mm: float = 0.0  # Dichroic 2's Ø23 clear aperture this far from the OBA; 0: none
@@ -144,95 +147,109 @@ LENS_2_PLACES = {
 
 
 CONFIGURATIONS = (
+    # The primary designs, one per Fig. 6c curve: the H7422's photocathode is the paper's square
     Configuration(
-        "0 Optimised (paper)", "Optimised", 38.0, True, "optimised", 5.0, True,
+        "0 Optimised (paper)", "Optimised", 38.0, True, "optimised", 0.0, True,
         "Lens 1 + Lens 2 + H7422 (recess modelled geometrically, #28/#30)",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "1 Lens 2 only", "Lens 2 only", 38.0, False, "alone", 5.0, True,
+        "1 Lens 2 only", "Lens 2 only", 38.0, False, "alone", 0.0, True,
         "LA1805 with its rear principal plane 30 mm in front of the photocathode (assumed); "
         "Ø38 aperture (assumed)",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
         "2 HC125", "HC125", 23.0, False, "", 21.0, False,
         "HC125-02, Ø21 photocathode, no lenses, Ø23 aperture; no recess geometry is known for it",
     ),
     Configuration(
-        "3 Lens 1 only", "Lens 1 only", 38.0, True, "", 5.0, True,
+        "3 Lens 1 only", "Lens 1 only", 38.0, True, "", 0.0, True,
         "Lens 1 + H7422; Ø38 aperture (assumed)",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "4 No lenses", "No lenses", 38.0, False, "", 5.0, True, "H7422 alone; Ø38 aperture (assumed)"
+        "4 No lenses", "No lenses", 38.0, False, "", 0.0, True,
+        "H7422 alone; Ø38 aperture (assumed)",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "5 Lens 2 only, Ø23 aperture (sensitivity)", "Lens 2 only", 23.0, False, "alone", 5.0, True,
+        "5 Lens 2 only, Ø23 aperture (sensitivity)", "Lens 2 only", 23.0, False, "alone", 0.0, True,
         "Aperture sensitivity: as 1 with the Ø23 aperture",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "6 Lens 1 only, Ø23 aperture (sensitivity)", "Lens 1 only", 23.0, True, "", 5.0, True,
+        "6 Lens 1 only, Ø23 aperture (sensitivity)", "Lens 1 only", 23.0, True, "", 0.0, True,
         "Aperture sensitivity: as 3 with the Ø23 aperture",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "7 No lenses, Ø23 aperture (sensitivity)", "No lenses", 23.0, False, "", 5.0, True,
+        "7 No lenses, Ø23 aperture (sensitivity)", "No lenses", 23.0, False, "", 0.0, True,
         "Aperture sensitivity: as 4 with the Ø23 aperture",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "8 Optimised, bare Ø5 cathode (sensitivity)", "Optimised", 38.0, True, "optimised", 5.0,
+        "8 Optimised, bare cathode (sensitivity)", "Optimised", 38.0, True, "optimised", 0.0,
         False, "Detector sensitivity: as 0 with no recess",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "9 Lens 2 only, bare Ø5 cathode (sensitivity)", "Lens 2 only", 38.0, False, "alone", 5.0,
+        "9 Lens 2 only, bare cathode (sensitivity)", "Lens 2 only", 38.0, False, "alone", 0.0,
         False, "Detector sensitivity: as 1 with no recess",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "10 Lens 1 only, bare Ø5 cathode (sensitivity)", "Lens 1 only", 38.0, True, "", 5.0,
+        "10 Lens 1 only, bare cathode (sensitivity)", "Lens 1 only", 38.0, True, "", 0.0,
         False, "Detector sensitivity: as 3 with no recess",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "11 No lenses, bare Ø5 cathode (sensitivity)", "No lenses", 38.0, False, "", 5.0, False,
+        "11 No lenses, bare cathode (sensitivity)", "No lenses", 38.0, False, "", 0.0, False,
         "Detector sensitivity: as 4 with no recess",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
         "12 Lens 2 only, plano first (sensitivity)", "Lens 2 only", 38.0, False,
-        "alone_plano_first", 5.0, True,
+        "alone_plano_first", 0.0, True,
         "Orientation sensitivity: as 1 with the LA1805 plano face first, its rear principal plane "
         "(the convex vertex) 30 mm in front of the photocathode (the paper does not say)",
-    ),
-    # Sensitivity designs of issue #98 (``reproduction/sensitivity_fig6c.py``)
-    Configuration(
-        "13 Optimised, 5 x 5 mm cathode (sensitivity)", "Optimised", 38.0, True, "optimised", 5.0,
-        True, "H1 (#98): as 0 with the paper's square cathode",
         photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
+    # Sensitivity designs of issue #98 (``reproduction/sensitivity_fig6c.py``). 13-16 are the primary
+    # designs with the datasheet's disc (they were primary until 2026-12-24, #110; the Zemax
+    # comparisons Z2 and Z3 trace them)
     Configuration(
-        "14 Lens 2 only, 5 x 5 mm cathode (sensitivity)", "Lens 2 only", 38.0, False, "alone", 5.0,
-        True, "H1 (#98): as 1 with the paper's square cathode",
-        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
+        "13 Optimised, Ø5 disc cathode (sensitivity)", "Optimised", 38.0, True, "optimised",
+        DATASHEET_CATHODE_DIAMETER_MM, True, "H1 (#98): as 0 with the datasheet's round cathode",
     ),
     Configuration(
-        "15 Lens 1 only, 5 x 5 mm cathode (sensitivity)", "Lens 1 only", 38.0, True, "", 5.0, True,
-        "H1 (#98): as 3 with the paper's square cathode",
-        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
+        "14 Lens 2 only, Ø5 disc cathode (sensitivity)", "Lens 2 only", 38.0, False, "alone",
+        DATASHEET_CATHODE_DIAMETER_MM, True, "H1 (#98): as 1 with the datasheet's round cathode",
     ),
     Configuration(
-        "16 No lenses, 5 x 5 mm cathode (sensitivity)", "No lenses", 38.0, False, "", 5.0, True,
-        "H1 (#98): as 4 with the paper's square cathode",
-        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
+        "15 Lens 1 only, Ø5 disc cathode (sensitivity)", "Lens 1 only", 38.0, True, "",
+        DATASHEET_CATHODE_DIAMETER_MM, True, "H1 (#98): as 3 with the datasheet's round cathode",
+    ),
+    Configuration(
+        "16 No lenses, Ø5 disc cathode (sensitivity)", "No lenses", 38.0, False, "",
+        DATASHEET_CATHODE_DIAMETER_MM, True, "H1 (#98): as 4 with the datasheet's round cathode",
     ),
     Configuration(
         "17 Lens 2 only, 80 mm before the cathode (sensitivity)", "Lens 2 only", 38.0, False,
-        "alone_f1", 5.0, True,
+        "alone_f1", 0.0, True,
         "H2 (#98): as 1 with 'f1' read as Lens 1's focal length: the LA1805's rear principal plane "
         "80 mm in front of the photocathode",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
         "18 Lens 2 only, 80 mm, plano first (sensitivity)", "Lens 2 only", 38.0, False,
-        "alone_f1_plano_first", 5.0, True, "H2 (#98): as 17 with the plano face first",
+        "alone_f1_plano_first", 0.0, True, "H2 (#98): as 17 with the plano face first",
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
     ),
     Configuration(
-        "19 Lens 2 only, plano first, 5 x 5 mm cathode (sensitivity)", "Lens 2 only", 38.0, False,
-        "alone_plano_first", 5.0, True, "H1 (#98): as 12 with the paper's square cathode",
-        photocathode_side_mm=PAPER_CATHODE_SIDE_MM,
+        "19 Lens 2 only, plano first, Ø5 disc cathode (sensitivity)", "Lens 2 only", 38.0, False,
+        "alone_plano_first", DATASHEET_CATHODE_DIAMETER_MM, True,
+        "H1 (#98): as 12 with the datasheet's round cathode",
     ),
     Configuration(
         "20 HC125, second Ø23 at the Lens 2 position (sensitivity)", "HC125", 23.0, False, "",
@@ -252,16 +269,16 @@ CONFIGURATIONS = (
     *(
         Configuration(
             f"{first + offset} {curve}, Dichroic 2 at {place:g} mm{cathode} (sensitivity)",
-            curve, 38.0, True, lens_2, 5.0, True,
+            curve, 38.0, True, lens_2, diameter, True,
             f"H6 (#98): Dichroic 2 as a Ø23 clear aperture {place:g} mm from the OBA (inferred "
             "from the paper's Fig. 3b; its place is not stated)",
             photocathode_side_mm=side, dichroic_2_mm=place,
         )
-        for first, curve, lens_2, cathode, side in (
-            (23, "Optimised", "optimised", "", 0.0),
-            (26, "Lens 1 only", "", "", 0.0),
-            (29, "Optimised", "optimised", ", square", PAPER_CATHODE_SIDE_MM),
-            (32, "Lens 1 only", "", ", square", PAPER_CATHODE_SIDE_MM),
+        for first, curve, lens_2, cathode, diameter, side in (
+            (23, "Optimised", "optimised", "", 0.0, PAPER_CATHODE_SIDE_MM),
+            (26, "Lens 1 only", "", "", 0.0, PAPER_CATHODE_SIDE_MM),
+            (29, "Optimised", "optimised", ", disc", DATASHEET_CATHODE_DIAMETER_MM, 0.0),
+            (32, "Lens 1 only", "", ", disc", DATASHEET_CATHODE_DIAMETER_MM, 0.0),
         )
         for offset, place in enumerate(DICHROIC_2_PLACES_MM)
     ),
@@ -272,9 +289,9 @@ CONFIGURATIONS = (
     ),
     Configuration(
         "36 Lens 2 only, as close to the OBA as fits (sensitivity)", "Lens 2 only", 38.0, False,
-        "alone", 5.0, True, "H7 (#98): as 1 with the lens starting 79.96 mm from the OBA, where "
+        "alone", 0.0, True, "H7 (#98): as 1 with the lens starting 79.96 mm from the OBA, where "
         "Lens 1 starts, and the H7422 the same distance behind it",
-        closest_to_oba=True,
+        photocathode_side_mm=PAPER_CATHODE_SIDE_MM, closest_to_oba=True,
     ),
 )  # fmt: skip
 

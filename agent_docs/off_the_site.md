@@ -13,9 +13,10 @@ Every table is in `reproduction/README.md` (written by `reproduce_zinter_levene.
 |---|---|---|
 | Patent working distance behind the coverslip, instead of in focus at every depth | README "Full run: variant patent WD"; `results/zinter_levene_full_patent_wd.json`; plots `full_patent_wd_*` | #45, #29 |
 | No refocusing with depth (quick run only) | README "Sensitivity: no refocusing"; `results/zinter_levene_quick_fixed_focus.json` | #45 |
-| Square 5 × 5 mm photocathode against the Ø5 disc | README "Every check by cause"; `results/findings.json`; plot `sensitivity_fig6c_h1_cathode.png` | #98 |
+| Ø5 disc photocathode against the primary 5 × 5 mm square (designs 13-16, 19, 29-34, #110) | README "Every check by cause"; `results/findings.json`; plot `sensitivity_fig6c_h1_cathode.png` | #98 |
 | Lens 2 turned round, "f1" read as 80 mm, HC125 apertures, focus scans, footprints | `sensitivity_fig6c.py`, `results/sensitivity_fig6c*.json`, plots `sensitivity_fig6c_*` | #98 |
 | Dichroic 2 at three assumed places | `results/findings.json`, plot `sensitivity_fig6c_h6_dichroic_2.png` | #98, #101 |
+| No surface losses: the verdict run until #110 | README "Sensitivity: no surface losses"; `acceptance.no_loss_rows`; the dashed lines of the `*_fig_*` plots | #99, #110 |
 | A bare fused-silica window on the detector (assumed, not stated by the paper) | `coating_effects.py`, README coatings tables | #99 |
 | Objective coated on its outer faces only | `coatings_stated.json`, `coating_effects.py` | #99 |
 | Objective transmission from Evident's published curve | `objective_transmission_independent.json`, `acceptance.independent_rows` | #73 |
@@ -38,6 +39,11 @@ were listed on the old "Assumptions and log" page:
 - The objective front aperture (OFA) is a Ø4.4 mm disc at the front vertex, a stand-in for the
   front surface's clear diameter.
 - The H7422's 22° is a half-angle, modelled as the bore geometry (#30).
+- The H7422's photocathode is the paper's 5 × 5 mm square (Rob); the datasheet's Ø5 mm disc is a
+  sensitivity run (log: "The 5 x 5 mm square photocathode is the primary one").
+- The paper's coatings are in the verdict, at normal incidence. That every air-glass face of the
+  objective is coated is this reproduction's reading (log: "The stated coatings go into the
+  primary model").
 - The H7422 window is assumed 1 mm fused silica; the paper does not say.
 - N-BK7 coverslip absorption (about 2e-4 per mm) is in Zemax, not in RayCrafter's Stage A.
 - OpticStudio caps a ray at 4000 intersections; no ray reached it in Z0's deepest test.

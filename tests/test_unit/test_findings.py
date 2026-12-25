@@ -14,14 +14,13 @@ def committed():
     return json.loads(findings.FINDINGS_FILE.read_text(encoding="utf-8"))
 
 
-def _tables(verdict: bool, stated: bool, assumed: bool) -> dict:
+def _tables(verdict: bool, dichroic_2: bool, assumed: bool) -> dict:
     """One made-up check's verdicts, under one focus setting."""
     row = lambda passed: {"passed": passed}  # noqa: E731
     return {
         findings.VERDICT_VARIANT: {"check": row(verdict)},
-        findings.STATED_VARIANT: {"check": row(stated)},
         "square_window": {"check": row(assumed)},
-        **{key: {"check": row(stated)} for key in findings.DICHROIC_2_VARIANTS},
+        **{key: {"check": row(dichroic_2)} for key in findings.DICHROIC_2_VARIANTS},
     }
 
 
@@ -80,12 +79,21 @@ def test_fig_5b_rows_quote_their_own_digitised_value(committed):
     assert "Ø23" in rows[findings.FIG_5B_TRACED]["evidence"]  # what the clear rims get wrong
 
 
-def test_what_rests_on_our_reading_of_the_coatings(committed):
+def test_what_rests_on_the_reading_of_the_coatings(committed):
     resting = [e for e in committed["findings"] if e["rests_on_every_face_coated"]]
-    assert len(resting) == committed["explained_resting_on_every_face_coated"] == 7
-    assert all("our reading" in e["evidence"] for e in resting)
-    assert committed["outer_faces"]["fails_disc"] == 17
-    assert "7 of the 8" in findings.coatings_condition(committed)
+    assert len(resting) == committed["passing_resting_on_every_face_coated"] == 8
+    assert all(e["category"] == findings.PASSES for e in resting)
+    assert committed["outer_faces"]["fails_square"] == 17
+    text = findings.coatings_condition(committed)
+    assert "8 of the 21" in text and "this reproduction's reading" in text
+
+
+def test_the_lens_turned_round_has_the_verdicts_losses(committed):
+    """Not the closest run, which has no surface losses."""
+    turned = committed["lens_2_turned"]
+    closest = committed["closest_runs"]["Fig. 6c Lens 2 only"]
+    assert not turned["passed"]
+    assert abs(turned["worst_difference_points"]) > abs(closest["worst_difference_points"])
 
 
 def test_every_failing_category_says_fails(committed):
@@ -107,7 +115,7 @@ def test_readme_block_regenerates_from_the_committed_json(committed):
 
 def test_page_tables_name_the_assumed_window(committed):
     html = reproduction_findings.cathode_table(committed, "in_focus")
-    assert "our assumption" in html and "(the verdict)" in html
+    assert "assumed here" in html and "(the verdict)" in html
     assert "(the verdict)" not in reproduction_findings.cathode_table(committed, "patent_wd")
 
 

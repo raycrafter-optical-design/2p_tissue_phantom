@@ -28,7 +28,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from reproduction import acceptance  # noqa: E402
 from reproduction.plots import (  # noqa: E402
     FAIL_COLOUR,
-    OURS,
+    MODEL,
     PAPER,
     PASS_COLOUR,
     point_ranges,
@@ -80,8 +80,8 @@ def _style(axes) -> None:
 
 
 def _model(axes, x, values, errors) -> None:
-    axes.fill_between(x, values - errors, values + errors, color=OURS, alpha=0.25, linewidth=0)
-    axes.plot(x, values, color=OURS, linewidth=2.2, solid_capstyle="round")
+    axes.fill_between(x, values - errors, values + errors, color=MODEL, alpha=0.25, linewidth=0)
+    axes.plot(x, values, color=MODEL, linewidth=2.2, solid_capstyle="round")
 
 
 def _paper(axes, points: list[dict]) -> None:
@@ -155,7 +155,7 @@ def _figure(rows: int, columns: int, height: float, heading_lines: int):
 def _legend(figure) -> None:
     figure.legend(
         handles=[
-            Line2D([], [], color=OURS, linewidth=2.2, label="RayCrafter model"),
+            Line2D([], [], color=MODEL, linewidth=2.2, label="RayCrafter model"),
             Line2D(
                 [],
                 [],

@@ -10,7 +10,6 @@ from raycrafter.core.tissue_scattering import (
     ZINTER_2011_LS100,
 )
 
-from phantom_tools.paper import load_digitised
 from phantom_tools.site.context import Page, SiteContext
 from phantom_tools.site.decision_log import (
     cite,
@@ -48,13 +47,10 @@ def landing_page(context: SiteContext) -> Page:
     """What the phantom model is and the state of every validation."""
     in_focus = context.read_json(RESULTS.format(mode="full"))
     content = context.read_json(FINDINGS)
-    coated = acceptance.coated_rows(in_focus, load_digitised())
     manufacturer_percent = acceptance.independent_transmission()["transmittance_percent"]
     z3 = context.read_json(Z3_FULL_COMPARISON)
-    paper_items = landing_items(content, coated, in_focus, manufacturer_percent, z3)
-    paper_numbers = numbers(
-        content, coated, in_focus["objective_transmission"], manufacturer_percent, z3
-    )
+    paper_items = landing_items(content, in_focus, manufacturer_percent, z3)
+    paper_numbers = numbers(content, in_focus["objective_transmission"], manufacturer_percent, z3)
     body = "\n".join(
         [
             trust_section(evidence(context), paper_numbers),
@@ -165,9 +161,10 @@ def model_page(context: SiteContext) -> Page:
                 )
                 + callout(
                     "No coating or Fresnel loss inside the objective",
-                    "<p>Shares behind the objective are geometric. The same checks with the paper's "
-                    "stated coatings in are shown beside them on the reproduction page, as extra "
-                    f"rows outside the verdict ({issue_link(99)}).</p>"
+                    "<p>RayCrafter's traced shares behind the objective are geometric. For the "
+                    "paper reproduction each is multiplied by the transmission of the coatings the "
+                    "paper states, up to that place, at normal incidence. Your own designs get no "
+                    f"such factor ({issue_link(99)}, {issue_link(110)}).</p>"
                     + cite(entries, "WP5: the paper's stated coatings"),
                     kind="warn",
                 ),
@@ -230,8 +227,10 @@ def model_page(context: SiteContext) -> Page:
                 "twice.</li>"
                 '<li><strong>H7422 acceptance as geometry:</strong> the paper\'s "22°" is the '
                 "on-axis half-angle seen by the photocathode through the Ø7.2 mm bore behind the "
-                "window. It is modelled as the bore's two stops and the Ø5 mm photocathode, not "
-                f"as one angle ({issue_link(30)}, decided by Rob). The 1 mm window is assumed "
+                "window. It is modelled as the bore's two stops and the photocathode, not as one "
+                f"angle ({issue_link(30)}, decided by Rob). The photocathode is the paper's "
+                "5 × 5 mm square; the datasheet's Ø5 mm disc is a sensitivity run "
+                f"({issue_link(110)}). The 1 mm window is assumed "
                 "fused silica (not stated).</li>"
                 "<li><strong>Focus:</strong> the objective is in focus on the emitter at every "
                 "depth; the patent's working distance behind the coverslip is a labelled "

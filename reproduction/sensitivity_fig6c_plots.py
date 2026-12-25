@@ -78,7 +78,7 @@ def _against_paper(all_results: dict, panels: dict[str, tuple[int, ...]], name: 
         axes.legend(fontsize=7.5, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.14))
     figure.suptitle(
         f"{title} ({'full' if in_full else 'quick'} runs)\n"
-        "black circles: paper, digitised (±1–2 points); shaded: ±6; not verdicts\n"
+        "black circles: paper, digitised (±1–2 points); shaded: ±6; no surface losses; not verdicts\n"
         + sensitivity.pins_text(
             by_focus["in_focus"]["raycrafter_pin"], by_focus["in_focus"]["sensitivity_pin"]
         ),
@@ -91,19 +91,19 @@ def focus_scan(scan: dict) -> Path:
     """H5: photocathode / OBA against the focus offset, at 0 and 1000 µm."""
     digitised = load_digitised()
     offsets = [point["offset_um"] for point in scan["points"]]
-    squares = {curve: number for curve, number in sensitivity.H1.items()}
+    discs = sensitivity.DISC_DESIGNS
     figure, grid = plt.subplots(1, 5, figsize=(17, 4.6), layout="constrained")
     for axes, (primary, curve) in zip(grid, enumerate(sensitivity.CURVES)):
         paper = {point["x"]: point["y"] for point in _paper(digitised, curve)["points"]}
         for column, (depth, colour) in enumerate(DEPTH_COLOURS.items()):
-            for number, style in ((primary, "-"), (squares.get(curve), "--")):
+            for number, style in ((primary, "-"), (discs.get(curve), "--")):
                 if number is None:
                     continue
                 name = design.CONFIGURATIONS[number].name
                 values = 100 * np.array(
                     [point["photocathode_of_oba"][name][column] for point in scan["points"]]
                 )
-                cathode = "5 x 5 mm" if number in squares.values() else "primary"
+                cathode = "Ø5 disc" if number in discs.values() else "primary"
                 axes.errorbar(
                     offsets, values[:, 0], values[:, 1], color=colour, linestyle=style,
                     label=f"{depth} µm, {cathode}",
@@ -116,7 +116,7 @@ def focus_scan(scan: dict) -> Path:
         axes.legend(fontsize=7, frameon=False)
     grid[0].set_ylabel("photocathode, % of the OBA's light", fontsize=9)
     figure.suptitle(
-        "Focus offset scan (sensitivity only; no value is chosen). "
+        "Focus offset scan (sensitivity only, no surface losses; no value is chosen). "
         f"Dotted: the paper at that depth, digitised. RayCrafter {scan['raycrafter_pin'][:8]}",
         fontsize=11,
     )
@@ -157,10 +157,13 @@ def footprint(content: dict) -> Path:
 def draw_all(all_results: dict[str, dict], footprints: dict, scan: dict) -> list[Path]:
     """Every plot; return the files."""
     h1 = {
-        curve: (sensitivity.CURVES.index(curve), number) for curve, number in sensitivity.H1.items()
+        curve: (sensitivity.CURVES.index(curve), number)
+        for curve, number in sensitivity.DISC_DESIGNS.items()
     }
     return [
-        _against_paper(all_results, h1, "h1_cathode", "H1: Ø5 disc against 5 x 5 mm cathode"),
+        _against_paper(
+            all_results, h1, "h1_cathode", "H1: the primary 5 x 5 mm cathode against the Ø5 disc"
+        ),
         _against_paper(
             all_results,
             {"Lens 2 only": (1, 12, 14, 19, 17, 18, 36), "HC125": (2, 20, 21, 22, 35)},

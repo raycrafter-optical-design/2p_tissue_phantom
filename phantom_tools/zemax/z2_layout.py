@@ -80,11 +80,13 @@ class Z2Design:
     real_lenses: bool  # in the 99.5 % verdict (Cousa, a surrogate, would not be)
 
 
+# The paper's designs as Zemax traced them, with the Ø5 disc photocathode: named "0 Optimised (paper)"
+# and "1 Lens 2 only" in the inputs' manifests, before the square one became primary (#110)
 DESIGNS = (
     Z2Design("zinter_optimised", "reproduction/zinter_levene_2011.raycrafter",
-             "0 Optimised (paper)", "box", True),
+             "13 Optimised, Ø5 disc cathode (sensitivity)", "box", True),
     Z2Design("zinter_lens2_only", "reproduction/zinter_levene_2011.raycrafter",
-             "1 Lens 2 only", "box", True),
+             "14 Lens 2 only, Ø5 disc cathode (sensitivity)", "box", True),
     Z2Design("paraxial_design1", None, "1 DFM2/M + AC508-100-A + ACL2520U-A", "disc", True),
 )  # fmt: skip
 DESIGN_KEYS = tuple(design.key for design in DESIGNS)

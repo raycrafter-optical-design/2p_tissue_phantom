@@ -2,18 +2,18 @@
 
 One figure per figure of the paper, as small multiples: one panel per curve, each with
 
-- our curve (RayCrafter), with a band of ±1 standard error (the spread of the replicates; often
+- the model's curve (RayCrafter), with a band of ±1 standard error (the spread of the replicates; often
   thinner than the line);
 - the paper's values, read by eye from its figures: open black markers labelled "digitised" (a
   range is drawn as a bar);
 - the tolerance of the WP5 check around each digitised value (shaded box);
-- below it a residual strip: ours − paper at each digitised point (0 inside a digitised range;
+- below it a residual strip: model − paper at each digitised point (0 inside a digitised range;
   over an x range, the worst value in it), with ±tolerance shaded.
 
 Each panel's PASS/FAIL and worst difference are the rows of ``acceptance.acceptance_rows`` (the
-verdicts), ``acceptance.coated_rows`` and ``acceptance.independent_rows`` (extras, in grey), never
-typed in. The dashed curves are ours with the paper's stated coatings in (#99): in no verdict while
-``acceptance.COATED_IS_PRIMARY`` is off. The overview figure shows every check as its worst
+verdicts), ``acceptance.no_loss_rows`` and ``acceptance.independent_rows`` (extras, in grey), never
+typed in. The main curves have the paper's stated coatings in (``acceptance.COATED_IS_PRIMARY``); the
+dashed ones are the same run with no surface losses, a sensitivity. The overview figure shows every check as its worst
 difference over its tolerance, grouped by figure.
 """
 
@@ -36,9 +36,9 @@ from phantom_tools.paper import theta_f_deg  # noqa: E402
 from reproduction import acceptance  # noqa: E402
 
 # Categorical slots in fixed order (the dataviz reference palette, light mode; validated for
-# colour-blind separation). Ours is slot 1 (blue), the tolerance slot 2 (orange).
+# colour-blind separation). The model is slot 1 (blue), the tolerance slot 2 (orange).
 COLOURS = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")
-OURS = COLOURS[0]
+MODEL = COLOURS[0]
 TOLERANCE = COLOURS[1]
 TOLERANCE_ALPHA = 0.2
 PAPER = "#191919"  # primary ink: the digitised points
@@ -49,9 +49,9 @@ FAIL_COLOUR = "#a32a2a"
 PASS_MARKER = "o"
 FAIL_MARKER = "X"
 GRID = {"color": "#e7e7e7", "linewidth": 0.6}
-COATED_LABEL = "ours, stated coatings in (#99; extra, normal incidence)"
+NO_LOSS_LABEL = "model, no surface losses (sensitivity)"
 INDEPENDENT_COLOUR = COLOURS[5]
-INDEPENDENT_LABEL = "ours × T(Evident): manufacturer's curve ±1 point (#73; extra)"
+INDEPENDENT_LABEL = "model × T(Evident): manufacturer's curve ±1 point (#73; extra)"
 FIGURE_ORDER = ("5a", "5b", "6b", "6c")
 PAPER_DEPTH_LIMITS_UM = (-20.0, 1020.0)  # Figs 6b, 6c and 7b run 0-1000 µm
 DPI = 130
@@ -193,17 +193,17 @@ def _grid(
     return figure, panels
 
 
-def _ours(axes, x, values, errors):
-    axes.fill_between(x, values - errors, values + errors, color=OURS, alpha=0.25, linewidth=0)
-    axes.plot(x, values, color=OURS, linewidth=2)
+def _model(axes, x, values, errors):
+    axes.fill_between(x, values - errors, values + errors, color=MODEL, alpha=0.25, linewidth=0)
+    axes.plot(x, values, color=MODEL, linewidth=2)
 
 
-def _coated(axes, x, values):
-    axes.plot(x, values, color=OURS, linewidth=1.3, linestyle=(0, (4, 2)))
+def _no_losses(axes, x, values):
+    axes.plot(x, values, color=MODEL, linewidth=1.3, linestyle=(0, (4, 2)))
 
 
 def _independent(axes, x, run, place):
-    """Ours times the manufacturer's transmission: the reading as a dotted line, its
+    """The geometric shares times the manufacturer's transmission: the reading as a dotted line, its
     uncertainty as a band between the low and high ends."""
     low = acceptance.curve(run, place + acceptance.INDEPENDENT_END_SUFFIXES["low"], "emitted")[1]
     high = acceptance.curve(run, place + acceptance.INDEPENDENT_END_SUFFIXES["high"], "emitted")[1]
@@ -240,7 +240,7 @@ def _tolerance_boxes(axes, points, tolerance, x_span):
 
 
 def _residuals(axes, compared, tolerance, x_per_unit=1.0, marker_size=6.0):
-    """Ours − paper at each compared point, ±tolerance shaded; the worst over an x range is
+    """Model − paper at each compared point, ±tolerance shaded; the worst over an x range is
     drawn across it. ``x_per_unit``: um of the compared depths per plotted x unit."""
     if tolerance is not None:
         axes.axhspan(-tolerance, tolerance, color=TOLERANCE, alpha=TOLERANCE_ALPHA, linewidth=0)
@@ -270,7 +270,7 @@ def _panel(
     and the residual strip; return the compared points of ``acceptance.compare_curve``."""
     if tolerance is not None:
         _tolerance_boxes(main, points, tolerance, x_limits[1] - x_limits[0])
-    _ours(main, depths / x_per_unit, values, errors)
+    _model(main, depths / x_per_unit, values, errors)
     _digitised(main, points)
     compared = acceptance.compare_curve(
         depths, values, errors, points, tolerance or 0.0, x_scale=x_per_unit
@@ -302,10 +302,12 @@ def _badge(prefix: str, row: dict, is_verdict: bool = True) -> tuple[str, str]:
     return verdict_text(row, prefix), colour
 
 
-def _legend(figure, tolerance=True, coated=False, extra_handles=(), columns=3, independent=False):
+def _legend(
+    figure, tolerance=True, no_losses=False, extra_handles=(), columns=3, independent=False
+):
     """One legend for the figure, under it."""
     handles = [
-        Line2D([], [], color=OURS, linewidth=2, label="ours (RayCrafter), ±1 SE band"),
+        Line2D([], [], color=MODEL, linewidth=2, label="model (RayCrafter), stated coatings in, ±1 SE band"),
         Line2D([], [], color=PAPER, marker="o", markerfacecolor="white", linestyle="none",
                label="paper, digitised by eye (±1–2 points)"),
     ]  # fmt: skip
@@ -313,13 +315,13 @@ def _legend(figure, tolerance=True, coated=False, extra_handles=(), columns=3, i
         handles += [
             Patch(color=TOLERANCE, alpha=TOLERANCE_ALPHA, label="WP5 tolerance"),
             Line2D([], [], color=PASS_COLOUR, marker=PASS_MARKER, linestyle="none",
-                   label="ours − paper within tolerance"),
+                   label="model − paper within tolerance"),
             Line2D([], [], color=FAIL_COLOUR, marker=FAIL_MARKER, linestyle="none",
-                   label="ours − paper outside tolerance"),
+                   label="model − paper outside tolerance"),
         ]  # fmt: skip
-    if coated:
+    if no_losses:
         handles.append(
-            Line2D([], [], color=OURS, linewidth=1.3, linestyle=(0, (4, 2)), label=COATED_LABEL)
+            Line2D([], [], color=MODEL, linewidth=1.3, linestyle=(0, (4, 2)), label=NO_LOSS_LABEL)
         )
     if independent:
         handles.append(
@@ -348,7 +350,7 @@ def _axis_labels(panels, columns, rows, xlabel, ylabel):
     for index, (main, residual) in enumerate(panels):
         if index % columns == 0:
             main.set_ylabel(ylabel, fontsize=9)
-            residual.set_ylabel("ours − paper\n(points)", fontsize=8)
+            residual.set_ylabel("model − paper\n(points)", fontsize=8)
         else:
             main.tick_params(labelleft=False)
             residual.tick_params(labelleft=False)
@@ -404,20 +406,20 @@ def fig_5a(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                 trend = f"Fig. 5a OFA rises, then plateaus after 2 l_s, l_s {nominal} µm"
             else:
                 trend = f"Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s {nominal} µm"
-                coated_place = place + acceptance.COATED_SUFFIX
-                _coated(main, depths / l_s, acceptance.curve(run, coated_place, "emitted")[1])
+                no_loss_place = place + acceptance.NO_LOSS_SUFFIX
+                _no_losses(main, depths / l_s, acceptance.curve(run, no_loss_place, "emitted")[1])
                 _independent(main, depths / l_s, run, place)
                 independent_row = row_named(
                     extras, f"Fig. 5a OBA{acceptance.INDEPENDENT_SUFFIX}, l_s {nominal} µm"
                 )
             lines = [_badge("", point_row), _badge("trend: ", row_named(rows, trend))]
             if place != "OFA":
-                coated_row = row_named(extras, point_row["check"] + acceptance.COATED_SUFFIX)
-                lines.append(_badge("extra, coated: ", coated_row, is_verdict=False))
+                no_loss = row_named(extras, point_row["check"] + acceptance.NO_LOSS_SUFFIX)
+                lines.append(_badge("no surface losses: ", no_loss, is_verdict=False))
                 lines.append(_badge("extra × T(Evident): ", independent_row, is_verdict=False))
             _heading(main, f"{place}, l_s {l_s:g} µm (paper's {nominal})", lines, reserve=4)
     _axis_labels(panels, 3, 2, "depth / l_s", "% of all light emitted")
-    _legend(figure, coated=True, independent=True)
+    _legend(figure, no_losses=True, independent=True)
     _title(figure, "Fig. 5a: light at the OFA (top) and the OBA (bottom)", results)
     return _save(figure, path, [residual for _, residual in panels], differences, tolerance)
 
@@ -488,17 +490,17 @@ def fig_6b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
         lines = [_badge("", point_row)]
         if place == "Detector":
             lines.append(_badge("parallel to the OBA: ", parallel))
-        if place != "OFA":  # behind the objective: with the paper's coatings in
-            coated_place = place + acceptance.COATED_SUFFIX
-            _coated(main, depths, acceptance.curve(run, coated_place, "emitted")[1])
-            coated_row = row_named(extras, point_row["check"] + acceptance.COATED_SUFFIX)
-            lines.append(_badge("extra, coated: ", coated_row, is_verdict=False))
+        if place != "OFA":  # behind the objective: without the paper's coatings
+            no_loss_place = place + acceptance.NO_LOSS_SUFFIX
+            _no_losses(main, depths, acceptance.curve(run, no_loss_place, "emitted")[1])
+            no_loss = row_named(extras, point_row["check"] + acceptance.NO_LOSS_SUFFIX)
+            lines.append(_badge("no surface losses: ", no_loss, is_verdict=False))
             _independent(main, depths, run, place)
             independent_row = row_named(extras, f"Fig. 6b {place}" + acceptance.INDEPENDENT_SUFFIX)
             lines.append(_badge("extra × T(Evident): ", independent_row, is_verdict=False))
         _heading(main, place, lines, reserve=4)
     _axis_labels(panels, 3, 2, "depth (µm)", "% of all light emitted")
-    _legend(figure, coated=True, independent=True)
+    _legend(figure, no_losses=True, independent=True)
     l_s = acceptance.find_run(results, acceptance.PRIMARY_DESIGN, 100)["l_s_um"]
     _title(figure, f"Fig. 6b: each place of the Optimised path, l_s {l_s:g} µm", results)
     return _save(figure, path, [residual for _, residual in panels], differences, tolerance)
@@ -515,7 +517,7 @@ def fig_6c(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
         "Lens 2 only": ("halves: ", "Fig. 6c Lens 2 only roughly halves over 0-1000 µm"),
     }  # fmt: skip
     all_main, all_residual = panels[5]
-    # The all-five panel skips slot 1 (blue), which means "ours" in every other panel
+    # The all-five panel skips slot 1 (blue), which means the model in every other panel
     for colour, (main, residual), entry in zip(COLOURS[1:], panels, _figure(digitised, "6c")):
         name = entry["configuration"]
         design = acceptance.design_for_curve(results, name)
@@ -532,10 +534,10 @@ def fig_6c(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
         if name in special:
             prefix, check = special[name]
             lines.append(_badge(prefix, row_named(rows, check)))
-        coated_place = "Detector" + acceptance.COATED_SUFFIX
-        _coated(main, depths, acceptance.curve(run, coated_place, "oba")[1])
-        coated_row = row_named(extras, point_row["check"] + acceptance.COATED_SUFFIX)
-        lines.append(_badge("extra, coated: ", coated_row, is_verdict=False))
+        no_loss_place = "Detector" + acceptance.NO_LOSS_SUFFIX
+        _no_losses(main, depths, acceptance.curve(run, no_loss_place, "oba")[1])
+        no_loss = row_named(extras, point_row["check"] + acceptance.NO_LOSS_SUFFIX)
+        lines.append(_badge("no surface losses: ", no_loss, is_verdict=False))
         _heading(main, name, lines, reserve=3)
         all_main.plot(depths, values, color=colour, linewidth=2, label=name)
         _digitised(all_main, entry["points"], colour=colour)
@@ -550,7 +552,7 @@ def fig_6c(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
                                  ncol=3, bbox_to_anchor=(0.0, 1.0), borderaxespad=0.0)  # fmt: skip
     legend.set_in_layout(False)  # it fits under the panel: keep the panel as wide as the others
     _axis_labels(panels[:5], 3, 2, "depth (µm)", "% of the OBA's light")
-    _legend(figure, coated=True)
+    _legend(figure, no_losses=True)
     _title(figure, "Fig. 6c: photocathode / OBA for the five configurations, l_s 97.9 µm", results)
     return _save(figure, path, [residual for _, residual in panels[:5]], differences, tolerance)
 
@@ -633,7 +635,7 @@ def fig_7b_curve(results: dict, optimised: str, alone: str):
 
 
 def fig_7b_differences(results: dict, digitised: dict) -> list[float]:
-    """Ours − paper (points) at each digitised Fig. 7b point (simulated curve)."""
+    """Model − paper (points) at each digitised Fig. 7b point (simulated curve)."""
     depths, values, errors = fig_7b_curve(results, acceptance.PRIMARY_DESIGN, "1 Lens 2 only")
     compared = acceptance.compare_curve(
         depths, values, errors, fig_7b_entry(digitised)["points"], 0.0
@@ -659,8 +661,8 @@ def fig_7b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
         residual.errorbar(middle, point["difference_points"], yerr=uncertainty, color=NEUTRAL,
                           capsize=5, linewidth=1.4, linestyle="none", zorder=3)  # fmt: skip
     depths, values, _ = fig_7b_curve(
-        results, "8 Optimised, bare Ø5 cathode (sensitivity)",
-        "9 Lens 2 only, bare Ø5 cathode (sensitivity)",
+        results, "8 Optimised, bare cathode (sensitivity)",
+        "9 Lens 2 only, bare cathode (sensitivity)",
     )  # fmt: skip
     main.plot(depths, values, color=NEUTRAL, linewidth=1.3, linestyle=":")
     _heading(main, "Simulated", [("no WP5 check (not in the plan's checks)", NEUTRAL)], 1)
@@ -668,9 +670,9 @@ def fig_7b(results: dict, digitised: dict, rows: list[dict], extras: list[dict],
     _legend(
         figure, tolerance=False, extra_handles=[
             Line2D([], [], color=NEUTRAL, linewidth=1.3, linestyle=":",
-                   label="ours, bare Ø5 cathode (sensitivity)"),
+                   label="model, bare cathode (sensitivity)"),
             Line2D([], [], color=NEUTRAL, marker="o", linestyle="none",
-                   label=f"ours − paper, bar ±{uncertainty:g} points (digitising uncertainty)"),
+                   label=f"model − paper, bar ±{uncertainty:g} points (digitising uncertainty)"),
         ], columns=2,
     )  # fmt: skip
     _title(figure, "Fig. 7b (simulated): Optimised over Lens 2 only", results)
@@ -736,13 +738,13 @@ def overview(results: dict, rows: list[dict], path: Path) -> Path:
     dots.grid(axis="x", **GRID)
     dots.tick_params(axis="x", labelsize=8.5)
     dots.set_xlabel(
-        "worst Δ / tolerance: ours − paper (digitised); shaded: within tolerance", fontsize=9.5
+        "worst Δ / tolerance: model − paper (digitised); shaded: within tolerance", fontsize=9.5
     )
     verdicts.set_xlim(0, 1)
     verdicts.axis("off")
     failing = sum(not entry["passed"] for entry in entries)
     figure.suptitle(
-        f"WP5 checks: {failing} of {len(entries)} fail ({results['mode']} run, RayCrafter "
+        f"WP5 checks: {failing} of {len(entries)} fail{acceptance.primary_label()} ({results['mode']} run, RayCrafter "
         f"{results['raycrafter_pin'][:7]})",
         fontsize=12,
     )
@@ -757,7 +759,7 @@ def draw_all(results: dict, digitised: dict, folder: Path) -> list[Path]:
     rows = acceptance.acceptance_rows(results, digitised)
     extras = (
         acceptance.extra_rows(results, digitised)
-        + acceptance.coated_rows(results, digitised)
+        + acceptance.no_loss_rows(results, digitised)
         + acceptance.independent_rows(results, digitised)
     )
     results = acceptance.primary_results(results)  # the main curves are the verdict's

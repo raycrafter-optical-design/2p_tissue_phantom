@@ -97,8 +97,8 @@ def test_every_figure_draws_from_synthetic_results(tmp_path):
     # Fig. 7b and the sensitivity figure read these designs: copies of the primary ones
     by_name = {run["design"]: run for run in results["runs"] if run["l_s_um"] == 97.9}
     for copy_name, source in (
-        ("8 Optimised, bare Ø5 cathode (sensitivity)", acceptance.PRIMARY_DESIGN),
-        ("9 Lens 2 only, bare Ø5 cathode (sensitivity)", "1 Lens 2 only"),
+        ("8 Optimised, bare cathode (sensitivity)", acceptance.PRIMARY_DESIGN),
+        ("9 Lens 2 only, bare cathode (sensitivity)", "1 Lens 2 only"),
     ):
         results["runs"].append({**by_name[source], "design": copy_name})
     results.update({"mode": "synthetic", "raycrafter_pin": "0123456789", "replicates": 2})

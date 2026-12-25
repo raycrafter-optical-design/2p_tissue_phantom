@@ -3,22 +3,22 @@
  "raycrafter_pins": [
   "853362851acca5a0b0d9fbd51e13dd72a1eaf4ec"
  ],
- "verdict_run": "Ø5 disc, no surface losses, in focus on the emitter, full run",
+ "verdict_run": "5 x 5 mm square photocathode, the paper's stated coatings, in focus on the emitter, full run",
  "photons_per_depth": 524288,
  "replicates": 4,
  "categories": {
   "passes": "Passes",
-  "stated_difference": "Fails; explained by what the paper states, with our reading of its coatings",
+  "stated_difference": "Fails; explained by what the paper states",
   "tested": "Fails; a possible cause was tested, but it is not demonstrated",
   "unexplained": "Fails; unexplained"
  },
  "counts": {
-  "passes": 13,
-  "stated_difference": 8,
+  "passes": 21,
+  "stated_difference": 0,
   "tested": 4,
   "unexplained": 5
  },
- "explained_resting_on_every_face_coated": 7,
+ "passing_resting_on_every_face_coated": 8,
  "outer_faces": {
   "label": "MgF₂ on the objective's outer faces only (the front one is in water, so on one face)",
   "fails_disc": 17,
@@ -335,100 +335,31 @@
    "designs": [
     "17 Lens 2 only, 80 mm before the cathode (sensitivity)"
    ],
-   "fails": 18
+   "fails": 10
   },
   {
    "designs": [
     "18 Lens 2 only, 80 mm, plano first (sensitivity)"
    ],
-   "fails": 18
+   "fails": 10
   },
   {
    "designs": [
     "36 Lens 2 only, as close to the OBA as fits (sensitivity)"
    ],
-   "fails": 18
+   "fails": 10
   },
   {
    "designs": [
     "35 HC125, as close to the OBA as fits (sensitivity)",
     "36 Lens 2 only, as close to the OBA as fits (sensitivity)"
    ],
-   "fails": 18
+   "fails": 10
   }
  ],
  "closest_runs": {
-  "Fig. 5a OBA, l_s 50 µm": {
-   "run": "Disc, stated coatings, in focus on the emitter",
-   "passed": true,
-   "worst_difference_points": 1.5376253638607658,
-   "worst_at_depth_um": [
-    97.9,
-    146.85000000000002
-   ],
-   "standard_error_points": 0.07299430636350979,
-   "tolerance": "±3 points",
-   "detail": "",
-   "quick": {
-    "passed": true,
-    "worst_difference_points": 1.648994317968281,
-    "worst_at_depth_um": [
-     97.9,
-     146.85000000000002
-    ],
-    "standard_error_points": 0.12862104094519186,
-    "tolerance": "±3 points",
-    "detail": ""
-   }
-  },
-  "Fig. 5a OBA, l_s 75 µm": {
-   "run": "Disc, stated coatings, patent working distance",
-   "passed": true,
-   "worst_difference_points": 1.2424386302228108,
-   "worst_at_depth_um": [
-    146.86,
-    220.29000000000002
-   ],
-   "standard_error_points": 0.07107501634946159,
-   "tolerance": "±3 points",
-   "detail": "",
-   "quick": {
-    "passed": true,
-    "worst_difference_points": 1.131180032616168,
-    "worst_at_depth_um": [
-     146.86,
-     220.29000000000002
-    ],
-    "standard_error_points": 0.08472423680179147,
-    "tolerance": "±3 points",
-    "detail": ""
-   }
-  },
-  "Fig. 5a OBA, l_s 100 µm": {
-   "run": "Disc, stated coatings, in focus on the emitter",
-   "passed": true,
-   "worst_difference_points": 1.1364358087165236,
-   "worst_at_depth_um": [
-    195.8,
-    293.70000000000005
-   ],
-   "standard_error_points": 0.04901730470684209,
-   "tolerance": "±3 points",
-   "detail": "",
-   "quick": {
-    "passed": true,
-    "worst_difference_points": 1.1018253638934858,
-    "worst_at_depth_um": [
-     195.8,
-     293.70000000000005
-    ],
-    "standard_error_points": 0.1077641391775634,
-    "tolerance": "±3 points",
-    "detail": ""
-   }
-  },
   "Fig. 5b Ø38 at 1000 µm, l_s 50 µm": {
-   "run": "Disc, no losses, patent working distance",
+   "run": "Square, stated coatings, patent working distance",
    "passed": false,
    "worst_difference_points": 12.208673091178653,
    "worst_at_depth_um": [
@@ -451,7 +382,7 @@
    }
   },
   "Fig. 5b Ø38 at 1000 µm, l_s 75 µm": {
-   "run": "Disc, no losses, patent working distance",
+   "run": "Square, stated coatings, patent working distance",
    "passed": false,
    "worst_difference_points": 9.326490766116748,
    "worst_at_depth_um": [
@@ -474,7 +405,7 @@
    }
   },
   "Fig. 5b Ø38 at 1000 µm, l_s 100 µm": {
-   "run": "Disc, no losses, patent working distance",
+   "run": "Square, stated coatings, patent working distance",
    "passed": false,
    "worst_difference_points": 7.394304396455297,
    "worst_at_depth_um": [
@@ -496,100 +427,8 @@
     "detail": ""
    }
   },
-  "Fig. 6b OBA": {
-   "run": "Disc, stated coatings, in focus on the emitter",
-   "passed": true,
-   "worst_difference_points": 1.1294896638389211,
-   "worst_at_depth_um": [
-    200.0,
-    200.0
-   ],
-   "standard_error_points": 0.05548601138337457,
-   "tolerance": "±3 points",
-   "detail": "",
-   "quick": {
-    "passed": true,
-    "worst_difference_points": 1.1018253638934858,
-    "worst_at_depth_um": [
-     200.0,
-     200.0
-    ],
-    "standard_error_points": 0.10532305822452707,
-    "tolerance": "±3 points",
-    "detail": ""
-   }
-  },
-  "Fig. 6b Dichroic": {
-   "run": "Disc, stated coatings, patent working distance",
-   "passed": true,
-   "worst_difference_points": 1.0337956617004362,
-   "worst_at_depth_um": [
-    0.0,
-    0.0
-   ],
-   "standard_error_points": 0.01368400326160929,
-   "tolerance": "±3 points",
-   "detail": "",
-   "quick": {
-    "passed": true,
-    "worst_difference_points": 1.0691277839133555,
-    "worst_at_depth_um": [
-     0.0,
-     0.0
-    ],
-    "standard_error_points": 0.052743880713243596,
-    "tolerance": "±3 points",
-    "detail": ""
-   }
-  },
-  "Fig. 6b Lens 1": {
-   "run": "Disc, stated coatings, patent working distance",
-   "passed": true,
-   "worst_difference_points": 0.925850481887764,
-   "worst_at_depth_um": [
-    0.0,
-    0.0
-   ],
-   "standard_error_points": 0.014200937543675083,
-   "tolerance": "±3 points",
-   "detail": "",
-   "quick": {
-    "passed": true,
-    "worst_difference_points": 0.9567041085507917,
-    "worst_at_depth_um": [
-     0.0,
-     0.0
-    ],
-    "standard_error_points": 0.050526799872661086,
-    "tolerance": "±3 points",
-    "detail": ""
-   }
-  },
-  "Fig. 6b Lens 2": {
-   "run": "H6: Dichroic 2 at 99.8 mm, stated coatings, patent working distance",
-   "passed": true,
-   "worst_difference_points": 1.0557754813373368,
-   "worst_at_depth_um": [
-    0.0,
-    0.0
-   ],
-   "standard_error_points": 0.012775498878485562,
-   "tolerance": "±3 points",
-   "detail": "",
-   "quick": {
-    "passed": true,
-    "worst_difference_points": 1.0865607398112296,
-    "worst_at_depth_um": [
-     0.0,
-     0.0
-    ],
-    "standard_error_points": 0.05548400384198355,
-    "tolerance": "±3 points",
-    "detail": ""
-   }
-  },
   "Fig. 6c Optimised": {
-   "run": "Disc, no losses, patent working distance",
+   "run": "Disc, no surface losses, patent working distance",
    "passed": true,
    "worst_difference_points": -1.4709932371873151,
    "worst_at_depth_um": [
@@ -613,7 +452,7 @@
    }
   },
   "Fig. 6c Lens 2 only": {
-   "run": "Square photocathode + Lens 2 only plano first, no losses, in focus on the emitter",
+   "run": "12 Lens 2 only, plano first (sensitivity), no surface losses, in focus on the emitter",
    "passed": false,
    "worst_difference_points": -6.019743379271613,
    "worst_at_depth_um": [
@@ -637,7 +476,7 @@
    }
   },
   "Fig. 6c HC125": {
-   "run": "Disc, stated coatings + window (our assumption), in focus on the emitter",
+   "run": "Square, stated coatings + window (assumed here), in focus on the emitter",
    "passed": false,
    "worst_difference_points": 21.618203525006408,
    "worst_at_depth_um": [
@@ -661,31 +500,31 @@
    }
   },
   "Fig. 6c Lens 1 only": {
-   "run": "Square photocathode + H6: Dichroic 2 at 99.8 mm, no losses, in focus on the emitter",
+   "run": "6 Lens 1 only, Ø23 aperture (sensitivity), stated coatings, in focus on the emitter",
    "passed": true,
-   "worst_difference_points": 2.8360838965438937,
+   "worst_difference_points": -2.7482777703938304,
    "worst_at_depth_um": [
-    1000.0,
-    1000.0
+    0.0,
+    0.0
    ],
-   "standard_error_points": 0.2248529380207493,
+   "standard_error_points": 0.2190765804262259,
    "tolerance": "±6 points",
    "detail": "3 Lens 1 only",
-   "error_at_worst_points": 0.2248529380207493,
+   "error_at_worst_points": 0.06972039697417533,
    "quick": {
     "passed": true,
-    "worst_difference_points": 2.5463611287927,
+    "worst_difference_points": -2.736716730341552,
     "worst_at_depth_um": [
-     1000.0,
-     1000.0
+     0.0,
+     0.0
     ],
-    "standard_error_points": 0.5502776967212846,
+    "standard_error_points": 0.5220570791457683,
     "tolerance": "±6 points",
     "detail": "3 Lens 1 only"
    }
   },
   "Optimised relative fall over 0-1000 µm matches the digitised fall": {
-   "run": "Square, stated coatings + window (our assumption), patent working distance",
+   "run": "Square, stated coatings + window (assumed here), patent working distance",
    "passed": true,
    "worst_difference_points": 0.07857962929627427,
    "worst_at_depth_um": [
@@ -708,7 +547,7 @@
    }
   },
   "Fig. 5a OFA, l_s 50 µm": {
-   "run": "Disc, no losses, patent working distance",
+   "run": "Square, stated coatings, patent working distance",
    "passed": true,
    "worst_difference_points": 1.0472030639648438,
    "worst_at_depth_um": [
@@ -730,8 +569,31 @@
     "detail": ""
    }
   },
+  "Fig. 5a OBA, l_s 50 µm": {
+   "run": "Square, stated coatings, in focus on the emitter",
+   "passed": true,
+   "worst_difference_points": 1.5376253638607658,
+   "worst_at_depth_um": [
+    97.9,
+    146.85000000000002
+   ],
+   "standard_error_points": 0.07299430636350979,
+   "tolerance": "±3 points",
+   "detail": "",
+   "quick": {
+    "passed": true,
+    "worst_difference_points": 1.648994317968281,
+    "worst_at_depth_um": [
+     97.9,
+     146.85000000000002
+    ],
+    "standard_error_points": 0.12862104094519186,
+    "tolerance": "±3 points",
+    "detail": ""
+   }
+  },
   "Fig. 5a OFA, l_s 75 µm": {
-   "run": "Disc, no losses, patent working distance",
+   "run": "Square, stated coatings, patent working distance",
    "passed": true,
    "worst_difference_points": 0.8670272827148438,
    "worst_at_depth_um": [
@@ -753,8 +615,31 @@
     "detail": ""
    }
   },
+  "Fig. 5a OBA, l_s 75 µm": {
+   "run": "Square, stated coatings, patent working distance",
+   "passed": true,
+   "worst_difference_points": 1.2424386302228108,
+   "worst_at_depth_um": [
+    146.86,
+    220.29000000000002
+   ],
+   "standard_error_points": 0.07107501634946159,
+   "tolerance": "±3 points",
+   "detail": "",
+   "quick": {
+    "passed": true,
+    "worst_difference_points": 1.131180032616168,
+    "worst_at_depth_um": [
+     146.86,
+     220.29000000000002
+    ],
+    "standard_error_points": 0.08472423680179147,
+    "tolerance": "±3 points",
+    "detail": ""
+   }
+  },
   "Fig. 5a OFA, l_s 100 µm": {
-   "run": "Disc, no losses, patent working distance",
+   "run": "Square, stated coatings, patent working distance",
    "passed": true,
    "worst_difference_points": 1.3392974853515618,
    "worst_at_depth_um": [
@@ -776,8 +661,31 @@
     "detail": ""
    }
   },
+  "Fig. 5a OBA, l_s 100 µm": {
+   "run": "Square, stated coatings, in focus on the emitter",
+   "passed": true,
+   "worst_difference_points": 1.1364358087165236,
+   "worst_at_depth_um": [
+    195.8,
+    293.70000000000005
+   ],
+   "standard_error_points": 0.04901730470684209,
+   "tolerance": "±3 points",
+   "detail": "",
+   "quick": {
+    "passed": true,
+    "worst_difference_points": 1.1018253638934858,
+    "worst_at_depth_um": [
+     195.8,
+     293.70000000000005
+    ],
+    "standard_error_points": 0.1077641391775634,
+    "tolerance": "±3 points",
+    "detail": ""
+   }
+  },
   "Fig. 6b OFA": {
-   "run": "Disc, no losses, patent working distance",
+   "run": "Square, stated coatings, patent working distance",
    "passed": true,
    "worst_difference_points": 0.654815673828125,
    "worst_at_depth_um": [
@@ -799,53 +707,156 @@
     "detail": ""
    }
   },
-  "Fig. 6b Detector": {
-   "run": "Square photocathode + H6: Dichroic 2 at 131.2 mm, stated coatings + window (our assumption), in focus on the emitter",
+  "Fig. 6b OBA": {
+   "run": "Square, stated coatings, in focus on the emitter",
    "passed": true,
-   "worst_difference_points": 0.41955849636736886,
+   "worst_difference_points": 1.1294896638389211,
    "worst_at_depth_um": [
     200.0,
     200.0
    ],
-   "standard_error_points": 0.046753414624751806,
+   "standard_error_points": 0.05548601138337457,
    "tolerance": "±3 points",
    "detail": "",
    "quick": {
     "passed": true,
-    "worst_difference_points": 0.5013094936217275,
+    "worst_difference_points": 1.1018253638934858,
     "worst_at_depth_um": [
      200.0,
      200.0
     ],
-    "standard_error_points": 0.08409890631453908,
+    "standard_error_points": 0.10532305822452707,
+    "tolerance": "±3 points",
+    "detail": ""
+   }
+  },
+  "Fig. 6b Dichroic": {
+   "run": "Square, stated coatings, patent working distance",
+   "passed": true,
+   "worst_difference_points": 1.0337956617004362,
+   "worst_at_depth_um": [
+    0.0,
+    0.0
+   ],
+   "standard_error_points": 0.01368400326160929,
+   "tolerance": "±3 points",
+   "detail": "",
+   "quick": {
+    "passed": true,
+    "worst_difference_points": 1.0691277839133555,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.052743880713243596,
+    "tolerance": "±3 points",
+    "detail": ""
+   }
+  },
+  "Fig. 6b Lens 1": {
+   "run": "Square, stated coatings, patent working distance",
+   "passed": true,
+   "worst_difference_points": 0.925850481887764,
+   "worst_at_depth_um": [
+    0.0,
+    0.0
+   ],
+   "standard_error_points": 0.014200937543675083,
+   "tolerance": "±3 points",
+   "detail": "",
+   "quick": {
+    "passed": true,
+    "worst_difference_points": 0.9567041085507917,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.050526799872661086,
+    "tolerance": "±3 points",
+    "detail": ""
+   }
+  },
+  "Fig. 6b Lens 2": {
+   "run": "Disc photocathode + H6: Dichroic 2 at 99.8 mm, stated coatings, patent working distance",
+   "passed": true,
+   "worst_difference_points": 1.0557754813373368,
+   "worst_at_depth_um": [
+    0.0,
+    0.0
+   ],
+   "standard_error_points": 0.012775498878485562,
+   "tolerance": "±3 points",
+   "detail": "",
+   "quick": {
+    "passed": true,
+    "worst_difference_points": 1.0865607398112296,
+    "worst_at_depth_um": [
+     0.0,
+     0.0
+    ],
+    "standard_error_points": 0.05548400384198355,
+    "tolerance": "±3 points",
+    "detail": ""
+   }
+  },
+  "Fig. 6b Detector": {
+   "run": "8 Optimised, bare cathode (sensitivity), stated coatings + window (assumed here), in focus on the emitter",
+   "passed": true,
+   "worst_difference_points": -0.39673038371005287,
+   "worst_at_depth_um": [
+    800.0,
+    800.0
+   ],
+   "standard_error_points": 0.05179708035301649,
+   "tolerance": "±3 points",
+   "detail": "",
+   "quick": {
+    "passed": true,
+    "worst_difference_points": -0.4473641399393804,
+    "worst_at_depth_um": [
+     800.0,
+     800.0
+    ],
+    "standard_error_points": 0.09253942376814922,
     "tolerance": "±3 points",
     "detail": ""
    }
   },
   "Fig. 6c No lenses": {
-   "run": "Square, no losses, in focus on the emitter",
+   "run": "11 No lenses, bare cathode (sensitivity), stated coatings, in focus on the emitter",
    "passed": true,
-   "worst_difference_points": 3.387910094394737,
+   "worst_difference_points": 3.3838104315920017,
    "worst_at_depth_um": [
     400.0,
     400.0
    ],
-   "standard_error_points": 0.08011401151643974,
+   "standard_error_points": 0.0826609347251893,
    "tolerance": "±6 points",
    "detail": "4 No lenses",
-   "error_at_worst_points": 0.0536642609243599,
+   "error_at_worst_points": 0.056297783101278503,
    "quick": {
     "passed": true,
-    "worst_difference_points": 3.449669360764144,
+    "worst_difference_points": 3.4619152583884407,
     "worst_at_depth_um": [
      400.0,
      400.0
     ],
-    "standard_error_points": 0.2275346412104962,
+    "standard_error_points": 0.22384589313751557,
     "tolerance": "±6 points",
     "detail": "4 No lenses"
    }
   }
+ },
+ "lens_2_turned": {
+  "passed": false,
+  "worst_difference_points": -6.3827884313258,
+  "worst_at_depth_um": [
+   800.0,
+   800.0
+  ],
+  "standard_error_points": 0.3429243428266804,
+  "tolerance": "±6 points",
+  "detail": "1 Lens 2 only"
  },
  "fig_5b_rim_test": {
   "clear_rims": 91.86382423964089,
@@ -866,95 +877,11 @@
  },
  "findings": [
   {
-   "check": "Fig. 5a OBA, l_s 50 µm",
-   "category": "stated_difference",
-   "worst_difference_points": 7.054242324829101,
-   "detail": "",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +1.5 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-6.6 points).",
-   "not_stated": "",
-   "rests_on_every_face_coated": true,
-   "issues": [
-    99
-   ],
-   "passes_in": [
-    "Disc, stated coatings, in focus on the emitter",
-    "Square, stated coatings, in focus on the emitter",
-    "Disc, stated coatings, patent working distance",
-    "Square, stated coatings, patent working distance",
-    "Disc, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), in focus on the emitter",
-    "Disc, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance"
-   ]
-  },
-  {
-   "check": "Fig. 5a OBA, l_s 75 µm",
-   "category": "stated_difference",
-   "worst_difference_points": 6.045051574707031,
-   "detail": "",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +1.3 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-6.0 points).",
-   "not_stated": "",
-   "rests_on_every_face_coated": true,
-   "issues": [
-    99
-   ],
-   "passes_in": [
-    "Disc, stated coatings, in focus on the emitter",
-    "Square, stated coatings, in focus on the emitter",
-    "Disc, stated coatings, patent working distance",
-    "Square, stated coatings, patent working distance",
-    "Disc, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), in focus on the emitter",
-    "Disc, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance"
-   ]
-  },
-  {
-   "check": "Fig. 5a OBA, l_s 100 µm",
-   "category": "stated_difference",
-   "worst_difference_points": 5.470848083496094,
-   "detail": "",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +1.1 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-5.6 points).",
-   "not_stated": "",
-   "rests_on_every_face_coated": true,
-   "issues": [
-    99
-   ],
-   "passes_in": [
-    "Disc, stated coatings, in focus on the emitter",
-    "Square, stated coatings, in focus on the emitter",
-    "Disc, stated coatings, patent working distance",
-    "Square, stated coatings, patent working distance",
-    "Disc, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), in focus on the emitter",
-    "Disc, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance"
-   ]
-  },
-  {
    "check": "Fig. 5b Ø38 at 1000 µm, l_s 50 µm",
    "category": "unexplained",
    "worst_difference_points": 12.22258283644048,
    "detail": "",
-   "evidence": "Ø38 holds 99.2 % in ours and 87 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
+   "evidence": "Ø38 holds 99.2 % in the model and 87 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
    "not_stated": "whether the rims and edges of the objective's lenses are clear or black",
    "rests_on_every_face_coated": false,
    "issues": [
@@ -967,7 +894,7 @@
    "category": "unexplained",
    "worst_difference_points": 9.343485000455914,
    "detail": "",
-   "evidence": "Ø38 holds 99.3 % in ours and 90 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
+   "evidence": "Ø38 holds 99.3 % in the model and 90 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
    "not_stated": "whether the rims and edges of the objective's lenses are clear or black",
    "rests_on_every_face_coated": false,
    "issues": [
@@ -980,7 +907,7 @@
    "category": "tested",
    "worst_difference_points": 7.400988456366463,
    "detail": "",
-   "evidence": "Clear lens-rim annuli and edges inside the objective can make such a tail: in our Zemax model Ø38 holds 91.9 % with clear rims and 99.1 % with black ones (paper 92 %). But clear rims then miss at Ø23: 72.5 %, where the paper has 82 % and black rims give 81.1 %. Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
+   "evidence": "Clear lens-rim annuli and edges inside the objective can make such a tail: in a Zemax model Ø38 holds 91.9 % with clear rims and 99.1 % with black ones (paper 92 %). But clear rims then miss at Ø23: 72.5 %, where the paper has 82 % and black rims give 81.1 %. Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
    "not_stated": "whether the rims and edges of the objective's lenses are clear or black",
    "rests_on_every_face_coated": false,
    "issues": [
@@ -989,142 +916,30 @@
    "passes_in": []
   },
   {
-   "check": "Fig. 6b OBA",
-   "category": "stated_difference",
-   "worst_difference_points": 5.4620361328125,
-   "detail": "",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +1.1 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-5.4 points).",
-   "not_stated": "",
-   "rests_on_every_face_coated": true,
-   "issues": [
-    99
-   ],
-   "passes_in": [
-    "Disc, stated coatings, in focus on the emitter",
-    "Square, stated coatings, in focus on the emitter",
-    "Disc, stated coatings, patent working distance",
-    "Square, stated coatings, patent working distance",
-    "Disc, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), in focus on the emitter",
-    "Disc, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance"
-   ]
-  },
-  {
-   "check": "Fig. 6b Dichroic",
-   "category": "stated_difference",
-   "worst_difference_points": 5.094631958007813,
-   "detail": "",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +1.1 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-4.7 points).",
-   "not_stated": "",
-   "rests_on_every_face_coated": true,
-   "issues": [
-    99
-   ],
-   "passes_in": [
-    "Disc, stated coatings, in focus on the emitter",
-    "Square, stated coatings, in focus on the emitter",
-    "Disc, stated coatings, patent working distance",
-    "Square, stated coatings, patent working distance",
-    "Disc, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), in focus on the emitter",
-    "Disc, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance"
-   ]
-  },
-  {
-   "check": "Fig. 6b Lens 1",
-   "category": "stated_difference",
-   "worst_difference_points": 5.150627136230469,
-   "detail": "",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +1.0 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-4.7 points).",
-   "not_stated": "",
-   "rests_on_every_face_coated": true,
-   "issues": [
-    99
-   ],
-   "passes_in": [
-    "Disc, stated coatings, in focus on the emitter",
-    "Square, stated coatings, in focus on the emitter",
-    "Disc, stated coatings, patent working distance",
-    "Square, stated coatings, patent working distance",
-    "Disc, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), in focus on the emitter",
-    "Disc, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance"
-   ]
-  },
-  {
-   "check": "Fig. 6b Lens 2",
-   "category": "stated_difference",
-   "worst_difference_points": 6.150627136230469,
-   "detail": "",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +1.8 points. It passes with the stated coatings alone. This rests on our reading that every air–glass face of the objective is coated: with only the outer faces coated it fails (-3.8 points).",
-   "not_stated": "",
-   "rests_on_every_face_coated": true,
-   "issues": [
-    99
-   ],
-   "passes_in": [
-    "Disc, stated coatings, in focus on the emitter",
-    "Square, stated coatings, in focus on the emitter",
-    "Disc, stated coatings, patent working distance",
-    "Square, stated coatings, patent working distance",
-    "Disc, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), in focus on the emitter",
-    "Disc, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance"
-   ]
-  },
-  {
    "check": "Fig. 6c Optimised",
    "category": "tested",
-   "worst_difference_points": -8.444416307926055,
+   "worst_difference_points": 8.417573014591198,
    "detail": "0 Optimised (paper)",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in it still fails: +8.4 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (+4.9 points); at 131.2 mm from the OBA it fails (+8.0 points); at 162.6 mm from the OBA it fails (+8.4 points). The places are our assumption, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm).",
+   "evidence": "The paper has Dichroic 2 too, but does not state its place, so the verdict run leaves it out. With it in, at 99.8 mm from the OBA it passes (+4.9 points); at 131.2 mm from the OBA it fails (+8.0 points); at 162.6 mm from the OBA it fails (+8.4 points). The places are assumed here, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm).",
    "not_stated": "",
    "rests_on_every_face_coated": false,
    "issues": [
     98
    ],
    "passes_in": [
-    "Disc, no losses, patent working distance",
     "Disc, stated coatings, patent working distance",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
+    "Disc, no surface losses, patent working distance",
+    "Square, stated coatings + window (assumed here), in focus on the emitter",
     "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings + window (our assumption), patent working distance"
+    "Square, stated coatings + window (assumed here), patent working distance"
    ]
   },
   {
    "check": "Fig. 6c Lens 2 only",
    "category": "unexplained",
-   "worst_difference_points": 21.04064131245339,
+   "worst_difference_points": 20.36231112699842,
    "detail": "1 Lens 2 only",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +20.4 points. No committed full run passes it. The closest is -6.02 ± 0.19 points (limit ±6 points, so it misses by 0.02): Square photocathode + Lens 2 only plano first, no losses, in focus on the emitter. The same run at quick settings passes (-5.2 points), so this fail is a close call. Not stated in the paper: which way round Lens 2 is in Lens 2 only.",
+   "evidence": "No committed full run passes it. The closest is -6.02 ± 0.19 points (limit ±6 points, so it misses by 0.02): 12 Lens 2 only, plano first (sensitivity), no surface losses, in focus on the emitter. The same run at quick settings passes (-5.2 points), so this fail is a close call. Not stated in the paper: which way round Lens 2 is in Lens 2 only.",
    "not_stated": "which way round Lens 2 is in Lens 2 only",
    "rests_on_every_face_coated": false,
    "issues": [
@@ -1137,7 +952,7 @@
    "category": "unexplained",
    "worst_difference_points": 27.52038490757154,
    "detail": "2 HC125",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: +27.5 points. No committed full run passes it. The closest is +21.62 ± 0.04 points (limit ±6 points, so it misses by 15.62): Disc, stated coatings + window (our assumption), in focus on the emitter. Not stated in the paper: the HC125's window or housing.",
+   "evidence": "No committed full run passes it. The closest is +21.62 ± 0.04 points (limit ±6 points, so it misses by 15.62): Square, stated coatings + window (assumed here), in focus on the emitter. Not stated in the paper: the HC125's window or housing.",
    "not_stated": "the HC125's window or housing",
    "rests_on_every_face_coated": false,
    "issues": [
@@ -1148,31 +963,33 @@
   {
    "check": "Fig. 6c Lens 1 only",
    "category": "tested",
-   "worst_difference_points": -7.944289693593316,
+   "worst_difference_points": 6.509604773667132,
    "detail": "3 Lens 1 only",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in it still fails: +6.5 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (-2.8 points); at 131.2 mm from the OBA it fails (+6.1 points); at 162.6 mm from the OBA it fails (+6.5 points). The places are our assumption, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm).",
+   "evidence": "The paper has Dichroic 2 too, but does not state its place, so the verdict run leaves it out. With it in, at 99.8 mm from the OBA it passes (-2.8 points); at 131.2 mm from the OBA it fails (+6.1 points); at 162.6 mm from the OBA it fails (+6.5 points). The places are assumed here, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm).",
    "not_stated": "",
    "rests_on_every_face_coated": false,
    "issues": [
     98
    ],
    "passes_in": [
-    "Square, no losses, patent working distance",
     "Square, stated coatings, patent working distance",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
+    "Square, no surface losses, patent working distance",
+    "Square, stated coatings + window (assumed here), in focus on the emitter",
     "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
     "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
     "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
     "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance",
-    "Square photocathode + H6: Dichroic 2 at 99.8 mm, no losses, in focus on the emitter"
+    "6 Lens 1 only, Ø23 aperture (sensitivity), stated coatings, in focus on the emitter",
+    "H6: Dichroic 2 at 99.8 mm, no surface losses, in focus on the emitter",
+    "6 Lens 1 only, Ø23 aperture (sensitivity), no surface losses, in focus on the emitter"
    ]
   },
   {
    "check": "Fig. 6c ordering of the five configurations",
    "category": "unexplained",
    "worst_difference_points": null,
-   "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: 0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only. No committed full run passes it. Not stated in the paper: which way round Lens 2 is in Lens 2 only; the HC125's window or housing.",
+   "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only",
+   "evidence": "In the wrong order: 0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only. No committed full run passes it. Not stated in the paper: which way round Lens 2 is in Lens 2 only; the HC125's window or housing.",
    "not_stated": "which way round Lens 2 is in Lens 2 only; the HC125's window or housing",
    "rests_on_every_face_coated": false,
    "issues": [
@@ -1183,59 +1000,27 @@
   {
    "check": "Optimised relative fall over 0-1000 µm matches the digitised fall",
    "category": "tested",
-   "worst_difference_points": -12.414292007925551,
-   "detail": "model 58.6 -> 58.0 %, fall 1.0 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in it still fails: -6.7 points. Dichroic 2 is stated too, but not its place. With it in as well, at 99.8 mm from the OBA it passes (-2.4 points); at 131.2 mm from the OBA it fails (-6.4 points); at 162.6 mm from the OBA it fails (-6.7 points). The places are our assumption, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm).",
+   "worst_difference_points": -6.7479631004887,
+   "detail": "model 71.2 -> 66.4 %, fall 6.7 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %",
+   "evidence": "The paper has Dichroic 2 too, but does not state its place, so the verdict run leaves it out. With it in, at 99.8 mm from the OBA it passes (-2.4 points); at 131.2 mm from the OBA it fails (-6.4 points); at 162.6 mm from the OBA it fails (-6.7 points). The places are assumed here, and Dichroic 2's Ø23 clear aperture is inferred (the paper states 25.4 × 36 mm).",
    "not_stated": "",
    "rests_on_every_face_coated": false,
    "issues": [
     98
    ],
    "passes_in": [
-    "Disc, no losses, patent working distance",
-    "Disc, stated coatings, patent working distance",
-    "Square, no losses, patent working distance",
     "Square, stated coatings, patent working distance",
+    "Square, no surface losses, patent working distance",
+    "Disc, stated coatings, patent working distance",
+    "Disc, no surface losses, patent working distance",
     "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Disc, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings + window (our assumption), patent working distance",
+    "Square, stated coatings + window (assumed here), patent working distance",
+    "Disc, stated coatings + window (assumed here), patent working distance",
     "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
     "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
     "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance",
-    "Square photocathode + H6: Dichroic 2 at 99.8 mm, no losses, in focus on the emitter",
-    "Square photocathode + H6: Dichroic 2 at 99.8 mm, stated coatings + window (our assumption), in focus on the emitter"
-   ]
-  },
-  {
-   "check": "Fig. 6b detector parallel to the OBA",
-   "category": "stated_difference",
-   "worst_difference_points": null,
-   "detail": "model OBA - detector 4.6 to 7.9; digitised 4.0 to 4.5",
-   "evidence": "With the stated coatings and the 5 x 5 mm photocathode in: model OBA - detector 2.9 to 4.4; digitised 4.0 to 4.5. It passes with the stated coatings or the 5 x 5 mm photocathode alone. It passes on the other reading too (only the objective's outer faces coated).",
-   "not_stated": "",
-   "rests_on_every_face_coated": false,
-   "issues": [
-    99,
-    98
-   ],
-   "passes_in": [
-    "Disc, stated coatings, in focus on the emitter",
-    "Square, no losses, in focus on the emitter",
-    "Square, stated coatings, in focus on the emitter",
-    "Disc, no losses, patent working distance",
-    "Disc, stated coatings, patent working distance",
-    "Square, no losses, patent working distance",
-    "Square, stated coatings, patent working distance",
-    "Square, stated coatings + window (our assumption), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), in focus on the emitter",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), in focus on the emitter",
-    "Disc, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings + window (our assumption), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 99.8 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 131.2 mm (place assumed), patent working distance",
-    "Square, stated coatings, Dichroic 2 at 162.6 mm (place assumed), patent working distance",
-    "H6: Dichroic 2 at 99.8 mm, stated coatings + window (our assumption), in focus on the emitter"
+    "H6: Dichroic 2 at 99.8 mm, no surface losses, in focus on the emitter",
+    "H6: Dichroic 2 at 99.8 mm, stated coatings + window (assumed here), in focus on the emitter"
    ]
   },
   {
@@ -1246,6 +1031,17 @@
    "evidence": "",
    "not_stated": "",
    "rests_on_every_face_coated": false,
+   "issues": [],
+   "passes_in": []
+  },
+  {
+   "check": "Fig. 5a OBA, l_s 50 µm",
+   "category": "passes",
+   "worst_difference_points": 1.5376253638607658,
+   "detail": "",
+   "evidence": "",
+   "not_stated": "",
+   "rests_on_every_face_coated": true,
    "issues": [],
    "passes_in": []
   },
@@ -1261,6 +1057,17 @@
    "passes_in": []
   },
   {
+   "check": "Fig. 5a OBA, l_s 75 µm",
+   "category": "passes",
+   "worst_difference_points": 1.2714560752742763,
+   "detail": "",
+   "evidence": "",
+   "not_stated": "",
+   "rests_on_every_face_coated": true,
+   "issues": [],
+   "passes_in": []
+  },
+  {
    "check": "Fig. 5a OFA, l_s 100 µm",
    "category": "passes",
    "worst_difference_points": 2.4766052246093757,
@@ -1268,6 +1075,17 @@
    "evidence": "",
    "not_stated": "",
    "rests_on_every_face_coated": false,
+   "issues": [],
+   "passes_in": []
+  },
+  {
+   "check": "Fig. 5a OBA, l_s 100 µm",
+   "category": "passes",
+   "worst_difference_points": 1.1364358087165236,
+   "detail": "",
+   "evidence": "",
+   "not_stated": "",
+   "rests_on_every_face_coated": true,
    "issues": [],
    "passes_in": []
   },
@@ -1283,20 +1101,64 @@
    "passes_in": []
   },
   {
-   "check": "Fig. 6b Detector",
+   "check": "Fig. 6b OBA",
    "category": "passes",
-   "worst_difference_points": 2.1064300537109375,
+   "worst_difference_points": 1.1294896638389211,
    "detail": "",
    "evidence": "",
    "not_stated": "",
-   "rests_on_every_face_coated": false,
+   "rests_on_every_face_coated": true,
+   "issues": [],
+   "passes_in": []
+  },
+  {
+   "check": "Fig. 6b Dichroic",
+   "category": "passes",
+   "worst_difference_points": 1.1151347175182664,
+   "detail": "",
+   "evidence": "",
+   "not_stated": "",
+   "rests_on_every_face_coated": true,
+   "issues": [],
+   "passes_in": []
+  },
+  {
+   "check": "Fig. 6b Lens 1",
+   "category": "passes",
+   "worst_difference_points": 1.0046162307246256,
+   "detail": "",
+   "evidence": "",
+   "not_stated": "",
+   "rests_on_every_face_coated": true,
+   "issues": [],
+   "passes_in": []
+  },
+  {
+   "check": "Fig. 6b Lens 2",
+   "category": "passes",
+   "worst_difference_points": 1.8346425207268169,
+   "detail": "",
+   "evidence": "",
+   "not_stated": "",
+   "rests_on_every_face_coated": true,
+   "issues": [],
+   "passes_in": []
+  },
+  {
+   "check": "Fig. 6b Detector",
+   "category": "passes",
+   "worst_difference_points": 1.2519059312361591,
+   "detail": "",
+   "evidence": "",
+   "not_stated": "",
+   "rests_on_every_face_coated": true,
    "issues": [],
    "passes_in": []
   },
   {
    "check": "Fig. 6c No lenses",
    "category": "passes",
-   "worst_difference_points": -5.153709799949354,
+   "worst_difference_points": 3.387910094394737,
    "detail": "4 No lenses",
    "evidence": "",
    "not_stated": "",
@@ -1319,7 +1181,7 @@
    "check": "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm",
    "category": "passes",
    "worst_difference_points": null,
-   "detail": "model peak at 3.1 l_s, falls 6.9; digitised peak at 2.5 l_s, falls 4.0",
+   "detail": "model peak at 3.1 l_s, falls 5.4; digitised peak at 2.5 l_s, falls 4.0",
    "evidence": "",
    "not_stated": "",
    "rests_on_every_face_coated": false,
@@ -1341,7 +1203,7 @@
    "check": "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm",
    "category": "passes",
    "worst_difference_points": null,
-   "detail": "model peak at 2.0 l_s, falls 8.4; digitised peak at 2.5 l_s, falls 5.0",
+   "detail": "model peak at 2.0 l_s, falls 6.6; digitised peak at 2.5 l_s, falls 5.0",
    "evidence": "",
    "not_stated": "",
    "rests_on_every_face_coated": false,
@@ -1363,7 +1225,18 @@
    "check": "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm",
    "category": "passes",
    "worst_difference_points": null,
-   "detail": "model peak at 1.5 l_s, falls 9.6; digitised peak at 2.5 l_s, falls 6.0",
+   "detail": "model peak at 1.5 l_s, falls 7.5; digitised peak at 2.5 l_s, falls 6.0",
+   "evidence": "",
+   "not_stated": "",
+   "rests_on_every_face_coated": false,
+   "issues": [],
+   "passes_in": []
+  },
+  {
+   "check": "Fig. 6b detector parallel to the OBA",
+   "category": "passes",
+   "worst_difference_points": null,
+   "detail": "model OBA - detector 2.9 to 4.4; digitised 4.0 to 4.5",
    "evidence": "",
    "not_stated": "",
    "rests_on_every_face_coated": false,
@@ -1374,7 +1247,7 @@
    "check": "Fig. 6c Lens 2 only roughly halves over 0-1000 µm",
    "category": "passes",
    "worst_difference_points": null,
-   "detail": "model 0.49; digitised 0.42",
+   "detail": "model 0.50; digitised 0.42",
    "evidence": "",
    "not_stated": "",
    "rests_on_every_face_coated": false,
@@ -1384,10 +1257,325 @@
  ],
  "variants": [
   {
-   "key": "disc",
+   "key": "square_stated",
    "focus": "in_focus",
-   "cathode": "Ø5 disc",
-   "label": "Disc, no losses",
+   "cathode": "5 x 5 mm square",
+   "label": "Square, stated coatings",
+   "assumed": false,
+   "dichroic_2_mm": null,
+   "fails": 9,
+   "of": 30,
+   "checks": {
+    "Fig. 5b Ø38 at 1000 µm, l_s 50 µm": {
+     "passed": false,
+     "worst_difference_points": 12.22258283644048,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.043304452168018905,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5b Ø38 at 1000 µm, l_s 75 µm": {
+     "passed": false,
+     "worst_difference_points": 9.343485000455914,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04370329738081097,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm": {
+     "passed": false,
+     "worst_difference_points": 7.400988456366463,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.032589861669291016,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": 8.417573014591198,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.28854591786926026,
+     "tolerance": "±6 points",
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 20.36231112699842,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.19781639568179407,
+     "tolerance": "±6 points",
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 27.52038490757154,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.40569714257923245,
+     "tolerance": "±6 points",
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": 6.509604773667132,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.24846663059211213,
+     "tolerance": "±6 points",
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "same order (paper gaps < 4 points tied)",
+     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only"
+    },
+    "Optimised relative fall over 0-1000 µm matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -6.7479631004887,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.4077290006543399,
+     "tolerance": "±5 points of the digitised fall",
+     "detail": "model 71.2 -> 66.4 %, fall 6.7 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": 2.2835464477539062,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.12948504616918366,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": 1.5376253638607658,
+     "worst_at_depth_um": [
+      97.9,
+      146.85000000000002
+     ],
+     "standard_error_points": 0.07299430636350979,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OFA, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": 2.043670654296875,
+     "worst_at_depth_um": [
+      293.72,
+      734.3000000000001
+     ],
+     "standard_error_points": 0.08291878729749273,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": 1.2714560752742763,
+     "worst_at_depth_um": [
+      146.86,
+      220.29000000000002
+     ],
+     "standard_error_points": 0.07222960232690112,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OFA, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": 2.4766052246093757,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.0939368072095989,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": 1.1364358087165236,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.04901730470684209,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.5264968872070312,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.08060927105691147,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.1294896638389211,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05548601138337457,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.1151347175182664,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.018268541662847512,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 1.0046162307246256,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.018201706635374397,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.8346425207268169,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.017988408223620987,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 1.2519059312361591,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05059334197848761,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": 3.387910094394737,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.08011401151643974,
+     "tolerance": "±6 points",
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +5.7, range 2.6; digitised rise +7.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 3.1 l_s, falls 5.4; digitised peak at 2.5 l_s, falls 4.0"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +4.6, range 1.6; digitised rise +4.0, range 1.0"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 2.0 l_s, falls 6.6; digitised peak at 2.5 l_s, falls 5.0"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +4.0, range 1.7; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 1.5 l_s, falls 7.5; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "OBA - detector varies <= 3 points",
+     "detail": "model OBA - detector 2.9 to 4.4; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "1000 µm / 0 µm in 0.35-0.65",
+     "detail": "model 0.50; digitised 0.42"
+    }
+   }
+  },
+  {
+   "key": "square",
+   "focus": "in_focus",
+   "cathode": "5 x 5 mm square",
+   "label": "Square, no surface losses",
    "assumed": false,
    "dichroic_2_mm": null,
    "fails": 17,
@@ -1503,25 +1691,36 @@
      "tolerance": "±3 points",
      "detail": ""
     },
+    "Fig. 6b Detector": {
+     "passed": false,
+     "worst_difference_points": 4.790260314941406,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.06582637519227968,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
     "Fig. 6c Optimised": {
      "passed": false,
-     "worst_difference_points": -8.444416307926055,
+     "worst_difference_points": 10.117916208239464,
      "worst_at_depth_um": [
-      0.0,
-      0.0
+      1000.0,
+      1000.0
      ],
-     "standard_error_points": 0.21016937579671852,
+     "standard_error_points": 0.29593292503069635,
      "tolerance": "±6 points",
      "detail": "0 Optimised (paper)"
     },
     "Fig. 6c Lens 2 only": {
      "passed": false,
-     "worst_difference_points": 21.04064131245339,
+     "worst_difference_points": 21.338926174496635,
      "worst_at_depth_um": [
       200.0,
       200.0
      ],
-     "standard_error_points": 0.2179460811603346,
+     "standard_error_points": 0.20016201306456533,
      "tolerance": "±6 points",
      "detail": "1 Lens 2 only"
     },
@@ -1538,12 +1737,12 @@
     },
     "Fig. 6c Lens 1 only": {
      "passed": false,
-     "worst_difference_points": -7.944289693593316,
+     "worst_difference_points": 6.910410226855976,
      "worst_at_depth_um": [
-      0.0,
-      0.0
+      1000.0,
+      1000.0
      ],
-     "standard_error_points": 0.19227955816514444,
+     "standard_error_points": 0.251841354897659,
      "tolerance": "±6 points",
      "detail": "3 Lens 1 only"
     },
@@ -1553,26 +1752,18 @@
      "worst_at_depth_um": null,
      "standard_error_points": null,
      "tolerance": "same order (paper gaps < 4 points tied)",
-     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125"
+     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125"
     },
     "Optimised relative fall over 0-1000 µm matches the digitised fall": {
      "passed": false,
-     "worst_difference_points": -12.414292007925551,
+     "worst_difference_points": -6.7479631004887,
      "worst_at_depth_um": [
       0.0,
       1000.0
      ],
-     "standard_error_points": 0.3757894566956782,
+     "standard_error_points": 0.4077290006543399,
      "tolerance": "±5 points of the digitised fall",
-     "detail": "model 58.6 -> 58.0 %, fall 1.0 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
-    },
-    "Fig. 6b detector parallel to the OBA": {
-     "passed": false,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "OBA - detector varies <= 3 points",
-     "detail": "model OBA - detector 4.6 to 7.9; digitised 4.0 to 4.5"
+     "detail": "model 73.0 -> 68.1 %, fall 6.7 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
     },
     "Fig. 5a OFA, l_s 50 µm": {
      "passed": true,
@@ -1618,25 +1809,14 @@
      "tolerance": "±3 points",
      "detail": ""
     },
-    "Fig. 6b Detector": {
-     "passed": true,
-     "worst_difference_points": 2.1064300537109375,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.061940296442323364,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
     "Fig. 6c No lenses": {
      "passed": true,
-     "worst_difference_points": -5.153709799949354,
+     "worst_difference_points": 3.387910094394737,
      "worst_at_depth_um": [
-      0.0,
-      0.0
+      400.0,
+      400.0
      ],
-     "standard_error_points": 0.08236370102988756,
+     "standard_error_points": 0.08011401151643974,
      "tolerance": "±6 points",
      "detail": "4 No lenses"
     },
@@ -1688,13 +1868,21 @@
      "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
      "detail": "model peak at 1.5 l_s, falls 9.6; digitised peak at 2.5 l_s, falls 6.0"
     },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "OBA - detector varies <= 3 points",
+     "detail": "model OBA - detector 3.5 to 5.2; digitised 4.0 to 4.5"
+    },
     "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
      "passed": true,
      "worst_difference_points": null,
      "worst_at_depth_um": null,
      "standard_error_points": null,
      "tolerance": "1000 µm / 0 µm in 0.35-0.65",
-     "detail": "model 0.49; digitised 0.42"
+     "detail": "model 0.50; digitised 0.42"
     }
    }
   },
@@ -2014,10 +2202,10 @@
    }
   },
   {
-   "key": "square",
+   "key": "disc",
    "focus": "in_focus",
-   "cathode": "5 x 5 mm square",
-   "label": "Square, no losses",
+   "cathode": "Ø5 disc",
+   "label": "Disc, no surface losses",
    "assumed": false,
    "dichroic_2_mm": null,
    "fails": 17,
@@ -2133,36 +2321,25 @@
      "tolerance": "±3 points",
      "detail": ""
     },
-    "Fig. 6b Detector": {
-     "passed": false,
-     "worst_difference_points": 4.790260314941406,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.06582637519227968,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
     "Fig. 6c Optimised": {
      "passed": false,
-     "worst_difference_points": 10.117916208239464,
+     "worst_difference_points": -8.444416307926055,
      "worst_at_depth_um": [
-      1000.0,
-      1000.0
+      0.0,
+      0.0
      ],
-     "standard_error_points": 0.29593292503069635,
+     "standard_error_points": 0.21016937579671852,
      "tolerance": "±6 points",
      "detail": "0 Optimised (paper)"
     },
     "Fig. 6c Lens 2 only": {
      "passed": false,
-     "worst_difference_points": 21.338926174496635,
+     "worst_difference_points": 21.04064131245339,
      "worst_at_depth_um": [
       200.0,
       200.0
      ],
-     "standard_error_points": 0.20016201306456533,
+     "standard_error_points": 0.2179460811603346,
      "tolerance": "±6 points",
      "detail": "1 Lens 2 only"
     },
@@ -2179,12 +2356,12 @@
     },
     "Fig. 6c Lens 1 only": {
      "passed": false,
-     "worst_difference_points": 6.910410226855976,
+     "worst_difference_points": -7.944289693593316,
      "worst_at_depth_um": [
-      1000.0,
-      1000.0
+      0.0,
+      0.0
      ],
-     "standard_error_points": 0.251841354897659,
+     "standard_error_points": 0.19227955816514444,
      "tolerance": "±6 points",
      "detail": "3 Lens 1 only"
     },
@@ -2194,18 +2371,26 @@
      "worst_at_depth_um": null,
      "standard_error_points": null,
      "tolerance": "same order (paper gaps < 4 points tied)",
-     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125"
+     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125"
     },
     "Optimised relative fall over 0-1000 µm matches the digitised fall": {
      "passed": false,
-     "worst_difference_points": -6.7479631004887,
+     "worst_difference_points": -12.414292007925551,
      "worst_at_depth_um": [
       0.0,
       1000.0
      ],
-     "standard_error_points": 0.4077290006543399,
+     "standard_error_points": 0.3757894566956782,
      "tolerance": "±5 points of the digitised fall",
-     "detail": "model 73.0 -> 68.1 %, fall 6.7 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+     "detail": "model 58.6 -> 58.0 %, fall 1.0 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "OBA - detector varies <= 3 points",
+     "detail": "model OBA - detector 4.6 to 7.9; digitised 4.0 to 4.5"
     },
     "Fig. 5a OFA, l_s 50 µm": {
      "passed": true,
@@ -2251,14 +2436,25 @@
      "tolerance": "±3 points",
      "detail": ""
     },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 2.1064300537109375,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.061940296442323364,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
     "Fig. 6c No lenses": {
      "passed": true,
-     "worst_difference_points": 3.387910094394737,
+     "worst_difference_points": -5.153709799949354,
      "worst_at_depth_um": [
-      400.0,
-      400.0
+      0.0,
+      0.0
      ],
-     "standard_error_points": 0.08011401151643974,
+     "standard_error_points": 0.08236370102988756,
      "tolerance": "±6 points",
      "detail": "4 No lenses"
     },
@@ -2310,644 +2506,6 @@
      "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
      "detail": "model peak at 1.5 l_s, falls 9.6; digitised peak at 2.5 l_s, falls 6.0"
     },
-    "Fig. 6b detector parallel to the OBA": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "OBA - detector varies <= 3 points",
-     "detail": "model OBA - detector 3.5 to 5.2; digitised 4.0 to 4.5"
-    },
-    "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "1000 µm / 0 µm in 0.35-0.65",
-     "detail": "model 0.50; digitised 0.42"
-    }
-   }
-  },
-  {
-   "key": "square_stated",
-   "focus": "in_focus",
-   "cathode": "5 x 5 mm square",
-   "label": "Square, stated coatings",
-   "assumed": false,
-   "dichroic_2_mm": null,
-   "fails": 9,
-   "of": 30,
-   "checks": {
-    "Fig. 5b Ø38 at 1000 µm, l_s 50 µm": {
-     "passed": false,
-     "worst_difference_points": 12.22258283644048,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.043304452168018905,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5b Ø38 at 1000 µm, l_s 75 µm": {
-     "passed": false,
-     "worst_difference_points": 9.343485000455914,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.04370329738081097,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm": {
-     "passed": false,
-     "worst_difference_points": 7.400988456366463,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.032589861669291016,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6c Optimised": {
-     "passed": false,
-     "worst_difference_points": 8.417573014591198,
-     "worst_at_depth_um": [
-      1000.0,
-      1000.0
-     ],
-     "standard_error_points": 0.28854591786926026,
-     "tolerance": "±6 points",
-     "detail": "0 Optimised (paper)"
-    },
-    "Fig. 6c Lens 2 only": {
-     "passed": false,
-     "worst_difference_points": 20.36231112699842,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.19781639568179407,
-     "tolerance": "±6 points",
-     "detail": "1 Lens 2 only"
-    },
-    "Fig. 6c HC125": {
-     "passed": false,
-     "worst_difference_points": 27.52038490757154,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.40569714257923245,
-     "tolerance": "±6 points",
-     "detail": "2 HC125"
-    },
-    "Fig. 6c Lens 1 only": {
-     "passed": false,
-     "worst_difference_points": 6.509604773667132,
-     "worst_at_depth_um": [
-      1000.0,
-      1000.0
-     ],
-     "standard_error_points": 0.24846663059211213,
-     "tolerance": "±6 points",
-     "detail": "3 Lens 1 only"
-    },
-    "Fig. 6c ordering of the five configurations": {
-     "passed": false,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "same order (paper gaps < 4 points tied)",
-     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only"
-    },
-    "Optimised relative fall over 0-1000 µm matches the digitised fall": {
-     "passed": false,
-     "worst_difference_points": -6.7479631004887,
-     "worst_at_depth_um": [
-      0.0,
-      1000.0
-     ],
-     "standard_error_points": 0.4077290006543399,
-     "tolerance": "±5 points of the digitised fall",
-     "detail": "model 71.2 -> 66.4 %, fall 6.7 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
-    },
-    "Fig. 5a OFA, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": 2.2835464477539062,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.12948504616918366,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": 1.5376253638607658,
-     "worst_at_depth_um": [
-      97.9,
-      146.85000000000002
-     ],
-     "standard_error_points": 0.07299430636350979,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OFA, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": 2.043670654296875,
-     "worst_at_depth_um": [
-      293.72,
-      734.3000000000001
-     ],
-     "standard_error_points": 0.08291878729749273,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": 1.2714560752742763,
-     "worst_at_depth_um": [
-      146.86,
-      220.29000000000002
-     ],
-     "standard_error_points": 0.07222960232690112,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OFA, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": 2.4766052246093757,
-     "worst_at_depth_um": [
-      195.8,
-      195.8
-     ],
-     "standard_error_points": 0.0939368072095989,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": 1.1364358087165236,
-     "worst_at_depth_um": [
-      195.8,
-      293.70000000000005
-     ],
-     "standard_error_points": 0.04901730470684209,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b OFA": {
-     "passed": true,
-     "worst_difference_points": 1.5264968872070312,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.08060927105691147,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b OBA": {
-     "passed": true,
-     "worst_difference_points": 1.1294896638389211,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.05548601138337457,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Dichroic": {
-     "passed": true,
-     "worst_difference_points": 1.1151347175182664,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.018268541662847512,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Lens 1": {
-     "passed": true,
-     "worst_difference_points": 1.0046162307246256,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.018201706635374397,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Lens 2": {
-     "passed": true,
-     "worst_difference_points": 1.8346425207268169,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.017988408223620987,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Detector": {
-     "passed": true,
-     "worst_difference_points": 1.2519059312361591,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.05059334197848761,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6c No lenses": {
-     "passed": true,
-     "worst_difference_points": 3.387910094394737,
-     "worst_at_depth_um": [
-      400.0,
-      400.0
-     ],
-     "standard_error_points": 0.08011401151643974,
-     "tolerance": "±6 points",
-     "detail": "4 No lenses"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +5.7, range 2.6; digitised rise +7.0, range 1.5"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 3.1 l_s, falls 5.4; digitised peak at 2.5 l_s, falls 4.0"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +4.6, range 1.6; digitised rise +4.0, range 1.0"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 2.0 l_s, falls 6.6; digitised peak at 2.5 l_s, falls 5.0"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +4.0, range 1.7; digitised rise +2.0, range 1.5"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 1.5 l_s, falls 7.5; digitised peak at 2.5 l_s, falls 6.0"
-    },
-    "Fig. 6b detector parallel to the OBA": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "OBA - detector varies <= 3 points",
-     "detail": "model OBA - detector 2.9 to 4.4; digitised 4.0 to 4.5"
-    },
-    "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "1000 µm / 0 µm in 0.35-0.65",
-     "detail": "model 0.50; digitised 0.42"
-    }
-   }
-  },
-  {
-   "key": "disc_window",
-   "focus": "in_focus",
-   "cathode": "Ø5 disc",
-   "label": "Disc, stated coatings + window (our assumption)",
-   "assumed": true,
-   "dichroic_2_mm": null,
-   "fails": 10,
-   "of": 30,
-   "checks": {
-    "Fig. 5b Ø38 at 1000 µm, l_s 50 µm": {
-     "passed": false,
-     "worst_difference_points": 12.22258283644048,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.043304452168018905,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5b Ø38 at 1000 µm, l_s 75 µm": {
-     "passed": false,
-     "worst_difference_points": 9.343485000455914,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.04370329738081097,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm": {
-     "passed": false,
-     "worst_difference_points": 7.400988456366463,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.032589861669291016,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6c Optimised": {
-     "passed": false,
-     "worst_difference_points": -13.846399304373477,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.19078042391813757,
-     "tolerance": "±6 points",
-     "detail": "0 Optimised (paper)"
-    },
-    "Fig. 6c Lens 2 only": {
-     "passed": false,
-     "worst_difference_points": 14.403639390568102,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.20052679661885572,
-     "tolerance": "±6 points",
-     "detail": "1 Lens 2 only"
-    },
-    "Fig. 6c HC125": {
-     "passed": false,
-     "worst_difference_points": 21.618203525006408,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.37769799214885336,
-     "tolerance": "±6 points",
-     "detail": "2 HC125"
-    },
-    "Fig. 6c Lens 1 only": {
-     "passed": false,
-     "worst_difference_points": -9.90459655813876,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.17661064076541538,
-     "tolerance": "±6 points",
-     "detail": "3 Lens 1 only"
-    },
-    "Fig. 6c ordering of the five configurations": {
-     "passed": false,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "same order (paper gaps < 4 points tied)",
-     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125; 600 µm: Optimised / Lens 2 only"
-    },
-    "Optimised relative fall over 0-1000 µm matches the digitised fall": {
-     "passed": false,
-     "worst_difference_points": -12.41429200792554,
-     "worst_at_depth_um": [
-      0.0,
-      1000.0
-     ],
-     "standard_error_points": 0.3757894566956782,
-     "tolerance": "±5 points of the digitised fall",
-     "detail": "model 53.2 -> 52.6 %, fall 1.0 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
-    },
-    "Fig. 6b detector parallel to the OBA": {
-     "passed": false,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "OBA - detector varies <= 3 points",
-     "detail": "model OBA - detector 4.1 to 7.1; digitised 4.0 to 4.5"
-    },
-    "Fig. 5a OFA, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": 2.2835464477539062,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.12948504616918366,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": 1.5376253638607658,
-     "worst_at_depth_um": [
-      97.9,
-      146.85000000000002
-     ],
-     "standard_error_points": 0.07299430636350979,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OFA, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": 2.043670654296875,
-     "worst_at_depth_um": [
-      293.72,
-      734.3000000000001
-     ],
-     "standard_error_points": 0.08291878729749273,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": 1.2714560752742763,
-     "worst_at_depth_um": [
-      146.86,
-      220.29000000000002
-     ],
-     "standard_error_points": 0.07222960232690112,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OFA, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": 2.4766052246093757,
-     "worst_at_depth_um": [
-      195.8,
-      195.8
-     ],
-     "standard_error_points": 0.0939368072095989,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": 1.1364358087165236,
-     "worst_at_depth_um": [
-      195.8,
-      293.70000000000005
-     ],
-     "standard_error_points": 0.04901730470684209,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b OFA": {
-     "passed": true,
-     "worst_difference_points": 1.5264968872070312,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.08060927105691147,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b OBA": {
-     "passed": true,
-     "worst_difference_points": 1.1294896638389211,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.05548601138337457,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Dichroic": {
-     "passed": true,
-     "worst_difference_points": 1.1151347175182664,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.018268541662847512,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Lens 1": {
-     "passed": true,
-     "worst_difference_points": 1.0046162307246256,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.018201706635374397,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Lens 2": {
-     "passed": true,
-     "worst_difference_points": 1.8346425207268169,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.017988408223620987,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Detector": {
-     "passed": true,
-     "worst_difference_points": -1.6102781297541373,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.044320988087311115,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6c No lenses": {
-     "passed": true,
-     "worst_difference_points": -5.626205879124502,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.07667937789051961,
-     "tolerance": "±6 points",
-     "detail": "4 No lenses"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +5.7, range 2.6; digitised rise +7.0, range 1.5"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 3.1 l_s, falls 5.4; digitised peak at 2.5 l_s, falls 4.0"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +4.6, range 1.6; digitised rise +4.0, range 1.0"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 2.0 l_s, falls 6.6; digitised peak at 2.5 l_s, falls 5.0"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +4.0, range 1.7; digitised rise +2.0, range 1.5"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 1.5 l_s, falls 7.5; digitised peak at 2.5 l_s, falls 6.0"
-    },
     "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
      "passed": true,
      "worst_difference_points": null,
@@ -2962,7 +2520,7 @@
    "key": "square_window",
    "focus": "in_focus",
    "cathode": "5 x 5 mm square",
-   "label": "Square, stated coatings + window (our assumption)",
+   "label": "Square, stated coatings + window (assumed here)",
    "assumed": true,
    "dichroic_2_mm": null,
    "fails": 7,
@@ -3270,6 +2828,321 @@
      "standard_error_points": null,
      "tolerance": "1000 µm / 0 µm in 0.35-0.65",
      "detail": "model 0.50; digitised 0.42"
+    }
+   }
+  },
+  {
+   "key": "disc_window",
+   "focus": "in_focus",
+   "cathode": "Ø5 disc",
+   "label": "Disc, stated coatings + window (assumed here)",
+   "assumed": true,
+   "dichroic_2_mm": null,
+   "fails": 10,
+   "of": 30,
+   "checks": {
+    "Fig. 5b Ø38 at 1000 µm, l_s 50 µm": {
+     "passed": false,
+     "worst_difference_points": 12.22258283644048,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.043304452168018905,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5b Ø38 at 1000 µm, l_s 75 µm": {
+     "passed": false,
+     "worst_difference_points": 9.343485000455914,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04370329738081097,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm": {
+     "passed": false,
+     "worst_difference_points": 7.400988456366463,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.032589861669291016,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -13.846399304373477,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19078042391813757,
+     "tolerance": "±6 points",
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 14.403639390568102,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.20052679661885572,
+     "tolerance": "±6 points",
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 21.618203525006408,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.37769799214885336,
+     "tolerance": "±6 points",
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -9.90459655813876,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.17661064076541538,
+     "tolerance": "±6 points",
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "same order (paper gaps < 4 points tied)",
+     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125; 600 µm: Optimised / Lens 2 only"
+    },
+    "Optimised relative fall over 0-1000 µm matches the digitised fall": {
+     "passed": false,
+     "worst_difference_points": -12.41429200792554,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.3757894566956782,
+     "tolerance": "±5 points of the digitised fall",
+     "detail": "model 53.2 -> 52.6 %, fall 1.0 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "OBA - detector varies <= 3 points",
+     "detail": "model OBA - detector 4.1 to 7.1; digitised 4.0 to 4.5"
+    },
+    "Fig. 5a OFA, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": 2.2835464477539062,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.12948504616918366,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": 1.5376253638607658,
+     "worst_at_depth_um": [
+      97.9,
+      146.85000000000002
+     ],
+     "standard_error_points": 0.07299430636350979,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OFA, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": 2.043670654296875,
+     "worst_at_depth_um": [
+      293.72,
+      734.3000000000001
+     ],
+     "standard_error_points": 0.08291878729749273,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": 1.2714560752742763,
+     "worst_at_depth_um": [
+      146.86,
+      220.29000000000002
+     ],
+     "standard_error_points": 0.07222960232690112,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OFA, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": 2.4766052246093757,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.0939368072095989,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": 1.1364358087165236,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.04901730470684209,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 1.5264968872070312,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.08060927105691147,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.1294896638389211,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.05548601138337457,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.1151347175182664,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.018268541662847512,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 1.0046162307246256,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.018201706635374397,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.8346425207268169,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.017988408223620987,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": -1.6102781297541373,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.044320988087311115,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": -5.626205879124502,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.07667937789051961,
+     "tolerance": "±6 points",
+     "detail": "4 No lenses"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +5.7, range 2.6; digitised rise +7.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 3.1 l_s, falls 5.4; digitised peak at 2.5 l_s, falls 4.0"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +4.6, range 1.6; digitised rise +4.0, range 1.0"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 2.0 l_s, falls 6.6; digitised peak at 2.5 l_s, falls 5.0"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +4.0, range 1.7; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 1.5 l_s, falls 7.5; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "1000 µm / 0 µm in 0.35-0.65",
+     "detail": "model 0.49; digitised 0.42"
     }
    }
   },
@@ -4219,13 +4092,328 @@
    }
   },
   {
-   "key": "disc",
+   "key": "square_stated",
    "focus": "patent_wd",
-   "cathode": "Ø5 disc",
-   "label": "Disc, no losses",
+   "cathode": "5 x 5 mm square",
+   "label": "Square, stated coatings",
    "assumed": false,
    "dichroic_2_mm": null,
-   "fails": 15,
+   "fails": 8,
+   "of": 30,
+   "checks": {
+    "Fig. 5b Ø38 at 1000 µm, l_s 50 µm": {
+     "passed": false,
+     "worst_difference_points": 12.208673091178653,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04867052490008014,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5b Ø38 at 1000 µm, l_s 75 µm": {
+     "passed": false,
+     "worst_difference_points": 9.326490766116748,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03321224669104028,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm": {
+     "passed": false,
+     "worst_difference_points": 7.394304396455297,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03153433685258354,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": 10.822121264521186,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.32432750246649644,
+     "tolerance": "±6 points",
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 20.634414241987315,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.29126004527608224,
+     "tolerance": "±6 points",
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 27.57096879328607,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.3876263865594631,
+     "tolerance": "±6 points",
+     "detail": "2 HC125"
+    },
+    "Fig. 6c No lenses": {
+     "passed": false,
+     "worst_difference_points": 6.5641433536319695,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.11053890414848165,
+     "tolerance": "±6 points",
+     "detail": "4 No lenses"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "same order (paper gaps < 4 points tied)",
+     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": 1.0472030639648438,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.12448480999400738,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": 1.58843536119425,
+     "worst_at_depth_um": [
+      97.9,
+      146.85000000000002
+     ],
+     "standard_error_points": 0.08059478908941999,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OFA, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": 0.8670272827148438,
+     "worst_at_depth_um": [
+      293.72,
+      734.3000000000001
+     ],
+     "standard_error_points": 0.07954070691941977,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": 1.2424386302228108,
+     "worst_at_depth_um": [
+      146.86,
+      220.29000000000002
+     ],
+     "standard_error_points": 0.07107501634946159,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OFA, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": 1.3392974853515618,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.10703942417847088,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": 1.1382255686434277,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.0427756753917441,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 0.654815673828125,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.08582044469668804,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.1362553893690546,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.06218072534965043,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.0337956617004362,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.01368400326160929,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 0.925850481887764,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.014200937543675083,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.7567997957285453,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.014034522520943728,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": 2.0980607498614336,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.048976605594170095,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": true,
+     "worst_difference_points": 5.069243925897602,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.2714983491215841,
+     "tolerance": "±6 points",
+     "detail": "3 Lens 1 only"
+    },
+    "Optimised relative fall over 0-1000 µm matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": 0.07857962929628814,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.4185278584961989,
+     "tolerance": "±5 points of the digitised fall",
+     "detail": "model 77.8 -> 67.3 %, fall 13.5 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +5.5, range 2.7; digitised rise +7.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 3.1 l_s, falls 5.2; digitised peak at 2.5 l_s, falls 4.0"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +4.4, range 1.6; digitised rise +4.0, range 1.0"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 2.4 l_s, falls 6.4; digitised peak at 2.5 l_s, falls 5.0"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +3.9, range 1.5; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 1.5 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "OBA - detector varies <= 3 points",
+     "detail": "model OBA - detector 2.9 to 3.5; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "1000 µm / 0 µm in 0.35-0.65",
+     "detail": "model 0.52; digitised 0.42"
+    }
+   }
+  },
+  {
+   "key": "square",
+   "focus": "patent_wd",
+   "cathode": "5 x 5 mm square",
+   "label": "Square, no surface losses",
+   "assumed": false,
+   "dichroic_2_mm": null,
+   "fails": 16,
    "of": 30,
    "checks": {
     "Fig. 5a OBA, l_s 50 µm": {
@@ -4340,23 +4528,34 @@
     },
     "Fig. 6b Detector": {
      "passed": false,
-     "worst_difference_points": 3.3418197631835938,
+     "worst_difference_points": 5.891181945800781,
      "worst_at_depth_um": [
       200.0,
       200.0
      ],
-     "standard_error_points": 0.07682385791758255,
+     "standard_error_points": 0.06372285936076282,
      "tolerance": "±3 points",
      "detail": ""
     },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": 12.814430049702594,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.3326305469214737,
+     "tolerance": "±6 points",
+     "detail": "0 Optimised (paper)"
+    },
     "Fig. 6c Lens 2 only": {
      "passed": false,
-     "worst_difference_points": 21.344048450966696,
+     "worst_difference_points": 21.61425576519916,
      "worst_at_depth_um": [
       200.0,
       200.0
      ],
-     "standard_error_points": 0.31850795665686416,
+     "standard_error_points": 0.2947136752077755,
      "tolerance": "±6 points",
      "detail": "1 Lens 2 only"
     },
@@ -4371,16 +4570,16 @@
      "tolerance": "±6 points",
      "detail": "2 HC125"
     },
-    "Fig. 6c Lens 1 only": {
+    "Fig. 6c No lenses": {
      "passed": false,
-     "worst_difference_points": -10.348814470789538,
+     "worst_difference_points": 6.5641433536319695,
      "worst_at_depth_um": [
-      0.0,
-      0.0
+      400.0,
+      400.0
      ],
-     "standard_error_points": 0.2125080060930401,
+     "standard_error_points": 0.11053890414848165,
      "tolerance": "±6 points",
-     "detail": "3 Lens 1 only"
+     "detail": "4 No lenses"
     },
     "Fig. 6c ordering of the five configurations": {
      "passed": false,
@@ -4388,7 +4587,7 @@
      "worst_at_depth_um": null,
      "standard_error_points": null,
      "tolerance": "same order (paper gaps < 4 points tied)",
-     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125"
+     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only"
     },
     "Fig. 5a OFA, l_s 50 µm": {
      "passed": true,
@@ -4434,38 +4633,27 @@
      "tolerance": "±3 points",
      "detail": ""
     },
-    "Fig. 6c Optimised": {
+    "Fig. 6c Lens 1 only": {
      "passed": true,
-     "worst_difference_points": -1.4709932371873151,
+     "worst_difference_points": 5.45048610513637,
      "worst_at_depth_um": [
-      0.0,
-      0.0
+      1000.0,
+      1000.0
      ],
-     "standard_error_points": 0.23531642741107314,
+     "standard_error_points": 0.2751858949119907,
      "tolerance": "±6 points",
-     "detail": "0 Optimised (paper)"
-    },
-    "Fig. 6c No lenses": {
-     "passed": true,
-     "worst_difference_points": 4.224565065404841,
-     "worst_at_depth_um": [
-      400.0,
-      400.0
-     ],
-     "standard_error_points": 0.09642605726093229,
-     "tolerance": "±6 points",
-     "detail": "4 No lenses"
+     "detail": "3 Lens 1 only"
     },
     "Optimised relative fall over 0-1000 µm matches the digitised fall": {
      "passed": true,
-     "worst_difference_points": -3.585232412522653,
+     "worst_difference_points": 0.07857962929627982,
      "worst_at_depth_um": [
       0.0,
       1000.0
      ],
-     "standard_error_points": 0.34791430026025816,
+     "standard_error_points": 0.418527858496199,
      "tolerance": "±5 points of the digitised fall",
-     "detail": "model 65.5 -> 59.1 %, fall 9.8 ± 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+     "detail": "model 79.8 -> 69.0 %, fall 13.5 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
     },
     "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
      "passed": true,
@@ -4521,7 +4709,7 @@
      "worst_at_depth_um": null,
      "standard_error_points": null,
      "tolerance": "OBA - detector varies <= 3 points",
-     "detail": "model OBA - detector 4.5 to 6.6; digitised 4.0 to 4.5"
+     "detail": "model OBA - detector 3.4 to 4.1; digitised 4.0 to 4.5"
     },
     "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
      "passed": true,
@@ -4529,7 +4717,7 @@
      "worst_at_depth_um": null,
      "standard_error_points": null,
      "tolerance": "1000 µm / 0 µm in 0.35-0.65",
-     "detail": "model 0.51; digitised 0.42"
+     "detail": "model 0.52; digitised 0.42"
     }
    }
   },
@@ -4849,13 +5037,13 @@
    }
   },
   {
-   "key": "square",
+   "key": "disc",
    "focus": "patent_wd",
-   "cathode": "5 x 5 mm square",
-   "label": "Square, no losses",
+   "cathode": "Ø5 disc",
+   "label": "Disc, no surface losses",
    "assumed": false,
    "dichroic_2_mm": null,
-   "fails": 16,
+   "fails": 15,
    "of": 30,
    "checks": {
     "Fig. 5a OBA, l_s 50 µm": {
@@ -4970,34 +5158,23 @@
     },
     "Fig. 6b Detector": {
      "passed": false,
-     "worst_difference_points": 5.891181945800781,
+     "worst_difference_points": 3.3418197631835938,
      "worst_at_depth_um": [
       200.0,
       200.0
      ],
-     "standard_error_points": 0.06372285936076282,
+     "standard_error_points": 0.07682385791758255,
      "tolerance": "±3 points",
      "detail": ""
     },
-    "Fig. 6c Optimised": {
-     "passed": false,
-     "worst_difference_points": 12.814430049702594,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.3326305469214737,
-     "tolerance": "±6 points",
-     "detail": "0 Optimised (paper)"
-    },
     "Fig. 6c Lens 2 only": {
      "passed": false,
-     "worst_difference_points": 21.61425576519916,
+     "worst_difference_points": 21.344048450966696,
      "worst_at_depth_um": [
       200.0,
       200.0
      ],
-     "standard_error_points": 0.2947136752077755,
+     "standard_error_points": 0.31850795665686416,
      "tolerance": "±6 points",
      "detail": "1 Lens 2 only"
     },
@@ -5012,16 +5189,16 @@
      "tolerance": "±6 points",
      "detail": "2 HC125"
     },
-    "Fig. 6c No lenses": {
+    "Fig. 6c Lens 1 only": {
      "passed": false,
-     "worst_difference_points": 6.5641433536319695,
+     "worst_difference_points": -10.348814470789538,
      "worst_at_depth_um": [
-      400.0,
-      400.0
+      0.0,
+      0.0
      ],
-     "standard_error_points": 0.11053890414848165,
+     "standard_error_points": 0.2125080060930401,
      "tolerance": "±6 points",
-     "detail": "4 No lenses"
+     "detail": "3 Lens 1 only"
     },
     "Fig. 6c ordering of the five configurations": {
      "passed": false,
@@ -5029,7 +5206,7 @@
      "worst_at_depth_um": null,
      "standard_error_points": null,
      "tolerance": "same order (paper gaps < 4 points tied)",
-     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only"
+     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125"
     },
     "Fig. 5a OFA, l_s 50 µm": {
      "passed": true,
@@ -5075,27 +5252,38 @@
      "tolerance": "±3 points",
      "detail": ""
     },
-    "Fig. 6c Lens 1 only": {
+    "Fig. 6c Optimised": {
      "passed": true,
-     "worst_difference_points": 5.45048610513637,
+     "worst_difference_points": -1.4709932371873151,
      "worst_at_depth_um": [
-      1000.0,
-      1000.0
+      0.0,
+      0.0
      ],
-     "standard_error_points": 0.2751858949119907,
+     "standard_error_points": 0.23531642741107314,
      "tolerance": "±6 points",
-     "detail": "3 Lens 1 only"
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": 4.224565065404841,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.09642605726093229,
+     "tolerance": "±6 points",
+     "detail": "4 No lenses"
     },
     "Optimised relative fall over 0-1000 µm matches the digitised fall": {
      "passed": true,
-     "worst_difference_points": 0.07857962929627982,
+     "worst_difference_points": -3.585232412522653,
      "worst_at_depth_um": [
       0.0,
       1000.0
      ],
-     "standard_error_points": 0.418527858496199,
+     "standard_error_points": 0.34791430026025816,
      "tolerance": "±5 points of the digitised fall",
-     "detail": "model 79.8 -> 69.0 %, fall 13.5 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
+     "detail": "model 65.5 -> 59.1 %, fall 9.8 ± 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
     },
     "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
      "passed": true,
@@ -5151,637 +5339,7 @@
      "worst_at_depth_um": null,
      "standard_error_points": null,
      "tolerance": "OBA - detector varies <= 3 points",
-     "detail": "model OBA - detector 3.4 to 4.1; digitised 4.0 to 4.5"
-    },
-    "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "1000 µm / 0 µm in 0.35-0.65",
-     "detail": "model 0.52; digitised 0.42"
-    }
-   }
-  },
-  {
-   "key": "square_stated",
-   "focus": "patent_wd",
-   "cathode": "5 x 5 mm square",
-   "label": "Square, stated coatings",
-   "assumed": false,
-   "dichroic_2_mm": null,
-   "fails": 8,
-   "of": 30,
-   "checks": {
-    "Fig. 5b Ø38 at 1000 µm, l_s 50 µm": {
-     "passed": false,
-     "worst_difference_points": 12.208673091178653,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.04867052490008014,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5b Ø38 at 1000 µm, l_s 75 µm": {
-     "passed": false,
-     "worst_difference_points": 9.326490766116748,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.03321224669104028,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm": {
-     "passed": false,
-     "worst_difference_points": 7.394304396455297,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.03153433685258354,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6c Optimised": {
-     "passed": false,
-     "worst_difference_points": 10.822121264521186,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.32432750246649644,
-     "tolerance": "±6 points",
-     "detail": "0 Optimised (paper)"
-    },
-    "Fig. 6c Lens 2 only": {
-     "passed": false,
-     "worst_difference_points": 20.634414241987315,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.29126004527608224,
-     "tolerance": "±6 points",
-     "detail": "1 Lens 2 only"
-    },
-    "Fig. 6c HC125": {
-     "passed": false,
-     "worst_difference_points": 27.57096879328607,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.3876263865594631,
-     "tolerance": "±6 points",
-     "detail": "2 HC125"
-    },
-    "Fig. 6c No lenses": {
-     "passed": false,
-     "worst_difference_points": 6.5641433536319695,
-     "worst_at_depth_um": [
-      400.0,
-      400.0
-     ],
-     "standard_error_points": 0.11053890414848165,
-     "tolerance": "±6 points",
-     "detail": "4 No lenses"
-    },
-    "Fig. 6c ordering of the five configurations": {
-     "passed": false,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "same order (paper gaps < 4 points tied)",
-     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125"
-    },
-    "Fig. 5a OFA, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": 1.0472030639648438,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.12448480999400738,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": 1.58843536119425,
-     "worst_at_depth_um": [
-      97.9,
-      146.85000000000002
-     ],
-     "standard_error_points": 0.08059478908941999,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OFA, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": 0.8670272827148438,
-     "worst_at_depth_um": [
-      293.72,
-      734.3000000000001
-     ],
-     "standard_error_points": 0.07954070691941977,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": 1.2424386302228108,
-     "worst_at_depth_um": [
-      146.86,
-      220.29000000000002
-     ],
-     "standard_error_points": 0.07107501634946159,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OFA, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": 1.3392974853515618,
-     "worst_at_depth_um": [
-      195.8,
-      195.8
-     ],
-     "standard_error_points": 0.10703942417847088,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": 1.1382255686434277,
-     "worst_at_depth_um": [
-      195.8,
-      293.70000000000005
-     ],
-     "standard_error_points": 0.0427756753917441,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b OFA": {
-     "passed": true,
-     "worst_difference_points": 0.654815673828125,
-     "worst_at_depth_um": [
-      1000.0,
-      1000.0
-     ],
-     "standard_error_points": 0.08582044469668804,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b OBA": {
-     "passed": true,
-     "worst_difference_points": 1.1362553893690546,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.06218072534965043,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Dichroic": {
-     "passed": true,
-     "worst_difference_points": 1.0337956617004362,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.01368400326160929,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Lens 1": {
-     "passed": true,
-     "worst_difference_points": 0.925850481887764,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.014200937543675083,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Lens 2": {
-     "passed": true,
-     "worst_difference_points": 1.7567997957285453,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.014034522520943728,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Detector": {
-     "passed": true,
-     "worst_difference_points": 2.0980607498614336,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.048976605594170095,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6c Lens 1 only": {
-     "passed": true,
-     "worst_difference_points": 5.069243925897602,
-     "worst_at_depth_um": [
-      1000.0,
-      1000.0
-     ],
-     "standard_error_points": 0.2714983491215841,
-     "tolerance": "±6 points",
-     "detail": "3 Lens 1 only"
-    },
-    "Optimised relative fall over 0-1000 µm matches the digitised fall": {
-     "passed": true,
-     "worst_difference_points": 0.07857962929628814,
-     "worst_at_depth_um": [
-      0.0,
-      1000.0
-     ],
-     "standard_error_points": 0.4185278584961989,
-     "tolerance": "±5 points of the digitised fall",
-     "detail": "model 77.8 -> 67.3 %, fall 13.5 ± 0.4 %; digitised 67 -> 58 %, fall 13.4 %"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +5.5, range 2.7; digitised rise +7.0, range 1.5"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 3.1 l_s, falls 5.2; digitised peak at 2.5 l_s, falls 4.0"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +4.4, range 1.6; digitised rise +4.0, range 1.0"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 2.4 l_s, falls 6.4; digitised peak at 2.5 l_s, falls 5.0"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +3.9, range 1.5; digitised rise +2.0, range 1.5"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 1.5 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0"
-    },
-    "Fig. 6b detector parallel to the OBA": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "OBA - detector varies <= 3 points",
-     "detail": "model OBA - detector 2.9 to 3.5; digitised 4.0 to 4.5"
-    },
-    "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "1000 µm / 0 µm in 0.35-0.65",
-     "detail": "model 0.52; digitised 0.42"
-    }
-   }
-  },
-  {
-   "key": "disc_window",
-   "focus": "patent_wd",
-   "cathode": "Ø5 disc",
-   "label": "Disc, stated coatings + window (our assumption)",
-   "assumed": true,
-   "dichroic_2_mm": null,
-   "fails": 8,
-   "of": 30,
-   "checks": {
-    "Fig. 5b Ø38 at 1000 µm, l_s 50 µm": {
-     "passed": false,
-     "worst_difference_points": 12.208673091178653,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.04867052490008014,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5b Ø38 at 1000 µm, l_s 75 µm": {
-     "passed": false,
-     "worst_difference_points": 9.326490766116748,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.03321224669104028,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm": {
-     "passed": false,
-     "worst_difference_points": 7.394304396455297,
-     "worst_at_depth_um": [
-      1000,
-      1000
-     ],
-     "standard_error_points": 0.03153433685258354,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6c Optimised": {
-     "passed": false,
-     "worst_difference_points": -7.516301950499958,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.21360756107401987,
-     "tolerance": "±6 points",
-     "detail": "0 Optimised (paper)"
-    },
-    "Fig. 6c Lens 2 only": {
-     "passed": false,
-     "worst_difference_points": 14.750314281265048,
-     "worst_at_depth_um": [
-      600.0,
-      600.0
-     ],
-     "standard_error_points": 0.29305129005293773,
-     "tolerance": "±6 points",
-     "detail": "1 Lens 2 only"
-    },
-    "Fig. 6c HC125": {
-     "passed": false,
-     "worst_difference_points": 21.66529636856947,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.3608743876691996,
-     "tolerance": "±6 points",
-     "detail": "2 HC125"
-    },
-    "Fig. 6c Lens 1 only": {
-     "passed": false,
-     "worst_difference_points": -12.113175908379453,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.19519066655872983,
-     "tolerance": "±6 points",
-     "detail": "3 Lens 1 only"
-    },
-    "Fig. 6c ordering of the five configurations": {
-     "passed": false,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "same order (paper gaps < 4 points tied)",
-     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125"
-    },
-    "Fig. 5a OFA, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": 1.0472030639648438,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.12448480999400738,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": 1.58843536119425,
-     "worst_at_depth_um": [
-      97.9,
-      146.85000000000002
-     ],
-     "standard_error_points": 0.08059478908941999,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OFA, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": 0.8670272827148438,
-     "worst_at_depth_um": [
-      293.72,
-      734.3000000000001
-     ],
-     "standard_error_points": 0.07954070691941977,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": 1.2424386302228108,
-     "worst_at_depth_um": [
-      146.86,
-      220.29000000000002
-     ],
-     "standard_error_points": 0.07107501634946159,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OFA, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": 1.3392974853515618,
-     "worst_at_depth_um": [
-      195.8,
-      195.8
-     ],
-     "standard_error_points": 0.10703942417847088,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 5a OBA, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": 1.1382255686434277,
-     "worst_at_depth_um": [
-      195.8,
-      293.70000000000005
-     ],
-     "standard_error_points": 0.0427756753917441,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b OFA": {
-     "passed": true,
-     "worst_difference_points": 0.654815673828125,
-     "worst_at_depth_um": [
-      1000.0,
-      1000.0
-     ],
-     "standard_error_points": 0.08582044469668804,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b OBA": {
-     "passed": true,
-     "worst_difference_points": 1.1362553893690546,
-     "worst_at_depth_um": [
-      200.0,
-      200.0
-     ],
-     "standard_error_points": 0.06218072534965043,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Dichroic": {
-     "passed": true,
-     "worst_difference_points": 1.0337956617004362,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.01368400326160929,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Lens 1": {
-     "passed": true,
-     "worst_difference_points": 0.925850481887764,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.014200937543675083,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Lens 2": {
-     "passed": true,
-     "worst_difference_points": 1.7567997957285453,
-     "worst_at_depth_um": [
-      0.0,
-      0.0
-     ],
-     "standard_error_points": 0.014034522520943728,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6b Detector": {
-     "passed": true,
-     "worst_difference_points": -0.9876850049310493,
-     "worst_at_depth_um": [
-      800.0,
-      800.0
-     ],
-     "standard_error_points": 0.05497082654031193,
-     "tolerance": "±3 points",
-     "detail": ""
-    },
-    "Fig. 6c No lenses": {
-     "passed": true,
-     "worst_difference_points": 3.5879325683676004,
-     "worst_at_depth_um": [
-      400.0,
-      400.0
-     ],
-     "standard_error_points": 0.08977122191875357,
-     "tolerance": "±6 points",
-     "detail": "4 No lenses"
-    },
-    "Optimised relative fall over 0-1000 µm matches the digitised fall": {
-     "passed": true,
-     "worst_difference_points": -3.585232412522653,
-     "worst_at_depth_um": [
-      0.0,
-      1000.0
-     ],
-     "standard_error_points": 0.3479143002602582,
-     "tolerance": "±5 points of the digitised fall",
-     "detail": "model 59.5 -> 53.6 %, fall 9.8 ± 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +5.5, range 2.7; digitised rise +7.0, range 1.5"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 3.1 l_s, falls 5.2; digitised peak at 2.5 l_s, falls 4.0"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +4.4, range 1.6; digitised rise +4.0, range 1.0"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 2.4 l_s, falls 6.4; digitised peak at 2.5 l_s, falls 5.0"
-    },
-    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "rise >= 1, plateau range <= 3 points",
-     "detail": "model rise +3.9, range 1.5; digitised rise +2.0, range 1.5"
-    },
-    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
-     "detail": "model peak at 1.5 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0"
-    },
-    "Fig. 6b detector parallel to the OBA": {
-     "passed": true,
-     "worst_difference_points": null,
-     "worst_at_depth_um": null,
-     "standard_error_points": null,
-     "tolerance": "OBA - detector varies <= 3 points",
-     "detail": "model OBA - detector 4.1 to 6.2; digitised 4.0 to 4.5"
+     "detail": "model OBA - detector 4.5 to 6.6; digitised 4.0 to 4.5"
     },
     "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
      "passed": true,
@@ -5797,7 +5355,7 @@
    "key": "square_window",
    "focus": "patent_wd",
    "cathode": "5 x 5 mm square",
-   "label": "Square, stated coatings + window (our assumption)",
+   "label": "Square, stated coatings + window (assumed here)",
    "assumed": true,
    "dichroic_2_mm": null,
    "fails": 7,
@@ -6105,6 +5663,321 @@
      "standard_error_points": null,
      "tolerance": "1000 µm / 0 µm in 0.35-0.65",
      "detail": "model 0.52; digitised 0.42"
+    }
+   }
+  },
+  {
+   "key": "disc_window",
+   "focus": "patent_wd",
+   "cathode": "Ø5 disc",
+   "label": "Disc, stated coatings + window (assumed here)",
+   "assumed": true,
+   "dichroic_2_mm": null,
+   "fails": 8,
+   "of": 30,
+   "checks": {
+    "Fig. 5b Ø38 at 1000 µm, l_s 50 µm": {
+     "passed": false,
+     "worst_difference_points": 12.208673091178653,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.04867052490008014,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5b Ø38 at 1000 µm, l_s 75 µm": {
+     "passed": false,
+     "worst_difference_points": 9.326490766116748,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03321224669104028,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm": {
+     "passed": false,
+     "worst_difference_points": 7.394304396455297,
+     "worst_at_depth_um": [
+      1000,
+      1000
+     ],
+     "standard_error_points": 0.03153433685258354,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6c Optimised": {
+     "passed": false,
+     "worst_difference_points": -7.516301950499958,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.21360756107401987,
+     "tolerance": "±6 points",
+     "detail": "0 Optimised (paper)"
+    },
+    "Fig. 6c Lens 2 only": {
+     "passed": false,
+     "worst_difference_points": 14.750314281265048,
+     "worst_at_depth_um": [
+      600.0,
+      600.0
+     ],
+     "standard_error_points": 0.29305129005293773,
+     "tolerance": "±6 points",
+     "detail": "1 Lens 2 only"
+    },
+    "Fig. 6c HC125": {
+     "passed": false,
+     "worst_difference_points": 21.66529636856947,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.3608743876691996,
+     "tolerance": "±6 points",
+     "detail": "2 HC125"
+    },
+    "Fig. 6c Lens 1 only": {
+     "passed": false,
+     "worst_difference_points": -12.113175908379453,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.19519066655872983,
+     "tolerance": "±6 points",
+     "detail": "3 Lens 1 only"
+    },
+    "Fig. 6c ordering of the five configurations": {
+     "passed": false,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "same order (paper gaps < 4 points tied)",
+     "detail": "0 µm: Optimised / HC125; 200 µm: Optimised / Lens 2 only, Optimised / HC125; 400 µm: Optimised / Lens 2 only, Optimised / HC125"
+    },
+    "Fig. 5a OFA, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": 1.0472030639648438,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.12448480999400738,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": 1.58843536119425,
+     "worst_at_depth_um": [
+      97.9,
+      146.85000000000002
+     ],
+     "standard_error_points": 0.08059478908941999,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OFA, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": 0.8670272827148438,
+     "worst_at_depth_um": [
+      293.72,
+      734.3000000000001
+     ],
+     "standard_error_points": 0.07954070691941977,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": 1.2424386302228108,
+     "worst_at_depth_um": [
+      146.86,
+      220.29000000000002
+     ],
+     "standard_error_points": 0.07107501634946159,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OFA, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": 1.3392974853515618,
+     "worst_at_depth_um": [
+      195.8,
+      195.8
+     ],
+     "standard_error_points": 0.10703942417847088,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 5a OBA, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": 1.1382255686434277,
+     "worst_at_depth_um": [
+      195.8,
+      293.70000000000005
+     ],
+     "standard_error_points": 0.0427756753917441,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b OFA": {
+     "passed": true,
+     "worst_difference_points": 0.654815673828125,
+     "worst_at_depth_um": [
+      1000.0,
+      1000.0
+     ],
+     "standard_error_points": 0.08582044469668804,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b OBA": {
+     "passed": true,
+     "worst_difference_points": 1.1362553893690546,
+     "worst_at_depth_um": [
+      200.0,
+      200.0
+     ],
+     "standard_error_points": 0.06218072534965043,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Dichroic": {
+     "passed": true,
+     "worst_difference_points": 1.0337956617004362,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.01368400326160929,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Lens 1": {
+     "passed": true,
+     "worst_difference_points": 0.925850481887764,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.014200937543675083,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Lens 2": {
+     "passed": true,
+     "worst_difference_points": 1.7567997957285453,
+     "worst_at_depth_um": [
+      0.0,
+      0.0
+     ],
+     "standard_error_points": 0.014034522520943728,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6b Detector": {
+     "passed": true,
+     "worst_difference_points": -0.9876850049310493,
+     "worst_at_depth_um": [
+      800.0,
+      800.0
+     ],
+     "standard_error_points": 0.05497082654031193,
+     "tolerance": "±3 points",
+     "detail": ""
+    },
+    "Fig. 6c No lenses": {
+     "passed": true,
+     "worst_difference_points": 3.5879325683676004,
+     "worst_at_depth_um": [
+      400.0,
+      400.0
+     ],
+     "standard_error_points": 0.08977122191875357,
+     "tolerance": "±6 points",
+     "detail": "4 No lenses"
+    },
+    "Optimised relative fall over 0-1000 µm matches the digitised fall": {
+     "passed": true,
+     "worst_difference_points": -3.585232412522653,
+     "worst_at_depth_um": [
+      0.0,
+      1000.0
+     ],
+     "standard_error_points": 0.3479143002602582,
+     "tolerance": "±5 points of the digitised fall",
+     "detail": "model 59.5 -> 53.6 %, fall 9.8 ± 0.3 %; digitised 67 -> 58 %, fall 13.4 %"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +5.5, range 2.7; digitised rise +7.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 50 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 3.1 l_s, falls 5.2; digitised peak at 2.5 l_s, falls 4.0"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +4.4, range 1.6; digitised rise +4.0, range 1.0"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 75 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 2.4 l_s, falls 6.4; digitised peak at 2.5 l_s, falls 5.0"
+    },
+    "Fig. 5a OFA rises, then plateaus after 2 l_s, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "rise >= 1, plateau range <= 3 points",
+     "detail": "model rise +3.9, range 1.5; digitised rise +2.0, range 1.5"
+    },
+    "Fig. 5a OBA peaks near 2-3 l_s, then falls, l_s 100 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "peak at 1-4 l_s, fall to 10 l_s >= 1 points",
+     "detail": "model peak at 1.5 l_s, falls 7.4; digitised peak at 2.5 l_s, falls 6.0"
+    },
+    "Fig. 6b detector parallel to the OBA": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "OBA - detector varies <= 3 points",
+     "detail": "model OBA - detector 4.1 to 6.2; digitised 4.0 to 4.5"
+    },
+    "Fig. 6c Lens 2 only roughly halves over 0-1000 µm": {
+     "passed": true,
+     "worst_difference_points": null,
+     "worst_at_depth_um": null,
+     "standard_error_points": null,
+     "tolerance": "1000 µm / 0 µm in 0.35-0.65",
+     "detail": "model 0.51; digitised 0.42"
     }
    }
   },

@@ -356,7 +356,7 @@ def test_showcase_evidence_reads_the_committed_reports():
     # report changes them
     assert (numbers["z3_points_passing"], numbers["z3_points"]) == (30, 30)
     assert (numbers["z1_points_passing"], numbers["z1_points"]) == (42, 42)
-    assert (numbers["paper_failing"], numbers["paper_checks"]) == (17, 30)
+    assert (numbers["paper_failing"], numbers["paper_checks"]) == (9, 30)
     assert (numbers["paper_6c_failing"], numbers["paper_6c_layouts"]) == (4, 5)
     assert (numbers["z2_worst_disagreeing"], numbers["z2_worst_rays"]) == (2, 35343)
     assert numbers["design_same_objective_spread"] == pytest.approx(2.36, abs=0.01)
@@ -365,7 +365,6 @@ def test_showcase_evidence_reads_the_committed_reports():
 def _trust_inputs():
     from pathlib import Path
 
-    from phantom_tools.paper import load_digitised
     from phantom_tools.site.context import SiteContext
     from phantom_tools.site.pages_reproduction import RESULTS, Z3_FULL_COMPARISON
     from phantom_tools.site.pages_showcase import evidence
@@ -378,7 +377,6 @@ def _trust_inputs():
     results = context.read_json(RESULTS.format(mode="full"))
     paper = numbers(
         context.read_json(FINDINGS),
-        acceptance.coated_rows(results, load_digitised()),
         results["objective_transmission"],
         acceptance.independent_transmission()["transmittance_percent"],
         context.read_json(Z3_FULL_COMPARISON),

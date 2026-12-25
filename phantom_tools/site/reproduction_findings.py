@@ -29,9 +29,8 @@ CATEGORY_COLOURS = {
 def category_tally(content: dict) -> str:
     """How many of the 30 checks are in each category, as boxes."""
     labels = dict(findings.SHORT_LABELS)
-    labels[findings.STATED] += (
-        f" ({content['explained_resting_on_every_face_coated']} of "
-        f"{content['counts'][findings.STATED]} rest on it)"
+    labels[findings.PASSES] += (
+        f" ({content['passing_resting_on_every_face_coated']} rest on every face being coated)"
     )
     return tally(
         [
@@ -78,12 +77,12 @@ def _variants_table(all_rows: list[list[str]]) -> str:
 
 
 def cathode_table(content: dict, focus: str) -> str:
-    """The disc beside the paper's square cathode, with each set of surface losses."""
+    """The primary square cathode beside the disc, with each set of surface losses."""
     return _variants_table(findings.cathode_rows(content["variants"], focus))
 
 
 def dichroic_2_table(content: dict, focus: str) -> str:
-    """All that the paper states, with Dichroic 2 left out and at each place tried."""
+    """The primary set-up, with Dichroic 2 left out and at each place tried."""
     return _variants_table(findings.dichroic_2_rows(content["variants"], focus))
 
 
@@ -94,16 +93,16 @@ def findings_section(context: SiteContext) -> str:
         "causes",
         "Every check by cause",
         category_tally(content)
-        + "<p>“Explained” means that a committed run passes the check once the coatings and the "
-        "photocathode are as the paper states, wherever we put Dichroic 2. "
+        + "<p>“Explained” means that the check passes with Dichroic 2 in, wherever it is put: the paper "
+        "states it, but not its place, so the verdict run leaves it out. "
         f"<strong>{escape(findings.coatings_condition(content))}</strong></p>"
-        "<p>“Tested” means that something the paper does not state would make it pass. This rule is "
-        "<strong>proposed, awaiting Rob</strong>. "
+        "<p>“Tested” means that something the paper does not state would make it pass. The rule is "
+        "the agents'; Rob has no opinion on it. "
         f"Built from {source_link(FINDINGS)} ({issue_link(101)}).</p>"
         + cite(context.log_entries, "every check by cause")
         + causes_table(content)
         + "<p>How many of the 30 checks fail in the verdict run and beside it. The places of "
-        "Dichroic 2, and the window, are <strong>our assumptions</strong>. "
+        "Dichroic 2, and the window, are <strong>assumed here</strong>. "
         f"{escape(findings.DICHROIC_2_APERTURE)}.</p>"
         f"<p>{escape(findings.count_table_note(content))}</p>"
         + run_counts_table(content)
@@ -111,18 +110,18 @@ def findings_section(context: SiteContext) -> str:
             drilldown(
                 "<p>Worst difference in points, and verdict, for the checks on the photocathode's "
                 "light. Only the first column in focus is the verdict. The window in front of the "
-                "photocathode is <strong>our assumption</strong>: the paper mentions none.</p>"
+                "photocathode is <strong>assumed here</strong>: the paper mentions none.</p>"
                 + cathode_table(content, focus),
-                f"The Ø5 disc beside the paper's 5 × 5 mm photocathode, {label}",
+                f"The paper's 5 × 5 mm photocathode beside the Ø5 disc, {label}",
             )
             for focus, label in findings.FOCUS_LABELS.items()
         )
         + "".join(
             drilldown(
-                "<p>The coatings, the square photocathode and Dichroic 2 are in. "
+                "<p>The coatings and Dichroic 2 are in. "
                 f"{escape(findings.DICHROIC_2_APERTURE)}. Only the first column in focus is the verdict.</p>"
                 + dichroic_2_table(content, focus),
-                f"Dichroic 2 at the three places we tried, {label}",
+                f"Dichroic 2 at the three places tried, {label}",
             )
             for focus, label in findings.FOCUS_LABELS.items()
         ),

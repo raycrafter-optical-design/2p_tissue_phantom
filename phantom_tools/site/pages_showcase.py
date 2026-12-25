@@ -538,8 +538,8 @@ def limits_strip(context: SiteContext) -> str:
     items = (
         "The user-design ratio is for a 2 mm emitter; the screenshots are focused at the tissue "
         "top, as saved.",
-        "No coating or glass loss inside the objective yet: shares behind it read a few points "
-        f"high ({issue_link(45)}, {issue_link(73)}).",
+        "No coating or glass loss inside the objective in the screenshots and the user designs: "
+        f"shares behind it read a few points high ({issue_link(45)}, {issue_link(73)}).",
         f"Tissue properties are for 520 nm only ({issue_link(37)}).",
         "Trust differences between designs more than absolute percentages.",
         simple_model,
