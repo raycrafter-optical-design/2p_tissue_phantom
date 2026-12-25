@@ -3425,6 +3425,290 @@
      "fall_full": 0.17902906208718627,
      "fall_simple": 0.49156244646222375
     }
+   },
+   "detector_fixed": {
+    "H7422 bore": {
+     "designs": 12,
+     "per_depth": [
+      {
+       "depth_um": 100.0,
+       "full_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "simple_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "pick_shortfall": 0.0,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "F4 Cousa DFM2/M, H7422 fits (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 200.0,
+       "full_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "simple_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "pick_shortfall": 0.0,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "F4 Cousa DFM2/M, H7422 fits (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 400.0,
+       "full_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "simple_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "pick_shortfall": 0.0,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "F4 Cousa DFM2/M, H7422 fits (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 600.0,
+       "full_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "simple_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "pick_shortfall": 0.0,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "F4 Cousa DFM2/M, H7422 fits (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 800.0,
+       "full_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "simple_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "pick_shortfall": 0.0,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "F4 Cousa DFM2/M, H7422 fits (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 1000.0,
+       "full_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "simple_best": "F4 Cousa DFM2/M, H7422 fits (H7422 bore)",
+       "pick_shortfall": 0.0,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "F4 Cousa DFM2/M, H7422 fits (H7422 bore)"
+       ]
+      }
+     ]
+    },
+    "bare detector": {
+     "designs": 17,
+     "per_depth": [
+      {
+       "depth_um": 100.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "F1 Cousa DFM2/M, detector placed (bare detector)",
+       "pick_shortfall": 0.0004822137319633324,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "F1 Cousa DFM2/M, detector placed (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 200.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "F1 Cousa DFM2/M, detector placed (bare detector)",
+       "pick_shortfall": 0.0003045437933975048,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "F1 Cousa DFM2/M, detector placed (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 400.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "F1 Cousa DFM2/M, detector placed (bare detector)",
+       "pick_shortfall": 7.256630746343973e-05,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "F1 Cousa DFM2/M, detector placed (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 600.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "F1 Cousa DFM2/M, detector placed (bare detector)",
+       "pick_shortfall": 0.0004915987041962389,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "F1 Cousa DFM2/M, detector placed (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 800.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "F1 Cousa DFM2/M, detector placed (bare detector)",
+       "pick_shortfall": 0.0010191386293246785,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "F1 Cousa DFM2/M, detector placed (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 1000.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "F1 Cousa DFM2/M, detector placed (bare detector)",
+       "pick_shortfall": 0.0007431437840309529,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "F1 Cousa DFM2/M, detector placed (bare detector)"
+       ]
+      }
+     ]
+    },
+    "PDA45": {
+     "designs": 17,
+     "per_depth": [
+      {
+       "depth_um": 100.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (PDA45)",
+       "simple_best": "C1 Cousa, DFM2/M (PDA45)",
+       "pick_shortfall": 0.006070234865630519,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (PDA45)",
+        "F1 Cousa DFM2/M, detector placed (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 200.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (PDA45)",
+       "simple_best": "C1 Cousa, DFM2/M (PDA45)",
+       "pick_shortfall": 0.004300125174876657,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (PDA45)",
+        "F1 Cousa DFM2/M, detector placed (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 400.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (PDA45)",
+       "simple_best": "C1 Cousa, DFM2/M (PDA45)",
+       "pick_shortfall": 0.005303373413005685,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (PDA45)",
+        "F1 Cousa DFM2/M, detector placed (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 600.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (PDA45)",
+       "simple_best": "C1 Cousa, DFM2/M (PDA45)",
+       "pick_shortfall": 0.004372314745935135,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (PDA45)",
+        "F1 Cousa DFM2/M, detector placed (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 800.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (PDA45)",
+       "simple_best": "S1 DFM2/M, BA \u00d820 (PDA45)",
+       "pick_shortfall": 0.11085803481834255,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "S1 DFM2/M, BA \u00d820 (PDA45)",
+        "C1 Cousa, DFM2/M (PDA45)",
+        "F1 Cousa DFM2/M, detector placed (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 1000.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (PDA45)",
+       "simple_best": "S1 DFM2/M, BA \u00d820 (PDA45)",
+       "pick_shortfall": 0.10176603098722337,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "S1 DFM2/M, BA \u00d820 (PDA45)",
+        "C1 Cousa, DFM2/M (PDA45)",
+        "F1 Cousa DFM2/M, detector placed (PDA45)"
+       ]
+      }
+     ]
+    },
+    "3.0 mm square, no opening": {
+     "designs": 17,
+     "per_depth": [
+      {
+       "depth_um": 100.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)",
+       "simple_best": "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+       "pick_shortfall": 0.006070234865630519,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+        "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 200.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)",
+       "simple_best": "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+       "pick_shortfall": 0.004300125174876657,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+        "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 400.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)",
+       "simple_best": "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+       "pick_shortfall": 0.005303373413005685,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+        "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 600.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)",
+       "simple_best": "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+       "pick_shortfall": 0.004372314745935135,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+        "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 800.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)",
+       "simple_best": "S1 DFM2/M, BA \u00d820 (3.0 mm square, no opening)",
+       "pick_shortfall": 0.11085803481834255,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "S1 DFM2/M, BA \u00d820 (3.0 mm square, no opening)",
+        "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+        "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 1000.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)",
+       "simple_best": "S1 DFM2/M, BA \u00d820 (3.0 mm square, no opening)",
+       "pick_shortfall": 0.10176603098722337,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "S1 DFM2/M, BA \u00d820 (3.0 mm square, no opening)",
+        "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+        "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)"
+       ]
+      }
+     ]
+    }
    }
   },
   "WP7, emitter radius 0.25 mm": {
@@ -6818,6 +7102,288 @@
      ],
      "fall_full": 0.06802143230527967,
      "fall_simple": -0.12731839258114375
+    }
+   },
+   "detector_fixed": {
+    "H7422 bore": {
+     "designs": 12,
+     "per_depth": [
+      {
+       "depth_um": 100.0,
+       "full_best": "C4 Cousa, DFM32R1/M + AC508-075-A (H7422 bore)",
+       "simple_best": "C3 Cousa, DFM1 (H7422 bore)",
+       "pick_shortfall": 0.07122273154853453,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (H7422 bore)",
+        "C2 Cousa, DFM32R1/M (H7422 bore)",
+        "C3 Cousa, DFM1 (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 200.0,
+       "full_best": "C4 Cousa, DFM32R1/M + AC508-075-A (H7422 bore)",
+       "simple_best": "C3 Cousa, DFM1 (H7422 bore)",
+       "pick_shortfall": 0.07285799531356885,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (H7422 bore)",
+        "C2 Cousa, DFM32R1/M (H7422 bore)",
+        "C3 Cousa, DFM1 (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 400.0,
+       "full_best": "C4 Cousa, DFM32R1/M + AC508-075-A (H7422 bore)",
+       "simple_best": "C2 Cousa, DFM32R1/M (H7422 bore)",
+       "pick_shortfall": 0.04257079408392239,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (H7422 bore)",
+        "C2 Cousa, DFM32R1/M (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 600.0,
+       "full_best": "C4 Cousa, DFM32R1/M + AC508-075-A (H7422 bore)",
+       "simple_best": "C2 Cousa, DFM32R1/M (H7422 bore)",
+       "pick_shortfall": 0.05260220244380753,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (H7422 bore)",
+        "C2 Cousa, DFM32R1/M (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 800.0,
+       "full_best": "C4 Cousa, DFM32R1/M + AC508-075-A (H7422 bore)",
+       "simple_best": "C2 Cousa, DFM32R1/M (H7422 bore)",
+       "pick_shortfall": 0.06452337768646776,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (H7422 bore)",
+        "C2 Cousa, DFM32R1/M (H7422 bore)"
+       ]
+      },
+      {
+       "depth_um": 1000.0,
+       "full_best": "C4 Cousa, DFM32R1/M + AC508-075-A (H7422 bore)",
+       "simple_best": "C1 Cousa, DFM2/M (H7422 bore)",
+       "pick_shortfall": 0.080405878236529,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (H7422 bore)"
+       ]
+      }
+     ]
+    },
+    "bare detector": {
+     "designs": 17,
+     "per_depth": [
+      {
+       "depth_um": 100.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "C3 Cousa, DFM1 (bare detector)",
+       "pick_shortfall": 0.10590614503997353,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "C2 Cousa, DFM32R1/M (bare detector)",
+        "C3 Cousa, DFM1 (bare detector)",
+        "F1 Cousa DFM2/M, detector placed (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 200.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "C3 Cousa, DFM1 (bare detector)",
+       "pick_shortfall": 0.10574816566401224,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "C2 Cousa, DFM32R1/M (bare detector)",
+        "C3 Cousa, DFM1 (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 400.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "C3 Cousa, DFM1 (bare detector)",
+       "pick_shortfall": 0.1080253662803411,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "C2 Cousa, DFM32R1/M (bare detector)",
+        "C3 Cousa, DFM1 (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 600.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "C2 Cousa, DFM32R1/M (bare detector)",
+       "pick_shortfall": 0.03572225157011211,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "C2 Cousa, DFM32R1/M (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 800.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "C2 Cousa, DFM32R1/M (bare detector)",
+       "pick_shortfall": 0.03874381293736129,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)",
+        "C2 Cousa, DFM32R1/M (bare detector)"
+       ]
+      },
+      {
+       "depth_um": 1000.0,
+       "full_best": "C1 Cousa, DFM2/M (bare detector)",
+       "simple_best": "C1 Cousa, DFM2/M (bare detector)",
+       "pick_shortfall": 0.0,
+       "pick_within_noise": true,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (bare detector)"
+       ]
+      }
+     ]
+    },
+    "PDA45": {
+     "designs": 17,
+     "per_depth": [
+      {
+       "depth_um": 100.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (PDA45)",
+       "simple_best": "F3 DFM2/M, AC508-075 L1 (paraxial) (PDA45)",
+       "pick_shortfall": 0.08367570728854445,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "F3 DFM2/M, AC508-075 L1 (paraxial) (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 200.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (PDA45)",
+       "simple_best": "F3 DFM2/M, AC508-075 L1 (paraxial) (PDA45)",
+       "pick_shortfall": 0.08450663919413914,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "F3 DFM2/M, AC508-075 L1 (paraxial) (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 400.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (PDA45)",
+       "simple_best": "F3 DFM2/M, AC508-075 L1 (paraxial) (PDA45)",
+       "pick_shortfall": 0.08779340061231433,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "F3 DFM2/M, AC508-075 L1 (paraxial) (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 600.0,
+       "full_best": "C1 Cousa, DFM2/M (PDA45)",
+       "simple_best": "F3 DFM2/M, AC508-075 L1 (paraxial) (PDA45)",
+       "pick_shortfall": 0.09913033428678741,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "F3 DFM2/M, AC508-075 L1 (paraxial) (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 800.0,
+       "full_best": "C1 Cousa, DFM2/M (PDA45)",
+       "simple_best": "C2 Cousa, DFM32R1/M (PDA45)",
+       "pick_shortfall": 0.03643345090860384,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (PDA45)",
+        "C2 Cousa, DFM32R1/M (PDA45)"
+       ]
+      },
+      {
+       "depth_um": 1000.0,
+       "full_best": "C1 Cousa, DFM2/M (PDA45)",
+       "simple_best": "C2 Cousa, DFM32R1/M (PDA45)",
+       "pick_shortfall": 0.04203553713819297,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (PDA45)",
+        "C2 Cousa, DFM32R1/M (PDA45)"
+       ]
+      }
+     ]
+    },
+    "3.0 mm square, no opening": {
+     "designs": 17,
+     "per_depth": [
+      {
+       "depth_um": 100.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)",
+       "simple_best": "F3 DFM2/M, AC508-075 L1 (paraxial) (3.0 mm square, no opening)",
+       "pick_shortfall": 0.08367570728854445,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "F3 DFM2/M, AC508-075 L1 (paraxial) (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 200.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)",
+       "simple_best": "F3 DFM2/M, AC508-075 L1 (paraxial) (3.0 mm square, no opening)",
+       "pick_shortfall": 0.08450663919413914,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "F3 DFM2/M, AC508-075 L1 (paraxial) (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 400.0,
+       "full_best": "F1 Cousa DFM2/M, detector placed (3.0 mm square, no opening)",
+       "simple_best": "F3 DFM2/M, AC508-075 L1 (paraxial) (3.0 mm square, no opening)",
+       "pick_shortfall": 0.08779340061231433,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "F3 DFM2/M, AC508-075 L1 (paraxial) (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 600.0,
+       "full_best": "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+       "simple_best": "F3 DFM2/M, AC508-075 L1 (paraxial) (3.0 mm square, no opening)",
+       "pick_shortfall": 0.09913033428678741,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "F3 DFM2/M, AC508-075 L1 (paraxial) (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 800.0,
+       "full_best": "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+       "simple_best": "C2 Cousa, DFM32R1/M (3.0 mm square, no opening)",
+       "pick_shortfall": 0.03643345090860384,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+        "C2 Cousa, DFM32R1/M (3.0 mm square, no opening)"
+       ]
+      },
+      {
+       "depth_um": 1000.0,
+       "full_best": "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+       "simple_best": "C2 Cousa, DFM32R1/M (3.0 mm square, no opening)",
+       "pick_shortfall": 0.04203553713819297,
+       "pick_within_noise": false,
+       "simple_ties": [
+        "C1 Cousa, DFM2/M (3.0 mm square, no opening)",
+        "C2 Cousa, DFM32R1/M (3.0 mm square, no opening)"
+       ]
+      }
+     ]
     }
    }
   },

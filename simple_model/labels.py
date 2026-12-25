@@ -1,4 +1,4 @@
-"""Labels for the emitter sizes of the simple model's comparison (#124).
+"""Labels for the sets and rows of the simple model's comparison (#124).
 
 The results name the WP7 sets by the emitter disc's radius ("WP7, emitter radius 0.25 mm", and
 "0.25 mm" in the glow check). A bare "0.25 mm emitter" reads as a diameter, so the page and the plots
@@ -31,7 +31,14 @@ def emitter_label(name: str) -> str:
 
 
 def set_label(name: str) -> str:
-    """A set's name with the emitter's size as ``emitter_label``; other sets keep their name."""
+    """A WP7 set's name in words, "User designs, Ø0.5 mm emitter (radius 0.25 mm)"; other sets
+    keep their name."""
     if emitter_radius_mm(name) is None:
         return name
-    return f"{name.split(',')[0]}, {emitter_label(name)}"
+    return f"User designs, {emitter_label(name)}"
+
+
+def split_row(name: str) -> tuple[str, str]:
+    """The design and the detector of a WP7 row, named "design (detector)"."""
+    design, detector = name.rsplit(" (", 1)
+    return design, detector.removesuffix(")")

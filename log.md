@@ -913,13 +913,11 @@ The light off the imaging path is #123.
 "has not been traced in Zemax") and the status line of "How Z3 traces the square photocathode".
 
 ## 2026-12-25: The objective's lens rims: the site stays as it is, RayCrafter does not model that light (#123; Rob, 2026-12-25)
-**Decision (Rob):** two decisions, made after seeing the rim-light result of #123.
-1. The site and the cause table stay as they are about the objective's lens rims. Clear rims are not
-   named as a candidate cause of the Optimised, Lens 1 only and fall-with-depth fails. The site
-   already says that Zemax carries that light with clear rims and that the paper's treatment is
-   unknown.
+**Decision (Rob):** he agreed to two proposals of the coordinating agent.
+1. The site is left as it is: it does not name clear rims as a candidate cause of the three checks
+   they bring within tolerance (Optimised, Lens 1 only, the fall with depth). It already says that
+   Zemax carries this light with clear rims and that the paper's treatment is unknown.
 2. RayCrafter will not model light outside the imaging path.
 
-**Why:** the light is probably not real in a mounted objective: most of it first meets a flat lens
-rim (an inference: the patent gives no mounts). It changes Fig. 6c mainly through the light counted at
-the back aperture. No one rim treatment fits both Fig. 5b and Fig. 6c (#123).
+**Why:** for both, the light is probably not real in a mounted objective. This is an inference: the
+patent gives no mounts. The evidence, for and against, is on #123.

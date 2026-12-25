@@ -28,7 +28,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 
 from simple_model import score  # noqa: E402
-from simple_model.labels import emitter_label, set_label  # noqa: E402
+from simple_model.labels import emitter_label, set_label, split_row  # noqa: E402
 from user_designs import report as wp7_report  # noqa: E402
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -258,6 +258,34 @@ def compare_set(simple_rows: dict, full_rows: dict, depths_um: list[float]) -> d
     }
 
 
+def fixed_detector_picks(rows: dict, depths_um: list[float]) -> dict[str, dict]:
+    """The simple model's pick among the designs that share a detector, for each detector of a
+    WP7 set, scored as in ``compare_set`` (the same tie rule and noise test)."""
+    names_by_detector: dict[str, list[str]] = {}
+    for name in rows:
+        names_by_detector.setdefault(split_row(name)[1], []).append(name)
+
+    picks = {}
+    for detector, names in names_by_detector.items():
+        per_depth = []
+        for index, depth in enumerate(depths_um):
+            full_best = max(names, key=lambda name: rows[name]["full"][index])
+            simple_best, simple_ties = simple_pick(rows, names, index)
+            shortfall = 1.0 - rows[simple_best]["full"][index] / rows[full_best]["full"][index]
+            per_depth.append(
+                {
+                    "depth_um": depth,
+                    "full_best": full_best,
+                    "simple_best": simple_best,
+                    "pick_shortfall": shortfall,
+                    "pick_within_noise": pick_within_noise(rows, full_best, simple_best, index),
+                    "simple_ties": simple_ties,
+                }
+            )
+        picks[detector] = {"designs": len(names), "per_depth": per_depth}
+    return picks
+
+
 def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
     """The comparison of every set (see the module's description)."""
     depths = simple["depths_um"]
@@ -269,6 +297,8 @@ def compare(simple: dict, wp7_full: dict, fig_6c_full: dict) -> dict:
             else _wp7_full_rows(wp7_full, entry["radius_um"], depths)
         )
         sets[name] = compare_set(entry["rows"], full_rows, depths)
+        if name != FIG_6C:
+            sets[name]["detector_fixed"] = fixed_detector_picks(sets[name]["rows"], depths)
     return {
         "source": "simple_model/compare.py",
         "simple": f"simple_model/results/simple_{simple['mode']}.json",
