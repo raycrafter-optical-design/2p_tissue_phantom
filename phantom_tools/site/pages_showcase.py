@@ -163,8 +163,8 @@ def pipeline() -> str:
         (
             "1",
             "Scattering tissue",
-            "Photons random-walk through brain-like tissue: the validated Monte Carlo of "
-            "Zinter &amp; Levene (2011).",
+            "Photons random-walk through brain-like tissue: the Monte Carlo method of "
+            "Zinter &amp; Levene (2011), checked against Zemax.",
         ),
         (
             "2",

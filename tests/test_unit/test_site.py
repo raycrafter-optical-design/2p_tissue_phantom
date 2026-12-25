@@ -483,6 +483,8 @@ def test_landing_trust_section_states_the_failures_and_stops_when_untrue():
     # the review of PR #122: agreement is on the imaging path, and says nothing on the cause
     assert "tracing is not the cause" not in text and "trustworthy" not in text
     assert "13.50 % of the emitted light leaves the back aperture in Zemax" in text
+    assert "a choice made here; the paper does not say" in text
+    assert "With black rims Zemax gives 10.94 %" in text
     assert "10.90 % in RayCrafter" in text and "is not known" in text
     assert "it is not proven" in text and "HC125 at 0 and 200 µm" in text
     assert "not independent results" in text

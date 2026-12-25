@@ -9,7 +9,7 @@ sentence that a rerun would make untrue stops the build (``_require``), as the h
 
 from __future__ import annotations
 
-from phantom_tools.site.frame import REPOSITORY_URL, issue_link, section
+from phantom_tools.site.frame import REPOSITORY_URL, issue_link, more_detail, section
 from phantom_tools.site.reproduction_headlines import _require, ranking_text
 from phantom_tools.site.zemax_square import saved_rays_link
 
@@ -65,15 +65,22 @@ def trust_items(evidence: dict, n: dict, square: dict, rim_light: dict) -> list[
         f"simpler layouts up to {n['lens_2_only']:.0f} and {n['hc125']:.0f}, and behind the "
         "objective the paper's light has a tighter core and a wider tail. These differences are not "
         "explained. On the rays that pass every lens in order, Zemax and RayCrafter agree for all "
-        "five layouts with a round photocathode, and for the four with the paper's square one on "
-        + saved_rays_link("the rays Zemax saved")
-        + f" ({square['passing']} of {square['points']} points; {square['telling']} of them can tell "
-        "the square from the round one). Zemax also carries light through the rims of the "
-        "objective's lenses, which RayCrafter does not trace: from 1000 µm, "
+        "five layouts with a round photocathode. In the Zemax scene used here the rims of the "
+        "objective's lenses are clear glass (a choice made here; the paper does not say), so Zemax "
+        "also carries light through them, which RayCrafter does not trace: from 1000 µm, "
         f"{rim_light['zemax_oba']:.2f} % of the emitted light leaves the back aperture in Zemax "
         f"against {rim_light['raycrafter_oba']:.2f} % in RayCrafter, both with no surface losses. "
-        f"Whether the paper's model had that light is not known ({issue_link(123)}). Zemax traced no "
-        "coatings.",
+        f"With black rims Zemax gives {rim_light['black_rims_oba']:.2f} %. Whether "
+        f"the paper's model had that light is not known ({issue_link(123)}). Zemax traced no "
+        "coatings."
+        + more_detail(
+            "<p>On the rays that pass every lens in order, Zemax and RayCrafter also agree for the "
+            "four layouts with the paper's square photocathode, on "
+            + saved_rays_link("the rays Zemax saved")
+            + f" ({square['passing']} of {square['points']} points; {square['telling']} of them can "
+            "tell the square from the round one).</p>",
+            "More detail: the square photocathode",
+        ),
         "<strong>Use it to compare designs.</strong> The model is meant for comparing collection "
         "paths behind the same objective. Even there it is not proven: its ranking of the paper's own "
         f"layouts differs from the paper's near the surface ({ranking_text(n)} read above the paper's "

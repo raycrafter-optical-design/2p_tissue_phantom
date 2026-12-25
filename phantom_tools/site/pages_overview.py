@@ -91,8 +91,8 @@ def landing_page(context: SiteContext) -> Page:
                 "each ray ends in the same place. Z3 runs the whole "
                 "experiment, tissue to detector, in both. All four pass: on the rays that "
                 "pass every lens in order, RayCrafter computes what Zemax computes. The light that "
-                "Zemax also carries through the rims of the objective's lenses is not compared "
-                f"({issue_link(123)}). They do not show that the set-up matches the paper's; "
+                "Zemax also carries through the clear rims of the objective's lenses in that scene is "
+                f"not compared ({issue_link(123)}). The checks do not show that the set-up matches the paper's; "
                 'that is the <a href="reproduction.html">paper reproduction</a>. The '
                 f'comparisons are in <a href="{REPOSITORY_URL}/tree/main/zemax_runs">'
                 "<code>zemax_runs</code></a> in the repository.</p>",

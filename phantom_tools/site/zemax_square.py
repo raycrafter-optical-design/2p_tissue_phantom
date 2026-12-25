@@ -26,6 +26,8 @@ LAYOUTS = ("optimised", "lens_2_only", "lens_1_only", "no_lenses")
 DEPTHS_UM = (0, 200, 400, 600, 800, 1000)
 OWN_RUNS = ("optimised/0", "optimised/1000")
 
+JUST_OUTSIDE = 1.2  # times the tolerance: beyond this a difference is plainly "outside"
+
 # The layouts that the square moves by more than the tolerance: the pages draw a conclusion on these
 TELLING_LAYOUTS = {"optimised", "lens_1_only"}
 
@@ -33,6 +35,13 @@ TELLING_LAYOUTS = {"optimised", "lens_1_only"}
 def _place_passes(place: dict) -> bool:
     """Whether a place's verdict is PASS and its difference really is within its tolerance."""
     return place["verdict"] == "PASS" and abs(place["difference"]) <= place["tolerance"]
+
+
+def _against_tolerance(gap: float, tolerance: float) -> str:
+    """Where a difference is against its tolerance, in words that go before "the ... tolerance"."""
+    if gap <= tolerance:
+        return "within"
+    return "just outside" if gap <= JUST_OUTSIDE * tolerance else "outside"
 
 
 def square_numbers(
@@ -115,13 +124,13 @@ def square_numbers(
     ]
     detectors = [own_points[key]["places"]["Detector"] for key in OWN_RUNS]
     tolerance = detectors[1]["tolerance"]
-    outside = [
-        abs(read - place["raycrafter"]) > place["tolerance"] for read, place in zip(flux, detectors)
-    ]
+    gaps = [abs(read - place["raycrafter"]) for read, place in zip(flux, detectors)]
     _require(
-        outside == [False, True] and flux[1] > detectors[1]["zemax"],
-        "of the detector's own readings only the one from 1000 µm is outside the tolerance, and "
-        "it is above the count on the imaging path",
+        gaps[0] <= detectors[0]["tolerance"], "the detector's reading at 0 µm is within tolerance"
+    )
+    _require(
+        flux[1] - detectors[1]["zemax"] > detectors[1]["combined_standard_error"],
+        "the detector's reading from 1000 µm is above the count on the imaging path",
     )
 
     return {
@@ -132,6 +141,7 @@ def square_numbers(
         "own_flux": [100 * read for read in flux],
         "own_raycrafter": [100 * place["raycrafter"] for place in detectors],
         "own_tolerance": 100 * tolerance,
+        "own_deep_reading": _against_tolerance(gaps[1], tolerance),
     }
 
 

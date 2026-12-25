@@ -121,8 +121,10 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "agree at 24 of 24 points (12 of them can tell the square from the round one)",
         "On the rays that pass every lens in order",
         "reads 13.50 and 7.99 % of the emitted light against RayCrafter's 13.37 and 7.46",
-        "The second is outside the 0.5-point tolerance",
-        "13.50 % of the emitted light at the back aperture from 1000 µm, against 10.90 %",
+        "The second is just outside the 0.5-point tolerance",
+        "13.50 % of the emitted light at the back aperture from 1000 µm, against 10.90 %; "
+        "with black rims Zemax gives 10.94 %",
+        "clear glass in the scene used here (a choice made here; the paper does not say)",
         "it does not show that the paper's model had no more light than that",
         "Zemax traced no coatings",
         "are not eight independent results",
@@ -383,7 +385,7 @@ def _a_depth_is_missing(files):
     del files[0]["points"]["no_lenses/400"]
 
 
-def _own_reading_from_1000_um_is_within(files):
+def _own_reading_from_1000_um_is_the_imaging_path_count(files):
     files[3]["optimised/1000"]["photocathode_detector_flux_w"]["pixel_0"] = 0.0750
 
 
@@ -407,7 +409,7 @@ def _own_reading_at_the_surface_is_outside(files):
         _saved_point_is_outside_while_its_verdict_passes,
         _a_layout_is_missing,
         _a_depth_is_missing,
-        _own_reading_from_1000_um_is_within,
+        _own_reading_from_1000_um_is_the_imaging_path_count,
         _own_reading_at_the_surface_is_outside,
     ],
 )
@@ -418,17 +420,36 @@ def test_a_sentence_on_the_square_the_files_no_longer_support_stops_the_build(ch
         zemax_square.square_numbers(*files)
 
 
+@pytest.mark.parametrize(
+    ("reading", "words"), [(0.0795, "within"), (0.0799, "just outside"), (0.0850, "outside")]
+)
+def test_the_reading_from_1000_um_is_put_in_words_that_stay_true(committed, reading, words):
+    files = copy.deepcopy(list(square_files()))
+    files[3]["optimised/1000"]["photocathode_detector_flux_w"]["pixel_0"] = reading
+    html = headlines.headline_section(
+        **committed,
+        square=zemax_square.square_numbers(*files),
+        rim_light=rim_light.rim_light_numbers(fig_5b_file()),
+    )
+    assert f"The second is {words} the 0.5-point tolerance" in html
+
+
 def test_the_rim_light_is_the_files():
     numbers = rim_light.rim_light_numbers(fig_5b_file())
-    assert numbers == pytest.approx({"zemax_oba": 13.50, "raycrafter_oba": 10.90}, abs=0.005)
+    expected = {"zemax_oba": 13.50, "raycrafter_oba": 10.90, "black_rims_oba": 10.94}
+    assert numbers == pytest.approx(expected, abs=0.005)
 
 
 def _run_from_1000_um(fig_5b: dict) -> dict:
     return next(run for run in fig_5b["t1"] if run["depth_um"] == 1000)
 
 
-def _no_extra_light(run):
-    run["curves"]["in_oba"]["oba_share_of_emitted"] = 0.10
+def _extra_light_within_the_tolerance(run):
+    run["curves"]["in_oba"]["oba_share_of_emitted"] = 0.1135
+
+
+def _black_rims_differ(run):
+    run["rim_variants_17_1_23_38"]["no_rims"]["oba_share_of_emitted"] = 0.1150
 
 
 def _imaging_path_disagrees(run):
@@ -442,7 +463,13 @@ def _extra_light_beside_the_lenses(run):
 
 
 @pytest.mark.parametrize(
-    "change", [_no_extra_light, _imaging_path_disagrees, _extra_light_beside_the_lenses]
+    "change",
+    [
+        _extra_light_within_the_tolerance,
+        _black_rims_differ,
+        _imaging_path_disagrees,
+        _extra_light_beside_the_lenses,
+    ],
 )
 def test_a_sentence_on_the_rim_light_the_file_no_longer_supports_stops_the_build(change):
     fig_5b = fig_5b_file()
