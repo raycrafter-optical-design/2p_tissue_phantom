@@ -279,6 +279,7 @@ def reproduction_page(context: SiteContext) -> Page:
     )
     return Page(
         file_name="reproduction.html",
+        raycrafter_commits=tuple(findings["raycrafter_pins"]),
         title="Paper reproduction: Zinter & Levene (2011)",
         eyebrow="WP5",
         heading="Reproducing Zinter & Levene (2011)",

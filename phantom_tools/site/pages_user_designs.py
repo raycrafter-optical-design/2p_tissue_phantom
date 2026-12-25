@@ -45,6 +45,7 @@ from phantom_tools.site.frame import (
 )
 
 RESULTS_FILE = "user_designs/results.json"
+FULL_RUN = "user_designs/results/wp7_full.json"  # the runs behind it; names their RayCrafter commit
 
 # Plan WP7: a relative fall of more than this from 0 to 1000 µm triggers design follow-ups.
 FOLLOW_UP_RELATIVE_FALL = 0.10
@@ -215,6 +216,7 @@ def user_designs_page(context: SiteContext) -> Page:
         )
     return Page(
         file_name="user_designs.html",
+        raycrafter_commits=(context.read_json(FULL_RUN)["raycrafter_pin"],),
         title="User designs under scattering",
         eyebrow="WP7",
         heading="The user's collection paths under scattering",

@@ -45,6 +45,12 @@ def place_differences(points: list[dict], key: str) -> list[dict]:
     ]
 
 
+def showcase_commits(context: SiteContext) -> tuple[str, ...]:
+    """The RayCrafter commits of the screenshots and of the histograms."""
+    files = (f"{SCREENSHOTS}/shots.json", ANGLES)
+    return tuple(context.read_json(each)["raycrafter_commit"] for each in files)
+
+
 def evidence(context: SiteContext) -> dict:
     """The headline numbers of every validation, read from the committed reports."""
     z1 = context.read_json(f"{Z1_COMPARISON}/{Z1_REFERENCE_SET}/comparison.json")

@@ -4,6 +4,8 @@ the evaluation snapshot reader, the link checker and the small calculations behi
 from __future__ import annotations
 
 import json
+import re
+from pathlib import Path
 
 import pytest
 
@@ -11,6 +13,7 @@ from phantom_tools.site.decision_log import (
     cite,
     find_entry,
     first_sentence,
+    load_log,
     markdown_blocks_to_html,
     parse_log,
 )
@@ -25,6 +28,7 @@ from phantom_tools.site.pages_user_designs import (
     relative_fall,
     summary_rows,
 )
+from phantom_tools.site.raycrafter_commits import commit_date, long_date, results_text
 
 LOG = """# Decision log
 
@@ -303,6 +307,59 @@ def test_status_reads_robs_decisions_in_the_body_and_via_the_coordinator():
         "logged",  # "pending Rob's decision" is not a decision
     ]
     assert entries[3].display_title == "A reference run"
+
+
+def test_every_page_has_a_date_and_no_clock_is_read(tmp_path):
+    """The footer's dates are the commits' own, so that a rebuild gives the same bytes."""
+    from phantom_tools.site.build_site import PAGE_BUILDERS, REPOSITORY_ROOT, source_commit
+    from phantom_tools.site.context import SiteContext
+    from phantom_tools.site.frame import render_page
+
+    a_date = r"\d{1,2} [A-Z][a-z]+ 20\d\d"
+    commit = source_commit(REPOSITORY_ROOT)
+    assert re.match(rf"[0-9a-f]{{8}}, {a_date}", commit)
+    context = SiteContext.for_repository(REPOSITORY_ROOT, tmp_path)
+    without_results = set()
+    for builder in PAGE_BUILDERS:
+        page = builder(context)
+        results_from = results_text(page.raycrafter_commits)
+        html = render_page(
+            file_name=page.file_name, title=page.title, eyebrow=page.eyebrow,
+            heading=page.heading, lede=page.lede, body="", commit=commit,
+            results_from=results_from,
+        )  # fmt: skip
+        assert re.search(rf"Built from commit [0-9a-f]{{8}}, {a_date}", html)
+        if not results_from:
+            without_results.add(page.file_name)
+        else:
+            assert re.search(rf"RayCrafter commits? [0-9a-f]{{8}} \({a_date}\)", html)
+    # Zemax alone, and another repository's snapshot (dated there)
+    assert without_results == {
+        "objective_dll.html", "patent_objectives.html",
+    }  # fmt: skip
+
+
+def test_commit_dates_come_from_the_file_or_stop_the_build():
+    dates = {"a" * 40: "2026-12-24", "ab" * 20: "2026-12-05"}
+    assert commit_date("aaaaaaaa", dates) == "2026-12-24"
+    assert long_date("2026-12-05") == "5 December 2026"
+    for commit in ("a", "ffffffff"):  # two of them, and none
+        with pytest.raises(KeyError):
+            commit_date(commit, dates)
+    assert results_text(()) == ""
+
+
+def test_the_pin_and_the_cathode_are_robs_decisions_and_the_coatings_are_not():
+    entries = load_log(Path(__file__).resolve().parents[2] / "log.md")
+    status = {
+        title: find_entry(entries, title).status
+        for title in (
+            "The RayCrafter pin moves to 85336285",
+            "The 5 x 5 mm square photocathode is the primary one",
+            "The stated coatings go into the primary model",
+        )
+    }
+    assert list(status.values()) == ["decided (Rob)", "decided (Rob)", "logged"]
 
 
 def test_status_separates_robs_decisions_from_the_agents_choices():

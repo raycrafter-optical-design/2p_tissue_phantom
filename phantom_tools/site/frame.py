@@ -48,7 +48,7 @@ FRAME = """<!doctype html>
 
 @@BODY@@
 
-<footer>Built from commit @@COMMIT@@ (the last to change the pages' sources or data)
+<footer>@@RESULTS@@Built from commit @@COMMIT@@ (the last to change the pages' sources or data)
 by <code>phantom_tools/site/build_site.py</code>.
 <a href="@@REPOSITORY@@">Source on GitHub</a>.</footer>
 </main>
@@ -75,9 +75,12 @@ def site_bar_html(current: str) -> str:
 
 
 def render_page(
-    *, file_name: str, title: str, eyebrow: str, heading: str, lede: str, body: str, commit: str
-) -> str:
-    """A whole page: the bar, a header with a short lede (HTML), then ``body`` (HTML)."""
+    *, file_name: str, title: str, eyebrow: str, heading: str, lede: str, body: str, commit: str,
+    results_from: str = "",
+) -> str:  # fmt: skip
+    """A whole page: the bar, a header with a short lede (HTML), then ``body`` (HTML). The footer
+    gives ``commit`` (this repository's, with its date) and ``results_from``: which RayCrafter
+    commits made the page's results, with their dates, or "" if it shows none."""
     return (
         FRAME.replace("@@TITLE@@", escape(title))
         .replace("@@PAGE@@", escape(file_name.removesuffix(".html")))
@@ -87,6 +90,7 @@ def render_page(
         .replace("@@LEDE@@", lede)
         .replace("@@BODY@@", body.strip())
         .replace("@@COMMIT@@", escape(commit))
+        .replace("@@RESULTS@@", f"{escape(results_from)}<br>\n" if results_from else "")
         .replace("@@REPOSITORY@@", REPOSITORY_URL)
     )
 

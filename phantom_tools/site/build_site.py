@@ -25,6 +25,7 @@ from phantom_tools.site.pages_overview import landing_page, model_page
 from phantom_tools.site.pages_paths import dll_page, patent_objectives_page
 from phantom_tools.site.pages_reproduction import reproduction_page
 from phantom_tools.site.pages_simple_model import simple_model_page
+from phantom_tools.site.raycrafter_commits import long_date, results_text
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
@@ -57,9 +58,16 @@ PAGE_BUILDERS = (
 )
 
 
+def _with_long_date(hash_and_day: str) -> tuple[str, str]:
+    """("0123abcd", "24 December 2026") from git's "0123abcd 2026-12-24"."""
+    short_hash, day = hash_and_day.split()
+    return short_hash, long_date(day)
+
+
 def source_commit(repository_root: Path) -> str:
-    """The short hash of the last commit that changed the site's sources or data, marked if any
-    of them has uncommitted changes. Committing docs/ does not move it, so rebuilding a committed
+    """The short hash and the date of the last commit that changed the site's sources or data, marked
+    if any of them has uncommitted changes ("0123abcd, 24 December 2026"). The date is the commit's
+    own (its committer's day), not the build's. Committing docs/ does not move it, so rebuilding a committed
     site gives identical files."""
 
     def git(*arguments: str) -> str:
@@ -70,7 +78,8 @@ def source_commit(repository_root: Path) -> str:
             text=True,
         ).stdout.strip()
 
-    commit = git("log", "-1", "--format=%h", "--abbrev=8", "--", *SOURCE_PATHS)
+    found = git("log", "-1", "--format=%h %cs", "--abbrev=8", "--", *SOURCE_PATHS)
+    commit = "{}, {}".format(*_with_long_date(found))
     changed = git("status", "--porcelain", "--untracked-files=no", "--", *SOURCE_PATHS)
     return commit + (" (with uncommitted changes)" if changed else "")
 
@@ -99,6 +108,7 @@ def build(repository_root: Path, output_folder: Path) -> list[Path]:
             lede=page.lede,
             body=page.body,
             commit=commit,
+            results_from=results_text(page.raycrafter_commits),
         )
         path = output_folder / page.file_name
         path.write_text(html, encoding="utf-8")

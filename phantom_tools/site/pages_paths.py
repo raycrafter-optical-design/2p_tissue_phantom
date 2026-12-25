@@ -201,6 +201,7 @@ def z2_page(context: SiteContext) -> Page:
     )
     return Page(
         file_name="z2.html",
+        raycrafter_commits=(commit,),
         title="Z2: sequential trace of the same rays",
         eyebrow="Zemax run Z2",
         heading="Z2: the same rays through the collection path",
@@ -362,6 +363,7 @@ def z3_page(context: SiteContext) -> Page:
     )
     return Page(
         file_name="z3.html",
+        raycrafter_commits=(commit,),
         title="Z3: end to end in Zemax NSC",
         eyebrow="Zemax run Z3",
         heading="Z3: sample to photocathode, end to end",

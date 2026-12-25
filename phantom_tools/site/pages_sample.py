@@ -350,6 +350,7 @@ def z1_page(context: SiteContext) -> Page:
     )
     return Page(
         file_name="z1.html",
+        raycrafter_commits=(settings["raycrafter_commit"],),
         title="Z1: Stage A against Zemax NSC",
         eyebrow="Zemax run Z1",
         heading="Z1: the scattering sample against Zemax",

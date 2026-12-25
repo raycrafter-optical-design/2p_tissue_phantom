@@ -595,6 +595,7 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
     )
     return Page(
         file_name=FILE_NAME,
+        raycrafter_commits=(context.read_json(RESULTS.format(name="run"))["raycrafter_pin"],),
         title="Aplanatic objective",
         eyebrow="Objectives in RayCrafter",
         heading="The aplanatic objective, validated",

@@ -25,6 +25,9 @@ class Page:
         HTML, one or two sentences.
     body : str
         HTML sections.
+    raycrafter_commits : tuple of str
+        The RayCrafter commits that made the page's results, read from the results' files; empty if
+        it shows none. The footer gives them with their dates.
     """
 
     file_name: str
@@ -33,6 +36,7 @@ class Page:
     heading: str
     lede: str
     body: str
+    raycrafter_commits: tuple[str, ...] = ()
 
 
 @dataclass
