@@ -369,7 +369,7 @@ def test_a_range_in_words_says_above_or_below():
     assert above_or_below((-0.24, 0.08)) == "from 24 % below to 8 % above"
 
 
-def test_the_pin_and_the_cathode_are_robs_decisions_and_the_coatings_are_not():
+def test_the_pin_the_cathode_and_the_coatings_are_robs_decisions():
     entries = load_log(Path(__file__).resolve().parents[2] / "log.md")
     status = {
         title: find_entry(entries, title).status
@@ -379,7 +379,7 @@ def test_the_pin_and_the_cathode_are_robs_decisions_and_the_coatings_are_not():
             "The stated coatings go into the primary model",
         )
     }
-    assert list(status.values()) == ["decided (Rob)", "decided (Rob)", "logged"]
+    assert list(status.values()) == ["decided (Rob)"] * 3
 
 
 def test_status_separates_robs_decisions_from_the_agents_choices():

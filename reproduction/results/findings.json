@@ -15,8 +15,8 @@
  "counts": {
   "passes": 21,
   "stated_difference": 0,
-  "tested": 4,
-  "unexplained": 5
+  "tested": 3,
+  "unexplained": 6
  },
  "passing_resting_on_every_face_coated": 8,
  "outer_faces": {
@@ -956,7 +956,59 @@
    "100": 92
   },
   "l_s_traced_um": 97.9,
-  "within_tolerance": true
+  "clear_rims_by_l_s_um": {
+   "50": {
+    "Ø17.1": {
+     "zemax": 40.0309700574538,
+     "paper": 56.0,
+     "within_tolerance": false
+    },
+    "Ø23": {
+     "zemax": 62.90973820171059,
+     "paper": 73.0,
+     "within_tolerance": false
+    },
+    "Ø38": {
+     "zemax": 88.8710401018828,
+     "paper": 87.0,
+     "within_tolerance": true
+    }
+   },
+   "75": {
+    "Ø17.1": {
+     "zemax": 45.580882352941174,
+     "paper": 62.0,
+     "within_tolerance": false
+    },
+    "Ø23": {
+     "zemax": 67.54705882352941,
+     "paper": 78.0,
+     "within_tolerance": false
+    },
+    "Ø38": {
+     "zemax": 90.43088235294118,
+     "paper": 90.0,
+     "within_tolerance": true
+    }
+   },
+   "100": {
+    "Ø17.1": {
+     "zemax": 51.34146160797618,
+     "paper": 68.0,
+     "within_tolerance": false
+    },
+    "Ø23": {
+     "zemax": 72.52633294321565,
+     "paper": 82.0,
+     "within_tolerance": false
+    },
+    "Ø38": {
+     "zemax": 91.86382423964089,
+     "paper": 92.0,
+     "within_tolerance": true
+    }
+   }
+  }
  },
  "findings": [
   {
@@ -964,11 +1016,12 @@
    "category": "unexplained",
    "worst_difference_points": 12.22258283644048,
    "detail": "",
-   "evidence": "Ø38 holds 99.2 % in the model and 87 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
+   "evidence": "Ø38 holds 99.2 % in the model and 87 % in the paper. In Zemax, clear rims on the objective's lenses match that circle (88.9 %) but not the narrower ones: Ø23 holds 62.9 % (paper 73 %) and Ø17.1 40.0 % (56 %). So the rims do not count as a cause: tested at all three scattering lengths, no treatment of them matches the paper at every circle and depth (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
    "not_stated": "whether the rims and edges of the objective's lenses are clear or black",
    "rests_on_every_face_coated": false,
    "issues": [
-    100
+    100,
+    111
    ],
    "passes_in": []
   },
@@ -977,24 +1030,26 @@
    "category": "unexplained",
    "worst_difference_points": 9.343485000455914,
    "detail": "",
-   "evidence": "Ø38 holds 99.3 % in the model and 90 % in the paper. Zemax rays at this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
+   "evidence": "Ø38 holds 99.3 % in the model and 90 % in the paper. In Zemax, clear rims on the objective's lenses match that circle (90.4 %) but not the narrower ones: Ø23 holds 67.5 % (paper 78 %) and Ø17.1 45.6 % (62 %). So the rims do not count as a cause: tested at all three scattering lengths, no treatment of them matches the paper at every circle and depth (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
    "not_stated": "whether the rims and edges of the objective's lenses are clear or black",
    "rests_on_every_face_coated": false,
    "issues": [
-    100
+    100,
+    111
    ],
    "passes_in": []
   },
   {
    "check": "Fig. 5b Ø38 at 1000 µm, l_s 100 µm",
-   "category": "tested",
+   "category": "unexplained",
    "worst_difference_points": 7.400988456366463,
    "detail": "",
-   "evidence": "Clear lens-rim annuli and edges inside the objective can make such a tail: in a Zemax model Ø38 holds 91.9 % with clear rims and 99.1 % with black ones (paper 92 %). But clear rims then miss at Ø23: 72.5 %, where the paper has 82 % and black rims give 81.1 %. Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
+   "evidence": "Ø38 holds 99.4 % in the model and 92 % in the paper. In Zemax, clear rims on the objective's lenses match that circle (91.9 %) but not the narrower ones: Ø23 holds 72.5 % (paper 82 %) and Ø17.1 51.3 % (68 %). So the rims do not count as a cause: tested at all three scattering lengths, no treatment of them matches the paper at every circle and depth (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md). Not stated in the paper: whether the rims and edges of the objective's lenses are clear or black.",
    "not_stated": "whether the rims and edges of the objective's lenses are clear or black",
    "rests_on_every_face_coated": false,
    "issues": [
-    100
+    100,
+    111
    ],
    "passes_in": []
   },

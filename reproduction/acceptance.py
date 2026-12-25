@@ -55,8 +55,8 @@ PRIMARY_DESIGN = "0 Optimised (paper)"
 COATED_SUFFIX = " (coated)"
 TRANSMISSION_KEY = "transmission_to_place"
 # The verdict (``acceptance_rows``) is computed from the coated shares: the primary model has what the
-# paper states, its coatings included, and no window. (Decided by the coordinating agent, Rob having
-# no opinion: log.md, 2026-12-24.) False computes it from the geometric shares.
+# paper states, its coatings included, and no window. (Decided by Rob, 2026-12-25: log.md,
+# 2026-12-24.) False computes it from the geometric shares.
 COATED_IS_PRIMARY = True
 NO_LOSS_SUFFIX = " (no surface losses)"  # the geometric share, a sensitivity
 # The manufacturer's transmission of the objective (#73): a place's light times its value at the

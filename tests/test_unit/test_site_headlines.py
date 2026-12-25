@@ -97,7 +97,7 @@ def test_the_section_leads_with_the_fail_and_keeps_its_caveats(committed):
         "which passed there in the earlier verdict run",
         "the paper lies between the two at every depth",
         "absorption in its glass included",
-        "decided by the coordinating agent; Rob had no opinion",
+        "the paper's coatings are in the verdict (25 December 2026",
     ):
         assert caveat in html, caveat
 
@@ -159,7 +159,8 @@ def _clear_rims_fit_the_narrow_circle(inputs):
 
 
 def _clear_rims_miss(inputs):
-    inputs["content"]["fig_5b_rim_test"]["within_tolerance"] = False
+    by_length = inputs["content"]["fig_5b_rim_test"]["clear_rims_by_l_s_um"]
+    by_length["50"]["Ø38"]["within_tolerance"] = False
 
 
 def _verdict_difference(check: str, points: float):
@@ -203,6 +204,7 @@ STALE = {
     "a check that needs the coatings fails": _set_category("Fig. 6b OBA", findings.TESTED),
     "one of them passes with only the outer faces coated": _outer_faces_pass,
     "Lens 2 only passes with the lens turned": _turned_lens_passes,
+    "a Fig. 5b check is no longer unexplained": _set_category("Fig. 5b", findings.TESTED),
     "a Fig. 5b check passes": _set_category("Fig. 5b", findings.PASSES),
     "clear rims fit the narrower circle": _clear_rims_fit_the_narrow_circle,
     "a fifth layout fails": _fail("Fig. 6c No lenses", findings.VERDICT_VARIANT),

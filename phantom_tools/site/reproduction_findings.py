@@ -15,10 +15,8 @@ from phantom_tools.site.frame import (
     table,
     tally,
 )
-from phantom_tools.zemax import z3_fig5b_lengths
 from reproduction import findings
 
-FIG_5B_LENGTHS = "zemax_runs/z3_end_to_end/comparison/fig5b/lengths.json"
 FINDINGS = "reproduction/results/findings.json"
 CATEGORY_COLOURS = {
     findings.PASSES: "ok",
@@ -67,18 +65,14 @@ def causes_table(content: dict) -> str:
     return table(["Check", "Worst Δ (points)", "Cause", "Evidence", "Issues"], rows, numeric={1})
 
 
-def fig_5b_note(context: SiteContext) -> str:
-    """That the three Fig. 5b checks rest on the same evidence, and that no treatment of the lens
-    rims meets #111's test (HTML); it stops the build if one does."""
-    found = context.read_json(FIG_5B_LENGTHS)["lengths"]
-    treatments = z3_fig5b_lengths.criterion(z3_fig5b_lengths.table_rows(found))
-    variants = z3_fig5b_lengths.variant_counts(found)
-    if any(each["meets_criterion"] for each in treatments.values()) or any(
-        each["within"] == each["points"] for each in variants
-    ):
-        raise ValueError("a treatment of the rims meets #111's test: rewrite fig_5b_note")
+def fig_5b_note(content: dict) -> str:
+    """Why the three Fig. 5b checks are unexplained (HTML). ``findings.py`` checks that no treatment
+    of the rims meets #111's test; this checks the category."""
+    checks = [each for each in content["findings"] if each["check"].startswith("Fig. 5b")]
+    if any(each["category"] != findings.UNEXPLAINED for each in checks):
+        raise ValueError("a Fig. 5b check is no longer unexplained: rewrite fig_5b_note")
     return (
-        "<p>The three Fig. 5b checks rest on the same evidence, whatever their category: no treatment "
+        "<p>All three Fig. 5b checks are unexplained (decided by Rob, 25 December 2026): no treatment "
         "of the objective's lens rims meets the test of "
         f"{issue_link(111)}, to match the paper at every circle, depth and scattering length.</p>"
     )
@@ -116,7 +110,7 @@ def findings_section(context: SiteContext) -> str:
         "states it, but not its place, so the verdict run leaves it out. "
         f"<strong>{escape(findings.coatings_condition(content))}</strong></p>"
         "<p>“Tested” means that something the paper does not state would make it pass. The rule is "
-        "the agents'; Rob has no opinion on it. "
+        "the agents'; that the Fig. 5b checks are unexplained is Rob's decision (25 December 2026). "
         f"Built from {source_link(FINDINGS)} ({issue_link(101)}).</p>"
         + cite(context.log_entries, "every check by cause")
         + causes_table(content)

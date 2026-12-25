@@ -839,15 +839,15 @@ primary because the paper states it, not because it fits better.
 **User designs:** they keep the Ø5 disc, the real module's (2026-12-08, WP7 review fixes).
 **Supersedes:** question (2) of "every design at one RayCrafter commit".
 
-## 2026-12-24: The stated coatings go into the primary model; the rule for causes stays (#110)
-**Decision:** made by the coordinating agent. Rob was asked and said that he has no opinion on whether
-the rows with the coatings are the verdict, nor on the rule for causes. `acceptance.COATED_IS_PRIMARY`
+## 2026-12-24: The stated coatings go into the primary model; the rule for causes stays (#110; decided, Rob, 2026-12-25)
+**Decision (Rob, 2026-12-25):** the paper's stated coatings are in the verdict model. The coordinating
+agent chose this on 2026-12-24, when Rob had no opinion; Rob confirmed it when asked directly. `acceptance.COATED_IS_PRIMARY`
 is on: the verdict run is now what the paper states, its square photocathode and its coatings. The
 window (not stated) and Dichroic 2 (its place is not stated) stay out. The run with no surface losses,
 the verdict until now, is a sensitivity, as are the disc, the window and "outer faces only". No
 tolerance and no check changed.
 **What it gives:** 9 of 30 checks fail in focus and 8 with the patent WD. By cause: 21 pass, none is
-explained by Dichroic 2 at every place tried, 4 are tested, 5 unexplained. The drop from 17 is the
+explained by Dichroic 2 at every place tried, 3 are tested, 6 unexplained. The drop from 17 is the
 coatings alone: 8 checks on the light behind the objective (Figs 5a and 6b).
 **Caveats that go with the result:** (1) that every air-glass face of the objective is coated is our
 reading of the paper; with only its outer faces coated these 8 checks fail, and 17 of 30 fail. (2) The
@@ -857,14 +857,22 @@ losses are at normal incidence, 78.8 % for the objective; at the rays' real angl
 site can show one final model.
 **The rule for causes** (`findings.py`) stays: a failing check is explained only if it passes with what
 the paper states and the verdict run leaves out. That is now only Dichroic 2, at all three places.
+The rule is the agents' (Rob had no opinion on it, 2026-12-24), but for Fig. 5b.
+**Fig. 5b (Rob, 2026-12-25):** all three checks are unexplained. Until then the one at l_s 100 counted as
+"tested, not demonstrated", for #100's test of the objective's lens rims, and the other two as
+unexplained, on the same evidence. Clear rims match the paper inside Ø38 at all three scattering lengths
+but not inside the narrower circles, and no treatment of the rims meets #111's test (every circle, depth
+and scattering length). So the rim test counts for none of them. The alternative was "tested" for all
+three.
 **Rejected:** keeping the coated rows as extras. It compares a model with no losses with one that has
 them.
 **How the choice was made:** (a) Item 3 of issue #110 first recorded that `COATED_IS_PRIMARY` stays off;
 the coordinating agent reversed that later the same day (noted on #110). (b) The outcome was known when
 the choice was made: #99 and #101 had already given 9 of 30 fails with the coatings in. (c) The square
 photocathode alone gives 17 fails in focus and 16 with the patent WD (the disc 17 and 15), so the whole
-drop from 17 to 9 comes from the coatings. (d) Rob had no opinion, and had not confirmed the choice when
-this was written.
+drop from 17 to 9 comes from the coatings. (d) Rob had no opinion on 2026-12-24. On 2026-12-25 he was
+asked directly, was told that the whole drop comes from this choice and that it rests on reading "all
+lenses" as every air-glass face of the objective, and confirmed it.
 **Supersedes:** the open questions of "the paper's stated coatings as extra rows", and questions (1) and
 (4) of "every design at one RayCrafter commit".
 

@@ -2,30 +2,27 @@
 (#101, #110). Everything is worked out from committed results; no photons are traced.
 
 The verdict run is the primary set-up in focus, with what the paper states: its 5 x 5 mm photocathode
-(Rob, 2026-12-24; the datasheet's Ø5 disc before that) and its coatings (the coordinating agent, the
-same day; no surface losses before that). It is compared with VARIANTS (the cathode's
+(Rob, 2026-12-24; the datasheet's Ø5 disc before that) and its coatings (Rob, 2026-12-25; no surface
+losses before that). It is compared with VARIANTS (the cathode's
 shape crossed with the surface losses of #99, and Dichroic 2 at three places, under both focus
 settings) and with the replacement designs of #98.
 
 The paper states one thing that the verdict run leaves out: Dichroic 2 between the lenses, as it does
 not state where. Each of the three places tried is an assumption of this reproduction. Each check
 gets one of CATEGORIES, by a rule that is the same for every check (``category_of``; the agents' rule,
-on which Rob has no opinion: log.md, 2026-12-24):
+but for Fig. 5b, which Rob decided: log.md, 2026-12-24):
 
 - **passes** in the verdict run. "The coatings" are this reproduction's reading of the paper: every
   air-glass face of the objective. ``outer_faces`` in the JSON says which passes rest on that;
 - **stated difference**: it fails there, and passes with Dichroic 2 at every place tried;
 - **tested, not demonstrated**: it passes only in a run with something the paper does not state
-  (the focus, the window, an aperture's place), or a test outside the checks can make the difference
-  (Fig. 5b's lens rims, #100, counted for l_s 100 only: see the note below). That shows what could
-  cause it, not what did;
-- **unexplained**: no committed full run passes it, or no test was made.
+  (the focus, the window, an aperture's place). That shows what could cause it, not what did;
+- **unexplained**: no committed full run passes it.
 
-Since #111 the rim test exists for l_s 50 and 75 too, with the same outcome as at l_s 100 (Ø38
-matched, the narrower circles not). ``category_of`` still counts it for l_s 100 only, so the three
-Fig. 5b checks are split 1 "tested" and 2 "unexplained" on the same evidence. Whether all three
-are "tested" (6 and 3) or, by #111's stricter criterion, all "unexplained" (3 and 6) is Rob's to
-decide with the rule itself (#110).
+The three Fig. 5b checks are unexplained (Rob, 2026-12-25). Clear rims on the objective's lenses match
+the paper inside Ø38, the circle the checks look at, but not inside the narrower circles, at all three
+scattering lengths (#100, #111). No treatment of the rims meets #111's test, to match the paper at every
+circle, depth and scattering length, so the rim test does not count as "tested".
 
 Only full runs count: at quick settings a check near its limit can pass by chance.
 
@@ -43,6 +40,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from phantom_tools.paper import load_audit, load_digitised
+from phantom_tools.zemax import z3_fig5b_lengths
 from phantom_tools.zemax.z3_fig5b import OUTPUT_FOLDER
 from reproduction import acceptance, coating_effects
 from reproduction import reproduce_zinter_levene as reproduce
@@ -130,9 +128,6 @@ OUTER_FACES = coating_effects.SENSITIVITIES[coating_effects.OUTER_FACES]
 DICHROIC_2_APERTURE = (
     f"Dichroic 2's Ø{design.DICHROIC_2_DIAMETER_MM:g} clear aperture is inferred (the paper states "
     "25.4 × 36 mm)"
-)
-FIG_5B_TRACED = (
-    "Fig. 5b Ø38 at 1000 µm, l_s 100 µm"  # the rim test of #100; l_s 50 and 75 are in #111
 )
 FIG_5B_L_S_UM = (50, 75, 100)
 # What the paper does not state that bears on a check: ids of the audit's "not_stated" list
@@ -367,7 +362,7 @@ def fig_5b_paper_percent(digitised: dict) -> dict[str, float]:
 def fig_5b_rim_test(fig5b: dict, digitised: dict) -> dict:
     """#100's test on Z3's saved Zemax rays (l_s 97.9 µm, 1000 µm): the percent of the OBA's light
     inside Ø38, and inside Ø23 (``*_23``), with clear lens rims, with black ones and on the imaging
-    path alone, beside the paper's. ``within_tolerance`` is for Ø38, the check."""
+    path alone, beside the paper's."""
     entry = next(each for each in fig5b["t1"] if each["depth_um"] == 1000)
     paper = {each["theta_f_deg"]: each["share_percent"] for each in entry["paper_digitised"]}
     shares = {}
@@ -378,16 +373,64 @@ def fig_5b_rim_test(fig5b: dict, digitised: dict) -> dict:
             rays = entry["rim_variants_17_1_23_38"][variant]
             shares[name + suffix] = 100 * rays["share_of_oba"][index]
         shares["paper_digitised" + suffix] = paper[theta_f_deg]
-    difference = shares["clear_rims"] - shares["paper_digitised"]
     return {
         **shares,
         "paper_digitised_by_l_s_um": fig_5b_paper_percent(digitised),
         "l_s_traced_um": entry["l_s_um"],
-        "within_tolerance": abs(difference) <= acceptance.FIG_5A_6B_TOLERANCE,
     }
 
 
-def category_of(check: str, in_focus: dict[str, dict], elsewhere: list[str], rims: dict) -> str:
+def fig_5b_rims_by_length(lengths: list[dict]) -> dict[str, dict[str, dict]]:
+    """The rim test at 1000 µm for each scattering length (#111), with the objective's rims clear.
+
+    Parameters
+    ----------
+    lengths : list of dict
+        The ``lengths`` of ``comparison/fig5b/lengths.json``.
+
+    Returns
+    -------
+    dict
+        By nominal l_s ("50"), then by circle ("Ø38"): Zemax's percent of the back aperture's light
+        inside it, the paper's, and whether they agree within the tolerance.
+
+    Raises
+    ------
+    ValueError
+        If a treatment of the rims meets #111's test, or clear rims no longer match Ø38 only: the
+        checks' category and evidence would then have to be decided again.
+    """
+    rows = z3_fig5b_lengths.table_rows(lengths)
+    met = [
+        name for name, each in z3_fig5b_lengths.criterion(rows).items() if each["meets_criterion"]
+    ] + [
+        each["label"]
+        for each in z3_fig5b_lengths.variant_counts(lengths)
+        if each["within"] == each["points"]
+    ]
+    circles = {0.0: "Ø17.1", 2.9: "Ø23", 10.0: "Ø38"}
+    found: dict[str, dict[str, dict]] = {str(l_s): {} for l_s in FIG_5B_L_S_UM}
+    for row in rows:
+        if (row["treatment"], row["depth_um"]) != ("clear_rims", 1000):
+            continue
+        if row["theta_f_deg"] in circles:
+            found[str(row["nominal_l_s_um"])][circles[row["theta_f_deg"]]] = {
+                "zemax": row["zemax_percent"],
+                "paper": row["paper_percent"],
+                "within_tolerance": row["within_tolerance"],
+            }
+    only_38 = all(
+        each["Ø38"]["within_tolerance"]
+        and not each["Ø23"]["within_tolerance"]
+        and not each["Ø17.1"]["within_tolerance"]
+        for each in found.values()
+    )
+    if met or not only_38:
+        raise ValueError(f"Fig. 5b's rim test has another outcome (meets #111's test: {met})")
+    return found
+
+
+def category_of(check: str, in_focus: dict[str, dict], elsewhere: list[str]) -> str:
     """The check's category (see the module's description).
 
     Parameters
@@ -398,16 +441,12 @@ def category_of(check: str, in_focus: dict[str, dict], elsewhere: list[str], rim
         Every variant's ``check_table`` in the verdict's focus, by key.
     elsewhere : list of str
         The other full runs that pass it.
-    rims : dict
-        ``fig_5b_rim_test``.
     """
     if in_focus[VERDICT_VARIANT][check]["passed"]:
         return PASSES
     if all(in_focus[key][check]["passed"] for key in DICHROIC_2_VARIANTS):
         return STATED
-    if elsewhere or (check == FIG_5B_TRACED and rims["within_tolerance"]):
-        return TESTED
-    return UNEXPLAINED
+    return TESTED if elsewhere else UNEXPLAINED
 
 
 def _worst(row: dict) -> str:
@@ -440,21 +479,16 @@ def _tested_evidence(check: str, in_focus: dict[str, dict], elsewhere: list[str]
 
 
 def _rims_evidence(check: str, worst: float, rims: dict) -> str:
-    """Fig. 5b's evidence: the rim test, with what it gets wrong, for the l_s that was traced."""
-    if check != FIG_5B_TRACED:
-        l_s = check.split("l_s ")[1].removesuffix(" µm")
-        paper = rims["paper_digitised_by_l_s_um"][l_s]
-        return (
-            f"Ø38 holds {paper + worst:.1f} % in the model and {paper:g} % in the paper. Zemax rays at "
-            "this l_s (#111) match the paper at Ø38 with clear lens rims, but not at the narrower "
-            "circles, nor at 18° for l_s 50: not demonstrated (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md)."
-        )
+    """Fig. 5b's evidence: the rim test at the check's own l_s, and what it gets wrong."""
+    clear = rims["clear_rims_by_l_s_um"][check.split("l_s ")[1].removesuffix(" µm")]
+    paper = clear["Ø38"]["paper"]
     return (
-        "Clear lens-rim annuli and edges inside the objective can make such a tail: in a Zemax "
-        f"model Ø38 holds {rims['clear_rims']:.1f} % with clear rims and "
-        f"{rims['black_rims']:.1f} % with black ones (paper {rims['paper_digitised']:g} %). But "
-        f"clear rims then miss at Ø23: {rims['clear_rims_23']:.1f} %, where the paper has "
-        f"{rims['paper_digitised_23']:g} % and black rims give {rims['black_rims_23']:.1f} %."
+        f"Ø38 holds {paper + worst:.1f} % in the model and {paper:g} % in the paper. In Zemax, clear "
+        f"rims on the objective's lenses match that circle ({clear['Ø38']['zemax']:.1f} %) but not the "
+        f"narrower ones: Ø23 holds {clear['Ø23']['zemax']:.1f} % (paper {clear['Ø23']['paper']:g} %) "
+        f"and Ø17.1 {clear['Ø17.1']['zemax']:.1f} % ({clear['Ø17.1']['paper']:g} %). So the rims do "
+        "not count as a cause: tested at all three scattering lengths, no treatment of them matches the paper "
+        "at every circle and depth (zemax_runs/z3_end_to_end/comparison/fig5b/lengths.md)."
     )
 
 
@@ -504,7 +538,7 @@ def findings(
             for table in sorted(tables, key=lambda table: table["assumed"])
             if table["checks"][check]["passed"]
         ] + others.get(check, [])
-        category = category_of(check, in_focus, elsewhere, rims)
+        category = category_of(check, in_focus, elsewhere)
         evidence, issues = "", [98]
         if category == PASSES:
             issues = []
@@ -512,7 +546,7 @@ def findings(
             evidence = _dichroic_2_evidence(check, in_focus)
         elif check.startswith("Fig. 5b"):
             evidence = _rims_evidence(check, row["worst_difference_points"], rims)
-            issues = [100]
+            issues = [100, 111]
         elif category == TESTED:
             evidence = _tested_evidence(check, in_focus, elsewhere)
         else:
@@ -537,11 +571,14 @@ def findings(
     return entries
 
 
-def build(all_results: dict[str, dict], fig5b: dict) -> dict:
-    """``findings.json``'s content, from every mode's merged results and #100's results."""
+def build(all_results: dict[str, dict], fig5b: dict, lengths: list[dict]) -> dict:
+    """``findings.json``'s content, from every mode's merged results, #100's results and #111's
+    (``lengths``)."""
     digitised = load_digitised()
     tables = variant_tables(all_results, digitised)
-    rims = fig_5b_rim_test(fig5b, digitised)
+    rims = fig_5b_rim_test(fig5b, digitised) | {
+        "clear_rims_by_l_s_um": fig_5b_rims_by_length(lengths)
+    }
     outer_faces = outer_faces_test(all_results, digitised)
     others, closest = other_runs(all_results, digitised)
     entries = findings(tables, others, closest, rims, outer_faces)
@@ -739,7 +776,8 @@ def by_category(content: dict) -> list[dict]:
 def main() -> None:
     """Write ``findings.json`` and the README's block."""
     fig5b = json.loads((OUTPUT_FOLDER / "fig5b.json").read_text(encoding="utf-8"))
-    content = build(sensitivity.every_design_results(), fig5b)
+    lengths = json.loads((OUTPUT_FOLDER / "lengths.json").read_text(encoding="utf-8"))["lengths"]
+    content = build(sensitivity.every_design_results(), fig5b, lengths)
     FINDINGS_FILE.write_text(json.dumps(content, indent=1, ensure_ascii=False) + "\n")
     print(FINDINGS_FILE)
     reproduce.replace_readme_block(BLOCK_NAME, markdown(content))

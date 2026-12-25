@@ -268,7 +268,7 @@ def reproduction_page(context: SiteContext) -> Page:
                     f"All {total} checks, failures first",
                 )
                 + drilldown(
-                    category_tally(findings) + fig_5b_note(context) + causes_table(findings),
+                    category_tally(findings) + fig_5b_note(findings) + causes_table(findings),
                     "Every check by cause",
                 )
                 + drilldown(

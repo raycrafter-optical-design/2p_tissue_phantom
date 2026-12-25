@@ -5,6 +5,7 @@ import json
 import pytest
 
 from phantom_tools.site import reproduction_findings
+from phantom_tools.zemax.z3_fig5b import OUTPUT_FOLDER
 from reproduction import findings
 from reproduction import reproduce_zinter_levene as reproduce
 
@@ -24,12 +25,9 @@ def _tables(verdict: bool, dichroic_2: bool, assumed: bool) -> dict:
     }
 
 
-NO_RIMS = {"within_tolerance": True}
-
-
 def test_only_a_run_with_what_the_paper_states_explains_a_fail():
     def category(tables, elsewhere):
-        return findings.category_of("check", tables, elsewhere, NO_RIMS)
+        return findings.category_of("check", tables, elsewhere)
 
     assert category(_tables(True, False, False), []) == findings.PASSES
     assert category(_tables(False, True, False), []) == findings.STATED
@@ -42,14 +40,23 @@ def test_only_a_run_with_what_the_paper_states_explains_a_fail():
     assert category(tables, ["a run"]) == findings.TESTED
 
 
-def test_the_rim_test_counts_only_for_the_l_s_that_was_traced():
-    def category(check, rims):
-        tables = {key: {check: rows["check"]} for key, rows in _tables(False, False, False).items()}
-        return findings.category_of(check, tables, [], rims)
+def test_the_rim_test_of_fig_5b_stops_if_its_outcome_changes():
+    """The three checks are unexplained because clear rims match Ø38 only (Rob, 2026-12-25)."""
+    lengths = json.loads((OUTPUT_FOLDER / "lengths.json").read_text(encoding="utf-8"))["lengths"]
+    found = findings.fig_5b_rims_by_length(lengths)
+    assert set(found) == {"50", "75", "100"}
+    assert found["100"]["Ø38"]["zemax"] == pytest.approx(91.9, abs=0.05)
+    assert found["100"]["Ø23"]["paper"] == 82
 
-    assert category(findings.FIG_5B_TRACED, NO_RIMS) == findings.TESTED
-    assert category("Fig. 5b Ø38 at 1000 µm, l_s 50 µm", NO_RIMS) == findings.UNEXPLAINED
-    assert category(findings.FIG_5B_TRACED, {"within_tolerance": False}) == findings.UNEXPLAINED
+    for entry in lengths:  # a paper that clear rims match at every circle
+        curve = entry["curves"]["in_oba"]
+        for point in entry["paper_digitised"]:
+            diameter = {0.0: 17.1, 2.9: 23.0, 10.0: 38.0}.get(point["theta_f_deg"])
+            if diameter:
+                index = entry["diameters_mm"].index(diameter)
+                point["share_percent"] = 100 * curve["share_of_oba"][index]
+    with pytest.raises(ValueError, match="another outcome"):
+        findings.fig_5b_rims_by_length(lengths)
 
 
 def test_every_check_is_in_one_category(committed):
@@ -68,15 +75,17 @@ def test_every_run_is_at_one_raycrafter_commit(committed):
 
 
 def test_fig_5b_rows_quote_their_own_digitised_value(committed):
-    """The digitised 87, 90 and 92 % inside Ø38; the rim test counts for l_s 100 µm only (#100;
-    #111 traced the others)."""
+    """The digitised 87, 90 and 92 % inside Ø38, and what clear rims get wrong at each l_s."""
     rows = {e["check"]: e for e in committed["findings"] if e["check"].startswith("Fig. 5b")}
     for l_s, percent in ((50, 87), (75, 90), (100, 92)):
         entry = rows[f"Fig. 5b Ø38 at 1000 µm, l_s {l_s} µm"]
         assert f"{percent} %" in entry["evidence"]
-        expected = findings.TESTED if l_s == 100 else findings.UNEXPLAINED
-        assert entry["category"] == expected
-    assert "Ø23" in rows[findings.FIG_5B_TRACED]["evidence"]  # what the clear rims get wrong
+        assert entry["category"] == findings.UNEXPLAINED
+        assert "Ø23" in entry["evidence"] and "do not count as a cause" in entry["evidence"]
+        assert entry["issues"] == [100, 111]
+    assert committed["counts"] == {
+        findings.PASSES: 21, findings.STATED: 0, findings.TESTED: 3, findings.UNEXPLAINED: 6,
+    }  # fmt: skip
 
 
 def test_what_rests_on_the_reading_of_the_coatings(committed):

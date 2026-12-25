@@ -213,6 +213,19 @@ def numbers(
         > abs(rim["black_rims_23"] - rim["paper_digitised_23"]),
         "clear rims make the narrower circle worse",
     )
+    clear_rims = rim["clear_rims_by_l_s_um"]
+    _require(
+        set(clear_rims) == set(paper_38)
+        and all(
+            circles["Ø38"]["within_tolerance"] and not circles["Ø23"]["within_tolerance"]
+            for circles in clear_rims.values()
+        ),
+        "clear rims match the Ø38 circle at every scattering length, but not the narrower one",
+    )
+    _require(
+        all(entry["category"] == findings.UNEXPLAINED for entry in angles),
+        "the Fig. 5b checks are unexplained",
+    )
 
     failing_layouts = [name for name in LAYOUT_CURVES if not verdict[f"Fig. 6c {name}"]["passed"]]
     _require(
@@ -294,8 +307,6 @@ def numbers(
         ),
         "the paper's best layout and Lens 1 only are too high, by less",
     )
-    _require(rim["within_tolerance"], "clear rims would give the paper's value inside Ø38")
-
     _require(z3["status"] == "PASS", "Z3 passes")
     z3_layouts = {key.split("/")[0] for key in z3["points"]}
     _require(z3_layouts == set(Z3_LAYOUTS), "Z3 traced all five layouts")
@@ -369,7 +380,6 @@ def numbers(
         "model_38": f"{min(model_38):.0f}"
         if round(min(model_38)) == round(max(model_38))
         else f"{min(model_38):.0f}–{max(model_38):.0f}",
-        "rim_clear": rim["clear_rims"],
         "failing_layouts": len(failing_layouts),
         "lens_2_only": verdict[LENS_2_ONLY]["worst_difference_points"],
         "hc125": verdict[HC125]["worst_difference_points"],
@@ -452,9 +462,9 @@ def missing_items(n: dict) -> list[str]:
         "</strong>",
         "<strong>How widely the light spreads behind the objective.</strong> From 1000 µm deep "
         f"the paper has {n['paper_38']} % of the light inside a Ø38 mm circle, over its three "
-        f"scattering lengths; the model has {n['model_38']} %. Clear rims on the objective's lenses "
-        f"would give {n['rim_clear']:.1f} % at scattering length 100 µm (a Zemax model), but make "
-        "a narrower circle worse. <strong>Not demonstrated.</strong>",
+        f"scattering lengths; the model has {n['model_38']} %. In Zemax, clear rims on the "
+        "objective's lenses match that circle at all three, but not the narrower ones, so they "
+        "do not explain it. <strong>Unexplained.</strong>",
     ]
 
 
@@ -563,9 +573,9 @@ def headline_section(
         "them the set-up differs, not the tracing. The square photocathode was not traced in Zemax, "
         "and Optimised and Lens 1 only read low with the round one. For those two, that the set-up "
         "is the cause is an inference.</p>"
-        "<p><strong>Decided by Rob (24 December 2026):</strong> the square photocathode is the "
-        "primary one, and the RayCrafter commit is pinned. That the coatings are in the verdict was "
-        f"decided by the coordinating agent; Rob had no opinion ({issue_link(110)}).</p>"
+        "<p><strong>Decided by Rob:</strong> the square photocathode is the primary one and the "
+        "RayCrafter commit is pinned (24 December 2026); the paper's coatings are in the verdict "
+        f"(25 December 2026, {issue_link(110)}).</p>"
     )
     by_part = (
         "<p>The same result by part of the light path, from the tissue to the detector:</p>"
