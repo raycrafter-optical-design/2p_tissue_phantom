@@ -333,6 +333,7 @@ def delivered_verdicts(result: dict) -> list[Verdict]:
 
     labels = {
         "aplanatic": ("aplanatic, no field limit", False, False),
+        "aplanatic_automatic_limit": ("aplanatic, automatic field limit", False, False),
         "aplanatic_datasheet_front_aperture": ("aplanatic, datasheet front aperture", False, False),
         "aplanatic_calibrated_falloff": ("aplanatic, FieldFalloff (calibrated)", True, False),
         "ideal_same_aperture": ("paraxial lens, the objective's back aperture", False, True),

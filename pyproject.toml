@@ -11,7 +11,7 @@ version = "0.1.0"
 # Optiland is used here directly but is not listed: RayCrafter pins its exact version, which this
 # repository follows and which moves with the RayCrafter pin (Rob, 2026-12-24; log.md).
 dependencies = [
-  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@853362851acca5a0b0d9fbd51e13dd72a1eaf4ec",
+  "raycrafter @ git+https://github.com/raycrafter-optical-design/raycrafter.git@bd6fb23a4c587f6a99de41de8308e9ef77d90ce7",
   "numpy",
   "scipy",
   "matplotlib",

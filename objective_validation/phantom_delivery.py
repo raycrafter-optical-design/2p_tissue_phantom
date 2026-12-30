@@ -14,7 +14,7 @@ patent model itself:
 
 What differs between the models is only the objective; the tissue, coverslip, immersion, depth
 and refocusing and everything behind it are the same. Where a difference is the model's baseline
-(an aplanat has the sine condition and a perfect focus, no field limit unless one is given) and
+(an aplanat has the sine condition and a perfect focus, no field limit unless the stand-in has one) and
 where it is the real design's residual is for the page to say.
 
 Run: ``uv run python -m objective_validation.phantom_delivery`` (a few minutes).

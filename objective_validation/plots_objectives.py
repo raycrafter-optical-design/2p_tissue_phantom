@@ -210,6 +210,7 @@ def delivered_figure() -> Path:
     plan = (
         ("patent", "k", "o-", "patent model (reference)"),
         ("aplanatic", BLUE, "o-", "aplanatic, no field limit"),
+        ("aplanatic_automatic_limit", GREEN, "d-", "aplanatic, automatic field limit"),
         (
             "aplanatic_datasheet_front_aperture",
             ORANGE,

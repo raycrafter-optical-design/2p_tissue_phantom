@@ -269,7 +269,9 @@ def optiland_surface() -> dict:
     rays a bench traces are the function's, with the path included."""
     water_index = float(medium_index("WATER", 550.0))
     bench = Bench(empty=True)
-    element = bench.add_objective(9.005, 0.94, water_index, working_distance_mm=2.0)
+    element = bench.add_objective(
+        9.005, 0.94, water_index, working_distance_mm=2.0, field_limit={"type": "none"}
+    )
     bench.set_finite_object(True)
     bench.set_source_z(10.0)
     bench.set_source_medium("WATER")

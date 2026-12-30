@@ -145,6 +145,7 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         kind: span(delivered_range(delivery, kind, "detector"))
         for kind in (
             "aplanatic",
+            "aplanatic_automatic_limit",
             "aplanatic_datasheet_front_aperture",
             "aplanatic_calibrated_falloff",
             "ideal_same_aperture",
@@ -162,6 +163,7 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         kind: span(delivered_range(delivery, kind, "objective back"))
         for kind in (
             "aplanatic",
+            "aplanatic_automatic_limit",
             "aplanatic_datasheet_front_aperture",
             "aplanatic_calibrated_falloff",
             "ideal_same_aperture",
@@ -214,8 +216,10 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "defocus-like (field-curvature) wavefront error at 1 mm of field (panel b of the figure below). The plane path is RayCrafter's choice. Panel b of the figure "  # noqa: E501
         "in the next section shows the sphere path's wavefront next to it.</p>"
         "<p><b>The field limit.</b> A datasheet gives a field of view, not how the light is cut off "
-        "towards its edge. By default there is no limit (every ray inside the NA cone passes). "
-        "Two optional limits exist. <code>FrontAperture</code> is a circular stop at the objective's front "
+        "towards its edge. A new objective in RayCrafter has an automatic limit, a front aperture "
+        "worked out from f, NA and working distance for a field number of 22 mm behind a 180 mm "
+        "tube lens; it can be turned off. Two other forms exist. "
+        "<code>FrontAperture</code> is a circular stop at the objective's front "
         "(built from the working distance, a number a datasheet does give). <code>FieldFalloff</code> "
         "takes a table of accepted share against object height, which a user can measure or "
         "take from a design. The tables here are <b>calibrated</b>, not independent evidence, and "
@@ -306,8 +310,9 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "(section 5). It is also only a first-order model of the field: off axis, through focus and in absolute light it is weaker: without a field "  # noqa: E501
         "limit it passes light the real objective cuts off, a datasheet front aperture does not "
         "follow the real vignetting, and the light delivered from the phantom is "
-        f"{above_or_below(no_limit)} the patent model's "
-        "(section 6). Use it with a field limit measured or taken from a design.</li>"
+        f"{above_or_below(no_limit)} the patent model's with no limit and "
+        f"{above_or_below(delivered_range(delivery, 'aplanatic_automatic_limit', 'detector'))} "
+        "with the automatic one (section 6). Use it with a field limit measured or taken from a design.</li>"
         "<li><b>Paraxial ideal lens</b>, at a low NA or when the ideal lens is the question. "
         f"Below an NA of {dry['back_aperture']['0.05']:.2f} in air "
         f"({water['back_aperture']['0.05']:.2f} in water) its back aperture is within 5 % of "
@@ -480,8 +485,10 @@ def aplanatic_objective_page(context: SiteContext) -> Page:
         "objective's is, the sample moved to match), and the light that gets to the "
         "detector from the emitters at 0 to 1000 &micro;m is compared (depth 0 is included here, so the ranges include an emitter with no tissue above it; the paraxial lens at the same cone is also clipped by the unchanged stops behind the objective). Over the "  # noqa: E501
         f"five depths the stand-in with no field limit delivers {detector['aplanatic']} of the patent model's "
-        f"light to the detector ({back['aplanatic']} at the back aperture); with the "
-        f"datasheet's front aperture {detector['aplanatic_datasheet_front_aperture']} "
+        f"light to the detector ({back['aplanatic']} at the back aperture); with the automatic "
+        f"field limit {detector['aplanatic_automatic_limit']} "
+        f"({back['aplanatic_automatic_limit']}); with the NA cone's footprint at the working "
+        f"distance as the front aperture {detector['aplanatic_datasheet_front_aperture']} "
         f"({back['aplanatic_datasheet_front_aperture']}); with a FieldFalloff built from the patent "
         f"model, {detector['aplanatic_calibrated_falloff']} ({back['aplanatic_calibrated_falloff']}), which "
         "is calibrated on it and not an independent check. In the model's own terms, the "

@@ -6,7 +6,8 @@ Lens 2 and the H7422 photocathode, and scores the light a tissue phantom deliver
 Here the same path is built with the objective replaced by what a datasheet gives:
 
 * ``aplanatic``: RayCrafter's datasheet objective (``Bench.add_objective``) with the 20x's f and
-  NA 0.95 (and optionally a field limit);
+  NA 0.95, with no field limit, with RayCrafter's automatic one (the default of a new
+  objective), or with one given;
 * ``ideal_same_aperture``: an ideal (paraxial) lens of the same f, with the back aperture of the
   aplanatic one (2 f NA across), so it collects a smaller cone;
 * ``ideal_same_cone``: an ideal lens of the same f wide enough to collect the same NA cone
@@ -55,6 +56,7 @@ STAND_IN_LABEL = "Stand-in objective"
 KINDS = (
     "patent",
     "aplanatic",
+    "aplanatic_automatic_limit",
     "aplanatic_datasheet_front_aperture",
     "aplanatic_calibrated_falloff",
     "ideal_same_aperture",
@@ -167,8 +169,14 @@ def stand_in_state(kind: str) -> OpticalState:
             bench.delete_element(element.index)
     sphere_mm = values.object_index * values.focal_length_mm
     if kind.startswith("aplanatic"):
-        field_limit = None
-        if kind == "aplanatic_calibrated_falloff":
+        # Always explicit: RayCrafter gives an objective with none stated its automatic limit.
+        field_limit = {"type": "none"}
+        working_distance_mm = None
+        if kind == "aplanatic_automatic_limit":
+            field_limit = {"type": "Automatic"}
+            # The automatic aperture goes at the working distance.
+            working_distance_mm = values.working_distance_mm
+        elif kind == "aplanatic_calibrated_falloff":
             falloff = falloff_from_patent()
             field_limit = {
                 "type": "FieldFalloff",
@@ -186,6 +194,7 @@ def stand_in_state(kind: str) -> OpticalState:
             values.focal_length_mm,
             values.numerical_aperture,
             values.object_index,
+            working_distance_mm=working_distance_mm,
             field_limit=field_limit,
             front_z_mm=principal_z,
             label=STAND_IN_LABEL,
