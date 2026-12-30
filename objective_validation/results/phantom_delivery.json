@@ -497,7 +497,487 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 1.4587255420628935
+   "seconds": 2.637236125068739
+  },
+  "aplanatic_automatic_limit": {
+   "depths": [
+    {
+     "ballistic_share_of_oba": 0.5976620947630923,
+     "depth_um": 0.0,
+     "mean_scatter_count": 24.04546506354187,
+     "photons": 131072,
+     "places": [
+      {
+       "fraction_of_emitted": 0.2447509765625,
+       "fraction_of_oba": null,
+       "place": "objective front aperture (OFA)",
+       "standard_error_of_emitted": 0.0007299806388591113,
+       "z_mm": 26.272339023940827
+      },
+      {
+       "fraction_of_emitted": 0.2447509765625,
+       "fraction_of_oba": 1.0,
+       "place": "objective back aperture (OBA)",
+       "standard_error_of_emitted": 0.0007299806388591113,
+       "z_mm": 26.272339023940827
+      },
+      {
+       "fraction_of_emitted": 0.22647857666015625,
+       "fraction_of_oba": 0.9253428927680798,
+       "place": "Dichroic 1 clear aperture (\u00d838) (element 2)",
+       "standard_error_of_emitted": 0.0006707361710838245,
+       "z_mm": 148.6197762462471
+      },
+      {
+       "fraction_of_emitted": 0.21956634521484375,
+       "fraction_of_oba": 0.8971009975062344,
+       "place": "Lens 1 (OptoSigma 011-2570-A55, derived) (element 3)",
+       "standard_error_of_emitted": 0.0006839132697550079,
+       "z_mm": 170.1297762462471
+      },
+      {
+       "fraction_of_emitted": 0.21840667724609375,
+       "fraction_of_oba": 0.8923628428927681,
+       "place": "Lens 2 (LA1805-A) (element 4)",
+       "standard_error_of_emitted": 0.0006913623571382496,
+       "z_mm": 265.44977624624704
+      },
+      {
+       "fraction_of_emitted": 0.21840667724609375,
+       "fraction_of_oba": 0.8923628428927681,
+       "place": "H7422 window (fused silica, assumed) (element 5)",
+       "standard_error_of_emitted": 0.0006913623571382496,
+       "z_mm": 287.80977624624705
+      },
+      {
+       "fraction_of_emitted": 0.21840667724609375,
+       "fraction_of_oba": 0.8923628428927681,
+       "place": "H7422 bore stop (window end) (element 6)",
+       "standard_error_of_emitted": 0.0006913623571382496,
+       "z_mm": 288.80977624624705
+      },
+      {
+       "fraction_of_emitted": 0.2117462158203125,
+       "fraction_of_oba": 0.8651496259351621,
+       "place": "H7422 bore stop (PMT end) (element 7)",
+       "standard_error_of_emitted": 0.0005992515855038001,
+       "z_mm": 296.20977624624703
+      },
+      {
+       "fraction_of_emitted": 0.2117462158203125,
+       "fraction_of_oba": 0.8651496259351621,
+       "place": "image plane (inside its clear opening)",
+       "standard_error_of_emitted": 0.0005992515855038001,
+       "z_mm": 297.70977624624703
+      },
+      {
+       "fraction_of_emitted": 0.1532135009765625,
+       "fraction_of_oba": 0.625997506234414,
+       "place": "detector",
+       "standard_error_of_emitted": 0.0006661062952635445,
+       "z_mm": 297.70977624624703
+      }
+     ],
+     "scattered_share_of_oba": 0.4023379052369077
+    },
+    {
+     "ballistic_share_of_oba": 0.02613171439883859,
+     "depth_um": 250.0,
+     "mean_scatter_count": 36.53562203400012,
+     "photons": 131072,
+     "places": [
+      {
+       "fraction_of_emitted": 0.28903961181640625,
+       "fraction_of_oba": null,
+       "place": "objective front aperture (OFA)",
+       "standard_error_of_emitted": 0.0005246561049485533,
+       "z_mm": 26.022171577594182
+      },
+      {
+       "fraction_of_emitted": 0.28903961181640625,
+       "fraction_of_oba": 1.0,
+       "place": "objective back aperture (OBA)",
+       "standard_error_of_emitted": 0.0005246561049485533,
+       "z_mm": 26.022171577594182
+      },
+      {
+       "fraction_of_emitted": 0.261993408203125,
+       "fraction_of_oba": 0.9064273459152699,
+       "place": "Dichroic 1 clear aperture (\u00d838) (element 2)",
+       "standard_error_of_emitted": 0.0002556321588771375,
+       "z_mm": 148.36960879990048
+      },
+      {
+       "fraction_of_emitted": 0.25241851806640625,
+       "fraction_of_oba": 0.8733007786722977,
+       "place": "Lens 1 (OptoSigma 011-2570-A55, derived) (element 3)",
+       "standard_error_of_emitted": 0.00015875741612766123,
+       "z_mm": 169.87960879990047
+      },
+      {
+       "fraction_of_emitted": 0.25072479248046875,
+       "fraction_of_oba": 0.8674409396858915,
+       "place": "Lens 2 (LA1805-A) (element 4)",
+       "standard_error_of_emitted": 0.00011238799944043148,
+       "z_mm": 265.1996087999004
+      },
+      {
+       "fraction_of_emitted": 0.25072479248046875,
+       "fraction_of_oba": 0.8674409396858915,
+       "place": "H7422 window (fused silica, assumed) (element 5)",
+       "standard_error_of_emitted": 0.00011238799944043148,
+       "z_mm": 287.5596087999004
+      },
+      {
+       "fraction_of_emitted": 0.25072479248046875,
+       "fraction_of_oba": 0.8674409396858915,
+       "place": "H7422 bore stop (window end) (element 6)",
+       "standard_error_of_emitted": 0.00011238799944043148,
+       "z_mm": 288.5596087999004
+      },
+      {
+       "fraction_of_emitted": 0.24111175537109375,
+       "fraction_of_oba": 0.8341823940873697,
+       "place": "H7422 bore stop (PMT end) (element 7)",
+       "standard_error_of_emitted": 0.0002511527461059521,
+       "z_mm": 295.95960879990037
+      },
+      {
+       "fraction_of_emitted": 0.24111175537109375,
+       "fraction_of_oba": 0.8341823940873697,
+       "place": "image plane (inside its clear opening)",
+       "standard_error_of_emitted": 0.0002511527461059521,
+       "z_mm": 297.45960879990037
+      },
+      {
+       "fraction_of_emitted": 0.175994873046875,
+       "fraction_of_oba": 0.6088953411640491,
+       "place": "detector",
+       "standard_error_of_emitted": 0.0002903182615728828,
+       "z_mm": 297.45960879990037
+      }
+     ],
+     "scattered_share_of_oba": 0.9738682856011615
+    },
+    {
+     "ballistic_share_of_oba": 0.0017218543046357616,
+     "depth_um": 500.0,
+     "mean_scatter_count": 45.96716398672381,
+     "photons": 131072,
+     "places": [
+      {
+       "fraction_of_emitted": 0.2880096435546875,
+       "fraction_of_oba": null,
+       "place": "objective front aperture (OFA)",
+       "standard_error_of_emitted": 0.0006186242542548832,
+       "z_mm": 25.77200413124754
+      },
+      {
+       "fraction_of_emitted": 0.2880096435546875,
+       "fraction_of_oba": 1.0,
+       "place": "objective back aperture (OBA)",
+       "standard_error_of_emitted": 0.0006186242542548832,
+       "z_mm": 25.77200413124754
+      },
+      {
+       "fraction_of_emitted": 0.25308990478515625,
+       "fraction_of_oba": 0.8787549668874172,
+       "place": "Dichroic 1 clear aperture (\u00d838) (element 2)",
+       "standard_error_of_emitted": 0.0012299741906620055,
+       "z_mm": 148.11944135355384
+      },
+      {
+       "fraction_of_emitted": 0.2406463623046875,
+       "fraction_of_oba": 0.8355496688741721,
+       "place": "Lens 1 (OptoSigma 011-2570-A55, derived) (element 3)",
+       "standard_error_of_emitted": 0.0009882937570014206,
+       "z_mm": 169.62944135355383
+      },
+      {
+       "fraction_of_emitted": 0.23867034912109375,
+       "fraction_of_oba": 0.8286887417218542,
+       "place": "Lens 2 (LA1805-A) (element 4)",
+       "standard_error_of_emitted": 0.0009551380368809394,
+       "z_mm": 264.94944135355377
+      },
+      {
+       "fraction_of_emitted": 0.23867034912109375,
+       "fraction_of_oba": 0.8286887417218542,
+       "place": "H7422 window (fused silica, assumed) (element 5)",
+       "standard_error_of_emitted": 0.0009551380368809394,
+       "z_mm": 287.3094413535538
+      },
+      {
+       "fraction_of_emitted": 0.23867034912109375,
+       "fraction_of_oba": 0.8286887417218542,
+       "place": "H7422 bore stop (window end) (element 6)",
+       "standard_error_of_emitted": 0.0009551380368809394,
+       "z_mm": 288.3094413535538
+      },
+      {
+       "fraction_of_emitted": 0.22454071044921875,
+       "fraction_of_oba": 0.7796291390728477,
+       "place": "H7422 bore stop (PMT end) (element 7)",
+       "standard_error_of_emitted": 0.0011423643705605938,
+       "z_mm": 295.70944135355376
+      },
+      {
+       "fraction_of_emitted": 0.22454071044921875,
+       "fraction_of_oba": 0.7796291390728477,
+       "place": "image plane (inside its clear opening)",
+       "standard_error_of_emitted": 0.0011423643705605938,
+       "z_mm": 297.20944135355376
+      },
+      {
+       "fraction_of_emitted": 0.162078857421875,
+       "fraction_of_oba": 0.5627549668874172,
+       "place": "detector",
+       "standard_error_of_emitted": 0.0011693317578705476,
+       "z_mm": 297.20944135355376
+      }
+     ],
+     "scattered_share_of_oba": 0.9982781456953642
+    },
+    {
+     "ballistic_share_of_oba": 5.5975370836831795e-05,
+     "depth_um": 750.0,
+     "mean_scatter_count": 54.78428464677818,
+     "photons": 131072,
+     "places": [
+      {
+       "fraction_of_emitted": 0.2725982666015625,
+       "fraction_of_oba": null,
+       "place": "objective front aperture (OFA)",
+       "standard_error_of_emitted": 0.0008986291128191715,
+       "z_mm": 25.521836684900897
+      },
+      {
+       "fraction_of_emitted": 0.2725982666015625,
+       "fraction_of_oba": 1.0,
+       "place": "objective back aperture (OBA)",
+       "standard_error_of_emitted": 0.0008986291128191715,
+       "z_mm": 25.521836684900897
+      },
+      {
+       "fraction_of_emitted": 0.22887420654296875,
+       "fraction_of_oba": 0.8396025748670585,
+       "place": "Dichroic 1 clear aperture (\u00d838) (element 2)",
+       "standard_error_of_emitted": 0.0007640957018042412,
+       "z_mm": 147.86927390720717
+      },
+      {
+       "fraction_of_emitted": 0.21390533447265625,
+       "fraction_of_oba": 0.7846907360761265,
+       "place": "Lens 1 (OptoSigma 011-2570-A55, derived) (element 3)",
+       "standard_error_of_emitted": 0.000704594308755729,
+       "z_mm": 169.37927390720716
+      },
+      {
+       "fraction_of_emitted": 0.21195220947265625,
+       "fraction_of_oba": 0.7775258886090121,
+       "place": "Lens 2 (LA1805-A) (element 4)",
+       "standard_error_of_emitted": 0.0006571768722530415,
+       "z_mm": 264.6992739072071
+      },
+      {
+       "fraction_of_emitted": 0.21195220947265625,
+       "fraction_of_oba": 0.7775258886090121,
+       "place": "H7422 window (fused silica, assumed) (element 5)",
+       "standard_error_of_emitted": 0.0006571768722530415,
+       "z_mm": 287.0592739072071
+      },
+      {
+       "fraction_of_emitted": 0.21195220947265625,
+       "fraction_of_oba": 0.7775258886090121,
+       "place": "H7422 bore stop (window end) (element 6)",
+       "standard_error_of_emitted": 0.0006571768722530415,
+       "z_mm": 288.0592739072071
+      },
+      {
+       "fraction_of_emitted": 0.1935882568359375,
+       "fraction_of_oba": 0.710159529806885,
+       "place": "H7422 bore stop (PMT end) (element 7)",
+       "standard_error_of_emitted": 0.0007771004307189557,
+       "z_mm": 295.4592739072071
+      },
+      {
+       "fraction_of_emitted": 0.1935882568359375,
+       "fraction_of_oba": 0.710159529806885,
+       "place": "image plane (inside its clear opening)",
+       "standard_error_of_emitted": 0.0007771004307189557,
+       "z_mm": 296.9592739072071
+      },
+      {
+       "fraction_of_emitted": 0.13512420654296875,
+       "fraction_of_oba": 0.49568989644556394,
+       "place": "detector",
+       "standard_error_of_emitted": 0.0010670520395596158,
+       "z_mm": 296.9592739072071
+      }
+     ],
+     "scattered_share_of_oba": 0.9999440246291632
+    },
+    {
+     "ballistic_share_of_oba": 0.0,
+     "depth_um": 1000.0,
+     "mean_scatter_count": 63.06907160224284,
+     "photons": 131072,
+     "places": [
+      {
+       "fraction_of_emitted": 0.249664306640625,
+       "fraction_of_oba": null,
+       "place": "objective front aperture (OFA)",
+       "standard_error_of_emitted": 0.0007875664001809045,
+       "z_mm": 25.271669238554253
+      },
+      {
+       "fraction_of_emitted": 0.249664306640625,
+       "fraction_of_oba": 1.0,
+       "place": "objective back aperture (OBA)",
+       "standard_error_of_emitted": 0.0007875664001809045,
+       "z_mm": 25.271669238554253
+      },
+      {
+       "fraction_of_emitted": 0.19770050048828125,
+       "fraction_of_oba": 0.7918652976408752,
+       "place": "Dichroic 1 clear aperture (\u00d838) (element 2)",
+       "standard_error_of_emitted": 0.0010146329846152363,
+       "z_mm": 147.61910646086054
+      },
+      {
+       "fraction_of_emitted": 0.18157958984375,
+       "fraction_of_oba": 0.727294951717394,
+       "place": "Lens 1 (OptoSigma 011-2570-A55, derived) (element 3)",
+       "standard_error_of_emitted": 0.0007094926719703778,
+       "z_mm": 169.12910646086053
+      },
+      {
+       "fraction_of_emitted": 0.17960357666015625,
+       "fraction_of_oba": 0.7193802713604693,
+       "place": "Lens 2 (LA1805-A) (element 4)",
+       "standard_error_of_emitted": 0.0008282374562075863,
+       "z_mm": 264.4491064608605
+      },
+      {
+       "fraction_of_emitted": 0.17960357666015625,
+       "fraction_of_oba": 0.7193802713604693,
+       "place": "H7422 window (fused silica, assumed) (element 5)",
+       "standard_error_of_emitted": 0.0008282374562075863,
+       "z_mm": 286.8091064608605
+      },
+      {
+       "fraction_of_emitted": 0.17960357666015625,
+       "fraction_of_oba": 0.7193802713604693,
+       "place": "H7422 bore stop (window end) (element 6)",
+       "standard_error_of_emitted": 0.0008282374562075863,
+       "z_mm": 287.8091064608605
+      },
+      {
+       "fraction_of_emitted": 0.158538818359375,
+       "fraction_of_oba": 0.6350079452389683,
+       "place": "H7422 bore stop (PMT end) (element 7)",
+       "standard_error_of_emitted": 0.0008082838524260881,
+       "z_mm": 295.2091064608605
+      },
+      {
+       "fraction_of_emitted": 0.158538818359375,
+       "fraction_of_oba": 0.6350079452389683,
+       "place": "image plane (inside its clear opening)",
+       "standard_error_of_emitted": 0.0008082838524260881,
+       "z_mm": 296.7091064608605
+      },
+      {
+       "fraction_of_emitted": 0.105438232421875,
+       "fraction_of_oba": 0.42232000977875567,
+       "place": "detector",
+       "standard_error_of_emitted": 0.00012520887883596976,
+       "z_mm": 296.7091064608605
+      }
+     ],
+     "scattered_share_of_oba": 1.0
+    }
+   ],
+   "kind": "aplanatic_automatic_limit",
+   "point_source": {
+    "ballistic_share_of_oba": 1.0,
+    "depth_um": 0.0,
+    "mean_scatter_count": 0.0,
+    "photons": 131072,
+    "places": [
+     {
+      "fraction_of_emitted": 0.1474761962890625,
+      "fraction_of_oba": null,
+      "place": "objective front aperture (OFA)",
+      "standard_error_of_emitted": 8.495734196212801e-05,
+      "z_mm": 26.272339023940827
+     },
+     {
+      "fraction_of_emitted": 0.1474761962890625,
+      "fraction_of_oba": 1.0,
+      "place": "objective back aperture (OBA)",
+      "standard_error_of_emitted": 8.495734196212801e-05,
+      "z_mm": 26.272339023940827
+     },
+     {
+      "fraction_of_emitted": 0.1474761962890625,
+      "fraction_of_oba": 1.0,
+      "place": "Dichroic 1 clear aperture (\u00d838) (element 2)",
+      "standard_error_of_emitted": 8.495734196212801e-05,
+      "z_mm": 148.6197762462471
+     },
+     {
+      "fraction_of_emitted": 0.1474761962890625,
+      "fraction_of_oba": 1.0,
+      "place": "Lens 1 (OptoSigma 011-2570-A55, derived) (element 3)",
+      "standard_error_of_emitted": 8.495734196212801e-05,
+      "z_mm": 170.1297762462471
+     },
+     {
+      "fraction_of_emitted": 0.1474761962890625,
+      "fraction_of_oba": 1.0,
+      "place": "Lens 2 (LA1805-A) (element 4)",
+      "standard_error_of_emitted": 8.495734196212801e-05,
+      "z_mm": 265.44977624624704
+     },
+     {
+      "fraction_of_emitted": 0.1474761962890625,
+      "fraction_of_oba": 1.0,
+      "place": "H7422 window (fused silica, assumed) (element 5)",
+      "standard_error_of_emitted": 8.495734196212801e-05,
+      "z_mm": 287.80977624624705
+     },
+     {
+      "fraction_of_emitted": 0.1474761962890625,
+      "fraction_of_oba": 1.0,
+      "place": "H7422 bore stop (window end) (element 6)",
+      "standard_error_of_emitted": 8.495734196212801e-05,
+      "z_mm": 288.80977624624705
+     },
+     {
+      "fraction_of_emitted": 0.1474761962890625,
+      "fraction_of_oba": 1.0,
+      "place": "H7422 bore stop (PMT end) (element 7)",
+      "standard_error_of_emitted": 8.495734196212801e-05,
+      "z_mm": 296.20977624624703
+     },
+     {
+      "fraction_of_emitted": 0.1474761962890625,
+      "fraction_of_oba": 1.0,
+      "place": "image plane (inside its clear opening)",
+      "standard_error_of_emitted": 8.495734196212801e-05,
+      "z_mm": 297.70977624624703
+     },
+     {
+      "fraction_of_emitted": 0.10689544677734375,
+      "fraction_of_oba": 0.724831867563373,
+      "place": "detector",
+      "standard_error_of_emitted": 0.00010599093619880527,
+      "z_mm": 297.70977624624703
+     }
+    ],
+    "scattered_share_of_oba": 0.0
+   },
+   "seconds": 2.567318042041734
   },
   "aplanatic_calibrated_falloff": {
    "depths": [
@@ -977,7 +1457,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 1.3881964581087232
+   "seconds": 2.4678932081442326
   },
   "aplanatic_datasheet_front_aperture": {
    "depths": [
@@ -1457,7 +1937,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 1.4001787088345736
+   "seconds": 2.36671766708605
   },
   "ideal_same_aperture": {
    "depths": [
@@ -1937,7 +2417,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 1.1082175408955663
+   "seconds": 2.5473457081243396
   },
   "ideal_same_cone": {
    "depths": [
@@ -2417,7 +2897,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 1.2468545839656144
+   "seconds": 2.10808291612193
   },
   "patent": {
    "depths": [
@@ -2897,7 +3377,7 @@
     ],
     "scattered_share_of_oba": 0.0
    },
-   "seconds": 9.10738845798187
+   "seconds": 13.27401191717945
   }
  },
  "objective": "Olympus XLUMPLFLN20XW (US 6,501,603, Embodiment 4, Gauss-stop variant)",
